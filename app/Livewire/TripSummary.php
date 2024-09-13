@@ -47,18 +47,13 @@ class TripSummary extends Component
     public $currency = '';
     public $oldData = [];
 
-    public function mount(
-        Trip $trip,
-        Collection $tripDates,
-        Collection $categories,
-        TripDate $date,
-        $extraServices,
-        string $type,
-        $currency,
-        $oldData
-    ): void {
-        $this->trip          = $trip;
-        $this->tripDates     = $tripDates;
+    public $partialPayment = false;
+    public $depositAmount = 0;
+
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
+    {
+        $this->trip = $trip;
+        $this->tripDates = $tripDates;
         $this->dateWithPrice = $date;
         $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
         $this->priceCategories = $categories;
@@ -102,6 +97,7 @@ class TripSummary extends Component
 
             $this->generateSubtotalAndDiscount();
 
+            // $this->dispatch('update-total-payment', 'partial', $this->depositAmount);
             return;
         }
 
@@ -162,17 +158,16 @@ class TripSummary extends Component
         foreach ($this->travellerDetail as $count) {
             $total += $count;
         }
+
         if ($this->maxPax) {
             if ($total == $this->maxPax) {
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
-            } else {
-                if ($total < $this->maxPax) {
-                    $this->dispatch('update-is-allowed', true, 'add');
-                    $this->dispatch('update-is-allowed', true, 'sub');
-                    $this->dispatch('update-limit-status', false);
-                }
+            } else if ($total < $this->maxPax) {
+                $this->dispatch('update-is-allowed', true, 'add');
+                $this->dispatch('update-is-allowed', true, 'sub');
+                $this->dispatch('update-limit-status', false);
             }
         } else {
             $this->dispatch('update-is-allowed', true, 'add');
@@ -260,10 +255,8 @@ class TripSummary extends Component
     {
         foreach ($this->extraServices as $service) {
             $item = $service->extra_service_items->first();
-            array_push($this->initialServicesForReference, [
-                'id'    => $service->id, 'title' => $service->title, 'service_title' => $item->title,
-                'price' => $item->price, 'quantity' => 0, 'service_item_slug' => $item->slug
-            ]);
+            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0, 'service_item_slug' => $item->slug]);
+
         }
         foreach ($this->initialServicesForReference as $service) {
             $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
@@ -274,5 +267,20 @@ class TripSummary extends Component
     ): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
     {
         return view('livewire.trip-summary');
+    }
+
+    #[On('update-total-payment')]
+    public function updateTotalPayment($type, $depositAmount)
+    {
+        $this->depositAmount = $depositAmount;
+        $this->type = $type;
+        // dd($depositAmount * $this->totalTraveller);
+        if ($type == 'partial') {
+            $this->partialPayment = true;
+            $this->depositAmount = $depositAmount * $this->totalTraveller;
+        } else {
+            $this->partialPayment = false;
+            $this->depositAmount = 0;
+        }
     }
 }

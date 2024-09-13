@@ -1,26 +1,24 @@
-@extends("layouts.checkout-master")
-@section("title")
+@extends('layouts.checkout-master')
+@section('title')
     Checkout
 @endsection
 
-@section("content")
+@section('content')
     @php
-        $path = public_path("js/nationalities.json");
+        $path = public_path('js/nationalities.json');
         $nationalities = \File::get($path);
         $_nationalities = json_decode($nationalities, true);
         $order = 1;
     @endphp
 
     <div class="bg-base-20 min-h-full">
-        @livewire("checkout-header")
-
+        @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
-                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                    >
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
@@ -29,23 +27,13 @@
                             </span>
                             Travellers
                         </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="border-b border-[rgb(var(--base-color-30))] my-4"
-                        ></div>
-                        <div
-                            class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6"
-                        >
+                            class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                             @foreach ($priceCategories as $index => $category)
-                                <livewire:traveller-count
-                                    :prices="$date->prices"
-                                    :category="$category"
-                                    :trip-prices="$trip->prices"
-                                    :currency="$currency"
-                                    :show-category="count($priceCategories) > 1"
-                                    :is-first-category="$loop->first"
-                                    :loopIndex="$index"
-                                    :oldData="old()"
-                                />
+                                <livewire:traveller-count :prices="$date->prices" :category="$category" :trip-prices="$trip->prices"
+                                    :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first" :loopIndex="$index"
+                                    :oldData="old()" />
                             @endforeach
                         </div>
                     </div>
@@ -77,11 +65,8 @@
 
                     @if (count($extraServices) > 0)
                         <div
-                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                        >
-                            <h3
-                                class="text-tc_xl inline-flex items-center gap-4"
-                            >
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
@@ -90,25 +75,14 @@
                                 Extra Services
                             </h3>
 
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-4"
-                            ></div>
-                            <livewire:extra-service
-                                :extra-services="$extraServices"
-                                :oldData="old()"
-                                :currency="$currency"
-                            />
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                            <livewire:extra-service :extra-services="$extraServices" :oldData="old()" :currency="$currency" />
                         </div>
                     @endif
 
 
-
-
-
-
                     <div
-                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                    >
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
@@ -117,17 +91,10 @@
                             </span>
                             Add Traveller Details
                         </h3>
-                        <div
-                            class="border-b border-[rgb(var(--base-color-30))] my-4"
-                        ></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-                        <livewire:traveller-detail
-                            :primary_category="$priceCategories->first()->label"
-                            :_nationalities="$_nationalities"
-                            :show_category="count($priceCategories) > 1"
-                            :errors="$errors->any()?$errors->all():null"
-                            :oldData="old()"
-                        />
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :show_category="count($priceCategories) > 1"
+                            :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
                         class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
@@ -146,8 +113,7 @@
                     </div>
 
                     <div
-                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                    >
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
@@ -156,26 +122,15 @@
                             </span>
                             Add Payment Details
                         </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="border-b border-[rgb(var(--base-color-30))] my-4"
-                        ></div>
-                        <div
-                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
-                        >
+                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
                             <span class="">
-                                <svg
-                                    width="24"
-                                    height="25"
-                                    viewBox="0 0 24 25"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        fill-rule="evenodd"
-                                        clip-rule="evenodd"
+                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
                                         d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
-                                        fill="currentcolor"
-                                    />
+                                        fill="currentcolor" />
                                 </svg>
                             </span>
                             <span>
@@ -184,13 +139,9 @@
                             </span>
                         </div>
                         <div>
-                            <form
-                                role="form"
-                                method="POST"
-                                wire:submit.prevent="store"
-                                id="checkout-form"
-                            >
+                            <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
+
                                 <input
                                     type="hidden"
                                     name="reference"
@@ -254,6 +205,8 @@
 
                                     </div>
                                 </div>
+
+                                <livewire:deposit-amount :trip="$trip" :currency="$currency"/>
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
@@ -265,53 +218,39 @@
                                         </label>
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
-                                                <span
-                                                    key="index"
-                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4"
-                                                >
-                                                    <span
-                                                        class="inline-flex gap-4 items-center"
-                                                    >
+                                                <span key="index"
+                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4">
+                                                    <span class="inline-flex gap-4 items-center">
                                                         @php
                                                             $payment_gateway_id = $defaultConsent
-                                                                ? $defaultConsent["payment_gateway_id"]
-                                                                : "";
+                                                                ? $defaultConsent['payment_gateway_id']
+                                                                : '';
                                                         @endphp
 
                                                         <label
-                                                            class="relative flex items-center rounded-full cursor-pointer"
-                                                        >
-                                                            <input
-                                                                type="radio"
-                                                                name="payment_type"
-                                                                id="{{ $paymentGateway["type"] }}"
+                                                            class="relative flex items-center rounded-full cursor-pointer">
+                                                            <input type="radio" name="payment_type"
+                                                                id="{{ $paymentGateway['type'] }}"
                                                                 value="{{ $paymentGateway->type }}"
                                                                 class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
-                                                                @if($paymentGateway['id']==$payment_gateway_id) checked @endif
-                                                            />
+                                                                @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
                                                             <span
-                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
-                                                            ></span>
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                         </label>
-                                                        <label
-                                                            class="text-[rgb(var(--base-color-100))] cursor-pointer"
-                                                            for="{{ $paymentGateway["type"] }}"
-                                                        >
-                                                            @if ($paymentGateway->name == "PayPal")
+                                                        <label class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                            for="{{ $paymentGateway['type'] }}">
+                                                            @if ($paymentGateway->name == 'PayPal')
                                                                 Pay with
                                                                 {{ $paymentGateway->name }}
-                                                            @elseif ($paymentGateway->name == "Stripe")
+                                                            @elseif ($paymentGateway->name == 'Stripe')
                                                                 Pay by Card
                                                             @else
                                                                 {{ $paymentGateway->name }}
                                                             @endif
                                                         </label>
                                                     </span>
-                                                    <img
-                                                        class="max-h-32"
-                                                        src="{{ asset($paymentGateway["icon"]) }}"
-                                                        alt=""
-                                                    />
+                                                    <img class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
+                                                        alt="" />
                                                 </span>
                                             </div>
                                         @endforeach
@@ -321,29 +260,17 @@
                                 @if ($defaultConsent)
                                     <div class="mt-6">
                                         <div class="inline-flex items-center">
-                                            <span
-                                                class="inline-flex items-center"
-                                            >
-                                                <input
-                                                    class="hidden simple-checkbox"
-                                                    type="checkbox"
-                                                    value="1"
-                                                    id="1-0-0"
-                                                />
-                                                <label
-                                                    for="1-0-0"
-                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
-                                                ></label>
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox" type="checkbox" value="1"
+                                                    id="1-0-0" />
+                                                <label for="1-0-0"
+                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
                                             </span>
-                                            <label
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm"
-                                            >
+                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
                                                 {{ $defaultConsent->privacy_consent }}
-                                                <a
-                                                    href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
+                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                     class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                    target="_blank"
-                                                >
+                                                    target="_blank">
                                                     {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
                                                 @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
@@ -351,11 +278,9 @@
                                                 @endif
 
                                                 @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    <a
-                                                        href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                        target="_blank"
-                                                    >
+                                                        target="_blank">
                                                         {{ optional($defaultConsent->privacyPolicyPage)->title }}
                                                     </a>
                                                 @endif
@@ -392,11 +317,11 @@
     </div>
 @endsection
 
-@push("scripts")
+@push('scripts')
     <script>
         document
             .querySelector('.booking-button button[type=submit]')
-            .addEventListener('click', function (event) {
+            .addEventListener('click', function(event) {
                 // Get the container element
                 const container = document.getElementById('checkout-container');
                 // Get all input and select elements within the container
@@ -436,8 +361,8 @@
             const formatted = filteredParts
                 .map(
                     (part) =>
-                        part.charAt(0).toUpperCase() +
-                        part.slice(1).toLowerCase(),
+                    part.charAt(0).toUpperCase() +
+                    part.slice(1).toLowerCase(),
                 )
                 .join(' ');
 

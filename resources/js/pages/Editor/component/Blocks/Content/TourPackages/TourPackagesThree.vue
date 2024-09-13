@@ -649,10 +649,10 @@ function showMoreDestinations(index) {
                                 class="border-t border-base-30 my-6 separator"
                             ></div>
                             <div
-                                class="flex items-center flex-wrap justify-between gap-4"
+                                class="flex items-center  justify-between gap-4"
                             >
                                 <span
-                                    class="inline-flex items-start gap-2"
+                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
                                     v-if="trip.default_price !== null"
                                 >
                                     <del
@@ -673,7 +673,7 @@ function showMoreDestinations(index) {
                                     >
                                 </span>
                                 <a
-                                    class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                    class="inline-block text-tc_sm whitespace-nowrap group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                     href="javascript:void(0);"
                                     >View Details</a
                                 >

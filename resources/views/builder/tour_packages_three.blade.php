@@ -212,7 +212,7 @@
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
                             @if ($trip->defaultPrice !== null)
-                                <span class="inline-flex items-start gap-2">
+                                <span class="inline-flex items-start gap-2 flex-wrap max-w-[210px]">
                                     @if ($trip->defaultPrice->crossed_price !== null)
                                         <del
                                             class="text-tc_sm text-alert-red crossed-price"
@@ -230,7 +230,7 @@
                             <x-button
                                 link="true"
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
-                                class="inline-block px-6 py-3.5 text-center tour-btn"
+                                class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
                                 View Details
                             </x-button>

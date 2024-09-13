@@ -138,7 +138,8 @@ onUnmounted(() => {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink v-if="!createMode" :url="postUrl" />
+            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true"  />
+            
 
             <button
                 v-if="!createMode"

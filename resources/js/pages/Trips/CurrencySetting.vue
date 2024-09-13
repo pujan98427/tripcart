@@ -91,7 +91,9 @@ const saveCurrency = async () => {
 
                 <form v-else @submit.prevent="saveCurrency">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
                             <label
                                 for="currency"
                                 class="text-sm font-semibold text-base-100"

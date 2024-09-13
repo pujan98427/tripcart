@@ -231,4 +231,12 @@ export default [
             title: "Media",
         },
     },
+    {
+        path: "/deposit-payment",
+        name: "deposit-payment",
+        component: importFromTripsDir("Setting", "DepositPayment"),
+        meta: {
+            title: "Deposit Payment",
+        },
+    },
 ];

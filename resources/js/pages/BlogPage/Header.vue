@@ -144,7 +144,7 @@ function fileSelected(file: Image) {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink v-if="!createMode" :url="pageUrl.trim()" />
+            <PreviewLink v-if="!createMode" :url="pageUrl.trim()" :darkColor="true" />
             <!-- <a
                 :href="pageUrl.trim()"
                 class="text-base-100 hover:text-primary-100"

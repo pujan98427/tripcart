@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Enums\DepositType;
 use App\Enums\SellingType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -23,15 +24,16 @@ class PriceStoreRequest extends FormRequest
      */
     public function rules(): array
     {
+        $input = $this->all();
         return [
             'pricing.*.for' => ['required', 'string'],
             'pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
             'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
             'pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
-            'pricing.*.minPax' => ['required', 'integer', 'min:1', function($attribute, $value, $fail){
+            'pricing.*.minPax' => ['required', 'integer', 'min:1', function ($attribute, $value, $fail) {
                 $index = explode('.', $attribute)[1];
-                $currentIndexMaxPax = $this->input("pricing." . $index .".maxPax");
-                if($currentIndexMaxPax && $value > $currentIndexMaxPax){
+                $currentIndexMaxPax = $this->input("pricing." . $index . ".maxPax");
+                if ($currentIndexMaxPax && $value > $currentIndexMaxPax) {
                     $fail('Min pax must be less than max pax');
                 }
             }],
@@ -40,6 +42,16 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
             'pricing.*.discounts.*.max' => ['nullable', 'integer', 'min:2'],
             'pricing.*.discounts.*.amount' => ['nullable', 'numeric', 'min:0'],
+            'deposit_value' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) use ($input) {
+                    if ($input['deposit_type'] === 'percentage' && $value > 100) {
+                        $fail('The deposit amount must not exceed 100%.');
+                    }
+                },
+            ],
         ];
     }
 
@@ -55,7 +67,8 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.groupDiscountEnabled' => 'group discount',
             'pricing.*.discounts.*.min' => 'minimum number of person',
             'pricing.*.discounts.*.max' => 'maximum number of person',
-            'pricing.*.discounts.*.amount' => 'amount'
+            'pricing.*.discounts.*.amount' => 'amount',
+            'deposit_value' => 'deposit amount',
         ];
     }
 }

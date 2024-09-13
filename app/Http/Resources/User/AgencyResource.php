@@ -39,6 +39,8 @@ class AgencyResource extends JsonResource
             "website_info" => $this->website_info ? json_decode($this->website_info, true) : null,
             "site_password" => $this->site_password,
             "session_id" => Hash::make($this->site_password),
+            "deposit_type" => $this->deposit_type,
+            "deposit_value" => $this->deposit_value,
         ];
     }
 }

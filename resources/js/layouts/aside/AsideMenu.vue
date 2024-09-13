@@ -97,7 +97,11 @@ const allMenuItems = [
                 to: { name: "currency-setting" },
             },
             {
-                label: "Blocks Dates",
+                label: "Deposit Payment",
+                icon: false,
+                to: { name: "deposit-payment" },
+             },{
+                label: "Block Dates",
                 icon: false,
                 to: { name: "block-dates" },
             },

@@ -1,9 +1,10 @@
-import { computed,watch, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { useRoute, useRouter } from 'vue-router';
 
 import axios from "axios";
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/store/useAuthStore";
-import { useRoute, useRouter } from 'vue-router';
+
 export const useTripStore = defineStore("useTripStore", () => {
     /**
      * Initial trip while creating
@@ -47,7 +48,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const generalTrip = ref({
         name: "",
         slug: "",
-        tripLink:"",
+        tripLink: "",
         duration_value_day: "1",
         duration_type: "Day",
         age_range: [10, 70],
@@ -137,7 +138,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .post(`/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
                     title: faqTitle.value,
-                    is_published:tripCheckerStack.value.is_published
+                    is_published: tripCheckerStack.value.is_published
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -148,14 +149,20 @@ export const useTripStore = defineStore("useTripStore", () => {
      * Pricing
      */
     const pricing = ref([]);
+    const depositType = ref("percent");
+    const depositValue = ref("");
 
     function savePricing() {
         return new Promise((resolve, reject) => {
+            const formData = {
+                pricing: pricing.value.filter((p) => p.sellingPrice),
+                is_published: tripCheckerStack.value.is_published,
+                deposit_type: depositType.value,
+                deposit_value: depositValue.value,
+            };
+
             axios
-                .post(`/trip/${oldSlug.value}/prices`, {
-                    pricing: pricing.value.filter((p) => p.sellingPrice),
-                    is_published:tripCheckerStack.value.is_published
-                })
+                .post(`/trip/${oldSlug.value}/prices`, formData)
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
         });
@@ -217,7 +224,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         generalTrip.value = {
             name: "",
             slug: "",
-            tripLink:"",
+            tripLink: "",
             duration_value_day: "1",
             duration_type: "Day",
             age_range: [10, 70],
@@ -291,7 +298,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .then((response) => {
                     priceCategories.value = response.data.data;
                 })
-                .catch((error) => {});
+                .catch((error) => { });
         }
     }
 
@@ -320,6 +327,8 @@ export const useTripStore = defineStore("useTripStore", () => {
         setOldSlug,
         getOldSlug,
         pricing,
+        depositType,
+        depositValue,
         savePricing,
         infos,
         saveInfo,

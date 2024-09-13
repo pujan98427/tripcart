@@ -6,6 +6,7 @@ namespace App\Services\TripDate;
 use App\Models\Agency;
 use App\Models\TripDate;
 use App\Models\TripPrice;
+use App\Services\BlockDateService;
 use App\Services\Dates\DatePeriodService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -133,6 +134,8 @@ class DateService extends RepeatDateService
             }
         });
 
+        $blockDateService = new BlockDateService();
+        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
         $expandedDates = $expandedDates->reject(null)
             ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
 

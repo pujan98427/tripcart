@@ -315,7 +315,7 @@ const previewUrl = computed(() => {
                                         </h2>
                                     </div>
                                     <div class="flex items-center gap-4">
-                                        <PreviewLink :url="previewUrl" />
+                                        <PreviewLink :url="previewUrl" :darkColor="true"  />
 
                                         <button
                                             class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"

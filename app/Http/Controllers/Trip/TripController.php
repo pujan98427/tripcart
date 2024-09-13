@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\DepositType;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
@@ -26,6 +27,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
@@ -239,22 +242,25 @@ class TripController extends Controller
         return ApiResponse::noContent();
     }
 
-    public function saveTripExtraService(string $trip, string $service)
+    public function saveTripExtraService($trip_slug)
     {
-        $_trip = Trip::where('agency_id', userAgency('id'))->where('slug', $trip)->first();
-        $_trip->update(['is_published' => booleanValToNum(request()->is_published)]);
-        $tripExtraServices = DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
 
-        $services = explode(',', $service);
-
-        foreach ($services as $serviceSlug) {
-            $serviceId = ExtraService::where('agency_id', userAgency('id'))->where('slug', $serviceSlug)->first();
-            DB::table('trip_extra_services')->insert([
-                'trip_id'          => $_trip->id,
-                'extra_service_id' => $serviceId->id,
-            ]);
+        try{
+            if(request()->has('services')){
+                $services = request()->services;
+                if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
+                    DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
+                    foreach($services as $index => $service){  
+                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
+                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
+                        }
+                    }
+                }
+                return ApiResponse::success([], 'Services arranged successfully');
+            }
+        }catch(\Exception $e){
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-        return ApiResponse::created('Created successfully', Response::HTTP_OK);
     }
 
     public function clearTripExtraService(string $trip)
@@ -284,17 +290,12 @@ class TripController extends Controller
         try {
             if (request()->has('services')) {
                 $services = request()->services;
-                $trip     = request()->trip;
-                if ($trip = Trip::where(['slug' => $trip, 'agency_id' => userAgency('id')])->first()) {
-                    foreach ($services as $index => $service) {
-                        if ($extraService = ExtraService::where([
-                            'slug'      => $service,
-                            'agency_id' => userAgency('id')
-                        ])->first()) {
-                            TripExtraService::updateOrCreate([
-                                'trip_id'          => $trip->id,
-                                'extra_service_id' => $extraService->id
-                            ], ['order' => $index]);
+
+                $trip_slug = request()->trip;
+                if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
+                    foreach($services as $index => $service){  
+                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
+                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
                         }
                     }
                 }
@@ -408,6 +409,7 @@ class TripController extends Controller
         return response()->json(['slug' => $maxSlug]);
     }
 
+
     public function getTripRooms($tripSlug): JsonResponse
     {
         $trip = Trip::query()
@@ -440,5 +442,28 @@ class TripController extends Controller
                 'status'       => $room['status'],
             ]);
         }
+
+    public function SaveDepositPayment(Request $request)
+    {
+        $request->validate([
+            'depositType' => ['required', Rule::enum(DepositType::class)],
+            'depositValue' => [
+                'required',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->depositType === 'percentage' && $value > 100) {
+                        $fail('The deposit amount must not exceed 100%.');
+                    }
+                },
+            ],
+        ]);
+
+        $agency = auth()->user()->agency;
+        $agency->update([
+            'deposit_type' => $request->depositType,
+            'deposit_value' => $request->depositValue,
+        ]);
+        return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }
 }
