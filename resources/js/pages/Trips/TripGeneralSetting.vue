@@ -1127,7 +1127,7 @@ const selectedEditorTools = getAllTools();
                                 >
                                     <transition-group
                                         tag="li"
-                                        class="mx-auto group w-full max-h-[70px] relative"
+                                        class="mx-auto group w-full h-[70px] relative"
                                         name="slide-up"
                                         :animation="200"
                                         :key="index"

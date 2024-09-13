@@ -73,6 +73,11 @@ const allMenuItems = [
                     "trip-extra-services-create",
                 ],
             },
+            {
+                label: "Global Room Setting",
+                icon: false,
+                to: { name: "trip-global-room-setting" },
+            },
         ],
     },
     {
@@ -92,7 +97,11 @@ const allMenuItems = [
                 to: { name: "currency-setting" },
             },
             {
-                label: "Blocks Dates",
+                label: "Deposit Payment",
+                icon: false,
+                to: { name: "deposit-payment" },
+             },{
+                label: "Block Dates",
                 icon: false,
                 to: { name: "block-dates" },
             },

@@ -149,16 +149,17 @@
                     </ul>
                 </div>
                 <div class="border-t border-base-30 my-6"></div>
-                <div class="flex items-center justify-between gap-4">
-                    <span class="inline-flex items-start gap-2">
-                        @if ($trip->defaultPrice !== null)
+                <div class="flex items-center flex-wrap justify-between gap-4">
+                    @if ($trip->defaultPrice !== null)
+                    <span class="inline-flex items-start gap-2 flex-wrap max-w-[210px]">
+              
                             <del class="text-tc_sm text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
-                        @endif
-                        @if ($trip->defaultPrice !== null)
+                      
                             <strong class="text-tc_4xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
-                        @endif
+                        
                     </span>
-                    <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  class="inline-block px-6 py-3.5 text-center tour-btn">
+                    @endif
+                    <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  class="whitespace-nowrap inline-block px-6 py-3.5 text-center tour-btn">
                         View Details
                     </x-button>
                 </div>

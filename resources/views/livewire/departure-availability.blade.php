@@ -53,7 +53,7 @@
                             class=" booking-item "
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
                             x-init="calculateDiffInDays(startDate)"
-                            x-show="diffInDays > cutOfTime"
+                            x-show="diffInDays >= cutOfTime"
                         >
                             <div
                                 class="transition  transform  shadow-4  px-6 pt-10 pb-6 rounded-2xl"

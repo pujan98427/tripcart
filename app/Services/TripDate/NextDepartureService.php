@@ -5,7 +5,7 @@ namespace App\Services\TripDate;
 
 use App\Models\Agency;
 use App\Models\TripDate;
-use Carbon\Carbon;
+use App\Services\BlockDateService;
 use Illuminate\Support\Collection;
 
 
@@ -109,7 +109,8 @@ class NextDepartureService extends NextDepartureRepeatDateService
             }
         });
 
-        
+        $blockDateService = new BlockDateService();
+        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
         $sortedDates = $expandedDates->sortBy(function ($date) { return $date['date']; });
         return $sortedDates->take(static::$limit)->toArray();
     }

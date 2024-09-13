@@ -17,13 +17,21 @@ import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripPriceCategory } from "@/services/trip";
-import { useEventBus } from '@/eventBus';
+import {
+    checkTripExists,
+    getCurrency,
+    getTripPriceCategory,
+} from "@/services/trip";
+import { useEventBus } from "@/eventBus";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import RadioToggle from "@/components/RadioToggle.vue";
+import { useAccountStore } from "@/store/account.store";
+import { getDepositAmount } from "@/services/trip";
+
 const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
-const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
+const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -65,6 +73,7 @@ interface PriceErrorInterface {
         max?: Array<string>;
         amount?: Array<string>;
     }>;
+    deposit_value?: Array<string>;
 }
 
 const priceError = ref<PriceErrorInterface>({});
@@ -72,9 +81,12 @@ const priceError = ref<PriceErrorInterface>({});
 const {
     pricing,
     dates,
+    depositType,
+    depositValue,
 }: {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
+const globalDepositValue = ref("");
 
 const getCurrencies = async () => {
     try {
@@ -94,7 +106,7 @@ const getCurrencies = async () => {
     }
 };
 const checkIfTripExists = async (slug = "") => {
-    try{
+    try {
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
@@ -104,7 +116,7 @@ const checkIfTripExists = async (slug = "") => {
                 },
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -174,58 +186,83 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-onMounted(() => {
+const fetchDepositAmount = async () => {
+    try {
+        const response = await getDepositAmount(generalTrip.value.slug);
+        depositType.value = response.data.data.deposit_type;
+        depositValue.value = response.data.data.deposit_value;
+        globalDepositValue.value = response.data.data.global_deposit_value;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+const store = useAccountStore();
+onMounted(async () => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripPriceSetting'){
-            savePricing({...data,is_toster:true});
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripPriceSetting") {
+            savePricing({ ...data, is_toster: true });
         }
-      });
+    });
+
+    await fetchDepositAmount();
 });
+
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        savePricing({is_toster:false});
+        savePricing({ is_toster: false });
     }
 });
+
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function savePricing(payload:any): void {
-    if(apiResource.hitStatus('tour-price-update')){        
+function savePricing(payload: any): void {
+    if (apiResource.hitStatus("tour-price-update")) {
         return;
     }
-    apiResource.keepHit('tour-price-update',{timeout:0,state:true})
+    apiResource.keepHit("tour-price-update", { timeout: 0, state: true });
 
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
-    if(typeof payload=='object'){
+    if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
-        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        is_published = objectKeys.includes("is_published")
+            ? payload.is_published
+            : is_published;
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
-
-    priceError.value = [];
 
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
-            apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
-            if(!is_updated){
+            apiResource.keepHit("tour-price-update", {
+                timeout: 1000,
+                state: false,
+            });
+            if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }
-            if (showToast) {                
+            if (showToast) {
                 // toast.success(response.data.message);
-                emitEvent('tripSavedEventHandler');
+                emitEvent("tripSavedEventHandler");
             }
+            priceError.value = [] as PriceErrorInterface;
         })
         .catch((error: AxiosError) => {
-            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
-            priceError.value = error.response.data.errors;
+            apiResource.keepHit("tour-price-update", {
+                timeout: 0,
+                state: false,
+            });
+            priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
         });
 }
@@ -244,12 +281,6 @@ function updateDiscounts(
     const currentMaxValue = Number(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
-
-    // if (currentMaxValue <= 0) {
-    //    pricing.value[pricingIndex].discounts.length = discountIndex
-    //        ? discountIndex
-    //        : 1;
-    // }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -305,15 +336,19 @@ function validateGroupDiscount(
     pricingIndex: number | string,
     discountIndex: string | number,
 ): void {
-    const priceElement= {...pricing.value[pricingIndex]};
+    const priceElement = { ...pricing.value[pricingIndex] };
     const discountElement = priceElement.discounts[discountIndex];
     const sellingPrice = parseFloat(priceElement.sellingPrice);
-    if((discountElement.max=='' || discountElement.max==null) && (discountElement.amount=='' || discountElement.amount==null)){
+    if (
+        (discountElement.max == "" || discountElement.max == null) &&
+        (discountElement.amount == "" || discountElement.amount == null)
+    ) {
         pricing.value[pricingIndex].discounts.splice(discountIndex, 1);
         return;
     }
-    if(parseFloat(discountElement.amount)>sellingPrice){
-        pricing.value[pricingIndex].discounts[discountIndex].amount = sellingPrice;
+    if (parseFloat(discountElement.amount) > sellingPrice) {
+        pricing.value[pricingIndex].discounts[discountIndex].amount =
+            sellingPrice;
     }
 }
 
@@ -474,10 +509,7 @@ function errorMessage(
                                         />
                                         <ValidationError
                                             :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'minPax',
-                                                )
+                                                errorMessage(index, 'minPax')
                                             "
                                         />
                                     </div>
@@ -515,7 +547,9 @@ function errorMessage(
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
-                                        <label class="text-sm font-semibold text-base-100" >
+                                        <label
+                                            class="text-sm font-semibold text-base-100"
+                                        >
                                             {{ t("group_discount") }}</label
                                         >
                                         <span
@@ -637,9 +671,63 @@ function errorMessage(
                 </div>
             </template>
         </div>
-        <div class="border-b border-base-20 mt-6"></div>
-        <!-- <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
-            {{ t("save") }}
-        </Button> -->
+
+        <!-- // Deposit Payment -->
+        <div class="border-b border-base-30 mt-6 my-4"></div>
+        <h2>Deposit Amount</h2>
+        <div class="space-y-6 mt-4">
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label
+                        for="currency"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Select Deposit Type
+                    </label>
+                </div>
+                <div class="w-full space-x-4">
+                    <RadioToggle
+                        v-model="depositType"
+                        name="customForm"
+                        label="Percentage"
+                        value="percentage"
+                        @change.prevent="depositValue = ''"
+                    ></RadioToggle>
+                    <RadioToggle
+                        v-model="depositType"
+                        name="customForm"
+                        label="Fixed Amount"
+                        value="fixed_amount"
+                        @change.prevent="depositValue = ''"
+                    ></RadioToggle>
+                </div>
+            </div>
+
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label
+                        for="currency"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Deposit
+                        <span
+                            v-text="
+                                depositType === 'percentage'
+                                    ? 'Percentage'
+                                    : 'Fixed Amount'
+                            "
+                        ></span>
+                    </label>
+                </div>
+                <div class="w-full">
+                    <Input
+                        v-model="depositValue"
+                        :placeholder="globalDepositValue"
+                    />
+                    <ValidationError :errors="priceError.deposit_value" />
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-base-20 mt-6 mb-8"></div>
     </div>
 </template>

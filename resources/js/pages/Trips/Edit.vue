@@ -4,7 +4,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, onBeforeMount, onMounted, onUnmounted,  ref } from "vue";
+import { computed, onBeforeMount, onMounted, onUnmounted, ref } from "vue";
 import { onBeforeRouteLeave, useRouter, useRoute } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";
 import TripFaqSetting from "./TripFaqSetting.vue";
@@ -14,12 +14,13 @@ import TripInfoSetting from "./TripInfoSetting.vue";
 import TripItinerarySetting from "./TripItinerarySetting.vue";
 import TripMapSetting from "./TripMapSetting.vue";
 import TripOthersSetting from "./TripOthersSetting.vue";
+import TripRoomSetting from "./TripRoomSetting.vue";
 import TripPriceSetting from "./TripPriceSetting.vue";
 import ExtraServices from "./TripExtraServiceSetting.vue";
 import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
@@ -56,6 +57,8 @@ const customizeField = computed(() => {
             return TripFaqSetting;
         case "TripOthersSetting":
             return TripOthersSetting;
+        case "TripRoomSetting":
+            return TripRoomSetting;
         default:
             return TripGeneralSetting;
     }
@@ -94,7 +97,7 @@ function showNextComponent(menu: string) {
 }
 
 onBeforeRouteLeave((to, from, next) => {
-    offEvent('tripSavedEventHandler');
+    offEvent("tripSavedEventHandler");
     offEvent("removeSeoSelectedImage");
 
     if (to.name === "402") {
@@ -117,7 +120,7 @@ onBeforeMount(() => {
 
 onMounted(() => {
     fetchSeo();
-    onEvent('tripSavedEventHandler', (data) => {
+    onEvent("tripSavedEventHandler", (data) => {
         showTripUrl.value = true;
         setTimeout(() => {
             showTripUrl.value = false;
@@ -156,7 +159,11 @@ const removeSeoSelectedImage = (socialType) => {
             :currentComponent="customizeField"
         >
         </the-section-header>
-        <select-file ref="seoImage" title="Seo Image" @file-selected="updateSelectedImages"/>
+        <select-file
+            ref="seoImage"
+            title="Seo Image"
+            @file-selected="updateSelectedImages"
+        />
         <main class="">
             <div
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
@@ -194,9 +201,7 @@ const removeSeoSelectedImage = (socialType) => {
                             :url="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                         >
-                            <template #linkContent>
-                                View Tour
-                            </template>
+                            <template #linkContent> View Tour </template>
                         </PreviewLink>
                     </p>
                 </div>

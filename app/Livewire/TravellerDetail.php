@@ -12,7 +12,7 @@ class TravellerDetail extends Component
     public $show_category = false;
     public $group_travellers = [];
     public $errors;
-    public $oldData=[];
+    public $oldData = [];
     public $currentyear;
 
     public array $travellers = [];

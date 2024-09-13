@@ -6,6 +6,7 @@ use App\Http\Requests\ExtraServiceItemRequest;
 use App\Http\Resources\ExtraServiceResource;
 use App\Models\ExtraService;
 use App\Models\ExtraServiceItem;
+use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -174,18 +175,25 @@ class ExtraServiceController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getExtraServicesWithItems(string $slug): JsonResponse
+    public function getExtraServicesWithItems($trip_slug): JsonResponse
     {
-        $extraServiceSlugs = explode(',', $slug);
-
         $extraServices = ExtraService::with('extra_service_items')
-            ->where('agency_id', userAgency('id'))
-            ->whereIn('slug', $extraServiceSlugs)
-            // ->leftJoin('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
-            // ->orderBy('trip_extra_services.order')
-            // ->select('extra_services.*')
-            ->get();
-
+                ->where('agency_id', userAgency('id'))
+                ->whereIn('slug', request('services'))
+                ->get();
+        $trip = Trip::with('tripExtraServices')
+            ->whereHas('tripExtraServices')
+            ->where([
+                'slug' => $trip_slug,
+                'agency_id' => userAgency('id'),
+            ])->first();
+        if ($trip) {
+            $tripExtraServicesMap = $trip->tripExtraServices
+                ->pluck('order', 'extra_service_id');
+            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+                return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
+            })->values(); 
+        }
         return ApiResponse::success(['extraServices' => $extraServices]);
     }
 
