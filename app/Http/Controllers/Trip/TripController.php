@@ -398,7 +398,6 @@ class TripController extends Controller
             'depositValue' => [
                 'required',
                 'numeric',
-                'min:0',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->depositType === 'percentage' && $value > 100) {
                         $fail('The deposit amount must not exceed 100%.');
