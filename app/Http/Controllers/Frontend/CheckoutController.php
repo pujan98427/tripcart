@@ -114,6 +114,7 @@ class CheckoutController extends Controller
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
+        $bookingFee = $agency->bookingfee?:null;
 
         $tripRooms = TripRoomSetting::query()
             ->with("globalRoomSetting")
@@ -121,7 +122,7 @@ class CheckoutController extends Controller
             ->where('trip_room_settings.status', 1)
             ->get();
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms','bookingFee'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -206,7 +207,7 @@ class CheckoutController extends Controller
             ->setRoomAccounting($request->trip_rooms, $trip->id);
 
 
-        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+        if (!BookingService::verifyDetails($request->amount, $request->discount, $request->booking_fee)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -215,7 +216,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
+        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type, $request->booking_fee);
         BookingService::bookingCount($trip,$date,$request);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));

@@ -319,8 +319,12 @@
                 <strong class=" w-2/4 text-right">- US$200</strong>
             </div>
             <div class="flex   bg-primary-10 rounded-lg p-4">
+                <strong class="w-2/4 ">Booking Fee</strong>
+                <strong class="w-2/4 text-right">US$10</strong>
+            </div>
+            <div class="flex   bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
-                <strong class="w-2/4 text-right">US$1400</strong>
+                <strong class="w-2/4 text-right">US$1410</strong>
             </div>
             <div class="flex    px-4">
                 <strong class="w-2/4 ">Deposit Today:</strong>
@@ -328,7 +332,6 @@
             </div>
         </div>
         <hr class="mt-6 mb-8">
-
         <strong class="text-tc_lg text-center block mb-6">Booking Details:</strong>
         <div class="space-y-4">
             <div class="flex  ">
@@ -374,7 +377,6 @@
             </div>
         </div>
         <hr class="mt-6 mb-8">
-
         <strong class="text-tc_lg  leading-[1.5]">
             Trip To EBC
         </strong>
@@ -382,7 +384,6 @@
             <div class="w-2/4 ">
                 <span class="[rgb(var(--base-color-80))] ">Starts on:</span>
                 <strong class="mt-2  block">25th April 2024</strong>
-                
             </div>
             <div class="text-right">
                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -394,7 +395,6 @@
                 <strong class=" mt-2 block">30th April 2024</strong>
             </div>
         </div>
-
         <div class=" ">
             <hr class=" my-8 "></hr>
             <p><strong class="text-tc_xl">
@@ -442,18 +442,11 @@
                         <a href="" class="inline-block"><img src="/images/pinterest.svg" alt=""></a>
                     </div>
             </div>
-            
-
         </div>
-
         <p class="text-center mt-6">Thanks,
-            
         </p>
         <p class="text-center mt-2">
             {{ config('app.name') }}
         </p>
-        
-        
     </div>
-
 </div>

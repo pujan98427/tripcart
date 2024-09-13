@@ -514,7 +514,7 @@ class BlockSeeder extends Seeder
                             "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
-                            "value" => null,
+                            "value" => "/tours/ ",
                             "classes"=>'border-b my-4',
                         ],
                     ]
@@ -761,7 +761,7 @@ class BlockSeeder extends Seeder
                             "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
-                            "value" => null,
+                            "value" => "/destinations/ ",
                             "classes"=>'border-b my-4',
                         ],
                     ]
@@ -842,7 +842,7 @@ class BlockSeeder extends Seeder
                             "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
-                            "value" => null,
+                            "value" => "/activities/ ",
                             "classes"=>'border-b my-4',
                         ],
                     ]
@@ -1011,7 +1011,7 @@ class BlockSeeder extends Seeder
                             "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
-                            "value" => null,
+                            "value" => "/blogs/ ",
                             "classes"=>'border-b my-4',
                         ],
                     ]

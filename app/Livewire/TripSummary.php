@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\BookingFee;
 use App\Models\GlobalRoomSetting;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -37,6 +38,7 @@ class TripSummary extends Component
     public array $initialServicesForReference = [];
 
     public int $travellerSubtotal = 0;
+    public int $bookingFeePrice = 0;
 
     public int $travellerDiscount = 0;
     public $extraServices = [];
@@ -46,11 +48,11 @@ class TripSummary extends Component
     public int $extraServiceSubtotal = 0;
     public $currency = '';
     public $oldData = [];
-
+    public $bookingFee = [];
     public $partialPayment = false;
     public $depositAmount = 0;
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData,$bookingFee): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -64,6 +66,7 @@ class TripSummary extends Component
             $formattedStartDate);
         $this->maxPax          = $this->dateWithPrice->total_pax ? $this->dateWithPrice->total_pax - $bookingsCount : null;
         $this->currency        = $currency;
+        $this->bookingFee = $bookingFee;
         $this->generateInitialPrice();
         if ($oldData && $oldData['category']) {
             foreach ($oldData['category'] as $category) {
@@ -190,6 +193,21 @@ class TripSummary extends Component
     public function travellerSubTotalPrice(): int
     {
         return $this->travellerSubtotal - $this->travellerDiscount;
+    }
+
+    #[Computed]
+    public function travellerBookingFee(): int
+    {
+        if (! $this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
+            return 0;
+        }
+        return ( $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal) * $this->bookingFee->booking_fee_percentage / 100;
+    }
+
+    #[Computed]
+    public function travellerTotalGrandPrice(): int
+    {
+        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee;
     }
 
     public function generateInitialPrice(): void

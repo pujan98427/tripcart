@@ -138,16 +138,37 @@
                 </span>
                 <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
+            @if ($bookingFee && $bookingFee->show_booking_fee)
+                <div class="flex justify-between gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <span class="text-tc_sm">
+                            {{ $bookingFee->booking_fee_label }}
+                        </span>
+                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip!== null)
+                            <div class="group relative">
+                                <x-svgs.TooltipSvg />
+                                <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>
+                            </div>
+                        @endif
+                    </div>
+                    <span class="font-semibold text-tc_sm">
+                        {{ $currency }}{{ $this->travellerBookingFee }}
+                    </span>
+                    <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}" form="checkout-form" />
+                </div>
+            @else
+                <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
+            @endif
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="flex r justify-between gap-4 ">
             <label class="font-semibold" for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-tc_lg">
-                {{ $currency }}{{ $this->travellerTotalPrice }}
+            <span class=" font-semibold text-tc_sm">
+                {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
-            <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}" form="checkout-form" />
         </div>
 
         @if ($partialPayment)

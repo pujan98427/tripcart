@@ -13,6 +13,7 @@ import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Settings from "./Settings.vue";
+import BookingFee from "./BookingFee.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import {
     getPaymentGateways,
@@ -107,6 +108,7 @@ const sendRequestPayment = async (): void => {
 const navigation = ref([
     { label: "Payment Gateways", key: "payment-gateways" },
     { label: "Settings", key: "settings" },
+    { label: "Booking Fee", key: "booking-fee" },
 ]);
 
 const requestPaymentGateway = ref(false);
@@ -310,6 +312,9 @@ function selectThisImage(image, socialType = null) {
                     </div>
                     <div v-if="currentIntegration.key == 'settings'">
                         <Settings />
+                    </div>
+                    <div v-if="currentIntegration.key == 'booking-fee'">
+                        <BookingFee />
                     </div>
                 </div>
             </section>
