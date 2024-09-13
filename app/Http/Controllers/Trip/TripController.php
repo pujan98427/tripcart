@@ -250,7 +250,7 @@ class TripController extends Controller
                 $services = request()->services;
                 if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
-                    foreach($services as $index => $service){  
+                    foreach($services as $index => $service){
                         if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
                             TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
                         }
@@ -293,7 +293,7 @@ class TripController extends Controller
 
                 $trip_slug = request()->trip;
                 if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
-                    foreach($services as $index => $service){  
+                    foreach($services as $index => $service){
                         if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
                             TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
                         }
@@ -442,6 +442,7 @@ class TripController extends Controller
                 'status'       => $room['status'],
             ]);
         }
+    }
 
     public function SaveDepositPayment(Request $request)
     {
