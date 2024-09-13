@@ -126,12 +126,15 @@
             </span>
             <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
-        {{--        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div> --}}
-        {{--        <div class="flex r justify-between gap-4 "> --}}
-        {{--            <label class="font-semibold   " for=""> --}}
-        {{--                Deposit Today: --}}
-        {{--            </label> --}}
-        {{--            <span class=" font-semibold ">{{$currency}} 1,200</span> --}}
-        {{--        </div> --}}
+
+        @if ($partialPayment)
+            <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
+            <div class="flex r justify-between gap-4 ">
+                <label class="font-semibold" for="">
+                    Deposit Today:
+                </label>
+                <span class="font-semibold">{{ $currency }}{{ $depositAmount }}</span>
+            </div>
+        @endif
     </div>
 </div>

@@ -8,7 +8,7 @@
 
             <span class="inline-flex gap-2 items-center">
                 <label class="relative flex items-center rounded-full cursor-pointer">
-                    <input type="radio" name="deposit_type" checked
+                    <input type="radio" name="deposit_type" checked wire:click='changePaymentOption("full")'
                         class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                     <span
                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -20,16 +20,22 @@
 
             <span class="inline-flex gap-2 items-center">
                 <label class="relative flex items-center rounded-full cursor-pointer">
-                    <input value="1" type="radio" name="deposit_type"
+                    <input value="1" type="radio" name="deposit_type" wire:click='changePaymentOption("partial")'
                         class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                     <span
                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                 </label>
                 <label class="text-[rgb(var(--base-color-100))] cursor-pointer">
                     Pay Deposit
+                    @if ($depositType === 'percentage')
+                        ({{ $depositValue }}%)
+                    @else
+                        ({{ $currency }}{{ $depositValue }})
+                    @endif
                 </label>
             </span>
 
         </div>
     </div>
 </div>
+<script></script>

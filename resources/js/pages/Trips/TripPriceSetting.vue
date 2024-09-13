@@ -701,8 +701,8 @@ function errorMessage(
                     <RadioToggle
                         v-model="depositType"
                         name="customForm"
-                        label="Percent"
-                        value="percent"
+                        label="Percentage"
+                        value="percentage"
                     ></RadioToggle>
                     <RadioToggle
                         v-model="depositType"
@@ -724,8 +724,8 @@ function errorMessage(
                         Deposit
                         <span
                             v-text="
-                                depositType === 'percent'
-                                    ? 'Percent'
+                                depositType === 'percentage'
+                                    ? 'Percentage'
                                     : 'Fixed Amount'
                             "
                         ></span>

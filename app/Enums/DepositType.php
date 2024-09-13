@@ -4,6 +4,6 @@ namespace App\Enums;
 
 enum DepositType: string
 {
-    case PERCENT = 'percent';
+    case PERCENTAGE = 'percentage';
     case FIXED_AMOUNT = 'fixed_amount';
 }

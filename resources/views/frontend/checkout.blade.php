@@ -104,7 +104,7 @@
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
 
-                                <livewire:deposit-amount />
+                                <livewire:deposit-amount :trip="$trip" :currency="$currency"/>
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">

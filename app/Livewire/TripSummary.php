@@ -43,6 +43,9 @@ class TripSummary extends Component
     public $currency = '';
     public $oldData = [];
 
+    public $partialPayment = false;
+    public $depositAmount = 0;
+
     public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
     {
         $this->trip = $trip;
@@ -89,6 +92,7 @@ class TripSummary extends Component
 
             $this->generateSubtotalAndDiscount();
 
+            // $this->dispatch('update-total-payment', 'partial', $this->depositAmount);
             return;
         }
 
@@ -233,5 +237,20 @@ class TripSummary extends Component
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
     {
         return view('livewire.trip-summary');
+    }
+
+    #[On('update-total-payment')]
+    public function updateTotalPayment($type, $depositAmount)
+    {
+        $this->depositAmount = $depositAmount;
+        $this->type = $type;
+        // dd($depositAmount * $this->totalTraveller);
+        if ($type == 'partial') {
+            $this->partialPayment = true;
+            $this->depositAmount = $depositAmount * $this->totalTraveller;
+        } else {
+            $this->partialPayment = false;
+            $this->depositAmount = 0;
+        }
     }
 }
