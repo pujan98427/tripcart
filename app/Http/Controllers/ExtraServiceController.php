@@ -177,7 +177,10 @@ class ExtraServiceController extends Controller
 
     public function getExtraServicesWithItems($trip_slug): JsonResponse
     {
-        $extraServices = [];
+        $extraServices = ExtraService::with('extra_service_items')
+                ->where('agency_id', userAgency('id'))
+                ->whereIn('slug', request('services'))
+                ->get();
         $trip = Trip::with('tripExtraServices')
             ->whereHas('tripExtraServices')
             ->where([
@@ -187,10 +190,6 @@ class ExtraServiceController extends Controller
         if ($trip) {
             $tripExtraServicesMap = $trip->tripExtraServices
                 ->pluck('order', 'extra_service_id');
-            $extraServices = ExtraService::with('extra_service_items')
-                ->where('agency_id', userAgency('id'))
-                ->whereIn('slug', request('services'))
-                ->get();
             $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
                 return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
             })->values(); 
