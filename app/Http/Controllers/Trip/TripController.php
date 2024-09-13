@@ -272,20 +272,20 @@ class TripController extends Controller
 
     public function arrangeTripExtraService()
     {
-        try{
-            if(request()->has('services')){
+        try {
+            if (request()->has('services')) {
                 $services = request()->services;
                 $trip = request()->trip;
-                if($trip = Trip::where(['slug'=>$trip, 'agency_id'=> userAgency('id')])->first()){
-                    foreach($services as $index => $service){  
-                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
-                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
+                if ($trip = Trip::where(['slug' => $trip, 'agency_id' => userAgency('id')])->first()) {
+                    foreach ($services as $index => $service) {
+                        if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
+                            TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
                         }
                     }
                 }
                 return ApiResponse::success([], 'Services arranged successfully');
             }
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -393,7 +393,16 @@ class TripController extends Controller
     {
         $request->validate([
             'depositType' => ['required', Rule::enum(DepositType::class)],
-            'depositValue' => 'required|numeric|min:0',
+            'depositValue' => [
+                'required',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->depositType === 'percentage' && $value > 100) {
+                        $fail('The deposit amount must not exceed 100%.');
+                    }
+                },
+            ],
         ]);
 
         $agency = auth()->user()->agency;

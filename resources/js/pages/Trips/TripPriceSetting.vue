@@ -73,6 +73,7 @@ interface PriceErrorInterface {
         max?: Array<string>;
         amount?: Array<string>;
     }>;
+    deposit_value?: Array<string>;
 }
 
 const priceError = ref<PriceErrorInterface>({});
@@ -85,6 +86,7 @@ const {
 }: {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
+const globalDepositValue = ref("");
 
 const getCurrencies = async () => {
     try {
@@ -189,6 +191,7 @@ const fetchDepositAmount = async () => {
         const response = await getDepositAmount(generalTrip.value.slug);
         depositType.value = response.data.data.deposit_type;
         depositValue.value = response.data.data.deposit_value;
+        globalDepositValue.value = response.data.data.global_deposit_value;
     } catch (error) {
         console.log(error);
     }
@@ -205,14 +208,6 @@ onMounted(async () => {
     });
 
     await fetchDepositAmount();
-    // await store.dispatchGetAgencyProfile();
-    // if (
-    //     store.companyProfile.deposit_type &&
-    //     store.companyProfile.deposit_value
-    // ) {
-    //     depositType.value = store.companyProfile.deposit_type;
-    //     depositValue.value = store.companyProfile.deposit_value;
-    // }
 });
 
 onUnmounted(() => {
@@ -246,8 +241,6 @@ function savePricing(payload: any): void {
             : is_updated;
     }
 
-    const priceError = ref([]);
-
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
@@ -262,6 +255,7 @@ function savePricing(payload: any): void {
                 // toast.success(response.data.message);
                 emitEvent("tripSavedEventHandler");
             }
+            priceError.value = [] as PriceErrorInterface;
         })
         .catch((error: AxiosError) => {
             apiResource.keepHit("tour-price-update", {
@@ -287,12 +281,6 @@ function updateDiscounts(
     const currentMaxValue = Number(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
-
-    // if (currentMaxValue <= 0) {
-    //    pricing.value[pricingIndex].discounts.length = discountIndex
-    //        ? discountIndex
-    //        : 1;
-    // }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -684,9 +672,9 @@ function errorMessage(
             </template>
         </div>
 
-        <div class="border-b border-base-30 mt-6"></div>
-
         <!-- // Deposit Payment -->
+        <div class="border-b border-base-30 mt-6 my-4"></div>
+        <h2>Deposit Amount</h2>
         <div class="space-y-6 mt-4">
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
@@ -703,15 +691,15 @@ function errorMessage(
                         name="customForm"
                         label="Percentage"
                         value="percentage"
+                        @change.prevent="depositValue = ''"
                     ></RadioToggle>
                     <RadioToggle
                         v-model="depositType"
                         name="customForm"
                         label="Fixed Amount"
                         value="fixed_amount"
+                        @change.prevent="depositValue = ''"
                     ></RadioToggle>
-
-                    <!-- <ValidationError :errors="validationErrors.depositType" /> -->
                 </div>
             </div>
 
@@ -732,8 +720,11 @@ function errorMessage(
                     </label>
                 </div>
                 <div class="w-full">
-                    <Input v-model="depositValue" />
-                    <!-- <ValidationError :errors="validationErrors.depositValue" /> -->
+                    <Input
+                        v-model="depositValue"
+                        :placeholder="globalDepositValue"
+                    />
+                    <ValidationError :errors="priceError.deposit_value" />
                 </div>
             </div>
         </div>

@@ -129,16 +129,24 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $agency = userAgency();
 
         $depositType = $trip->deposit_type;
         $depositValue = $trip->deposit_value;
 
-        if (blank($depositType) || blank($depositValue)) {
-            $agency = userAgency();
+        $globalDepositType = $agency->deposit_type;
+        $globalDepositValue = $agency->deposit_value;
+
+        // If the trip deposit value is empty, then use the agency deposit value
+        if (blank($depositValue)) {
             $depositType = $agency->deposit_type;
-            $depositValue = $agency->deposit_value;
         }
 
-        return ApiResponse::success(['deposit_type' => $depositType, 'deposit_value' => $depositValue]);
+        return ApiResponse::success([
+            'deposit_type' => $depositType,
+            'deposit_value' => $depositValue,
+            'global_deposit_type' => $globalDepositType,
+            'global_deposit_value' => $globalDepositValue
+        ]);
     }
 }
