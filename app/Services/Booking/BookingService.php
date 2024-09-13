@@ -26,7 +26,6 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
-        dd($generatedSubtotal, $generatedDiscount , $total, $discount);
         if ((int)$discount !== $generatedDiscount) {
             return false;
         }
