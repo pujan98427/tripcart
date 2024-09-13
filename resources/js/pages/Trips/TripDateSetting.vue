@@ -20,15 +20,31 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate, getBlockDates, storeBlockDates, deleteBlockDates } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import DeleteModal from "@/components/DeleteModal.vue";
+import ArticleLoader from "@/components/ArticleLoader.vue";
+
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
+const isDataLoading = ref(false);
+const showDeleteModal = ref(false);
+const currentIndex = ref(null);
+const deleteId = ref(null);
+const blockDates=ref([
+    {
+        start_date: null,
+        end_date: null,
+        trip_slug: null,
+        identifier: null,
+        repeat_every_year: false,
+    },
+]);
 
 const bufferTime = ref([
     // {
@@ -311,6 +327,7 @@ onMounted(() => {
     if (location.name === "trips-edit") {
         fetchDates();
         fetchPriceCategory();
+        fetchBlockDates();
     }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
@@ -318,6 +335,7 @@ onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
+            saveBlockDates();
         }
       });
 });
@@ -325,6 +343,7 @@ onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
+        saveBlockDates();
     }
 });
 async function fetchPriceCategory() {
@@ -522,6 +541,95 @@ function priceChange(
     dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged = true;
     return;
 }
+
+/**
+ * Block Date Related Methods
+ */
+function createBlockDate(date: string): void {
+    const start = __formatLocalDate(date[0]);
+    const end = __formatLocalDate(date[1] ?? date[0]);
+    blockDates.value.push({
+        start_date: start,
+        end_date: end,
+        trip_slug: generalTrip.value.slug,
+        identifier: null,
+        repeat_every_year: false,
+    });
+    
+}
+
+/**
+ * Remove block date
+ */
+ function removeBlockDateFromList(index: string | number) {
+    showDeleteModal.value = true;
+    currentIndex.value = index;
+    deleteId.value = blockDates.value[index].identifier;
+}
+
+
+/**
+ * Fetch block dates
+ */
+ async function fetchBlockDates() {
+    isDataLoading.value = true;
+    try {
+        const response = await getBlockDates(generalTrip.value.slug);
+        if (response) {
+            blockDates.value = response.data.data;
+        }
+    } catch (e) {
+        toast.error("Error fetching block dates");
+    } finally{
+        isDataLoading.value = false;
+    }
+}
+
+/**
+ * Store block dates
+ */
+
+async function saveBlockDates() {
+    try {
+        const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
+        if (response) {
+            toast.success("Block dates saved successfully");
+            blockDates.value = response.data.data.blockDates;
+        }
+    } catch (e) {
+        toast.error("Error saving block dates");
+    }
+}
+
+/**
+ * Confirm delete
+ */
+async function confirmDelete() {
+    isDataLoading.value = true;
+    // Delete the unsaved block date as the identifier is null
+    if(!deleteId.value){
+        blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
+        deleteId.value = null;
+        showDeleteModal.value = false;
+        isDataLoading.value = false;
+        toast.success("Block date deleted successfully");
+        return;
+    }
+    try {
+        const response = await deleteBlockDates(deleteId.value);
+        if (response) {            
+            toast.success("Block date deleted successfully");
+            blockDates.value = blockDates.value.filter((date) => date.identifier !== deleteId.value);
+        }
+    } catch (e) {
+        toast.error("Error deleting block date");
+    }finally{
+        showDeleteModal.value = false;
+        deleteId.value = null;
+        isDataLoading.value = false;
+    }
+}
+
 </script>
 
 <template>
@@ -946,8 +1054,9 @@ function priceChange(
                                                 </span>
                                             </label>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateWeekly-${index}`"
+                                            <div
+                                            @click="date.repeatIn = 'weekly'
+                                                        "
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -959,9 +1068,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
+                                                        
                                                     />
                                                     <label
                                                         :for="`dateWeekly-${index}`"
@@ -1006,6 +1113,7 @@ function priceChange(
                                                                     v-model="
                                                                         date.repeatSpecific
                                                                     "
+                                                                    @click.stop
                                                                 />
                                                                 <label
                                                                     :for="
@@ -1025,88 +1133,91 @@ function priceChange(
                                                         </div>
                                                     </div>
                                                 </template>
-                                            </label>
+                                            </div>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateMonthly-${index}`"
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
-                                            >
-                                                <span
-                                                    class="inline-flex items-center gap-3"
-                                                >
-                                                    <input
-                                                        type="radio"
-                                                        v-model="date.repeatIn"
-                                                        value="monthly"
-                                                        :id="`dateMonthly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
-                                                    />
-                                                    <label
-                                                        :for="`dateMonthly-${index}`"
-                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100"
-                                                    >
-                                                        Monthly
-                                                    </label>
-                                                </span>
-                                                <template
-                                                    v-if="
-                                                        date.repeatIn ===
-                                                        'monthly'
-                                                    "
-                                                >
-                                                    <div
-                                                        class="border border-primary-60 mt-4 mb-6"
-                                                    ></div>
-                                                    <span
-                                                        class="text-primary-100 text-sm font-medium"
-                                                        >Select Months:</span
-                                                    >
-                                                    <div
-                                                        class="flex flex-wrap items-center gap-8 mt-4"
-                                                    >
-                                                        <div
-                                                            class="inline-flex items-center"
-                                                            v-for="month in months"
-                                                            :key="month.value"
-                                                        >
-                                                            <span
-                                                                class="inline-flex items-center"
-                                                            >
-                                                                <input
-                                                                    class="hidden simple-checkbox1"
-                                                                    type="checkbox"
-                                                                    :id="
-                                                                        month.value
-                                                                    "
-                                                                    :value="
-                                                                        month.value
-                                                                    "
-                                                                    v-model="
-                                                                        date.repeatSpecific
-                                                                    "
-                                                                />
-                                                                <label
-                                                                    :for="
-                                                                        month.value
-                                                                    "
-                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                                ></label>
-                                                            </span>
-                                                            <label
-                                                                :for="
-                                                                    month.value
-                                                                "
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
-                                                            >
-                                                                {{ month.name }}
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </template>
-                                            </label>
+                                           
+                                                 <div
+                                                     @click="date.repeatIn = 'monthly'"
+                                                     class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                   
+                                                 >
+                                                     <span
+                                                         class="inline-flex items-center gap-3"
+                                                     >
+                                                         <input
+                                                             type="radio"
+                                                             v-model="date.repeatIn"
+                                                             value="monthly"
+                                                             :id="`dateMonthly-${index}`"
+                                                             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                         
+                                                         />
+                                                         <label
+                                                             :for="`dateMonthly-${index}`"
+                                                             class="inline-block cursor-pointer text-sm font-medium text-base-100"
+                                                         >
+                                                             Monthly
+                                                         </label>
+                                                     </span>
+                                                     <template
+                                                         v-if="
+                                                             date.repeatIn ===
+                                                             'monthly'
+                                                         "
+                                                     >
+                                                         <div
+                                                             class="border border-primary-60 mt-4 mb-6"
+                                                         ></div>
+                                                         <span
+                                                             class="text-primary-100 text-sm font-medium"
+                                                             >Select Months:</span
+                                                         >
+                                                         <div
+                                                             class="flex flex-wrap items-center gap-8 mt-4"
+                                                         >
+                                                             <div
+                                                                 class="inline-flex items-center"
+                                                                 v-for="month in months"
+                                                                 :key="month.value"
+                                                             >
+                                                                 <span
+                                                                     class="inline-flex items-center"
+                                                                 >
+                                                                     <input
+                                                                         class="hidden simple-checkbox"
+                                                                         type="checkbox"
+                                                                         :id="
+                                                                             month.value
+                                                                         "
+                                                                         :value="
+                                                                             month.value
+                                                                         "
+                                                                         v-model="
+                                                                             date.repeatSpecific
+                                                                         "
+                                                                         @click.stop
+                                                                     />
+                                                                     <label
+                                                                         :for="
+                                                                             month.value
+                                                                         "
+                                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                     ></label>
+                                                                 </span>
+                                                                 <label
+                                                                     :for="
+                                                                         month.value
+                                                                     "
+                                                                     class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                                 >
+                                                                     {{ month.name }}
+                                                                 </label>
+                                                             </div>
+                                                         </div>
+                                                     </template>
+                                                 </div>
+
+                                           
                                             <!-- field -->
                                             <label
                                                 :for="`dateYearly-${index}`"
@@ -1227,7 +1338,91 @@ function priceChange(
                     </div>
                 </template>
             </div>
-          
+            
+            <div class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
+            <!-- Block Dates -->
+            <div class="space-y-6 mt-6">
+                <h2>Block Dates</h2>
+
+                <form @submit.prevent="saveBlockDates">
+
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Choose Dates</label
+                            >
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <vue-date-picker
+                                :min-date="new Date()"
+                                placeholder="Select starting date..."
+                                :enable-time-picker="false"
+                                class="w-full max-w-[336px] text-sm"
+                                format="yyyy-MM-dd"
+                                range
+                                utc
+                                @update:model-value="createBlockDate"
+                            />
+                        </div>
+                    </div>
+                    <template v-if="isDataLoading">
+                        <div class="mt-8">
+                            <ArticleLoader :editor="true"/>
+                        </div>
+                    </template>
+                    <template v-else>
+                        <div class="space-y-6 mt-8">
+                            <div class="flex items-start gap-4"  v-for="(date, index) in blockDates"
+                            :key="index">
+                                <template v-if="date.start_date && date.end_date">
+                                    <div
+                                            class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
+                                        >
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-if="date.start_date !== date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else-if="date.start_date !== date.end_date"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                            </p>
+                                            <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-else-if="date.start_date === date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(", ")[0] }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }}
+                                            </p>
+                                            <div class="flex items-center gap-3">
+                                            <p class="text-base-100 text-sm inline  cursor-pointer">Repeat every year: </p>
+                                            <SwitchToggle v-model="date.repeat_every_year" />
+                                        </div>
+                                        </div>
+                                    <button
+                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        @click.prevent="removeBlockDateFromList(index)"
+                                    >
+                                        <DeleteSvg />
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </form>
+            
+            </div>
             <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"
@@ -1304,5 +1499,13 @@ function priceChange(
                 </div>
             </div>
         </the-discount-modal>
+        <DeleteModal
+                v-if="showDeleteModal"
+                @confirm-delete="confirmDelete"
+                @cancel-delete="
+                    showDeleteModal = false;
+                    deleteId = null;
+                "
+            />
     </div>
 </template>

@@ -208,9 +208,9 @@ const fetchExtraService = async () => {
     }
 };
 
-const fetchExtraServiceWithItems = async (value) => {
+const fetchExtraServiceWithItems = async (services) => {
     try {
-        const response = await getExtraServiceWithItem(value);
+        const response = await getExtraServiceWithItem(generalTrip.value.slug,services);
         extraServiceWithItems.value = response.data.data;
         if (extraServiceWithItems.value.extraServices.length > 0) {
             showData.value = true;
@@ -410,9 +410,10 @@ const createTripExtraService = (payload: any) => {
         apiResource.keepHit("tour-addons-update", { timeout: 0, state: true });
         axios
             .post(
-                `/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`,
+                `/trip-extra-service/${generalTrip.value.slug}`,
                 {
                     is_published: is_published,
+                    services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
                 },
             )
             .then((response: AxiosResponse) => {

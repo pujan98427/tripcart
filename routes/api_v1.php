@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;
+use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
@@ -130,6 +131,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
     Route::post('currency', [AgencyController::class, 'saveCurrency']);
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
+    Route::get('block-dates/{tripSlug?}', [BlockDateController::class, 'index']);
+    Route::post('block-dates', [BlockDateController::class, 'store']);
+    Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
     Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
@@ -220,7 +224,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * Trip Extra Service APIs
      */
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
-    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
+    Route::post('extra-services-with-items/{trip}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
     Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
     Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
@@ -228,7 +232,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
     Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
     Route::put('arrange/trip-extra-service', [TripController::class, 'arrangeTripExtraService']);
-    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
+    Route::post('trip-extra-service/{trip}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
