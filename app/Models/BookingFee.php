@@ -15,6 +15,7 @@ class BookingFee extends Model
         'booking_fee_label',
         'booking_fee_percentage',
         'show_booking_fee',
+        'booking_fee_tooltip',
     ];
 
     public function agency()

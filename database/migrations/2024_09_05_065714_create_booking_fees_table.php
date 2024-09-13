@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('booking_fee_label')->default('Booking Fee');
             $table->boolean('show_booking_fee')->default(0);
             $table->integer('booking_fee_percentage')->default(3);
+            $table->longText('booking_fee_tooltip')->nullable();
             $table->timestamps();
         });
     }

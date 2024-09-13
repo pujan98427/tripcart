@@ -28,6 +28,7 @@ class BookingFeeController extends Controller
             'booking_fee_label' => 'required|string|max:255',
             'booking_fee_percentage' => 'required|numeric|min:0|max:100',
             'show_booking_fee' => 'required|boolean',
+            'booking_fee_tooltip' => 'nullable|string',
         ]);
 
         $agency = auth()->user()->agency;
@@ -39,6 +40,7 @@ class BookingFeeController extends Controller
             'booking_fee_label' => $request->booking_fee_label,
             'booking_fee_percentage' => $request->booking_fee_percentage,
             'show_booking_fee' => $request->show_booking_fee,
+            'booking_fee_tooltip' => $request->booking_fee_tooltip,
         ]);
         return ApiResponse::success(
             [],

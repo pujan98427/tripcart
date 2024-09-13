@@ -45,9 +45,11 @@
         </strong>
     </div>
     @if ($showBookingFee)
-        <div class="flex   bg-primary-10 rounded-lg p-4">
-            <strong class="w-2/4">Booking Fee</strong>
-            <strong class="w-2/4 text-right">
+        <div class="flex justify-between">
+            <p class="w-2/4">
+                {{ $bookingFeeLabel }}
+            </p>
+            <strong class="text-base-90 w-2/4 text-right">
                 {{ $currency }}{{ $bookingFeeAmount }}
             </strong>
         </div>

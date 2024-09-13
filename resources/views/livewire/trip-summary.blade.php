@@ -140,9 +140,17 @@
             </div>
             @if ($bookingFee && $bookingFee->show_booking_fee)
                 <div class="flex justify-between gap-4">
-                    <label class="font-semibold" for="">
-                        {{ $bookingFee->booking_fee_label }}
-                    </label>
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <span class="text-tc_sm">
+                            {{ $bookingFee->booking_fee_label }}
+                        </span>
+                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip!== null)
+                            <div class="group relative">
+                                <x-svgs.TooltipSvg />
+                                <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>
+                            </div>
+                        @endif
+                    </div>
                     <span class="font-semibold text-tc_sm">
                         {{ $currency }}{{ $this->travellerBookingFee }}
                     </span>

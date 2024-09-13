@@ -114,7 +114,7 @@ class CheckoutController extends Controller
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
-        $bookingFee = $agency->bookingfee;
+        $bookingFee = $agency->bookingfee?:null;
 
         $tripRooms = TripRoomSetting::query()
             ->with("globalRoomSetting")

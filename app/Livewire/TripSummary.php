@@ -52,7 +52,7 @@ class TripSummary extends Component
     public $partialPayment = false;
     public $depositAmount = 0;
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData,BookingFee $bookingFee): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData,$bookingFee): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -198,7 +198,7 @@ class TripSummary extends Component
     #[Computed]
     public function travellerBookingFee(): int
     {
-        if ($this->bookingFee->show_booking_fee == false) {
+        if (! $this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
         return ( $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal) * $this->bookingFee->booking_fee_percentage / 100;

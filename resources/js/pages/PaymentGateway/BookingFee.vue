@@ -20,12 +20,14 @@ interface ValidationErrorsInterface {
     booking_fee_label: Array<string>;
     booking_fee_percentage: Array<string>;
     show_booking_fee: Array<string>;
+    booking_fee_tooltip: Array<string>;
 }
 
 const validationErrors = ref<ValidationErrorsInterface>({
     booking_fee_label: [],
     booking_fee_percentage: [],
     show_booking_fee: [],
+    booking_fee_tooltip: [],
 });
 
 onMounted(() => {
@@ -109,6 +111,22 @@ const saveBookingFeeData = async (): void => {
                     type="text"
                 />
                 <ValidationError :errors="validationErrors.booking_fee_percentage" />
+            </div>
+        </div>
+        <div class="flex flex-col tablet-md:flex-row gap-4">
+            <div class="basis-[248px] inline-flex items-center gap-1.5">
+                <label class="text-sm font-semibold text-base-100">
+                    Booking Fee Tooltip</label
+                >
+            </div>
+            <div class="flex-1">
+                <Input
+                    v-model="bookingFee.booking_fee_tooltip"
+                    class="w-full"
+                    placeholder="Card processing Fee: 3%"
+                    type="text"
+                />
+                <ValidationError :errors="validationErrors.booking_fee_tooltip" />
             </div>
         </div>
         <div class="border-t border-base-20 pt-2"></div>

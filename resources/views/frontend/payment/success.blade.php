@@ -121,14 +121,16 @@
                             </p>
                             <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $tripRoomPrice }}</strong>
                         </div>
+                        @if ($showBookingFee)
+                            <div class="flex  justify-between">
+                                <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
+                                    {{ $bookingFeeLabel }}
+                                </p>
+                                <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $bookingFeeAmount }}</strong>
+                            </div>
+                        @endif
                     </div>
                     <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
-                    @if ($showBookingFee)
-                        <div class="flex items-center   font-semibold justify-between">
-                            <p >Booking Fee</p>
-                            <p class="text-tc_lg">{{$currency}}{{ $bookingFeeAmount }}</p>
-                        </div>
-                    @endif
                     <div class="flex items-center   font-semibold justify-between">
                         <p >Total Price</p>
                         <p class="text-tc_lg">{{$currency}}{{ $booking->amount }}</p>
