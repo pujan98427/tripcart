@@ -593,7 +593,6 @@ async function saveBlockDates() {
     try {
         const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
         if (response) {
-            toast.success("Block dates saved successfully");
             blockDates.value = response.data.data.blockDates;
         }
     } catch (e) {
