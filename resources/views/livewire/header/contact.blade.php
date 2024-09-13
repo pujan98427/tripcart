@@ -1,10 +1,10 @@
 <div class="trip_cart_Title contact">
     <div
-        class="{{$mobile_button ? '': 'flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3' }} "
+        class="{{$mobile_button ? 'flex flex-col': 'flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3' }} "
         >
         @if ($this->contact_email)
             <div
-                class="inline-flex items-center gap-2 text-tc_xs group {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
+                class="inline-flex items-center gap-2  {{$mobile_button?'':'text-tc_xs group text-[rgb(var(--headerIconTextColor))]'}}"
             >
                 <span class="inline-block align-middle  group-hover:opacity-80 {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconColor))]'}}">
                     <x-svgs.EmailSvg />
@@ -14,7 +14,7 @@
         @endif
         @if ($this->contact_phone)
             <div
-                class="inline-flex items-center gap-2  text-tc_xs group  {{$mobile_button?'mt-3':'text-[rgb(var(--headerIconTextColor))]'}}"
+                class="inline-flex items-center gap-2   group  {{$mobile_button?'mt-3':'text-tc_xs text-[rgb(var(--headerIconTextColor))]'}}"
             >
                 <span class="inline-block align-middle  group-hover:opacity-80 {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconColor))]'}}">
                     <x-svgs.PhoneSvg />
