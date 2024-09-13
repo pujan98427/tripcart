@@ -33,6 +33,8 @@ const toast = createToaster();
 const editable = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
+const booking_fee = ref([]);
+const currency = ref(null);
 const honorifics = ref([
   { title: "Mr." },
   { title: "Mrs." },
@@ -201,6 +203,8 @@ async function fetchBooking(): void {
     booking.value = response.data.data.booking;
     nationalities.value = response.data.data.nationalities;
     add_ons.value = response.data.data.extra_services;
+    booking_fee.value = response.data.data.booking_fee;
+    currency.value = response.data.data.currency;
     price_details.value = response.data.data.price_details;
     price_categories.value = response.data.data.price_categories;
   } catch (error) {
@@ -888,11 +892,11 @@ function goBack(): void {
                       >{{ detail.slug == "adult" ? "Base Price" : "Single Supplement" }}</label
                       >
                       <span
-                        class="text-base-70 ">{{ detail.quantity }} Travellers ({{ detail.label }}) x ${{ detail.price
+                        class="text-base-70 ">{{ detail.quantity }} Travellers ({{ detail.label }}) x {{ currency }}{{ detail.price
                         }} </span>
                     </div>
                     <strong class="flex-1 text-right">
-                      ${{ detail.cost }}</strong
+                      {{ currency }}{{ detail.cost }}</strong
                     >
                   </div>
 
@@ -904,12 +908,24 @@ function goBack(): void {
                             <label class="block "
                             >{{ add_on.title }}</label
                             >
-                            <span class="text-base-70 ">{{ add_on.quantity }} x ${{ add_on.base_price }} </span>
+                            <span class="text-base-70 ">{{ add_on.quantity }} x {{ currency }}{{ add_on.base_price }} </span>
                         </div>
                         <strong class="flex-1 text-right">
-                            ${{ add_on.cost }}</strong
+                            {{ currency }}{{ add_on.cost }}</strong
                         >
                     </div>
+                    <div
+                        class="flex text-sm justify-between gap-3"
+                    >
+                    <div class="basis-[190px]" v-if="booking_fee && booking_fee.amount > 0">
+                      <label class="block "
+                      >{{ booking_fee.label }}</label
+                      >
+                    </div>
+                    <strong class="flex-1 text-right">
+                      {{ currency }}{{ booking_fee.amount }}</strong
+                    >
+                  </div>
                   <!--                  <div-->
                   <!--                    class="flex text-sm justify-between gap-3"-->
                   <!--                  >-->
@@ -932,7 +948,7 @@ function goBack(): void {
                     >Total Price</strong
                     >
                     <strong class="flex-1 text-xl text-right">
-                      US$ {{ booking.payment.total?booking.payment.total:booking.incompletepayment.total }}</strong
+                      {{ currency }}{{ booking.payment.total?booking.payment.total:booking.incompletepayment.total }}</strong
                     >
                   </div>
                   <div class="border-b border-base-30 my-6"></div>
@@ -943,7 +959,7 @@ function goBack(): void {
                     >Deposit Today:</strong
                     >
                     <strong class="flex-1 text-right">
-                      US$ 0</strong
+                      {{ currency }}0</strong
                     >
                   </div>
 

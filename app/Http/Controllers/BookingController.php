@@ -65,13 +65,20 @@ class BookingController extends Controller
             }
         }
 
+        $currency     = userAgency('currency');
+        $booking_fee  = [
+            "amount" => $booking->amount,
+            "label"    => userAgency()->bookingfee?userAgency()->bookingfee->booking_fee_label:null,
+        ];
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
+            "currency"         => $currency,
             "nationalities"    => $nationalities,
             "extra_services"   => $extra_services,
             "price_details"    => $price_details,
             "price_categories" => $price_categories,
             "trip_prices"      => $trip_prices,
+            "booking_fee"      => $booking_fee,
         ]);
     }
 
