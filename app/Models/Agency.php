@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\DepositType;
 use App\Services\AgencyNavigationLinksService;
 use App\Services\Navigations\ShowService as NavigationShowService;
 use App\Traits\AgencyHomePage;

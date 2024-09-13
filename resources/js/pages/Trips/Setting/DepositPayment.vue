@@ -5,12 +5,13 @@ import { onMounted, ref } from "vue";
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
-import { saveDepositPayment, getDepositPayment } from "@/services/trip";
+import { saveDepositPayment } from "@/services/trip";
 import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store";
+import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
-const depositType = ref("percent");
+const depositType = ref("percentage");
 const depositValue = ref("");
 const submitting = ref(false);
 const store = useAccountStore();
@@ -26,7 +27,9 @@ const storeDepositPayment = async () => {
         if (response.status === 200) {
             toast.success(response.data.message);
         }
+        validationErrors.value = {} as validationErrorsType;
     } catch (error) {
+        validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
     } finally {
         submitting.value = false;
@@ -44,10 +47,15 @@ onMounted(async () => {
     }
 });
 
-const validationErrors = ref({
+const validationErrors = ref<validationErrorsType>({
     depositType: [],
     depositValue: [],
 });
+
+interface validationErrorsType {
+    depositType?: string[];
+    depositValue?: string[];
+}
 </script>
 <template>
     <Layout>
@@ -79,14 +87,16 @@ const validationErrors = ref({
                             <RadioToggle
                                 v-model="depositType"
                                 name="customForm"
-                                label="Percent"
-                                value="percent"
+                                label="Percentage"
+                                value="percentage"
+                                @change.prevent="depositValue = ''"
                             ></RadioToggle>
                             <RadioToggle
                                 v-model="depositType"
                                 name="customForm"
                                 label="Fixed Amount"
                                 value="fixed_amount"
+                                @change.prevent="depositValue = ''"
                             ></RadioToggle>
 
                             <ValidationError
@@ -106,21 +116,23 @@ const validationErrors = ref({
                                 Deposit
                                 <span
                                     v-text="
-                                        depositType === 'percent'
-                                            ? 'Percent'
+                                        depositType === 'percentage'
+                                            ? 'Percentage'
                                             : 'Fixed Amount'
                                     "
                                 ></span>
                             </label>
                         </div>
                         <div class="w-full">
-                            <Input v-model="depositValue" />
+                            <Input
+                                v-model.number="depositValue"
+                                type="number"
+                            />
                             <ValidationError
                                 :errors="validationErrors.depositValue"
                             />
                         </div>
                     </div>
-
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
 
                     <Button
