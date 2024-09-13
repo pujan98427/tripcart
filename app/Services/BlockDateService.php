@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\BlockDate;
 use App\Models\Trip;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 
 class BlockDateService
 {
@@ -69,7 +70,20 @@ class BlockDateService
                     break;
                 }
                 
-                // Check if the current start date is within the trip duration
+                
+                /**
+                 * Checks if the block start date or block end date falls between the current start date and end date.
+                 * If so, it filters out the expanded dates that fall within the block date range.
+                 *
+                 * @param Carbon $blockStartDate The start date of the block period.
+                 * @param Carbon $blockEndDate The end date of the block period.
+                 * @param Carbon $currentStartDate The current start date to check against.
+                 * @param Carbon $currentEndDate The current end date to check against.
+                 * @param Collection $expandedDates The collection of expanded dates to be filtered.
+                 * @param int $tripDuration The duration of the trip.
+                 *
+                 * @return void
+                 */
                 if($blockStartDate->between($currentStartDate, $currentEndDate) || $blockEndDate->between($currentStartDate, $currentEndDate)){
                     $expandedDates = $expandedDates->reject(function ($expandedDate) use ($blockStartDate, $blockEndDate, $tripDuration) {
                         $startDateToCheck = Carbon::parse($expandedDate['start']['start_at']);
@@ -79,6 +93,18 @@ class BlockDateService
                     break;
                 }
 
+                /**
+                 * Checks if the current repeated block start and end dates fall within the current start and end dates.
+                 * If they do, it filters out the expanded dates that fall within the repeated block dates.
+                 *
+                 * @param string $currentRepeatedBlockStartDate The start date of the current repeated block.
+                 * @param string $currentRepeatedBlockEndDate The end date of the current repeated block.
+                 * @param \Illuminate\Support\Collection $expandedDates The collection of expanded dates to be filtered.
+                 * @param string $currentStartDate The current start date to check against.
+                 * @param string $currentEndDate The current end date to check against.
+                 *
+                 * @return void
+                 */
                 if ($currentRepeatedBlockStartDate && $currentRepeatedBlockEndDate && (Carbon::parse($currentRepeatedBlockStartDate)->between($currentStartDate, $currentEndDate) ||  Carbon::parse($currentRepeatedBlockEndDate)->between($currentStartDate, $currentEndDate))) {
                     $expandedDates = $expandedDates->reject(function ($expandedDate) use ($currentRepeatedBlockStartDate, $currentRepeatedBlockEndDate) {
                         $startDateToCheck = Carbon::parse($expandedDate['start']['start_at']);
