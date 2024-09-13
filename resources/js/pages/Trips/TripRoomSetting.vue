@@ -1,0 +1,224 @@
+<script setup lang="ts">
+import { useTripStore } from "@/store/useTripStore";
+import { createToaster } from "@/toast";
+import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
+import {
+    checkTripExists,
+    fetchTripRoomSetting, getCurrency,
+    getSelectedGlobalRoomSettings,
+    updateTripRoomSetting
+} from "@/services/trip";
+import { onMounted, onUnmounted, ref } from "vue";
+import { useEventBus } from "@/eventBus";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
+const useAuth = useAuthStore();
+
+
+const toast = createToaster();
+const router = useRouter();
+const tripStore = useTripStore();
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
+const {  onEvent, offEvent } = useEventBus();
+const emits = defineEmits<{
+    (event: "saved", menu: string);
+}>();
+const globalRoomSettings = ref([]);
+const currency = ref("");
+const tripRooms = ref([
+    {
+        global_room_setting_id: 0,
+        room_type: "",
+        trip_id: 0,
+        no_of_guests: 0,
+        price: 0,
+        status: 0,
+    },
+]);
+
+onMounted(() => {
+    fetchGlobalRoomSettings();
+    getCurrencies();
+    if (tripCheckerStack.value.slug) {
+        fetchTripRooms(tripCheckerStack.value.slug);
+    }
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripRoomSetting") {
+            update();
+            // update({ ...data, is_toster: true });
+        }
+    });
+});
+onUnmounted(() => {
+    offEvent("tripChangeEventHandler");
+    if (!tripCheckerStack.value.is_back) {
+        update(false);
+    }
+});
+
+const getCurrencies = async () => {
+    try {
+        const response = await getCurrency();
+        let currencies = response.data;
+
+        if (useAuth.user.currency != null) {
+            currencies.map((data) => {
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
+                }
+            });
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+const fetchTripRooms = async (tripSlug) => {
+    try {
+        const response = await fetchTripRoomSetting(tripSlug);
+        if (response.data.data.rooms.length > 0) {
+            tripRooms.value = globalRoomSettings.value.map((room) => {
+                let tripRoom = response.data.data.rooms.find(
+                    (tripRoom) => tripRoom.global_room_setting_id === room.id
+                );
+                return {
+                    global_room_setting_id: room.id,
+                    room_type: room.room_type,
+                    trip_id: generalTrip.value.id,
+                    price: tripRoom.price,
+                    no_of_guests: room.no_of_guests,
+                    status: tripRoom.status,
+                };
+            });
+            // tripRooms.value = response.data.data.rooms;
+        }
+    } catch (error) {
+        console.log(error.message);
+    }
+};
+
+const fetchGlobalRoomSettings = async () => {
+    try {
+        const response = await getSelectedGlobalRoomSettings();
+        globalRoomSettings.value = response.data.data;
+        tripRooms.value = globalRoomSettings.value.map((room) => {
+            return {
+                global_room_setting_id: room.id,
+                room_type: room.room_type,
+                trip_id: generalTrip.value.id,
+                price: 0,
+                no_of_guests: room.no_of_guests,
+                status: room.status,
+            };
+        });
+    } catch (error) {
+        console.log(error.message);
+    }
+};
+
+async function update(is_toaster = true) {
+    try{
+        const response = await updateTripRoomSetting(tripCheckerStack.value.slug, tripRooms.value);
+        if (is_toaster) {
+            toast.success("Room setting updated successfully");
+        }
+    }catch (e) {
+        if (is_toaster) {
+            toast.error("Unable to save room setting");
+        }
+    }
+}
+</script>
+<template>
+    <div>
+        <table class="w-full rounded-lg">
+            <thead class="w-full">
+                <tr class="rounded-t-2xl bg-base-10">
+                    <th
+                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                    >
+                        <span
+                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        >
+                            Room Type
+                        </span>
+                    </th>
+
+                    <th
+                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                    >
+                        <span
+                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        >
+                            No of Guests
+                        </span>
+                    </th>
+
+                    <th
+                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                    >
+                        <span
+                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        >
+                            Price({{ currency }})
+                        </span>
+                    </th>
+
+                    <th
+                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                    >
+                        <span
+                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        >
+                            Status
+                        </span>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody class="w-full">
+                <transition-group name="slide-up" appear>
+                    <tr
+                        v-for="(tripRoom, index) in tripRooms"
+                        :key="index"
+                        class="border-b border-base-20 last:border-b-0"
+                    >
+                        <td
+                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                        >
+                            {{ tripRoom.room_type }}
+                        </td>
+
+                        <td
+                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                        >
+                            {{ tripRoom.no_of_guests }}
+                        </td>
+
+                        <td
+                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                        >
+                            <input
+                                type="text"
+                                class="openInput font-medium"
+                                placeholder="250"
+                                v-model="tripRoom.price"
+                                v-numericOnly
+                            />
+                        </td>
+
+                        <td
+                            class="px-6 py-4 text-center inline-flex items-center gap-4"
+                        >
+                            <switch-toggle
+                                v-model="tripRoom.status"
+                            />
+                        </td>
+                    </tr>
+                </transition-group>
+            </tbody>
+        </table>
+    </div>
+</template>

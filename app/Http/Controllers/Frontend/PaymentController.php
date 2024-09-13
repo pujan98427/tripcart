@@ -15,6 +15,7 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use App\Notifications\AdminBookingDetails;
 use App\Notifications\ClientBookingDetails;
 use App\Services\Payment\PaymentService;
@@ -70,7 +71,7 @@ class PaymentController extends Controller
             'navigations' => $navigations
         ]);
     }
-    
+
     public function success(Request $request,  Payment $payment): View|RedirectResponse
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
@@ -98,13 +99,17 @@ class PaymentController extends Controller
         }
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
-        $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
+        $tripRoomSumAmount = 0;
+        $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount, &$tripRoomSumAmount) {
             if ($b->accountable_type === TripPriceCategory::class) {
                 $travellerSumAmount += $b->quantity * $b->base_price;
             }
 
             if ($b->accountable_type === ExtraServiceItem::class) {
                 $extraServiceSumAmount +=  $b->quantity * $b->base_price;
+            }
+            if ($b->accountable_type === TripRoomSetting::class) {
+                $tripRoomSumAmount +=  $b->quantity * $b->base_price;
             }
         });
 
@@ -138,6 +143,7 @@ class PaymentController extends Controller
                 'trip' => $trip,
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
+                'tripRoomPrice' => $tripRoomSumAmount,
                 'currency' => $currency,
                 'navigations' => $navigations,
                 'bankDetails' => $bankDetails

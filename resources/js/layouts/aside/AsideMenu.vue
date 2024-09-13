@@ -73,6 +73,11 @@ const allMenuItems = [
                     "trip-extra-services-create",
                 ],
             },
+            {
+                label: "Global Room Setting",
+                icon: false,
+                to: { name: "trip-global-room-setting" },
+            },
         ],
     },
     {

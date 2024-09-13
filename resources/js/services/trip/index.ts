@@ -282,6 +282,25 @@ export async function saveExtraService(formData) {
 export async function updateExtraService(slug, formData) {
     return await Api().put(`/extra-services/${slug}`, formData);
 }
+
+export async function getGlobalRoomSettings() {
+    return await Api().get("/global-room-settings/");
+}
+
+export async function getSelectedGlobalRoomSettings() {
+    return await Api().get("/selected-global-room-settings/");
+}
+
+export async function fetchTripRoomSetting(tripSlug) {
+    return await Api().get("/trip-room-settings/"+tripSlug);
+}
+export async function updateGlobalRoomSettingStatus(slug) {
+    return await Api().put(`/global-room-settings/update-status/${slug}`);
+}
+
+export async function updateTripRoomSetting(slug, data) {
+    return await Api().put(`/trip-room-settings/${slug}`, data);
+}
 export async function arrangeExtraService(payload) {
     return await Api().post(`/arrange/extra-services`, { services: payload });
 }

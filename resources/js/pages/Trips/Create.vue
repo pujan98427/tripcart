@@ -37,9 +37,7 @@ const customizeField = computed(() => {
         case "DateSetting":
             return defineAsyncComponent(() => import("./TripDateSetting.vue"));
         case "ExtraService":
-            return defineAsyncComponent(
-                () => import("./TripExtraServiceSetting.vue"),
-            );
+            return defineAsyncComponent(() => import("./TripExtraServiceSetting.vue"));
         case "TripInfoSetting":
             return defineAsyncComponent(() => import("./TripInfoSetting.vue"));
         case "TripMapSetting":
@@ -47,9 +45,9 @@ const customizeField = computed(() => {
         case "TripFaqSetting":
             return defineAsyncComponent(() => import("./TripFaqSetting.vue"));
         case "TripOthersSetting":
-            return defineAsyncComponent(
-                () => import("./TripOthersSetting.vue"),
-            );
+            return defineAsyncComponent(() => import("./TripOthersSetting.vue"));
+        case "TripRoomSetting":
+            return defineAsyncComponent(() => import("./TripRoomSetting.vue"));
         default:
             return TripGeneralSetting;
     }

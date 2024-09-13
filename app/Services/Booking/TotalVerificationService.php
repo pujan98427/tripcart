@@ -6,6 +6,7 @@ use App\Models\ExtraServiceItem;
 use App\Models\TripDatePrice;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use Illuminate\Support\Collection;
 
 class TotalVerificationService
@@ -31,6 +32,10 @@ class TotalVerificationService
             if ($account['accountable_type'] === TripPriceCategory::class) {
                 $this->tripPriceVerificationService($account);
             }
+
+            if ($account['accountable_type'] === TripRoomSetting::class) {
+                $this->roomPriceVerification($account);
+            }
         });
     }
 
@@ -44,6 +49,13 @@ class TotalVerificationService
         $item = $extraService['accountable_type']::where('id', $extraService['accountable_id'])->first('price');
 
         $this->total += $item->price * (int) $extraService['quantity'];
+    }
+
+    private function roomPriceVerification(array $tripRoom): void
+    {
+        $item = $tripRoom['accountable_type']::where('id', $tripRoom['accountable_id'])->first('price');
+
+        $this->total += $item->price * (int) $tripRoom['quantity'];
     }
 
     private function tripPriceVerificationService(array $travelers): void
@@ -61,20 +73,26 @@ class TotalVerificationService
                 if ($filteredTripPrice->groupDiscounts->count()) {
                     foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
                         //check if last interation or not
-                        if($filteredTripPrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
-                            $this->total += (int) $filteredTripPrice->crossed_price * $travelers['quantity'];
-                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
+//                        if($filteredTripPrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
+//                            $this->total += (int) $filteredTripPrice->crossed_price * $travelers['quantity'];
+//                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
+//                            $this->discount += $discountAmount * $travelers['quantity'];
+//                        }else{
+//                            if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
+//                                $this->total += (int) $discount->price * $travelers['quantity'];
+//                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+//                                $this->discount += $discountAmount * $travelers['quantity'];
+//                            } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
+//                                $this->total += (int) $discount->price * $travelers['quantity'];
+//                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+//                                $this->discount += $discountAmount * $travelers['quantity'];
+//                            }
+//                        }
+                        if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+                            $this->total += (int) $discount->price * $travelers['quantity'];
+                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
                             $this->discount += $discountAmount * $travelers['quantity'];
-                        }else{
-                            if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                                $this->total += (int) $discount->price * $travelers['quantity'];
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                                $this->discount += $discountAmount * $travelers['quantity'];
-                            } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
-                                $this->total += (int) $discount->price * $travelers['quantity'];
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                                $this->discount += $discountAmount * $travelers['quantity'];
-                            }
+                            break;
                         }
                     }
                     return;
@@ -89,20 +107,26 @@ class TotalVerificationService
 
         if ($filteredDatePrice->groupDiscounts->count()) {
             foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
-                if($filteredDatePrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
-                    $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
-                    $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+//                if($filteredDatePrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
+//                    $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+//                    $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+//                    $this->discount += $discountAmount * $travelers['quantity'];
+//                }else{
+//                    if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
+//                        $this->total += (int) $discount->price * $travelers['quantity'];
+//                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+//                        $this->discount += $discountAmount  * $travelers['quantity'];
+//                    } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
+//                        $this->total += (int) $discount->price * $travelers['quantity'];
+//                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+//                        $this->discount += $discountAmount * $travelers['quantity'];
+//                    }
+//                }
+                if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+                    $this->total += (int) $discount->price * $travelers['quantity'];
+                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
                     $this->discount += $discountAmount * $travelers['quantity'];
-                }else{
-                    if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                        $this->total += (int) $discount->price * $travelers['quantity'];
-                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                        $this->discount += $discountAmount  * $travelers['quantity'];
-                    } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
-                        $this->total += (int) $discount->price * $travelers['quantity'];
-                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                        $this->discount += $discountAmount * $travelers['quantity'];
-                    }
+                    break;
                 }
             }
             return;

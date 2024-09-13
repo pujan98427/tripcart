@@ -8,6 +8,7 @@
         $path = public_path('js/nationalities.json');
         $nationalities = \File::get($path);
         $_nationalities = json_decode($nationalities, true);
+        $order = 1;
     @endphp
 
     <div class="bg-base-20 min-h-full">
@@ -20,8 +21,9 @@
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                1
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ $order++ }}
                             </span>
                             Travellers
                         </h3>
@@ -36,13 +38,39 @@
                         </div>
                     </div>
 
+                    @if (count($tripRooms) > 0)
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                        >
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ $order++ }}
+                            </span>
+                                Rooms
+                            </h3>
+
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            ></div>
+
+                            <livewire:accommodation
+                                :trip-rooms="$tripRooms"
+                                :oldData="old()"
+                                :currency="$currency"
+                            />
+                        </div>
+                    @endif
+
                     @if (count($extraServices) > 0)
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
-                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                    2
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                >
+                                    {{ $order++ }}
                                 </span>
                                 Extra Services
                             </h3>
@@ -52,12 +80,14 @@
                         </div>
                     @endif
 
+
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                {{ count($extraServices) > 0 ? '3' : '2' }}
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ $order++ }}
                             </span>
                             Add Traveller Details
                         </h3>
@@ -67,17 +97,28 @@
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
-                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
-                        <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
-                            :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()" />
+                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
+                    >
+                        <livewire:trip-summary
+                            :trip="$trip"
+                            :trip-dates="$tripDates"
+                            :categories="$priceCategories"
+                            :date="$date"
+                            :extra-services="$extraServices"
+                            type="mobile"
+                            :currency="$currency"
+                            :oldData="old()"
+                            :trip-rooms="$tripRooms"
+                        />
                     </div>
 
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                {{ count($extraServices) > 0 ? '4' : '3' }}
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ $order++ }}
                             </span>
                             Add Payment Details
                         </h3>
@@ -100,9 +141,70 @@
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
-                                <input type="hidden" name="reference"
-                                    value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
+                                <input
+                                    type="hidden"
+                                    name="reference"
+                                    value="{{ request()->has("reference") ? request()->reference : "" }}"
+                                />
+
+
+                                <div class="mt-8 flex items-center flex-wrap gap-3">
+                                    <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                        Choose Payment Option
+
+                                    </label>
+                                    <div class="flex items-center flex-wrap gap-6">
+
+                                            <span
+                                                class="inline-flex gap-2 items-center"
+                                            >
+                                                <label
+                                                    class="relative flex items-center rounded-full cursor-pointer"
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name="payment_type"
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                    />
+                                                    <span
+                                                        class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                    ></span>
+                                                </label>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                >
+                                                Pay Full Amount
+
+                                                </label>
+                                            </span>
+
+
+                                            <span
+                                                class="inline-flex gap-2 items-center"
+                                            >
+                                                <label
+                                                    class="relative flex items-center rounded-full cursor-pointer"
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name="payment_type"
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                    />
+                                                    <span
+                                                        class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                    ></span>
+                                                </label>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                >
+                                                Pay Deposit
+
+                                                </label>
+                                            </span>
+
+                                    </div>
+                                </div>
 
                                 <livewire:deposit-amount :trip="$trip" :currency="$currency"/>
                                 <div class="border-t my-8 border-base-30"></div>
@@ -198,8 +300,17 @@
                     </div>
                 </div>
                 <div class="flex-[0_0_380px] hidden lg:block">
-                    <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
-                        :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()" />
+                    <livewire:trip-summary
+                        :trip="$trip"
+                        :trip-dates="$tripDates"
+                        :categories="$priceCategories"
+                        :date="$date"
+                        :extra-services="$extraServices"
+                        type="desktop"
+                        :currency="$currency"
+                        :oldData="old()"
+                        :trip-rooms="$tripRooms"
+                    />
                 </div>
             </div>
         </div>
