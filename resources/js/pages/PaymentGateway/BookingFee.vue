@@ -46,7 +46,7 @@ const fetchBookingFee = async (): void => {
 };
 
 const saveBookingFeeData = async (): void => {
-    loading.value = true;
+    // loading.value = true;
     try {
         validationErrors.value = {
             booking_fee_label: [],
@@ -104,12 +104,15 @@ const saveBookingFeeData = async (): void => {
                 >
             </div>
             <div class="flex-1">
+                <div class="flex ">
                 <Input
                     v-model="bookingFee.booking_fee_percentage"
-                    class="w-full"
+                    class="max-w-[256px] deposit-percentage rounded-r-[0]"
                     placeholder="Booking Fee percentage"
                     type="text"
                 />
+                <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2">%</span>
+                </div>
                 <ValidationError :errors="validationErrors.booking_fee_percentage" />
             </div>
         </div>
