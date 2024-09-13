@@ -914,18 +914,12 @@ function goBack(): void {
                             {{ currency }}{{ add_on.cost }}</strong
                         >
                     </div>
-                    <div
-                        class="flex text-sm justify-between gap-3"
-                    >
-                    <div class="basis-[190px]" v-if="booking_fee && booking_fee.amount > 0">
-                      <label class="block "
-                      >{{ booking_fee.label }}</label
-                      >
+                    <div class="flex text-sm justify-between gap-3" v-if="booking_fee && booking_fee.show_booking_fee">
+                        <div class="basis-[190px]">
+                            <label class="block ">{{ booking_fee.label }}</label>
+                        </div>
+                        <strong class="flex-1 text-right">{{ currency }}{{ booking_fee.amount }}</strong>
                     </div>
-                    <strong class="flex-1 text-right">
-                      {{ currency }}{{ booking_fee.amount }}</strong
-                    >
-                  </div>
                   <!--                  <div-->
                   <!--                    class="flex text-sm justify-between gap-3"-->
                   <!--                  >-->

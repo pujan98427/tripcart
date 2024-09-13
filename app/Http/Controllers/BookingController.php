@@ -66,10 +66,20 @@ class BookingController extends Controller
         }
 
         $currency     = userAgency('currency');
-        $booking_fee  = [
-            "amount" => $booking->amount,
-            "label"    => userAgency()->bookingfee?userAgency()->bookingfee->booking_fee_label:null,
-        ];
+        $bookingFeeData = userAgency()->bookingfee;
+        if ($bookingFeeData) {
+            $booking_fee  = [
+                "show_booking_fee" => $bookingFeeData->show_booking_fee,
+                "amount" => $booking->amount,
+                "label"    => $bookingFeeData->booking_fee_label,
+            ];
+        }else{
+            $booking_fee  = [
+                "show_booking_fee" => false,
+                "amount" => 0,
+                "label"    => null,
+            ];
+        }
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
