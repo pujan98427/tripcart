@@ -673,9 +673,9 @@ function errorMessage(
         </div>
 
         <!-- // Deposit Payment -->
-        <div class="border-b border-base-30 mt-6 my-4"></div>
+        <div class="border-b border-base-30 mt- my-6"></div>
         <h2>Deposit Amount</h2>
-        <div class="space-y-6 mt-4">
+        <div class="space-y-6 mt-6">
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
@@ -720,11 +720,25 @@ function errorMessage(
                     </label>
                 </div>
                 <div class="w-full">
-                    <Input
-                        v-model="depositValue"
-                        :placeholder="globalDepositValue"
-                    />
-                    <ValidationError :errors="priceError.deposit_value" />
+                  
+                
+                    <div class="flex ">
+                                <span class="border border-base-30 rounded-l-lg px-3 font-medium py-2" v-if="depositType !== 'percentage'"
+                                   
+                                   >$</span>
+                                <Input
+                                    v-model="depositValue"
+                                    class="max-w-[256px] deposit-percentage"
+                                    type="number"
+                                     :placeholder="globalDepositValue"
+                                    :class="depositType === 'percentage' ? 'rounded-r-[0]' : 'rounded-l-[0]'"
+                                />
+                                <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2" v-if="depositType === 'percentage'"
+                                   
+                                >%</span>
+
+                            </div>
+                            <ValidationError :errors="priceError.deposit_value" />
                 </div>
             </div>
         </div>
