@@ -10,8 +10,10 @@ class BlockDateService
 {
     public function getUnBlockedDatesOnly($expandedDates, $tripSlug)
     {
-        $tripId = Trip::where('agency_id', agency('id'))->where('slug', $tripSlug)->first()->id;
+        $trip = Trip::where('agency_id', agency('id'))->where('slug', $tripSlug)->first();
 
+        $tripDuration = $trip->duration_value_day;
+        
         // Fetch global block dates for the current agency
         $globalBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
             ->where('agency_id', agency('id'))
@@ -21,7 +23,7 @@ class BlockDateService
         // Fetch trip-specific block dates for the current agency and trip
         $tripBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
             ->where('agency_id', agency('id'))
-            ->where('trip_id', $tripId)
+            ->where('trip_id', $trip->id)
             ->where('is_global', false)
             ->get();
 
@@ -31,17 +33,21 @@ class BlockDateService
         // Iterate over each expanded date and filter out dates that fall within the block dates
         foreach ($expandedDates as $expandedDate) {
             $currentStartDate = Carbon::parse($expandedDate['start']['start_at']);
-
+            if($tripDuration > 1){
+                $currentEndDate = $currentStartDate->copy()->addDays($tripDuration);
+            }else{
+                $currentEndDate = $currentStartDate;
+            }
             foreach ($blockDates as $blockDate) {
                 $blockStartDate = Carbon::parse($blockDate->start_date);
                 $blockEndDate = Carbon::parse($blockDate->end_date);
 
                 // Handle dates with "repeat every year" enabled
-                $currentRepeatedStartDate = $blockDate->repeat_every_year 
+                $currentRepeatedBlockStartDate = $blockDate->repeat_every_year 
                     ? $currentStartDate->format('Y') . '-' . $blockStartDate->format('m-d') 
                     : null;
 
-                $currentRepeatedEndDate = $blockDate->repeat_every_year 
+                $currentRepeatedBlockEndDate = $blockDate->repeat_every_year 
                     ? $currentStartDate->format('Y') . '-' . $blockEndDate->format('m-d') 
                     : null;
 
@@ -55,10 +61,29 @@ class BlockDateService
                 }
 
                 // Check if the current start date falls within a repeated block date range
-                if ($currentRepeatedStartDate && $currentRepeatedEndDate && $currentStartDate->between($currentRepeatedStartDate, $currentRepeatedEndDate)) {
-                    $expandedDates = $expandedDates->reject(function ($expandedDate) use ($currentRepeatedStartDate, $currentRepeatedEndDate) {
+                if ($currentRepeatedBlockStartDate && $currentRepeatedBlockEndDate && $currentStartDate->between($currentRepeatedBlockStartDate, $currentRepeatedBlockEndDate)) {
+                    $expandedDates = $expandedDates->reject(function ($expandedDate) use ($currentRepeatedBlockStartDate, $currentRepeatedBlockEndDate) {
                         $dateToCheck = Carbon::parse($expandedDate['start']['start_at']);
-                        return $dateToCheck->between($currentRepeatedStartDate, $currentRepeatedEndDate);
+                        return $dateToCheck->between($currentRepeatedBlockStartDate, $currentRepeatedBlockEndDate);
+                    });
+                    break;
+                }
+                
+                // Check if the current start date is within the trip duration
+                if($blockStartDate->between($currentStartDate, $currentEndDate) || $blockEndDate->between($currentStartDate, $currentEndDate)){
+                    $expandedDates = $expandedDates->reject(function ($expandedDate) use ($blockStartDate, $blockEndDate, $tripDuration) {
+                        $startDateToCheck = Carbon::parse($expandedDate['start']['start_at']);
+                        $endDateToCheck = Carbon::parse($expandedDate['end']['date']);
+                        return $blockStartDate->between($startDateToCheck, $endDateToCheck) || $blockEndDate->between($startDateToCheck, $endDateToCheck);
+                    });
+                    break;
+                }
+
+                if ($currentRepeatedBlockStartDate && $currentRepeatedBlockEndDate && (Carbon::parse($currentRepeatedBlockStartDate)->between($currentStartDate, $currentEndDate) ||  Carbon::parse($currentRepeatedBlockEndDate)->between($currentStartDate, $currentEndDate))) {
+                    $expandedDates = $expandedDates->reject(function ($expandedDate) use ($currentRepeatedBlockStartDate, $currentRepeatedBlockEndDate) {
+                        $startDateToCheck = Carbon::parse($expandedDate['start']['start_at']);
+                        $endDateToCheck = Carbon::parse($expandedDate['end']['date']);
+                        return Carbon::parse($currentRepeatedBlockStartDate)->between($startDateToCheck, $endDateToCheck) || Carbon::parse($currentRepeatedBlockEndDate)->between($startDateToCheck, $endDateToCheck);
                     });
                     break;
                 }
