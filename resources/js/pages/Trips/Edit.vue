@@ -144,6 +144,19 @@ const updateSelectedImages = (image, socialType = null): void => {
 const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
+const tripUrl = computed(() => {
+    const { agency_domain } = authStore.user;
+    const { is_published } = tripCheckerStack.value;
+    const tripPath = seoData.value?.trip ?? '';
+    const { slug } = generalTrip.value;
+
+    if (is_published) {
+        return `${agency_domain}/${tripPath}/${slug}/`;
+    }
+
+    return `${agency_domain}/preview/${tripPath}/${slug}/`;
+});
+
 </script>
 <template>
     <Layout>
@@ -151,9 +164,7 @@ const removeSeoSelectedImage = (socialType) => {
             :page-id="generalTrip.id ? generalTrip.id : null"
             :seoSelectedImage="seoSelectedImage"
             :showPostCategory="false"
-            :trip-url="`${authStore.user.agency_domain}/${seoData.trip ?? ''}/${
-                generalTrip.slug
-            }/`"
+            :trip-url="tripUrl"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
             :currentComponent="customizeField"

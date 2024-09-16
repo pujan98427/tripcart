@@ -124,7 +124,7 @@
                     @if ($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
                             <livewire:departure-availability :dates="$dates" :currency="$currency" :groupDiscounts="$groupDiscounts"
-                                :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" />
+                                :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"/>
                         </section>
                     @endif
 
