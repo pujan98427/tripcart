@@ -16,7 +16,7 @@ use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 
-class TripFrontController extends Controller
+class TripController extends Controller
 {
     use AgencyHomePage;
 
