@@ -728,7 +728,7 @@ function errorMessage(
                         >
                         <Input
                             v-model="depositValue"
-                            class="max-w-[256px] deposit-percentage"
+                            class="max-w-[256px] remove-spin-button"
                             type="number"
                             :placeholder="globalDepositValue"
                             :class="
@@ -750,3 +750,15 @@ function errorMessage(
         <div class="border-t border-base-30 mt-6 mb-8"></div>
     </div>
 </template>
+<style scoped>
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>
