@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests\Frontend;
 
+use App\Models\GlobalRoomSetting;
 use Illuminate\Foundation\Http\FormRequest;
+
+use Illuminate\Contracts\Validation\Validator;
 
 class StoreBookingRequest extends FormRequest
 {
@@ -21,28 +24,57 @@ class StoreBookingRequest extends FormRequest
      */
     public function rules(): array
     {
+        dd(request()->all());
         return [
-            'amount' => ['required', 'numeric', 'min:0'],
-            'discount' => ['numeric', 'numeric', 'min:0'],
-            'category' => ['required', 'array', 'min:1'],
-            'category.*.category' => ['required', 'numeric'],
-            'category.*.price' => ['required', 'numeric', 'min:0'],
+            'amount'                            => ['required', 'numeric', 'min:0'],
+            'discount'                          => ['numeric', 'numeric', 'min:0'],
+            'category'                          => ['required', 'array', 'min:1'],
+            'category.*.category'               => ['required', 'numeric'],
+            'category.*.price'                  => ['required', 'numeric', 'min:0'],
             'category.*.categoryDiscountAmount' => ['required', 'numeric', 'min:0'],
-            'category.*.quantity' => ['required', 'integer', 'min:1'],
-            'extra' => ['nullable', 'array', 'min:0'],
-            'extra.*.extra' => ['required', 'string', 'min:1'],
-            'extra.*.price' => ['required', 'numeric', 'min:0'],
-            'extra.*.quantity' => ['required', 'integer', 'min:1'],
-            'person' => ['required', 'array', 'min:1'],
-            'person.*.honorific' => ['required'],
-            'person.*.firstName' => ['required'],
-            'person.*.lastName' => ['required'],
-            'person.*.email' => ['nullable'],
-            'person.*.phone' => ['nullable'],
-            'person.*.dob_day' => ['required', 'date_format:d'],
-            'person.*.dob_month' => ['required', 'date_format:m'],
-            'person.*.dob_year' => ['required', 'date_format:Y'],
-            'person.*.nationality' => ['required'],
+            'category.*.quantity'               => ['required', 'integer', 'min:1'],
+            'extra'                             => ['nullable', 'array', 'min:0'],
+            'extra.*.extra'                     => ['required', 'string', 'min:1'],
+            'extra.*.price'                     => ['required', 'numeric', 'min:0'],
+            'extra.*.quantity'                  => ['required', 'integer', 'min:1'],
+            'person'                            => ['required', 'array', 'min:1'],
+            'person.*.honorific'                => ['required'],
+            'person.*.firstName'                => ['required'],
+            'person.*.lastName'                 => ['required'],
+            'person.*.email'                    => ['nullable'],
+            'person.*.phone'                    => ['nullable'],
+            'person.*.dob_day'                  => ['required', 'date_format:d'],
+            'person.*.dob_month'                => ['required', 'date_format:m'],
+            'person.*.dob_year'                 => ['required', 'date_format:Y'],
+            'person.*.nationality'              => ['required'],
         ];
+    }
+
+    /**
+     * Configure the validator instance.
+     *
+     * @param  \Illuminate\Contracts\Validation\Validator  $validator
+     * @return void
+     */
+    public function withValidator(Validator $validator)
+    {
+        $totalTravellers = array_sum(array_map(function ($category) {
+            return $category['quantity'];
+        }, request("category")));
+
+        $totalRoomCapacity = 0;
+        $globalRoomSettings = GlobalRoomSetting::all();
+        foreach (request("trip_rooms") as $tripRoom) {
+            $globalRoomSetting = $globalRoomSettings->where('slug', $tripRoom['global'])->first();
+            if ($globalRoomSetting) {
+                $totalRoomCapacity += $tripRoom['quantity'] * $globalRoomSetting->no_of_guests;
+            }
+        }
+
+        $validator->after(function ($validator) use ($totalTravellers, $totalRoomCapacity) {
+            if ($totalTravellers == $totalRoomCapacity) {
+                $validator->errors()->add('accommodation', 'The total number of travellers must be equal to the total room capacity.');
+            }
+        });
     }
 }

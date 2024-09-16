@@ -77,7 +77,7 @@ class TripSummary extends Component
         } else {
             $this->updateTravelerCount($categories[0]['id']);
         }
-        if ($oldData && $oldData['extra']) {
+        if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
                 foreach ($this->extraServices as $key => $service) {
                     foreach ($service->extra_service_items as $service_item) {
@@ -183,11 +183,11 @@ class TripSummary extends Component
         return $total;
     }
 
-    #[Computed]
-    public function travellerTotalPrice(): int
-    {
-        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal;
-    }
+//    #[Computed]
+//    public function travellerTotalPrice(): int
+//    {
+//        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal;
+//    }
 
     #[Computed]
     public function travellerSubTotalPrice(): int
@@ -207,7 +207,7 @@ class TripSummary extends Component
     #[Computed]
     public function travellerTotalGrandPrice(): int
     {
-        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee;
+        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
     }
 
     public function generateInitialPrice(): void

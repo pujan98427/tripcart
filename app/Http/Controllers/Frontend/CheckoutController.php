@@ -127,6 +127,7 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
+        dd('dsfsadfs');
         $request->person = array_map(function ($item) {
             $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
             return $item;
