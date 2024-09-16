@@ -92,7 +92,7 @@
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
-                            'other_infos' => $other_info != 'null' ? true : false,
+                            'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => false,
                         ]" />
                     </div>
