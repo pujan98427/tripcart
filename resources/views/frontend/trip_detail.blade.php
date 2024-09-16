@@ -162,11 +162,11 @@
                     <span class="text-tc_xs font-semibold mb-1">
                         From
                         <del class="text-[rgb(var(--base-color-40))]">
-                            {{ $pricing['starting_price'] }}
+                            {{$currency}}{{ $pricing['starting_price'] }}
                         </del>
                     </span>
                     <strong class="text-tc_lg block">
-                        {{ $pricing['discount_price'] }}
+                        {{$currency}}{{ $pricing['discount_price'] }}
                     </strong>
                 </div>
                 <div class="">
