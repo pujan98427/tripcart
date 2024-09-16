@@ -178,6 +178,7 @@ class TripController extends Controller
                     "inquiryFormInfo"         => $inquiryFormInfo,
                     "related_trips"         => $related_trips,
                     "formId"                => $formId,
+                    "preview"               => true,
                 ]);
             } else {
                 abort(404);
