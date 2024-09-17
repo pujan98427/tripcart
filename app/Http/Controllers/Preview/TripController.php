@@ -49,6 +49,9 @@ class TripController extends Controller
         if ($trip_url === $seo->trip) {
             $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->first();
             if ($trip) {
+                if($trip->is_published){
+                    return redirect(route('trip.detail',$trip->slug));
+                }
                 if (session()->has('agencyKey') && session('agencyKey') == sha1($trip->agency_id)) {
                     $seoMataHeaders = [];
                     $seoMataHeader  = $trip->seoSetting;

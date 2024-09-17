@@ -17,6 +17,5 @@ Route::group(['middleware' => ['guest.auth'], 'prefix' => 'preview', 'as' => 'pr
         $seoTrip = data_get($seo, 'trip');
         Route::get("/$seoTrip/{slug}", [TripController::class, 'tripDetail'])->name('trip.detail');
         Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
-        Route::get("/{parentSlug}/{slug}", [PageController::class, 'show'])->name('page.detail');
     }
 });
