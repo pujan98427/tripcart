@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Services\Payment;
 
@@ -31,8 +31,8 @@ class PaymentService
     ): string | int {
         $this->setPayment($paymentGatewayType);
         $this->payment->setBooking($booking);
-        if(request()->has('reference')){
-            session(['payment-success-trip'=>request()->only(['reference','trip'])]);
+        if (request()->has('reference')) {
+            session(['payment-success-trip' => request()->only(['reference', 'trip'])]);
         }
         return $this->payment->processPayment();
     }

@@ -4,6 +4,8 @@ namespace App\Livewire;
 
 use App\Enums\DepositType;
 use App\Models\Trip;
+use Illuminate\Support\Facades\Session;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -11,16 +13,24 @@ class DepositAmount extends Component
 {
     public $depositType;
     public $depositValue;
-    public $partialPayment = false;
+    public $partialPayment = true;
     public $currency;
     public $depositAmount;
+    public $trip;
+    public $paymentOption;
 
     public function mount(Trip $trip, $currency)
     {
+        $this->trip = $trip;
         $this->currency = $currency;
-        if ($trip->deposit_value) {
-            $this->depositType = $trip->deposit_type;
-            $this->depositValue = $trip->deposit_value;
+        $this->setDepositValue();
+    }
+
+    public function setDepositValue()
+    {
+        if ($this->trip->deposit_value) {
+            $this->depositType = $this->trip->deposit_type;
+            $this->depositValue = $this->trip->deposit_value;
         } else {
             $this->depositType = agency()->deposit_type;
             $this->depositValue = agency()->deposit_value;
@@ -29,18 +39,32 @@ class DepositAmount extends Component
         if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
             $this->depositAmount = $this->depositValue;
         } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
-            $this->depositAmount = ($this->depositValue / 100) * $trip->selling_price;
+            $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
+    }
+
+    // #[Computed('paymentType')]
+    // public function paymentOption()
+    // {
+    //     return Session::get('paymentOption');
+    // }
+
+    #[On('change-payment-type')]
+    public function changePaymentType($type)
+    {
+        Session::put('paymentOption', $type);
+        $this->paymentOption = $type;
+        $this->dispatch('update-deposit-amount');
+    }
+
+    #[On('update-deposit')]
+    public function updateDepositAmount($amount)
+    {
+        $this->depositAmount = $amount;
     }
 
     public function render()
     {
         return view('livewire.deposit-amount');
-    }
-
-    #[On('changePaymentOption')]
-    public function changePaymentOption($type)
-    {
-        $this->dispatch('update-total-payment', $type, $this->depositAmount);
     }
 }

@@ -21,8 +21,7 @@
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                            >
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
                             Travellers
@@ -40,26 +39,18 @@
 
                     @if (count($tripRooms) > 0)
                         <div
-                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                        >
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-tc_xl inline-flex items-center gap-4">
-                            <span
-                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                            >
-                                {{ $order++ }}
-                            </span>
+                                <span
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                    {{ $order++ }}
+                                </span>
                                 Rooms
                             </h3>
 
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-4"
-                            ></div>
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-                            <livewire:accommodation
-                                :trip-rooms="$tripRooms"
-                                :oldData="old()"
-                                :currency="$currency"
-                            />
+                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
                         </div>
                     @endif
 
@@ -68,8 +59,7 @@
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
-                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                                >
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
                                 Extra Services
@@ -85,8 +75,7 @@
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                            >
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
                             Add Traveller Details
@@ -97,28 +86,17 @@
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
-                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
-                    >
-                        <livewire:trip-summary
-                            :trip="$trip"
-                            :trip-dates="$tripDates"
-                            :categories="$priceCategories"
-                            :date="$date"
-                            :extra-services="$extraServices"
-                            type="mobile"
-                            :currency="$currency"
-                            :oldData="old()"
-                            :bookingFee="$bookingFee"
-                            :trip-rooms="$tripRooms"
-                        />
+                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
+                        <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
+                            :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()" :bookingFee="$bookingFee"
+                            :trip-rooms="$tripRooms" />
                     </div>
 
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                            >
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
                             Add Payment Details
@@ -143,14 +121,11 @@
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
 
-                                <input
-                                    type="hidden"
-                                    name="reference"
-                                    value="{{ request()->has("reference") ? request()->reference : "" }}"
-                                />
+                                <input type="hidden" name="reference"
+                                    value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
 
-                                <livewire:deposit-amount :trip="$trip" :currency="$currency"/>
+                                <livewire:deposit-amount :trip="$trip" :currency="$currency" />
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
@@ -244,18 +219,9 @@
                     </div>
                 </div>
                 <div class="flex-[0_0_380px] hidden lg:block">
-                    <livewire:trip-summary
-                        :trip="$trip"
-                        :trip-dates="$tripDates"
-                        :categories="$priceCategories"
-                        :date="$date"
-                        :extra-services="$extraServices"
-                        type="desktop"
-                        :currency="$currency"
-                        :oldData="old()"
-                        :bookingFee="$bookingFee"
-                        :trip-rooms="$tripRooms"
-                    />
+                    <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
+                        :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()" :bookingFee="$bookingFee"
+                        :trip-rooms="$tripRooms" />
                 </div>
             </div>
         </div>
