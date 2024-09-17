@@ -23,17 +23,22 @@ class Accommodation extends Component
      */
     public function mount(Collection $tripRooms, string $currency, $oldData): void
     {
+        $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
+
         // Convert collection to array and add quantity = 0 to all trip rooms
-        $this->tripRooms = $tripRooms->map(function ($tripRoom) {
+        $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
             $tripRoom['quantity'] = 0;
+            if (count($oldTripRooms)){
+                $oldTripRoom = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
+                $tripRoom["quantity"] = $oldTripRoom["quantity"] ?? 0;
+            }
             $tripRoom['enabled']  = true;
             return $tripRoom;
         })->toArray();
 
-//        if (count($oldData) > 0) {
-//            $oldTripRooms = collect($oldData['trip_rooms']);
-//            $tripGlobalSetting = GlobalRoomSetting::all();
-//        }
+        if (count($oldData)){
+            $this->travellerCount = count($oldData['person']) ?? 1;
+        }
 
         $this->currency = $currency;
         $this->oldData = $oldData;
@@ -89,7 +94,10 @@ class Accommodation extends Component
         $totalSelectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
         $currentSelectedRoomCapacity = $this->tripRooms[$index]['no_of_guests'];
         $alreadySelectedRoomCapacity = $totalSelectedRoomCapacity - $currentSelectedRoomCapacity;
-
+        logger("KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK");
+        logger($totalSelectedRoomCapacity. $currentSelectedRoomCapacity. $alreadySelectedRoomCapacity);
+        logger($this->tripRooms[$index]['no_of_guests'] . $this->travellerCount);
+        logger($this->tripRooms);
 //        make all validation_error_message empty
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['validation_error_message'] = '';
@@ -113,6 +121,8 @@ class Accommodation extends Component
             $this->tripRooms[$index]['quantity'] = max($this->tripRooms[$index]['quantity'] - 1, 0);
             return;
         }
+logger("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
+        logger($this->tripRooms);
 
         // disable rooms with capacity greater than the number of nomads Traveller
 //        $this->tripRooms = array_map(function ($tripRoom) use ($totalSelectedRoomCapacity, $index) {

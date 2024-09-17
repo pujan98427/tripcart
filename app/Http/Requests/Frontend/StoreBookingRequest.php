@@ -24,7 +24,6 @@ class StoreBookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        dd(request()->all());
         return [
             'amount'                            => ['required', 'numeric', 'min:0'],
             'discount'                          => ['numeric', 'numeric', 'min:0'],
@@ -72,7 +71,7 @@ class StoreBookingRequest extends FormRequest
         }
 
         $validator->after(function ($validator) use ($totalTravellers, $totalRoomCapacity) {
-            if ($totalTravellers == $totalRoomCapacity) {
+            if ($totalTravellers != $totalRoomCapacity) {
                 $validator->errors()->add('accommodation', 'The total number of travellers must be equal to the total room capacity.');
             }
         });
