@@ -242,7 +242,7 @@ const confirmDeleteSelected = () => {
                                                         <router-link
                                                             class="line-clamp-2 hover:text-primary-100"
                                                             :to="{
-                                                                name: 'update-activity',
+                                                                name: 'trip-extra-services-edit',
                                                                 params: {
                                                                     slug: service.slug,
                                                                 },
