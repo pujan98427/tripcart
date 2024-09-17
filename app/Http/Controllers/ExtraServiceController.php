@@ -10,6 +10,7 @@ use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Symfony\Component\HttpFoundation\Response;
@@ -157,9 +158,9 @@ class ExtraServiceController extends Controller
         }
     }
 
-    public function delete(string $slug): void
+    public function deleteData(Request $request): void
     {
-        ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->delete();
+        ExtraService::where("agency_id", userAgency('id'))->whereIn('slug', $request)->delete();
 
         ApiResponse::noContent();
     }
