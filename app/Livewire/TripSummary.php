@@ -1,4 +1,6 @@
-<?php namespace App\Livewire;
+<?php
+
+namespace App\Livewire;
 
 use App\Enums\DepositType;
 use App\Models\BookingFee;
@@ -217,7 +219,8 @@ class TripSummary extends Component
             foreach ($this->dateWithPrice->prices as $price) {
                 $tempPrice[] = [
                     'category_id'   => $price->trip_price_category_id,
-                    'selling_price' => $price->selling_price, 'crossed_price' => $price->crossed_price
+                    'selling_price' => $price->selling_price,
+                    'crossed_price' => $price->crossed_price
                 ];
             }
             foreach ($tempPrice as $temp) {
@@ -239,7 +242,8 @@ class TripSummary extends Component
         }
         foreach ($this->trip->prices as $price) {
             $tempPrice[] = [
-                'category_id'   => $price->trip_price_category_id, 'selling_price' => $price->selling_price,
+                'category_id'   => $price->trip_price_category_id,
+                'selling_price' => $price->selling_price,
                 'crossed_price' => $price->crossed_price
             ];
         }
@@ -265,8 +269,12 @@ class TripSummary extends Component
         foreach ($this->extraServices as $service) {
             $item = $service->extra_service_items->first();
             array_push($this->initialServicesForReference, [
-                'id'    => $service->id, 'title' => $service->title, 'service_title' => $item->title,
-                'price' => $item->price, 'quantity' => 0, 'service_item_slug' => $item->slug
+                'id'    => $service->id,
+                'title' => $service->title,
+                'service_title' => $item->title,
+                'price' => $item->price,
+                'quantity' => 0,
+                'service_item_slug' => $item->slug
             ]);
         }
         foreach ($this->initialServicesForReference as $service) {
@@ -279,12 +287,6 @@ class TripSummary extends Component
 
     {
         return view('livewire.trip-summary');
-    }
-
-    #[Computed]
-    public function baseDepositAmount()
-    {
-        return $this->depositAmount;
     }
 
     #[On('update-deposit-amount')]
