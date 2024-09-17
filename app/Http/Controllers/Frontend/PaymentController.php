@@ -142,7 +142,7 @@ class PaymentController extends Controller
         $navigations = $agency->navigationMenuProvider();
 
         if ($paymentDetail) {
-            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $currency);
+            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,

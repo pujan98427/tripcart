@@ -96,31 +96,36 @@
                             </p>
                             <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomPrice }}</strong>
                         </div>
-                        <div class="flex  justify-between">
-                            <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
-                                Extra Services
 
-                                @foreach($booking->bookkeepings as $keeping)
-                                    @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                                        <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
-                                    @endif
-                                @endforeach
-                            </p>
-                            <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $extraServiceSum }}</strong>
-                        </div>
+                        @if($extraServiceSum > 0)
+                            <div class="flex  justify-between">
+                                <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
+                                    Extra Services
 
-                        <div class="flex  justify-between">
-                            <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
-                                Rooms
+                                    @foreach($booking->bookkeepings as $keeping)
+                                        @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
+                                            <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
+                                        @endif
+                                    @endforeach
+                                </p>
+                                <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $extraServiceSum }}</strong>
+                            </div>
+                        @endif
 
-                                @foreach($booking->bookkeepings as $keeping)
-                                    @if($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
-                                        <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable?->globalRoomSetting?->room_type }} x {{$currency}}{{ $keeping->base_price }}</span>
-                                    @endif
-                                @endforeach
-                            </p>
-                            <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $tripRoomPrice }}</strong>
-                        </div>
+                        @if($tripRoomPrice > 0)
+                            <div class="flex  justify-between">
+                                <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
+                                    Rooms
+                                    @foreach($booking->bookkeepings as $keeping)
+                                        @if($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
+                                            <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable?->globalRoomSetting?->room_type }} x {{$currency}}{{ $keeping->base_price }}</span>
+                                        @endif
+                                    @endforeach
+                                </p>
+                                <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $tripRoomPrice }}</strong>
+                            </div>
+                        @endif
+
                         @if ($showBookingFee)
                             <div class="flex  justify-between">
                                 <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">

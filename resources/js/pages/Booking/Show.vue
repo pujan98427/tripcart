@@ -33,6 +33,7 @@ const toast = createToaster();
 const editable = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
+const rooms = ref([]);
 const booking_fee = ref([]);
 const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
@@ -63,26 +64,24 @@ const booking = ref<Booking>({
             updated: "",
         },
         total: 0,
-        list: [
-            {
-                leader: false,
-                honorific: "",
-                name: "",
-                first_name: "",
-                last_name: "",
-                email: "",
-                phone: "",
-                child: false,
-                adult: false,
-                dob: {
-                    day: 0,
-                    month: 0,
-                    year: 0,
-                },
-                country: "",
-                is_newly_added: false,
+        list: [{
+            leader: false,
+            honorific: "",
+            name: "",
+            first_name: "",
+            last_name: "",
+            email: "",
+            phone: "",
+            child: false,
+            adult: false,
+            dob: {
+                day: 0,
+                month: 0,
+                year: 0
             },
-        ],
+            country: "",
+            is_newly_added: false
+        }]
     },
     payment: {
         id: "",
@@ -100,8 +99,8 @@ const booking = ref<Booking>({
         total: 0,
         paid: 0,
         due_amount: 0,
-        updated: "",
-    },
+        updated: ""
+    }
 });
 const loading = ref(false);
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -109,7 +108,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     "booking.date.start": [],
     "booking.date.end": [],
     "booking.date.booked": [],
-    "booking.travelers.total": [],
+    "booking.travelers.total": []
 });
 
 interface PriceDetails {
@@ -150,26 +149,24 @@ interface Booking {
             updated: string;
         };
         total: number;
-        list?: [
-            {
-                leader?: boolean;
-                honorific: string;
-                name: string;
-                first_name: string;
-                last_name: string;
-                email: string;
-                phone: string;
-                child: boolean;
-                adult: boolean;
-                dob: {
-                    day: number;
-                    month: number;
-                    year: number;
-                };
-                country: string;
-                is_newly_added: boolean;
-            },
-        ];
+        list?: [{
+            leader?: boolean;
+            honorific: string;
+            name: string;
+            first_name: string;
+            last_name: string;
+            email: string;
+            phone: string;
+            child: boolean;
+            adult: boolean;
+            dob: {
+                day: number;
+                month: number;
+                year: number;
+            };
+            country: string;
+            is_newly_added: boolean;
+        }];
     };
     payment?: {
         id: number | string;
@@ -179,7 +176,7 @@ interface Booking {
         paid: number;
         due_amount: number;
         updated: string;
-    };
+    },
     incompletepayment?: {
         id: number | string;
         status: string;
@@ -192,12 +189,10 @@ interface Booking {
 }
 
 // watch booking.value.travelers.list.length and update total travellers
-watch(
-    () => booking.value.travelers.list.length,
-    (newVal) => {
-        booking.value.travelers.total = newVal;
-    },
-);
+watch(() => booking.value.travelers.list.length, (newVal) => {
+    booking.value.travelers.total = newVal;
+});
+
 
 async function fetchBooking(): void {
     try {
@@ -205,6 +200,7 @@ async function fetchBooking(): void {
         booking.value = response.data.data.booking;
         nationalities.value = response.data.data.nationalities;
         add_ons.value = response.data.data.extra_services;
+        rooms.value = response.data.data.rooms;
         booking_fee.value = response.data.data.booking_fee;
         currency.value = response.data.data.currency;
         price_details.value = response.data.data.price_details;
@@ -228,10 +224,10 @@ const addTraveller = (): void => {
         dob: {
             day: 0,
             month: 0,
-            year: 0,
+            year: 0
         },
         country: "",
-        is_newly_added: true,
+        is_newly_added: true
     });
 
     //update total costs and no of traveller
@@ -241,13 +237,12 @@ const addTraveller = (): void => {
 
     price_categories.value.forEach((category) => {
         const group_discounts = booking.value.trip.group_discounts[category.id];
-        Object.entries(price_details.value).forEach((entry) => {
+        Object.entries(price_details.value).forEach(entry => {
             const [key, detail] = entry;
             if (category.slug == "adult" && key == "adult") {
-                price_details.value[category.slug].quantity =
-                    booking.value.travelers.list.filter(
-                        (traveller) => traveller[key],
-                    ).length;
+                price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
+                    (traveller) => traveller[key]
+                ).length;
 
                 // adjust group discounts if available
                 if (
@@ -342,7 +337,7 @@ function __formatLocalDate(selectedDate: string): string {
 
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
-        "0",
+        "0"
     )}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
@@ -386,16 +381,16 @@ function goBack(): void {
                             <Button
                                 :outline="true"
                                 @click="editable = !editable"
-                                >{{ editable ? "Cancel" : "Edit" }}</Button
+                            >{{ editable ? "Cancel" : "Edit" }}</Button
                             >
                             <Button
                                 @click="updateBooking"
                                 v-show="editable"
                                 class="inline-flex"
-                                ><spinner-svg1
-                                    v-if="loading"
-                                    class="mr-1 mt-0.5"
-                                />Save</Button
+                            ><spinner-svg1
+                                v-if="loading"
+                                class="mr-1 mt-0.5"
+                            />Save</Button
                             >
                         </div>
                     </div>
@@ -430,7 +425,7 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >Booked Date</label
+                                        >Booked Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select booking dates"
@@ -456,7 +451,7 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >Start Date</label
+                                        >Start Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select start dates"
@@ -482,7 +477,7 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >End Date</label
+                                        >End Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select end dates"
@@ -507,7 +502,7 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >No. of Travellers</label
+                                        >No. of Travellers</label
                                         >
                                         <div class="relative mt-1.5">
                                             <Input
@@ -521,7 +516,7 @@ function goBack(): void {
                                             />
                                             <span
                                                 class="text-base-30 absolute left-3.5 top-3"
-                                                ><UserSvg
+                                            ><UserSvg
                                             /></span>
                                         </div>
                                     </div>
@@ -548,17 +543,17 @@ function goBack(): void {
                                                     index == 0
                                                         ? "Lead Traveller"
                                                         : traveller.child
-                                                          ? "Child"
-                                                          : "Adult"
+                                                            ? "Child"
+                                                            : "Adult"
                                                 }})
                                             </template>
                                         </h4>
                                         <div class="">
                                             <label class="font-semibold">
                                                 Full Name<span
-                                                    class="text-alert-red"
-                                                    >*</span
-                                                >
+                                                class="text-alert-red"
+                                            >*</span
+                                            >
                                             </label>
                                             <div
                                                 class="flex gap-4 items-center mt-3"
@@ -579,7 +574,7 @@ function goBack(): void {
                                                     >
                                                         <template #no-options>
                                                             <span
-                                                                >Select
+                                                            >Select
                                                                 Title</span
                                                             >
                                                         </template>
@@ -637,9 +632,9 @@ function goBack(): void {
                                         >
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Email Address
+                                                >Email Address
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <Input
@@ -659,9 +654,9 @@ function goBack(): void {
                                             </div>
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Phone Number
+                                                >Phone Number
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <Input
@@ -685,9 +680,9 @@ function goBack(): void {
                                         >
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Date of Birth
+                                                >Date of Birth
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <div
@@ -748,9 +743,9 @@ function goBack(): void {
 
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Nationality
+                                                >Nationality
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
 
@@ -762,35 +757,29 @@ function goBack(): void {
                                                     :disabled="!editable"
                                                 >
                                                     <template #no-options>
-                                                        <span
-                                                            >Select
-                                                            Nationality</span
-                                                        >
+                                                        <span>Select Nationality</span>
                                                     </template>
                                                 </v-select>
                                                 <ValidationError
-                                                    :errors="
-                                                        validationErrors[
-                                                            `booking.travelers.list.${index}.country`
-                                                        ]
-                                                    "
+                                                    :errors="validationErrors[`booking.travelers.list.${index}.country`]"
                                                 />
                                             </div>
                                         </div>
                                     </template>
-                                    <div class="" v-if="editable">
-                                        <button
-                                            @click="addTraveller"
-                                            class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
-                                        >
-                                            <span class="">
-                                                <AddSvg />
-                                            </span>
-                                            Add New Traveller
-                                        </button>
-                                    </div>
+                                    <!--                  <div class="" v-if="editable">-->
+                                    <!--                    <button-->
+                                    <!--                      @click="addTraveller"-->
+                                    <!--                      class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
+                                                      >-->
+                                    <!--                                            <span class="">-->
+                                    <!--                                                <AddSvg />-->
+                                    <!--                                            </span>-->
+                                    <!--                      Add New Traveller-->
+                                    <!--                    </button>-->
+                                    <!--                  </div>-->
                                 </div>
                             </div>
+
                             <!-- Add-ons Details -->
                             <div class="mt-12" v-if="add_ons.length > 0">
                                 <h3 class="text-xl">Add-ons Details</h3>
@@ -800,87 +789,159 @@ function goBack(): void {
                                 >
                                     <table class="w-full rounded-lg">
                                         <thead class="w-full">
-                                            <tr
-                                                class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                             >
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
-                                                >
-                                                    S.N
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Add-on
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Qty
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
-                                                >
-                                                    Cost
-                                                </th>
-                                            </tr>
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Add-on
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+                                        </tr>
                                         </thead>
                                         <tbody class="w-full">
-                                            <template
-                                                v-for="(
+                                        <template
+                                            v-for="(
                                                     add_on, index
                                                 ) in add_ons"
+                                        >
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
-                                                <tr
-                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
                                                 >
-                                                    <td
-                                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
-                                                    >
-                                                        {{ index + 1 }}.
-                                                    </td>
+                                                    {{ index + 1 }}.
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ add_on.title }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.title }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ add_on.quantity }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.quantity }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm text-center text-base-70"
-                                                    >
-                                                        {{ add_on.cost }}
-                                                    </td>
-                                                </tr>
-                                            </template>
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70 "
+                                                >
+                                                    {{ add_on.cost }}
+                                                </td>
+
+                                            </tr>
+                                        </template>
                                         </tbody>
                                     </table>
+
                                 </div>
                             </div>
-                            <!-- Payment Details -->
 
+                            <!-- Room Details -->
+                            <div class="mt-12" v-if="rooms.length > 0">
+                                <h3 class="text-xl">Rooms Details</h3>
+
+                                <div
+                                    class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                                >
+                                    <table class="w-full rounded-lg">
+                                        <thead class="w-full">
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
+                                            >
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Room
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+
+
+                                        </tr>
+                                        </thead>
+                                        <tbody class="w-full">
+                                        <template v-for="(room, index) in rooms">
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                            >
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                                >
+                                                    {{ index + 1 }}.
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.title }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.quantity }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70 "
+                                                >
+                                                    {{ room.cost }}
+                                                </td>
+
+                                            </tr>
+                                        </template>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+
+                            <!-- Payment Details -->
                             <div class="mt-12">
                                 <h3 class="text-xl">Payment Details</h3>
-                                <div
-                                    class="border-b border-base-30 mt-4 mb-6"
-                                ></div>
+                                <div class="border-b border-base-30 mt-4 mb-6"></div>
                                 <div class="">
+
                                     <div
-                                        class="flex gap-4 md:gap-6 flex-col md:flex-row"
-                                        v-if="
-                                            booking.payment &&
-                                            booking.payment.id
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row "
+                                        v-if="booking.payment && booking.payment.id
                                         "
                                     >
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Payment Gateway
+                                            >Payment Gateway
                                             </label>
                                             <Input
                                                 placeholder="Stripe"
@@ -892,7 +953,7 @@ function goBack(): void {
                                         </div>
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Total Amount
+                                            >Total Amount
                                             </label>
                                             <Input
                                                 placeholder="$6000"
@@ -912,7 +973,7 @@ function goBack(): void {
                                     >
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Payment Gateway
+                                            >Payment Gateway
                                             </label>
                                             <Input
                                                 placeholder="Stripe"
@@ -927,7 +988,7 @@ function goBack(): void {
                                         </div>
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Total Amount
+                                            >Total Amount
                                             </label>
                                             <Input
                                                 placeholder="$6000"
@@ -967,7 +1028,7 @@ function goBack(): void {
                                     </div>
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
-                                            >Notes
+                                        >Notes
                                         </label>
                                         <textarea
                                             v-autoResize
@@ -999,7 +1060,7 @@ function goBack(): void {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Duration:</label
+                                        >Duration:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.trip.duration }}</strong
@@ -1009,7 +1070,7 @@ function goBack(): void {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Starts on:</label
+                                        >Starts on:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.date.start }}
@@ -1019,7 +1080,7 @@ function goBack(): void {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Ends on:</label
+                                        >Ends on:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.date.end }}
@@ -1029,7 +1090,7 @@ function goBack(): void {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >No. of Travellers:</label
+                                        >No. of Travellers:</label
                                         >
                                         <strong class="flex-1">
                                             {{
@@ -1050,12 +1111,12 @@ function goBack(): void {
                                     >
                                         <div class="basis-[190px]">
                                             <label class="block">{{
-                                                detail.slug == "adult"
-                                                    ? "Base Price"
-                                                    : "Single Supplement"
-                                            }}</label>
+                                                    detail.slug == "adult"
+                                                        ? "Base Price"
+                                                        : "Single Supplement"
+                                                }}</label>
                                             <span class="text-base-70"
-                                                >{{
+                                            >{{
                                                     detail.quantity
                                                 }}
                                                 Travellers ({{ detail.label }})
@@ -1075,33 +1136,40 @@ function goBack(): void {
                                     >
                                         <div class="basis-[190px]">
                                             <label class="block">{{
-                                                add_on.title
-                                            }}</label>
-                                            <span class="text-base-70"
-                                                >{{ add_on.quantity }} x
-                                                {{ currency
-                                                }}{{ add_on.base_price }}
-                                            </span>
+                                                    add_on.title
+                                                }}</label>
+                                            <span class="text-base-70 ">{{ add_on.quantity }} x {{ currency }}{{ add_on.base_price }} </span>
                                         </div>
                                         <strong class="flex-1 text-right">
-                                            {{ currency
-                                            }}{{ add_on.cost }}</strong
+                                            {{ currency }}{{ add_on.cost }}</strong
                                         >
                                     </div>
+
                                     <div
+                                        v-for="room in rooms"
                                         class="flex text-sm justify-between gap-3"
-                                        v-if="
-                                            booking_fee &&
-                                            booking_fee.show_booking_fee
+                                    >
+                                        <div class="basis-[190px]">
+                                            <label class="block "
+                                            >{{ room.title }}</label
+                                            >
+                                            <span class="text-base-70 ">{{ room.quantity }} x {{ currency }}{{ room.base_price }} </span>
+                                        </div>
+                                        <strong class="flex-1 text-right">
+                                            {{ currency }}{{ room.cost }}</strong
+                                        >
+                                    </div>
+
+                                    <div class="flex text-sm justify-between gap-3" v-if="booking_fee && booking_fee.show_booking_fee
                                         "
                                     >
                                         <div class="basis-[190px]">
                                             <label class="block">{{
-                                                booking_fee.label
-                                            }}</label>
+                                                    booking_fee.label
+                                                }}</label>
                                         </div>
                                         <strong class="flex-1 text-right"
-                                            >{{ currency
+                                        >{{ currency
                                             }}{{ booking_fee.amount }}</strong
                                         >
                                     </div>
@@ -1127,7 +1195,7 @@ function goBack(): void {
                                     >
                                         <strong
                                             class="basis-[135px] text-lg font-semibold"
-                                            >Total Price</strong
+                                        >Total Price</strong
                                         >
                                         <strong
                                             class="flex-1 text-xl text-right"
@@ -1137,7 +1205,7 @@ function goBack(): void {
                                                 booking.payment.total
                                                     ? booking.payment.total
                                                     : booking.incompletepayment
-                                                          .total
+                                                        .total
                                             }}</strong
                                         >
                                     </div>
@@ -1146,7 +1214,7 @@ function goBack(): void {
                                     ></div>
                                     <div class="flex justify-between gap-3">
                                         <strong class="basis-[135px] text-lg"
-                                            >Deposit Today:</strong
+                                        >Deposit Today:</strong
                                         >
                                         <strong class="flex-1 text-right">
                                             {{ currency }}0</strong

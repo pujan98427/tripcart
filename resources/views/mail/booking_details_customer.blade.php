@@ -24,26 +24,47 @@
             @endforeach
         </p>
         <strong class="text-base-90 w-2/4 text-right">
-            {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount }}
+            {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomSum }}
         </strong>
     </div>
-    <div class="flex justify-between">
-        <p class="w-2/4">
-            Extra Services 
-            @foreach ($booking->bookkeepings as $keeping)
-                @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
-                    <span class="block [rgb(var(--base-color-80))] mt-1">
+    @if($extraServiceSum > 0)
+        <div class="flex justify-between">
+            <p class="w-2/4">
+                Extra Services
+                @foreach ($booking->bookkeepings as $keeping)
+                    @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
+                        <span class="block [rgb(var(--base-color-80))] mt-1">
                         {{ $keeping->quantity }}
-                        {{ $keeping->accountable->title }} x
+                            {{ $keeping->accountable->title }} x
                         {{ $currency }}{{ $keeping->base_price }}
                     </span>
-                @endif
-            @endforeach
-        </p>
-        <strong class="text-base-90 w-2/4 text-right">
-            {{ $currency }}{{ $extraServiceSum }}
-        </strong>
-    </div>
+                    @endif
+                @endforeach
+            </p>
+            <strong class="text-base-90 w-2/4 text-right">
+                {{ $currency }}{{ $extraServiceSum }}
+            </strong>
+        </div>
+    @endif
+    @if($tripRoomSum > 0)
+        <div class="flex justify-between">
+            <p class="w-2/4">
+                Rooms
+                @foreach ($booking->bookkeepings as $keeping)
+                    @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
+                        <span class="block [rgb(var(--base-color-80))] mt-1">
+                        {{ $keeping->quantity }}
+                            {{ $keeping->accountable->globalRoomSetting?->room_type ?? "Deleted Room" }} x
+                        {{ $currency }}{{ $keeping->base_price }}
+                    </span>
+                    @endif
+                @endforeach
+            </p>
+            <strong class="text-base-90 w-2/4 text-right">
+                {{ $currency }}{{ $tripRoomSum }}
+            </strong>
+        </div>
+    @endif
     @if ($showBookingFee)
         <div class="flex justify-between">
             <p class="w-2/4">

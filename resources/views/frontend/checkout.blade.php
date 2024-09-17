@@ -233,34 +233,86 @@
         document
             .querySelector('.booking-button button[type=submit]')
             .addEventListener('click', function(event) {
+                event.preventDefault();
+
                 // Get the container element
                 const container = document.getElementById('checkout-container');
-                // Get all input and select elements within the container
-                const elements = container.querySelectorAll('input, select');
-                // Iterate over each element to check if it is required and empty
-                elements.forEach((element) => {
+                // Select all input and select elements except those with id starting with 'accommodation_'
+                const elements = Array.from(container.querySelectorAll('input, select')).filter(element => {
+                    return !(element.tagName.toLowerCase() === 'input' && element.id.startsWith('accommodation_'));
+                });
+                let hasErrors = false;
+                let firstErrorElement = null;
+
+                // Helper function to show or hide error messages
+                function handleError(element, message) {
                     const elementID = element.getAttribute('id');
-                    const span = container.querySelector(
-                        `span[data-for="${elementID}"]`,
-                    );
-                    const errorWrapperElement = document.getElementById(
-                        `error-${elementID}-wrapper`,
-                    );
-                    if (
-                        element.hasAttribute('required') &&
-                        !element.value.trim()
-                    ) {
-                        if (span) {
-                            span.textContent = `The ${formatLabelFromId(elementID)} field is required.`;
-                            errorWrapperElement.classList.remove('hidden');
+                    const span = container.querySelector(`span[data-for="${elementID}"]`);
+                    const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
+
+                    if (span) {
+                        span.textContent = message || '';
+                        errorWrapperElement.classList.toggle('hidden', !message);
+                        if (message && !firstErrorElement) {
+                            firstErrorElement = element; // Capture the first element with an error
                         }
+                    }
+                }
+
+                // Validate room capacity and number of travelers
+                const roomCapacityInputs = document.querySelectorAll('input[data-room-capacity]');
+                if (roomCapacityInputs.length) {
+                    const totalTravellers = parseInt(document.getElementById('total-traveller').innerHTML, 10);
+                    let totalGuests = 0;
+
+                    roomCapacityInputs.forEach((input) => {
+                        const roomCapacity = parseInt(input.getAttribute('data-room-capacity'), 10);
+                        const quantity = parseInt(input.value, 10);
+
+                        if (!isNaN(quantity) && !isNaN(roomCapacity)) {
+                            totalGuests += roomCapacity * quantity;
+                        }
+                    });
+
+                    let element = document.getElementById('accommodation_0');
+                    if (totalGuests !== totalTravellers) {
+                        hasErrors = true;
+                        handleError(element, 'Please select the required number of rooms.');
                     } else {
-                        if (span) {
-                            span.textContent = '';
-                            errorWrapperElement.classList.add('hidden');
+                        handleError(element);
+                    }
+                }
+
+                // Validate input and select elements
+                elements.forEach((element) => {
+                    const isRequired = element.hasAttribute('required');
+                    const value = element.value.trim();
+                    const elementID = element.getAttribute('id');
+
+                    if (elementID){
+                        if (isRequired && !value) {
+                            hasErrors = true;
+                            handleError(element, `The ${formatLabelFromId(elementID)} field is required.`);
+                        } else if (elementID.includes('name') && /\d/.test(value)) {
+                            hasErrors = true;
+                            handleError(element, `The ${formatLabelFromId(elementID)} field should not contain numbers.`);
+                        } else {
+                            handleError(element);
                         }
                     }
                 });
+
+
+                // Scroll to and focus the first error element if any errors exist
+                if (hasErrors && firstErrorElement) {
+                    firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    firstErrorElement.focus();
+                }
+
+                // Submit the form if there are no errors
+                if (!hasErrors) {
+                    document.getElementById('checkout-form').submit();
+                }
             });
 
         function formatLabelFromId(id) {
