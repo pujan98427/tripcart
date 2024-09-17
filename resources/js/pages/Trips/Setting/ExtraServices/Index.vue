@@ -9,7 +9,8 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import { createToaster } from "@/toast";
-import { onMounted, ref } from "vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import { onMounted, ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
@@ -21,8 +22,9 @@ import {
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 
 const showModal = ref(false);
-const serviceSlug = ref([]);
 const serviceIndex = ref([]);
+const checkedExtraServices = ref([]);
+const isAllSelected = ref(false);
 const router = useRouter();
 const toast = createToaster();
 const extraService = ref([]);
@@ -55,27 +57,57 @@ const fetchExtraServices = async () => {
     }
 };
 
+
+/**
+ * Delete extra services methods
+ */
+
 const deleteExtraService = async () => {
     try{
-        await deleteExtraServiceData(serviceSlug.value);
-        extraService.value.splice(serviceIndex.value, 1);
+        await deleteExtraServiceData(checkedExtraServices.value);
+        fetchExtraServices();
         showModal.value = false;
+        checkedExtraServices.value = [];
         toast.success("Deleted Successfully");
     }catch (error) {
         toast.error("Error while deleting add-ons");
     }
 };
 
-const modalShow = (slug, index) => {
-    showModal.value = true;
-    serviceSlug.value = slug;
-    serviceIndex.value = index;
-};
-
 const cancelModal = () => {
     showModal.value = false;
-    serviceSlug.value = [];
     serviceIndex.value = [];
+};
+
+const toggleDeleteModal = (slug) => {
+    showModal.value = !showModal.value;
+    checkedExtraServices.value.push(slug);
+};
+
+const checkAllExtraServices = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedExtraServices.value = extraService.value.map(
+            (service) => service.slug,
+        );
+    } else {
+        checkedExtraServices.value = [];
+    }
+};
+
+const isAllChecked = computed(() => {
+    return checkedExtraServices.value.length === extraService.value.length;
+});
+
+const cancelDeleteSelected = () => {
+    checkedExtraServices.value = [];
+    isAllSelected.value = false;
+    showModal.value = false;
+};
+
+const confirmDeleteSelected = () => {
+    showModal.value = true;
 };
 </script>
 
@@ -116,14 +148,28 @@ const cancelModal = () => {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                     >
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            >
-                                            
-                                            Name
-                                            </span>
+                                        <span
+                                            class="inline-flex items-center"
+                                        >
+                                            <input
+                                                id="checkAllExtraServices"
+                                                v-model="isAllSelected"
+                                                class="hidden select-all-checkbox"
+                                                type="checkbox"
+                                                :checked="isAllChecked"
+                                                @click="checkAllExtraServices"
+                                            />
+                                            <label
+                                                for="checkAllExtraServices"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            ></label>
+                                        </span>
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                            > Name
+                                        </span>
                                     </th>
 
                                     <th
@@ -142,43 +188,71 @@ const cancelModal = () => {
                                         :key="index"
                                         class="border-b border-base-20 last:border-b-0"
                                     >
-                                        <td
-                                            class="px-6 py-4 font-medium  text-sm text-base-100 text-left align-middle"
-                                        >
-
-                                        <span
-                                                class="align-middle  inline-block mr-3"
+                                    <td
+                                                class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
-                                                    <img v-if="service.image"
+                                                <span
+                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                                >
+                                                    <span
+                                                        class="inline-flex items-center"
+                                                    >
+                                                        <input
+                                                            :id="service.slug"
+                                                            v-model="
+                                                                checkedExtraServices
+                                                            "
+                                                            class="hidden simple-checkbox"
+                                                            type="checkbox"
+                                                            :value="
+                                                                service.slug
+                                                            "
+                                                        />
+                                                        <label
+                                                            :for="service.slug"
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                        ></label>
+                                                    </span>
+                                                </span>
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
+                                                    <span
+                                                        v-if="service.image"
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                    >
+                                                        <img
                                                         :src="service.image"
-                                                        alt="add-on image"
-                                                        class="w-10 h-10 object-cover rounded-lg"
-                                                    />
+                                                            alt="Add on image"
+                                                            class="w-10 h-10 object-cover rounded-lg"
+                                                        />
+                                                    </span>
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-else
+                                                    >
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
+                                                    </span>
 
-                                                    <PlaceholderSvg v-else
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
-                                                </span>
-
-                                            <span
-                                                class="align-middle inline-block overflow-hidden"
-                                            >
-                                            <router-link
-                                                class="inline-block relative hoverElement text-base-100 hover:text-primary-100 cursor-pointer"
-                                                :to="{
-                                                        name: 'trip-extra-services-edit',
-                                                        params: {
-                                                            slug: service.slug,
-                                                        },
-                                                    }"
-                                            >
-                                                {{ service.title }}
-                                            </router-link>
-                                                </span>
-
-                                        
-                                        </td>
-
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
+                                                        <router-link
+                                                            class="line-clamp-2 hover:text-primary-100"
+                                                            :to="{
+                                                                name: 'update-activity',
+                                                                params: {
+                                                                    slug: service.slug,
+                                                                },
+                                                            }"
+                                                        >
+                                                            {{ service.title }}
+                                                        </router-link>
+                                                    </span>
+                                                </div>
+                                            </td>
                                         <td
                                             class="px-6 py-4 text-center inline-flex items-center gap-4"
                                         >
@@ -215,13 +289,12 @@ const cancelModal = () => {
                                                 class="inline-block relative group"
                                             >
                                                     <delete-svg
+                                                        class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
                                                         @click="
-                                                            modalShow(
+                                                            toggleDeleteModal(
                                                                 service.slug,
-                                                                index,
                                                             )
                                                         "
-                                                        class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
                                                     />
                                                     <span
                                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -254,6 +327,21 @@ const cancelModal = () => {
                     @confirmDelete="deleteExtraService()"
                     @cancelDelete="cancelModal"
                 />
+            </transition>
+            <transition
+                enter-active-class="transition-all ease duration-200"
+                enter-from-class="opacity-0"
+                enter-to-class="translate-y-0"
+                leave-active-class="transition-all ease duration-200"
+                leave-from-class="translate-y-0"
+                leave-to-class="opacity-0 translate-y-10"
+            >
+                <MultiDelete
+                    v-if="checkedExtraServices.length > 0"
+                    :imageIds="checkedExtraServices"
+                    @deleteClicked="confirmDeleteSelected"
+                    @deleteCancelled="cancelDeleteSelected"
+                ></MultiDelete>
             </transition>
         </main>
     </Layout>
