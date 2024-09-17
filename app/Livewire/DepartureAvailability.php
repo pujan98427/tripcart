@@ -15,15 +15,17 @@ class DepartureAvailability extends Component
     public $bookingCardClass = 'hidden';
     public $bookingButtonSelfClass = 'block';
     public $isDataLoading = false;
+    public $isPreview = false;
     public $currency = '';
 
-    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit)
+    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview)
     {
         $this->dates = $dates;
         $this->currency = $currency;
         $this->groupDiscounts = $groupDiscounts;
         $this->cutOfTime = $cutOfTime;
         $this->cutOfUnit = $cutOfUnit;
+        $this->isPreview = $isPreview;
     }
 
     public function toggleHandler($index): void

@@ -238,7 +238,7 @@ async function confirmDelete() {
                     </template>
                     <Button
                         type="submit"
-                        classes="py-[7px] px-6 block mt-6 inline-flex"
+                        classes=" block mt-6 inline-flex"
                     >
                         <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
                     </Button>

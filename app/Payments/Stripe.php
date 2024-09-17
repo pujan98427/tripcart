@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Payments;
 
@@ -25,8 +25,7 @@ class Stripe extends Payment
             $this->setConfig();
             \Stripe\Stripe::setApiKey($this->config['secret_key']);
 
-            $orderAmount = $this->booking->amount;
-
+            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
             $payment = $this->createPayment(PaymentStatusType::STARTED);
 
             $currency  = BookingService::getCurrencyCode($this->booking, false);
@@ -54,10 +53,12 @@ class Stripe extends Payment
                             ]
                         )
                     ),
-                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id)]
+                    'cancel_url' => route(
+                        'payments.cancel',
+                        ['paymentId' => encrypt($payment->id)]
                     ),
                 ]);
-            }else{
+            } else {
                 $session = Session::create([
                     'line_items' => [
                         [
@@ -81,7 +82,9 @@ class Stripe extends Payment
                             ]
                         )
                     ),
-                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id)]
+                    'cancel_url' => route(
+                        'payments.cancel',
+                        ['paymentId' => encrypt($payment->id)]
                     ),
                 ]);
             }
@@ -116,7 +119,8 @@ class Stripe extends Payment
 
         $sessionId = $request['session_id'];
         $response = Session::retrieve($sessionId);
-        if (isset($response['status'])
+        if (
+            isset($response['status'])
             && $response['status'] == 'complete'
             && $payment['session_id'] === session()->getId()
             && $this->verifyAmount($response->toArray())
@@ -124,7 +128,8 @@ class Stripe extends Payment
                 $payment,
                 PaymentStatusType::COMPLETED,
                 $this->booking->user_id
-            )) {
+            )
+        ) {
             return $payment;
         }
 

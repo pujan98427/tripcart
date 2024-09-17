@@ -24,7 +24,7 @@
             @endforeach
         </p>
         <strong class="text-base-90 w-2/4 text-right">
-            {{ $currency }}{{ $booking->amount - $extraServiceSum }}
+            {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount }}
         </strong>
     </div>
     <div class="flex justify-between">
@@ -44,6 +44,16 @@
             {{ $currency }}{{ $extraServiceSum }}
         </strong>
     </div>
+    @if ($showBookingFee)
+        <div class="flex justify-between">
+            <p class="w-2/4">
+                {{ $bookingFeeLabel }}
+            </p>
+            <strong class="text-base-90 w-2/4 text-right">
+                {{ $currency }}{{ $bookingFeeAmount }}
+            </strong>
+        </div>
+    @endif
     <div class="flex   bg-primary-10 rounded-lg p-4">
         <strong class="w-2/4">Total Price</strong>
         <strong class="w-2/4 text-right">

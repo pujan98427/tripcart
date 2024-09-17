@@ -60,20 +60,22 @@ const removeSelectedImage = () => {
 };
 const pageUrl = computed(() => {
     const { agency_domain } = authStore.user;
-    const { slug } = formData.value;
+    const { slug, published } = formData.value;
     const parentSlugValue = parentSlug.value;
 
-    if (parentSlugValue != null) {
+    if (parentSlugValue) {
         return `${agency_domain}/${parentSlugValue}/${slug}/`;
-    } else {
-        if (slug) {
-            return `${agency_domain}/${slug}/  `;
-        }
-        {
-            return `${agency_domain}/  `;
-        }
     }
+
+    if (slug) {
+        return published
+            ? `${agency_domain}/${slug}/`
+            : `${agency_domain}/preview/${slug}/`;
+    }
+
+    return `${agency_domain}/`;
 });
+
 
 interface FormDataInterface {
     id: number;

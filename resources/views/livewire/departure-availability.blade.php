@@ -221,14 +221,18 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <a :href="date.booking">
-                                            <x-button
-                                                type="button"
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn"
+                                        @if($isPreview)
+                                        <a class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
+                                        >
+                                            Book Now
+                                        </a>
+                                        @else
+                                            <a :href="date.booking"
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
                                             >
                                                 Book Now
-                                            </x-button>
-                                        </a>
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

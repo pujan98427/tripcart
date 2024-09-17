@@ -20,7 +20,7 @@ class BookingService extends SetterService
      * @param string|null $discount
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee): bool
     {
         $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
         $verification->startProcess();
@@ -30,7 +30,7 @@ class BookingService extends SetterService
             return false;
         }
 
-        $formSubtotal = (int)$total;
+        $formSubtotal = (int)$total - (int)$booking_fee;
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
         }
@@ -47,7 +47,7 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -59,7 +59,10 @@ class BookingService extends SetterService
             'subtotal'           => (int)$total + (int)$discount,
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
-            'paid_amount'        => 0,
+            'booking_fee'        => (int)$booking_fee,
+            'booking_fee'        => (int)$booking_fee,
+            'paid_amount'        => $depositAmount,
+            'deposit_amount'     => $depositAmount,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
             'is_payment_settled' => 0
@@ -71,7 +74,7 @@ class BookingService extends SetterService
         return $booking;
     }
 
-    public static function bookingCount($trip,$date,$request): void
+    public static function bookingCount($trip, $date, $request): void
     {
 
         $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
@@ -161,16 +164,16 @@ class BookingService extends SetterService
         return $requiredFormattedCurrencyCode;
     }
 
-    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt): int
     {
 
 
         return DB::table('trip_booking_status')
-        ->where([
-            'trip_id' => $tripId,
-            'trip_date_id' => $tripDateId,
-            'starts_at' => $startAt,
-        ])
-        ->value('booking_count') ?? 0;
+            ->where([
+                'trip_id' => $tripId,
+                'trip_date_id' => $tripDateId,
+                'starts_at' => $startAt,
+            ])
+            ->value('booking_count') ?? 0;
     }
 }

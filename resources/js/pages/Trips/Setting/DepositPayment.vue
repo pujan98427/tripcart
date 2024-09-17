@@ -124,10 +124,21 @@ interface validationErrorsType {
                             </label>
                         </div>
                         <div class="w-full">
-                            <Input
-                                v-model.number="depositValue"
-                                type="number"
-                            />
+                            <div class="flex ">
+                                <span class="border border-base-30 rounded-l-lg px-3 font-medium py-2" v-if="depositType !== 'percentage'"
+                                   
+                                   >$</span>
+                                <Input
+                                    v-model.number="depositValue"
+                                    class="max-w-[256px] remove-spin-button"
+                                    type="number"
+                                    :class="depositType === 'percentage' ? 'rounded-r-[0]' : 'rounded-l-[0]'"
+                                />
+                                <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2" v-if="depositType === 'percentage'"
+                                   
+                                >%</span>
+
+                            </div>
                             <ValidationError
                                 :errors="validationErrors.depositValue"
                             />
@@ -138,7 +149,7 @@ interface validationErrorsType {
                     <Button
                         :loading="submitting"
                         type="submit"
-                        classes="py-[7px] px-6 block  inline-flex"
+                        classes=" block  inline-flex"
                     >
                         Save
                     </Button>
@@ -147,3 +158,17 @@ interface validationErrorsType {
         </main>
     </Layout>
 </template>
+
+<style scoped>
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>
+

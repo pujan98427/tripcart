@@ -80,8 +80,7 @@
                         @endif
                     @endforeach
                 </label>
-                <span
-                    class="font-semibold text-tc_sm">{{ $currency }}{{ $extraServiceSubtotal > 0 ? $this->travellerTotalPrice - $extraServiceSubtotal : $this->travellerTotalPrice }}</span>
+                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $this->travellerSubTotalPrice  }}</span>
             </div>
             <div class="space-y-2">
                 @foreach ($initialServicesForReference as $service)
@@ -106,6 +105,30 @@
                     @endif
                 @endforeach
             </div>
+
+            <div class="space-y-2 ">
+                @foreach ($tripRoomsSummary as $tripRoom)
+                    <div class="flex justify-between gap-4 mt-4">
+                        <div class="max-w-[220px]">
+                            <div class="[rgb(var(--base-color-80))] text-tc_xs">
+                                {{ $tripRoom['room_type'] }}
+                                <span class="[rgb(var(--base-color-80))] pt-1">{{ $tripRoom['quantity'] }} x
+                                    {{ $currency }}{{ $tripRoom['price'] }}</span>
+
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]" form="checkout-form"
+                                       value="{{ $tripRoom['global_room_setting_slug'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][price]" form="checkout-form"
+                                       value="{{ $tripRoom['price'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][quantity]"
+                                       form="checkout-form" value="{{ $tripRoom['quantity'] }}" />
+
+                            </div>
+                        </div>
+                        <span class="font-semibold text-tc_sm">{{ $currency }}{{ $tripRoom['quantity'] * $tripRoom['price']}}</span>
+                    </div>
+                @endforeach
+            </div>
+
             <div class="discount justify-between gap-4 text-tc_sm hidden">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
                     Discount
@@ -115,16 +138,37 @@
                 </span>
                 <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
+            @if ($bookingFee && $bookingFee->show_booking_fee)
+                <div class="flex justify-between gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <span class="text-tc_sm">
+                            {{ $bookingFee->booking_fee_label }}
+                        </span>
+                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip!== null)
+                            <div class="group relative">
+                                <x-svgs.TooltipSvg />
+                                <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>
+                            </div>
+                        @endif
+                    </div>
+                    <span class="font-semibold text-tc_sm">
+                        {{ $currency }}{{ $this->travellerBookingFee }}
+                    </span>
+                    <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}" form="checkout-form" />
+                </div>
+            @else
+                <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
+            @endif
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="flex r justify-between gap-4 ">
             <label class="font-semibold" for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-tc_lg">
-                {{ $currency }}{{ $this->travellerTotalPrice }}
+            <span class=" font-semibold text-tc_sm">
+                {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
-            <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}" form="checkout-form" />
         </div>
 
         @if ($partialPayment)

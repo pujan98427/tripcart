@@ -11,6 +11,7 @@ use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
@@ -113,18 +114,24 @@ class CheckoutController extends Controller
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
+        $bookingFee = $agency->bookingfee ?: null;
 
         /**
          * Remove payment option from session
          */
         Session::forget('paymentOption');
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
+        $tripRooms = TripRoomSetting::query()
+            ->with("globalRoomSetting")
+            ->where('trip_id', $trip->id)
+            ->where('trip_room_settings.status', 1)
+            ->get();
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee'));
     }
 
     public function store(StoreBookingRequest $request)
     {
-        dd($request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -201,10 +208,12 @@ class CheckoutController extends Controller
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
         BookingService::setTraveller($request->person);
-        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+        BookingService::setCategoryAccounting($request->category)
+            ->setExtraAccounting($request->extra)
+            ->setRoomAccounting($request->trip_rooms, $trip->id);
 
 
-        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+        if (!BookingService::verifyDetails($request->amount, $request->discount, $request->booking_fee)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -213,22 +222,33 @@ class CheckoutController extends Controller
             ]);
         }
 
+        /**
+         * Partial Payment Section
+         * DepositAmount
+         */
         $amount = $request->amount;
         $discount = $request->discount;
+        $depositAmount = 0;
+
+        if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
+            $depositAmount = $request->deposit_amount;
+        }
 
         $booking = BookingService::save(
-            $request->amount,
-            $request->discount,
+            $amount,
+            $discount,
             $request->query('on'),
             Carbon::createFromFormat(
                 'd M, Y (D)',
                 $tripDates["end"]
             )->format('Y-m-d'),
             $trip->id,
-            $request->payment_type
+            $request->payment_type,
+            $request->booking_fee,
+            $depositAmount,
         );
-        dd($booking);
         BookingService::bookingCount($trip, $date, $request);
+
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
 }

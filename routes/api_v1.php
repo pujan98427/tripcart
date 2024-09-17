@@ -27,10 +27,12 @@ use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
+use App\Http\Controllers\PaymentGateway\BookingFeeController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
+use App\Http\Controllers\GlobalRoomSettingController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -85,7 +87,7 @@ Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->nam
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum','seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
@@ -238,6 +240,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::post('extra-services/multiple', [ExtraServiceController::class, 'deleteData']);
+    Route::get('global-room-settings', [GlobalRoomSettingController::class, 'index']);
+    Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
+    Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);
+    Route::get('trip-room-settings/{tripSlug}', [TripController::class, 'getTripRooms']);
+    Route::put('trip-room-settings/{tripSlug}', [TripController::class, 'updateTripRooms']);
+
 
     /**
      * Trip SEO APIs
@@ -286,6 +295,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
             Route::get('/agency-payment-gateways', 'getPaymentGateways')->name('get-payment-gateways');
             Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
+            Route::get('/booking-fee', [BookingFeeController::class, 'index']);
+            Route::post('/booking-fee', [BookingFeeController::class, 'store']);
         });
     Route::prefix('user-payment-gateway-credentials')->group(function () {
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);

@@ -94,11 +94,11 @@
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum }}</strong>
+                            <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomPrice }}</strong>
                         </div>
                         <div class="flex  justify-between">
                             <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
-                                Extra Services 
+                                Extra Services
 
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
@@ -108,6 +108,27 @@
                             </p>
                             <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $extraServiceSum }}</strong>
                         </div>
+
+                        <div class="flex  justify-between">
+                            <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
+                                Rooms
+
+                                @foreach($booking->bookkeepings as $keeping)
+                                    @if($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
+                                        <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable?->globalRoomSetting?->room_type }} x {{$currency}}{{ $keeping->base_price }}</span>
+                                    @endif
+                                @endforeach
+                            </p>
+                            <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $tripRoomPrice }}</strong>
+                        </div>
+                        @if ($showBookingFee)
+                            <div class="flex  justify-between">
+                                <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
+                                    {{ $bookingFeeLabel }}
+                                </p>
+                                <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $bookingFeeAmount }}</strong>
+                            </div>
+                        @endif
                     </div>
                     <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
                     <div class="flex items-center   font-semibold justify-between">

@@ -92,7 +92,7 @@
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
-                            'other_infos' => $other_info != 'null' ? true : false,
+                            'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => false,
                         ]" />
                     </div>
@@ -124,7 +124,7 @@
                     @if ($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
                             <livewire:departure-availability :dates="$dates" :currency="$currency" :groupDiscounts="$groupDiscounts"
-                                :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" />
+                                :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"/>
                         </section>
                     @endif
 
@@ -162,11 +162,11 @@
                     <span class="text-tc_xs font-semibold mb-1">
                         From
                         <del class="text-[rgb(var(--base-color-40))]">
-                            {{ $pricing['starting_price'] }}
+                            {{$currency}}{{ $pricing['starting_price'] }}
                         </del>
                     </span>
                     <strong class="text-tc_lg block">
-                        {{ $pricing['discount_price'] }}
+                        {{$currency}}{{ $pricing['discount_price'] }}
                     </strong>
                 </div>
                 <div class="">

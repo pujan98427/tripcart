@@ -37,6 +37,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at',
         'user_type',
         'last_login_at',
+        'last_seen_at',
         'is_active',
         'trial_ends_at'
     ];
@@ -59,7 +60,8 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'last_login_at' => 'datetime'
+        'last_login_at' => 'datetime',
+        'last_seen_at' => 'datetime'
     ];
 
     public function emailIntegration()

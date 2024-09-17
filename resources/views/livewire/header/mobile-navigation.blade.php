@@ -1,8 +1,8 @@
 <div
-    class=""
-    x-data="{ activeNav: false }"
-    x-init="{ activeNav: false }"
-    @click.outside="activeNav = false"
+class=""
+x-data="manageMobileNavigation"
+x-init="init"
+@click.outside="closeNav"
 >
     <div class="flex items-center justify-between lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
@@ -21,7 +21,7 @@
         <button
             type="button"
             class="inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-            x-on:click="activeNav = !activeNav"
+            @click="toggleNav"
             aria-label="menu"
         >
             <span class="sr-only">Open main menu</span>
@@ -46,7 +46,7 @@
                 <button
                     type="button"
                     class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
-                    x-on:click="activeNav = !activeNav"
+                    @click="toggleNav"
                     aria-label="close menu"
                 >
                     <span class="sr-only">Close menu</span>
@@ -174,17 +174,26 @@
 </div>
 
 <script>
-    function manageBodyClass() {
+    function manageMobileNavigation() {
         return {
             activeNav: false,
+            init() {
+                console.log('Navigation initialized');
+            },
             toggleNav() {
                 this.activeNav = !this.activeNav;
                 if (this.activeNav) {
+                    console.log('activeNav', this.activeNav);
                     document.body.classList.add('overflow-hidden');
                 } else {
+                    console.log('activeNav', this.activeNav);
                     document.body.classList.remove('overflow-hidden');
                 }
             },
+            closeNav() {
+                this.activeNav = false;
+                document.querySelector('body').classList.remove('overflow-hidden');
+            }
         };
     }
 </script>

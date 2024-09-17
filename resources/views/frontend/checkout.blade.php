@@ -8,6 +8,7 @@
         $path = public_path('js/nationalities.json');
         $nationalities = \File::get($path);
         $_nationalities = json_decode($nationalities, true);
+        $order = 1;
     @endphp
 
     <div class="bg-base-20 min-h-full">
@@ -21,7 +22,7 @@
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                1
+                                {{ $order++ }}
                             </span>
                             Travellers
                         </h3>
@@ -36,13 +37,30 @@
                         </div>
                     </div>
 
+                    @if (count($tripRooms) > 0)
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
+                                <span
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                    {{ $order++ }}
+                                </span>
+                                Rooms
+                            </h3>
+
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+
+                            <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
+                        </div>
+                    @endif
+
                     @if (count($extraServices) > 0)
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                    2
+                                    {{ $order++ }}
                                 </span>
                                 Extra Services
                             </h3>
@@ -52,12 +70,13 @@
                         </div>
                     @endif
 
+
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                {{ count($extraServices) > 0 ? '3' : '2' }}
+                                {{ $order++ }}
                             </span>
                             Add Traveller Details
                         </h3>
@@ -69,15 +88,16 @@
                     <div
                         class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
-                            :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()" />
+                            :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()" :bookingFee="$bookingFee"
+                            :trip-rooms="$tripRooms" />
                     </div>
 
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                {{ count($extraServices) > 0 ? '4' : '3' }}
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
                             </span>
                             Add Payment Details
                         </h3>
@@ -100,6 +120,7 @@
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
+
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
 

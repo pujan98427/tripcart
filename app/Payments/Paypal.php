@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Payments;
 
@@ -20,7 +20,7 @@ class Paypal extends Payment
 {
     private PayPalClient $provider;
 
-    public function processPayment() : string | int
+    public function processPayment(): string | int
     {
         try {
 
@@ -34,7 +34,8 @@ class Paypal extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
-            $orderAmount = $this->booking->amount;
+            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+            dd($orderAmount);
             if (Route::current()->parameter('account')) {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
@@ -57,7 +58,7 @@ class Paypal extends Payment
                         ]
                     ]
                 ]);
-            }else{
+            } else {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
                     "application_context" => [
@@ -84,7 +85,8 @@ class Paypal extends Payment
             if (isset($response['id']) && $response['id'] != null) {
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
-                    if ($links['rel'] == 'approve'
+                    if (
+                        $links['rel'] == 'approve'
                         && $this->paymentRepository->updateStatus(
                             $payment,
                             PaymentStatusType::PENDING,
@@ -148,7 +150,8 @@ class Paypal extends Payment
 
         $response = $this->provider->capturePaymentOrder($request['token']);
 
-        if (isset($response['status'])
+        if (
+            isset($response['status'])
             && $response['status'] == 'COMPLETED'
             && $payment['session_id'] === session()->getId()
             && $this->verifyAmount($response)
