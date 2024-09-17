@@ -13,7 +13,7 @@ const authStore = useAuthStore();
 
 <template>
     <a
-        :href="url + '?sessionId=' + authStore.user?.agency?.session_id"
+        :href="`${url}?sessionId=${authStore.user?.agency?.session_id}&agencyKey=${authStore.user?._agency_key}`"
         target="_blank"
         class="inline-block relative group hover:text-primary-100 cursor-pointer"
         :class="darkColor ? 'text-base-100' : ' text-base-50'"

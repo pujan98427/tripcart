@@ -23,15 +23,19 @@ class GuestSession
         if ($request->has('sessionId')) {
             if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
-
+                if($request->has('agencyKey')){
+                    session(['agencyKey' => $request->agencyKey]);
+                }
                 /**
                  * Remove Session ID from the URL
                  */
                 $redirectUrl = $request->url();
                 $queryParams = $request->query();
                 unset($queryParams['sessionId']);
-                $query = http_build_query($queryParams);
-
+                if($request->has('agencyKey')){
+                    unset($queryParams['agencyKey']);
+                }
+                $query = http_build_query($queryParams);                
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
