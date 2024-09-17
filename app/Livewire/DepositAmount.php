@@ -17,6 +17,7 @@ class DepositAmount extends Component
     public $currency;
     public $depositAmount;
     public $trip;
+    public $paymentType;
 
     public function mount(Trip $trip, $currency)
     {
@@ -52,6 +53,7 @@ class DepositAmount extends Component
     public function changePaymentType($type)
     {
         Session::put('paymentOption', $type);
+        $this->paymentType = $type;
         $this->dispatch('update-deposit-amount');
     }
 

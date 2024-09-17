@@ -199,7 +199,8 @@
                 </div>
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories" :date="$date"
-                        :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()" />
+                        :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()" :bookingFee="$bookingFee"
+                        :trip-rooms="$tripRooms" />
                 </div>
             </div>
         </div>
