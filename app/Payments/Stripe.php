@@ -138,7 +138,8 @@ class Stripe extends Payment
 
     private function verifyAmount(array $response): bool
     {
-        if ((float)$response['amount_total'] == (float)$this->booking->amount * 100) {
+        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
             return true;
         }
 

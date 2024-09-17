@@ -213,25 +213,28 @@ class CheckoutController extends Controller
             ->setRoomAccounting($request->trip_rooms, $trip->id);
 
 
-        if (!BookingService::verifyDetails($request->amount, $request->discount, $request->booking_fee)) {
-            return view('frontend.payment.fail', [
-                'error' => 'Verification of the tour price failed or is altered while requesting.',
-                'checkout' => $checkoutRoute,
-                'navigations' => $navigations,
-                'home' => $this->useAgencyHomePage($agency)
-            ]);
-        }
-
         /**
          * Partial Payment Section
          * DepositAmount
          */
         $amount = $request->amount;
         $discount = $request->discount;
-        $depositAmount = 0;
+        $depositAmount = null;
 
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;
+        }
+
+        /**
+         * Verification
+         */
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee)) {
+            return view('frontend.payment.fail', [
+                'error' => 'Verification of the tour price failed or is altered while requesting.',
+                'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
+                'home' => $this->useAgencyHomePage($agency)
+            ]);
         }
 
         $booking = BookingService::save(
@@ -247,6 +250,7 @@ class CheckoutController extends Controller
             $request->booking_fee,
             $depositAmount,
         );
+
         BookingService::bookingCount($trip, $date, $request);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
