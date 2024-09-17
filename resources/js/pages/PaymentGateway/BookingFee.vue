@@ -81,57 +81,59 @@ const saveBookingFeeData = async (): void => {
                 <SwitchToggle v-model="bookingFee.show_booking_fee" />
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-4">
-            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                <label class="text-sm font-semibold text-base-100">
-                    Booking Fee Label</label
-                >
-            </div>
-            <div class="flex-1">
-                <Input
-                    v-model="bookingFee.booking_fee_label"
-                    class="w-full"
-                    placeholder="Booking Fee Label"
-                    type="text"
-                />
-                <ValidationError :errors="validationErrors.booking_fee_label" />
-            </div>
-        </div>
-        <div class="flex flex-col tablet-md:flex-row gap-4">
-            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                <label class="text-sm font-semibold text-base-100">
-                    Booking Fee Percentage</label
-                >
-            </div>
-            <div class="flex-1">
-                <div class="flex ">
-                <Input
-                    v-model="bookingFee.booking_fee_percentage"
-                    class="max-w-[256px] deposit-percentage rounded-r-[0]"
-                    placeholder="Booking Fee percentage"
-                    type="text"
-                />
-                <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2">%</span>
+        <template v-if="bookingFee.show_booking_fee">
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <label class="text-sm font-semibold text-base-100">
+                        Booking Fee Label</label
+                    >
                 </div>
-                <ValidationError :errors="validationErrors.booking_fee_percentage" />
+                <div class="flex-1">
+                    <Input
+                        v-model="bookingFee.booking_fee_label"
+                        class="w-full"
+                        placeholder="Booking Fee Label"
+                        type="text"
+                    />
+                    <ValidationError :errors="validationErrors.booking_fee_label" />
+                </div>
             </div>
-        </div>
-        <div class="flex flex-col tablet-md:flex-row gap-4">
-            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                <label class="text-sm font-semibold text-base-100">
-                    Booking Fee Tooltip</label
-                >
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <label class="text-sm font-semibold text-base-100">
+                        Booking Fee Percentage</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <div class="flex ">
+                    <Input
+                        v-model="bookingFee.booking_fee_percentage"
+                        class="max-w-[256px] deposit-percentage rounded-r-[0]"
+                        placeholder="Booking Fee percentage"
+                        type="text"
+                    />
+                    <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2">%</span>
+                    </div>
+                    <ValidationError :errors="validationErrors.booking_fee_percentage" />
+                </div>
             </div>
-            <div class="flex-1">
-                <Input
-                    v-model="bookingFee.booking_fee_tooltip"
-                    class="w-full"
-                    placeholder="Card processing Fee: 3%"
-                    type="text"
-                />
-                <ValidationError :errors="validationErrors.booking_fee_tooltip" />
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <label class="text-sm font-semibold text-base-100">
+                        Booking Fee Tooltip</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <Input
+                        v-model="bookingFee.booking_fee_tooltip"
+                        class="w-full"
+                        placeholder="Card processing Fee: 3%"
+                        type="text"
+                    />
+                    <ValidationError :errors="validationErrors.booking_fee_tooltip" />
+                </div>
             </div>
-        </div>
+        </template>
         <div class="border-t border-base-20 pt-2"></div>
         <Button class="pt-2" @click.prevent="saveBookingFeeData">Save</Button>
     </div>

@@ -79,7 +79,7 @@ watch(props, () => {
                 class="relative rounded-[32px] bg-gradient"
                 :style="`background:rgba(0,0,0,calc(${props?.layout_settings[0]?.options['image']?.opacity ?? 80}%))`"
             >
-                <div class="relative container-1320 mx-auto py-32 text-center">
+                <div class="relative container-1320 mx-auto py-16 md:py-32 text-center">
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2

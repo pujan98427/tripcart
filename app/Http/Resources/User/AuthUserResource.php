@@ -53,6 +53,7 @@ class AuthUserResource extends JsonResource
 
         return [
             'id' => $this->id,
+            '_agency_key' => sha1($this->agency_id),
             'username' => $this->slug,
             'name' => $this->first_name . ' ' . $this->last_name,
             'first_name' => $this->first_name,

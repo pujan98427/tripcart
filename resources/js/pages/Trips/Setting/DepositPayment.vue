@@ -130,7 +130,7 @@ interface validationErrorsType {
                                    >$</span>
                                 <Input
                                     v-model.number="depositValue"
-                                    class="max-w-[256px] deposit-percentage"
+                                    class="max-w-[256px] remove-spin-button"
                                     type="number"
                                     :class="depositType === 'percentage' ? 'rounded-r-[0]' : 'rounded-l-[0]'"
                                 />
@@ -158,15 +158,17 @@ interface validationErrorsType {
         </main>
     </Layout>
 </template>
-<style>
 
-.deposit-percentage::-webkit-outer-spin-button,
-.deposit-percentage::-webkit-inner-spin-button {
+<style scoped>
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-.deposit-percentage[type="number"] {
+.remove-spin-button[type="number"] {
     -moz-appearance: textfield;
 }
 </style>
+

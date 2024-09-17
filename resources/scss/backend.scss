@@ -1,11 +1,10 @@
-
 @import "./font/font";
 
 body {
-    @apply  bg-white font-normal text-base-100;
+    @apply bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
-.break-word{
+.break-word {
     word-break: break-word;
 }
 h1,
@@ -74,7 +73,7 @@ p {
 //dashboard aside
 .d-menu-list-item {
     &.active {
-        >a {
+        > a {
             @apply text-primary-100;
         }
 
@@ -105,8 +104,10 @@ code {
 }
 
 .drop-shadow-9 {
-    filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.1),
-            0px 60px 50px -30px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(
+        0px 0px 10px rgba(0, 0, 0, 0.1),
+        0px 60px 50px -30px rgba(0, 0, 0, 0.2)
+    );
 }
 
 // #app {
@@ -185,7 +186,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply rounded-full;
     }
 
-    >button {
+    > button {
         @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-dark bg-white cursor-pointer text-base-40 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
     }
 }
@@ -248,11 +249,11 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow: none !important;
     font-size: inherit !important;
 }
-.dp__input{
+.dp__input {
     --dp-font-size: 14px;
-    --dp-border-radius:8px;
-    --dp-border-color:#DCDFEA;
-    --dp-font-family:var(--tripCart-fontFamily, "Inter", "sans-serif");
+    --dp-border-radius: 8px;
+    --dp-border-color: #dcdfea;
+    --dp-font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
 .vs__search,
 .dp__input {
@@ -321,10 +322,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .vs__actions {
     padding: 4px 11px 0 3px !important;
 }
-.codex-editor{
-    a{
+.codex-editor {
+    a {
         @apply text-primary-100 underline hover:no-underline;
-
     }
 }
 .codex-editor__redactor {
@@ -438,7 +438,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     margin-bottom: 10px;
 }
 
-.simple-image.stretched img{
+.simple-image.stretched img {
     max-width: none !important;
     width: 100%;
 }
@@ -451,31 +451,28 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .simple-image [contenteditable] {
     text-align: center;
     font-style: italic;
-    color:#5e5e5e;
+    color: #5e5e5e;
     padding: 10px;
     font-size: 14px;
     outline: none;
 }
-.tc-table{
+.tc-table {
     font-size: inherit !important;
 }
 
-
-
-.image-caption[contentEditable=true][data-placeholder]:before {
-    position: absolute!important;
+.image-caption[contentEditable="true"][data-placeholder]:before {
+    position: absolute !important;
     content: attr(data-placeholder);
     color: #707684;
     font-weight: 400;
     display: none;
-     left: 50%;
+    left: 50%;
     transform: translateX(-50%);
 }
 
-.image-caption[contentEditable=true][data-placeholder]:empty:before {
+.image-caption[contentEditable="true"][data-placeholder]:empty:before {
     display: block;
 }
-
 
 //end css for simple image
 
@@ -484,7 +481,7 @@ input.simple-checkbox {
     &:checked {
         @apply accent-primary-100;
 
-        &+label {
+        & + label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -502,7 +499,7 @@ input.simple-checkbox1 {
     &:checked {
         @apply accent-primary-100;
 
-        &+label {
+        & + label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -519,8 +516,8 @@ input.simple-checkbox1 {
 input.simple-checkbox2 {
     &:checked {
         @apply accent-primary-100;
-        &+.checkbox-toggle,
-        &+label {
+        & + .checkbox-toggle,
+        & + label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -580,4 +577,8 @@ input.radioUIBlack {
         @apply border-base-100 outline-none;
     }
 }
+// crisp chat
 
+.crisp-client #crisp-chatbox.cc-1brb6 .cc-1yy0g .cc-1m2mf {
+    bottom: 70px !important;
+}

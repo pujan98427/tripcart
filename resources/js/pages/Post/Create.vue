@@ -223,11 +223,17 @@ watch(
     }, 600),
 );
 
-const postUrl = computed(() =>
-    formData.value.slug
-        ? authStore.user.agency_domain + "/" + formData.value.slug + "/"
-        : authStore.user.agency_domain + "/",
-);
+
+const postUrl = computed(() => {
+    const { agency_domain } = authStore.user;
+    const { slug, published } = formData.value;
+    if (published) {
+        return slug ? `${agency_domain}/${slug}/` : `${agency_domain}/`;
+    }
+
+    return slug ? `${agency_domain}/preview/${slug}/` : `${agency_domain}/`;
+});
+
 
 const fetchPost = async (slug: string): void => {
     loaded.value = false;

@@ -80,7 +80,7 @@ class BookingController extends Controller
         if ($bookingFeeData) {
             $booking_fee  = [
                 "show_booking_fee" => $bookingFeeData->show_booking_fee,
-                "amount" => $booking->amount,
+                "amount" => $booking->booking_fee,
                 "label"    => $bookingFeeData->booking_fee_label,
             ];
         }else{

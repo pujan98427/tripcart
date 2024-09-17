@@ -36,11 +36,7 @@ const add_ons = ref([]);
 const rooms = ref([]);
 const booking_fee = ref([]);
 const currency = ref(null);
-const honorifics = ref([
-  { title: "Mr." },
-  { title: "Mrs." },
-  { title: "Ms." }
-]);
+const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
 const booking = ref<Booking>({
@@ -49,7 +45,7 @@ const booking = ref<Booking>({
         name: "",
         slug: "",
         duration: "",
-        group_discounts: {}
+        group_discounts: {},
     },
     note: "",
     status: "",
@@ -57,7 +53,7 @@ const booking = ref<Booking>({
     date: {
         start: "",
         end: "",
-        booked: ""
+        booked: "",
     },
     travelers: {
         leader: {
@@ -65,7 +61,7 @@ const booking = ref<Booking>({
             email: "",
             phone: "",
             nationality: "",
-            updated: ""
+            updated: "",
         },
         total: 0,
         list: [{
@@ -94,7 +90,7 @@ const booking = ref<Booking>({
         total: 0,
         paid: 0,
         due_amount: 0,
-        updated: ""
+        updated: "",
     },
     incompletepayment: {
         id: "",
@@ -116,950 +112,1125 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 interface PriceDetails {
-  slug: string;
-  quantity: number;
-  label: string;
-  price: number;
-  cost: number;
+    slug: string;
+    quantity: number;
+    label: string;
+    price: number;
+    cost: number;
 }
 
 interface PriceCategories {
-  slug: string;
-  label: string;
+    slug: string;
+    label: string;
 }
 
 interface Booking {
-  booking_id: number;
-  trip: {
-    name: string;
-    slug: string;
-    duration: string;
-    group_discounts: object;
-  };
-  note: string;
-  status: string;
-  mark_complete: boolean;
-  date: {
-    start: string;
-    end: string;
-    booked: string;
-  };
-  travelers?: {
-    leader?: {
-      name: string;
-      email: string;
-      phone: string;
-      nationality: string;
-      updated: string;
+    booking_id: number;
+    trip: {
+        name: string;
+        slug: string;
+        duration: string;
+        group_discounts: object;
     };
-    total: number;
-    list?: [{
-      leader?: boolean;
-      honorific: string;
-      name: string;
-      first_name: string;
-      last_name: string;
-      email: string;
-      phone: string;
-      child: boolean;
-      adult: boolean;
-      dob: {
-        day: number;
-        month: number;
-        year: number;
-      };
-      country: string;
-      is_newly_added: boolean;
-    }];
-  };
-  payment?: {
-    id: number | string;
+    note: string;
     status: string;
-    vendor: string;
-    total: number;
-    paid: number;
-    due_amount: number;
-    updated: string;
-  },
-  incompletepayment?: {
-    id: number | string;
-    status: string;
-    vendor: string;
-    total: number;
-    paid: number;
-    due_amount: number;
-    updated: string;
-  };
+    mark_complete: boolean;
+    date: {
+        start: string;
+        end: string;
+        booked: string;
+    };
+    travelers?: {
+        leader?: {
+            name: string;
+            email: string;
+            phone: string;
+            nationality: string;
+            updated: string;
+        };
+        total: number;
+        list?: [{
+            leader?: boolean;
+            honorific: string;
+            name: string;
+            first_name: string;
+            last_name: string;
+            email: string;
+            phone: string;
+            child: boolean;
+            adult: boolean;
+            dob: {
+                day: number;
+                month: number;
+                year: number;
+            };
+            country: string;
+            is_newly_added: boolean;
+        }];
+    };
+    payment?: {
+        id: number | string;
+        status: string;
+        vendor: string;
+        total: number;
+        paid: number;
+        due_amount: number;
+        updated: string;
+    },
+    incompletepayment?: {
+        id: number | string;
+        status: string;
+        vendor: string;
+        total: number;
+        paid: number;
+        due_amount: number;
+        updated: string;
+    };
 }
 
 // watch booking.value.travelers.list.length and update total travellers
 watch(() => booking.value.travelers.list.length, (newVal) => {
-  booking.value.travelers.total = newVal;
+    booking.value.travelers.total = newVal;
 });
 
 
 async function fetchBooking(): void {
-  try {
-    const response = await getBookingBySlug(location.params.slug);
-    booking.value = response.data.data.booking;
-    nationalities.value = response.data.data.nationalities;
-    add_ons.value = response.data.data.extra_services;
-    rooms.value = response.data.data.rooms;
-    booking_fee.value = response.data.data.booking_fee;
-    currency.value = response.data.data.currency;
-    price_details.value = response.data.data.price_details;
-    price_categories.value = response.data.data.price_categories;
-  } catch (error) {
-    toast.error(error.response.data.message);
-  }
+    try {
+        const response = await getBookingBySlug(location.params.slug);
+        booking.value = response.data.data.booking;
+        nationalities.value = response.data.data.nationalities;
+        add_ons.value = response.data.data.extra_services;
+        rooms.value = response.data.data.rooms;
+        booking_fee.value = response.data.data.booking_fee;
+        currency.value = response.data.data.currency;
+        price_details.value = response.data.data.price_details;
+        price_categories.value = response.data.data.price_categories;
+    } catch (error) {
+        toast.error(error.response.data.message);
+    }
 }
 
 const addTraveller = (): void => {
-  booking.value.travelers.list.push({
-    leader: false,
-    honorific: "",
-    name: "",
-    first_name: "",
-    last_name: "",
-    email: "",
-    phone: "",
-    child: false,
-    adult: true,
-    dob: {
-      day: 0,
-      month: 0,
-      year: 0
-    },
-    country: "",
-    is_newly_added: true
-  });
-
-  //update total costs and no of traveller
-  booking.value.payment.total = add_ons.value.map(add_on => add_on.cost)
-    .reduce((acc, cost) => acc + cost, 0);
-
-  price_categories.value.forEach((category) => {
-    const group_discounts = booking.value.trip.group_discounts[category.id];
-    Object.entries(price_details.value).forEach(entry => {
-      const [key, detail] = entry;
-      if (category.slug == "adult" && key == "adult") {
-        price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
-          (traveller) => traveller[key]
-        ).length;
-
-        // adjust group discounts if available
-        if ((group_discounts != undefined) && (price_details.value[category.slug] != undefined)) {
-          group_discounts.forEach((discount) => {
-            if (price_details.value[category.slug].quantity >= discount.min) {
-              detail.price = discount.price;
-            }
-          });
-        }
-
-        detail.cost = detail.quantity * detail.price;
-        booking.value.payment.total += (detail.quantity * detail.price);
-      }
-      if (category.slug == "child" && key == "child") {
-        price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
-          (traveller) => traveller[key]
-        ).length;
-
-        // adjust group discounts if available
-        if ((group_discounts != undefined) && (price_details.value[category.slug] != undefined)) {
-          group_discounts.forEach((discount) => {
-            if (price_details.value[category.slug].quantity >= discount.min) {
-              detail.price = discount.price;
-            }
-          });
-        }
-
-        detail.cost = detail.quantity * detail.price;
-        booking.value.payment.total += (detail.quantity * detail.price);
-      }
+    booking.value.travelers.list.push({
+        leader: false,
+        honorific: "",
+        name: "",
+        first_name: "",
+        last_name: "",
+        email: "",
+        phone: "",
+        child: false,
+        adult: true,
+        dob: {
+            day: 0,
+            month: 0,
+            year: 0
+        },
+        country: "",
+        is_newly_added: true
     });
-  });
+
+    //update total costs and no of traveller
+    booking.value.payment.total = add_ons.value
+        .map((add_on) => add_on.cost)
+        .reduce((acc, cost) => acc + cost, 0);
+
+    price_categories.value.forEach((category) => {
+        const group_discounts = booking.value.trip.group_discounts[category.id];
+        Object.entries(price_details.value).forEach(entry => {
+            const [key, detail] = entry;
+            if (category.slug == "adult" && key == "adult") {
+                price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
+                    (traveller) => traveller[key]
+                ).length;
+
+                // adjust group discounts if available
+                if (
+                    group_discounts != undefined &&
+                    price_details.value[category.slug] != undefined
+                ) {
+                    group_discounts.forEach((discount) => {
+                        if (
+                            price_details.value[category.slug].quantity >=
+                            discount.min
+                        ) {
+                            detail.price = discount.price;
+                        }
+                    });
+                }
+
+                detail.cost = detail.quantity * detail.price;
+                booking.value.payment.total += detail.quantity * detail.price;
+            }
+            if (category.slug == "child" && key == "child") {
+                price_details.value[category.slug].quantity =
+                    booking.value.travelers.list.filter(
+                        (traveller) => traveller[key],
+                    ).length;
+
+                // adjust group discounts if available
+                if (
+                    group_discounts != undefined &&
+                    price_details.value[category.slug] != undefined
+                ) {
+                    group_discounts.forEach((discount) => {
+                        if (
+                            price_details.value[category.slug].quantity >=
+                            discount.min
+                        ) {
+                            detail.price = discount.price;
+                        }
+                    });
+                }
+
+                detail.cost = detail.quantity * detail.price;
+                booking.value.payment.total += detail.quantity * detail.price;
+            }
+        });
+    });
 };
 
 onMounted(() => {
-  fetchBooking();
-  seoStore.dispatchGetSeoData();
+    fetchBooking();
+    seoStore.dispatchGetSeoData();
 });
 
 const updateBooking = (): void => {
     loading.value = true;
-  let payload = { booking: booking.value, price_details: price_details.value };
-  Api()
-    .put(`/bookings/${location.params.slug}`, payload)
-    .then((response: AxiosResponse) => {
-      fetchBooking();
-      toast.success("Updated successfully");
-      validationErrors.value = {
-        "booking.note": [],
-        "booking.date.start": [],
-        "booking.date.end": [],
-        "booking.date.booked": [],
-        "booking.travelers.total": []
-      };
-    })
-    .catch((error: AxiosError) => {
-      validationErrors.value = error.response.data.errors;
-      // toast.success("Error Occurred!");
-    }).finally(() => {
-      loading.value = false;
-      editable.value = false;
-    })
+    let payload = {
+        booking: booking.value,
+        price_details: price_details.value,
+    };
+    Api()
+        .put(`/bookings/${location.params.slug}`, payload)
+        .then((response: AxiosResponse) => {
+            fetchBooking();
+            toast.success("Updated successfully");
+            validationErrors.value = {
+                "booking.note": [],
+                "booking.date.start": [],
+                "booking.date.end": [],
+                "booking.date.booked": [],
+                "booking.travelers.total": [],
+            };
+        })
+        .catch((error: AxiosError) => {
+            validationErrors.value = error.response.data.errors;
+            // toast.success("Error Occurred!");
+        })
+        .finally(() => {
+            loading.value = false;
+            editable.value = false;
+        });
 };
 
 interface ValidationErrorsInterface {
-  "booking.note": Array<string>;
-  "booking.date.start": Array<string>;
-  "booking.date.end": Array<string>;
-  "booking.date.booked": Array<string>;
-  "booking.travelers.total": Array<string>;
+    "booking.note": Array<string>;
+    "booking.date.start": Array<string>;
+    "booking.date.end": Array<string>;
+    "booking.date.booked": Array<string>;
+    "booking.travelers.total": Array<string>;
 }
 
 function __formatLocalDate(selectedDate: string): string {
-  const date = new Date(selectedDate);
+    const date = new Date(selectedDate);
 
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
-    2,
-    "0"
-  )}-${String(date.getDate()).padStart(2, "0")}`;
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+        2,
+        "0"
+    )}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
 function handleDate(date, type): void {
-  if (date === null) return;
-  booking.value.date[type] = __formatLocalDate(date);
+    if (date === null) return;
+    booking.value.date[type] = __formatLocalDate(date);
 }
 
 function goBack(): void {
-  router.go(-1);
+    router.go(-1);
 }
 </script>
 
 <template>
-  <Layout>
-    <Header />
-    <main>
-      <AsideMenu />
-      <section class="overflow-hidden pl-[282px]">
-        <div class="max-w-[1200px]  p-8 bg-white mx-auto">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center">
-                <router-link
-                  :to="{ name: 'booking-report' }"
-                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
-                >
-                  <ArrowLeftSvg />
-                </router-link>
-                <h2 class="text-3xl">
-                #{{ booking.booking_id }} - {{ booking.travelers.leader.name }}
-                </h2>
-                <span
-                    v-if="booking.status == 'Pending'"
-                    class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
-                >
-                    {{ booking.status }}
-                </span>
-            </div>
-            <div class="inline-flex gap-4">
-              <Button :outline="true" @click="editable = !editable">{{ editable ? 'Cancel' : 'Edit' }}</Button>
-              <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save</Button>
-            </div>
-          </div>
-
-          <div class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
-          <div class="flex gap-8">
-            <div class="flex-1">
-              <h3 class="text-xl  mb-6">{{ booking.trip.name }} - {{ booking.trip.duration }}
-                  <a
-                        :href="`${authStore.user.agency_domain}/${seoStore.seoData.trip}/${booking.trip.slug}/`"
-                        target="_blank"
-                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                    >
-                        <PreviewSvg />
-                        <span
-                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                        >
+    <Layout>
+        <Header />
+        <main>
+            <AsideMenu />
+            <section class="overflow-hidden pl-[282px]">
+                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center">
+                            <router-link
+                                :to="{ name: 'booking-report' }"
+                                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
+                                <ArrowLeftSvg />
+                            </router-link>
+                            <h2 class="text-3xl">
+                                #{{ booking.booking_id }} -
+                                {{ booking.travelers.leader.name }}
+                            </h2>
                             <span
-                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                            ></span>
-                            Preview
-                        </span>
-                  </a>
-              </h3>
-              <form action="  ">
-                <div class="grid gap-4 grid-cols-3">
-                  <div class="">
-                    <label
-                      for="name"
-                      class="text-base-90 text-sm font-medium"
-                    >Booked Date</label
-                    >
-                    <vue-date-picker
-                      placeholder="select booking dates"
-                      :enable-time-picker="false"
-                      class="w-full mt-1.5"
-                      format="yyyy-MM-dd"
-                      :readonly="!editable"
-                      v-model="booking.date.booked"
-                      @update:model-value="handleDate($event, 'booked')"
-                    />
-                    <ValidationError
-                      :errors="validationErrors['booking.date.booked']"
-                    />
-                  </div>
-
-                  <div class="">
-                    <label
-                      for="name"
-                      class="text-base-90 text-sm font-medium"
-                    >Start Date</label
-                    >
-                    <vue-date-picker
-                      placeholder="select start dates"
-                      :enable-time-picker="false"
-                      class="w-full mt-1.5"
-                      v-model="booking.date.start"
-                      format="yyyy-MM-dd"
-                      :readonly="!editable"
-                      @update:model-value="handleDate($event, 'start')"
-                    />
-                    <ValidationError
-                      :errors="validationErrors['booking.date.start']"
-                    />
-                  </div>
-
-                  <div class="">
-                    <label
-                      for="name"
-                      class="text-base-90 text-sm font-medium"
-                    >End Date</label
-                    >
-                    <vue-date-picker
-                      placeholder="select end dates"
-                      :enable-time-picker="false"
-                      class="w-full mt-1.5"
-                      v-model="booking.date.end"
-                      format="yyyy-MM-dd"
-                      :readonly="!editable"
-                      @update:model-value="handleDate($event, 'end')"
-                    />
-                    <ValidationError
-                      :errors="validationErrors['booking.date.end']"
-                    />
-                  </div>
-                  <div class="">
-                    <label
-                      for="name"
-                      class="text-base-90 text-sm font-medium"
-                    >No. of Travellers</label
-                    >
-                    <div class="relative mt-1.5">
-                      <Input
-                        type="number"
-                        class="pl-10"
-                        v-model="booking.travelers.total"
-                        placeholder="No. of Travellers"
-                        readonly
-                      />
-                      <span
-                        class="text-base-30 absolute left-3.5 top-3"
-                      ><UserSvg
-                      /></span>
-                    </div>
-                  </div>
-                </div>
-              </form>
-              <!-- Traveller(s) Details -->
-
-              <div class="mt-12">
-                <h3 class="text-xl">Traveller(s) Details</h3>
-                <div class="border-b border-base-30 mt-4 mb-6"></div>
-                <div class="space-y-6">
-                  <template v-for="(traveller, index) in booking.travelers.list">
-                    <h4 class="mt-6 text-lg">Traveller {{ index + 1 }}
-                      <template v-if="!traveller.is_newly_added">
-                        ({{ index == 0 ? "Lead Traveller" : (traveller.child ? "Child" : "Adult") }})
-                      </template>
-                    </h4>
-                    <div class="">
-
-                      <label class="font-semibold">
-                        Full Name<span class="text-alert-red">*</span>
-                      </label>
-                      <div class="flex gap-4 items-center mt-3">
-                        <div>
-                          <v-select
-                            v-model="traveller.honorific"
-                            :options="honorifics"
-                            class="min-w-[147px] nationality"
-                            label="title"
-                            :reduce="(honorific) => honorific.title"
-                            :disabled="!editable"
-                          >
-                            <template #no-options>
-                              <span>Select Title</span>
-                            </template>
-                          </v-select>
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.honorific`]"
-                          />
+                                v-if="booking.status == 'Pending'"
+                                class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                            >
+                                {{ booking.status }}
+                            </span>
                         </div>
+                        <div class="inline-flex gap-4">
+                            <Button
+                                :outline="true"
+                                @click="editable = !editable"
+                            >{{ editable ? "Cancel" : "Edit" }}</Button
+                            >
+                            <Button
+                                @click="updateBooking"
+                                v-show="editable"
+                                class="inline-flex"
+                            ><spinner-svg1
+                                v-if="loading"
+                                class="mr-1 mt-0.5"
+                            />Save</Button
+                            >
+                        </div>
+                    </div>
 
+                    <div
+                        class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"
+                    ></div>
+                    <div class="flex gap-8">
                         <div class="flex-1">
+                            <h3 class="text-xl mb-6">
+                                {{ booking.trip.name }} -
+                                {{ booking.trip.duration }}
+                                <a
+                                    :href="`${authStore.user.agency_domain}/${seoStore.seoData.trip}/${booking.trip.slug}/`"
+                                    target="_blank"
+                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                >
+                                    <PreviewSvg />
+                                    <span
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                    >
+                                        <span
+                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                        ></span>
+                                        Preview
+                                    </span>
+                                </a>
+                            </h3>
+                            <form action="  ">
+                                <div class="grid gap-4 grid-cols-3">
+                                    <div class="">
+                                        <label
+                                            for="name"
+                                            class="text-base-90 text-sm font-medium"
+                                        >Booked Date</label
+                                        >
+                                        <vue-date-picker
+                                            placeholder="select booking dates"
+                                            :enable-time-picker="false"
+                                            class="w-full mt-1.5"
+                                            format="yyyy-MM-dd"
+                                            :readonly="!editable"
+                                            v-model="booking.date.booked"
+                                            @update:model-value="
+                                                handleDate($event, 'booked')
+                                            "
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors[
+                                                    'booking.date.booked'
+                                                ]
+                                            "
+                                        />
+                                    </div>
 
-                          <Input
-                            placeholder="First Name"
-                            type="text"
-                            class="min-h-[56px]"
-                            v-model="traveller.first_name"
-                            :readonly="!editable"
-                          />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.first_name`]"
-                          />
+                                    <div class="">
+                                        <label
+                                            for="name"
+                                            class="text-base-90 text-sm font-medium"
+                                        >Start Date</label
+                                        >
+                                        <vue-date-picker
+                                            placeholder="select start dates"
+                                            :enable-time-picker="false"
+                                            class="w-full mt-1.5"
+                                            v-model="booking.date.start"
+                                            format="yyyy-MM-dd"
+                                            :readonly="!editable"
+                                            @update:model-value="
+                                                handleDate($event, 'start')
+                                            "
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors[
+                                                    'booking.date.start'
+                                                ]
+                                            "
+                                        />
+                                    </div>
+
+                                    <div class="">
+                                        <label
+                                            for="name"
+                                            class="text-base-90 text-sm font-medium"
+                                        >End Date</label
+                                        >
+                                        <vue-date-picker
+                                            placeholder="select end dates"
+                                            :enable-time-picker="false"
+                                            class="w-full mt-1.5"
+                                            v-model="booking.date.end"
+                                            format="yyyy-MM-dd"
+                                            :readonly="!editable"
+                                            @update:model-value="
+                                                handleDate($event, 'end')
+                                            "
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors[
+                                                    'booking.date.end'
+                                                ]
+                                            "
+                                        />
+                                    </div>
+                                    <div class="">
+                                        <label
+                                            for="name"
+                                            class="text-base-90 text-sm font-medium"
+                                        >No. of Travellers</label
+                                        >
+                                        <div class="relative mt-1.5">
+                                            <Input
+                                                type="number"
+                                                class="pl-10"
+                                                v-model="
+                                                    booking.travelers.total
+                                                "
+                                                placeholder="No. of Travellers"
+                                                readonly
+                                            />
+                                            <span
+                                                class="text-base-30 absolute left-3.5 top-3"
+                                            ><UserSvg
+                                            /></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- Traveller(s) Details -->
+
+                            <div class="mt-12">
+                                <h3 class="text-xl">Traveller(s) Details</h3>
+                                <div
+                                    class="border-b border-base-30 mt-4 mb-6"
+                                ></div>
+                                <div class="space-y-6">
+                                    <template
+                                        v-for="(traveller, index) in booking
+                                            .travelers.list"
+                                    >
+                                        <h4 class="mt-6 text-lg">
+                                            Traveller {{ index + 1 }}
+                                            <template
+                                                v-if="!traveller.is_newly_added"
+                                            >
+                                                ({{
+                                                    index == 0
+                                                        ? "Lead Traveller"
+                                                        : traveller.child
+                                                            ? "Child"
+                                                            : "Adult"
+                                                }})
+                                            </template>
+                                        </h4>
+                                        <div class="">
+                                            <label class="font-semibold">
+                                                Full Name<span
+                                                class="text-alert-red"
+                                            >*</span
+                                            >
+                                            </label>
+                                            <div
+                                                class="flex gap-4 items-center mt-3"
+                                            >
+                                                <div>
+                                                    <v-select
+                                                        v-model="
+                                                            traveller.honorific
+                                                        "
+                                                        :options="honorifics"
+                                                        class="min-w-[147px] nationality"
+                                                        label="title"
+                                                        :reduce="
+                                                            (honorific) =>
+                                                                honorific.title
+                                                        "
+                                                        :disabled="!editable"
+                                                    >
+                                                        <template #no-options>
+                                                            <span
+                                                            >Select
+                                                                Title</span
+                                                            >
+                                                        </template>
+                                                    </v-select>
+                                                    <ValidationError
+                                                        :errors="
+                                                            validationErrors[
+                                                                `booking.travelers.list.${index}.honorific`
+                                                            ]
+                                                        "
+                                                    />
+                                                </div>
+
+                                                <div class="flex-1">
+                                                    <Input
+                                                        placeholder="First Name"
+                                                        type="text"
+                                                        class="min-h-[56px]"
+                                                        v-model="
+                                                            traveller.first_name
+                                                        "
+                                                        :readonly="!editable"
+                                                    />
+                                                    <ValidationError
+                                                        :errors="
+                                                            validationErrors[
+                                                                `booking.travelers.list.${index}.first_name`
+                                                            ]
+                                                        "
+                                                    />
+                                                </div>
+                                                <div class="flex-1">
+                                                    <Input
+                                                        placeholder="Last Name"
+                                                        type="text"
+                                                        class="min-h-[56px]"
+                                                        v-model="
+                                                            traveller.last_name
+                                                        "
+                                                        :readonly="!editable"
+                                                    />
+                                                    <ValidationError
+                                                        :errors="
+                                                            validationErrors[
+                                                                `booking.travelers.list.${index}.last_name`
+                                                            ]
+                                                        "
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            v-if="traveller.leader"
+                                            class="flex gap-4 md:gap-6 flex-col md:flex-row"
+                                        >
+                                            <div class="space-y-3 flex-1">
+                                                <label class="font-semibold"
+                                                >Email Address
+                                                    <span class="text-alert-red"
+                                                    >*</span
+                                                    ></label
+                                                >
+                                                <Input
+                                                    placeholder="Email Address"
+                                                    type="email"
+                                                    class="min-h-[56px]"
+                                                    v-model="traveller.email"
+                                                    :readonly="!editable"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors[
+                                                            `booking.travelers.list.${index}.email`
+                                                        ]
+                                                    "
+                                                />
+                                            </div>
+                                            <div class="space-y-3 flex-1">
+                                                <label class="font-semibold"
+                                                >Phone Number
+                                                    <span class="text-alert-red"
+                                                    >*</span
+                                                    ></label
+                                                >
+                                                <Input
+                                                    placeholder="Phone Number"
+                                                    type="email"
+                                                    class="min-h-[56px]"
+                                                    v-model="traveller.phone"
+                                                    :readonly="!editable"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors[
+                                                            `booking.travelers.list.${index}.phone`
+                                                        ]
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex gap-6 flex-col md:flex-row"
+                                        >
+                                            <div class="space-y-3 flex-1">
+                                                <label class="font-semibold"
+                                                >Date of Birth
+                                                    <span class="text-alert-red"
+                                                    >*</span
+                                                    ></label
+                                                >
+                                                <div
+                                                    class="flex gap-4 items-center mt-3"
+                                                >
+                                                    <Input
+                                                        placeholder="DD"
+                                                        type="number"
+                                                        class="min-h-[56px]"
+                                                        v-model="
+                                                            traveller.dob.day
+                                                        "
+                                                        :readonly="!editable"
+                                                    />
+
+                                                    <Input
+                                                        placeholder="MM"
+                                                        type="number"
+                                                        class="min-h-[56px]"
+                                                        v-model="
+                                                            traveller.dob.month
+                                                        "
+                                                        :readonly="!editable"
+                                                    />
+
+                                                    <Input
+                                                        placeholder="YYYY"
+                                                        type="number"
+                                                        class="min-h-[56px]"
+                                                        v-model="
+                                                            traveller.dob.year
+                                                        "
+                                                        :readonly="!editable"
+                                                    />
+                                                </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors[
+                                                            `booking.travelers.list.${index}.dob.year`
+                                                        ]
+                                                    "
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors[
+                                                            `booking.travelers.list.${index}.dob.month`
+                                                        ]
+                                                    "
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors[
+                                                            `booking.travelers.list.${index}.dob.day`
+                                                        ]
+                                                    "
+                                                />
+                                            </div>
+
+                                            <div class="space-y-3 flex-1">
+                                                <label class="font-semibold"
+                                                >Nationality
+                                                    <span class="text-alert-red"
+                                                    >*</span
+                                                    ></label
+                                                >
+
+                                                <v-select
+                                                    v-model="traveller.country"
+                                                    :options="nationalities"
+                                                    class="w-full nationality"
+                                                    label="Select Filter"
+                                                    :disabled="!editable"
+                                                >
+                                                    <template #no-options>
+                                                        <span>Select Nationality</span>
+                                                    </template>
+                                                </v-select>
+                                                <ValidationError
+                                                    :errors="validationErrors[`booking.travelers.list.${index}.country`]"
+                                                />
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <!--                  <div class="" v-if="editable">-->
+                                    <!--                    <button-->
+                                    <!--                      @click="addTraveller"-->
+                                    <!--                      class="inline-flex items-center gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5"
+                                                      >-->
+                                    <!--                                            <span class="">-->
+                                    <!--                                                <AddSvg />-->
+                                    <!--                                            </span>-->
+                                    <!--                      Add New Traveller-->
+                                    <!--                    </button>-->
+                                    <!--                  </div>-->
+                                </div>
+                            </div>
+
+                            <!-- Add-ons Details -->
+                            <div class="mt-12" v-if="add_ons.length > 0">
+                                <h3 class="text-xl">Add-ons Details</h3>
+
+                                <div
+                                    class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                                >
+                                    <table class="w-full rounded-lg">
+                                        <thead class="w-full">
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
+                                            >
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Add-on
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="w-full">
+                                        <template
+                                            v-for="(
+                                                    add_on, index
+                                                ) in add_ons"
+                                        >
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                            >
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                                >
+                                                    {{ index + 1 }}.
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.title }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.quantity }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70 "
+                                                >
+                                                    {{ add_on.cost }}
+                                                </td>
+
+                                            </tr>
+                                        </template>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+
+                            <!-- Room Details -->
+                            <div class="mt-12" v-if="rooms.length > 0">
+                                <h3 class="text-xl">Rooms Details</h3>
+
+                                <div
+                                    class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                                >
+                                    <table class="w-full rounded-lg">
+                                        <thead class="w-full">
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
+                                            >
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Room
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+
+
+                                        </tr>
+                                        </thead>
+                                        <tbody class="w-full">
+                                        <template v-for="(room, index) in rooms">
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                            >
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                                >
+                                                    {{ index + 1 }}.
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.title }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.quantity }}
+                                                </td>
+
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70 "
+                                                >
+                                                    {{ room.cost }}
+                                                </td>
+
+                                            </tr>
+                                        </template>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+
+                            <!-- Payment Details -->
+                            <div class="mt-12">
+                                <h3 class="text-xl">Payment Details</h3>
+                                <div class="border-b border-base-30 mt-4 mb-6"></div>
+                                <div class="">
+
+                                    <div
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row "
+                                        v-if="booking.payment && booking.payment.id
+                                        "
+                                    >
+                                        <div class="space-y-1.5 flex-1">
+                                            <label class="font-semibold"
+                                            >Payment Gateway
+                                            </label>
+                                            <Input
+                                                placeholder="Stripe"
+                                                type="text"
+                                                class="min-h-[56px]"
+                                                v-model="booking.payment.vendor"
+                                                readonly
+                                            />
+                                        </div>
+                                        <div class="space-y-1.5 flex-1">
+                                            <label class="font-semibold"
+                                            >Total Amount
+                                            </label>
+                                            <Input
+                                                placeholder="$6000"
+                                                type="number"
+                                                class="min-h-[56px]"
+                                                v-model="booking.payment.total"
+                                                readonly
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row"
+                                        v-if="
+                                            booking.incompletepayment &&
+                                            booking.incompletepayment.id
+                                        "
+                                    >
+                                        <div class="space-y-1.5 flex-1">
+                                            <label class="font-semibold"
+                                            >Payment Gateway
+                                            </label>
+                                            <Input
+                                                placeholder="Stripe"
+                                                type="text"
+                                                class="min-h-[56px]"
+                                                v-model="
+                                                    booking.incompletepayment
+                                                        .vendor
+                                                "
+                                                readonly
+                                            />
+                                        </div>
+                                        <div class="space-y-1.5 flex-1">
+                                            <label class="font-semibold"
+                                            >Total Amount
+                                            </label>
+                                            <Input
+                                                placeholder="$6000"
+                                                type="number"
+                                                class="min-h-[56px]"
+                                                v-model="
+                                                    booking.incompletepayment
+                                                        .total
+                                                "
+                                                readonly
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
+                                        v-if="
+                                            booking.status == 'Pending' &&
+                                            editable
+                                        "
+                                    >
+                                        <div class="space-y-1.5 flex-1">
+                                            <span
+                                                v-if="
+                                                    booking.status == 'Pending'
+                                                "
+                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                                            >
+                                                {{ booking.status }}
+                                            </span>
+                                        </div>
+                                        <div class="space-y-1.5 flex-1">
+                                            <Checkbox
+                                                label="Mark as Complete"
+                                                v-model="booking.mark_complete"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4 mt-12">
+                                        <label class="font-semibold text-xl"
+                                        >Notes
+                                        </label>
+                                        <textarea
+                                            v-autoResize
+                                            rows="2"
+                                            v-model="booking.note"
+                                            :readonly="!editable"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                            placeholder="Enter your notes here..."
+                                        ></textarea>
+                                        <ValidationError
+                                            :errors="
+                                                validationErrors['booking.note']
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex-1">
-
-                          <Input
-                            placeholder="Last Name"
-                            type="text"
-                            class="min-h-[56px]"
-                            v-model="traveller.last_name"
-                            :readonly="!editable"
-                          />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.last_name`]"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      v-if="traveller.leader"
-                      class="flex gap-4 md:gap-6 flex-col md:flex-row"
-                    >
-                      <div class="space-y-3 flex-1">
-                        <label class="font-semibold"
-                        >Email Address
-                          <span class="text-alert-red">*</span></label
-                        >
-                        <Input
-                          placeholder="Email Address"
-                          type="email"
-                          class="min-h-[56px]"
-                          v-model="traveller.email"
-                          :readonly="!editable"
-                        />
-                        <ValidationError
-                          :errors="validationErrors[`booking.travelers.list.${index}.email`]"
-                        />
-                      </div>
-                      <div class="space-y-3 flex-1">
-                        <label class="font-semibold"
-                        >Phone Number
-                          <span class="text-alert-red">*</span></label
-                        >
-                        <Input
-                          placeholder="Phone Number"
-                          type="email"
-                          class="min-h-[56px]"
-                          v-model="traveller.phone"
-                          :readonly="!editable"
-                        />
-                        <ValidationError
-                          :errors="validationErrors[`booking.travelers.list.${index}.phone`]"
-                        />
-                      </div>
-                    </div>
-                    <div class="flex gap-6 flex-col md:flex-row">
-                      <div class="space-y-3 flex-1">
-                        <label class="font-semibold"
-                        >Date of Birth
-                          <span class="text-alert-red">*</span></label
-                        >
-                        <div class="flex gap-4 items-center mt-3">
-                          <Input
-                            placeholder="DD"
-                            type="number"
-                            class="min-h-[56px]"
-                            v-model="traveller.dob.day"
-                            :readonly="!editable"
-                          />
-
-
-                          <Input
-                            placeholder="MM"
-                            type="number"
-                            class="min-h-[56px]"
-                            v-model="traveller.dob.month"
-                            :readonly="!editable"
-                          />
-
-
-                          <Input
-                            placeholder="YYYY"
-                            type="number"
-                            class="min-h-[56px]"
-                            v-model="traveller.dob.year"
-                            :readonly="!editable"
-                          />
-
-                        </div>
-                        <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.year`]"
-                          />
-                        <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
-                          />
-                        <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
-                          />
-                      </div>
-
-                      <div class="space-y-3 flex-1">
-                        <label class="font-semibold"
-                        >Nationality
-                          <span class="text-alert-red">*</span></label
-                        >
-
-                        <v-select
-                          v-model="traveller.country"
-                          :options="nationalities"
-                          class="w-full nationality"
-                          label="Select Filter"
-                          :disabled="!editable"
-                        >
-                          <template #no-options>
-                            <span>Select Nationality</span>
-                          </template>
-                        </v-select>
-                        <ValidationError
-                          :errors="validationErrors[`booking.travelers.list.${index}.country`]"
-                        />
-                      </div>
-                    </div>
-                  </template>
-<!--                  <div class="" v-if="editable">-->
-<!--                    <button-->
-<!--                      @click="addTraveller"-->
-<!--                      class="inline-flex items-center  gap-1 border-b border-primary-100 text-sm font-normal text-primary-100 hover:text-primary-100/90 hover:pb-0.5">-->
-<!--                                            <span class="">-->
-<!--                                                <AddSvg />-->
-<!--                                            </span>-->
-<!--                      Add New Traveller-->
-<!--                    </button>-->
-<!--                  </div>-->
-                </div>
-              </div>
-
-              <!-- Add-ons Details -->
-              <div class="mt-12" v-if="add_ons.length > 0">
-                <h3 class="text-xl">Add-ons Details</h3>
-
-                <div
-                  class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
-                >
-                  <table class="w-full rounded-lg">
-                    <thead class="w-full">
-                    <tr
-                      class="rounded-t-2xl bg-base-10 border-b border-base-20"
-                    >
-                      <th
-                        class="px-6 py-3 text-base-70 font-medium text-sm text-center"
-                      >
-                        S.N
-                      </th>
-                      <th
-                        class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                      >
-                        Add-on
-                      </th>
-                        <th
-                            class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                        >
-                            Qty
-                        </th>
-                      <th
-                        class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
-                      >
-                        Cost
-                      </th>
-
-
-                    </tr>
-                    </thead>
-                    <tbody class="w-full">
-                    <template v-for="(add_on, index) in add_ons">
-                      <tr
-                        class="rounded-2xl border-b border-base-20 last:border-b-0"
-                      >
-                        <td
-                          class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
-                        >
-                          {{ index + 1 }}.
-                        </td>
-
-                        <td
-                          class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                        >
-                          {{ add_on.title }}
-                        </td>
-
-                      <td
-                          class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                      >
-                          {{ add_on.quantity }}
-                      </td>
-
-                        <td
-                          class="px-6 py-4 text-sm text-center text-base-70 "
-                        >
-                          {{ add_on.cost }}
-                        </td>
-
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
-
-                </div>
-              </div>
-
-                <!-- Room Details -->
-                <div class="mt-12" v-if="rooms.length > 0">
-                    <h3 class="text-xl">Rooms Details</h3>
-
-                    <div
-                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
-                    >
-                        <table class="w-full rounded-lg">
-                            <thead class="w-full">
-                            <tr
-                                class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                        <div class="">
+                            <div
+                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
                             >
-                                <th
-                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
-                                >
-                                    S.N
-                                </th>
-                                <th
-                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                >
-                                    Room
-                                </th>
-                                <th
-                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                >
-                                    Qty
-                                </th>
-                                <th
-                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
-                                >
-                                    Cost
-                                </th>
-
-
-                            </tr>
-                            </thead>
-                            <tbody class="w-full">
-                            <template v-for="(room, index) in rooms">
-                                <tr
-                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
-                                >
-                                    <td
-                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
+                                <h4 class="text-xl text-base-90">
+                                    Booking Summary
+                                </h4>
+                                <div class="my-4 border-base-30 border-b"></div>
+                                <div class="space-y-3">
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
                                     >
-                                        {{ index + 1 }}.
-                                    </td>
-
-                                    <td
-                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                        <label class="basis-[135px]"
+                                        >Duration:</label
+                                        >
+                                        <strong class="flex-1">
+                                            {{ booking.trip.duration }}</strong
+                                        >
+                                    </div>
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
                                     >
-                                        {{ room.title }}
-                                    </td>
-
-                                    <td
-                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                        <label class="basis-[135px]"
+                                        >Starts on:</label
+                                        >
+                                        <strong class="flex-1">
+                                            {{ booking.date.start }}
+                                        </strong>
+                                    </div>
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
                                     >
-                                        {{ room.quantity }}
-                                    </td>
-
-                                    <td
-                                        class="px-6 py-4 text-sm text-center text-base-70 "
+                                        <label class="basis-[135px]"
+                                        >Ends on:</label
+                                        >
+                                        <strong class="flex-1">
+                                            {{ booking.date.end }}
+                                        </strong>
+                                    </div>
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
                                     >
-                                        {{ room.cost }}
-                                    </td>
+                                        <label class="basis-[135px]"
+                                        >No. of Travellers:</label
+                                        >
+                                        <strong class="flex-1">
+                                            {{
+                                                booking.travelers.total
+                                            }}</strong
+                                        >
+                                    </div>
+                                </div>
+                                <div class="my-6 border-base-30 border-b"></div>
+                                <h4 class="text-lg text-base-90">
+                                    Price Details
+                                </h4>
 
-                                </tr>
-                            </template>
-                            </tbody>
-                        </table>
+                                <div class="space-y-4 mt-4">
+                                    <div
+                                        v-for="detail in price_details"
+                                        class="flex text-sm justify-between gap-3"
+                                    >
+                                        <div class="basis-[190px]">
+                                            <label class="block">{{
+                                                    detail.slug == "adult"
+                                                        ? "Base Price"
+                                                        : "Single Supplement"
+                                                }}</label>
+                                            <span class="text-base-70"
+                                            >{{
+                                                    detail.quantity
+                                                }}
+                                                Travellers ({{ detail.label }})
+                                                x {{ currency
+                                                }}{{ detail.price }}
+                                            </span>
+                                        </div>
+                                        <strong class="flex-1 text-right">
+                                            {{ currency
+                                            }}{{ detail.cost }}</strong
+                                        >
+                                    </div>
 
-                    </div>
-                </div>
+                                    <div
+                                        v-for="add_on in add_ons"
+                                        class="flex text-sm justify-between gap-3"
+                                    >
+                                        <div class="basis-[190px]">
+                                            <label class="block">{{
+                                                    add_on.title
+                                                }}</label>
+                                            <span class="text-base-70 ">{{ add_on.quantity }} x {{ currency }}{{ add_on.base_price }} </span>
+                                        </div>
+                                        <strong class="flex-1 text-right">
+                                            {{ currency }}{{ add_on.cost }}</strong
+                                        >
+                                    </div>
 
-              <!-- Payment Details -->
-              <div class="mt-12">
-                <h3 class="text-xl">Payment Details</h3>
-                <div class="border-b border-base-30 mt-4 mb-6"></div>
-                <div class="">
+                                    <div
+                                        v-for="room in rooms"
+                                        class="flex text-sm justify-between gap-3"
+                                    >
+                                        <div class="basis-[190px]">
+                                            <label class="block "
+                                            >{{ room.title }}</label
+                                            >
+                                            <span class="text-base-70 ">{{ room.quantity }} x {{ currency }}{{ room.base_price }} </span>
+                                        </div>
+                                        <strong class="flex-1 text-right">
+                                            {{ currency }}{{ room.cost }}</strong
+                                        >
+                                    </div>
 
-                  <div
-                    class="flex gap-4 md:gap-6 flex-col md:flex-row "
-                    v-if="booking.payment && booking.payment.id"
-                  >
-                    <div class="space-y-1.5 flex-1">
-                      <label class="font-semibold"
-                      >Payment Gateway
-                      </label
-                      >
-                      <Input
-                        placeholder="Stripe"
-                        type="text"
-                        class="min-h-[56px]"
-                        v-model="booking.payment.vendor"
-                        readonly
-                      />
-                    </div>
-                    <div class="space-y-1.5 flex-1">
-                      <label class="font-semibold"
-                      >Total Amount
-                      </label
-                      >
-                      <Input
-                        placeholder="$6000"
-                        type="number"
-                        class="min-h-[56px]"
-                        v-model="booking.payment.total"
-                        readonly
-                      />
-                    </div>
-                  </div>
-                  <div
-                    class="flex gap-4 md:gap-6 flex-col md:flex-row "
-                    v-if="booking.incompletepayment && booking.incompletepayment.id"
-                  >
-                    <div class="space-y-1.5 flex-1">
-                      <label class="font-semibold"
-                      >Payment Gateway
-                      </label
-                      >
-                      <Input
-                        placeholder="Stripe"
-                        type="text"
-                        class="min-h-[56px]"
-                        v-model="booking.incompletepayment.vendor"
-                        readonly
-                      />
-                    </div>
-                    <div class="space-y-1.5 flex-1">
-                      <label class="font-semibold"
-                      >Total Amount
-                      </label
-                      >
-                      <Input
-                        placeholder="$6000"
-                        type="number"
-                        class="min-h-[56px]"
-                        v-model="booking.incompletepayment.total"
-                        readonly
-                      />
-                    </div>
-                  </div>
-                  <div
-                    class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
-                    v-if="booking.status == 'Pending' && editable"
-                  >
-                    <div class="space-y-1.5 flex-1">
-                        <span
-                            v-if="booking.status == 'Pending'"
-                            class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
-                        >
-                            {{ booking.status }}
-                        </span>
-                    </div>
-                    <div class="space-y-1.5 flex-1">
-                        <Checkbox label="Mark as Complete" v-model="booking.mark_complete" />
-                    </div>
-                  </div>
-                  <div class="space-y-4 mt-12">
-                    <label class="font-semibold text-xl"
-                    >Notes
-                    </label
-                    >
-                    <textarea v-autoResize rows="2"
-                              v-model="booking.note"
-                              :readonly="!editable"
-                              class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
-                              placeholder="Enter your notes here..."></textarea>
-                    <ValidationError
-                      :errors="validationErrors['booking.note']"
-                    />
-                  </div>
+                                    <div class="flex text-sm justify-between gap-3" v-if="booking_fee && booking_fee.show_booking_fee
+                                        "
+                                    >
+                                        <div class="basis-[190px]">
+                                            <label class="block">{{
+                                                    booking_fee.label
+                                                }}</label>
+                                        </div>
+                                        <strong class="flex-1 text-right"
+                                        >{{ currency
+                                            }}{{ booking_fee.amount }}</strong
+                                        >
+                                    </div>
+                                    <!--                  <div-->
+                                    <!--                    class="flex text-sm justify-between gap-3"-->
+                                    <!--                  >-->
+                                    <!--                    <div class="basis-[190px]">-->
+                                    <!--                      <label class="block "-->
+                                    <!--                      >Single Supplement</label-->
+                                    <!--                      >-->
+                                    <!--                      <span class="text-base-70 ">2 Travellers (Child) x $2,500 </span>-->
 
-                </div>
-
-
-              </div>
-
-            </div>
-            <div class="">
-              <div
-                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-              >
-                <h4 class="text-xl text-base-90">Booking Summary</h4>
-                <div class="my-4 border-base-30 border-b"></div>
-                <div class="space-y-3">
-                  <div
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <label class="basis-[135px]"
-                    >Duration:</label
-                    >
-                    <strong class="flex-1">
-                      {{ booking.trip.duration }}</strong
-                    >
-                  </div>
-                  <div
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <label class="basis-[135px]"
-                    >Starts on:</label
-                    >
-                    <strong class="flex-1 ">
-                        {{ booking.date.start }}
-                    </strong>
-                  </div>
-                  <div
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <label class="basis-[135px]"
-                    >Ends on:</label
-                    >
-                    <strong class="flex-1 ">
-                        {{ booking.date.end }}
-                    </strong>
-                  </div>
-                  <div
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <label class="basis-[135px]"
-                    >No. of Travellers:</label
-                    >
-                    <strong
-                      class="flex-1"
-
-                    >
-                      {{ booking.travelers.total }}</strong
-                    >
-                  </div>
-                </div>
-                <div class="my-6 border-base-30 border-b"></div>
-                <h4 class="text-lg text-base-90">Price Details</h4>
-
-                <div class="space-y-4 mt-4">
-                  <div
-                    v-for="detail in price_details"
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <div class="basis-[190px]">
-                      <label class="block "
-                      >{{ detail.slug == "adult" ? "Base Price" : "Single Supplement" }}</label
-                      >
-                      <span
-                        class="text-base-70 ">{{ detail.quantity }} Travellers ({{ detail.label }}) x {{ currency }}{{ detail.price
-                        }} </span>
-                    </div>
-                    <strong class="flex-1 text-right">
-                      {{ currency }}{{ detail.cost }}</strong
-                    >
-                  </div>
-
-                    <div
-                        v-for="add_on in add_ons"
-                        class="flex text-sm justify-between gap-3"
-                    >
-                        <div class="basis-[190px]">
-                            <label class="block "
-                            >{{ add_on.title }}</label
-                            >
-                            <span class="text-base-70 ">{{ add_on.quantity }} x {{ currency }}{{ add_on.base_price }} </span>
+                                    <!--                    </div>-->
+                                    <!--                    <strong class="flex-1 text-right">-->
+                                    <!--                      $2,240</strong-->
+                                    <!--                    >-->
+                                    <!--                  </div>-->
+                                    <div
+                                        class="border-b border-base-30 mt-6 mb-4"
+                                    ></div>
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
+                                    >
+                                        <strong
+                                            class="basis-[135px] text-lg font-semibold"
+                                        >Total Price</strong
+                                        >
+                                        <strong
+                                            class="flex-1 text-xl text-right"
+                                        >
+                                            {{ currency
+                                            }}{{
+                                                booking.payment.total
+                                                    ? booking.payment.total
+                                                    : booking.incompletepayment
+                                                        .total
+                                            }}</strong
+                                        >
+                                    </div>
+                                    <div
+                                        class="border-b border-base-30 my-6"
+                                    ></div>
+                                    <div class="flex justify-between gap-3">
+                                        <strong class="basis-[135px] text-lg"
+                                        >Deposit Today:</strong
+                                        >
+                                        <strong class="flex-1 text-right">
+                                            {{ currency }}0</strong
+                                        >
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <strong class="flex-1 text-right">
-                            {{ currency }}{{ add_on.cost }}</strong
-                        >
                     </div>
-
-                    <div
-                        v-for="room in rooms"
-                        class="flex text-sm justify-between gap-3"
-                    >
-                        <div class="basis-[190px]">
-                            <label class="block "
-                            >{{ room.title }}</label
-                            >
-                            <span class="text-base-70 ">{{ room.quantity }} x {{ currency }}{{ room.base_price }} </span>
-                        </div>
-                        <strong class="flex-1 text-right">
-                            {{ currency }}{{ room.cost }}</strong
-                        >
-                    </div>
-
-                    <div class="flex text-sm justify-between gap-3" v-if="booking_fee && booking_fee.show_booking_fee">
-                        <div class="basis-[190px]">
-                            <label class="block ">{{ booking_fee.label }}</label>
-                        </div>
-                        <strong class="flex-1 text-right">{{ currency }}{{ booking_fee.amount }}</strong>
-                    </div>
-                  <!--                  <div-->
-                  <!--                    class="flex text-sm justify-between gap-3"-->
-                  <!--                  >-->
-                  <!--                    <div class="basis-[190px]">-->
-                  <!--                      <label class="block "-->
-                  <!--                      >Single Supplement</label-->
-                  <!--                      >-->
-                  <!--                      <span class="text-base-70 ">2 Travellers (Child) x $2,500 </span>-->
-
-                  <!--                    </div>-->
-                  <!--                    <strong class="flex-1 text-right">-->
-                  <!--                      $2,240</strong-->
-                  <!--                    >-->
-                  <!--                  </div>-->
-                  <div class="border-b border-base-30 mt-6 mb-4"></div>
-                  <div
-                    class="flex text-sm justify-between gap-3"
-                  >
-                    <strong class="basis-[135px] text-lg font-semibold"
-                    >Total Price</strong
-                    >
-                    <strong class="flex-1 text-xl text-right">
-                      {{ currency }}{{ booking.payment.total?booking.payment.total:booking.incompletepayment.total }}</strong
-                    >
-                  </div>
-                  <div class="border-b border-base-30 my-6"></div>
-                  <div
-                    class="flex  justify-between gap-3"
-                  >
-                    <strong class="basis-[135px] text-lg"
-                    >Deposit Today:</strong
-                    >
-                    <strong class="flex-1 text-right">
-                      {{ currency }}0</strong
-                    >
-                  </div>
-
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </Layout>
+            </section>
+        </main>
+    </Layout>
 </template>
 <style lang="scss">
 .nationality.vs--searchable .vs__dropdown-toggle {
-  @apply min-h-[56px]
+    @apply min-h-[56px];
 }
 </style>

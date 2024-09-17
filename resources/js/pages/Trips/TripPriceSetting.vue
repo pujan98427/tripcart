@@ -391,7 +391,7 @@ function errorMessage(
                 >
                     <div class="flex-1">
                         <div
-                            class="border-b border-base-20 my-4"
+                            class="border-b border-base-30 my-4"
                             v-if="index !== 0"
                         ></div>
                         <h2>{{ price.name }}</h2>
@@ -574,7 +574,7 @@ function errorMessage(
                                 </div>
                             </div>
                             <div v-if="price.groupDiscountEnabled">
-                                <div class="border-b border-base-20 my-4"></div>
+                                <div class="border-b border-base-30 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
                                     Group discount for selling price -
                                     {{ price.sellingPrice ?? 0 }}
@@ -720,28 +720,45 @@ function errorMessage(
                     </label>
                 </div>
                 <div class="w-full">
-                  
-                
-                    <div class="flex ">
-                                <span class="border border-base-30 rounded-l-lg px-3 font-medium py-2" v-if="depositType !== 'percentage'"
-                                   
-                                   >$</span>
-                                <Input
-                                    v-model="depositValue"
-                                    class="max-w-[256px] deposit-percentage"
-                                    type="number"
-                                     :placeholder="globalDepositValue"
-                                    :class="depositType === 'percentage' ? 'rounded-r-[0]' : 'rounded-l-[0]'"
-                                />
-                                <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2" v-if="depositType === 'percentage'"
-                                   
-                                >%</span>
-
-                            </div>
-                            <ValidationError :errors="priceError.deposit_value" />
+                    <div class="flex">
+                        <span
+                            class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                            v-if="depositType !== 'percentage'"
+                            >$</span
+                        >
+                        <Input
+                            v-model="depositValue"
+                            class="max-w-[256px] remove-spin-button"
+                            type="number"
+                            :placeholder="globalDepositValue"
+                            :class="
+                                depositType === 'percentage'
+                                    ? 'rounded-r-[0]'
+                                    : 'rounded-l-[0]'
+                            "
+                        />
+                        <span
+                            class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                            v-if="depositType === 'percentage'"
+                            >%</span
+                        >
+                    </div>
+                    <ValidationError :errors="priceError.deposit_value" />
                 </div>
             </div>
         </div>
-        <div class="border-t border-base-20 mt-6 mb-8"></div>
+        <div class="border-t border-base-30 mt-6 mb-8"></div>
     </div>
 </template>
+<style scoped>
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

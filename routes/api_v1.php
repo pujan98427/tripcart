@@ -87,7 +87,7 @@ Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->nam
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum','seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
@@ -240,6 +240,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::post('extra-services/multiple', [ExtraServiceController::class, 'deleteData']);
     Route::get('global-room-settings', [GlobalRoomSettingController::class, 'index']);
     Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
     Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);

@@ -307,8 +307,8 @@ export async function arrangeExtraService(payload) {
 export async function updateExtraServiceStatus(slug) {
     return await Api().post(`/extra-services/${slug}/update-status`);
 }
-export async function deleteExtraServiceData(slug) {
-    return await Api().delete(`/extra-service/${slug}`);
+export async function deleteExtraServiceData(slugs) {
+    return await Api().post("/extra-services/multiple", slugs);
 }
 
 export async function deleteExtraServiceItem(slug) {

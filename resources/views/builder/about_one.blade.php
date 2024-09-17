@@ -38,11 +38,14 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
     >
         <figure class="md:basis-[572px] thumbnail-wrapper">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
+            <div class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden">
                 <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
+                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover object-center rounded-lg md:rounded-full primary"
                     src="{{ $layout_settings[0]->options->image->value->path }}"
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                 />
+
+            </div>
             @else
                 
                 <img 
@@ -52,7 +55,7 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
             />
             @endif
             <div
-                class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] -mt-[50%] ml-auto"
+                class=" border-8 border-white max-w-[256px] relative rounded-full h-[300px] md:h-[354px] -mt-[34%] md:-mt-[50%]  mx-auto md:ml-auto"
             >
                 @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
