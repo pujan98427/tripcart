@@ -48,6 +48,7 @@ class EmailTemplateFormattingService
         $endsOn = $booking_details?$booking_details['ends_on']:null;
         $currency = $booking_details?$booking_details['currency']:null;
         $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
+        $tripRoomSum = $booking_details?$booking_details['trip_room_sum_amount']:null;
         $bookingFeeAmount = 0;
         $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
         $trip = $booking_details?$booking_details['trip']:null;
@@ -67,10 +68,10 @@ class EmailTemplateFormattingService
             '{customer_last_name}' => $clientName['last_name'],
             '{booking_details}' =>$sequenceEntryInstance->sequenceEmail->type=='admin'?Blade::render(
                 'mail.booking_details',
-                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','showBookingFee','bookingFeeLabel','bookingFeeAmount')
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','showBookingFee','bookingFeeLabel','bookingFeeAmount', 'tripRoomSum')
             ):Blade::render(
                 'mail.booking_details_customer',
-                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','showBookingFee','bookingFeeLabel','bookingFeeAmount')
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','showBookingFee','bookingFeeLabel','bookingFeeAmount', 'tripRoomSum')
             ),
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
@@ -260,6 +261,9 @@ class EmailTemplateFormattingService
         }
         if (property_exists($decodedBookingDetails, 'extra_service_sum_amount')) {
             $booking_details['extra_service_sum_amount'] = $decodedBookingDetails->extra_service_sum_amount;
+        }
+        if (property_exists($decodedBookingDetails, 'trip_room_sum_amount')) {
+            $booking_details['trip_room_sum_amount'] = $decodedBookingDetails->trip_room_sum_amount;
         }
         if (property_exists($decodedBookingDetails, 'currency')) {
             $booking_details['currency'] = $decodedBookingDetails->currency;

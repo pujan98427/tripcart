@@ -2,7 +2,7 @@
     <form class="mt-6 space-y-4 md:space-y-6">
         @if($errors)
             @foreach($errors as $error)
-                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category'))
+                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'room'))
                     <span class="text-red-500">{{ $error }}</span>
                 @endif
             @endforeach
@@ -45,7 +45,7 @@
                                required
                                value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
-                             
+
                     </div>
                     @if($errors)
                         @foreach($errors as $error)
@@ -115,7 +115,7 @@
                                    required
                                    value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                                  
+
                             <input id="dob-month-{{$traveller_index}}" placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"

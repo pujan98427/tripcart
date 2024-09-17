@@ -39,7 +39,7 @@
 
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">No. of Travellers:</label>
-                <span class="flex-1 font-semibold">{{ $this->totalTraveller }}</span>
+                <span class="flex-1 font-semibold" id="total-traveller">{{ $this->totalTraveller }}</span>
             </div>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>

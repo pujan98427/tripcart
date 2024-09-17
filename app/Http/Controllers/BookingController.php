@@ -41,6 +41,7 @@ class BookingController extends Controller
 
         $price_details    = [];
         $extra_services   = [];
+        $rooms   = [];
         $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
             userAgency('id'))->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
@@ -58,6 +59,15 @@ class BookingController extends Controller
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
                     "title"      => $bookkeeping->accountable->title ?? "Deleted Add On",
+                    "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
+                    "quantity"   => $bookkeeping->quantity,
+                    "base_price" => $bookkeeping->base_price,
+                ];
+            }
+
+            if ($bookkeeping->accountable_type == "App\Models\TripRoomSetting") {
+                $rooms[] = [
+                    "title"      => $bookkeeping->accountable->globalRoomSetting->room_type ?? "Deleted Room",
                     "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
                     "quantity"   => $bookkeeping->quantity,
                     "base_price" => $bookkeeping->base_price,
@@ -85,6 +95,7 @@ class BookingController extends Controller
             "currency"         => $currency,
             "nationalities"    => $nationalities,
             "extra_services"   => $extra_services,
+            'rooms'            => $rooms,
             "price_details"    => $price_details,
             "price_categories" => $price_categories,
             "trip_prices"      => $trip_prices,

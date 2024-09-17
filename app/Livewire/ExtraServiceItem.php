@@ -35,7 +35,7 @@ class ExtraServiceItem extends Component
                 $this->activeItem->image = null;
             }
         }
-        if ($oldData && array_key_exists($loopIndex, $oldData['extra']) && $oldData['extra'][$loopIndex]['quantity']) {
+        if ($oldData && array_key_exists($loopIndex, $oldData['extra'] ?? []) && $oldData['extra'][$loopIndex]['quantity']) {
             $this->item = ModelsExtraServiceItem::where('slug',$oldData['extra'][$loopIndex]['extra'])->first();
             $this->activeItem = $defaultItem;
             $this->quantity = $oldData['extra'][$loopIndex]['quantity'];

@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\GlobalRoomSetting;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
@@ -9,9 +10,9 @@ use Livewire\Attributes\On;
 class Accommodation extends Component
 {
     public mixed $tripRooms = [];
+    public $oldData = [];
     public string $currency = '';
     public int $travellerCount = 1;
-    public string $validationError = '';
 
     /**
      * Mount the component with initial data.
@@ -20,16 +21,27 @@ class Accommodation extends Component
      * @param string $currency
      * @return void
      */
-    public function mount(Collection $tripRooms, string $currency): void
+    public function mount(Collection $tripRooms, string $currency, $oldData): void
     {
+        $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
+
         // Convert collection to array and add quantity = 0 to all trip rooms
-        $this->tripRooms = $tripRooms->map(function ($tripRoom) {
+        $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
             $tripRoom['quantity'] = 0;
+            if (count($oldTripRooms)){
+                $oldTripRoom = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
+                $tripRoom["quantity"] = $oldTripRoom["quantity"] ?? 0;
+            }
             $tripRoom['enabled']  = true;
             return $tripRoom;
         })->toArray();
 
+        if (count($oldData)){
+            $this->travellerCount = count($oldData['person']) ?? 1;
+        }
+
         $this->currency = $currency;
+        $this->oldData = $oldData;
     }
 
     /**
@@ -74,6 +86,7 @@ class Accommodation extends Component
     /**
      * Validate the total quantities of rooms.
      *
+     * @param $index
      * @return void
      */
     private function validateQuantities($index): void
