@@ -87,7 +87,7 @@ Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->nam
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum','seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);

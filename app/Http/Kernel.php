@@ -5,6 +5,7 @@ namespace App\Http;
 use App\Http\Middleware\DomainValidation;
 use App\Http\Middleware\ExcludeVueRoutes;
 use App\Http\Middleware\GuestSession;
+use App\Http\Middleware\SeenTimeRequest;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -71,6 +72,7 @@ class Kernel extends HttpKernel
         'domain-validator' => DomainValidation::class,
         'redirection' => \App\Http\Middleware\Redirection::class,
         'exclude_vue_routes' => ExcludeVueRoutes::class,
-        'guest.auth' => GuestSession::class
+        'guest.auth' => GuestSession::class,
+        'seen-time' => SeenTimeRequest::class
     ];
 }
