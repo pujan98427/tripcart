@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Enums\DepositType;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -11,6 +12,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Support\Facades\Session;
 
 class TripSummary extends Component
 {
@@ -45,6 +47,9 @@ class TripSummary extends Component
 
     public $partialPayment = false;
     public $depositAmount = 0;
+    public $paymentOption = 'full';
+    public $depositType;
+    public $depositValue;
 
     public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
     {
@@ -85,6 +90,8 @@ class TripSummary extends Component
     #[On('update-traveller-count')]
     public function updateTravelerCount(int $id, string $type = 'add'): void
     {
+        $this->dispatch('update-deposit-amount');
+
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
 
@@ -92,7 +99,6 @@ class TripSummary extends Component
 
             $this->generateSubtotalAndDiscount();
 
-            // $this->dispatch('update-total-payment', 'partial', $this->depositAmount);
             return;
         }
 
@@ -239,18 +245,51 @@ class TripSummary extends Component
         return view('livewire.trip-summary');
     }
 
-    #[On('update-total-payment')]
-    public function updateTotalPayment($type, $depositAmount)
+    #[Computed]
+    public function baseDepositAmount()
     {
-        $this->depositAmount = $depositAmount;
-        $this->type = $type;
-        // dd($depositAmount * $this->totalTraveller);
+        return $this->depositAmount;
+    }
+
+    #[On('update-deposit-amount')]
+    public function updateTotalPayment($type = null)
+    {
+        $this->togglePaymentOption($type);
+        $this->setDepositData();
+
+        if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
+            $this->depositAmount = $this->totalTraveller * $this->depositValue;
+        } else {
+            $this->depositAmount = ($this->depositValue / 100) * $this->travellerTotalPrice;
+        }
+
+        $this->dispatch('update-deposit', $this->depositAmount);
+    }
+
+    public function togglePaymentOption()
+    {
+        $type = Session::get('paymentOption');
         if ($type == 'partial') {
             $this->partialPayment = true;
-            $this->depositAmount = $depositAmount * $this->totalTraveller;
         } else {
             $this->partialPayment = false;
-            $this->depositAmount = 0;
+        }
+    }
+
+    public function setDepositData()
+    {
+        if ($this->trip->deposit_value) {
+            $this->depositType = $this->trip->deposit_type;
+            $this->depositValue = $this->trip->deposit_value;
+        } else {
+            $this->depositType = agency()->deposit_type;
+            $this->depositValue = agency()->deposit_value;
+        }
+
+        if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
+            $this->depositAmount = $this->depositValue;
+        } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
+            $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
     }
 }

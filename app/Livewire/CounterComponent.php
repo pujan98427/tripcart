@@ -100,12 +100,11 @@ class CounterComponent extends Component
         if (!$this->checkAddBtn || !$this->isAddAllowed) {
             return;
         }
-        if(!$this->categoryMaxPax || ($this->travellerCount < $this->categoryMaxPax)){
+        if (!$this->categoryMaxPax || ($this->travellerCount < $this->categoryMaxPax)) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
         }
-        
     }
 
     public function subNum(): void

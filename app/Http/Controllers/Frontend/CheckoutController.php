@@ -21,6 +21,7 @@ use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
 {
@@ -29,8 +30,7 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
         private readonly PaymentService                      $paymentService,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request)
     {
@@ -41,7 +41,7 @@ class CheckoutController extends Controller
             $requestReference = request()->get('reference');
             if ($sessionTrip === $requestTrip && $sessionReference === $requestReference) {
                 session()->forget('payment-success-trip');
-                return redirect(route('trip.detail',$requestTrip));
+                return redirect(route('trip.detail', $requestTrip));
             }
         }
 
@@ -57,10 +57,10 @@ class CheckoutController extends Controller
         }
 
         $defaultConsent = $this->credentialService->defaultConsent();
-        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:0;
+        $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
-        $trip = Trip::with(["tripExtraServices",'prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -87,7 +87,7 @@ class CheckoutController extends Controller
             })->values();
         }
 
-        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -114,18 +114,24 @@ class CheckoutController extends Controller
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
 
+        /**
+         * Remove payment option from session
+         */
+        Session::forget('paymentOption');
+
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
     }
 
     public function store(StoreBookingRequest $request)
     {
+        dd($request->all());
+        $agency = agency();
+        $navigations = agency()->navigationMenuProvider();
+
         $request->person = array_map(function ($item) {
             $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
             return $item;
         }, $request->person);
-
-        $agency = agency();
-        $navigations = agency()->navigationMenuProvider();
 
         if (!$agency) {
             // TODO: create a blade file and render
@@ -144,11 +150,12 @@ class CheckoutController extends Controller
             return redirect()->to($checkoutRoute);
         }
 
-        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
             ->first();
+
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
 
         if (!$trip) {
@@ -160,7 +167,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -206,9 +213,22 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
-        BookingService::bookingCount($trip,$date,$request);       
+        $amount = $request->amount;
+        $discount = $request->discount;
 
+        $booking = BookingService::save(
+            $request->amount,
+            $request->discount,
+            $request->query('on'),
+            Carbon::createFromFormat(
+                'd M, Y (D)',
+                $tripDates["end"]
+            )->format('Y-m-d'),
+            $trip->id,
+            $request->payment_type
+        );
+        dd($booking);
+        BookingService::bookingCount($trip, $date, $request);
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
 }
