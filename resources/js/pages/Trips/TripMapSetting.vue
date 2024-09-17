@@ -76,7 +76,7 @@ const createMapSetting = async (payload:any): void => {
         apiResource.keepHit('tour-map-update',{timeout:0,state:true})
         const form = new FormData();
         form.append("_method", "PUT");
-        form.append("title", map.value.title);
+        form.append("title", map.value?.title?? "");
         form.append("iframe", map.value.iframe ?? "");
         form.append("map_type", map.value.map_type);
         form.append("gallery_id", map.value.selectedImage?.id ?? "");
