@@ -954,7 +954,7 @@ onMounted(() => {
                         <!-- add unit of sizes here not in watch() in all -->
                     </component>
                     <div
-                class="max-w-[860px] mx-auto"
+                class="max-w-[860px] mx-auto my-6"
                 v-if="builderStore.loader"
             >
                 <FacebookLoader />
