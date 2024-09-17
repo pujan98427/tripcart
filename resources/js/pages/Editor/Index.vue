@@ -83,7 +83,16 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, reactive, watch,watchEffect, useAttrs,nextTick } from "vue";
+import {
+    ref,
+    onMounted,
+    onUnmounted,
+    reactive,
+    watch,
+    watchEffect,
+    useAttrs,
+    nextTick,
+} from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -103,7 +112,7 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import Iframe from "@/components/Iframe/Iframe.vue";
-import { useRoute } from 'vue-router';
+import { useRoute } from "vue-router";
 
 const route = useRoute();
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -565,18 +574,18 @@ const getFormattedFontFamily = (font) => {
     let fontSplit = fontComponents[0];
     fontSplit = fontSplit.replace(/ /g, "+");
     let fontVariants = "";
-    if(fontComponents.length > 2){
-        for(let i = 2; i < fontComponents.length; i++){
+    if (fontComponents.length > 2) {
+        for (let i = 2; i < fontComponents.length; i++) {
             fontVariants += fontComponents[i].trim();
-            if(i < fontComponents.length - 1){
+            if (i < fontComponents.length - 1) {
                 fontVariants += ",";
             }
         }
     }
-    if(fontVariants){
+    if (fontVariants) {
         fontSplit += ":" + fontVariants;
     }
-    
+
     return fontSplit;
 };
 
@@ -622,8 +631,9 @@ watch(globalSettings, (newData) => {
         styles.scrollToTopSetting.bottom_offset.unit =
             globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.typography_setting?.base_font?.font_family?.value.split(", ")[0] ??
-            "Inter, sans-serif";
+            globalSettings?.typography_setting?.base_font?.font_family?.value.split(
+                ", ",
+            )[0] ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size?.value ??
             18;
@@ -631,8 +641,9 @@ watch(globalSettings, (newData) => {
             globalSettings?.typography_setting?.base_font?.font_size?.unit ??
             "px";
         styles.typographySetting.heading_font.font_family.value =
-            globalSettings?.typography_setting?.heading_font?.font_family
-                ?.value.split(", ")[0] ?? "Inter, sans-serif";
+            globalSettings?.typography_setting?.heading_font?.font_family?.value.split(
+                ", ",
+            )[0] ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
             globalSettings?.typography_setting?.heading_font?.font?.unit ??
             "px";
@@ -656,10 +667,13 @@ watch(globalSettings, (newData) => {
                 ?.font_size?.value ?? 24;
     }
     // Remove existing font links
-    const iframe = document.querySelector('.tripcart-iframe__body');
-    const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+    const iframe = document.querySelector(".tripcart-iframe__body");
+    const iframeDocument =
+        iframe.contentDocument || iframe.contentWindow.document;
 
-    const existingFontLinks = iframeDocument.querySelectorAll("link[data-font-link]");
+    const existingFontLinks = iframeDocument.querySelectorAll(
+        "link[data-font-link]",
+    );
     existingFontLinks.forEach((link) => {
         iframeDocument.head.removeChild(link);
     });
@@ -769,24 +783,27 @@ const scrollAside = () => {
 
 //iframe scroll to element
 const scrollToElement = (id) => {
-    const iframe = document.querySelector('.tripcart-iframe__body') as HTMLIFrameElement | null;
+    const iframe = document.querySelector(
+        ".tripcart-iframe__body",
+    ) as HTMLIFrameElement | null;
     if (!iframe) return;
 
     const processIframeContent = () => {
-        const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+        const iframeDocument =
+            iframe.contentDocument || iframe.contentWindow.document;
         if (!iframeDocument) {
-            console.warn('Unable to access iframe content.');
+            console.warn("Unable to access iframe content.");
             return;
         }
 
         const element = iframeDocument.getElementById(id);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        } 
+            element.scrollIntoView({ behavior: "smooth" });
+        }
     };
 
     // Wait until the iframe is fully loaded before trying to access its content
-    if (iframe.contentDocument?.readyState === 'complete') {
+    if (iframe.contentDocument?.readyState === "complete") {
         processIframeContent();
     } else {
         iframe.onload = processIframeContent;
@@ -795,306 +812,287 @@ const scrollToElement = (id) => {
 
 // Watch for changes in the route's hash
 watch(
-  () => route.hash,
-  (newHash) => {
-    if (newHash) {
-      const id = newHash.substring(1);
-      setTimeout(() => scrollToElement(id), 200);
-    }
-  }
+    () => route.hash,
+    (newHash) => {
+        if (newHash) {
+            const id = newHash.substring(1);
+            setTimeout(() => scrollToElement(id), 200);
+        }
+    },
 );
 
 // Trigger scroll on initial load if there is a hash in the URL
 onMounted(() => {
-  if (route.hash) {
-    const id = route.hash.substring(1);
-    setTimeout(() => scrollToElement(id), 200);
-  }
+    if (route.hash) {
+        const id = route.hash.substring(1);
+        setTimeout(() => scrollToElement(id), 200);
+    }
 });
-
 </script>
 
 <template>
-        <main class="fixed top-[79px]  bottom-0  right-0 left-0 h-calc(100%_-_79px) transition-all duration-300 ease-in-out overflow-visible z-[9999]" v-bind="attrs" :class="
-                    toggleCustomizer
-                        ? 'ml-[320px]'
-                        : 'ml-0'
-                ">
-            <Header />
-            <aside
-            :class="
-                    toggleCustomizer
-                        ? ''
-                        : '-ml-[320px]'
-                "
-                class="fixed min-w-[320px] max-w-[320px] left-0 top-[79px] bottom-0 w-full h-calc(100%_-_79px) bg-white border-r border-base-30  z-[9998] "
-            >
+    <main
+        class="fixed top-[79px] bottom-0 right-0 left-0 h-calc(100%_-_79px) transition-all duration-300 ease-in-out overflow-visible z-[9999]"
+        v-bind="attrs"
+        :class="toggleCustomizer ? 'ml-[320px]' : 'ml-0'"
+    >
+        <Header />
+        <aside
+            :class="toggleCustomizer ? '' : '-ml-[320px]'"
+            class="fixed min-w-[320px] max-w-[320px] left-0 top-[79px] bottom-0 w-full h-calc(100%_-_79px) bg-white border-r border-base-30 z-[9998]"
+        >
             <transition
-                    enter-active-class="transition ease-out duration-300"
-                    enter-from-class="transform opacity-0 scale-95"
-                    enter-to-class="transform opacity-100 scale-300"
-                    leave-active-class="transition ease-in duration-75"
-                    leave-from-class="transform opacity-100 scale-300"
-                    leave-to-class="transform opacity-0 scale-95"
+                enter-active-class="transition ease-out duration-300"
+                enter-from-class="transform opacity-0 scale-95"
+                enter-to-class="transform opacity-100 scale-300"
+                leave-active-class="transition ease-in duration-75"
+                leave-from-class="transform opacity-100 scale-300"
+                leave-to-class="transform opacity-0 scale-95"
+            >
+                <div
+                    v-if="toggleCustomizer"
+                    class="pb-6 h-full overflow-y-auto small-scroll"
+                    ref="scrollableDiv"
                 >
-                    <div
-                        v-if="toggleCustomizer"
-                        class=" pb-6 h-full overflow-y-auto small-scroll"
-                        ref="scrollableDiv"
-                    >
-                        <EditorAside
-                            @updateColorSettings="updateColorSettings"
-                            @updateTypographySettings="updateTypographySettings"
-                            @updateScrollToTopSettings="
-                                updateScrollToTopSettings
-                            "
-                            @openImageGallery="openAsideImageGallery"
-                            @toggleSeoModal="toggleSeoModal"
-                            @scrollAside="scrollAside"
-                        />
-                    </div>
+                    <EditorAside
+                        @updateColorSettings="updateColorSettings"
+                        @updateTypographySettings="updateTypographySettings"
+                        @updateScrollToTopSettings="updateScrollToTopSettings"
+                        @openImageGallery="openAsideImageGallery"
+                        @toggleSeoModal="toggleSeoModal"
+                        @scrollAside="scrollAside"
+                    />
+                </div>
             </transition>
 
-                <div
-                    class="absolute right-0 translate-x-full -translate-y-2/4 top-2/4"
-                >
-                    <button
-                        class="admin w-11 h-11 flex items-center justify-center text-white bg-primary-100 rounded-r-lg"
-                        @click="handleCustomizer"
-                    >
-                        <SettingSvg />
-                    </button>
-                </div>
-            </aside>
-
             <div
-                class="builder-content tripcart-iframe absolute  right-auto left-0  w-full  top-0 bottom-0  "
+                class="absolute right-0 translate-x-full -translate-y-2/4 top-2/4"
             >
-                <Iframe 
-                  :class="responsiveSize"
-                    :styles="['body{white-space: pre-wrap;margin:0}']"
+                <button
+                    class="admin w-11 h-11 flex items-center justify-center text-white bg-primary-100 rounded-r-lg"
+                    @click="handleCustomizer"
                 >
-                    <component :is="'style'">
-                        :root{ --primary-color-100:{{
-                            styles.colorSettings.brand.color
-                        }}; --base-color-100:{{
-                            styles.colorSettings.heading.color
-                        }}; --base-color-80:{{
-                            styles.colorSettings.body_text.color
-                        }}; --button-font-size:
-                        <!-- {{
+                    <SettingSvg />
+                </button>
+            </div>
+        </aside>
+
+        <div
+            class="builder-content tripcart-iframe absolute right-auto left-0 w-full top-0 bottom-0"
+        >
+            <Iframe
+                :class="responsiveSize"
+                :styles="['body{white-space: pre-wrap;margin:0}']"
+            >
+                <component :is="'style'">
+                    :root{ --primary-color-100:{{
+                        styles.colorSettings.brand.color
+                    }}; --base-color-100:{{
+                        styles.colorSettings.heading.color
+                    }}; --base-color-80:{{
+                        styles.colorSettings.body_text.color
+                    }}; --button-font-size:
+                    <!-- {{
             styles.buttonSetting.font_size.value +
             styles.buttonSetting.font_size.unit
         }} -->
-                        --button-font-color:--white-color; --button-bg-color:{{
-                            styles.colorSettings.brand.color
-                        }}; --button-border-color:{{
-                            styles.colorSettings.brand.color
-                        }}; --button-hover-font-color:
-                        {{ styles.colorSettings.brand.color }};
-                        --button-hover-bg-color:--white-color;
-                        --button-border-radius:8px ; --text-base:{{
-                            styles.typographySetting.base_font.font_size.value +
-                            styles.typographySetting.base_font.font_size.unit
-                        }};
-                        --tripCart-heading-fontFamily:{{
-            styles.typographySetting.heading_font.font_family.value
-        }};
-                        --heading-h1-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h1.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --heading-h2-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h2.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --heading-h3-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h3.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --heading-h4-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h4.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --heading-h5-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h5.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --heading-h6-size:{{
-                            styles.typographySetting.heading_font.heading_type
-                                .h6.font_size.value +
-                            styles.typographySetting.heading_font.font.unit
-                        }}; --scroll-to-top-bg:
-                        {{ styles.scrollToTopSetting.bg_color.color }};
-                        --scroll-to-top-size:
-                        {{
-                            styles.scrollToTopSetting.size.value +
-                            styles.scrollToTopSetting.size.unit
-                        }}; --scroll-to-top-right-offset:
-                        {{
-                            styles.scrollToTopSetting.right_offset.value +
-                            styles.scrollToTopSetting.right_offset.unit
-                        }}; --scroll-to-top-bottom-offset:
-                        {{
-                            styles.scrollToTopSetting.bottom_offset.value +
-                            styles.scrollToTopSetting.bottom_offset.unit
-                        }}; } .builder-frontend{ --tripCart-fontFamily:
-                        {{
-                            styles.typographySetting.base_font.font_family
-                                .value
-                        }}; --tripCart-heading-fontFamily:
-                        {{
-                            styles.typographySetting.heading_font.font_family
-                                .value
-                        }}; } h1,h2,h3,h4,h5,h6{
-                        font-family:var(--tripCart-heading-fontFamily); color:
-                        rgb({{ styles.colorSettings.heading.color }}); }
-                        .base-font-size{ font-size: var(--text-base); }
+                    --button-font-color:--white-color; --button-bg-color:{{
+                        styles.colorSettings.brand.color
+                    }}; --button-border-color:{{
+                        styles.colorSettings.brand.color
+                    }}; --button-hover-font-color:
+                    {{ styles.colorSettings.brand.color }};
+                    --button-hover-bg-color:--white-color;
+                    --button-border-radius:8px ; --text-base:{{
+                        styles.typographySetting.base_font.font_size.value +
+                        styles.typographySetting.base_font.font_size.unit
+                    }}; --tripCart-heading-fontFamily:{{
+                        styles.typographySetting.heading_font.font_family.value
+                    }}; --heading-h1-size:{{
+                        styles.typographySetting.heading_font.heading_type.h1
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --heading-h2-size:{{
+                        styles.typographySetting.heading_font.heading_type.h2
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --heading-h3-size:{{
+                        styles.typographySetting.heading_font.heading_type.h3
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --heading-h4-size:{{
+                        styles.typographySetting.heading_font.heading_type.h4
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --heading-h5-size:{{
+                        styles.typographySetting.heading_font.heading_type.h5
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --heading-h6-size:{{
+                        styles.typographySetting.heading_font.heading_type.h6
+                            .font_size.value +
+                        styles.typographySetting.heading_font.font.unit
+                    }}; --scroll-to-top-bg:
+                    {{ styles.scrollToTopSetting.bg_color.color }};
+                    --scroll-to-top-size:
+                    {{
+                        styles.scrollToTopSetting.size.value +
+                        styles.scrollToTopSetting.size.unit
+                    }}; --scroll-to-top-right-offset:
+                    {{
+                        styles.scrollToTopSetting.right_offset.value +
+                        styles.scrollToTopSetting.right_offset.unit
+                    }}; --scroll-to-top-bottom-offset:
+                    {{
+                        styles.scrollToTopSetting.bottom_offset.value +
+                        styles.scrollToTopSetting.bottom_offset.unit
+                    }}; } .builder-frontend{ --tripCart-fontFamily:
+                    {{ styles.typographySetting.base_font.font_family.value }};
+                    --tripCart-heading-fontFamily:
+                    {{
+                        styles.typographySetting.heading_font.font_family.value
+                    }}; } h1,h2,h3,h4,h5,h6{
+                    font-family:var(--tripCart-heading-fontFamily); color:
+                    rgb({{ styles.colorSettings.heading.color }}); }
+                    .base-font-size{ font-size: var(--text-base); }
 
-                        <!-- add unit of sizes here not in watch() in all -->
-                    </component>
+                    <!-- add unit of sizes here not in watch() in all -->
+                </component>
+                <div
+                    class="max-w-[860px] mx-auto my-6"
+                    v-if="builderStore.loader"
+                >
+                    <FacebookLoader />
+                </div>
+                <section
+                    v-else
+                    class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)]"
+                >
                     <div
-                class="max-w-[860px] mx-auto my-6"
-                v-if="builderStore.loader"
-            >
-                <FacebookLoader />
-            </div> 
-                    <section v-else
-                        class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)]"
+                        v-if="builderStore.userBlockLayouts"
+                        :style="{
+                            '--colorpicker-test': builderStore.color,
+                        }"
+                        class="max-w-[1386px] mx-auto"
                     >
-                        <div
-                            v-if="builderStore.userBlockLayouts"
-                            :style="{
-                                '--colorpicker-test': builderStore.color,
-                            }"
-                            class="max-w-[1386px]   mx-auto"
+                        <template
+                            v-for="(
+                                userBlockLayout, index
+                            ) in builderStore.userBlockLayouts"
+                            :key="index"
                         >
-                            
-                            <template
-                                v-for="(
-                                    userBlockLayout, index
-                                ) in builderStore.userBlockLayouts"
-                                :key="index"
-                            >
-                                <section
-                                    class="relative outline-option-wrapper scroll-mt-28"
-                                    :id="`userBlockLayout-${index}`"
-                                    @click="
-                                        settingToggler(
-                                            builderStore.userBlockLayouts[
-                                                index
-                                            ],
-                                            index,
-                                        )
-                                    "
-                                >
-                                    <transition name="slide-up" appear>
-                                        <div>
-                                            <editor-selection
-                                                v-if="
-                                                    userBlockLayout.block_name !==
-                                                    'Bottom Footer'
-                                                "
-                                                :block-layout-count="
-                                                    userBlockLayout.block_layout_count
-                                                "
-                                                :index="index"
-                                                :key="index"
-                                                :user-block-id="
-                                                    userBlockLayout.id
-                                                "
-                                                :user-block-type="
-                                                    userBlockLayout.block_type
-                                                "
-                                                @handle-customizer-for-block-layout="
-                                                    handleCustomizerForBlockLayout
-                                                "
-                                            >
-                                                {{ userBlockLayout.name }}
-                                            </editor-selection>
-                                        </div>
-                                    </transition>
-
-                                    <transition name="slide-up" appear>
-                                        <div>
-                                            <component
-                                                :is="
-                                                    getBlockComponent(
-                                                        userBlockLayout.identifier,
-                                                    )
-                                                "
-                                                :index="index"
-                                                :layout_settings="
-                                                    userBlockLayout.layout_settings
-                                                "
-                                                :name="userBlockLayout.name"
-                                                :style_settings="
-                                                    userBlockLayout.style_settings
-                                                "
-                                                :user-block-id="
-                                                    userBlockLayout.id
-                                                "
-                                            />
-                                        </div>
-                                    </transition>
-                                </section>
-                            </template>
-                            <ScrollToTop
-                                v-if="
-                                    styles.scrollToTopSetting
-                                        .enable_scroll_to_top.value
+                            <section
+                                class="relative outline-option-wrapper scroll-mt-28"
+                                :id="`userBlockLayout-${index}`"
+                                @click="
+                                    settingToggler(
+                                        builderStore.userBlockLayouts[index],
+                                        index,
+                                    )
                                 "
-                            />
-                        </div>
-                    </section>
-                </Iframe>
-            </div>
-            <TemplateLibrary />
-        </main>
-        <!-- @cancelDelete="showDeleteModal = false" -->
-        <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-        >
-            <DeleteModal
-                v-if="builderStore.deleteBlock"
-                @confirmDelete="confirmDelete"
-                @cancelDelete="builderStore.deleteBlock = false"
-            />
-        </transition>
-        <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-        >
-        </transition>
-        <select-file ref="asideFeature" @file-selected="selectThisImage" />
-        <PageSeoSetting
-            v-if="homeSeo"
-            :description="seoData.description"
-            :agency-id="accountStore.companyProfile.id"
-            :seo-selected-image="seoSelectedImage"
-            :slug="seoData.slug"
-            :title="seoData.name || 'Home - {site_name}'"
-            :url="`${authStore.user.agency_domain}/`"
-            page-type="home"
-            @close-modal="closeSeoModal"
-            @open-seo-gallery="toggleSeoImageDialog"
-            @select-seo-image="seoSelectThisImage"
-        />
-        <select-file
-            ref="seoImage"
-            title="Featured Image"
-            @file-selected="seoSelectThisImage"
-        />
+                            >
+                                <transition name="slide-up" appear>
+                                    <div>
+                                        <editor-selection
+                                            v-if="
+                                                userBlockLayout.block_name !==
+                                                'Bottom Footer'
+                                            "
+                                            :block-layout-count="
+                                                userBlockLayout.block_layout_count
+                                            "
+                                            :index="index"
+                                            :key="index"
+                                            :user-block-id="userBlockLayout.id"
+                                            :user-block-type="
+                                                userBlockLayout.block_type
+                                            "
+                                            @handle-customizer-for-block-layout="
+                                                handleCustomizerForBlockLayout
+                                            "
+                                        >
+                                            {{ userBlockLayout.name }}
+                                        </editor-selection>
+                                    </div>
+                                </transition>
 
+                                <transition name="slide-up" appear>
+                                    <div>
+                                        <component
+                                            :is="
+                                                getBlockComponent(
+                                                    userBlockLayout.identifier,
+                                                )
+                                            "
+                                            :index="index"
+                                            :layout_settings="
+                                                userBlockLayout.layout_settings
+                                            "
+                                            :name="userBlockLayout.name"
+                                            :style_settings="
+                                                userBlockLayout.style_settings
+                                            "
+                                            :user-block-id="userBlockLayout.id"
+                                        />
+                                    </div>
+                                </transition>
+                            </section>
+                        </template>
+                        <ScrollToTop
+                            v-if="
+                                styles.scrollToTopSetting.enable_scroll_to_top
+                                    .value
+                            "
+                        />
+                    </div>
+                </section>
+            </Iframe>
+        </div>
+        <TemplateLibrary />
+    </main>
+    <!-- @cancelDelete="showDeleteModal = false" -->
+    <transition
+        enter-active-class="transition ease-out duration-100"
+        enter-from-class="transform opacity-0 scale-95"
+        enter-to-class="transform opacity-100 scale-100"
+        leave-active-class="transition ease-in duration-75"
+        leave-from-class="transform opacity-100 scale-100"
+        leave-to-class="transform opacity-0 scale-95"
+    >
+        <DeleteModal
+            v-if="builderStore.deleteBlock"
+            @confirmDelete="confirmDelete"
+            @cancelDelete="builderStore.deleteBlock = false"
+        />
+    </transition>
+    <transition
+        enter-active-class="transition ease-out duration-100"
+        enter-from-class="transform opacity-0 scale-95"
+        enter-to-class="transform opacity-100 scale-100"
+        leave-active-class="transition ease-in duration-75"
+        leave-from-class="transform opacity-100 scale-100"
+        leave-to-class="transform opacity-0 scale-95"
+    >
+    </transition>
+    <select-file ref="asideFeature" @file-selected="selectThisImage" />
+    <PageSeoSetting
+        v-if="homeSeo"
+        :description="seoData.description"
+        :agency-id="accountStore.companyProfile.id"
+        :seo-selected-image="seoSelectedImage"
+        :slug="seoData.slug"
+        :title="seoData.name || 'Home - {site_name}'"
+        :url="`${authStore.user.agency_domain}/`"
+        page-type="home"
+        @close-modal="closeSeoModal"
+        @open-seo-gallery="toggleSeoImageDialog"
+        @select-seo-image="seoSelectThisImage"
+    />
+    <select-file
+        ref="seoImage"
+        title="Featured Image"
+        @file-selected="seoSelectThisImage"
+    />
 </template>
 <style lang="scss" scoped>
 @import "../../../scss/frontend.scss";
@@ -1125,24 +1123,22 @@ onMounted(() => {
 body:has(.builder-content) {
     overflow: hidden;
 }
-.desktop{
+.desktop {
     max-width: 100%;
- 
 }
 .mobile {
     max-width: 420px;
-    
-
 }
 .tablet {
     max-width: 767px;
-
 }
 .pointed-clip {
-    clip-path: polygon(0 0,
-            100% 0,
-            100% calc(100% - 8px),
-            50% 100%,
-            0 calc(100% - 8px));
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 8px),
+        50% 100%,
+        0 calc(100% - 8px)
+    );
 }
 </style>
