@@ -198,6 +198,7 @@ const fetchDepositAmount = async () => {
 };
 
 const store = useAccountStore();
+// const currency = ref("");
 onMounted(async () => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
@@ -384,192 +385,95 @@ function errorMessage(
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <template v-if="useTrip.priceCategories.length">
-                <div
-                    class="flex items-start gap-4 flex-1"
-                    v-for="(price, index) in pricing"
-                    :key="price.for"
-                >
+                <div class="flex items-start gap-4 flex-1" v-for="(price, index) in pricing" :key="price.for">
                     <div class="flex-1">
-                        <div
-                            class="border-b border-base-30 my-4"
-                            v-if="index !== 0"
-                        ></div>
+                        <div class="border-b border-base-30 my-4" v-if="index !== 0"></div>
                         <h2>{{ price.name }}</h2>
                         <div class="mt-6 space-y-6">
                             <div>
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-100"
-                                        >
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-100">
                                             {{ t("selling_price") }}
-                                            <span v-if="currency.length > 0"
-                                                >({{ currency }})</span
-                                            ></label
-                                        >
+                                            <span v-if="currency.length > 0">({{ currency }})</span></label>
                                     </div>
                                     <div class="flex-1">
                                         <div class="flex items-center gap-1.5">
                                             <div class="w-full">
-                                                <Input
-                                                    type="text"
-                                                    placeholder="250"
-                                                    class="w-full"
-                                                    min="1"
-                                                    v-model="price.sellingPrice"
-                                                    v-optimistic
-                                                    v-numericOnly
-                                                />
+                                                <Input type="text" placeholder="250" class="w-full" min="1"
+                                                    v-model="price.sellingPrice" v-optimistic v-numericOnly />
                                             </div>
                                             <div>
-                                                <SelectField
-                                                    :lists="sellingTypes"
-                                                    valueKey="slug"
-                                                    nameKey="title"
-                                                    class="w-full"
-                                                    v-model="price.sellingType"
-                                                />
+                                                <SelectField :lists="sellingTypes" valueKey="slug" nameKey="title"
+                                                    class="w-full" v-model="price.sellingType" />
                                             </div>
                                         </div>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'sellingPrice',
-                                                )
-                                            "
-                                        />
+                                        <ValidationError :errors="errorMessage(
+                                            index,
+                                            'sellingPrice',
+                                        )
+                                            " />
                                     </div>
                                 </div>
                             </div>
                             <!-- field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
+                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                    <label for="email_address" class="text-sm font-semibold text-base-100">
                                         {{ t("crossed_price") }}
-                                        <span v-if="currency.length > 0"
-                                            >({{ currency }})</span
-                                        >
+                                        <span v-if="currency.length > 0">({{ currency }})</span>
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <Input
-                                        type="text"
-                                        placeholder="320"
-                                        class="w-full"
-                                        min="1"
-                                        v-model="price.crossedPrice"
-                                        v-optimistic
-                                        v-numericOnly
-                                    />
-                                    <ValidationError
-                                        :errors="
-                                            errorMessage(index, 'crossedPrice')
-                                        "
-                                    />
+                                    <Input type="text" placeholder="320" class="w-full" min="1"
+                                        v-model="price.crossedPrice" v-optimistic v-numericOnly />
+                                    <ValidationError :errors="errorMessage(index, 'crossedPrice')
+                                        " />
                                 </div>
                             </div>
                             <!-- field -->
 
                             <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        {{ t("min_pax") }}</label
-                                    >
+                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                    <label for="email_address" class="text-sm font-semibold text-base-100">
+                                        {{ t("min_pax") }}</label>
                                 </div>
-                                <div
-                                    class="flex items-center gap-4 tablet-md:gap-20 flex-1"
-                                >
-                                    <div
-                                        class="w-full basis-[220px] xl:max-w-[294px]"
-                                    >
-                                        <Input
-                                            type="number"
-                                            placeholder="1"
-                                            class="w-full"
-                                            min="1"
-                                            v-model.number="price.minPax"
-                                            v-optimistic
-                                            v-numericOnly
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'minPax')
-                                            "
-                                        />
+                                <div class="flex items-center gap-4 tablet-md:gap-20 flex-1">
+                                    <div class="w-full basis-[220px] xl:max-w-[294px]">
+                                        <Input type="number" placeholder="1" class="w-full" min="1"
+                                            v-model.number="price.minPax" v-optimistic v-numericOnly />
+                                        <ValidationError :errors="errorMessage(index, 'minPax')
+                                            " />
                                     </div>
-                                    <div
-                                        class="inline-flex items-center gap-1.5 flex-1"
-                                    >
-                                        <div
-                                            class="flex items-center basis-[164px] w-full"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                            >
-                                                {{ t("max_pax") }}</label
-                                            >
+                                    <div class="inline-flex items-center gap-1.5 flex-1">
+                                        <div class="flex items-center basis-[164px] w-full">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">
+                                                {{ t("max_pax") }}</label>
                                         </div>
                                         <div class="flex-1">
-                                            <Input
-                                                type="number"
-                                                placeholder="Unlimited"
-                                                class="w-full"
-                                                min="1"
-                                                v-model="price.maxPax"
-                                                v-numericOnly
-                                            />
+                                            <Input type="number" placeholder="Unlimited" class="w-full" min="1"
+                                                v-model="price.maxPax" v-numericOnly />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <!-- field -->
                             <div>
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            class="text-sm font-semibold text-base-100"
-                                        >
-                                            {{ t("group_discount") }}</label
-                                        >
-                                        <span
-                                            class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                        >
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label class="text-sm font-semibold text-base-100">
+                                            {{ t("group_discount") }}</label>
+                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <!-- <HelpToolSvg /> -->
                                             <ToolTip>{{
                                                 t("group_discount_info")
-                                            }}</ToolTip>
+                                                }}</ToolTip>
                                         </span>
                                     </div>
-                                    <div
-                                        class="flex items-center gap-1.5 flex-1"
-                                    >
-                                        <SwitchToggle
-                                            v-model="price.groupDiscountEnabled"
-                                            @update:model-value="
-                                                populateDiscountField(index)
-                                            "
-                                        />
+                                    <div class="flex items-center gap-1.5 flex-1">
+                                        <SwitchToggle v-model="price.groupDiscountEnabled" @update:model-value="
+                                            populateDiscountField(index)
+                                            " />
                                     </div>
                                 </div>
                             </div>
@@ -581,91 +485,51 @@ function errorMessage(
                                 </p>
                                 <div class="max-w-[527px] flex gap-5 mt-6">
                                     <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("no_of_person") }}</label
-                                            >
+                                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">{{
+                                                t("no_of_person") }}</label>
                                         </div>
                                         <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
+                                            <div class="flex items-center" v-for="(
                                                     discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.min"
-                                                    type="number"
-                                                    min="0"
-                                                    readonly
-                                                    tabindex="-1"
-                                                    v-numericOnly
-                                                />
-                                                <span
-                                                    class="text-black inline-block mx-3"
-                                                >
+                                                ) in price.discounts" :key="discountIndex">
+                                                <Input v-model="discount.min" type="number" min="0" readonly
+                                                    tabindex="-1" v-numericOnly />
+                                                <span class="text-black inline-block mx-3">
                                                     -
                                                 </span>
-                                                <Input
-                                                    v-model="discount.max"
-                                                    type="number"
-                                                    min="0"
-                                                    placeholder="Unlimited"
-                                                    @update:model-value="
+                                                <Input v-model="discount.max" type="number" min="0"
+                                                    placeholder="Unlimited" @update:model-value="
                                                         updateDiscounts(
                                                             index,
                                                             discountIndex,
                                                         )
-                                                    "
-                                                    v-numericOnly
-                                                />
+                                                        " v-numericOnly />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("price_person") }}</label
-                                            >
+                                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">{{
+                                                t("price_person") }}</label>
                                         </div>
                                         <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
+                                            <div class="flex items-center" v-for="(
                                                     discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.amount"
-                                                    type="number"
-                                                    min="0"
+                                                ) in price.discounts" :key="discountIndex">
+                                                <Input v-model="discount.amount" type="number" min="0"
                                                     @update:model-value="
                                                         validateGroupDiscount(
                                                             index,
                                                             discountIndex,
                                                         )
-                                                    "
-                                                    v-numericOnly
-                                                />
+                                                        " v-numericOnly />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <the-derived-group-discount
-                                v-if="price.groupDiscountEnabled"
-                                :price-index="index"
-                            />
+                            <the-derived-group-discount v-if="price.groupDiscountEnabled" :price-index="index" />
                         </div>
                     </div>
                 </div>
@@ -678,70 +542,41 @@ function errorMessage(
         <div class="space-y-6 mt-6">
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        for="currency"
-                        class="text-sm font-semibold text-base-100"
-                    >
+                    <label for="currency" class="text-sm font-semibold text-base-100">
                         Select Deposit Type
                     </label>
                 </div>
                 <div class="w-full space-x-4">
-                    <RadioToggle
-                        v-model="depositType"
-                        name="customForm"
-                        label="Percentage"
-                        value="percentage"
-                        @change.prevent="depositValue = ''"
-                    ></RadioToggle>
-                    <RadioToggle
-                        v-model="depositType"
-                        name="customForm"
-                        label="Fixed Amount"
-                        value="fixed_amount"
-                        @change.prevent="depositValue = ''"
-                    ></RadioToggle>
+                    <RadioToggle v-model="depositType" name="customForm" label="Percentage" value="percentage"
+                        @change.prevent="depositValue = ''"></RadioToggle>
+                    <RadioToggle v-model="depositType" name="customForm" label="Fixed Amount" value="fixed_amount"
+                        @change.prevent="depositValue = ''"></RadioToggle>
                 </div>
             </div>
 
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        for="currency"
-                        class="text-sm font-semibold text-base-100"
-                    >
+                    <label for="currency" class="text-sm font-semibold text-base-100">
                         Deposit
-                        <span
-                            v-text="
-                                depositType === 'percentage'
-                                    ? 'Percentage'
-                                    : 'Fixed Amount'
-                            "
-                        ></span>
+                        <span v-text="depositType === 'percentage'
+                            ? 'Percentage'
+                            : 'Fixed Amount'
+                            "></span>
                     </label>
                 </div>
                 <div class="w-full">
                     <div class="flex">
-                        <span
-                            class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
-                            v-if="depositType !== 'percentage'"
-                            >$</span
-                        >
-                        <Input
-                            v-model="depositValue"
-                            class="max-w-[256px] remove-spin-button"
-                            type="number"
-                            :placeholder="globalDepositValue"
-                            :class="
-                                depositType === 'percentage'
-                                    ? 'rounded-r-[0]'
-                                    : 'rounded-l-[0]'
-                            "
-                        />
-                        <span
-                            class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
-                            v-if="depositType === 'percentage'"
-                            >%</span
-                        >
+                        <span class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                            v-if="depositType !== 'percentage'">
+                            <span v-if="currency.length > 0">{{ currency }}</span>
+                        </span>
+                        <Input v-model="depositValue" class="max-w-[256px] remove-spin-button" type="number"
+                            :placeholder="globalDepositValue" :class="depositType === 'percentage'
+                                ? 'rounded-r-[0]'
+                                : 'rounded-l-[0]'
+                                " />
+                        <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                            v-if="depositType === 'percentage'">%</span>
                     </div>
                     <ValidationError :errors="priceError.deposit_value" />
                 </div>
@@ -751,7 +586,6 @@ function errorMessage(
     </div>
 </template>
 <style scoped>
-
 .remove-spin-button::-webkit-outer-spin-button,
 .remove-spin-button::-webkit-inner-spin-button {
     -webkit-appearance: none;
