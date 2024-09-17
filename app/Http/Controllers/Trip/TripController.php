@@ -25,6 +25,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -35,8 +36,7 @@ class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request)
     {
@@ -97,8 +97,10 @@ class TripController extends Controller
                 $destinationIds = [];
 
                 foreach ($destinations as $destination) {
-                    $destiny = TripDestination::where('name', $destination)->where('agency_id',
-                        userAgency('id'))->first();
+                    $destiny = TripDestination::where('name', $destination)->where(
+                        'agency_id',
+                        userAgency('id')
+                    )->first();
 
                     if (isset($destiny->id)) {
                         $destinationIds[] = $destiny->id;
@@ -115,8 +117,10 @@ class TripController extends Controller
                 $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
 
                 foreach ($savedTripDestinationIds as $tripDestinationTripId) {
-                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where('trip_id',
-                        $trip->id)->delete();
+                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where(
+                        'trip_id',
+                        $trip->id
+                    )->delete();
                 }
             }
 
@@ -154,14 +158,20 @@ class TripController extends Controller
             $validatedData['difficulty_level_id'] = null;
 
             if ($request->has('difficulty_level')) {
-                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->where('agency_id',
-                    userAgency('id'))->first()) {
+                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->where(
+                    'agency_id',
+                    userAgency('id')
+                )->first()) {
                     $validatedData['difficulty_level_id'] = $difficulty->id;
                 }
             }
             $validatedData['initial_factory'] = false;
-            $validatedData['age_range']       = json_decode($request->age_range, JSON_THROW_ON_ERROR, 512,
-                JSON_THROW_ON_ERROR);
+            $validatedData['age_range']       = json_decode(
+                $request->age_range,
+                JSON_THROW_ON_ERROR,
+                512,
+                JSON_THROW_ON_ERROR
+            );
             $trip->update($validatedData);
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
@@ -173,8 +183,10 @@ class TripController extends Controller
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
 
-        $difficultyLevel = DifficultyLevel::where('agency_id', userAgency('id'))->where('id',
-            $trip->difficulty_level_id)->first();
+        $difficultyLevel = DifficultyLevel::where('agency_id', userAgency('id'))->where(
+            'id',
+            $trip->difficulty_level_id
+        )->first();
         $trip->load(['activities', 'destinations', 'galleries']);
         return ApiResponse::success([
             'trip' => new TripSingleResource($trip, $difficultyLevel)
@@ -221,7 +233,7 @@ class TripController extends Controller
             'durations' => collect(DurationType::cases())->map(function ($duration) {
                 return [
                     //                   added suffix 's' in the duration dropdown of TripGeneralSettings
-                    'title' => $duration->name.'(s)',
+                    'title' => $duration->name . '(s)',
                     'slug'  => $duration->value,
                 ];
             })
@@ -245,20 +257,20 @@ class TripController extends Controller
     public function saveTripExtraService($trip_slug)
     {
 
-        try{
-            if(request()->has('services')){
+        try {
+            if (request()->has('services')) {
                 $services = request()->services;
-                if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
+                if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
-                    foreach($services as $index => $service){
-                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
-                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
+                    foreach ($services as $index => $service) {
+                        if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
+                            TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
                         }
                     }
                 }
                 return ApiResponse::success([], 'Services arranged successfully');
             }
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -292,10 +304,10 @@ class TripController extends Controller
                 $services = request()->services;
 
                 $trip_slug = request()->trip;
-                if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
-                    foreach($services as $index => $service){
-                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
-                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
+                if ($trip = Trip::where(['slug' => $trip_slug, 'agency_id' => userAgency('id')])->first()) {
+                    foreach ($services as $index => $service) {
+                        if ($extraService = ExtraService::where(['slug' => $service, 'agency_id' => userAgency('id')])->first()) {
+                            TripExtraService::updateOrCreate(['trip_id' => $trip->id, 'extra_service_id' => $extraService->id], ['order' => $index]);
                         }
                     }
                 }
@@ -353,8 +365,10 @@ class TripController extends Controller
     public function allTrips()
     {
         return ApiResponse::success([
-            'trips' => userAgency()?->trips()->select(['id', 'name as label'])->where('initial_factory',
-                0)->where('is_active', 1)->get()
+            'trips' => userAgency()?->trips()->select(['id', 'name as label'])->where(
+                'initial_factory',
+                0
+            )->where('is_active', 1)->get()
         ]);
     }
 
@@ -391,21 +405,21 @@ class TripController extends Controller
         $slug  = Str::slug($request->title, '-');
         $slugs = Trip::query()
             ->whereAgencyId(userAgency('id'))
-            ->where('slug', 'like', $slug.'-%')
+            ->where('slug', 'like', $slug . '-%')
             ->pluck('slug');
 
         // Filter slugs that match the pattern $slug-<numeric_value>
         $numericSlugs = $slugs->filter(function ($s) use ($slug) {
-            return preg_match('/^'.preg_quote($slug, '/').'-\d+$/', $s);
+            return preg_match('/^' . preg_quote($slug, '/') . '-\d+$/', $s);
         });
 
         // Extract the numeric part from the filtered slugs and find the maximum value
         $maxNumericValue = $numericSlugs->map(function ($s) use ($slug) {
-            return (int) str_replace($slug.'-', '', $s);
+            return (int) str_replace($slug . '-', '', $s);
         })->max();
 
         // Generate the new slug based on the maximum numeric value found
-        $maxSlug = $maxNumericValue ? $slug.'-'.($maxNumericValue + 1) : $slug;
+        $maxSlug = $maxNumericValue ? $slug . '-' . ($maxNumericValue + 1) : $slug;
         return response()->json(['slug' => $maxSlug]);
     }
 
@@ -444,7 +458,7 @@ class TripController extends Controller
         }
     }
 
-    public function SaveDepositPayment(Request $request)
+    public function saveDepositPayment(Request $request)
     {
         $request->validate([
             'depositType' => ['required', Rule::enum(DepositType::class)],
@@ -464,6 +478,13 @@ class TripController extends Controller
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
         ]);
+
+        /**
+         * Clear Agency cache
+         */
+        $cache_key = clientDomainKey();
+        Cache::forget("agency_" . $cache_key);
+
         return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }
 }

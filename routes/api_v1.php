@@ -87,7 +87,7 @@ Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->nam
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth:sanctum','seen-time'])->group(function () {
+Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
@@ -168,7 +168,7 @@ Route::middleware(['auth:sanctum','seen-time'])->group(function () {
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
-            Route::post('deposit-payment', [TripController::class, 'SaveDepositPayment']);
+            Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
     Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
