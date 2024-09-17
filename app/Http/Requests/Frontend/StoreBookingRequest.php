@@ -63,6 +63,9 @@ class StoreBookingRequest extends FormRequest
 
         $totalRoomCapacity = 0;
         $globalRoomSettings = GlobalRoomSetting::all();
+        if (request("trip_rooms") === null) {
+            return;
+        }
         foreach (request("trip_rooms") as $tripRoom) {
             $globalRoomSetting = $globalRoomSettings->where('slug', $tripRoom['global'])->first();
             if ($globalRoomSetting) {

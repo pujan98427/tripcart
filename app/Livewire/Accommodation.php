@@ -94,10 +94,7 @@ class Accommodation extends Component
         $totalSelectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
         $currentSelectedRoomCapacity = $this->tripRooms[$index]['no_of_guests'];
         $alreadySelectedRoomCapacity = $totalSelectedRoomCapacity - $currentSelectedRoomCapacity;
-        logger("KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK");
-        logger($totalSelectedRoomCapacity. $currentSelectedRoomCapacity. $alreadySelectedRoomCapacity);
-        logger($this->tripRooms[$index]['no_of_guests'] . $this->travellerCount);
-        logger($this->tripRooms);
+
 //        make all validation_error_message empty
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['validation_error_message'] = '';
@@ -121,8 +118,6 @@ class Accommodation extends Component
             $this->tripRooms[$index]['quantity'] = max($this->tripRooms[$index]['quantity'] - 1, 0);
             return;
         }
-logger("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
-        logger($this->tripRooms);
 
         // disable rooms with capacity greater than the number of nomads Traveller
 //        $this->tripRooms = array_map(function ($tripRoom) use ($totalSelectedRoomCapacity, $index) {
