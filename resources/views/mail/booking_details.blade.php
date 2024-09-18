@@ -8,7 +8,7 @@
         <p class="w-2/4">
             Base Price
             @foreach ($booking->bookkeepings as $keeping)
-                @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")
+                @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                     <span class="block [rgb(var(--base-color-80))] mt-1">
                         {{ $keeping->quantity }} Travellers
                         ({{ $keeping->accountable->label }}) x
@@ -27,17 +27,17 @@
             {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomSum }}
         </strong>
     </div>
-    @if($extraServiceSum > 0)
+    @if ($extraServiceSum > 0)
         <div class="flex justify-between">
             <p class="w-2/4">
                 Extra Services
                 @foreach ($booking->bookkeepings as $keeping)
-                    @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
+                    @if ($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
                         <span class="block [rgb(var(--base-color-80))] mt-1">
-                        {{ $keeping->quantity }}
+                            {{ $keeping->quantity }}
                             {{ $keeping->accountable->title }} x
-                        {{ $currency }}{{ $keeping->base_price }}
-                    </span>
+                            {{ $currency }}{{ $keeping->base_price }}
+                        </span>
                     @endif
                 @endforeach
             </p>
@@ -46,17 +46,17 @@
             </strong>
         </div>
     @endif
-    @if($tripRoomSum > 0)
+    @if ($tripRoomSum > 0)
         <div class="flex justify-between">
             <p class="w-2/4">
                 Rooms
                 @foreach ($booking->bookkeepings as $keeping)
-                    @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
+                    @if ($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
                         <span class="block [rgb(var(--base-color-80))] mt-1">
-                        {{ $keeping->quantity }}
-                            {{ $keeping->accountable->globalRoomSetting?->room_type ?? "Deleted Room" }} x
-                        {{ $currency }}{{ $keeping->base_price }}
-                    </span>
+                            {{ $keeping->quantity }}
+                            {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }} x
+                            {{ $currency }}{{ $keeping->base_price }}
+                        </span>
                     @endif
                 @endforeach
             </p>
@@ -88,18 +88,18 @@
     <div class="flex">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
             <span class="mr-3 ">
-                <img src='{{ asset("images/calendar-date.png") }}' alt="" srcset="">
+                <img src='{{ asset('images/calendar-date.png') }}' alt="" srcset="">
             </span>
             Date of Booking:
         </p>
         <p class="  w-2/4 text-right">
-            {{ $booking->created_at->format("d M, Y") }}
+            {{ $booking->created_at->format('d M, Y') }}
         </p>
     </div>
     <div class="flex justify-between">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
             <span class="mr-3">
-              <img src='{{ asset("images/receipt-check.png") }}' alt="" srcset="">
+                <img src='{{ asset('images/receipt-check.png') }}' alt="" srcset="">
             </span>
             Total:
         </p>
@@ -107,10 +107,23 @@
             {{ $currency }}{{ $booking->amount }}
         </p>
     </div>
+    @if ($booking->deposit_amount and $booking->deposit_amount > 0)
+        <div class="flex justify-between">
+            <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
+                <span class="mr-3">
+                    <img src='{{ asset('images/receipt-check.png') }}' alt="" srcset="">
+                </span>
+                Deposit Amount:
+            </p>
+            <p class="  w-2/4 text-right">
+                {{ $currency }}{{ $booking->deposit_amount }}
+            </p>
+        </div>
+    @endif
     <div class="flex justify-between">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5]">
             <span class="mr-3">
-              <img src='{{ asset("images/credit-card-02.png") }}' alt="" srcset="">
+                <img src='{{ asset('images/credit-card-02.png') }}' alt="" srcset="">
             </span>
             Payment Method:
         </p>
@@ -125,18 +138,18 @@
     <div class="w-2/4">
         <span class="[rgb(var(--base-color-80))]">Starts on:</span>
         <strong class="mt-2 block">
-            {{ $booking->starts_at->format("j M, Y (D)") }}
+            {{ $booking->starts_at->format('j M, Y (D)') }}
         </strong>
     </div>
     <div class="text-right">
         <span class="inline-block text-[rgb(var(--primary-color-100))]">
-          <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
+            <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
         </span>
     </div>
     <div class="w-2/4 text-right">
         <span>Ends on:</span>
         <strong class="mt-2 block">
-            {{ \Carbon\Carbon::parse($endsOn)->format("j M, Y (D)") }}
+            {{ \Carbon\Carbon::parse($endsOn)->format('j M, Y (D)') }}
         </strong>
     </div>
 </div>
@@ -170,7 +183,7 @@
                 <div class="mt-6">
                     <span class="[rgb(var(--base-color-80))] mt-6">Date of Birth:</span>
                     <strong class="block mt-2">
-                        {{ $traveller->dob->format("j M, Y") }}
+                        {{ $traveller->dob->format('j M, Y') }}
                     </strong>
                 </div>
             </div>

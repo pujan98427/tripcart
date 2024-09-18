@@ -13,6 +13,7 @@ use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Stripe\Checkout\Session;
 
@@ -94,7 +95,8 @@ class Stripe extends Payment
 
             return $session->url;
         } catch (Exception $exception) {
-            abort(404);
+            Log::error($exception->getMessage());
+            abort(404, 'Payment failed');
         }
     }
 

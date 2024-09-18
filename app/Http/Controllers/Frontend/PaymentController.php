@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Http\Controllers\Frontend;
 
@@ -32,15 +32,15 @@ class PaymentController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly PaymentService $paymentService,
-        private readonly UserPaymentGatewayCredentialService $credentialService)
-    {
-    }
+    public function __construct(
+        private readonly PaymentService $paymentService,
+        private readonly UserPaymentGatewayCredentialService $credentialService
+    ) {}
 
     public function fail(): View
     {
         $navigations = agency()->navigationMenuProvider();
-        return view('frontend.payment.fail', ['home' => route('agency.home'),'navigations' => $navigations]);
+        return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
     public function cancel(Payment $payment, Request $request): View
@@ -86,16 +86,16 @@ class PaymentController extends Controller
             ->where('id', $paymentDetail->booking_id)
             ->first();
         $bankDetails = null;
-        if ($paymentDetail->paymentGateway->name=='Bank Transfer') {
+        if ($paymentDetail->paymentGateway->name == 'Bank Transfer') {
             $paymentGateways = $this->credentialService->getPaymentGateways();
-            $paymentGateway = $paymentGateways->where('type',PaymentGatewayType::BANK_TRANSFER->value)->first();
-            if($paymentGateway){
+            $paymentGateway = $paymentGateways->where('type', PaymentGatewayType::BANK_TRANSFER->value)->first();
+            if ($paymentGateway) {
                 $credential_data = $paymentGateway->userCredentials->first();
                 $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
             }
         }
-        if ($paymentDetail->paymentGateway->name=='Paypal' || $paymentDetail->paymentGateway->name=='Stripe') {
-            $booking->update(['is_payment_settled' => 1,'paid_amount' => $booking->amount]);
+        if ($paymentDetail->paymentGateway->name == 'Paypal' || $paymentDetail->paymentGateway->name == 'Stripe') {
+            $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
         }
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
@@ -142,7 +142,7 @@ class PaymentController extends Controller
         $navigations = $agency->navigationMenuProvider();
 
         if ($paymentDetail) {
-            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
