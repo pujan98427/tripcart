@@ -27,11 +27,14 @@ class Booking extends Model
         'is_payment_settled',
         'note',
         'booking_fee',
+        'deposit_amount',
     ];
 
     protected $casts = [
         'starts_at' => 'datetime',
-        'ends_at'   => 'datetime'
+        'ends_at'   => 'datetime',
+        'paid_amount' => 'float',
+        'deposit_amount' => 'float',
     ];
 
 
@@ -50,7 +53,11 @@ class Booking extends Model
     public function getAllBookings()
     {
         return Booking::with([
-            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip', 'incompletedPayment'
+            'completedPayment',
+            'leadTraveller',
+            'bookkeepings',
+            'trip',
+            'incompletedPayment'
         ]);
     }
 
