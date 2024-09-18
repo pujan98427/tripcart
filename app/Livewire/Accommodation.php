@@ -86,6 +86,11 @@ class Accommodation extends Component
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid number.';
             return;
         }
+        if (is_int($value) === false) {
+            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a whole number.';
+            $this->tripRooms[$index]['quantity']                 = 0;
+            return;
+        }
         if ($value < 0) {
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a positive number.';
             $this->tripRooms[$index]['quantity']                 = 0;
@@ -153,7 +158,10 @@ class Accommodation extends Component
     {
         $totalQuantity = 0;
         foreach ($this->tripRooms as $tripRoom) {
-            $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
+                $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
+        }
+        if (is_float($totalQuantity)) {
+            dd($totalQuantity, $this->tripRooms);
         }
         return $totalQuantity;
     }
