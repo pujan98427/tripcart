@@ -480,10 +480,10 @@ class TripController extends Controller
         ]);
 
         /**
-         * Clear Agency cache
+         * Clear agency cache
          */
-        $cache_key = clientDomainKey();
-        Cache::forget("agency_" . $cache_key);
+        $agency_cache_name = "agency_" . authUserDomainKey();
+        Cache::forget($agency_cache_name);
 
         return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }

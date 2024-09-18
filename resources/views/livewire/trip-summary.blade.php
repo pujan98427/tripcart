@@ -80,7 +80,7 @@
                         @endif
                     @endforeach
                 </label>
-                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $this->travellerSubTotalPrice  }}</span>
+                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $this->travellerSubTotalPrice }}</span>
             </div>
             <div class="space-y-2">
                 @foreach ($initialServicesForReference as $service)
@@ -115,16 +115,17 @@
                                 <span class="[rgb(var(--base-color-80))] pt-1">{{ $tripRoom['quantity'] }} x
                                     {{ $currency }}{{ $tripRoom['price'] }}</span>
 
-                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]" form="checkout-form"
-                                       value="{{ $tripRoom['global_room_setting_slug'] }}" />
-                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][price]" form="checkout-form"
-                                       value="{{ $tripRoom['price'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]"
+                                    form="checkout-form" value="{{ $tripRoom['global_room_setting_slug'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][price]"
+                                    form="checkout-form" value="{{ $tripRoom['price'] }}" />
                                 <input type="hidden" name="trip_rooms[{{ $loop->index }}][quantity]"
-                                       form="checkout-form" value="{{ $tripRoom['quantity'] }}" />
+                                    form="checkout-form" value="{{ $tripRoom['quantity'] }}" />
 
                             </div>
                         </div>
-                        <span class="font-semibold text-tc_sm">{{ $currency }}{{ $tripRoom['quantity'] * $tripRoom['price']}}</span>
+                        <span
+                            class="font-semibold text-tc_sm">{{ $currency }}{{ $tripRoom['quantity'] * $tripRoom['price'] }}</span>
                     </div>
                 @endforeach
             </div>
@@ -144,7 +145,7 @@
                         <span class="text-tc_sm">
                             {{ $bookingFee->booking_fee_label }}
                         </span>
-                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip!== null)
+                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip !== null)
                             <div class="group relative">
                                 <x-svgs.TooltipSvg />
                                 <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>
@@ -154,7 +155,8 @@
                     <span class="font-semibold text-tc_sm">
                         {{ $currency }}{{ $this->travellerBookingFee }}
                     </span>
-                    <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}" form="checkout-form" />
+                    <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}"
+                        form="checkout-form" />
                 </div>
             @else
                 <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
@@ -168,7 +170,8 @@
             <span class=" font-semibold text-tc_sm">
                 {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
-            <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}" form="checkout-form" />
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}"
+                form="checkout-form" />
         </div>
 
         @if ($partialPayment)
@@ -178,6 +181,15 @@
                     Deposit Today:
                 </label>
                 <span class="font-semibold">{{ $currency }}{{ $depositAmount }}</span>
+            </div>
+
+            <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
+            <div class="flex r justify-between gap-4 ">
+                <label class="font-semibold" for="">
+                    Amount Due:
+                </label>
+                <span
+                    class="font-semibold">{{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}</span>
             </div>
         @endif
     </div>
