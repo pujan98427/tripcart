@@ -6,6 +6,7 @@ namespace App\Services\TripDate;
 use App\Models\Agency;
 use App\Models\TripDate;
 use App\Services\BlockDateService;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 
@@ -97,9 +98,9 @@ class NextDepartureService extends NextDepartureRepeatDateService
             return [];
         }
 
-        $dates->each(function ($date) use (&$expandedDates) {
-            $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration) : now()->addHours(static::$bufferDuration);
-            
+        $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration) : now()->addHours(static::$bufferDuration);
+
+        $dates->each(function ($date) use (&$expandedDates, $startingDateAfterBuffer) {
             if (!$date->repeat_enabled && $date->starting_at->gte($startingDateAfterBuffer)) {
                 $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax));
             }
@@ -107,6 +108,11 @@ class NextDepartureService extends NextDepartureRepeatDateService
             if ($date->repeat_enabled) {
                 $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date));
             }
+        });
+
+        // Remove dates that are before the buffer duration
+        $expandedDates = $expandedDates->reject(function ($expandedDate) use ($startingDateAfterBuffer) {
+            return Carbon::parse($expandedDate['start']['start_at'])->lt($startingDateAfterBuffer);
         });
 
         $blockDateService = new BlockDateService();
