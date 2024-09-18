@@ -4,16 +4,15 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import {
-    checkTripExists,
     fetchTripRoomSetting, getCurrency,
     getSelectedGlobalRoomSettings,
     updateTripRoomSetting
 } from "@/services/trip";
 import { onMounted, onUnmounted, ref } from "vue";
 import { useEventBus } from "@/eventBus";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import TableLoader from "@/components/TableLoader.vue";
 const useAuth = useAuthStore();
 
 
@@ -27,6 +26,7 @@ const emits = defineEmits<{
 }>();
 const globalRoomSettings = ref([]);
 const currency = ref("");
+const loading = ref(true);
 const tripRooms = ref([
     {
         global_room_setting_id: 0,
@@ -44,10 +44,11 @@ onMounted(() => {
     if (tripCheckerStack.value.slug) {
         fetchTripRooms(tripCheckerStack.value.slug);
     }
+    loading.value = false;
+
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripRoomSetting") {
             update();
-            // update({ ...data, is_toster: true });
         }
     });
 });
@@ -72,7 +73,7 @@ const getCurrencies = async () => {
             });
         }
     } catch (error) {
-        console.log(error);
+        // console.log(error);
     }
 };
 const fetchTripRooms = async (tripSlug) => {
@@ -92,7 +93,6 @@ const fetchTripRooms = async (tripSlug) => {
                     status: tripRoom.status,
                 };
             });
-            // tripRooms.value = response.data.data.rooms;
         }
     } catch (error) {
         console.log(error.message);
@@ -133,7 +133,10 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div>
-        <table class="w-full rounded-lg">
+        <div class="w-full rounded-lg" v-if="loading">
+            <TableLoader />
+        </div>
+        <table v-else class="w-full rounded-lg">
             <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10">
                     <th
