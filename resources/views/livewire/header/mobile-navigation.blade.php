@@ -66,18 +66,24 @@ x-init="init"
                                         <a
                                             href="{{ $navigation["link"] }}"
                                             class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-                                        aria-label="{{ $navigation["link"] }}"
+                                            aria-label="{{ $navigation["link"] }}"
                                             >
                                             {{ $navigation["name"] }}
                                         </a>
                                     @else
                                         <span
                                             class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
-                                            x-on:click="showSubmenu = !showSubmenu"
                                         >
-                                            {{ $navigation["name"] }}
+                                            <a
+                                                href="{{ $navigation["link"] }}"
+                                                class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+                                                aria-label="{{ $navigation["link"] }}"
+                                                >
+                                                {{ $navigation["name"] }}
+                                            </a>
                                             <span
                                                 class="inline-block rotate-180 menu-toggle"
+                                                x-on:click="showSubmenu = !showSubmenu"
                                             >
                                                 <x-svgs.ChevronDownSvg />
                                             </span>
@@ -95,11 +101,17 @@ x-init="init"
                                                     @if (count($secondLevel["links"]) > 0)
                                                         <span
                                                             class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
-                                                            x-on:click="secondSubmenu = !secondSubmenu"
                                                         >
-                                                            {{ $secondLevel["name"] }}
+                                                            <a
+                                                                href="{{ $secondLevel["link"] }}"
+                                                                class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                    aria-label="{{ $secondLevel["name"] }}"
+                                                            >
+                                                                {{ $secondLevel["name"] }}
+                                                            </a>
                                                             <span
                                                                 class="inline-block rotate-180 menu-toggle"
+                                                                x-on:click="secondSubmenu = !secondSubmenu"
                                                             >
                                                                 <x-svgs.ChevronDownSvg />
                                                             </span>
