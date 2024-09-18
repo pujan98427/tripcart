@@ -227,7 +227,7 @@ class CheckoutController extends Controller
          */
         $amount = $request->amount;
         $discount = $request->discount;
-        $depositAmount = null;
+        $depositAmount = 0;
 
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;

@@ -124,8 +124,7 @@
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-
-                                <livewire:deposit-amount :trip="$trip" :currency="$currency" />
+                                <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
@@ -145,10 +144,10 @@
                                                                 ? $defaultConsent['payment_gateway_id']
                                                                 : '';
                                                         @endphp
-
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
+                                                                onclick="changePaymentMethod()"
                                                                 id="{{ $paymentGateway['type'] }}"
                                                                 value="{{ $paymentGateway->type }}"
                                                                 class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
@@ -239,7 +238,8 @@
                 const container = document.getElementById('checkout-container');
                 // Select all input and select elements except those with id starting with 'accommodation_'
                 const elements = Array.from(container.querySelectorAll('input, select')).filter(element => {
-                    return !(element.tagName.toLowerCase() === 'input' && element.id.startsWith('accommodation_'));
+                    return !(element.tagName.toLowerCase() === 'input' && element.id.startsWith(
+                        'accommodation_'));
                 });
                 let hasErrors = false;
                 let firstErrorElement = null;
@@ -289,13 +289,14 @@
                     const value = element.value.trim();
                     const elementID = element.getAttribute('id');
 
-                    if (elementID){
+                    if (elementID) {
                         if (isRequired && !value) {
                             hasErrors = true;
                             handleError(element, `The ${formatLabelFromId(elementID)} field is required.`);
                         } else if (elementID.includes('name') && /\d/.test(value)) {
                             hasErrors = true;
-                            handleError(element, `The ${formatLabelFromId(elementID)} field should not contain numbers.`);
+                            handleError(element,
+                                `The ${formatLabelFromId(elementID)} field should not contain numbers.`);
                         } else {
                             handleError(element);
                         }
@@ -305,7 +306,10 @@
 
                 // Scroll to and focus the first error element if any errors exist
                 if (hasErrors && firstErrorElement) {
-                    firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    firstErrorElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                     firstErrorElement.focus();
                 }
 
@@ -330,6 +334,13 @@
                 .join(' ');
 
             return formatted;
+        }
+
+        function changePaymentMethod(e) {
+            let type = document.querySelector('input[name="payment_type"]:checked').value;
+            Livewire.dispatch('change-payment-method', {
+                type: type
+            });
         }
     </script>
 @endpush

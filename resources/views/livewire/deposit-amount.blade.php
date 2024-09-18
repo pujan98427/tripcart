@@ -1,9 +1,8 @@
 <div>
-    @if ($depositValue)
+    @if ($depositValue and $paymentMethod !== 'book_now_and_pay_later')
         <div class="mt-8 flex items-center flex-wrap gap-3">
             <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
                 Choose Payment Option
-
             </label>
             <div class="flex items-center flex-wrap gap-6">
 

@@ -3,6 +3,9 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
+use App\Models\GatewayMethod;
+use App\Models\GatewayMethodConset;
+use App\Models\PaymentGateway;
 use App\Models\Trip;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Computed;
@@ -18,12 +21,18 @@ class DepositAmount extends Component
     public $depositAmount;
     public $trip;
     public $paymentOption;
+    public $paymentMethod;
 
-    public function mount(Trip $trip, $currency)
+    public function mount(Trip $trip, $currency, $defaultConsent)
     {
         $this->trip = $trip;
         $this->currency = $currency;
         $this->setDepositValue();
+        $defaultGateway = null;
+        if ($defaultConsent && $defaultConsent->payment_gateway_id) {
+            $defaultGateway = PaymentGateway::find($defaultConsent->payment_gateway_id)->type;
+        }
+        $this->paymentMethod = $defaultGateway ? $defaultGateway->value : null;
     }
 
     public function setDepositValue()
@@ -55,6 +64,12 @@ class DepositAmount extends Component
         Session::put('paymentOption', $type);
         $this->paymentOption = $type;
         $this->dispatch('update-deposit-amount');
+    }
+
+    #[On('change-payment-method')]
+    public function changePaymentMethod($type)
+    {
+        $this->paymentMethod = $type;
     }
 
     #[On('update-deposit')]

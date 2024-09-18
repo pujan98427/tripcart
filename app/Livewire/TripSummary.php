@@ -298,7 +298,7 @@ class TripSummary extends Component
         if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
             $this->depositAmount = $this->totalTraveller * $this->depositValue;
         } else {
-            $this->depositAmount = ($this->depositValue / 100) * $this->travellerTotalPrice;
+            $this->depositAmount = ($this->depositValue / 100) * $this->travellerTotalGrandPrice;
         }
 
         $this->dispatch('update-deposit', $this->depositAmount);
