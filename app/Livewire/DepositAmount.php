@@ -28,8 +28,10 @@ class DepositAmount extends Component
         $this->trip = $trip;
         $this->currency = $currency;
         $this->setDepositValue();
-
-        $defaultGateway = PaymentGateway::find($defaultConsent->payment_gateway_id)->type;
+        $defaultGateway = null;
+        if ($defaultConsent && $defaultConsent->payment_gateway_id) {
+            $defaultGateway = PaymentGateway::find($defaultConsent->payment_gateway_id)->type;
+        }
         $this->paymentMethod = $defaultGateway ? $defaultGateway->value : null;
     }
 
