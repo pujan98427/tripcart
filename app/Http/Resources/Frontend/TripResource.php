@@ -57,7 +57,7 @@ class TripResource extends JsonResource
                 ];
             }),
             'pricing'            => [
-                'starting_price'      => $pricing ? $pricing->crossed_price : null,
+                'starting_price'      => $pricing ? ($pricing->crossed_price ?: $pricing->selling_price) : null,
                 'discount_price'      => $pricing ? $pricing->selling_price : null,
                 'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? ceil(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],

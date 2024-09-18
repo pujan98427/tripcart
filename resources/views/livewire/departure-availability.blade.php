@@ -157,11 +157,13 @@
                                         </div>
                                     </div>
                                 </template>
-                                <span
-                                    x-if="date.price.discount"
+                                <template x-if="date.price.discount && date.price.discount > 0"
+                                >
+                                    <span
                                     class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                     x-text="date.price.discount_percentage + '%' + ' off'"
-                                ></span>
+                                    ></span>
+                                </template>
                                 <div
                                     class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12"
                                 >
@@ -202,13 +204,15 @@
                                     >
                                         <div class="space-y-1  text-center">
                                             <strong
-                                                class="text-tc_2xl block selling-rpice"
+                                                class="text-tc_2xl block selling-price"
                                                 x-text="currency + date.price.selling"
                                             ></strong>
-                                            <span
+                                            <template x-if="date.price.crossed && date.price.crossed > date.price.selling">
+                                                <span
                                                 class="inline-block lg:whitespace-nowrap   font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
                                                 x-text="currency + date.price.crossed"
-                                            ></span>
+                                                ></span>
+                                            </template>
                                         </div>
                                         <div
                                             class="space-y-1 text-tc_sm md:text-center availability"
