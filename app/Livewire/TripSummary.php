@@ -140,6 +140,7 @@ class TripSummary extends Component
                 $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             }
         }
+        $this->dispatch('update-deposit-amount');
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
@@ -156,6 +157,7 @@ class TripSummary extends Component
                 $this->tripRoomPriceTotal         += intval($trip_room['price']) * $trip_room['quantity'];
             }
         }
+        $this->dispatch('update-deposit-amount');
     }
 
     #[Computed] public function totalTraveller(): int

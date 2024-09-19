@@ -204,7 +204,6 @@ watch(
 async function fetchBooking(): void {
     try {
         const response = await getBookingBySlug(location.params.slug);
-        console.log(response.data.data.booking);
         booking.value = response.data.data.booking;
         nationalities.value = response.data.data.nationalities;
         add_ons.value = response.data.data.extra_services;
