@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\DepositType;
 use App\Services\AgencyNavigationLinksService;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Cache\AgencyCacheService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -258,5 +259,15 @@ class Agency extends Model
     public function bookingfee()
     {
         return $this->hasOne(BookingFee::class, 'agency_id');
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
     }
 }

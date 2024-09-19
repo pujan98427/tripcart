@@ -32,13 +32,17 @@ class TripFrontController extends Controller
             session()->forget('payment-success-trip');
         }
         $trip_url = explode('/', $request->path())[0];
-
-        $agency = Agency::with([
-            "defaultOfManyMenu" => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ]), "seo"
-        ])->filterByDomain()->first();
-
+        $agency_default_menu_cache_name = "agency_default_menu_".clientDomainKey();
+        if (Cache::has($agency_default_menu_cache_name)) {
+            $agency = Cache::get($agency_default_menu_cache_name);
+        }else{
+            $agency = Agency::with([
+                "defaultOfManyMenu" => fn($q) => $q->with([
+                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+                ]), "seo"
+            ])->filterByDomain()->first();
+            Cache::put($agency_default_menu_cache_name, $agency);
+        }    
         /*
          * Trip Highlight
          */
