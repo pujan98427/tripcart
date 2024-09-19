@@ -57,7 +57,7 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries.galleries', 'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;
@@ -249,6 +249,7 @@ class TripFrontController extends Controller
     public function apiTest()
     {
         $trip = Trip::query()
+            ->with(['galleries', 'itineraries.galleries','include_excludes', 'map', 'map.galleries','prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('agency_id', agency('id'))
             ->whereSlug('trip-to-ebc')
             ->whereIsActive(1)

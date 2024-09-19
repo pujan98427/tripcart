@@ -98,9 +98,6 @@ class TripResource extends JsonResource
 
     public function getGalleryImages($trip, $user_id)
     {
-//        lazy load galleries and itineraries galleries
-        $trip->load('galleries', 'itineraries.galleries');
-
         $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
             return [
                 'id'            => $item->id,

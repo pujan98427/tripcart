@@ -20,6 +20,7 @@ class TopFooter extends Component
         $agency = agency();
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
         $userPageBlock = $agency ? UserPageBlock::query()
+            ->with('blockLayout')
             ->where('agency_id', $agency->id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%top_footer%');

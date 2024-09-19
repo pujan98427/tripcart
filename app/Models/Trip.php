@@ -57,6 +57,7 @@ class Trip extends Model
     public static function filteredTripList()
     {
         $trips = (new Trip())
+            ->with(['galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')])
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
