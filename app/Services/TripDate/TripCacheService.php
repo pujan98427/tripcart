@@ -10,15 +10,20 @@ class TripCacheService
 {
     public static function setTripDatesCache(string|int $tripId)
     {
-        $trip = Trip::with(["seoSetting", 'prices' => fn($query) => $query->with('groupDiscounts')])->find($tripId);
-        $pricing   = $trip->prices->where('is_default', 1)->first();
         $trip_date_service_cache_name = "trip_date_service_{$tripId}";
-        $tripDateService = $pricing ? TripDateService::setDuration($trip->duration_value_day, $trip->duration_type)
-            ->setBufferTime($trip->buffer_time)
-            ->setTripSlug($trip->slug)
-            ->queryDomain($trip->agency_id)
-            ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-            ->dates($trip->id) : '';
-        Cache::put($trip_date_service_cache_name, $tripDateService);
+        try {
+            $trip = Trip::with(["seoSetting", 'prices' => fn($query) => $query->with('groupDiscounts')])->find($tripId);
+            $pricing   = $trip->prices->where('is_default', 1)->first();
+            $tripDateService = $pricing ? TripDateService::setDuration($trip->duration_value_day, $trip->duration_type)
+                ->setBufferTime($trip->buffer_time)
+                ->setTripSlug($trip->slug)
+                ->queryDomain($trip->agency_id)
+                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                ->dates($trip->id) : '';
+            Cache::put($trip_date_service_cache_name, $tripDateService);
+        } catch (\Exception $e) {
+            Cache::forget($trip_date_service_cache_name);
+            dd($e->getMessage());
+        }
     }
 }

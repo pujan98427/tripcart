@@ -11,7 +11,7 @@ class BlockDateService
 {
     public function getUnBlockedDatesOnly($expandedDates, $tripSlug)
     {
-        if(\Request::route()->getName()=="dates.store"){
+        if(in_array(\Request::route()->getName(), ["dates.store","prices.store"])){
             $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
         }else{
             $trip = Trip::where('agency_id', agency('id'))->where('slug', $tripSlug)->first();
