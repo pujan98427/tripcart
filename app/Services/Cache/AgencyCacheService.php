@@ -21,6 +21,11 @@ class AgencyCacheService
         $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
         self::clearCacheByKey($agency_default_menu_cache_name);
     }
+    public static function clearCacheBySeo($seo)
+    {
+        $agency_seo_cache_name = "agency_seo_".userAgency('id');
+        self::clearCacheByKey($agency_seo_cache_name);
+    }
 
     public static function clearCacheByKey($key)
     {

@@ -9,7 +9,7 @@ use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
 use App\Services\Navigations\ShowService as NavigationShowService;
 use Livewire\Component;
-
+use Illuminate\Support\Facades\Cache;
 class Header extends Component
 {
 
@@ -53,14 +53,19 @@ class Header extends Component
     public function mount($navigations): void
     {
         $agency = agency();
-        //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $userPageBlock = UserPageBlock::query()
-            ->with('blockLayout')
-            ->where('agency_id', $agency->id)
-            ->whereHas('blockLayout', function ($query) {
-                $query->where('identifier','like', '%header%');
-            })
-            ->first();
+        $user_block_live_header_cache_name = "user_block_live_header_{$agency->id}";
+        if (Cache::has($user_block_live_header_cache_name)) {
+            $userPageBlock = Cache::get($user_block_live_header_cache_name);
+        }else{
+            $userPageBlock = UserPageBlock::query()
+                ->with('blockLayout')
+                ->where('agency_id', $agency->id)
+                ->whereHas('blockLayout', function ($query) {
+                    $query->where('identifier','like', '%header%');
+                })
+                ->first();
+            Cache::put($user_block_live_header_cache_name, $userPageBlock);
+        }   
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'header_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;

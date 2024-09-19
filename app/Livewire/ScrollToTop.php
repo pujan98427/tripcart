@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\Agency;
+use Illuminate\Support\Facades\Cache;
 use App\Models\GlobalSetting;
 use Livewire\Component;
 
@@ -14,7 +14,13 @@ class ScrollToTop extends Component
     
     public function isScrollTopEnabled(){
         $agency = agency();
-        $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
+        $agency_global_setting_cache_name = "agency_global_setting_{$agency->id}";
+        if (Cache::has($agency_global_setting_cache_name)) {
+            $globalSetting = Cache::get($agency_global_setting_cache_name);
+        }else{
+            $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
+            Cache::put($agency_global_setting_cache_name, $globalSetting);
+        }   
         $scrollToTopSetting = $globalSetting && $globalSetting->scroll_to_top_setting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $this->scrollTopEnabled = $globalSetting && $scrollToTopSetting ? $scrollToTopSetting->enable_scroll_to_top->value : true;
     }

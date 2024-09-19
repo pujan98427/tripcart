@@ -86,8 +86,14 @@ class Agency extends Model
         //             ->menuForFrontend($linkService, $this->useAgencyHomePage($this));
         //     });
         // }
-
-        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))->first();
+        $agencyID = auth()->check() ? userAgency('id') : agency('id');
+        $agency_seo_cache_name = "agency_seo_{$agencyID}";
+        if (Cache::has($agency_seo_cache_name)) {
+            $seo = Cache::get($agency_seo_cache_name);
+        }else{
+            $seo = Seo::where('agency_id', $agencyID)->first();
+            Cache::put($agency_seo_cache_name, $seo);
+        }         
 
         /**
          * * Cache will be cleared

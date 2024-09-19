@@ -27,6 +27,11 @@ class TripCacheService
         $custom_trip_info_cache_name = "custom_trip_info_" . userAgency('id');
         self::clearCacheByKey($custom_trip_info_cache_name);
     }
+    public static function clearCacheByInquiryForm($inquiryForm)
+    {
+        $trip_inquiry_form_cache_name = "trip_inquiry_form_".authUserDomainKey();
+        self::clearCacheByKey($trip_inquiry_form_cache_name);
+    }
 
     public static function clearCacheByKey($key)
     {

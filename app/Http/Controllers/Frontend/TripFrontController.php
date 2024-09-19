@@ -66,7 +66,7 @@ class TripFrontController extends Controller
             if (Cache::has($trip_by_slug_cache_name)) {
                 $trip = Cache::get($trip_by_slug_cache_name);
             }else{
-                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries.galleries', 'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries.galleries', 'itineraries.meals', 'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
                 Cache::put($trip_by_slug_cache_name, $trip);
             }    
             if ($trip) {
@@ -156,13 +156,13 @@ class TripFrontController extends Controller
                         Cache::put($custom_trip_info_cache_name, $savedInfos);
                     }  
                 }
-                
+
                 $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
                 if (Cache::has($related_trips_cache_name)) {
                     $related_trips = Cache::get($related_trips_cache_name);
                 }else{
                     $related_trips = Trip::query()
-                        ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                        ->with(['destinations', 'defaultImage.image','defaultPrice','difficultyLevel'])
                         ->where([
                             'initial_factory' => false,
                             'is_active' => true,
@@ -181,7 +181,14 @@ class TripFrontController extends Controller
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
                 $formId = null;
-                if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
+                $trip_inquiry_form_cache_name = "trip_inquiry_form_".clientDomainKey();
+                if (Cache::has($trip_inquiry_form_cache_name)) {
+                    $inquiryForm = Cache::get($trip_inquiry_form_cache_name);
+                }else{
+                    $inquiryForm = TripInquiryForm::filterByAgency()->first();
+                    Cache::put($trip_inquiry_form_cache_name, $inquiryForm??[]);
+                } 
+                if ($inquiryForm) {
                     $customForm = $this->formService->showClient($inquiryForm);
                     // Sending the custom form id to the frontend
                     $customFormData = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
