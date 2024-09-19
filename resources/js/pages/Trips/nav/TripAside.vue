@@ -12,6 +12,7 @@ import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
 import HomeSvg from "@/svgs/HomeSvg.vue";
+import BedSvg from '@/svgs/BedSvg.vue';
 
 interface PropsInterface {
     active: string;
@@ -90,7 +91,7 @@ const asideMenus = [
 
     {
         name: 'Rooms',
-        icon: HomeSvg,
+        icon: BedSvg,
         event: 'TripRoomSetting',
     },
 ];
