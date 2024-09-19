@@ -8,16 +8,24 @@ class TripCacheService
 {
     public static function clearCacheByTrip($trip)
     {
-        $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}_".authUserDomainKey();
-        $related_trips_cache_name = "related_trips_{$trip->slug}_".authUserDomainKey();
+        $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}_" . authUserDomainKey();
+        $related_trips_cache_name = "related_trips_{$trip->slug}_" . authUserDomainKey();
+        $user_trip_info_cache_name = "user_trip_info_{$trip->id}";
         self::clearCacheByKey($trip_by_slug_cache_name);
         self::clearCacheByKey($related_trips_cache_name);
+        self::clearCacheByKey($user_trip_info_cache_name);
     }
-    
+
     public static function clearCacheByTripHighlight($tripHighlight)
     {
-        $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
+        $trip_highlight_cache_name = "trip_highlight_" . authUserDomainKey();
         self::clearCacheByKey($trip_highlight_cache_name);
+    }
+
+    public static function clearCacheByCustomTripInfo($customTrip)
+    {
+        $custom_trip_info_cache_name = "custom_trip_info_" . userAgency('id');
+        self::clearCacheByKey($custom_trip_info_cache_name);
     }
 
     public static function clearCacheByKey($key)
