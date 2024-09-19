@@ -9,6 +9,7 @@ import { saveDepositPayment } from "@/services/trip";
 import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store";
 import ValidationError from "@/components/ValidationError.vue";
+import Subdued from "@/components/Subdued.vue";
 
 const toast = createToaster();
 const depositType = ref("percentage");
@@ -93,10 +94,30 @@ interface validationErrorsType {
         >
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Deposit Payment</h2>
-
+                <Subdued>
+                    Configure deposit payments during checkout, allowing customers to pay an initial deposit based on your settings, with the remaining balance due before the tour.
+                </Subdued>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
                 ></div>
+                 <div
+                        class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6"
+                       
+                    >
+                        <div class="space-y-1">
+                            <p class="text-sm pl-9 relative text-base-100">
+                                <span
+                                    class=" inline-block mr-4 align-text-bottom absolute left-0 top-0"
+                                >
+                                <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"></path>
+</svg>
+                                </span>
+                                When you choose Percentage, the deposit is calculated based on the total value, while selecting Fixed Amount calculates the deposit per traveler. You can also override these deposit settings individually for each tour.
+                            </p>
+
+                        </div>
+                    </div> 
 
                 <form class="space-y-6" @submit.prevent="storeDepositPayment">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
