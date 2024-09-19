@@ -288,8 +288,8 @@
                 <div
                     class="relative pl-7 text-tc_sm items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="budgetComponent()"
-                    x-on:keydown.escape.prevent.stop="close($refs.button)"
-                    x-on:blur.window="! $refs.panel.contains($event.target) && close()"
+                    x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
                 >
                     <span
                         class="inline-block absolute top-[6px] left-0 text-base-50"
@@ -299,10 +299,9 @@
                     <button
                         x-ref="button"
                         x-on:click="toggle()"
-                        x-on:touchstart="toggle()"
                         :aria-expanded="open.toString()"
                         type="button"
-                        class="flex items-center justify-between font-normal gap-2 bg-white w-full"
+                        class="dropdown-button flex items-center justify-between font-normal gap-2 bg-white w-full"
                     >
                         <span x-html="budgetLable"></span>
                         <span class="inline-block text-base-50 rotate-180">
@@ -314,12 +313,11 @@
                         x-ref="panel"
                         x-show="open"
                         x-transition.origin.top.left
-                        x-on:click.outside="close($refs.button)"
-                        x-on:click.away="close($refs.button)"
+                        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                         style="display: none"
                         class="absolute top-full left-0 w-full rounded bg-white shadow-md z-[999]"
                     >
-                        <div class="cursor-pointer px-4 py-2.5 text-left">
+                        <div class="dropdown-panel px-4 py-2.5 text-left">
                             <div
                                 class="filter-item"
                                 x-data="{ activePrice: true }"
@@ -356,8 +354,8 @@
                 <div
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="durationComponent()"
-                    x-on:keydown.escape.prevent.stop="close($refs.button1)"
-                    x-on:blur.window="! $refs.panel1.contains($event.target) && close()"
+                    x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
                 >
                     <span
                         class="inline-block absolute top-1 left-0 text-base-50"
@@ -367,10 +365,9 @@
                     <button
                         x-ref="button1"
                         x-on:click="toggle()"
-                        x-on:touchstart="toggle()"
                         :aria-expanded="open.toString()"
                         type="button"
-                        class="flex items-center justify-between font-normal gap-2 bg-white w-full"
+                        class="dropdown-button flex items-center justify-between font-normal gap-2 bg-white w-full"
                     >
                         <span x-html="durationLable"></span>
                         <span class="inline-block text-base-50 rotate-180">
@@ -381,10 +378,9 @@
                         x-ref="panel1"
                         x-show="open"
                         x-transition.origin.top.left
-                        x-on:click.outside="close($refs.button1)"
-                        x-on:click.away="close($refs.button1)"
+                        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                         style="display: none"
-                        class="absolute left-0 w-full rounded bg-white shadow-md z-[999]"
+                        class="dropdown-panel absolute left-0 w-full rounded bg-white shadow-md z-[999]"
                     >
                         <div
                             class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]"

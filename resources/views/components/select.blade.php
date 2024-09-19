@@ -12,8 +12,11 @@
         selected: '{{ $id }}',
         toggle() {
             this.open = ! this.open
-            if (this.open) this.$refs.button.focus()
-            else this.close()
+            if (this.open) {
+                document.querySelector('.dropdown-button').focus()
+            } else {
+                this.close()
+            }
         },
         close(focusAfter = null) {
             this.open = false
@@ -25,18 +28,15 @@
             this.$dispatch('selected', { option: option, value: value, type: type })
         },
     }"
-    x-on:keydown.escape.prevent.stop="close($refs.button)"
-    x-on:blur.window="! $refs.panel.contains($event.target) && close()"
-    x-id="['dropdown-button']"
+    x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
     class="w-full {{ $class }}"
 >
     <button
-        x-ref="button"
         x-on:click="toggle()"
-        x-on:touchstart="toggle()"
         :aria-expanded="open.toString()"
         type="button"
-        class="flex items-center justify-between font-normal gap-2 bg-white w-full"
+        class="dropdown-button flex items-center justify-between font-normal gap-2 bg-white w-full"
     >
         <span x-html="selected"></span>
         <span class="inline-block text-base-50 rotate-180">
@@ -44,13 +44,12 @@
         </span>
     </button>
     <ul
-        x-ref="panel"
+        class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
         x-show="open"
         x-transition.origin.top.left
-        x-on:click.outside="close($refs.button)"
-        x-on:click.away="close($refs.button)"
+        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+        x-on:click.away="close(document.querySelector('.dropdown-button'))"
         style="display: none"
-        class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
     >
         @foreach ($options as $option => $value)
             <li
