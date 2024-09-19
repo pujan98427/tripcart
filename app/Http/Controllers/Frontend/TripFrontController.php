@@ -61,7 +61,7 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip_by_slug_cache_name = "trip_by_slug_{$slug}";
+            $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (Cache::has($trip_by_slug_cache_name)) {
                 $trip = Cache::get($trip_by_slug_cache_name);
             }else{

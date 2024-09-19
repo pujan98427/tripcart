@@ -8,7 +8,7 @@ class TripCacheService
 {
     public static function clearCacheByTrip($trip)
     {
-        $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}";
+        $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}_".authUserDomainKey();
         self::clearCacheByKey($trip_by_slug_cache_name);
     }
 
