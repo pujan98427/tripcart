@@ -74,7 +74,7 @@ const allMenuItems = [
                 ],
             },
             {
-                label: "Global Room Setting",
+                label: "Global Room Settings",
                 icon: false,
                 to: { name: "trip-global-room-setting" },
             },
