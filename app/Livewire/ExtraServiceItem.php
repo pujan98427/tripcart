@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Models\ExtraServiceItem as ModelsExtraServiceItem;
 use App\Services\GalleryService;
-use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class ExtraServiceItem extends Component
