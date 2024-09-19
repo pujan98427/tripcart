@@ -47,11 +47,12 @@ class TripFrontController extends Controller
          * Trip Highlight
          */
         $highlight           = null;
-        $activity_cache_name = "trip_highlight_" . slug($agency->title);
-        if (Cache::get($activity_cache_name)) {
-            $highlightData = Cache::get($activity_cache_name);
+        $trip_highlight_cache_name = "trip_highlight_".clientDomainKey();
+        if (Cache::has($trip_highlight_cache_name)) {
+            $highlightData = Cache::get($trip_highlight_cache_name);
         } else {
             $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
+            Cache::put($trip_highlight_cache_name, $highlightData);
         }
 
         if ($highlightData) {
@@ -143,20 +144,27 @@ class TripFrontController extends Controller
                         ];
                     });
                 }
-                $related_trips = Trip::query()
-                    ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
-                    ->where([
-                        'initial_factory' => false,
-                        'is_active' => true,
-                        'agency_id' => $agency->id,
-                    ])
-                    ->whereHas('destinations', function ($query) use ($trip) {
-                        $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
-                    })
-                    ->whereNotIn('id', [$trip->id])
-                    ->limit(3)
-                    ->orderBy('created_at', 'desc')
-                    ->get();
+                $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
+                if (Cache::has($related_trips_cache_name)) {
+                    $related_trips = Cache::get($related_trips_cache_name);
+                }else{
+                    $related_trips = Trip::query()
+                        ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                        ->where([
+                            'initial_factory' => false,
+                            'is_active' => true,
+                            'agency_id' => $agency->id,
+                        ])
+                        ->whereHas('destinations', function ($query) use ($trip) {
+                            $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
+                        })
+                        ->whereNotIn('id', [$trip->id])
+                        ->limit(3)
+                        ->orderBy('created_at', 'desc')
+                        ->get();
+                    Cache::put($related_trips_cache_name, $related_trips);
+                } 
+                
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
                 $formId = null;

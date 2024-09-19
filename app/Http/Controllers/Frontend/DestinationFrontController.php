@@ -44,7 +44,7 @@ class DestinationFrontController extends Controller
             ['url' => '#', 'label' => 'Destinations'],
         ];
         $destination_cache_name = "destinations_list_" . clientDomainKey();
-        if (Cache::get($destination_cache_name)) {
+        if (Cache::has($destination_cache_name)) {
             $destinations = Cache::get($destination_cache_name);
 
             return view('frontend.destinations.index', [
