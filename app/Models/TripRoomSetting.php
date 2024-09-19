@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\TripCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,5 +26,14 @@ class TripRoomSetting extends Model
     public function globalRoomSetting()
     {
         return $this->belongsTo(GlobalRoomSetting::class);
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
     }
 }

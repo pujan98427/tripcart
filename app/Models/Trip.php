@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\TripCacheService;
 use App\Services\TripDate\NextDepartureService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -57,7 +58,6 @@ class Trip extends Model
     public static function filteredTripList()
     {
         $trips = (new Trip())
-            ->with(['galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')])
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
@@ -75,7 +75,7 @@ class Trip extends Model
     public function getAllTrips()
     {
         return Trip::with([
-            'defaultImage.image'
+            'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
         ]);
     }
 
@@ -227,5 +227,14 @@ class Trip extends Model
     public function rooms()
     {
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
     }
 }
