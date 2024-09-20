@@ -32,6 +32,7 @@
                         type="number"
                         class="max-w-32 sm:max-w-none rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4"
                         min="0"
+                        max="{{$travellerCount}}"
                     />
                 </div>
             </div>

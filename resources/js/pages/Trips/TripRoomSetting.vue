@@ -4,23 +4,24 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import {
-    fetchTripRoomSetting, getCurrency,
+    fetchTripRoomSetting,
+    getCurrency,
     getSelectedGlobalRoomSettings,
-    updateTripRoomSetting
+    updateTripRoomSetting,
 } from "@/services/trip";
 import { onMounted, onUnmounted, ref } from "vue";
 import { useEventBus } from "@/eventBus";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
-const useAuth = useAuthStore();
 
+const useAuth = useAuthStore();
 
 const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-const {  onEvent, offEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
@@ -82,7 +83,7 @@ const fetchTripRooms = async (tripSlug) => {
         if (response.data.data.rooms.length > 0) {
             tripRooms.value = globalRoomSettings.value.map((room) => {
                 let tripRoom = response.data.data.rooms.find(
-                    (tripRoom) => tripRoom.global_room_setting_id === room.id
+                    (tripRoom) => tripRoom.global_room_setting_id === room.id,
                 );
                 return {
                     global_room_setting_id: room.id,
@@ -119,14 +120,21 @@ const fetchGlobalRoomSettings = async () => {
 };
 
 async function update(is_toaster = true) {
-    try{
-        const response = await updateTripRoomSetting(tripCheckerStack.value.slug, tripRooms.value);
+    try {
+        const response = await updateTripRoomSetting(
+            tripCheckerStack.value.slug,
+            tripRooms.value,
+        );
         if (is_toaster) {
             toast.success("Room setting updated successfully");
         }
-    }catch (e) {
-        if (is_toaster) {
-            toast.error("Unable to save room setting");
+    } catch (e) {
+         if (is_toaster) {
+            if (e.response.status === 422) {
+                toast.error(e.response.data.message);
+            } else {
+                toast.error("Unable to save room setting");
+            }
         }
     }
 }
@@ -178,7 +186,6 @@ async function update(is_toaster = true) {
                             Status
                         </span>
                     </th>
-
                 </tr>
             </thead>
             <tbody class="w-full">
@@ -204,8 +211,8 @@ async function update(is_toaster = true) {
                             class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
                         >
                             <input
-                                type="text"
-                                class="openInput font-medium"
+                                type="number"
+                                class="openInput font-medium remove-spin-button"
                                 placeholder="250"
                                 v-model="tripRoom.price"
                                 v-numericOnly
@@ -215,9 +222,7 @@ async function update(is_toaster = true) {
                         <td
                             class="px-6 py-4 text-center inline-flex items-center gap-4"
                         >
-                            <switch-toggle
-                                v-model="tripRoom.status"
-                            />
+                            <switch-toggle v-model="tripRoom.status" />
                         </td>
                     </tr>
                 </transition-group>
@@ -225,3 +230,14 @@ async function update(is_toaster = true) {
         </table>
     </div>
 </template>
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

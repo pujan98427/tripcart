@@ -126,7 +126,7 @@ class DateService extends RepeatDateService
                     $hasGroupDiscount = true;
                 }
             });
-            if (!$date->repeat_enabled && $date->starting_at->gte($startingDateAfterBuffer)) {
+            if (!$date->repeat_enabled && (static::$bufferDuration == 0 || $date->starting_at->gte($startingDateAfterBuffer))) {
                 $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax, $hasGroupDiscount));
             }
             if ($date->repeat_enabled) {
@@ -135,10 +135,11 @@ class DateService extends RepeatDateService
         });
 
         // Remove dates that are before the buffer duration
-        $expandedDates = $expandedDates->reject(function ($expandedDate) use ($startingDateAfterBuffer) {
-            return Carbon::parse($expandedDate['start']['start_at'])->lt($startingDateAfterBuffer);
-        });
-
+        if (static::$bufferDuration != 0) {
+            $expandedDates = $expandedDates->reject(function ($expandedDate) use ($startingDateAfterBuffer) {
+                return Carbon::parse($expandedDate['start']['start_at'])->lt($startingDateAfterBuffer);
+            });
+        }
         $blockDateService = new BlockDateService();
         $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
         $expandedDates = $expandedDates->reject(null)
