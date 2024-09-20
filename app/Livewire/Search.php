@@ -17,7 +17,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
-
+use Illuminate\Support\Facades\Cache;
 class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
@@ -73,24 +73,34 @@ class Search extends Component
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
-        $agency = Agency::with([
-            'user',
-            'user.Seo',
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ])
-        ])->filterByDomain()->first();
-
-        $prices = TripPrice::whereHas(
-            'Trip',
-            function ($query) use ($agency) {
-                $query->whereAgencyId($agency->id);
-                $query->where('is_published', true);
-            }
-        )
-            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
-            ->where('is_default', true)
-            ->first();
+        $user_agency_default_menu_cache_name = "user_agency_default_menu_".clientDomainKey();
+        if (Cache::has($user_agency_default_menu_cache_name)) {
+            $agency = Cache::get($user_agency_default_menu_cache_name);
+        }else{
+            $agency = Agency::with([
+                'user.Seo',
+                'defaultOfManyMenu' => fn($q) => $q->with([
+                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+                ])
+            ])->filterByDomain()->first();
+            Cache::put($user_agency_default_menu_cache_name, $agency);
+        }   
+        $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
+        if (Cache::has($agency_trip_price_cache_name)) {
+            $prices = Cache::get($agency_trip_price_cache_name);
+        }else{ 
+            $prices = TripPrice::whereHas(
+                    'Trip',
+                    function ($query) use ($agency) {
+                        $query->whereAgencyId($agency->id);
+                        $query->where('is_published', true);
+                    }
+                )
+                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+                ->where('is_default', true)
+                ->first();
+            Cache::put($agency_trip_price_cache_name, $prices);
+        }   
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
 

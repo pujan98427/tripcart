@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserType;
+use App\Services\Cache\AgencyCacheService;
 use App\Traits\Sluggable;
 use Carbon\Carbon;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -210,5 +211,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function feature()
     {
         return $this->hasOne(Feature::class);
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByCommonFeature($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByCommonFeature($model);
+        });
     }
 }
