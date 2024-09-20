@@ -208,11 +208,6 @@ const allMenuItems = [
                 label: "Reviews",
                 icon: false,
                 to: { name: "reviews" },
-                activeRoutes: [
-                    "google",
-                    "tripadvisor",
-                    "trustpilot",
-                ],
             },
             { label: "Form Builder", icon: false, to: { name: "form" } },
         ],
