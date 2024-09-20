@@ -8,23 +8,28 @@ class AgencyCacheService
 {
     public static function clearCacheByAgency($agency)
     {
-        $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
-        self::clearCacheByKey($agency_default_menu_cache_name);
+        self::clearCacheByCommonFeature();
     }
     public static function clearCacheByAgencyNavigation($navigation)
     {
-        $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
-        self::clearCacheByKey($agency_default_menu_cache_name);
+        self::clearCacheByCommonFeature();
     }
     public static function clearCacheByAgencyNavigationMenu($navigation_menu)
     {
-        $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
-        self::clearCacheByKey($agency_default_menu_cache_name);
+        self::clearCacheByCommonFeature();
     }
     public static function clearCacheBySeo($seo)
     {
-        $agency_seo_cache_name = "agency_seo_".userAgency('id');
-        self::clearCacheByKey($agency_seo_cache_name);
+        self::clearCacheByCommonFeature();
+    }
+    public static function clearCacheByCommonFeature()
+    {
+        $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
+        $user_agency_default_menu_cache_name = "user_agency_default_menu_".authUserDomainKey();
+        $agency_trip_price_cache_name = "agency_trip_price_".userAgency('id');
+        self::clearCacheByKey($agency_default_menu_cache_name);
+        self::clearCacheByKey($user_agency_default_menu_cache_name);
+        self::clearCacheByKey($agency_trip_price_cache_name);
     }
 
     public static function clearCacheByKey($key)
