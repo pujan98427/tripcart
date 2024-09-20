@@ -22,6 +22,21 @@ class AgencyCacheService
     {
         self::clearCacheByCommonFeature();
     }
+    public static function clearCacheByActivity($activity)
+    {
+        $agency_trip_activities_cache_name = "agency_trip_activities_".userAgency('id');
+        self::clearCacheByKey($agency_trip_activities_cache_name);
+    }
+    public static function clearCacheByDestination($destination)
+    {
+        $agency_trip_destinations_cache_name = "agency_trip_destinations_".userAgency('id');
+        self::clearCacheByKey($agency_trip_destinations_cache_name);
+    }
+    public static function clearCacheByDifficultyLevel($difficultyLevel)
+    {
+        $agency_difficulty_levels_cache_name = "agency_difficulty_levels_".userAgency('id');
+        self::clearCacheByKey($agency_difficulty_levels_cache_name);
+    }
     public static function clearCacheByCommonFeature()
     {
         $agency_default_menu_cache_name = "agency_default_menu_" . authUserDomainKey();
