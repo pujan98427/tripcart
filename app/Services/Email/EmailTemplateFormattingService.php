@@ -48,7 +48,7 @@ class EmailTemplateFormattingService
         $endsOn = $booking_details?$booking_details['ends_on']:null;
         $currency = $booking_details?$booking_details['currency']:null;
         $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
-        $tripRoomSum = $booking_details?$booking_details['trip_room_sum_amount']:null;
+        $tripRoomSum = $booking_details?($booking_details['trip_room_sum_amount'] ?? null) : null;
         $bookingFeeAmount = 0;
         $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
         $trip = $booking_details?$booking_details['trip']:null;
