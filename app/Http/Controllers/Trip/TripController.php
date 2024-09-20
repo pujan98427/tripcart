@@ -6,6 +6,7 @@ use App\Enums\DepositType;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
+use App\Http\Requests\Trip\TripRoomRequest;
 use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
@@ -436,7 +437,7 @@ class TripController extends Controller
         ]);
     }
 
-    public function updateTripRooms(Request $request, $tripSlug)
+    public function updateTripRooms(TripRoomRequest $request, $tripSlug)
     {
         $trip = Trip::query()
             ->where('agency_id', userAgency('id'))
