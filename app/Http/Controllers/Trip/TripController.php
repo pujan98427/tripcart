@@ -463,7 +463,7 @@ class TripController extends Controller
         $request->validate([
             'depositType' => ['required', Rule::enum(DepositType::class)],
             'depositValue' => [
-                'required',
+                'nullable',
                 'numeric',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->depositType === 'percentage' && $value > 100) {

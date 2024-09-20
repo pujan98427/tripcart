@@ -30,7 +30,7 @@
             </div>
             <div class="flex item-center justify-between gap-4 sm:block sm:flex-[0_1_128px]">
                 <strong class="font-semibold self-center  sm:block   text-tc_lg sm:text-right">{{$currency}}{{ $activeItem->price }}</strong>
-                <input value="0" wire:model="quantity" type="number" class=" max-w-32 sm:max-w-none rounded-xl sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4  " wire:change='updateQuantity' min="0">
+                <input value="0" wire:model="quantity" type="number" class=" max-w-32 sm:max-w-none rounded-xl sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4 extra-service-quantity" wire:change='updateQuantity' min="0" max="100">
             </div>
         </div>
 </div>

@@ -14,6 +14,7 @@ interface PropsInterface {
     defaultBlock?: string;
     autofocus?: boolean;
     galleryImageTool?: boolean;
+    pasteWithoutFormatting?: boolean;
 }
 const props = withDefaults(defineProps<PropsInterface>(), {
     placeholder: "Type text or paste a link",
@@ -21,6 +22,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     defaultBlock: "paragraph",
     autofocus: false,
     galleryImageTool: false,
+    pasteWithoutFormatting: false,
 });
 const notes = ref(props.note);
 const editorId = props?.note?.time
@@ -51,6 +53,15 @@ onMounted(() => {
             onReady: () => {
                 isLoading.value = false; // Update loading state
                 editorInstance.value = editor;
+
+                // Add paste event listener
+                if (props.pasteWithoutFormatting) {
+                    editorInstance.value.value.blocks.getBlockByIndex(0).holder.addEventListener('paste', (event) => {
+                        event.preventDefault();
+                        const text = event.clipboardData.getData('text');
+                        document.execCommand('insertText', false, text);
+                    });
+                }
             },
             onChange: () => {
                 autoSave();

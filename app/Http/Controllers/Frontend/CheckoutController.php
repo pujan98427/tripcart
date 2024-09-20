@@ -122,7 +122,9 @@ class CheckoutController extends Controller
         Session::forget('paymentOption');
 
         $tripRooms = TripRoomSetting::query()
-            ->with("globalRoomSetting")
+            ->withWhereHas('globalRoomSetting', function ($query) {
+                $query->where('status', 1);
+            })
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();

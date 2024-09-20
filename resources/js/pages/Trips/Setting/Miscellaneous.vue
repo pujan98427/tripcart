@@ -53,7 +53,7 @@ async function fetchInquiryForm() {
                 buttonLabel.value =
                     response.data.data?.inquiryForm.button_label;
             }else{
-                const inquireForm = customForms.value.find((form) => form.slug == "inquiry-form");            
+                const inquireForm = customForms.value.find((form) => form.slug == "inquiry-form");
                 if(inquireForm){
                     inquiryForm.value = {...inquireForm};
                 }
@@ -131,6 +131,7 @@ onBeforeMount(async () => {
                                     default-block="unorderedList"
                                     class=""
                                     :autofocus="true"
+                                    :pasteWithoutFormatting="true"
                                     @save-note="updateValue"
                                 />
                             </div>

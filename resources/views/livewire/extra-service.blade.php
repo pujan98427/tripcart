@@ -8,3 +8,13 @@
             @endif
         @endforeach
 </div>
+<script>
+    document.addEventListener('input', function(event) {
+        if (event.target.classList.contains('extra-service-quantity')) {
+            let value = parseInt(event.target.value, 10);
+            if (value >= 100) {
+                event.target.value = 100;
+            }
+        }
+    });
+</script>

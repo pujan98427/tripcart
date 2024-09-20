@@ -46,7 +46,7 @@ const fetchGlobalRoomSettings = async () => {
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">Global Room Setting</h2>
+                    <h2 class="text-3xl text-base-90">Global Room Settings</h2>
                 </div>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"

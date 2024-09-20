@@ -86,7 +86,7 @@ class Accommodation extends Component
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid number.';
             return;
         }
-        if (is_int($value) === false) {
+        if (intval($value) != floatval($value)) {
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a whole number.';
             $this->tripRooms[$index]['quantity']                 = 0;
             return;
