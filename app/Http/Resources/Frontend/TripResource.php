@@ -6,7 +6,7 @@ use App\Services\GalleryService;
 use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use Illuminate\Support\Facades\Cache;
 class TripResource extends JsonResource
 {
     /**
@@ -32,6 +32,19 @@ class TripResource extends JsonResource
                     ];
                 });
             });
+        }
+
+        $trip_date_service_cache_name = "trip_date_service_{$this->id}";
+        if (Cache::has($trip_date_service_cache_name)) {
+            $trip_date_service = Cache::get($trip_date_service_cache_name);
+        }else{
+            $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+                                    ->setBufferTime($this->buffer_time)
+                                    ->setTripSlug($this->slug)
+                                    ->queryDomain($this->agency_id)
+                                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                                    ->dates($this->id) : '';
+            Cache::put($trip_date_service_cache_name, $trip_date_service);
         }
         return [
             'title'              => $title,
@@ -79,20 +92,12 @@ class TripResource extends JsonResource
             'duration_type'      => $this->duration_type,
             'groupDiscounts'     => $groupDiscounts,
             'cutOfDetail'        => $this->cutOfDetail,
-            'dates'              => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
-                ->setBufferTime($this->buffer_time)
-                ->setTripSlug($this->slug)
-                ->queryDomain($this->agency_id)
-                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                ->dates($this->id) : ''
+            'dates'              => $trip_date_service
         ];
     }
 
     public function getGalleryImages($trip, $user_id)
     {
-//        lazy load galleries and itineraries galleries
-        $trip->load('galleries', 'itineraries.galleries');
-
         $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
             return [
                 'id'            => $item->id,

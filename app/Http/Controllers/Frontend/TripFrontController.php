@@ -32,22 +32,27 @@ class TripFrontController extends Controller
             session()->forget('payment-success-trip');
         }
         $trip_url = explode('/', $request->path())[0];
-
-        $agency = Agency::with([
-            "defaultOfManyMenu" => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ]), "seo"
-        ])->filterByDomain()->first();
-
+        $agency_default_menu_cache_name = "agency_default_menu_".clientDomainKey();
+        if (Cache::has($agency_default_menu_cache_name)) {
+            $agency = Cache::get($agency_default_menu_cache_name);
+        }else{
+            $agency = Agency::with([
+                "defaultOfManyMenu" => fn($q) => $q->with([
+                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+                ]), "seo"
+            ])->filterByDomain()->first();
+            Cache::put($agency_default_menu_cache_name, $agency);
+        }    
         /*
          * Trip Highlight
          */
         $highlight           = null;
-        $activity_cache_name = "trip_highlight_" . slug($agency->title);
-        if (Cache::get($activity_cache_name)) {
-            $highlightData = Cache::get($activity_cache_name);
+        $trip_highlight_cache_name = "trip_highlight_".clientDomainKey();
+        if (Cache::has($trip_highlight_cache_name)) {
+            $highlightData = Cache::get($trip_highlight_cache_name);
         } else {
             $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
+            Cache::put($trip_highlight_cache_name, $highlightData);
         }
 
         if ($highlightData) {
@@ -57,7 +62,13 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+            $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
+            if (Cache::has($trip_by_slug_cache_name)) {
+                $trip = Cache::get($trip_by_slug_cache_name);
+            }else{
+                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries', 'itineraries.galleries',  'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+                Cache::put($trip_by_slug_cache_name, $trip);
+            }    
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;
@@ -104,53 +115,80 @@ class TripFrontController extends Controller
                         'label' => "$trip->name"
                     ]
                 ];
-
-                $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                    if ($item->infoable) {
-                        return [
-                            'name'        => $item->infoable->name,
-                            'slug'        => $item->infoable->slug,
-                            'placeholder' => $item->infoable->placeholder,
-                            'type'        => $item->infoable->type,
-                            'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                            'icon'        => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                            'value'       => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                            'link'        => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                        ];
-                    }
-                });
-                if (count($savedInfos) < 1) {
-                    $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                        return [
-                            'name'        => $item->name,
-                            'slug'        => $item->slug,
-                            'placeholder' => $item->placeholder,
-                            'type'        => $item->type,
-                            'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                            'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-                            'value'       => $item->value ?: $this->getTripInfo($item->name, $trip),
-                            'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                        ];
+                $user_trip_info_cache_name = "user_trip_info_{$trip->id}";
+                if (Cache::has($user_trip_info_cache_name)) {
+                    $savedInfos = Cache::get($user_trip_info_cache_name);
+                }else{
+                    $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
+                        if ($item->infoable) {
+                            return [
+                                'name'        => $item->infoable->name,
+                                'slug'        => $item->infoable->slug,
+                                'placeholder' => $item->infoable->placeholder,
+                                'type'        => $item->infoable->type,
+                                'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                                'icon'        => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
+                                'value'       => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
+                                'link'        => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
+                            ];
+                        }
                     });
+                    Cache::put($user_trip_info_cache_name, $savedInfos);
+                }  
+                
+                if (count($savedInfos) < 1) {
+                    $custom_trip_info_cache_name = "custom_trip_info_{$agency->id}";
+                    if (Cache::has($custom_trip_info_cache_name)) {
+                        $savedInfos = Cache::get($custom_trip_info_cache_name);
+                    }else{
+                        $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
+                            return [
+                                'name'        => $item->name,
+                                'slug'        => $item->slug,
+                                'placeholder' => $item->placeholder,
+                                'type'        => $item->type,
+                                'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                                'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
+                                'value'       => $item->value ?: $this->getTripInfo($item->name, $trip),
+                                'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
+                            ];
+                        });
+                        Cache::put($custom_trip_info_cache_name, $savedInfos);
+                    }  
                 }
-                $related_trips = Trip::query()
-                    ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
-                    ->where([
-                        'initial_factory' => false,
-                        'is_active' => true,
-                        'agency_id' => $agency->id,
-                    ])
-                    ->whereHas('destinations', function ($query) use ($trip) {
-                        $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
-                    })
-                    ->whereNotIn('id', [$trip->id])
-                    ->limit(3)
-                    ->orderBy('created_at', 'desc')
-                    ->get();
+
+                $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
+                if (Cache::has($related_trips_cache_name)) {
+                    $related_trips = Cache::get($related_trips_cache_name);
+                }else{
+                    $related_trips = Trip::query()
+                        ->with(['destinations', 'defaultImage.image','defaultPrice','difficultyLevel'])
+                        ->where([
+                            'initial_factory' => false,
+                            'is_active' => true,
+                            'agency_id' => $agency->id,
+                        ])
+                        ->whereHas('destinations', function ($query) use ($trip) {
+                            $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
+                        })
+                        ->whereNotIn('id', [$trip->id])
+                        ->limit(3)
+                        ->orderBy('created_at', 'desc')
+                        ->get();
+                    Cache::put($related_trips_cache_name, $related_trips);
+                } 
+                
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
                 $formId = null;
-                if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
+                $trip_inquiry_form_cache_name = "trip_inquiry_form_".clientDomainKey();
+                if (Cache::has($trip_inquiry_form_cache_name)) {
+                    $inquiryForm = Cache::get($trip_inquiry_form_cache_name);
+                }else{
+                    $inquiryForm = TripInquiryForm::filterByAgency()->first();
+                    Cache::put($trip_inquiry_form_cache_name, $inquiryForm??[]);
+                } 
+                if ($inquiryForm) {
                     $customForm = $this->formService->showClient($inquiryForm);
                     // Sending the custom form id to the frontend
                     $customFormData = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
@@ -249,6 +287,7 @@ class TripFrontController extends Controller
     public function apiTest()
     {
         $trip = Trip::query()
+            ->with(['galleries', 'itineraries.galleries','include_excludes', 'map', 'map.galleries','prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('agency_id', agency('id'))
             ->whereSlug('trip-to-ebc')
             ->whereIsActive(1)

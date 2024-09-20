@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\GlobalSettingCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,5 +54,14 @@ class Feature extends Model
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', agency('id'));
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            GlobalSettingCacheService::clearCacheByFeature($model);
+        });
+        static::deleted(function ($model) {
+            GlobalSettingCacheService::clearCacheByFeature($model);
+        });
     }
 }

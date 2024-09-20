@@ -11,11 +11,15 @@ use App\Models\TripDatePrice;
 use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
+use App\Services\TripDate\TripCacheService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class DateController extends Controller
 {
+    public function __construct(
+        private readonly TripCacheService $tripCacheService,
+    ) {}
     /**
      * Display a listing of the resource.
      */
@@ -112,6 +116,7 @@ class DateController extends Controller
                 }
             }
         }
+        $this->tripCacheService->setTripDatesCache($trip->id);
         return ApiResponse::created('Created successfully');
     }
 

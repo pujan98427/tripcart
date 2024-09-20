@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\TripCacheService;
 use App\Services\TripDate\NextDepartureService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
-
+use Illuminate\Support\Facades\Cache;
 class Trip extends Model
 {
     use HasFactory, SoftDeletes;
@@ -74,7 +75,7 @@ class Trip extends Model
     public function getAllTrips()
     {
         return Trip::with([
-            'defaultImage.image'
+            'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
         ]);
     }
 
@@ -207,18 +208,33 @@ class Trip extends Model
     }
     public function nextDepartures()
     {
-        $pricing   = $this->prices->where('is_default', 1)->first();
-        $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
-                ->setBufferTime($this->buffer_time)
-                ->setTripSlug($this->slug)
-                ->queryDomain($this->agency_id)
-                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                ->dates($this->id,3) : '';
+        $trip_next_departure_service_cache_name = "trip_next_departure_service_{$this->id}";
+        if (Cache::has($trip_next_departure_service_cache_name)) {
+            $dates = Cache::get($trip_next_departure_service_cache_name);
+        }else{
+            $pricing   = $this->prices->where('is_default', 1)->first();
+            $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
+                    ->setBufferTime($this->buffer_time)
+                    ->setTripSlug($this->slug)
+                    ->queryDomain($this->agency_id)
+                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                    ->dates($this->id,3) : '';
+            Cache::put($trip_next_departure_service_cache_name, $dates);
+        }
         return $dates;
     }
 
     public function rooms()
     {
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
     }
 }

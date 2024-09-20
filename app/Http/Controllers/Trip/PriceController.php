@@ -13,9 +13,13 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
+use App\Services\TripDate\TripCacheService;
 
 class PriceController extends Controller
 {
+    public function __construct(
+        private readonly TripCacheService $tripCacheService,
+    ) {}
     public function index(string $slug)
     {
         $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
@@ -116,7 +120,7 @@ class PriceController extends Controller
         $trip->deposit_type = $request->deposit_type;
         $trip->deposit_value = $request->deposit_value;
         $trip->save();
-
+        $this->tripCacheService->setTripDatesCache($trip->id);
         return ApiResponse::created('Tour price and discount created');
     }
 

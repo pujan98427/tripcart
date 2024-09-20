@@ -139,21 +139,24 @@ if (!function_exists('secureURL')) {
 if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
-        // if (Cache::has("meta_layout_settings_" . slug(agency('title')))) {
-        //     return Cache::get("meta_layout_settings_" . slug(agency('title')));
-        // }
-        $results = DB::table('user_page_blocks')
-            ->where('agency_id', agency('id'))
-            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-            ->where(function ($query) {
-                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-            })
-            ->first();
-
+        $agencyID = agency('id');
+        $user_page_blocks_cache_name = "user_page_blocks_{$agencyID}";
+        if (Cache::has($user_page_blocks_cache_name)) {
+            $results = Cache::get($user_page_blocks_cache_name);
+        }else{
+            $results = DB::table('user_page_blocks')
+                ->where('agency_id', $agencyID)
+                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+                ->where(function ($query) {
+                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+                })
+                ->first();
+            Cache::put($user_page_blocks_cache_name, $results);
+        }   
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -348,10 +351,24 @@ if (!function_exists('agency')) {
 if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
-        if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
-            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
+        $gatewayMethod = [];
+        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_".clientDomainKey();
+        if (Cache::has($default_gateway_method_conset_cache_name)) {
+            $methodSlugs = Cache::get($default_gateway_method_conset_cache_name);
+        }else{
+            $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
+            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs??[]);
+        } 
+        if ($methodSlugs) {
+            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_".implode('_', $methodSlugs);
+            if (Cache::has($gateway_method_by_method_slug_cache_name)) {
+                $gatewayMethod = Cache::get($gateway_method_by_method_slug_cache_name);
+            }else{
+                $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
+                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod??[]);
+            }
         }
-        return [];
+        return $gatewayMethod?$gatewayMethod:[];
     }
 }
 
