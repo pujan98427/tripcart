@@ -65,6 +65,9 @@ class ExtraServiceItem extends Component
 
     public function updateQuantity()
     {
+        if ($this->quantity >= 100) {
+            $this->quantity = 100;
+        }
         if (gettype($this->item) == 'array') {
             $this->activeItem = ModelsExtraServiceItem::where('id',$this->item['id'])->first();
             if ($this->activeItem->defaultImage) {
