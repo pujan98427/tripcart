@@ -329,6 +329,29 @@ let routes = [
         },
     },
     {
+        path: "/app/reviews",
+        name: "reviews",
+        component: importPageFromDir("Reviews", "Google"),
+        meta: {
+            title: "Reviews",
+        },
+    },
+    {
+        path: "/app/form/builder/create",
+        name: "form-create",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
+    }, {
+        path: "/app/form/builder/:slug/edit",
+        name: "form-edit",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
+    },
+    {
         path: "/:pathMatch(.*)*",
         redirect: "/not-found",
     },
