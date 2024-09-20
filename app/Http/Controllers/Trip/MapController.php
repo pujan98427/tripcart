@@ -23,12 +23,8 @@ class MapController extends Controller
 
         $map = $trip->map()->updateOrCreate(['trip_id' => $trip->id], $request->validated());
 
-        if ($request->filled('gallery_id')) {
-
-            if ($request->has('previous_image_id')) {
-                GalleryService::removeGalleryAssociations($request->previous_image_id, $map->id, TripMap::class);
-            }
-
+        if ($request->has('gallery_id')) {
+            GalleryService::removeAllGalleryAssociations($map->id, TripMap::class);
             GalleryService::updateOrCreateGalleryAssociations([
                 'gallery_id' => $request->gallery_id,
                 'galleryable_id' => $map->id,
