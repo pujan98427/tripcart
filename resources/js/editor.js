@@ -12,6 +12,17 @@ import GalleryImage from "./editorjs/GalleryImage";
 import CustomForm from "./editorjs/CustomForm";
 import Marker from "@editorjs/marker";
 
+class CustomEditorJSEmbed extends Embed {
+    render() {
+        this.element = Embed.prototype.render.call(this);
+
+        if (!this.data.caption) {
+            this.element.removeChild(this.element.lastChild);
+        }
+
+        return this.element;
+    }
+}
 window.addEventListener("DOMContentLoaded", (event) => {
     const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
 
@@ -45,7 +56,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
                     defaultStyle: "unordered",
                 },
             },
-            embed: Embed,
+            embed: CustomEditorJSEmbed,
             customForm: { class: CustomForm, config: { readOnly: true } },
             Marker: {
                 class: Marker,

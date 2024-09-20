@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\GlobalRoomSetting;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
@@ -87,7 +86,7 @@ class Accommodation extends Component
             return;
         }
         if (intval($value) != floatval($value)) {
-            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a whole number.';
+            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid room quantity.';
             $this->tripRooms[$index]['quantity']                 = 0;
             return;
         }
