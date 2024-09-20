@@ -66,7 +66,7 @@ class TripFrontController extends Controller
             if (Cache::has($trip_by_slug_cache_name)) {
                 $trip = Cache::get($trip_by_slug_cache_name);
             }else{
-                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries.galleries', 'itineraries.meals', 'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs", 'galleries', 'itineraries', 'itineraries.galleries',  'map', 'map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
                 Cache::put($trip_by_slug_cache_name, $trip);
             }    
             if ($trip) {

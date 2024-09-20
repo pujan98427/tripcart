@@ -55,12 +55,12 @@ class ShowMaster extends Component
 
     public function mount(){
         $agency = agency();
-        $agency_master_global_setting_cache_name = "agency_master_global_setting_{$agency->id}";
-        if (Cache::has($agency_master_global_setting_cache_name)) {
-            $globalSetting = Cache::get($agency_master_global_setting_cache_name);
+        $agency_global_setting_cache_name = "agency_global_setting_{$agency->id}";
+        if (Cache::has($agency_global_setting_cache_name)) {
+            $globalSetting = Cache::get($agency_global_setting_cache_name);
         }else{
             $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
-            Cache::put($agency_master_global_setting_cache_name, $globalSetting);
+            Cache::put($agency_global_setting_cache_name, $globalSetting);
         }   
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
