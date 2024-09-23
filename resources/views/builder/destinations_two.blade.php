@@ -63,11 +63,7 @@
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
-                                {{ $destination->defaultImage
-                                        ? width='403'
-                                                                                                        "
-                                        :  width='828'
-                                                                                                         " }}
+                                width="{{ $destination->defaultImage ? "403" : "828" }}"
                                 height="450"
                                 class="rounded-lg w-full h-full object-cover"
                             />
@@ -76,7 +72,7 @@
                         <img
                             src="{{ "/images/blocks/destination-2/destination-" . strval($index % 4) . ".jpg" }}"
                             alt="destination fallback image"
-                            width="828"
+                            width="{{ $destination->defaultImage ? "403" : "828" }}"
                             height="450"
                             class="rounded-lg w-full h-full object-cover"
                         />
