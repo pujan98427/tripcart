@@ -113,6 +113,7 @@
                     <figure class="w-full h-full act-thumbnail">
                         @if ($activity["image"])
                             <img
+                                loading="lazy"
                                 class="rounded-lg w-full object-cover h-full"
                                 srcset="{{ $activity["image"] }} 428w"
                                 sizes="(max-width: 767px) 428px,
@@ -124,6 +125,7 @@
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
                                 class="rounded-lg"
@@ -186,6 +188,7 @@
                     >
                         @if ($activity["image"])
                             <img
+                                loading="lazy"
                                 class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
                                 srcset="{{ $activity["image"] }} 428w"
                                 sizes="(max-width: 767px) 428px,
@@ -197,6 +200,7 @@
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
                                 width="427"

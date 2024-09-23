@@ -123,6 +123,7 @@
                     <figure class="rounded-lg dest-thumbnail">
                         @if ($destination["image"])
                             <img
+                                loading="lazy"
                                 class="rounded-lg w-full object-cover h-full"
                                 srcset="{{ $destination["image"] }} 428w"
                                 sizes="(max-width: 767px) 428px,
@@ -134,6 +135,7 @@
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
                                 class="rounded-lg"
@@ -208,6 +210,7 @@
                     >
                         @if ($destination["image"])
                             <img
+                                loading="lazy"
                                 class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
                                 src="{{ $destination["image"] }}"
                                 alt="{{ $destination["image_title"] }}"
@@ -216,6 +219,7 @@
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
                                 width="427"
