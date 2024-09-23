@@ -19,6 +19,7 @@
                     @foreach ($paymentGateways as $gateway)
                         <figure class="payment-thumbnail">
                             <img
+                                loading="lazy"
                                 src="{{ asset($gateway->icon) }}"
                                 width="64"
                                 height="40"

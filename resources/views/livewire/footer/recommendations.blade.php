@@ -11,6 +11,7 @@
                         aria-label="{{ $recommendation[1]->value }}"
                     >
                         <img
+                            loading="lazy"
                             src="{{ $recommendation[0]->value ? $recommendation[0]->value->path : null }}"
                             alt="{{ $recommendation[1]->value }}"
                             width="188"

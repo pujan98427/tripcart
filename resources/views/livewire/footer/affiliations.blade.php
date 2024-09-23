@@ -10,6 +10,7 @@
                         aria-label="{{ $affiliation[1]->value }}"
                     >
                         <img
+                            loading="lazy"
                             src="{{ $affiliation[0]->value ? $affiliation[0]->value->path : null }}"
                             alt="{{ $affiliation[1]->value }}"
                             width="188"
