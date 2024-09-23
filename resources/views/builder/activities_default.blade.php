@@ -30,9 +30,11 @@
                         @if ($activity->defaultImage)
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
-                                alt=""
+                                alt="{{ $activity->defaultImage->image->alt_text }}"
+                                width="196"
+                                height="273"
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                                srcset=""
+                                
                             />
 
                         </a>
@@ -41,6 +43,8 @@
                     <img
                     src="{{'/images/blocks/activities/activities-4.jpg'}}"
                     alt="activity fallback image"
+                       width="196"
+                       height="273"
                     class="absolute top-0 left-0 rounded-[150px]"
                 />
                     @endif
