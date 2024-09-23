@@ -42,7 +42,7 @@
                             @if ($posts->first()->featured_image)
                                 <img
                                     src="{{ $posts->first()->featured_image }}"
-                                    class="rounded-t-2xl w-full object-cover"
+                                    class="rounded-2xl w-full object-cover"
                                     width="632"
                                     alt="{{ $posts->first()->title }}"
                                     height="421"
