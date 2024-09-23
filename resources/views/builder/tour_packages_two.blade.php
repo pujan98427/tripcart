@@ -51,9 +51,9 @@
                             >
                                 <img
                                     loading="lazy"
-                                    width="355px"
-                                    height="200px"
-                                    src="{{ Storage::url('/' . storageOrigin("gallery", $trip->user_id) . '/' . $trip->defaultImage->image->image) }}"
+                                    width="{{ $trip->defaultImage->image->width }}"
+                                    height="{{ $trip->defaultImage->image->height }}"
+                                    src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
                                     class="rounded-2xl aspect-video object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                                     alt="{{ $trip->defaultImage->image->alt_text }}"
                                 />

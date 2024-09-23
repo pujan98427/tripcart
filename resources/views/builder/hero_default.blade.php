@@ -158,8 +158,8 @@
                             alt="excurlo static hero banner image"
                             class="object-cover w-full h-full mx-auto"
                             srcset=""
-                            width="full"
-                            height="full"
+                            width="1920"
+                            height="802"
                         />
                     </div>
                 @endif
@@ -170,7 +170,6 @@
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
-                        srcset=""
                         width="{{$layout_settings[0]->options->image->value->width}}"
                         height="{{$layout_settings[0]->options->image->value->height}}""  
                     />
@@ -180,9 +179,8 @@
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto"
-                        srcset=""
-                        width="full"
-                        height="full"  
+                        width="1920"
+                        height="802"  
                     />
                 @endif
             @else
@@ -192,8 +190,8 @@
                     alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto"
                     srcset=""
-                    width="full"
-                    height="full"  
+                    width="1920"
+                        height="802" 
                 />
             @endif
         </div>

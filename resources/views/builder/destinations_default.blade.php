@@ -51,8 +51,8 @@
                                 loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
-                                width="403"
-                                height="483"
+                                width="{{ $destination->defaultImage->image->width }}"
+                                height="{{ $destination->defaultImage->image->height }}"
                                 class="rounded-lg aspect-[5/6] object-cover"
                             />
                         </a>

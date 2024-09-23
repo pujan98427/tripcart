@@ -69,8 +69,8 @@
                         class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                        width="561"
-                        height="451"
+                        width="{{ $layout_settings[0]->options->image->value->width }}"
+                        height="{{ $layout_settings[0]->options->image->value->height }}"
                     />
                 @else
                     <img

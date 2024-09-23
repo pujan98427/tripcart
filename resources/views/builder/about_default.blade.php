@@ -42,8 +42,8 @@
                     class="md:max-h-[672px] w-full h-full object-cover rounded-3xl primary"
                     src="{{ $layout_settings[0]->options->image->value->path }}"
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                    width="572"
-                    height="673"
+                    width="{{ $layout_settings[0]->options->image->value->width }}"
+                    height="{{ $layout_settings[0]->options->image->value->height }}"
                 />
             @else
                 <img

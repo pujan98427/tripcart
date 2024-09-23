@@ -45,8 +45,8 @@
                                     src="{{ $post->featured_image }}"
                                     class="rounded-t-2xl object-cover w-full h-full"
                                     alt="{{ $post->defaultImage->image->alt_text }}"
-                                    width="402"
-                                    height="301"
+                                    width="{{ $post->defaultImage->image->width }}"
+                                    height="{{ $post->defaultImage->image->height }}"
                                 />
                             @else
                                 <img
