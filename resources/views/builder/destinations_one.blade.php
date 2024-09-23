@@ -48,6 +48,7 @@
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">
                             <img
+                                loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
                                 width="403"
@@ -57,6 +58,7 @@
                         </a>
                     @else
                         <img
+                            loading="lazy"
                             src="{{ "/images/blocks/destination/destination-1.jpg" }}"
                             alt="destination fallback image"
                             class="rounded-lg aspect-[5/6] h-full"

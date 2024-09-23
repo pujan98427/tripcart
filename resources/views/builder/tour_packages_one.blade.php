@@ -43,7 +43,8 @@
                     >
                         @if ($trip->defaultImage)
                             <img
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                loading="lazy"
+                                src="{{ Storage::url('/' . storageOrigin("gallery", $trip->user_id) . '/' . $trip->defaultImage->image->image) }}"
                                 class="rounded-t-2xl w-full h-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
                                 width="403"
@@ -51,6 +52,7 @@
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/blog/blog-2.jpg"
                                 alt="tour fallback image"
                                 class="rounded-t-lg w-full h-full object-cover"

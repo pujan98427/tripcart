@@ -49,7 +49,8 @@
                                     aria-label="link"
                                 >
                                     <img
-                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                        loading="lazy"
+                                        src="{{ Storage::url('/' . storageOrigin("gallery", $trip->user_id) . '/' . $trip->defaultImage->image->image) }}"
                                         class="rounded-t-2xl aspect-[4/3] object-cover"
                                         alt="{{ $trip->defaultImage->image->alt_text }}"
                                         srcset=""
@@ -59,6 +60,7 @@
                                 </a>
                             @else
                                 <img
+                                    loading="lazy"
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
                                     width="389"
