@@ -331,7 +331,7 @@ let routes = [
     {
         path: "/app/reviews",
         name: "reviews",
-        component: importPageFromDir("Reviews", "Google"),
+        component: importPageFromDir("Reviews", "TripAdvisor"),
         meta: {
             title: "Reviews",
         },
