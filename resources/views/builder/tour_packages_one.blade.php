@@ -45,14 +45,17 @@
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                                 class="rounded-t-2xl w-full h-full object-cover"
-                                alt=""
-                                srcset=""
+                                alt="{{ $trip->defaultImage->image->alt_text }}"
+                                width="403"
+                                height="302"
                             />
                         @else
                             <img
                                 src="/images/blocks/blog/blog-2.jpg"
                                 alt="tour fallback image"
                                 class="rounded-t-lg w-full h-full object-cover"
+                                width="403"
+                                height="302"
                             />
                         @endif
                     </a>

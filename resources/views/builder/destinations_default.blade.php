@@ -5,7 +5,7 @@
 @endif
 
 <div class="m-[var(--section-spacing)] relative destination-section">
-    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value || $layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+    @if (($layout_settings && $layout_settings[1] && $layout_settings[1]->value) || ($layout_settings && $layout_settings[2] && $layout_settings[2]->value))
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <h2
@@ -49,7 +49,9 @@
                         <a href="{{ $url }}" aria-label="link">
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
-                                alt=""
+                                alt="{{ $destination->defaultImage->image->alt_text }}"
+                                width="403"
+                                height="483"
                                 class="rounded-lg aspect-[5/6] object-cover"
                             />
                         </a>
