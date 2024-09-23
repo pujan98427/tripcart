@@ -41,6 +41,7 @@
                         >
                             @if ($post->featured_image)
                                 <img
+                                    loading="lazy"
                                     src="{{ $post->featured_image }}"
                                     class="rounded-t-2xl object-cover w-full h-full"
                                     alt="{{ $post->defaultImage->image->alt_text }}"
@@ -49,6 +50,7 @@
                                 />
                             @else
                                 <img
+                                    loading="lazy"
                                     src="{{ "/images/blocks/blog/blog-" . strval($index) . ".jpg" }}"
                                     alt="blog fallback image"
                                     class="rounded-t-lg fallback-img w-full h-full"

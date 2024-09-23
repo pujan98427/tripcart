@@ -41,6 +41,7 @@
                         >
                             @if ($posts->first()->featured_image)
                                 <img
+                                    loading="lazy"
                                     src="{{ $posts->first()->featured_image }}"
                                     class="rounded-2xl w-full object-cover"
                                     width="632"
@@ -49,6 +50,7 @@
                                 />
                             @else
                                 <img
+                                    loading="lazy"
                                     src="{{ "/images/blocks/blog/blog-l-3.jpg" }}"
                                     alt="blog fallback image"
                                     class="rounded-2xl fallback-img"
@@ -106,6 +108,7 @@
                             >
                                 @if ($post->featured_image)
                                     <img
+                                        loading="lazy"
                                         src="{{ $post->featured_image }}"
                                         class="rounded-2xl w-full h-full object-cover"
                                         alt="{{ $post->title }}"
@@ -114,6 +117,7 @@
                                     />
                                 @else
                                     <img
+                                        loading="lazy"
                                         src="{{ "/images/blocks/blog/blog-" . strval($index) . ".jpg" }}"
                                         alt="blog fallback image"
                                         class="rounded-2xl"
