@@ -44,9 +44,9 @@
                                     loading="lazy"
                                     src="{{ $posts->first()->featured_image }}"
                                     class="rounded-2xl w-full object-cover"
-                                    width="632"
+                                    width="{{$posts->first()->galleries->first()->width}}"
                                     alt="{{ $posts->first()->title }}"
-                                    height="421"
+                                    height="{{$posts->first()->galleries->first()->height}}"
                                 />
                             @else
                                 <img
@@ -112,8 +112,8 @@
                                         src="{{ $post->featured_image }}"
                                         class="rounded-2xl w-full h-full object-cover"
                                         alt="{{ $post->title }}"
-                                        width="202"
-                                        height="133"
+                                        width="{{$post->galleries->first()->width}}"
+                                        height="{{$post->galleries->first()->height}}"
                                     />
                                 @else
                                     <img
