@@ -29,6 +29,7 @@
                     <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
                         @if ($activity->defaultImage)
                             <img
+                                loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                                 alt="{{ $activity->defaultImage->image->alt_text }}"
                                 width="196"
@@ -41,11 +42,12 @@
                     @else
                     
                     <img
-                    src="{{'/images/blocks/activities/activities-4.jpg'}}"
-                    alt="activity fallback image"
-                       width="196"
-                       height="273"
-                    class="absolute top-0 left-0 rounded-[150px]"
+                        loading="lazy"
+                        src="{{'/images/blocks/activities/activities-4.jpg'}}"
+                        alt="activity fallback image"
+                        width="196"
+                        height="273"
+                        class="absolute top-0 left-0 rounded-[150px]"
                 />
                     @endif
                 </figure>
