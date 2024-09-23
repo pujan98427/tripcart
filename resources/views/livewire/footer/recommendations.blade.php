@@ -1,10 +1,22 @@
 <div>
     @if ($recommendations)
-        <div class="flex items-center flex-wrap gap-4 recommendations {{$classes}}">
+        <div
+            class="flex items-center flex-wrap gap-4 recommendations {{ $classes }}"
+        >
             @foreach ($recommendations as $recommendation)
                 <figure class="{{ $imageSize }}">
-                    <a href="{{ $recommendation[2]->value?$recommendation[2]->value:'#' }}" target="_blank" aria-label="{{ $recommendation[1]->value }}">
-                        <img src="{{ $recommendation[0]->value?$recommendation[0]->value->path:null }}" alt="{{ $recommendation[1]->value }}" title="{{ $recommendation[1]->value }}">
+                    <a
+                        href="{{ $recommendation[2]->value ? $recommendation[2]->value : "#" }}"
+                        target="_blank"
+                        aria-label="{{ $recommendation[1]->value }}"
+                    >
+                        <img
+                            src="{{ $recommendation[0]->value ? $recommendation[0]->value->path : null }}"
+                            alt="{{ $recommendation[1]->value }}"
+                            width="188"
+                            height="auto"
+                            title="{{ $recommendation[1]->value }}"
+                        />
                     </a>
                 </figure>
             @endforeach

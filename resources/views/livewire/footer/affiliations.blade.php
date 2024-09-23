@@ -3,8 +3,19 @@
         <div class="flex items-center flex-wrap gap-4 affiliations">
             @foreach ($affiliations as $affiliation)
                 <figure class="{{ $imageSize }}">
-                    <a class="inline-block" href="{{ $affiliation[2]->value?$affiliation[2]->value:'#' }}" target="_blank"  aria-label="{{ $affiliation[1]->value }}">
-                        <img src="{{ $affiliation[0]->value?$affiliation[0]->value->path:null }}" alt="{{ $affiliation[1]->value }}" title="{{ $affiliation[1]->value }}">
+                    <a
+                        class="inline-block"
+                        href="{{ $affiliation[2]->value ? $affiliation[2]->value : "#" }}"
+                        target="_blank"
+                        aria-label="{{ $affiliation[1]->value }}"
+                    >
+                        <img
+                            src="{{ $affiliation[0]->value ? $affiliation[0]->value->path : null }}"
+                            alt="{{ $affiliation[1]->value }}"
+                            width="188"
+                            height="auto"
+                            title="{{ $affiliation[1]->value }}"
+                        />
                     </a>
                 </figure>
             @endforeach
