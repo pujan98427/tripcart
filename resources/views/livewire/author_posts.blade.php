@@ -40,6 +40,7 @@
                     >
                         @if ($author->avatar)
                             <img
+                                loading="lazy"
                                 width="200px"
                                 height="200px"
                                 class="w-[200px] h-[200px] object-cover rounded-full"
@@ -135,6 +136,7 @@
                             >
                                 @if ($post->featured_image)
                                     <img
+                                        loading="lazy"
                                         src="{{ $post->featured_image }}"
                                         class="rounded-t-2xl w-full h-full object-cover"
                                         alt="{{ $post->defaultImage->image->alt_text }}"
@@ -143,6 +145,7 @@
                                     />
                                 @else
                                     <img
+                                        loading="lazy"
                                         src="/images/blocks/destination/destination-0.jpg"
                                         alt="post fallback image"
                                         class="rounded-lg w-full h-full object-cover"

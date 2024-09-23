@@ -48,6 +48,7 @@
                                 >
                                     @if ($post->featured_image)
                                         <img
+                                            loading="lazy"
                                             src="{{ $post->featured_image }}"
                                             width="100%"
                                             class="rounded-t-2xl w-full h-full object-cover"
@@ -57,6 +58,7 @@
                                         />
                                     @else
                                         <img
+                                            loading="lazy"
                                             src="/images/blocks/blog/blog-2.jpg"
                                             alt="blog fallback image"
                                             class="rounded-t-2xl w-full h-full fallback-img"

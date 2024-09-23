@@ -57,6 +57,7 @@
         <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center thumbnail">
             @if ($category->featured_image)
                 <img
+                    loading="lazy"
                     src="{{ $category->featured_image }}"
                     class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
                     width="{{$category->defaultImage->image->width }}" height="{{$category->defaultImage->image->height }}"   srcset="">
