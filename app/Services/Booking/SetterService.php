@@ -32,41 +32,19 @@ class SetterService
             $filteredTripPrice = static::$tripPrice
                 ->filter(fn ($price) => $price->trip_price_category_id === (int) $category['category'])
                 ->first();
-            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+            $discountAmount = 0;
 
-            if (!$filteredDatePrice->has_group_discount) {
-                if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
-                    if ($filteredTripPrice->groupDiscounts->count()) {
-                        foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
-                            if($filteredTripPrice->groupDiscounts->count() === $index + 1 && (int) $category['quantity'] >= $discount->min_person && $discount->max_person !== null){
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
-                            }else{
-                                if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                                } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
-                                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+            // Check for group discounts in filtered date price or trip price
+            $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : $filteredTripPrice->groupDiscounts;
+            $sellingPrice   = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price;
+
+            foreach ($groupDiscounts as $discount) {
+                if ((int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
+                    $discountAmount = (int) $sellingPrice - (int) $discount->price;
+                    break;
                 }
             }
 
-            if ($filteredDatePrice->groupDiscounts->count()) {
-                foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
-                    if($filteredDatePrice->groupDiscounts->count() === $index + 1 && (int) $category['quantity'] >= $discount->min_person && $discount->max_person !== null){
-                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                    }else{
-                        if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                        } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
-                            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                        }
-                    }
-                }
-            }
             static::$bookingAccounting->push([
                 'accountable_id' => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
