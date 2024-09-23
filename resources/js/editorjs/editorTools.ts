@@ -1,6 +1,5 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
 import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
@@ -57,12 +56,6 @@ export const editorTools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
-        config: {
-            services: {
-                facebook: true,
-                youtube: true,
-            },
-        },
     },
     Marker: {
         class: Marker,
