@@ -1258,6 +1258,7 @@
                                                                             class="overflow-hidden rounded-2xl pt-[81%] w-full h-full"
                                                                         >
                                                                             <img
+                                                                                loading="lazy"
                                                                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                 class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                 alt="{{ $image->alt_text }}"

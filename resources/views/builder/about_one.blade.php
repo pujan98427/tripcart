@@ -36,6 +36,7 @@
                     class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden"
                 >
                     <img
+                        loading="lazy"
                         class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover object-center rounded-lg md:rounded-full primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
@@ -45,6 +46,7 @@
                 </div>
             @else
                 <img
+                    loading="lazy"
                     src="/images/blocks/about/about-1.jpg"
                     alt="about fallback image"
                     class="rounded-full primary-fallback-img"
@@ -57,6 +59,7 @@
             >
                 @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
+                        loading="lazy"
                         class="w-full h-full object-cover rounded-full secondary"
                         src="{{ $layout_settings[1]->options->image->value->path }}"
                         alt="{{ $layout_settings[1]->options->image->value->alt_text }}"
@@ -65,6 +68,7 @@
                     />
                 @else
                     <img
+                        loading="lazy"
                         src="/images/blocks/about/about-2.jpg"
                         alt="about fallback image"
                         class="rounded-full secondary-fallback-img"

@@ -66,6 +66,7 @@
             <figure class="md:basis-[561px] thumbnail">
                 @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
+                        loading="lazy"
                         class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
@@ -74,6 +75,7 @@
                     />
                 @else
                     <img
+                        loading="lazy"
                         src="/images/blocks/about/about-3.jpg"
                         alt="about fallback image"
                         class="rounded-3xl fallback-img"

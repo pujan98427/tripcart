@@ -43,7 +43,7 @@
 
                 @case('image')
                     <div class="editorjs-image mb-4">
-                        <img class="max-w-full h-auto" src="{{ $block['data']['file']['url'] }}" alt="{{ $block['data']['caption'] }}">
+                        <img loading="lazy" class="max-w-full h-auto" src="{{ $block['data']['file']['url'] }}" alt="{{ $block['data']['caption'] }}">
                         @if($block['data']['caption'])
                             <p class="text-tc_xs text-gray-600 mt-2">{{ $block['data']['caption'] }}</p>
                         @endif

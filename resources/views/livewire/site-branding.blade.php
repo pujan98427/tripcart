@@ -17,6 +17,7 @@
                 >
                     <img
                         class="mx-auto transition-all duration-300 ease-in-out {{ $sticky_menu ? "max-h-[50px]" : "max-h-none" }}"
+                        loading="lazy"
                         src="{{ $site_logo }}"
                         alt="Trip Cart Logo"
                         width="{{ $site_logo_width }}px;"
