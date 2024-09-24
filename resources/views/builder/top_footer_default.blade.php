@@ -12,11 +12,11 @@
         @if ($footerImage)
             <img
                 loading="lazy"
-                src="{{ $footerImage }}"
+                src="{{ $footerImage->path }}"
                 class="w-full object-cover"
-                alt=""
-                width=""
-                height=""
+                alt="{{ $footerImage->alt_text }}"
+                width="{{ $footerImage->width }}"
+                height="{{ $footerImage->height }}"
             />
         @else
             <img
