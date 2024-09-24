@@ -18,6 +18,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useAccountStore } from "@/store/account.store";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -26,6 +27,7 @@ const accountStore = useAccountStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const router = useRouter();
 const tripSeo = ref(false);
+const seoSnippets = ref(false);
 const toggleTitleContenteditable = ref(false);
 const { emitEvent } = useEventBus();
 const props = defineProps({
@@ -113,10 +115,15 @@ async function savedAsDraft() {
 function toggleSeoModal() {
     tripSeo.value = !tripSeo.value;
 }
-
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
+    tripSeo.value = !tripSeo.value;
+}
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    tripSeo.value = false;
+    seoSnippets.value = false;
 }
 
 const emits = defineEmits(["toggleImageModalGeneral", "updateSelectedImages"]);
@@ -196,7 +203,7 @@ function toggleContentEditable() {
         </div>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink :url="tripUrl"  :darkColor="true"/>
+            <PreviewLink :url="tripUrl" :darkColor="true" />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
@@ -277,7 +284,7 @@ function toggleContentEditable() {
         />
     </transition>
     <PageSeoSetting
-        v-if="tripSeo && props.pageId"
+        v-if="seoSnippets && props.pageId"
         :description="useTrip.generalTrip.description"
         :page-id="props.pageId"
         :agency-id="accountStore.companyProfile.id"
@@ -290,6 +297,19 @@ function toggleContentEditable() {
         @openSeoGallery="toggleImageModalGeneral"
         @selectSeoImage="selectSeoImage"
     />
+    <div
+        class="fixed top-[76px] bottom-0 right-0 left-0 w-auto z-[99998]"
+        v-if="tripSeo"
+    >
+        <div
+            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
+        >
+            <SeoAnalyzer
+                @handleSeoModal="handleSeoModal"
+                @closeSeoAnalyzer="closeSeoAnalyzer"
+            />
+        </div>
+    </div>
 </template>
 <style>
 .tripTitle:empty:before {

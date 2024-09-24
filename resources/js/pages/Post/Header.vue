@@ -20,7 +20,7 @@ import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
 import { Image } from "@/services/gallery/types";
 import PreviewLink from "@/components/PreviewLink.vue";
-import SeoAnalyzer from "./seo-analyzer.vue";
+import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const router = useRouter();
@@ -330,7 +330,6 @@ onUnmounted(() => {
                     </DropdownCard>
                 </transition>
             </span>
-            <SeoAnalyzer />
         </div>
     </div>
     <DeleteModal
