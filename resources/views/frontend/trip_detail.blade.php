@@ -168,7 +168,7 @@
 
                     @if ($map)
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-map :map="$map" />
+                            <livewire:trip-map :map="$map" lazy/>
                         </section>
                     @endif
 

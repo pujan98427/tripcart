@@ -40,6 +40,7 @@
                                     target="_blank"
                                 >
                                     <img
+                                        loading="lazy"
                                         src="{{ $brand[0]->value->path }}"
                                         class=""
                                         alt="{{ $brand[1]->value }}"
@@ -52,6 +53,7 @@
                         @else
                             <figure class="fallback-img">
                                 <img
+                                    loading="lazy"
                                     src="{{ "/images/blocks/clientandpartner/" . strval($index) . ".svg" }}"
                                     alt="associated  fallback image"
                                     width="190"

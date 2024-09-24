@@ -32,8 +32,8 @@
                                 loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                                 alt="{{ $activity->defaultImage->image->alt_text }}"
-                                 width="{{ $activity->options->image->value->width }}"
-                    height="{{ $activity->options->image->value->height }}"
+                                width="{{ $activity->defaultImage->image->width }}"
+                                height="{{ $activity->defaultImage->image->height }}"
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
                                 
                             />

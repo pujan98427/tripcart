@@ -6,9 +6,9 @@
 <div id="userBlockLayout-{{ $componentIndex }}" class=" footer m-[var(--section-spacing)] top-footer-img">
     @if ($showImage)
         @if ($footerImage)
-            <img src="{{ $footerImage }}" class="w-full object-cover" alt="" srcset="">
+            <img loading="lazy" src="{{ $footerImage }}" class="w-full object-cover" alt="" srcset="">
         @else
-            <img src="{{ asset('images/footer/TopFooterOne.png') }}" class="w-full object-cover" alt="" srcset="">
+            <img loading="lazy" src="{{ asset('images/footer/TopFooterOne.png') }}" class="w-full object-cover" alt="" srcset="">
         @endif
     @endif
 </div>

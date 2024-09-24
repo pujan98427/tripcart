@@ -257,6 +257,7 @@
                                                         </label>
                                                     </span>
                                                     <img
+                                                        loading="lazy"
                                                         width="32"
                                                         height="32"
                                                         class="max-h-32"

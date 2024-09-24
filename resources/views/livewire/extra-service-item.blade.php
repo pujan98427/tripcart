@@ -28,6 +28,7 @@
                 @if ($activeItem->image)
                     <figure class="addon-image max-w-[120px]">
                         <img
+                            loading="lazy"
                             class="rounded-2xl object-cover"
                             src="{{ $activeItem->image }}"
                             width="120"

@@ -45,6 +45,7 @@
                                     <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="/">
                                         @if ($siteLogo)
                                             <img
+                                                loading="lazy"
                                                 alt="Logo"
                                                 class="mx-auto "
                                                 src="{{ $siteLogo }}"

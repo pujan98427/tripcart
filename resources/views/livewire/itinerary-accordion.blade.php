@@ -43,6 +43,7 @@
                                             onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img
+                                                loading="lazy"
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
                                                 srcset="
                                                     {{ $image["image"] }} 480w,
