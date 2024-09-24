@@ -76,6 +76,17 @@
 </div>
 <script src="{{ asset("js/fslightbox.js") }}"></script>
 <script>
+    // Preloading the featured image
+    document.addEventListener('DOMContentLoaded', function() {
+        if({{count($galleries) > 0}}){
+            const preloadFeaturedImage = document.createElement("link");
+            preloadFeaturedImage.rel = "preload";
+            preloadFeaturedImage.as = "image";
+            preloadFeaturedImage.href = `{{ $galleries[0]['image'] }}`;
+            document.head.appendChild(preloadFeaturedImage);
+        }
+    });
+
     function openGallery(images, imageDetail = '') {
         let startIndex = 0;
         images = JSON.parse(images);
