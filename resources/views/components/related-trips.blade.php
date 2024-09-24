@@ -25,8 +25,8 @@
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                                 class="rounded-t-2xl w-full h-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
-                                width="400"
-                                height="400"
+                                width="{{ $trip->defaultImage->image->width }}"
+                                height="{{ $trip->defaultImage->image->height }}"
                             />
                         </a>
                     @else

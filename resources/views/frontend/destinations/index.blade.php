@@ -208,6 +208,8 @@
                     <figure
                         class="pt-[38%] group-hover:pt-[100%] relative rounded-lg dest-thumbnail"
                     >
+                        @dd($destination)
+
                         @if ($destination["image"])
                             <img
                                 loading="lazy"
