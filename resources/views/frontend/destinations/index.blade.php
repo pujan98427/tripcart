@@ -214,8 +214,8 @@
                                 class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
                                 src="{{ $destination["image"] }}"
                                 alt="{{ $destination["image_title"] }}"
-                                width="427"
-                                height="512"
+                                width="{{ $destination["image_width"] }}"
+                                height="{{ $destination["image_height"] }}"
                             />
                         @else
                             <img

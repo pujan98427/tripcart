@@ -25,7 +25,9 @@ class DestinationIndexCollection extends ResourceCollection
                 'trips_count' => $destination->trips_count,
                 'image' => $destination->image ? $this->getFullImagePathWithUser($destination->image, $destination->user_id) : null,
                 'image_title' => $destination->image_title,
-                'image_caption' => $destination->image_caption
+                'image_caption' => $destination->image_caption,
+                'image_width' => $destination->image_width?:'427',
+                'image_height' => $destination->image_height?:'512'
             ];
         });
     }

@@ -116,12 +116,11 @@
                                 loading="lazy"
                                 class="rounded-lg w-full object-cover h-full"
                                 srcset="{{ $activity["image"] }} 428w"
-                                sizes="(max-width: 767px) 428px,
-                    427px"
+                                sizes="(max-width: 767px) 428px,427px"
                                 src="{{ $activity["image"] }}"
                                 alt="{{ $activity["image_title"] }}"
-                                width="427"
-                                height="512"
+                                width="{{ $activity["image_width"] }}"
+                                height="{{ $activity["image_height"] }}"
                             />
                         @else
                             <img
