@@ -131,7 +131,7 @@ onBeforeMount(async () => {
                                     default-block="unorderedList"
                                     class=""
                                     :autofocus="true"
-                                    :pasteWithoutFormatting="true"
+                                    :paste-without-formatting="true"
                                     @save-note="updateValue"
                                 />
                             </div>
