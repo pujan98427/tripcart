@@ -43,8 +43,8 @@
                                         src="{{ $brand[0]->value->path }}"
                                         class=""
                                         alt="{{ $brand[1]->value }}"
-                                        width="{{ $brand[0]->value->width }}"
-                                        height="{{ {{ $brand[0]->value->height }} }}"
+                                        width="{{ property_exists($brand[0]->value,'width')? $brand[0]->value->width : '190' }}"
+                                        height="{{ property_exists($brand[0]->value,'height')? $brand[0]->value->height : 'auto' }}"
                                         srcset=""
                                     />
                                 </a>
