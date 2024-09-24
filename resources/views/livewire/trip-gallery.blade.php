@@ -17,6 +17,8 @@
                         sizes="(max-width: 600px) 480px,
                             800px"
                         src="{{ $gallery["image"] }}"
+                        width="{{ $gallery["image_width"] }}"
+                        height="{{ $gallery["image_height"] }}"
                         alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
                         title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
                     />
