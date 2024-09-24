@@ -43,8 +43,8 @@
                                         src="{{ $brand[0]->value->path }}"
                                         class=""
                                         alt="{{ $brand[1]->value }}"
-                                        width="190"
-                                        height="auto"
+                                        width="{{ $brand[0]->value->width }}"
+                                        height="{{ {{ $brand[0]->value->height }} }}"
                                         srcset=""
                                     />
                                 </a>

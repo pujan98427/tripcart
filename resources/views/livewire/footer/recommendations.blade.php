@@ -14,8 +14,8 @@
                             loading="lazy"
                             src="{{ $recommendation[0]->value ? $recommendation[0]->value->path : null }}"
                             alt="{{ $recommendation[1]->value }}"
-                            width="188"
-                            height="auto"
+                            width="{{ $recommendation[0]->value->width }}"
+                            height="{{ $recommendation[0]->value->height }}"
                             title="{{ $recommendation[1]->value }}"
                         />
                     </a>

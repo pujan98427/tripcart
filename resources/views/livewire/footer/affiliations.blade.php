@@ -13,8 +13,8 @@
                             loading="lazy"
                             src="{{ $affiliation[0]->value ? $affiliation[0]->value->path : null }}"
                             alt="{{ $affiliation[1]->value }}"
-                            width="188"
-                            height="auto"
+                            width="{{ $affiliation[0]->value->width }}"
+                            height="{{ $affiliation[0]->value->height }}"
                             title="{{ $affiliation[1]->value }}"
                         />
                     </a>
