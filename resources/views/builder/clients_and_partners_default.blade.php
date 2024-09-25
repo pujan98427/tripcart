@@ -57,7 +57,7 @@
                                     src="{{ "/images/blocks/clientandpartner/" . strval($index) . ".svg" }}"
                                     alt="associated  fallback image"
                                     width="190"
-                                    height="auto"
+                                    height="35"
                                     class="rounded-lg"
                                 />
                             </figure>
