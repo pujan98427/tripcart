@@ -175,7 +175,7 @@ const toggleImageModal = (args = null): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    editorImage.showImage(image.path, image.caption);
+    editorImage.showImage(image);
 }
 
 const addForm = (args = null) => {
