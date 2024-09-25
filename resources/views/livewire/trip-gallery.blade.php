@@ -78,13 +78,13 @@
 <script>
     // Preloading the featured image
     document.addEventListener('DOMContentLoaded', function() {
-        if({{count($galleries) > 0}}){
+        @if(count($galleries) > 0)
             const preloadFeaturedImage = document.createElement("link");
             preloadFeaturedImage.rel = "preload";
             preloadFeaturedImage.as = "image";
             preloadFeaturedImage.href = `{{ $galleries[0]['image'] }}`;
             document.head.appendChild(preloadFeaturedImage);
-        }
+        @endif
     });
 
     function openGallery(images, imageDetail = '') {
