@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from "vue";
+import { ref, onMounted, onUnmounted, watch, computed } from "vue";
 import Accordion from "@/components/Accordion.vue";
 import Button from "@/components/Button.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
@@ -501,6 +501,17 @@ const checkFocusKeyword = async (): void => {
         }
     }
 };
+
+const basicSeoErrorCount = computed(() => {
+    return basicSEO.value.filter((el) => el.status === "fail").length;
+});
+const additionalSeoErrorCount = computed(() => {
+    return additionalSEO.value.filter((el) => el.status === "fail").length;
+});
+const titleReadabilitySeoErrorCount = computed(() => {
+    return titleReadabilitySEO.value.filter((el) => el.status === "fail")
+        .length;
+});
 </script>
 <template>
     <transition
@@ -568,7 +579,7 @@ const checkFocusKeyword = async (): void => {
                                 Basic SEO
 
                                 <span
-                                    v-if="seoTest"
+                                    v-if="!basicSeoErrorCount"
                                     class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
@@ -577,7 +588,12 @@ const checkFocusKeyword = async (): void => {
                                     v-else
                                     class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
                                 >
-                                    Errors
+                                    {{ basicSeoErrorCount }}
+                                    {{
+                                        basicSeoErrorCount == 1
+                                            ? "Error"
+                                            : "Errors"
+                                    }}
                                 </span>
                             </strong>
                         </template>
@@ -614,7 +630,7 @@ const checkFocusKeyword = async (): void => {
                                 Additional
 
                                 <span
-                                    v-if="seoTest"
+                                    v-if="!additionalSeoErrorCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
@@ -623,7 +639,12 @@ const checkFocusKeyword = async (): void => {
                                     v-else
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
                                 >
-                                    Errors
+                                    {{ additionalSeoErrorCount }}
+                                    {{
+                                        additionalSeoErrorCount == 1
+                                            ? "Error"
+                                            : "Errors"
+                                    }}
                                 </span>
                             </strong>
                         </template>
@@ -657,7 +678,7 @@ const checkFocusKeyword = async (): void => {
                             <strong class="font-medium text-sm">
                                 Title Readability
                                 <span
-                                    v-if="seoTest"
+                                    v-if="!titleReadabilitySeoErrorCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
@@ -666,7 +687,12 @@ const checkFocusKeyword = async (): void => {
                                     v-else
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
                                 >
-                                    Errors
+                                    {{ titleReadabilitySeoErrorCount }}
+                                    {{
+                                        titleReadabilitySeoErrorCount == 1
+                                            ? "Error"
+                                            : "Errors"
+                                    }}
                                 </span>
                             </strong>
                         </template>
