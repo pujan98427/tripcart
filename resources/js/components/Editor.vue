@@ -100,19 +100,30 @@ const getTrimmedText = (text) => {
 function autoSave(): void {
     if (!editorInstance.value) return;
     editorInstance.value.save().then((savedData) => {
-        savedData.blocks.forEach((block) => {
-            if (typeof block.data === "string") {
-                block.data = JSON.parse(block.data);
-            }
-            if (block.type === "list") {
-                block.data.items.forEach((item, index) => {
-                    block.data.items[index] = getTrimmedText(item);
-                });
-            }
-            if (block.data !== undefined) {
-                block.data.text = getTrimmedText(block.data.text);
-            }
-        });
+        savedData.blocks = savedData.blocks
+            .map((block) => {
+                if (typeof block.data === "string") {
+                    block.data = JSON.parse(block.data);
+                }
+                if (block.type === "list") {
+                    block.data.items.forEach((item, index) => {
+                        block.data.items[index] = getTrimmedText(item);
+                    });
+                }
+                if (block.data !== undefined) {
+                    block.data.text = getTrimmedText(block.data.text);
+                }
+                return block;
+            })
+            .filter(function(block) {
+                if (block.type === "customForm" && block.data.customFormId === "") {
+                    return false;
+                }
+                if (block.type === "image" && block.data === undefined) {
+                    return false;
+                }
+                return true;
+            });
         notes.value = savedData;
         emit("saveNote", notes.value);
     });
