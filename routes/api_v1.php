@@ -33,6 +33,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -428,4 +429,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{slug}', 'destroy')->name('destroy');
             Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
         });
+
+    /**
+     * Review APIs
+     */
+    Route::prefix('reviews')->group(function () {
+        Route::get('/', [ReviewController::class, 'index']);
+        Route::post('/', [ReviewController::class, 'store']);
+    });
+    Route::get('tripadvisor-reviews', [ReviewController::class, 'fetchTripadvisorReviewst']);
+    Route::get('trust-pilot-reviews', [ReviewController::class, 'fetchTrustPilotReviews']);
+    Route::get('google-reviews', [ReviewController::class, 'fetchGoogleReviews']);
 });

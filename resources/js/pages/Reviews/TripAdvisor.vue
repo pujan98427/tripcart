@@ -1,16 +1,11 @@
 <script lang="ts" setup>
-import { storeToRefs } from "pinia";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
 import { onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
-import Modal from "@/components/Modal.vue";
 import Input from "@/components/Input.vue";
-import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
-import EyeSvg from "@/svgs/EyeSvg.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import TrustPilot from "./TrustPilot.vue";
 import ValidationError from "@/components/ValidationError.vue";
@@ -23,6 +18,7 @@ const loading = ref(true);
 
 onMounted(() => {
     loading.value = false;
+    
 });
 const currentIntegration = ref({
     label: "Tripadvisor",
@@ -33,6 +29,18 @@ const navigation = ref([
     { label: "Google Reviews", key: "google" },
     { label: "Trust Pilot", key: "trustpilot" },
 ]);
+
+const fetchReviews = async () => {
+    try {
+        loading.value = true;
+        // const response = await axios.get("/api/reviews");
+        // reviews.value = response.data;
+        loading.value = false;
+    } catch (error) {
+        toast.error("Failed to fetch reviews");
+        loading.value = false;
+    }
+};
 </script>
 
 <template>
