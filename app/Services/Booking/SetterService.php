@@ -36,7 +36,7 @@ class SetterService
 
             // Check for group discounts in filtered date price or trip price
             $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : $filteredTripPrice->groupDiscounts;
-            $sellingPrice   = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price;
+            $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
 
             foreach ($groupDiscounts as $discount) {
                 if ((int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
