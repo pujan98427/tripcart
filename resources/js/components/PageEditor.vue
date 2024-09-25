@@ -80,12 +80,6 @@ const tools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
-        config: {
-            services: {
-                facebook: true,
-                youtube: true,
-            },
-        },
     },
 
     image: {

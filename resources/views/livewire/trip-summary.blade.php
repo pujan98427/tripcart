@@ -73,7 +73,7 @@
                                     <input type="hidden" name="category[{{ $loop->index }}][categoryDiscountAmount]"
                                         form="checkout-form" value="{{ $price['discount_amount'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][price]"
-                                        form="checkout-form" value="{{ $price['crossed_price'] }}" />
+                                        form="checkout-form" value="{{ $price['initial_selling_price'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][quantity]"
                                         form="checkout-form" value="{{ $travellerDetail[$price['category']] }}" />
                                 @endif
@@ -146,7 +146,7 @@
                         <span class="text-tc_sm">
                             {{ $bookingFee->booking_fee_label }}
                         </span>
-                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip !== null)
+                        @if ($bookingFee->booking_fee_tooltip)
                             <div class="group relative">
                                 <x-svgs.TooltipSvg />
                                 <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>

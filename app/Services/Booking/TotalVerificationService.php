@@ -3,8 +3,6 @@
 namespace App\Services\Booking;
 
 use App\Models\ExtraServiceItem;
-use App\Models\TripDatePrice;
-use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use Illuminate\Support\Collection;
@@ -58,81 +56,73 @@ class TotalVerificationService
         $this->total += $item->price * (int) $tripRoom['quantity'];
     }
 
+//    private function tripPriceVerificationService(array $travelers): void
+//    {
+//        $filteredDatePrice = $this->datePrice
+//            ->filter(fn ($price) => $price->trip_price_category_id === $travelers['accountable_id'])
+//            ->first();
+//
+//        $filteredTripPrice = $this->tripPrice
+//            ->filter(fn ($price) => $price->trip_price_category_id === $travelers['accountable_id'])
+//            ->first();
+//
+//        if (!$filteredDatePrice->has_group_discount) {
+//            if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
+//                if ($filteredTripPrice->groupDiscounts->count()) {
+//                    foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
+//
+//                        if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+//                            $this->total += (int) $discount->price * $travelers['quantity'];
+//                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+//                            $this->discount += $discountAmount * $travelers['quantity'];
+//                            break;
+//                        }
+//                    }
+//                    return;
+//                }
+//            } else {
+//                $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+//                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+//                $this->discount += $discountAmount * $travelers['quantity'];
+//                return;
+//            }
+//        }
+//
+//        if ($filteredDatePrice->groupDiscounts->count()) {
+//            foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
+//                if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+//                    $this->total += (int) $discount->price * $travelers['quantity'];
+//                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+//                    $this->discount += $discountAmount * $travelers['quantity'];
+//                    break;
+//                }
+//            }
+//            return;
+//        }
+//        $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+//        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+//        $this->discount += $discountAmount * $travelers['quantity'];
+//    }
+
     private function tripPriceVerificationService(array $travelers): void
     {
         $filteredDatePrice = $this->datePrice
-            ->filter(fn ($price) => $price->trip_price_category_id === $travelers['accountable_id'])
-            ->first();
+            ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
 
         $filteredTripPrice = $this->tripPrice
-            ->filter(fn ($price) => $price->trip_price_category_id === $travelers['accountable_id'])
-            ->first();
+            ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
 
-        if (!$filteredDatePrice->has_group_discount) {
-            if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
-                if ($filteredTripPrice->groupDiscounts->count()) {
-                    foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
-                        //check if last interation or not
-//                        if($filteredTripPrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
-//                            $this->total += (int) $filteredTripPrice->crossed_price * $travelers['quantity'];
-//                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
-//                            $this->discount += $discountAmount * $travelers['quantity'];
-//                        }else{
-//                            if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
-//                                $this->total += (int) $discount->price * $travelers['quantity'];
-//                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-//                                $this->discount += $discountAmount * $travelers['quantity'];
-//                            } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
-//                                $this->total += (int) $discount->price * $travelers['quantity'];
-//                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-//                                $this->discount += $discountAmount * $travelers['quantity'];
-//                            }
-//                        }
-                        if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
-                            $this->total += (int) $discount->price * $travelers['quantity'];
-                            $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                            $this->discount += $discountAmount * $travelers['quantity'];
-                            break;
-                        }
-                    }
-                    return;
-                }
-            } else {
-                $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
-                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
-                $this->discount += $discountAmount * $travelers['quantity'];
+        $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : $filteredTripPrice->groupDiscounts;
+        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
+
+        foreach ($groupDiscounts as $discount) {
+            if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+                $this->total += (int) $discount->price * $travelers['quantity'];
+                $this->discount += ($sellingPrice - (int) $discount->price) * $travelers['quantity'];
                 return;
             }
         }
 
-        if ($filteredDatePrice->groupDiscounts->count()) {
-            foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
-//                if($filteredDatePrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
-//                    $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
-//                    $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-//                    $this->discount += $discountAmount * $travelers['quantity'];
-//                }else{
-//                    if ($travelers['quantity'] >= $discount->min_person && $discount->max_person === null) {
-//                        $this->total += (int) $discount->price * $travelers['quantity'];
-//                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-//                        $this->discount += $discountAmount  * $travelers['quantity'];
-//                    } else if ($travelers['quantity'] >= $discount->min_person && $travelers['quantity'] <= $discount->max_person) {
-//                        $this->total += (int) $discount->price * $travelers['quantity'];
-//                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-//                        $this->discount += $discountAmount * $travelers['quantity'];
-//                    }
-//                }
-                if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
-                    $this->total += (int) $discount->price * $travelers['quantity'];
-                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                    $this->discount += $discountAmount * $travelers['quantity'];
-                    break;
-                }
-            }
-            return;
-        }
-        $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
-        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
-        $this->discount += $discountAmount * $travelers['quantity'];
+        $this->total += $sellingPrice * $travelers['quantity'];
     }
 }

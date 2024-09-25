@@ -206,7 +206,6 @@ class CheckoutController extends Controller
 
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
-
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
         BookingService::setTraveller($request->person);

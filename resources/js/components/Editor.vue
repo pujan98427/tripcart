@@ -56,7 +56,7 @@ onMounted(() => {
 
                 // Add paste event listener
                 if (props.pasteWithoutFormatting) {
-                    editorInstance.value.value.blocks.getBlockByIndex(0).holder.addEventListener('paste', (event) => {
+                    editorInstance.value.blocks.getBlockByIndex(0).holder.addEventListener('paste', (event) => {
                         event.preventDefault();
                         const text = event.clipboardData.getData('text');
                         document.execCommand('insertText', false, text);
