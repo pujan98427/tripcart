@@ -7,30 +7,45 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 const expandFaq = ref(false);
 const seoTest = ref(true);
-const emits = defineEmits([
-    "handleSeoModal",
-    "closeSeoAnalyzer",
-]);
+const emits = defineEmits(["handleSeoModal", "closeSeoAnalyzer"]);
 const handleSeoModal = () => {
     return emits("handleSeoModal");
-};const closeSeoAnalyzer = () => {
+};
+const closeSeoAnalyzer = () => {
     return emits("closeSeoAnalyzer");
+};
+
+const keywords = ref([]);
+const selectedKeywords = ref([]);
+const typedKeyword = ref("");
+
+const onSearch = (search) => {
+    typedKeyword.value = search;
+};
+
+const addKeyword = () => {
+    if (typedKeyword.value && !keywords.value.includes(typedKeyword.value)) {
+        keywords.value.push(typedKeyword.value);
+        selectedKeywords.value.push(typedKeyword.value);
+    }
+    typedKeyword.value = "";
 };
 </script>
 <template>
     <div class="">
-     
         <div class="flex items-center justify-between bg-base-10 p-4">
             <strong class="font-medium text-sm">Seo Analytics</strong>
             <span
                 class="w-4 h-4 inline-flex cursor-pointer text-alert-red hover:opacity-70"
-            @click="closeSeoAnalyzer"
-                >
+                @click="closeSeoAnalyzer"
+            >
                 <CrossSvg />
             </span>
         </div>
         <div class="px-4 pt-4">
-            <Button @click="handleSeoModal" class="px-6 py-2 !text-sm"> Edit Snippet</Button>
+            <Button @click="handleSeoModal" class="px-6 py-2 !text-sm">
+                Edit Snippet</Button
+            >
         </div>
         <div class="border-b border-base-20 my-4"></div>
         <div class="px-4">
@@ -44,14 +59,18 @@ const handleSeoModal = () => {
                     </span>
                 </label>
                 <v-select
+                    v-model="selectedKeywords"
+                    :options="keywords"
                     clearable
                     class="w-full mt-2 text-sm"
                     placeholder="Focus Keyword"
-                    selectOnTab
+                    select-on-tab
                     multiple
+                    @search="onSearch"
+                    @keyup.enter="addKeyword"
                 >
                     <template v-slot:no-options>
-                        <span></span>
+                        <span>No options available</span>
                     </template>
                 </v-select>
             </fieldset>
@@ -60,18 +79,20 @@ const handleSeoModal = () => {
         <div class="px-4">
             <Accordion class="relative" :is-active="expandFaq">
                 <template #AccodionTitle>
-                    <strong class="font-medium text-sm">Basic SEO
+                    <strong class="font-medium text-sm"
+                        >Basic SEO
 
                         <span
-                        v-if="seoTest"
-                        class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
-                        >All Good</span
-                    > <span
-                        v-else
-                        class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
-                        >Errors</span>
+                            v-if="seoTest"
+                            class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                            >All Good</span
+                        >
+                        <span
+                            v-else
+                            class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                            >Errors</span
+                        >
                     </strong>
-                   
                 </template>
 
                 <div class="">
@@ -140,16 +161,19 @@ const handleSeoModal = () => {
         <div class="px-4">
             <Accordion class="relative" :is-active="expandFaq">
                 <template #AccodionTitle>
-                    <strong class="font-medium text-sm">Additional
-                        
+                    <strong class="font-medium text-sm"
+                        >Additional
+
                         <span
-                        v-if="seoTest"
-                        class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
-                        >All Good</span
-                    > <span
-                        v-else
-                        class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
-                        >Errors</span>
+                            v-if="seoTest"
+                            class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                            >All Good</span
+                        >
+                        <span
+                            v-else
+                            class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                            >Errors</span
+                        >
                     </strong>
                 </template>
 
@@ -245,16 +269,18 @@ const handleSeoModal = () => {
         <div class="px-4">
             <Accordion class="relative" :is-active="expandFaq">
                 <template #AccodionTitle>
-                    <strong class="font-medium text-sm"
-                        > Title Readability 
+                    <strong class="font-medium text-sm">
+                        Title Readability
                         <span
-                        v-if="seoTest"
-                        class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
-                        >All Good</span
-                    > <span
-                        v-else
-                        class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
-                        >Errors</span></strong
+                            v-if="seoTest"
+                            class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                            >All Good</span
+                        >
+                        <span
+                            v-else
+                            class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                            >Errors</span
+                        ></strong
                     >
                 </template>
 
@@ -312,15 +338,17 @@ const handleSeoModal = () => {
             <Accordion class="relative" :is-active="expandFaq">
                 <template #AccodionTitle>
                     <strong class="font-medium text-sm"
-                        >Content Readability 
+                        >Content Readability
                         <span
-                        v-if="seoTest"
-                        class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
-                        >All Good</span
-                    > <span
-                        v-else
-                        class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
-                        >Errors</span></strong
+                            v-if="seoTest"
+                            class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                            >All Good</span
+                        >
+                        <span
+                            v-else
+                            class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                            >Errors</span
+                        ></strong
                     >
                 </template>
 
@@ -359,7 +387,6 @@ const handleSeoModal = () => {
                 </div>
             </Accordion>
         </div>
-
     </div>
 </template>
 <style scoped>
