@@ -475,7 +475,8 @@
 <script src="{{ asset("noUiSlider/dist/nouislider.js") }}"></script>
 <script>
     // Preloading the banner image
-    @if($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
+    const blockHasImage = {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"}};
+    if(blockHasImage){
         document.addEventListener('DOMContentLoaded', function() {
             const preloadFeaturedImage = document.createElement("link");
             preloadFeaturedImage.rel = "preload";
@@ -483,7 +484,7 @@
             preloadFeaturedImage.href = `{{ $layout_settings[0]->options->image->value->path ?? asset('images/static/hero_bg.jpg') }}`;
             document.head.appendChild(preloadFeaturedImage);
         });
-    @endif
+    }
     let filterDestination = null;
     let filterActivity = null;
     let minPrice = null;
