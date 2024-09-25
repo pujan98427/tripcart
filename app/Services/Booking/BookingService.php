@@ -3,7 +3,6 @@
 
 namespace App\Services\Booking;
 
-use App\Enums\PaymentGatewayType;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
@@ -59,7 +58,6 @@ class BookingService extends SetterService
             'subtotal'           => (int)$total + (int)$discount,
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
-            'booking_fee'        => (int)$booking_fee,
             'booking_fee'        => (int)$booking_fee,
             'paid_amount'        => $depositAmount,
             'deposit_amount'     => $depositAmount,
