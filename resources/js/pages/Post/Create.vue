@@ -593,9 +593,12 @@ function PostTitle(text) {
                 </section>
                 <SeoAnalyzer
                     :mode="postSeo"
-                    :url="postUrl"
+                    :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
+                    page-type="post"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
                     :title="formData.title"
-                    :content="formData?.description"
+                    :content="formData?.description"                    
                     @handleSeoModal="handleSeoModal"
                     @closeSeoAnalyzer="closeSeoAnalyzer"
                 />
