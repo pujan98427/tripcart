@@ -236,6 +236,23 @@ watch(
     { deep: true },
 );
 
+const basicSeoErrorCount = computed(() => {
+    return basicSEO.value.filter((el) => el.status === "fail").length;
+});
+const pageContent = computed(() => {
+    if (typeof props.content == "string") {
+        return JSON.parse(props.content);
+    }
+    return props.content;
+});
+const additionalSeoErrorCount = computed(() => {
+    return additionalSEO.value.filter((el) => el.status === "fail").length;
+});
+const titleReadabilitySeoErrorCount = computed(() => {
+    return titleReadabilitySEO.value.filter((el) => el.status === "fail")
+        .length;
+});
+
 const checkFocusKeyword = async (): void => {
     if (selectedKeywords.value.length === 0) {
         basicSEO.value.forEach((el) => {
@@ -316,7 +333,7 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordAtBeginningOfContentIndex !== -1) {
         let isKeywordAtBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            const contentText = props.content?.blocks
+            const contentText = pageContent.value?.blocks
                 ?.map((el) => el.data.text)
                 .join(" ");
             const tenPercentLength = Math.floor(contentText?.length * 0.1); // 10% of the content length
@@ -345,7 +362,7 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordInContentIndex !== -1) {
         let isKeywordInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            const contentText = props.content?.blocks
+            const contentText = pageContent.value?.blocks
                 ?.map((el) => el.data.text)
                 .join(" ");
             if (contentText?.includes(keyword)) {
@@ -364,7 +381,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "content-word-count",
     );
     if (contentWordCountIndex !== -1) {
-        const contentText = props.content?.blocks
+        const contentText = pageContent.value?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
         const wordCount = contentText?.split(/\s+/)?.length;
@@ -386,7 +403,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-in-subheadings",
     );
     if (focusKeywordInSubheadingsIndex !== -1) {
-        const headers = props.content?.blocks?.filter((el) => {
+        const headers = pageContent.value?.blocks?.filter((el) => {
             return (
                 el.type === "header" && el.data.level >= 2 && el.data.level <= 4
             );
@@ -404,7 +421,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-in-image-alt",
     );
     if (focusKeywordInImageAltIndex !== -1) {
-        const images = props.content?.blocks?.filter((el) => {
+        const images = pageContent.value?.blocks?.filter((el) => {
             return el.type === "image";
         });
         if (images) {
@@ -419,7 +436,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "keyword-density",
     );
     if (keywordDensityIndex !== -1) {
-        const contentText = props.content?.blocks
+        const contentText = pageContent.value?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
         // appearance of the focus keyword
@@ -494,7 +511,8 @@ const checkFocusKeyword = async (): void => {
     );
     if (linkOutToExternalResourcesIndex !== -1) {
         const contentText =
-            props.content?.blocks?.map((el) => el.data.text).join(" ") || "";
+            pageContent.value?.blocks?.map((el) => el.data.text).join(" ") ||
+            "";
 
         // Use a regular expression to find all href attributes
         const hrefs = [...contentText.matchAll(/href="(.*?)"/g)].map(
@@ -528,7 +546,8 @@ const checkFocusKeyword = async (): void => {
     );
     if (internalLinksInContentIndex !== -1) {
         const contentText =
-            props.content?.blocks?.map((el) => el.data.text).join(" ") || "";
+            pageContent.value?.blocks?.map((el) => el.data.text).join(" ") ||
+            "";
 
         // Use a regular expression to find all href attributes
         const hrefs = [...contentText.matchAll(/href="(.*?)"/g)].map(
@@ -555,7 +574,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "set-focus-keyword",
     );
     if (setFocusKeywordIndex !== -1) {
-        const contentText = props.content?.blocks
+        const contentText = pageContent.value?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
         let isInContent = false;
@@ -614,17 +633,6 @@ const checkFocusKeyword = async (): void => {
         }
     }
 };
-
-const basicSeoErrorCount = computed(() => {
-    return basicSEO.value.filter((el) => el.status === "fail").length;
-});
-const additionalSeoErrorCount = computed(() => {
-    return additionalSEO.value.filter((el) => el.status === "fail").length;
-});
-const titleReadabilitySeoErrorCount = computed(() => {
-    return titleReadabilitySEO.value.filter((el) => el.status === "fail")
-        .length;
-});
 </script>
 <template>
     <transition
