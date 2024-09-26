@@ -39,7 +39,7 @@
         >
             @foreach ($trips as $trip)
                 <div
-                    class=" rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+                    class="rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                     <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                         <div class="relative overflow-hidden">
@@ -49,17 +49,22 @@
                                     aria-label="link"
                                 >
                                     <img
-                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                        loading="lazy"
+                                        src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
                                         class="rounded-t-2xl aspect-[4/3] object-cover"
-                                        alt=""
-                                        srcset=""
+                                        alt="{{ $trip->defaultImage->image->alt_text }}"
+                                        width="{{ $trip->defaultImage->image->width }}"
+                                        height="{{ $trip->defaultImage->image->height }}"
                                     />
                                 </a>
                             @else
                                 <img
+                                    loading="lazy"
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-2xl"
+                                    width="389"
+                                    height="292"
+                                    class="rounded-t-2xl aspect-[4/3] object-cover"
                                 />
                             @endif
                             <div
@@ -212,7 +217,9 @@
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
                             @if ($trip->defaultPrice !== null)
-                                <span class="inline-flex items-start gap-2 flex-wrap max-w-[210px]">
+                                <span
+                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
+                                >
                                     @if ($trip->defaultPrice->crossed_price !== null)
                                         <del
                                             class="text-tc_sm text-alert-red crossed-price"
