@@ -7,6 +7,7 @@ namespace App\Http\Controllers\PageSocialSeoSetting;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PageSocialSeoSetting\PageSocialSeoSettingRequest;
 use App\Http\Resources\PageSocialSettingResource\PageSocialSeoSettingResource;
+use App\Models\BlogPage;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
 use App\Response\ApiResponse;
@@ -36,6 +37,9 @@ class PageSocialSeoSettingController extends Controller
                 switch (strtolower(trim($pageType))) {
                     case 'post':
                         Post::where('id',$pageId)->update(['focus_keywords' => $request->keywords]);
+                        break;                    
+                    case 'page':
+                        BlogPage::where('id',$pageId)->update(['focus_keywords' => $request->keywords]);
                         break;                    
                     default:
                         # code...

@@ -520,29 +520,18 @@ function PageTitle(text) {
                         </p>
                     </div>
                 </section>
-                <transition
-                    enter-active-class="transition ease-out duration-300"
-                    enter-from-class="transform opacity-0 scale-95"
-                    enter-to-class="transform opacity-100 scale-300"
-                    leave-active-class="transition ease-in duration-75"
-                    leave-from-class="transform opacity-100 scale-300"
-                    leave-to-class="transform opacity-0 scale-95"
-                >
-                    <section
-                        class="fixed top-[76px] bottom-0 right-0
-                         left-0   w-auto z-[99998]"
-                        v-if="pageSeo"
-                    >
-                        <div
-                            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
-                        >
-                            <SeoAnalyzer
-                                @handleSeoModal="handleSeoModal"
-                                @closeSeoAnalyzer="closeSeoAnalyzer"
-                            />
-                        </div>
-                    </section>
-                </transition>
+                <SeoAnalyzer
+                    :mode="pageSeo"
+                    :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
+                    page-type="page"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                    :title="formData.title"
+                    :content="formData?.description"                    
+                    :focus-keywords="formData?.focus_keywords??[]" 
+                    @handleSeoModal="handleSeoModal"
+                    @closeSeoAnalyzer="closeSeoAnalyzer"
+                />
             </main>
             <PageSeoSetting
                         v-if="seoSnippets"
