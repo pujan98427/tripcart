@@ -33,7 +33,7 @@ class UniqueSlug implements Rule
         foreach ($this->tables as $table) {
             $query = DB::table($table)
                 ->where('slug', $value)
-                ->where('agency_id', agency("id"));
+                ->where('agency_id', userAgency("id"));
 
             if ($this->id && $table == $this->table) {
                 $query->where($this->idColumn, '!=', $this->id);
