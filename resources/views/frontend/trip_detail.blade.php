@@ -109,7 +109,7 @@
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
-                            'reviews' => false,
+                            'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]"
                         />
                     </div>
@@ -172,8 +172,12 @@
                         </section>
                     @endif
 
-                    <section id="review" class="lg:mb-16 mb-8 scroll-mt-16">
-                        <livewire:trip-review />
+                    <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
+                        <livewire:trip-review
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews"
+                        />
                     </section>
 
                     @if ($faqs && count($faqs))
