@@ -65,7 +65,6 @@ class BookingService extends SetterService
             'ends_at'            => $endDate,
             'is_payment_settled' => 0
         ]);
-
         static::bookkeeping($booking);
         static::travellers($booking);
 

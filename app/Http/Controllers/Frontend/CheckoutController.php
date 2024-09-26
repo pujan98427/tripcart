@@ -4,12 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
-use App\Models\Agency;
-use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
-use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\BookingService;
@@ -17,11 +14,10 @@ use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
-use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
@@ -226,7 +222,6 @@ class CheckoutController extends Controller
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;
         }
-
         /**
          * Verification
          */

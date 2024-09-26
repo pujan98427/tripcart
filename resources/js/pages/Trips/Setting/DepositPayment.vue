@@ -145,7 +145,7 @@ interface validationErrorsType {
                         </div>
                     </div>
 
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
                         <div
                             class="basis-[250px] inline-flex items-center gap-1.5"
                         >
@@ -176,7 +176,7 @@ interface validationErrorsType {
                         </div>
                     </div>
 
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
                         <div
                             class="basis-[250px] inline-flex items-center gap-1.5"
                         >
