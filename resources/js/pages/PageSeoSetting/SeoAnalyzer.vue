@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, computed } from "vue";
+import { ref, toRefs, onMounted, onUnmounted, watch, computed } from "vue";
 import Accordion from "@/components/Accordion.vue";
 import Button from "@/components/Button.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
@@ -210,9 +210,23 @@ const fetchSeoSetting = async (): void => {
         console.log("Seo Analyzer Error:", error.response.data.message);
     }
 };
-watch(selectedKeywords.value, () => {
-    checkFocusKeyword();
-});
+watch(
+    selectedKeywords,
+    () => {
+        checkFocusKeyword();
+    },
+    { deep: true },
+);
+
+const { content } = toRefs(props);
+watch(
+    content,
+    () => {
+        checkFocusKeyword();
+    },
+    { deep: true },
+);
+
 const checkFocusKeyword = async (): void => {
     if (selectedKeywords.value.length === 0) {
         basicSEO.value.forEach((el) => {
@@ -230,23 +244,36 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-to-seo-title",
     );
     if (focusKeywordToSeoTitleIndex !== -1) {
+        let isKeywordInTitle = false;
         selectedKeywords?.value?.forEach((keyword) => {
             if (seoData.value.title.includes(keyword)) {
-                basicSEO.value[focusKeywordToSeoTitleIndex].status = "correct";
+                isKeywordInTitle = true;
             }
         });
+        if (isKeywordInTitle) {
+            basicSEO.value[focusKeywordToSeoTitleIndex].status = "correct";
+        } else {
+            basicSEO.value[focusKeywordToSeoTitleIndex].status = "fail";
+        }
     }
     // Find the index of the focus keyword to SEO title in basicSEO
     const focusKeywordToSeoMetaDescriptionIndex = basicSEO.value.findIndex(
         (el) => el.slug === "focus-keyword-to-seo-meta-description",
     );
     if (focusKeywordToSeoMetaDescriptionIndex !== -1) {
+        let isKeywordInDescription = false;
         selectedKeywords?.value?.forEach((keyword) => {
             if (seoData.value.description.includes(keyword)) {
-                basicSEO.value[focusKeywordToSeoMetaDescriptionIndex].status =
-                    "correct";
+                isKeywordInDescription = true;
             }
         });
+        if (isKeywordInDescription) {
+            basicSEO.value[focusKeywordToSeoMetaDescriptionIndex].status =
+                "correct";
+        } else {
+            basicSEO.value[focusKeywordToSeoMetaDescriptionIndex].status =
+                "fail";
+        }
     }
 
     // Find the index of the focus keyword in URL in basicSEO
@@ -254,6 +281,7 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-in-url",
     );
     if (focusKeywordInUrlIndex !== -1) {
+        let isKeywordInUrl = false;
         selectedKeywords?.value?.forEach((keyword) => {
             let partialSlug = keyword
                 .trim()
@@ -262,9 +290,14 @@ const checkFocusKeyword = async (): void => {
                 .replace(/[^a-z0-9-]/g, "")
                 .replace(/-{2,}/g, "-");
             if (props.url.includes(partialSlug)) {
-                basicSEO.value[focusKeywordInUrlIndex].status = "correct";
+                isKeywordInUrl = true;
             }
         });
+        if (isKeywordInUrl) {
+            basicSEO.value[focusKeywordInUrlIndex].status = "correct";
+        } else {
+            basicSEO.value[focusKeywordInUrlIndex].status = "fail";
+        }
     }
 
     // Find the index of the focus keyword at the beginning of content in basicSEO
@@ -272,21 +305,28 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-at-beginning-of-content",
     );
     if (focusKeywordAtBeginningOfContentIndex !== -1) {
+        let isKeywordAtBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
             const contentText = props.content?.blocks
                 ?.map((el) => el.data.text)
                 .join(" ");
-            const tenPercentLength = Math.floor(contentText.length * 0.1); // 10% of the content length
-            const firstTenPercentContent = contentText.slice(
+            const tenPercentLength = Math.floor(contentText?.length * 0.1); // 10% of the content length
+            const firstTenPercentContent = contentText?.slice(
                 0,
                 tenPercentLength,
             ); // Extract the first 10% of the content
 
-            if (firstTenPercentContent.includes(keyword)) {
-                basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
-                    "correct";
+            if (firstTenPercentContent?.includes(keyword)) {
+                isKeywordAtBeginning = true;
             }
         });
+        if (isKeywordAtBeginning) {
+            basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
+                "correct";
+        } else {
+            basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
+                "fail";
+        }
     }
 
     // Find the index of the focus keyword in content in basicSEO
@@ -294,14 +334,20 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-in-content",
     );
     if (focusKeywordInContentIndex !== -1) {
+        let isKeywordInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
             const contentText = props.content?.blocks
                 ?.map((el) => el.data.text)
                 .join(" ");
-            if (contentText.includes(keyword)) {
-                basicSEO.value[focusKeywordInContentIndex].status = "correct";
+            if (contentText?.includes(keyword)) {
+                isKeywordInContent = true;
             }
         });
+        if (isKeywordInContent) {
+            basicSEO.value[focusKeywordInContentIndex].status = "correct";
+        } else {
+            basicSEO.value[focusKeywordInContentIndex].status = "fail";
+        }
     }
 
     // Find the index of the content word count in basicSEO
@@ -312,7 +358,7 @@ const checkFocusKeyword = async (): void => {
         const contentText = props.content?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
-        const wordCount = contentText.split(/\s+/).length;
+        const wordCount = contentText?.split(/\s+/)?.length;
         basicSEO.value[contentWordCountIndex].alt = basicSEO.value[
             contentWordCountIndex
         ].alt.replace("{word_count}", wordCount);
@@ -321,6 +367,8 @@ const checkFocusKeyword = async (): void => {
         ].title.replace("{word_count}", wordCount);
         if (wordCount >= 600) {
             basicSEO.value[contentWordCountIndex].status = "correct";
+        } else {
+            basicSEO.value[contentWordCountIndex].status = "fail";
         }
     }
 
@@ -337,6 +385,8 @@ const checkFocusKeyword = async (): void => {
         if (headers) {
             additionalSEO.value[focusKeywordInSubheadingsIndex].status =
                 "correct";
+        } else {
+            additionalSEO.value[focusKeywordInSubheadingsIndex].status = "fail";
         }
     }
 
@@ -364,7 +414,7 @@ const checkFocusKeyword = async (): void => {
             ?.map((el) => el.data.text)
             .join(" ");
         // appearance of the focus keyword
-        const combinationAppears = contentText.match(
+        const combinationAppears = contentText?.match(
             new RegExp(selectedKeywords.value.join("|"), "gi"),
         )?.length;
         if (combinationAppears) {
@@ -378,6 +428,8 @@ const checkFocusKeyword = async (): void => {
 
             if (keywordDensity > 0.5 && keywordDensity <= 2.5) {
                 additionalSEO.value[keywordDensityIndex].status = "correct";
+            } else {
+                additionalSEO.value[keywordDensityIndex].status = "fail";
             }
             additionalSEO.value[keywordDensityIndex].title =
                 additionalSEO.value[keywordDensityIndex].title.replace(
@@ -396,6 +448,12 @@ const checkFocusKeyword = async (): void => {
             additionalSEO.value[keywordDensityIndex].alt = additionalSEO.value[
                 keywordDensityIndex
             ].title.replace("{combination_appears}", combinationAppears);
+        } else {
+            additionalSEO.value[keywordDensityIndex].title =
+                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
+            additionalSEO.value[keywordDensityIndex].alt =
+                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
+            additionalSEO.value[keywordDensityIndex].status = "fail";
         }
     }
 
@@ -413,9 +471,14 @@ const checkFocusKeyword = async (): void => {
         ].alt.replace("{slug_character_count}", slugCharacterCount);
         if (slugCharacterCount <= 75) {
             additionalSEO.value[urlCharacterCountIndex].status = "correct";
+        } else {
+            additionalSEO.value[urlCharacterCountIndex].status = "fail";
         }
     }
-
+    // Find the index of the DoFollow links to external resources in additionalSEO
+    const dofollowLinksToExternalResourcesIndex = additionalSEO.value.findIndex(
+        (el) => el.slug === "dofollow-links-to-external-resources",
+    );
     // Find the index of the link out to external resources in additionalSEO
     const linkOutToExternalResourcesIndex = additionalSEO.value.findIndex(
         (el) => el.slug === "link-out-to-external-resources",
@@ -428,20 +491,27 @@ const checkFocusKeyword = async (): void => {
         const hrefs = [...contentText.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
         );
+        let isExternalLink = false;
         if (hrefs) {
             const { agency_domain } = authStore.user;
             hrefs.forEach((href) => {
                 if (!href.startsWith(agency_domain)) {
-                    additionalSEO.value[
-                        linkOutToExternalResourcesIndex
-                    ].status = "correct";
+                    isExternalLink = true;
                 }
             });
         }
+        if (isExternalLink) {
+            additionalSEO.value[linkOutToExternalResourcesIndex].status =
+                "correct";
+            additionalSEO.value[dofollowLinksToExternalResourcesIndex].status =
+                "correct";
+        } else {
+            additionalSEO.value[linkOutToExternalResourcesIndex].status =
+                "fail";
+            additionalSEO.value[dofollowLinksToExternalResourcesIndex].status =
+                "fail";
+        }
     }
-
-    // Find the index of the DoFollow links to external resources in additionalSEO
-    // TODO
 
     // Find the index of the internal links in content in additionalSEO
     const internalLinksInContentIndex = additionalSEO.value.findIndex(
@@ -455,14 +525,19 @@ const checkFocusKeyword = async (): void => {
         const hrefs = [...contentText.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
         );
+        let isInternalLink = false;
         if (hrefs) {
             const { agency_domain } = authStore.user;
             hrefs.forEach((href) => {
                 if (href.startsWith(agency_domain)) {
-                    additionalSEO.value[internalLinksInContentIndex].status =
-                        "correct";
+                    isInternalLink = true;
                 }
             });
+        }
+        if (isInternalLink) {
+            additionalSEO.value[internalLinksInContentIndex].status = "correct";
+        } else {
+            additionalSEO.value[internalLinksInContentIndex].status = "fail";
         }
     }
 
@@ -474,11 +549,17 @@ const checkFocusKeyword = async (): void => {
         const contentText = props.content?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
+        let isKeywordInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            if (contentText.includes(keyword)) {
-                additionalSEO.value[setFocusKeywordIndex].status = "correct";
+            if (contentText?.includes(keyword)) {
+                isKeywordInContent = true;
             }
         });
+        if (!isKeywordInContent) {
+            additionalSEO.value[setFocusKeywordIndex].status = "correct";
+        } else {
+            additionalSEO.value[setFocusKeywordIndex].status = "fail";
+        }
     }
 
     // Find the index of the focus keyword near the beginning of SEO title in titleReadabilitySEO
@@ -487,17 +568,25 @@ const checkFocusKeyword = async (): void => {
             (el) => el.slug === "focus-keyword-near-beginning-of-seo-title",
         );
     if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
+        let isKeywordNearBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
             const contentText = seoData.value.title;
             const tenPercentLength = Math.floor(contentText.length * 0.5); // 50% of the content length
             const firstTenPercentTitle = contentText.slice(0, tenPercentLength); // Extract the first 50% of the content
 
             if (firstTenPercentTitle.includes(keyword)) {
-                titleReadabilitySEO.value[
-                    focusKeywordNearBeginningOfSeoTitleIndex
-                ].status = "correct";
+                isKeywordNearBeginning = true;
             }
         });
+        if (isKeywordNearBeginning) {
+            titleReadabilitySEO.value[
+                focusKeywordNearBeginningOfSeoTitleIndex
+            ].status = "correct";
+        } else {
+            titleReadabilitySEO.value[
+                focusKeywordNearBeginningOfSeoTitleIndex
+            ].status = "fail";
+        }
     }
 
     // Find the index of the SEO title doesn't contain a number in titleReadabilitySEO
@@ -510,6 +599,9 @@ const checkFocusKeyword = async (): void => {
         if (contentText.match(/\d+/)) {
             titleReadabilitySEO.value[seoTitleDoesntContainNumberIndex].status =
                 "correct";
+        } else {
+            titleReadabilitySEO.value[seoTitleDoesntContainNumberIndex].status =
+                "fail";
         }
     }
 };
