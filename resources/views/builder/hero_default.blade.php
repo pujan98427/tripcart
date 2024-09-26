@@ -153,31 +153,45 @@
                         class="h-full hero-image-wrapper w-full object-cover object-center"
                     >
                         <img
+                            loading="lazy"
                             src="/images/static/hero_bg.jpg"
                             alt="excurlo static hero banner image"
                             class="object-cover w-full h-full mx-auto"
+                            srcset=""
+                            width="1920"
+                            height="802"
                         />
                     </div>
                 @endif
             @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
                 @if ($layout_settings[0]->options->image->value)
                     <img
+                        loading="lazy"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
+                        width="{{$layout_settings[0]->options->image->value->width}}"
+                        height="{{$layout_settings[0]->options->image->value->height}}""  
                     />
                 @else
                     <img
+                        loading="lazy"
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto"
+                        width="1920"
+                        height="802"  
                     />
                 @endif
             @else
                 <img
+                    loading="lazy"
                     src="/images/static/hero_bg.jpg"
                     alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto"
+                    srcset=""
+                    width="1920"
+                        height="802" 
                 />
             @endif
         </div>
@@ -460,6 +474,17 @@
 
 <script src="{{ asset("noUiSlider/dist/nouislider.js") }}"></script>
 <script>
+    // Preloading the banner image
+    const blockHasImage = {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"}};
+    if(blockHasImage){
+        document.addEventListener('DOMContentLoaded', function() {
+            const preloadFeaturedImage = document.createElement("link");
+            preloadFeaturedImage.rel = "preload";
+            preloadFeaturedImage.as = "image";
+            preloadFeaturedImage.href = `{{ $layout_settings[0]->options->image->value->path ?? asset('images/static/hero_bg.jpg') }}`;
+            document.head.appendChild(preloadFeaturedImage);
+        });
+    }
     let filterDestination = null;
     let filterActivity = null;
     let minPrice = null;

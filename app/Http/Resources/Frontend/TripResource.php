@@ -63,7 +63,9 @@ class TripResource extends JsonResource
                             'id'            => $gallery->id,
                             'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
                             'image_title'   => $gallery->title,
-                            'image_caption' => $gallery->caption
+                            'image_caption' => $gallery->caption,
+                            'image_width'   => $gallery->width,
+                            'image_height'  => $gallery->height
                         ];
                     }) : null,
                     'images_count'  => $item->galleries->count(),
@@ -105,7 +107,9 @@ class TripResource extends JsonResource
                 'id'            => $item->id,
                 'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
                 'image_title'   => $item->title,
-                'image_caption' => $item->caption
+                'image_caption' => $item->caption,
+                'image_width'   => $item->width,
+                'image_height'  => $item->height
             ];
         });
         $itinerary_gallery = collect([]);
@@ -115,7 +119,9 @@ class TripResource extends JsonResource
                     'id'            => $gallery->id,
                     'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
                     'image_title'   => $gallery->title,
-                    'image_caption' => $gallery->caption
+                    'image_caption' => $gallery->caption,
+                    'image_width'   => $gallery->width,
+                    'image_height'  => $gallery->height
                 ]);
             }
         }

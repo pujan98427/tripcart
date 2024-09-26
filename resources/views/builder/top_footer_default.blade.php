@@ -3,12 +3,32 @@
         {{ $style_settings[0]->value }}
     </style>
 @endif
-<div id="userBlockLayout-{{ $componentIndex }}" class=" footer m-[var(--section-spacing)] top-footer-img">
+
+<div
+    id="userBlockLayout-{{ $componentIndex }}"
+    class="footer m-[var(--section-spacing)] top-footer-img"
+>
     @if ($showImage)
         @if ($footerImage)
-            <img src="{{ $footerImage }}" class="w-full object-cover" alt="" srcset="">
+            <img
+                loading="lazy"
+                src="{{ $footerImage->path }}"
+                class="w-full object-cover"
+                alt="{{ $footerImage->alt_text }}"
+                width="{{ $footerImage->width }}"
+                height="{{ $footerImage->height }}"
+            />
         @else
-            <img src="{{ asset('images/footer/TopFooterDefault.png') }}" class="w-full object-cover" alt="Travel Image" title="Travel Image" srcset="">
+            <img
+                loading="lazy"
+                src="{{ asset("images/footer/TopFooterDefault.png") }}"
+                class="w-full object-cover"
+                alt="Travel Image"
+                width="1920"
+                height="691"
+                title="Travel Image"
+                srcset=""
+            />
         @endif
     @endif
 </div>

@@ -4,10 +4,11 @@
             <figure class="w-[100px] h-[100px]">
                 @if ($trip->defaultImage)
                     <img class="rounded-2xl w-full h-full object-cover"
+                        loading="lazy"
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         height="100px" width="100px" alt="{{ $trip->defaultImage->image->title }}">
                 @else
-                    <img class="rounded-2xl w-full h-full object-cover" src="/images/blocks/activities/activities-1.jpg"
+                    <img class="rounded-2xl w-full h-full object-cover" loading="lazy" src="/images/blocks/activities/activities-1.jpg"
                         height="100px" width="100px" alt="fallback-img">
                 @endif
             </figure>

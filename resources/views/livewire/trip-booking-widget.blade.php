@@ -92,7 +92,7 @@
         </x-button>
     @endif
     @if($inquiryFormInfo)
-    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
+    <x-button type="button" id="ask-qstn-btn"  x-on:click="loadRecaptcha(); modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
         {{$inquiryFormInfo['button_label']??'Ask a Question'}}
     </x-button>
     @endif

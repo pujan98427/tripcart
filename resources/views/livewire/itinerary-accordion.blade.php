@@ -43,6 +43,7 @@
                                             onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img
+                                                loading="lazy"
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
                                                 srcset="
                                                     {{ $image["image"] }} 480w,
@@ -53,6 +54,8 @@
                                                 src="{{ $image["image"] }}"
                                                 alt="{{ $image["image_title"] }}"
                                                 title="{{ $image["image_caption"] }}"
+                                                width="{{ $image["image_width"] }}"
+                                                height="{{ $image["image_height"] }}"
                                         />
                                         <span
                                                 class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-[64px] h-[64px] rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
