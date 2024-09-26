@@ -34,3 +34,8 @@ export async function deleteSocialSeo(socialId)
 {
     return await Api().delete(`/page-social-seo-settings/${socialId}`);
 }
+
+export async function storeFocusKeyword(pageType, pageId, keywords)
+{
+    return await Api().post(`/page-social-seo-settings/focus-keyword/${pageType}/${pageId}`, {keywords:keywords});
+}

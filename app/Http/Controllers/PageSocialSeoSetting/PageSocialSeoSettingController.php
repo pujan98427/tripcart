@@ -8,8 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PageSocialSeoSetting\PageSocialSeoSettingRequest;
 use App\Http\Resources\PageSocialSettingResource\PageSocialSeoSettingResource;
 use App\Models\PageSocialSeoSetting;
+use App\Models\Post;
 use App\Response\ApiResponse;
 use App\Services\PageSocialSeoSetting\PageSocialSeoSettingService;
+use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
 class PageSocialSeoSettingController extends Controller
@@ -26,6 +28,25 @@ class PageSocialSeoSettingController extends Controller
             )->resolve(),
             'SEO Setting saved successfully'
         );
+    }
+
+    public function focusKeyword(Request $request, $pageType, $pageId){
+        try{
+            if($request->has('keywords')){
+                switch (strtolower(trim($pageType))) {
+                    case 'post':
+                        Post::where('id',$pageId)->update(['focus_keywords' => $request->keywords]);
+                        break;                    
+                    default:
+                        # code...
+                        break;
+                }
+                return ApiResponse::success([], "Focus keyword saved successfully.");
+            }
+            return ApiResponse::error([], "Focus keyword not saved");
+        }catch (\Exception $e){
+            return ApiResponse::error([], $e->getMessage());
+        }
     }
 
     public function show(int $seoableId, int $agencyId, string $seoableType, string $type): JsonResponse

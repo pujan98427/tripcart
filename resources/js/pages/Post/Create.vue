@@ -599,6 +599,7 @@ function PostTitle(text) {
                     :url="`${authStore.user.agency_domain}/${formData.slug}/`"
                     :title="formData.title"
                     :content="formData?.description"                    
+                    :focus-keywords="formData?.focus_keywords"                    
                     @handleSeoModal="handleSeoModal"
                     @closeSeoAnalyzer="closeSeoAnalyzer"
                 />

@@ -6,7 +6,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import { useAuthStore } from "@/store/useAuthStore.js";
-import { getSeoSetting } from "@/services/seo";
+import { getSeoSetting, storeFocusKeyword } from "@/services/seo";
 import { useEventBus } from "@/eventBus";
 const { onEvent, offEvent } = useEventBus();
 const expandFaq = ref(false);
@@ -44,6 +44,10 @@ const props = defineProps({
     },
     content: {
         type: Object,
+        default: null,
+    },
+    focusKeywords: {
+        type: Array,
         default: null,
     },
     url: {
@@ -163,7 +167,7 @@ const titleReadabilitySEO = ref([
 ]);
 
 const keywords = ref([]);
-const selectedKeywords = ref([]);
+const selectedKeywords = ref(props.focusKeywords);
 const typedKeyword = ref("");
 
 const onSearch = (search) => {
@@ -180,7 +184,7 @@ const addKeyword = () => {
 
 onMounted(async () => {
     onEvent("save-focus-keyword", () => {
-        alert("save-focus-keyword");
+        storeFocusKeyword(props.pageType, props.pageId, selectedKeywords.value);
     });
     await fetchSeoSetting();
     await checkFocusKeyword();
@@ -211,7 +215,15 @@ watch(selectedKeywords.value, () => {
 });
 const checkFocusKeyword = async (): void => {
     if (selectedKeywords.value.length === 0) {
-        return;
+        basicSEO.value.forEach((el) => {
+            el.status = "fail";
+        });
+        additionalSEO.value.forEach((el) => {
+            el.status = "fail";
+        });
+        titleReadabilitySEO.value.forEach((el) => {
+            el.status = "fail";
+        });
     }
     // Find the index of the focus keyword to SEO title in basicSEO
     const focusKeywordToSeoTitleIndex = basicSEO.value.findIndex(
@@ -659,7 +671,11 @@ const titleReadabilitySeoErrorCount = computed(() => {
                                     :key="additionalIndex"
                                 >
                                     <span>
-                                        {{ seo.title }}
+                                        {{
+                                            seo.status == "fail"
+                                                ? seo.title
+                                                : seo.alt
+                                        }}
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -707,7 +723,11 @@ const titleReadabilitySeoErrorCount = computed(() => {
                                     :key="titleReadabilityIndex"
                                 >
                                     <span>
-                                        {{ seo.title }}
+                                        {{
+                                            seo.status == "fail"
+                                                ? seo.title
+                                                : seo.alt
+                                        }}
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
