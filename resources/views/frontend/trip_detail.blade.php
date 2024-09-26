@@ -320,8 +320,19 @@
 @endsection
 
 @push("scripts")
-    <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
+        let recaptchaLoaded = false;
+    
+        function loadRecaptcha() {
+            if (!recaptchaLoaded) {
+                let script = document.createElement('script');
+                script.src = "https://www.google.com/recaptcha/api.js";
+                script.defer = true;
+                document.body.appendChild(script);
+                recaptchaLoaded = true; // Ensure the script is only loaded once
+            }
+        }
+    
         function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }
