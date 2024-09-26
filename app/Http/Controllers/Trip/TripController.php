@@ -476,8 +476,9 @@ class TripController extends Controller
 
         $agency = auth()->user()->agency;
         $agency->update([
-            'deposit_type' => $request->depositType,
-            'deposit_value' => $request->depositValue,
+            'accept_deposit_payment' => $request->acceptDepositPayment,
+            'deposit_type'           => $request->depositType,
+            'deposit_value'          => $request->depositValue,
         ]);
 
         /**

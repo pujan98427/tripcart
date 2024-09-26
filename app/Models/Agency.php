@@ -33,7 +33,8 @@ class Agency extends Model
         'custom_domain',
         'trial_ends_at',
         'deposit_type',
-        'deposit_value'
+        'deposit_value',
+        'accept_deposit_payment'
     ];
 
     public function seo(): HasOne
@@ -93,7 +94,7 @@ class Agency extends Model
         }else{
             $seo = Seo::where('agency_id', $agencyID)->first();
             Cache::put($agency_seo_cache_name, $seo);
-        }         
+        }
 
         /**
          * * Cache will be cleared

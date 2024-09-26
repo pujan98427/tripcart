@@ -112,9 +112,10 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
-        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
-        $navigations = agency()->navigationMenuProvider();
-        $bookingFee = $agency->bookingfee ?: null;
+        $tripDates            = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations          = agency()->navigationMenuProvider();
+        $bookingFee           = $agency->bookingfee ?: null;
+        $acceptDepositPayment = $agency->accept_deposit_payment;
 
         /**
          * Remove payment option from session
@@ -129,7 +130,7 @@ class CheckoutController extends Controller
             ->where('trip_room_settings.status', 1)
             ->get();
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment'));
     }
 
     public function store(StoreBookingRequest $request)

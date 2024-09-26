@@ -124,7 +124,9 @@
                                 <input type="hidden" name="reference"
                                     value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-                                <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
+                                @if($acceptDepositPayment)
+                                    <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
+                                @endif
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">

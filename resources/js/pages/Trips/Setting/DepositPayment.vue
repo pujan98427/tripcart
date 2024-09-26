@@ -10,10 +10,12 @@ import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store";
 import ValidationError from "@/components/ValidationError.vue";
 import Subdued from "@/components/Subdued.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const toast = createToaster();
 const depositType = ref("percentage");
 const depositValue = ref("");
+const acceptDepositPayment = ref(false);
 const submitting = ref(false);
 const store = useAccountStore();
 
@@ -21,13 +23,14 @@ const storeDepositPayment = async () => {
     try {
         submitting.value = true;
         const formData = {
+            acceptDepositPayment: acceptDepositPayment.value,
             depositType: depositType.value,
             depositValue: depositValue.value,
         };
         const response = await saveDepositPayment(formData);
         if (response.status === 200) {
             toast.success(response.data.message);
-            setOldDepositData(depositType.value, depositValue.value);
+            setOldDepositData(acceptDepositPayment.value ,depositType.value, depositValue.value);
         }
         validationErrors.value = {} as validationErrorsType;
     } catch (error) {
@@ -39,18 +42,21 @@ const storeDepositPayment = async () => {
 };
 const currency = ref("");
 const oldDepositData = ref({
+    acceptDepositPayment: false,
     type: "",
     value: "",
 });
 onMounted(async () => {
-    await store.dispatchGetAgencyProfile();
+    // await store.dispatchGetAgencyProfile();
     if (
         store.companyProfile.deposit_type &&
         store.companyProfile.deposit_value
     ) {
+        acceptDepositPayment.value = store.companyProfile.accept_deposit_payment;
         depositType.value = store.companyProfile.deposit_type;
         depositValue.value = store.companyProfile.deposit_value;
         setOldDepositData(
+            store.companyProfile.accept_deposit_payment,
             store.companyProfile.deposit_type,
             store.companyProfile.deposit_value,
         );
@@ -58,8 +64,9 @@ onMounted(async () => {
     currency.value = store.companyProfile.currency;
 });
 
-const setOldDepositData = (type, value) => {
+const setOldDepositData = (acceptDepositPayment ,type, value) => {
     oldDepositData.value = {
+        acceptDepositPayment: acceptDepositPayment,
         type: type,
         value: value,
     };
@@ -102,7 +109,7 @@ interface validationErrorsType {
                 ></div>
                  <div
                         class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6"
-                       
+
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">
@@ -117,12 +124,30 @@ interface validationErrorsType {
                             </p>
 
                         </div>
-                    </div> 
+                    </div>
 
                 <form class="space-y-6" @submit.prevent="storeDepositPayment">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="basis-[250px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="currency"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Accept Deposit Payment
+                            </label>
+                        </div>
+                        <div class="w-full space-x-4">
+                            <switch-toggle
+                                v-model="acceptDepositPayment"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[250px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="currency"
@@ -153,7 +178,7 @@ interface validationErrorsType {
 
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
+                            class="basis-[250px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="currency"
