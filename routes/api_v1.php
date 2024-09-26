@@ -437,7 +437,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::post('/', [ReviewController::class, 'store']);
     });
-    Route::get('tripadvisor-reviews', [ReviewController::class, 'fetchTripadvisorReviewst']);
+    Route::get('tripadvisor-reviews', [ReviewController::class, 'fetchTripadvisorReviews']);
     Route::get('trust-pilot-reviews', [ReviewController::class, 'fetchTrustPilotReviews']);
     Route::get('google-reviews', [ReviewController::class, 'fetchGoogleReviews']);
 });

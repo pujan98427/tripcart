@@ -7,6 +7,8 @@ use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
@@ -29,6 +31,36 @@ class ReviewController extends Controller
         $this->validate($request,[
             'rapid_api_key'=>'required',
         ]);
+        $validator = Validator::make([], []);
+        //Check whether the tripadvisor review is enabled and if yes check if url is valid
+        if ($request->show_tripadvisor_review) {
+            try {
+                $this->fetchTripadvisorReviews($request->tripadvisor_business_url);
+            } catch (\Throwable $th) {
+                $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
+            }
+        }
+        //Check whether the google review is enabled and if yes check if place id is valid
+        if ($request->show_google_review) {
+            try {
+                $this->fetchGoogleReviews($request->google_place_id);
+            } catch (\Throwable $th) {
+                $validator->errors()->add('google_place_id', "We can't find google place.");
+            }
+        }
+        //Check whether the trustpilot review is enabled and if yes check if url is valid
+        if ($request->show_trustpilot_review) {
+            try {
+                $this->fetchTrustPilotReviews($request->trustpilot_business_url);
+            } catch (\Throwable $th) {
+                $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
+            }
+        }
+        // If there are any validation errors, throw a ValidationException
+        if ($validator->errors()->isNotEmpty()) {
+            throw new ValidationException($validator);
+        }
+
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
         ],[
@@ -46,17 +78,14 @@ class ReviewController extends Controller
         ], 200);
     }
 
-    public function fetchTripadvisorReviews(Request $request)
+    public function fetchTripadvisorReviews($tripadvisorUrl)
     {
-        $tripadvisorUrl = $request->input('tripadvisor_url');
         // Use regex to extract page id information of the TripAdvisor URL
         $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
         preg_match($regex, $tripadvisorUrl, $matches);
-
         if (empty($matches)) {
-            return redirect()->back()->withErrors('Invalid TripAdvisor URL.');
+            throw new \Exception('Invalid TripAdvisor URL.');
         }
-
         // Extract the page ID from the URL
         $pageId = $matches[1] ?? null;
         // Remove the 'd' prefix from the page ID
@@ -80,15 +109,14 @@ class ReviewController extends Controller
 
         return json_decode($response->getBody(), true);
     }
-    public function fetchTrustPilotReviews(Request $request)
+    public function fetchTrustPilotReviews($trustPilotUrl)
     {
-        $trustPilotUrl = $request->input('trustpilot_url');
         // Regex to capture the business identifier
         $regex = '/trustpilot\.com\/review\/([^\/\?]+)/i';
         preg_match($regex, $trustPilotUrl, $matches);
 
         if (empty($matches)) {
-            return redirect()->back()->withErrors('Invalid Trustpilot URL.');
+            throw new \Exception('Invalid Trustpilot URL.');
         }
 
         $businessId = $matches[1] ?? null;
@@ -111,12 +139,10 @@ class ReviewController extends Controller
 
         return json_decode($response->getBody(), true);
     }
-    public function fetchGoogleReviews(Request $request)
+    public function fetchGoogleReviews($placeId)
     {
-        $placeId = $request->input('place_id');
-
         if (empty($placeId)) {
-            return redirect()->back()->withErrors('Invalid Google Place ID');
+            throw new \Exception('Invalid Google Place ID');
         }
         $reviews = $this->getGoogleReviews($placeId);
         return $reviews;
