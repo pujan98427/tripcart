@@ -39,3 +39,9 @@ export async function storeFocusKeyword(pageType, pageId, keywords)
 {
     return await Api().post(`/page-social-seo-settings/focus-keyword/${pageType}/${pageId}`, {keywords:keywords});
 }
+
+export async function fetchTripDetails(tripId)
+{
+    return await Api().get(`/page-social-seo-settings/trip-details/${tripId}`);
+    
+}

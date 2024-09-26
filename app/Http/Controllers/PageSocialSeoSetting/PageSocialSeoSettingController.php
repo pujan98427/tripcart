@@ -10,6 +10,7 @@ use App\Http\Resources\PageSocialSettingResource\PageSocialSeoSettingResource;
 use App\Models\BlogPage;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\PageSocialSeoSetting\PageSocialSeoSettingService;
 use Illuminate\Http\Request;
@@ -40,15 +41,45 @@ class PageSocialSeoSettingController extends Controller
                         break;                    
                     case 'page':
                         BlogPage::where('id',$pageId)->update(['focus_keywords' => $request->keywords]);
-                        break;                    
+                        break;  
+                    case 'trip':
+                        Trip::where('id',$pageId)->update(['focus_keywords' => $request->keywords]);
+                        break;                      
                     default:
-                        # code...
                         break;
                 }
                 return ApiResponse::success([], "Focus keyword saved successfully.");
             }
             return ApiResponse::error([], "Focus keyword not saved");
         }catch (\Exception $e){
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function tripDetails($tripID){
+        try {
+            $tour = Trip::select('id','description','other_info')->with(["itineraries"=>function($query){
+                $query->select('trip_id','description');
+            },"include_excludes"=>function($query){
+                $query->select('trip_id','includes_list','excludes_list');
+            },"faqs.faq"=>function($query){
+                $query->select('id','description');
+            }])->find($tripID);
+            if($tour){
+                return ApiResponse::success([
+                    'description' => $tour->description,
+                    'other_info' => $tour->other_info,
+                    'itineraries' => optional($tour->itineraries)->map(function($itinerary){
+                        return $itinerary->description;
+                    }),
+                    'includes' => optional($tour->include_excludes)->includes_list,
+                    'excludes' => optional($tour->include_excludes)->excludes_list,
+                    'faqs' => optional($tour->faqs)->map(function($faq){
+                        return $faq->faq->description;
+                    })
+                ], "Trip details fetched successfully.");
+            }
+        } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
     }

@@ -6,7 +6,11 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import { useAuthStore } from "@/store/useAuthStore.js";
-import { getSeoSetting, storeFocusKeyword } from "@/services/seo";
+import {
+    getSeoSetting,
+    fetchTripDetails,
+    storeFocusKeyword,
+} from "@/services/seo";
 import { useEventBus } from "@/eventBus";
 const { onEvent, offEvent } = useEventBus();
 const expandFaq = ref(false);
@@ -60,7 +64,7 @@ const seoData = ref({
     title: "",
     description: "",
 });
-
+const tripDetails = ref({});
 const basicSEO = ref([
     {
         title: "Add Focus Keyword to the SEO title.",
@@ -185,15 +189,13 @@ const addKeyword = () => {
 onMounted(async () => {
     onEvent("save-focus-keyword", () => {
         storeFocusKeyword(props.pageType, props.pageId, selectedKeywords.value);
-        setTimeout(() => {
-            console.log("Focus Keyword Saved", props);
-        }, 1500);
     });
     onEvent("seo-synchronizer", (data) => {
         seoData.value.title = data.title;
         seoData.value.description = data.description;
         checkFocusKeyword();
     });
+    await fetchTourDetails();
     await fetchSeoSetting();
     await checkFocusKeyword();
 });
@@ -209,11 +211,27 @@ const fetchSeoSetting = async (): void => {
             props.pageType,
             props.agencyId,
         );
+
         if (!response.data.data) {
             seoData.value.title = props.title;
         } else {
             seoData.value.title = response.data.data.title;
             seoData.value.description = response.data.data.description;
+        }
+    } catch (error) {
+        console.log("Seo Analyzer Error:", error.response.data.message);
+    }
+};
+
+const fetchTourDetails = async (): void => {
+    try {
+        if (props.pageType == "trip") {
+            const response = await fetchTripDetails(props.pageId);
+            if (response.data.data) {
+                tripDetails.value = response.data.data;
+            } else {
+                tripDetails.value = {};
+            }
         }
     } catch (error) {
         console.log("Seo Analyzer Error:", error.response.data.message);
@@ -236,14 +254,41 @@ watch(
     { deep: true },
 );
 
-const basicSeoErrorCount = computed(() => {
-    return basicSEO.value.filter((el) => el.status === "fail").length;
-});
 const pageContent = computed(() => {
+    if (props.pageType == "trip" && Object.keys(tripDetails.value)?.length) {
+        const detailsBlocks = JSON.parse(tripDetails.value.description)?.blocks;
+        const itinerariesBlocks = tripDetails.value?.itineraries?.flatMap(
+            (el) => {
+                return JSON.parse(el)?.blocks || [];
+            },
+        );
+        const includesBlocks = JSON.parse(tripDetails.value.includes)?.blocks;
+        const excludesBlocks = JSON.parse(tripDetails.value.excludes)?.blocks;
+        const faqsBlocks = tripDetails.value?.faqs?.flatMap((el) => {
+            return JSON.parse(el)?.blocks || [];
+        });
+        const otherinfoBlocks = JSON.parse(
+            tripDetails.value.other_info,
+        )?.blocks;
+        const blocks = [
+            ...detailsBlocks,
+            ...itinerariesBlocks,
+            ...includesBlocks,
+            ...excludesBlocks,
+            ...faqsBlocks,
+            ...otherinfoBlocks,
+        ];
+        return { blocks: blocks };
+    }
+
     if (typeof props.content == "string") {
         return JSON.parse(props.content);
     }
     return props.content;
+});
+
+const basicSeoErrorCount = computed(() => {
+    return basicSEO.value.filter((el) => el.status === "fail").length;
 });
 const additionalSeoErrorCount = computed(() => {
     return additionalSEO.value.filter((el) => el.status === "fail").length;

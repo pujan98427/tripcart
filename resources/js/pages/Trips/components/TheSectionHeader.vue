@@ -89,6 +89,7 @@ const cancelDelete = (): void => {
 async function savedAsPublished() {
     try {
         tripCheckerStack.value.is_published = true;
+        emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
             is_published: true,
@@ -102,6 +103,7 @@ async function savedAsPublished() {
 async function savedAsDraft() {
     try {
         tripCheckerStack.value.is_published = false;
+        emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
             is_published: false,
@@ -297,19 +299,19 @@ function toggleContentEditable() {
         @openSeoGallery="toggleImageModalGeneral"
         @selectSeoImage="selectSeoImage"
     />
-    <div
-        class="fixed top-[76px] bottom-0 right-0 left-0 w-auto z-[99998]"
-        v-if="tripSeo"
-    >
-        <div
-            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
-        >
-            <SeoAnalyzer
-                @handleSeoModal="handleSeoModal"
-                @closeSeoAnalyzer="closeSeoAnalyzer"
-            />
-        </div>
-    </div>
+    <SeoAnalyzer
+        v-if="props.pageId"
+        :mode="tripSeo"
+        :page-id="props.pageId"
+        :agency-id="accountStore.companyProfile.id"
+        page-type="trip"
+        :url="tripUrl"
+        :title="useTrip.generalTrip?.name"
+        :content="{}"                    
+        :focus-keywords="useTrip.generalTrip?.focus_keywords??[]" 
+        @handleSeoModal="handleSeoModal"
+        @closeSeoAnalyzer="closeSeoAnalyzer"
+    />
 </template>
 <style>
 .tripTitle:empty:before {
