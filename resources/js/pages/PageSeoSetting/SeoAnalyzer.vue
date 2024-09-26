@@ -185,12 +185,21 @@ const addKeyword = () => {
 onMounted(async () => {
     onEvent("save-focus-keyword", () => {
         storeFocusKeyword(props.pageType, props.pageId, selectedKeywords.value);
+        setTimeout(() => {
+            console.log("Focus Keyword Saved", props);
+        }, 1500);
+    });
+    onEvent("seo-synchronizer", (data) => {
+        seoData.value.title = data.title;
+        seoData.value.description = data.description;
+        checkFocusKeyword();
     });
     await fetchSeoSetting();
     await checkFocusKeyword();
 });
 onUnmounted(() => {
     offEvent("save-focus-keyword");
+    offEvent("seo-synchronizer");
 });
 
 const fetchSeoSetting = async (): void => {
@@ -549,13 +558,13 @@ const checkFocusKeyword = async (): void => {
         const contentText = props.content?.blocks
             ?.map((el) => el.data.text)
             .join(" ");
-        let isKeywordInContent = false;
+        let isInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
             if (contentText?.includes(keyword)) {
-                isKeywordInContent = true;
+                isInContent = true;
             }
         });
-        if (!isKeywordInContent) {
+        if (isInContent) {
             additionalSEO.value[setFocusKeywordIndex].status = "correct";
         } else {
             additionalSEO.value[setFocusKeywordIndex].status = "fail";
