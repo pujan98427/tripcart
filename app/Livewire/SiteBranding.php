@@ -23,7 +23,7 @@ class SiteBranding extends Component
         $this->site_title = $site_title;
         $this->site_tagline = $site_tagline;
         $this->show_site_title = $show_site_title;
-        $this->$sticky_menu = $sticky_menu;
+        $this->sticky_menu = $sticky_menu;
         $this->show_site_tagline = $show_site_tagline;
         $this->centered = $centered;
         $this->location = agencyDomainURL();
