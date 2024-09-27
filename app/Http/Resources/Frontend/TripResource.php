@@ -105,9 +105,9 @@ class TripResource extends JsonResource
         $trip_gallery      = $trip->galleries->map(function ($item, $index) use ($user_id) {
         $image = null;
 
-        if ($item->thumbnail && $index > 0) {
+        if (data_get($item, 'pivot.thumbnail_path') && $index > 0) {
             // Get the path of thumbnail for images except for featured image
-            $image = asset($item->thumbnail);
+            $image = asset($item->pivot->thumbnail_path);
         } elseif ($item->image) {
             // Get featured image
             $image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
