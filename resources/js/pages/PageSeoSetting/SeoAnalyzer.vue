@@ -352,7 +352,7 @@ const checkFocusKeyword = async (): void => {
             el.status = "fail";
         });
     }
-    const keywords = selectedKeywords.value?.map((keyword) =>
+    const focusKeywordsForOperation = selectedKeywords.value?.map((keyword) =>
         keyword.trim().toLowerCase(),
     );
     // Find the index of the focus keyword to SEO title in basicSEO
@@ -361,7 +361,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (focusKeywordToSeoTitleIndex !== -1) {
         let isKeywordInTitle = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             if (seoTitle.includes(keyword)) {
                 isKeywordInTitle = true;
             }
@@ -378,7 +378,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (focusKeywordToSeoMetaDescriptionIndex !== -1) {
         let isKeywordInDescription = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             if (seoDescription.includes(keyword)) {
                 isKeywordInDescription = true;
             }
@@ -398,7 +398,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (focusKeywordInUrlIndex !== -1) {
         let isKeywordInUrl = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             let partialSlug = keyword
                 .trim()
                 .toLowerCase()
@@ -422,7 +422,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (focusKeywordAtBeginningOfContentIndex !== -1) {
         let isKeywordAtBeginning = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             const tenPercentLength = Math.floor(pageContentText?.length * 0.1); // 10% of the content length
             const firstTenPercentContent = pageContentText?.slice(
                 0,
@@ -448,7 +448,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (focusKeywordInContentIndex !== -1) {
         let isKeywordInContent = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             if (pageContentText?.includes(keyword)) {
                 isKeywordInContent = true;
             }
@@ -519,7 +519,7 @@ const checkFocusKeyword = async (): void => {
     if (keywordDensityIndex !== -1) {
         // appearance of the focus keyword
         const combinationAppears = pageContentText?.match(
-            new RegExp(keywords.value.join("|"), "gi"),
+            new RegExp(focusKeywordsForOperation.join("|"), "gi"),
         )?.length;
         if (combinationAppears) {
             const keywordDensity = (
@@ -645,7 +645,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (setFocusKeywordIndex !== -1) {
         let isInContent = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             if (pageContentText?.includes(keyword)) {
                 isInContent = true;
             }
@@ -664,7 +664,7 @@ const checkFocusKeyword = async (): void => {
         );
     if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
         let isKeywordNearBeginning = false;
-        keywords?.value?.forEach((keyword) => {
+        focusKeywordsForOperation?.forEach((keyword) => {
             const tenPercentLength = Math.floor(seoTitle.length * 0.5); // 50% of the content length
             const firstTenPercentTitle = seoTitle.slice(0, tenPercentLength); // Extract the first 50% of the content
 
