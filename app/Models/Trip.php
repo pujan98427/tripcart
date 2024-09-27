@@ -43,7 +43,8 @@ class Trip extends Model
         'difficulty_level_id',
         'other_info',
         'initial_factory',
-        'is_published'
+        'is_published',
+        'accept_deposit_payment',
     ];
 
     protected $hidden = [

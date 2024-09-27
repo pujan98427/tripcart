@@ -94,7 +94,9 @@ class PaymentController extends Controller
                 $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
             }
         }
-        if ($paymentDetail->paymentGateway->name == 'Paypal' || $paymentDetail->paymentGateway->name == 'Stripe') {
+
+//        if payment is Paypal or Stripe and deposit amount is 0(means full payment), then update the booking as paid
+        if (($paymentDetail->paymentGateway->name == 'Paypal' || $paymentDetail->paymentGateway->name == 'Stripe') && $booking->deposit_amount == 0) {
             $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
         }
         $travellerSumAmount = 0;
@@ -144,20 +146,20 @@ class PaymentController extends Controller
         if ($paymentDetail) {
             ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
             return view('frontend.payment.success', [
-                'payment' => $paymentDetail,
-                'booking' => $booking,
+                'payment'          => $paymentDetail,
+                'booking'          => $booking,
                 'paymentProcessor' => $paymentProcessor->name,
-                'endsOn' => $endsOn,
-                'trip' => $trip,
-                'travellerSum' => $travellerSumAmount,
-                'extraServiceSum' => $extraServiceSumAmount,
-                'showBookingFee' => $showBookingFee,
-                'bookingFeeLabel' => $bookingFeeLabel,
+                'endsOn'           => $endsOn,
+                'trip'             => $trip,
+                'travellerSum'     => $travellerSumAmount,
+                'extraServiceSum'  => $extraServiceSumAmount,
+                'showBookingFee'   => $showBookingFee,
+                'bookingFeeLabel'  => $bookingFeeLabel,
                 'bookingFeeAmount' => $bookingFeeAmount,
-                'tripRoomPrice' => $tripRoomSumAmount,
-                'currency' => $currency,
-                'navigations' => $navigations,
-                'bankDetails' => $bankDetails
+                'tripRoomPrice'    => $tripRoomSumAmount,
+                'currency'         => $currency,
+                'navigations'      => $navigations,
+                'bankDetails'      => $bankDetails
             ]);
         }
         return redirect()->to(route('payments.fail'));
