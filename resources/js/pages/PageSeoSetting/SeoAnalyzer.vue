@@ -334,6 +334,11 @@ const checkFocusKeyword = async (): void => {
     ) {
         return;
     }
+    const pageContentText = pageContent.value?.blocks
+        ?.map((el) => el?.data?.text)
+        .join(" ");
+    const seoTitle = seoData.value.title;
+    const seoDescription = seoData.value.description;
     if (selectedKeywords.value.length === 0) {
         basicSEO.value.forEach((el) => {
             el.status = "fail";
@@ -352,7 +357,7 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordToSeoTitleIndex !== -1) {
         let isKeywordInTitle = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            if (seoData.value.title.includes(keyword)) {
+            if (seoTitle.includes(keyword)) {
                 isKeywordInTitle = true;
             }
         });
@@ -369,7 +374,7 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordToSeoMetaDescriptionIndex !== -1) {
         let isKeywordInDescription = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            if (seoData.value.description.includes(keyword)) {
+            if (seoDescription.includes(keyword)) {
                 isKeywordInDescription = true;
             }
         });
@@ -413,9 +418,6 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordAtBeginningOfContentIndex !== -1) {
         let isKeywordAtBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            const pageContentText = pageContent.value?.blocks
-                ?.map((el) => el?.data?.text)
-                .join(" ");
             const tenPercentLength = Math.floor(pageContentText?.length * 0.1); // 10% of the content length
             const firstTenPercentContent = pageContentText?.slice(
                 0,
@@ -442,9 +444,6 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordInContentIndex !== -1) {
         let isKeywordInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            const pageContentText = pageContent.value?.blocks
-                ?.map((el) => el?.data?.text)
-                .join(" ");
             if (pageContentText?.includes(keyword)) {
                 isKeywordInContent = true;
             }
@@ -461,9 +460,6 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "content-word-count",
     );
     if (contentWordCountIndex !== -1) {
-        const pageContentText = pageContent.value?.blocks
-            ?.map((el) => el?.data?.text)
-            .join(" ");
         const wordCount = pageContentText?.split(/\s+/)?.length;
         basicSEO.value[contentWordCountIndex].alt = basicSEO.value[
             contentWordCountIndex
@@ -516,9 +512,6 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "keyword-density",
     );
     if (keywordDensityIndex !== -1) {
-        const pageContentText = pageContent.value?.blocks
-            ?.map((el) => el?.data?.text)
-            .join(" ");
         // appearance of the focus keyword
         const combinationAppears = pageContentText?.match(
             new RegExp(selectedKeywords.value.join("|"), "gi"),
@@ -590,10 +583,6 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "link-out-to-external-resources",
     );
     if (linkOutToExternalResourcesIndex !== -1) {
-        const pageContentText =
-            pageContent.value?.blocks?.map((el) => el?.data?.text).join(" ") ||
-            "";
-
         // Use a regular expression to find all href attributes
         const hrefs = [...pageContentText.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
@@ -625,10 +614,6 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "internal-links-in-content",
     );
     if (internalLinksInContentIndex !== -1) {
-        const pageContentText =
-            pageContent.value?.blocks?.map((el) => el?.data?.text).join(" ") ||
-            "";
-
         // Use a regular expression to find all href attributes
         const hrefs = [...pageContentText.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
@@ -654,9 +639,6 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "set-focus-keyword",
     );
     if (setFocusKeywordIndex !== -1) {
-        const pageContentText = pageContent.value?.blocks
-            ?.map((el) => el?.data?.text)
-            .join(" ");
         let isInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
             if (pageContentText?.includes(keyword)) {
@@ -678,9 +660,8 @@ const checkFocusKeyword = async (): void => {
     if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
         let isKeywordNearBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
-            const contentText = seoData.value.title;
-            const tenPercentLength = Math.floor(contentText.length * 0.5); // 50% of the content length
-            const firstTenPercentTitle = contentText.slice(0, tenPercentLength); // Extract the first 50% of the content
+            const tenPercentLength = Math.floor(seoTitle.length * 0.5); // 50% of the content length
+            const firstTenPercentTitle = seoTitle.slice(0, tenPercentLength); // Extract the first 50% of the content
 
             if (firstTenPercentTitle.includes(keyword)) {
                 isKeywordNearBeginning = true;
@@ -703,8 +684,7 @@ const checkFocusKeyword = async (): void => {
             (el) => el.slug === "seo-title-doesnt-contain-number",
         );
     if (seoTitleDoesntContainNumberIndex !== -1) {
-        const contentText = seoData.value.title;
-        if (contentText.match(/\d+/)) {
+        if (seoTitle.match(/\d+/)) {
             titleReadabilitySEO.value[seoTitleDoesntContainNumberIndex].status =
                 "correct";
         } else {
