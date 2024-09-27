@@ -25,11 +25,11 @@
                                 <span class="space-x-0.5 whitespace-nowrap">
                                     @for ($i = 0; $i < 5; $i++)
                                         <span
-                                            class="inline-block rounded-full align-middle h-[14px] bg-base-30 w-[14px]"
+                                            class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
                                         ></span>
                                     @endfor
                                 </span>
-                                <span
+                                {{-- <span
                                     class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
                                     style="width: 50%"
                                 >
@@ -38,7 +38,7 @@
                                             class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
                                         ></span>
                                     @endfor
-                                </span>
+                                </span> --}}
                             </span>
                             <span
                                 class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
@@ -75,11 +75,11 @@
                                             >
                                                 @for ($i = 0; $i < 5; $i++)
                                                     <span
-                                                        class="inline-block rounded-full align-middle h-[14px] bg-base-30 w-[14px]"
+                                                        class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
                                                     ></span>
                                                 @endfor
                                             </span>
-                                            <span
+                                            {{-- <span
                                                 class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
                                                 style="width: 50%"
                                             >
@@ -88,7 +88,7 @@
                                                         class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
                                                     ></span>
                                                 @endfor
-                                            </span>
+                                            </span> --}}
                                         </span>
                                         <span
                                             class="text-[rgb(var(--base-color-100))]"
