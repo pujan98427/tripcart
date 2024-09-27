@@ -102,7 +102,7 @@ class TripResource extends JsonResource
 
     public function getGalleryImages($trip, $user_id)
     {
-        $trip_gallery      = $trip->galleries->map(function ($item, $index) use ($user_id) {
+        $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
             return [
                 'id'            => $item->id,
                 'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
