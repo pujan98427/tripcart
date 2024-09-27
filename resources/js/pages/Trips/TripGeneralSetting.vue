@@ -435,7 +435,14 @@ const checkSlugAvailability = async (slug) => {
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
-// watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
+watch(
+    generalTrip,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"general", blocks: {...generalTrip.value?.description?.blocks}});
+        emitEvent("trip-detail-event-handler",{type:"others", blocks: generalTrip.value?.other_info?.blocks });
+    },
+    { deep: true },
+);
 
 /**
  * Trip image handling

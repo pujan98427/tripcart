@@ -195,6 +195,9 @@ onMounted(async () => {
         seoData.value.description = data.description;
         checkFocusKeyword();
     });
+    onEvent("trip-detail-event-handler", (data) => {
+        mapTripDetails(data);
+    });
     await fetchTourDetails();
     await fetchSeoSetting();
     await checkFocusKeyword();
@@ -228,55 +231,77 @@ const fetchTourDetails = async (): void => {
         if (props.pageType == "trip") {
             const response = await fetchTripDetails(props.pageId);
             if (response.data.data) {
-                tripDetails.value = response.data.data;
+                const tripDetailResponse = response.data.data;
+                const detailsBlocks = JSON.parse(
+                    tripDetailResponse.description,
+                )?.blocks;
+                const itinerariesBlocks =
+                    tripDetailResponse?.itineraries?.flatMap((el) => {
+                        return JSON.parse(el)?.blocks || [];
+                    });
+                const includesBlocks = JSON.parse(
+                    tripDetailResponse.includes,
+                )?.blocks;
+                const excludesBlocks = JSON.parse(
+                    tripDetailResponse.excludes,
+                )?.blocks;
+                const faqsBlocks = tripDetailResponse?.faqs?.flatMap((el) => {
+                    return JSON.parse(el)?.blocks || [];
+                });
+                const otherinfoBlocks = JSON.parse(
+                    tripDetailResponse.other_info,
+                )?.blocks;
+                tripDetails.value = {
+                    description: detailsBlocks,
+                    itineraries: itinerariesBlocks,
+                    includes: includesBlocks,
+                    excludes: excludesBlocks,
+                    faqs: faqsBlocks,
+                    other_info: otherinfoBlocks,
+                };
             } else {
                 tripDetails.value = {};
             }
         }
     } catch (error) {
-        console.log("Seo Analyzer Error:", error.response.data.message);
+        console.log("Seo Analyzer Error:", error);
     }
 };
-watch(
-    selectedKeywords,
-    () => {
-        checkFocusKeyword();
-    },
-    { deep: true },
-);
 
-const { content } = toRefs(props);
-watch(
-    content,
-    () => {
-        checkFocusKeyword();
-    },
-    { deep: true },
-);
+const mapTripDetails = (data) => {
+    switch (data.type) {
+        case "general":
+            tripDetails.value.description = data.blocks;
+            break;
+        case "others":
+            tripDetails.value.other_info = data.blocks;
+            break;
+        case "itinerary":
+            tripDetails.value.itineraries = data.blocks;
+            break;
+        case "includes_list":
+            tripDetails.value.includes = data.blocks;
+            break;
+        case "excludes_list":
+            tripDetails.value.excludes = data.blocks;
+            break;
+        case "faqs":
+            tripDetails.value.faqs = data.blocks;
+            break;
+        default:
+            break;
+    }
+};
 
 const pageContent = computed(() => {
     if (props.pageType == "trip" && Object.keys(tripDetails.value)?.length) {
-        const detailsBlocks = JSON.parse(tripDetails.value.description)?.blocks;
-        const itinerariesBlocks = tripDetails.value?.itineraries?.flatMap(
-            (el) => {
-                return JSON.parse(el)?.blocks || [];
-            },
-        );
-        const includesBlocks = JSON.parse(tripDetails.value.includes)?.blocks;
-        const excludesBlocks = JSON.parse(tripDetails.value.excludes)?.blocks;
-        const faqsBlocks = tripDetails.value?.faqs?.flatMap((el) => {
-            return JSON.parse(el)?.blocks || [];
-        });
-        const otherinfoBlocks = JSON.parse(
-            tripDetails.value.other_info,
-        )?.blocks;
         const blocks = [
-            ...detailsBlocks,
-            ...itinerariesBlocks,
-            ...includesBlocks,
-            ...excludesBlocks,
-            ...faqsBlocks,
-            ...otherinfoBlocks,
+            ...toArray(tripDetails.value.description),
+            ...toArray(tripDetails.value.itineraries),
+            ...toArray(tripDetails.value.includes),
+            ...toArray(tripDetails.value.excludes),
+            ...toArray(tripDetails.value.faqs),
+            ...toArray(tripDetails.value.other_info),
         ];
         return { blocks: blocks };
     }
@@ -286,6 +311,10 @@ const pageContent = computed(() => {
     }
     return props.content;
 });
+
+const toArray = (value) => {
+    return Array.isArray(value) ? value : [value];
+};
 
 const basicSeoErrorCount = computed(() => {
     return basicSEO.value.filter((el) => el.status === "fail").length;
@@ -299,6 +328,12 @@ const titleReadabilitySeoErrorCount = computed(() => {
 });
 
 const checkFocusKeyword = async (): void => {
+    if (
+        pageContent.value?.blocks &&
+        pageContent.value.blocks.some((block) => block === undefined)
+    ) {
+        return;
+    }
     if (selectedKeywords.value.length === 0) {
         basicSEO.value.forEach((el) => {
             el.status = "fail";
@@ -379,7 +414,7 @@ const checkFocusKeyword = async (): void => {
         let isKeywordAtBeginning = false;
         selectedKeywords?.value?.forEach((keyword) => {
             const contentText = pageContent.value?.blocks
-                ?.map((el) => el.data.text)
+                ?.map((el) => el?.data?.text)
                 .join(" ");
             const tenPercentLength = Math.floor(contentText?.length * 0.1); // 10% of the content length
             const firstTenPercentContent = contentText?.slice(
@@ -408,7 +443,7 @@ const checkFocusKeyword = async (): void => {
         let isKeywordInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
             const contentText = pageContent.value?.blocks
-                ?.map((el) => el.data.text)
+                ?.map((el) => el?.data?.text)
                 .join(" ");
             if (contentText?.includes(keyword)) {
                 isKeywordInContent = true;
@@ -427,7 +462,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (contentWordCountIndex !== -1) {
         const contentText = pageContent.value?.blocks
-            ?.map((el) => el.data.text)
+            ?.map((el) => el?.data?.text)
             .join(" ");
         const wordCount = contentText?.split(/\s+/)?.length;
         basicSEO.value[contentWordCountIndex].alt = basicSEO.value[
@@ -482,7 +517,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (keywordDensityIndex !== -1) {
         const contentText = pageContent.value?.blocks
-            ?.map((el) => el.data.text)
+            ?.map((el) => el?.data?.text)
             .join(" ");
         // appearance of the focus keyword
         const combinationAppears = contentText?.match(
@@ -556,7 +591,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (linkOutToExternalResourcesIndex !== -1) {
         const contentText =
-            pageContent.value?.blocks?.map((el) => el.data.text).join(" ") ||
+            pageContent.value?.blocks?.map((el) => el?.data?.text).join(" ") ||
             "";
 
         // Use a regular expression to find all href attributes
@@ -591,7 +626,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (internalLinksInContentIndex !== -1) {
         const contentText =
-            pageContent.value?.blocks?.map((el) => el.data.text).join(" ") ||
+            pageContent.value?.blocks?.map((el) => el?.data?.text).join(" ") ||
             "";
 
         // Use a regular expression to find all href attributes
@@ -620,7 +655,7 @@ const checkFocusKeyword = async (): void => {
     );
     if (setFocusKeywordIndex !== -1) {
         const contentText = pageContent.value?.blocks
-            ?.map((el) => el.data.text)
+            ?.map((el) => el?.data?.text)
             .join(" ");
         let isInContent = false;
         selectedKeywords?.value?.forEach((keyword) => {
@@ -678,6 +713,21 @@ const checkFocusKeyword = async (): void => {
         }
     }
 };
+watch(
+    selectedKeywords,
+    () => {
+        checkFocusKeyword();
+    },
+    { deep: true },
+);
+
+watch(
+    pageContent,
+    () => {
+        checkFocusKeyword();
+    },
+    { deep: true },
+);
 </script>
 <template>
     <transition
