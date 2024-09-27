@@ -103,10 +103,12 @@ const fetchReviewData = async () => {
                                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"></path>
                                 </svg>
                             </span>
-                            The documenation link for the RapidApi to enable the review integrations for 
-                            <a class="text-primary-100" href="https://rapidapi.com/apidojo/api/travel-advisor/playground/apiendpoint_7999f2e7-a2ad-4414-b257-add960a4a7ed" target="_blank" rel="noopener noreferrer">Tripadvisor</a>,
-                            <a class="text-primary-100" href="https://rapidapi.com/gmapplatform/api/google-map-places/playground/apiendpoint_c31993a6-8835-4580-8c38-c2317fd82c73" target="_blank" rel="noopener noreferrer">Google</a> 
-                            and <a class="text-primary-100" href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/trustpilot-company-and-reviews-data/playground/apiendpoint_1d7284de-3d6f-400a-a94e-2c08b8fce60f" target="_blank" rel="noopener noreferrer">Trustpilot</a>.
+                            Get your api key from
+                            <a class="text-primary-100" href="https://docs.rapidapi.com/docs/keys-and-key-rotation#creating-or-rotating-a-rapid-api-key" target="_blank" rel="noopener noreferrer nofollow">here</a> 
+                            and The documenation link for the RapidApi to enable the review integrations for 
+                            <a class="text-primary-100" href="https://rapidapi.com/apidojo/api/travel-advisor/playground/apiendpoint_7999f2e7-a2ad-4414-b257-add960a4a7ed" target="_blank" rel="noopener noreferrer nofollow">Tripadvisor</a>,
+                            <a class="text-primary-100" href="https://rapidapi.com/gmapplatform/api/google-map-places/playground/apiendpoint_c31993a6-8835-4580-8c38-c2317fd82c73" target="_blank" rel="noopener noreferrer nofollow">Google</a> 
+                            and <a class="text-primary-100" href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/trustpilot-company-and-reviews-data/playground/apiendpoint_1d7284de-3d6f-400a-a94e-2c08b8fce60f" target="_blank" rel="noopener noreferrer nofollow">Trustpilot</a>.
                         </p>
                     </div>
                 </div> 
