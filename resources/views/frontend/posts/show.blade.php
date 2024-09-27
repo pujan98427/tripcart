@@ -89,8 +89,10 @@
         </div>
         @if ($post->featured_image)
             <figure class="container-1320 mx-auto mt-10 md:mt-14 text-center feature-img">
-
-                <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="" srcset="">
+                <img loading="lazy" src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
+                width="{{$post->defaultImage->image->width }}" height="{{$post->defaultImage->image->height }}"  
+                
+                >
                 {{-- @else
                 <img src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
                     class="rounded-[32px]" alt="" srcset=""> --}}
@@ -156,7 +158,7 @@
                 <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
                         <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"
-                             src="{{ $post->author->avatar }}" alt="">
+                            loading="lazy" src="{{ $post->author->avatar }}" alt="">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
                     @endif
@@ -242,6 +244,7 @@
                             >
                                 @if ($post->featured_image)
                                     <img
+                                        loading="lazy"
                                         src="{{ $post->featured_image }}"
                                         width="100%"
                                         class="rounded-t-2xl w-full h-full object-cover"
@@ -250,9 +253,10 @@
                                     />
                                 @else
                                     <img
-                                    src="/images/blocks/blog/blog-2.jpg"
-                                    alt="blog fallback image"
-                                    class="rounded-t-2xl fallback-img w-full h-full object-cover"
+                                        loading="lazy"
+                                        src="/images/blocks/blog/blog-2.jpg"
+                                        alt="blog fallback image"
+                                        class="rounded-t-2xl fallback-img w-full h-full object-cover"
                                     />
                                 @endif
                             </a>

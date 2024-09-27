@@ -14,6 +14,9 @@ export default class GalleryImage {
         this.data = {
             url: data.url || "",
             caption: data.caption || "",
+            alt: data.alt || "",
+            width: data.width || "",
+            height: data.height || "",
             withBorder: data.withBorder !== undefined ? data.withBorder : false,
             withBackground: data.withBackground !== undefined ? data.withBackground : false,
             stretched: data.stretched !== undefined ? data.stretched : false,
@@ -41,7 +44,7 @@ export default class GalleryImage {
     render() {
         this.wrapper.classList.add("simple-image");
         if (this.data && this.data.url){
-            this._createImage(this.data.url, this.data.caption);
+            this._createImage(this.data);
         }else{
             // emit toggleImageModalPost event to open the image modal
             if (typeof this.onToggleImageModal === "function") {
@@ -63,26 +66,34 @@ export default class GalleryImage {
         return true;
     }
 
-    _createImage(url, captionText = null){
+    _createImage(imageData){
         const image = document.createElement("img");
         const caption = document.createElement("div");
-        image.src = url;
+        if (this.readOnly){
+            caption.contentEditable = false;
+            image.loading = "lazy";
+            image.src = imageData.url || imageData.path;
+            if (imageData.width && imageData.height){
+                image.width = imageData.width;
+                image.height = imageData.height;
+            }
+        }else{
+            image.src = imageData.url || imageData.path;
+        }
+        image.alt = imageData.alt_text || imageData.alt;
+
         image.onerror = () => {
-            console.error("Error loading image:", url);
+            console.error("Error loading image:", imageData.path);
             image.alt = "Image not found";
         };
         caption.contentEditable = true;
         caption.classList.add("image-caption");
-        caption.innerHTML = captionText;
+        caption.innerHTML = imageData.caption || "";
         //add data placeholder
         caption.dataset.placeholder = "Caption...";
 
         this.wrapper.innerHTML = "";
         this.wrapper.appendChild(image);
-
-        if (this.readOnly){
-            caption.contentEditable = false;
-        }
 
         if (caption.innerHTML || !this.readOnly){
             this.wrapper.appendChild(caption);
@@ -97,6 +108,9 @@ export default class GalleryImage {
         if (img !== null){
             return Object.assign(this.data, {
                 url: img.src,
+                alt: img.alt_text || img.alt,
+                width: img.width,
+                height: img.height,
                 caption: caption.innerHTML ||""
             });
         }

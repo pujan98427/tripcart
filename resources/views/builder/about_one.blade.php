@@ -1,84 +1,92 @@
-
-
 <style>
-
     #userBlockLayout-{{ $componentIndex }} {
         --titleFontSize: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->title->value . "px" : "40px" }};
         --descriptionFontSize: {{ $style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->description->value . "px" : "18px" }};
     }
-    #userBlockLayout-{{$componentIndex}}[alignment='right']
+    #userBlockLayout-{{ $componentIndex }}[alignment='right']
         .about-alignment {
         flex-direction: column-reverse;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment='left'] .about-alignment {
+    #userBlockLayout-{{ $componentIndex }}[alignment='left'] .about-alignment {
         flex-direction: column;
     }
     @media (min-width: 767px) {
-        #userBlockLayout-{{$componentIndex}}[alignment='right']
+        #userBlockLayout-{{ $componentIndex }}[alignment='right']
             .about-alignment {
             flex-direction: row-reverse;
         }
-        #userBlockLayout-{{$componentIndex}}[alignment='left']
+        #userBlockLayout-{{ $componentIndex }}[alignment='left']
             .about-alignment {
             flex-direction: row;
         }
     }
 </style>
 
-
-
 <div
-id="userBlockLayout-{{ $componentIndex }}"
-class="m-[var(--section-spacing)] relative about-section"
-alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
+    id="userBlockLayout-{{ $componentIndex }}"
+    class="m-[var(--section-spacing)] relative about-section"
+    alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
 >
-
     <div
         class="container-1320 mx-auto flex flex-col-reverse md:flex-row items-center flex-wrap gap-6 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px] thumbnail-wrapper">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
-            <div class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden">
-                <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover object-center rounded-lg md:rounded-full primary"
-                    src="{{ $layout_settings[0]->options->image->value->path }}"
-                    alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                />
-
-            </div>
+                <div
+                    class="max-md:max-h-[350px] rounded-lg max-md:overflow-hidden"
+                >
+                    <img
+                        loading="lazy"
+                        class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover object-center rounded-lg md:rounded-full primary"
+                        src="{{ $layout_settings[0]->options->image->value->path }}"
+                        alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
+                        width="{{ $layout_settings[0]->options->image->value->width }}"
+                        height="{{ $layout_settings[0]->options->image->value->height }}"
+                    />
+                </div>
             @else
-                
-                <img 
-                src="/images/blocks/about/about-1.jpg"
-                alt="about fallback image"
-                class="rounded-full primary-fallback-img "
-            />
+                <img
+                    loading="lazy"
+                    src="/images/blocks/about/about-1.jpg"
+                    alt="about fallback image"
+                    class="rounded-full primary-fallback-img"
+                    width="426"
+                    height="600"
+                />
             @endif
             <div
-                class=" border-8 border-white max-w-[256px] relative rounded-full h-[300px] md:h-[354px] -mt-[34%] md:-mt-[50%]  mx-auto md:ml-auto"
+                class="border-8 border-white max-w-[256px] relative rounded-full h-[300px] md:h-[354px] -mt-[34%] md:-mt-[50%] mx-auto md:ml-auto"
             >
                 @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
+                        loading="lazy"
                         class="w-full h-full object-cover rounded-full secondary"
                         src="{{ $layout_settings[1]->options->image->value->path }}"
                         alt="{{ $layout_settings[1]->options->image->value->alt_text }}"
+                        width="{{ $layout_settings[1]->options->image->value->width }}"
+                        height="{{ $layout_settings[1]->options->image->value->height }}"
                     />
                 @else
-                
-                    <img 
-                    src="/images/blocks/about/about-2.jpg"
-                    alt="about fallback image"
-                    class="rounded-full secondary-fallback-img "
-                />
+                    <img
+                        loading="lazy"
+                        src="/images/blocks/about/about-2.jpg"
+                        alt="about fallback image"
+                        class="rounded-full secondary-fallback-img"
+                        width="240"
+                        height="332"
+                    />
                 @endif
             </div>
         </figure>
         <div class="flex-1">
-            @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value )
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title">
+            @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                <h2
+                    class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
+                >
                     {{ $layout_settings[3]->value }}
                 </h2>
             @endif
+
             <div
                 class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
             >
@@ -86,8 +94,13 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
                     <p>{{ $layout_settings[4]->value }}</p>
                 @endif
             </div>
-            @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value )
-                <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value :'javascript:void(0);'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6 section-btn">
+            @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+                <x-button
+                    link="true"
+                    href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value :'javascript:void(0);'}}"
+                    outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"
+                    class="inline-block mt-10 py-3.5 px-6 section-btn"
+                >
                     {{ $layout_settings[5]->value }}
                 </x-button>
             @endif

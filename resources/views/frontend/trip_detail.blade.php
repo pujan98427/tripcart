@@ -168,7 +168,7 @@
 
                     @if ($map)
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-map :map="$map" />
+                            <livewire:trip-map :map="$map" lazy/>
                         </section>
                     @endif
 
@@ -196,7 +196,7 @@
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block">
-                    <div class="sticky top-12">
+                    <div class="sticky top-6">
                         <livewire:trip-booking-widget
                             :pricing="$pricing"
                             :currency="$currency"
@@ -320,8 +320,23 @@
 @endsection
 
 @push("scripts")
+<<<<<<< HEAD
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
+=======
+>>>>>>> e74ce437936cb7f83ea01c30e31c2ae45ec3efd1
     <script>
+        let recaptchaLoaded = false;
+    
+        function loadRecaptcha() {
+            if (!recaptchaLoaded) {
+                let script = document.createElement('script');
+                script.src = "https://www.google.com/recaptcha/api.js";
+                script.defer = true;
+                document.body.appendChild(script);
+                recaptchaLoaded = true; // Ensure the script is only loaded once
+            }
+        }
+    
         function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }

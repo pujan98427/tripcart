@@ -329,7 +329,6 @@
 <!-- Favicon and Apple Touch Icon -->
 @if ($icon)
     <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon"/>
-    <link rel="icon" href="{{ $icon }}" type="image/x-icon"/>
     <link rel="apple-touch-icon" href="{{ $icon }}" />
     <link rel="apple-touch-startup-image" href="{{ $icon }}" />
     <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />

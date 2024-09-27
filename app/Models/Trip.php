@@ -45,7 +45,8 @@ class Trip extends Model
         'other_info',
         'focus_keywords',
         'initial_factory',
-        'is_published'
+        'is_published',
+        'accept_deposit_payment',
     ];
 
     protected $hidden = [

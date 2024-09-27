@@ -144,18 +144,28 @@ function processNestedItems(obj) {
 
 function autoSave(): void {
     editor.save().then((savedData) => {
-        savedData.blocks.forEach((block) => {
-            if (typeof block.data === "string") {
-                block.data = JSON.parse(block.data);
-            }
-            if (block.type === "list") {
-                block.data = processNestedItems(block.data);
-            }
-            if (block.data !== undefined) {
-                block.data.text = getTrimmedText(block.data.text);
-            }
-        });
-
+        savedData.blocks = savedData.blocks
+            .map((block) => {
+                if (typeof block.data === "string") {
+                    block.data = JSON.parse(block.data);
+                }
+                if (block.type === "list") {
+                    block.data = processNestedItems(block.data);
+                }
+                if (block.data !== undefined) {
+                    block.data.text = getTrimmedText(block.data.text);
+                }
+                return block;
+            })
+            .filter(function(block) {
+                if (block.type === "customForm" && block.data.customFormId === "") {
+                    return false;
+                }
+                if (block.type === "image" && block.data === undefined) {
+                    return false;
+                }
+                return true;
+            });
         notes.value = savedData;
         emits("saveNote", notes.value);
     });
@@ -169,7 +179,7 @@ const toggleImageModal = (args = null): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    editorImage.showImage(image.path, image.caption);
+    editorImage.showImage(image);
 }
 
 const addForm = (args = null) => {
@@ -182,6 +192,10 @@ function closeModal() {
 }
 
 const selectCustomForm = async (form) => {
+    if (!form) {
+        customFormModal.value = false;
+        return;
+    }
     selectedCustomForm.value = form;
     customFormModal.value = false;
     let customFormHtml = [],

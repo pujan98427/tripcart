@@ -12,7 +12,7 @@
                 <div class="hidden md:flex items-center gap-4 font-semibold">
                     <span class="">We Accept:</span>
                     <figure class="">
-                        <img src="{{ asset('images/payByCard.png') }}" alt="">
+                        <img loading="lazy" src="{{ asset('images/payByCard.png') }}" alt="pay-by-card" width="154" height="32">
                     </figure>
                 </div>
             @endif

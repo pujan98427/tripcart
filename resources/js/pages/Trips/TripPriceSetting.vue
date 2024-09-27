@@ -222,6 +222,7 @@ watch(
 const store = useAccountStore();
 // const currency = ref("");
 onMounted(async () => {
+    await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
     onEvent("tripChangeEventHandler", (data) => {
@@ -700,83 +701,85 @@ function errorMessage(
 
         <!-- // Deposit Payment -->
         <div class="border-b border-base-30 mt- my-6"></div>
-        <h2>Deposit Amount</h2>
-        <div class="space-y-6 mt-6">
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        for="currency"
-                        class="text-sm font-semibold text-base-100"
-                    >
-                        Select Deposit Type
-                    </label>
+        <div v-if="store.companyProfile.accept_deposit_payment">
+            <h2>Deposit Amount</h2>
+            <div class="space-y-6 mt-6">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="currency"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Select Deposit Type
+                        </label>
+                    </div>
+                    <div class="w-full space-x-4">
+                        <RadioToggle
+                            v-model="depositType"
+                            name="customForm"
+                            label="Percentage"
+                            value="percentage"
+                            @change.prevent="globalDepositValue = ''"
+                        ></RadioToggle>
+                        <RadioToggle
+                            v-model="depositType"
+                            name="customForm"
+                            label="Fixed Amount"
+                            value="fixed_amount"
+                            @change.prevent="globalDepositValue = ''"
+                        ></RadioToggle>
+                    </div>
                 </div>
-                <div class="w-full space-x-4">
-                    <RadioToggle
-                        v-model="depositType"
-                        name="customForm"
-                        label="Percentage"
-                        value="percentage"
-                        @change.prevent="globalDepositValue = ''"
-                    ></RadioToggle>
-                    <RadioToggle
-                        v-model="depositType"
-                        name="customForm"
-                        label="Fixed Amount"
-                        value="fixed_amount"
-                        @change.prevent="globalDepositValue = ''"
-                    ></RadioToggle>
-                </div>
-            </div>
 
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        for="currency"
-                        class="text-sm font-semibold text-base-100"
-                    >
-                        Deposit
-                        <span
-                            v-text="
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="currency"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Deposit
+                            <span
+                                v-text="
                                 depositType === 'percentage'
                                     ? 'Percentage'
                                     : 'Fixed Amount'
                             "
-                        ></span>
-                    </label>
-                </div>
-                <div class="w-full">
-                    <div class="flex">
+                            ></span>
+                        </label>
+                    </div>
+                    <div class="w-full">
+                        <div class="flex">
                         <span
                             class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
                             v-if="depositType !== 'percentage'"
                         >
                             <span v-if="currency.length > 0">{{
-                                currency
-                            }}</span>
+                                    currency
+                                }}</span>
                         </span>
-                        <Input
-                            v-model="depositValue"
-                            class="max-w-[256px] remove-spin-button"
-                            type="number"
-                            :placeholder="globalDepositValue"
-                            :class="
+                            <Input
+                                v-model="depositValue"
+                                class="max-w-[256px] remove-spin-button"
+                                type="number"
+                                :placeholder="globalDepositValue"
+                                :class="
                                 depositType === 'percentage'
                                     ? 'rounded-r-[0]'
                                     : 'rounded-l-[0]'
                             "
-                        />
-                        <span
-                            class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
-                            v-if="depositType === 'percentage'"
+                            />
+                            <span
+                                class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                v-if="depositType === 'percentage'"
                             >%</span
-                        >
+                            >
+                        </div>
+                        <ValidationError :errors="priceError.deposit_value" />
                     </div>
-                    <ValidationError :errors="priceError.deposit_value" />
                 </div>
             </div>
+            <div class="border-t border-base-30 mt-6 mb-8"></div>
         </div>
-        <div class="border-t border-base-30 mt-6 mb-8"></div>
     </div>
 </template>
 <style scoped>

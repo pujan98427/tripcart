@@ -488,14 +488,26 @@ const checkFocusKeyword = async (): void => {
     const focusKeywordInImageAltIndex = additionalSEO.value.findIndex(
         (el) => el.slug === "focus-keyword-in-image-alt",
     );
+
     if (focusKeywordInImageAltIndex !== -1) {
-        const images = pageContent.value?.blocks?.filter((el) => {
-            return el.type === "image";
-        });
+        const images = pageContent.value?.blocks?.filter(
+            (el) => el.type === "image",
+        );
+
         if (images) {
-            // console.log(images);
-            // TODO
-            // additionalSEO.value[focusKeywordInImageAltIndex].status = "correct";
+            // Extract alt texts from images, normalize them, and join into a single string
+            const altTexts = images
+                .map((el) => el.data.alt.replaceAll("-", " ").toLowerCase())
+                .join(" ");
+
+            // Check if any focus keyword is in the image alt texts
+            const isInAltText = focusKeywordsForOperation?.some((keyword) =>
+                altTexts.includes(keyword),
+            );
+
+            // Update the status based on the presence of focus keywords in image alt texts
+            additionalSEO.value[focusKeywordInImageAltIndex].status =
+                isInAltText ? "correct" : "fail";
         }
     }
 

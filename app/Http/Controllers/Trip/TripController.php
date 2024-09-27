@@ -13,6 +13,7 @@ use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
+use App\Models\Gallery;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripActivity;
@@ -31,6 +32,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
@@ -148,10 +151,26 @@ class TripController extends Controller
                 Galleryable::where([['galleryable_id', $trip->id], ['galleryable_type', Trip::class],])->delete();
 
                 foreach (json_decode($request->gallery_ids, true) as $galleryId) {
+                    $galleryImage = Gallery::select(['image'])->where('id', $galleryId)->first();
+                    /**
+                     * Create Tour Image Thumbnail
+                     */
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $galleryImage->image;
+                    file_exists('storage/tour-thumbnails') || mkdir('storage/tour-thumbnails', 0775, true);
+                    $manager = new ImageManager(new Driver());
+                    $thumbnailImage = $manager->read($fileLocation);
+                    $thumbnailImage->scale(width: 600, height: 400);
+                    $thumbnailPath = 'storage/tour-thumbnails/' . $galleryImage->image;
+                    if (!file_exists(dirname($thumbnailPath))) {
+                        mkdir(dirname($thumbnailPath), 0775, true);
+                    }
+                    $thumbnailImage->save($thumbnailPath);
+
                     GalleryService::updateOrCreateGalleryAssociations([
                         'gallery_id'       => $galleryId,
                         'galleryable_id'   => $trip->id,
-                        'galleryable_type' => Trip::class
+                        'galleryable_type' => Trip::class,
+                        'thumbnail_path'        => $thumbnailPath,
                     ]);
                 }
             }
@@ -476,8 +495,9 @@ class TripController extends Controller
 
         $agency = auth()->user()->agency;
         $agency->update([
-            'deposit_type' => $request->depositType,
-            'deposit_value' => $request->depositValue,
+            'accept_deposit_payment' => $request->acceptDepositPayment,
+            'deposit_type'           => $request->depositType,
+            'deposit_value'          => $request->depositValue,
         ]);
 
         /**
