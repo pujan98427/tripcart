@@ -102,15 +102,23 @@ class TripResource extends JsonResource
 
     public function getGalleryImages($trip, $user_id)
     {
-        $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
+        $trip_gallery      = $trip->galleries->map(function ($item, $index) use ($user_id) {
+        $image = null;
+
+        if ($item->thumbnail && $index > 0) {
+            // Get the path of thumbnail for images except for featured image
+            $image = asset($item->thumbnail);
+        } elseif ($item->image) {
+            // Get featured image
+            $image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
+        }
             return [
                 'id'            => $item->id,
-                'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
+                'image'         => $image,
                 'image_title'   => $item->title,
                 'image_caption' => $item->caption,
                 'image_width'   => $item->width,
                 'image_height'  => $item->height,
-                'thumbnail_path'     => $item->thumbnail ? asset($item->thumbnail) : null,
             ];
         });
         $itinerary_gallery = collect([]);
