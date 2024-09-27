@@ -90,7 +90,7 @@ const fetchReviewData = async () => {
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Reviews</h2>
                 <Subdued>
-                    Configure review information in trip detail page, allowing customers to look at reviews from various platform.
+                    Configure review information on the trip detail page, allowing customers to view reviews from various platforms.
                 </Subdued>
                 <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"></div>
                 <div class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6">
