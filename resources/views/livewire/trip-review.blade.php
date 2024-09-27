@@ -52,7 +52,7 @@
                 <div
                     class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
                 >
-                    @foreach ($tripadvisor_reviews['reviews'] as $tripadvisor_review)
+                    @foreach ($tripadvisorData as $tripadvisor_review)
                         <div class="">
                             <div class="flex items-center gap-4">
                                 <img
@@ -126,11 +126,14 @@
                             </span>
                             Write a Review
                         </x-button>
-                        <button
-                            class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
-                        >
-                            Load More Reviews
-                        </button>
+                        @if ($currentTripadvisorIndex < count($tripadvisor_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('tripadvisor')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -181,7 +184,7 @@
                 <div
                     class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
                 >
-                    @foreach ($google_reviews['reviews'] as $google_review)
+                    @foreach ($googleData as $google_review)
                         <div class="">
                             <div class="flex items-center gap-4">
                                 <img
@@ -244,11 +247,14 @@
                             </span>
                             Write a Review on Google
                         </x-button>
-                        <button
-                            class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
-                        >
-                            Load More Reviews
-                        </button>
+                        @if ($currentGoogleIndex < count($google_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('google')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -296,7 +302,7 @@
                 <div
                     class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
                 >
-                    @foreach ($trustpilot_reviews['reviews'] as $trustpilot_review)
+                    @foreach ($trustpilotData as $trustpilot_review)
                         <div class="">
                             <div class="flex items-center gap-4">
                                 @if (array_key_exists('consumer_image', $trustpilot_review))
@@ -375,11 +381,14 @@
                             </span>
                             Write a Review on Trustpilot
                         </x-button>
-                        <button
-                            class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
-                        >
-                            Load More Reviews
-                        </button>
+                        @if ($currentTrustpilotIndex < count($trustpilot_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('trustpilot')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
                     </div>
                 </div>
             </div>
