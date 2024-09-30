@@ -334,6 +334,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
+        Route::post('/focus-keyword/{pageType}/{pageId}', [PageSocialSeoSettingController::class, 'focusKeyword']);
+        Route::get('/trip-details/{pageId}', [PageSocialSeoSettingController::class, 'tripDetails']);
     });
 
     /**

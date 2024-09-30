@@ -204,7 +204,13 @@ watch(() => formData.value.description, (newDescription, oldDescription) => {
     }
     ensureFontLoaded();
 });
-
+watch(
+    formData,
+    () => {
+        emitEvent("seo-synchronizer", {title:formData.value.title, description:formData.value.description});
+    },
+    { deep: true },
+);
 // Function to measure text width with specified font properties
 const getTextWidth = (text, fontStyle) => {
   const canvas = document.createElement('canvas');
