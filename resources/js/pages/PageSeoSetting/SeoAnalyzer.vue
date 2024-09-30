@@ -347,6 +347,29 @@ const pageContent = computed(() => {
             } else {
                 blocks.push(tripDetails.value.other_info);
             }
+            if (tripDetails.value?.galleries) {
+                if (tripDetails.value.galleries?.tour) {
+                    if (Array.isArray(tripDetails.value.galleries.tour)) {
+                        blocks.push(...tripDetails.value.galleries.tour);
+                    } else {
+                        blocks.push(tripDetails.value.galleries.tour);
+                    }
+                }
+                if (tripDetails.value.galleries?.itinerary) {
+                    if (Array.isArray(tripDetails.value.galleries.itinerary)) {
+                        blocks.push(...tripDetails.value.galleries.itinerary);
+                    } else {
+                        blocks.push(tripDetails.value.galleries.itinerary);
+                    }
+                }
+                if (tripDetails.value.galleries?.map) {
+                    if (Array.isArray(tripDetails.value.galleries.map)) {
+                        blocks.push(...tripDetails.value.galleries.map);
+                    } else {
+                        blocks.push(tripDetails.value.galleries.map);
+                    }
+                }
+            }
             return {
                 time: Date.now(),
                 blocks: Array.isArray(blocks) ? blocks : Array.from(blocks),
