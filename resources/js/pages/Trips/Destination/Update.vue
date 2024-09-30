@@ -32,6 +32,7 @@ import Marker from "@editorjs/marker";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -50,6 +51,7 @@ let seoSelectedImage = ref({ facebook: null, twitter: null });
 let seoSocialType = ref(null);
 const selectedImage = ref(null);
 const destinationSeo = ref(false);
+const seoSnippets = ref(false);
 const formData = ref<FormDataInterface>({
     id: null,
     name: "",
@@ -241,10 +243,15 @@ const removeSeoSelectedImage = (socialType: string) => {
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
-
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
+    destinationSeo.value = !destinationSeo.value;
+}
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    destinationSeo.value = false;
+    seoSnippets.value = false;
     seoSocialType.value = null;
 }
 
@@ -496,7 +503,7 @@ const saveNote = (note) => {
                     </div>
 
                     <PageSeoSetting
-                        v-if="destinationSeo"
+                        v-if="seoSnippets"
                         :description="formData.description"
                         :page-id="formData.id"
                         :agency-id="accountStore.companyProfile.id"
@@ -505,11 +512,24 @@ const saveNote = (note) => {
                         :title="formData.name"
                         :url="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
                         page-type="destination"
-                        style="z-index: 9999"
+                        style="z-index: 99999"
                         @closeModal="closeSeoModal"
                         @openSeoGallery="toggleSeoImageDialog"
                         @selectSeoImage="selectThisImage"
                     />
+                    <div
+                        class="fixed top-[58px] bottom-0 right-0 left-0 w-auto z-[99998]"
+                        v-if="destinationSeo"
+                    >
+                        <div
+                            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
+                        >
+                            <SeoAnalyzer
+                                @handleSeoModal="handleSeoModal"
+                                @closeSeoAnalyzer="closeSeoAnalyzer"
+                            />
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>

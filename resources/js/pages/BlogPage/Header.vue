@@ -5,7 +5,7 @@ import RankSvg from "@/svgs/RankSvg.vue";
 import KidStarSvg from "@/svgs/KidStarSvg.vue";
 import DataFlowSvg from "@/svgs/DataFlowSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import { useEventBus } from "@/eventBus";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
@@ -22,7 +22,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { deleteSinglePost } from "@/services/post";
 import PreviewLink from "@/components/PreviewLink.vue";
-
+const { emitEvent } = useEventBus();
 const toast = createToaster();
 const router = useRouter();
 const store = usePageStore();
@@ -87,6 +87,7 @@ const removeImageFromGallery = (imageId) => {
 };
 
 const submit = (published) => {
+    emitEvent("save-focus-keyword");
     return emits("submit", published);
 };
 

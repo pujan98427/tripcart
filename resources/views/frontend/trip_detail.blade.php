@@ -109,7 +109,7 @@
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
-                            'reviews' => false,
+                            'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]"
                         />
                     </div>
@@ -169,6 +169,16 @@
                     @if ($map)
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
                             <livewire:trip-map :map="$map" lazy/>
+                        </section>
+                    @endif
+                    @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+                        <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
+                            <livewire:trip-review
+                                :review_label="$review_label"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                            />
                         </section>
                     @endif
 
@@ -320,6 +330,10 @@
 @endsection
 
 @push("scripts")
+<<<<<<< HEAD
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
+=======
+>>>>>>> e74ce437936cb7f83ea01c30e31c2ae45ec3efd1
     <script>
         let recaptchaLoaded = false;
     

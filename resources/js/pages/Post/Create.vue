@@ -31,6 +31,7 @@ import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import PageEditor from "@/components/PageEditor.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -44,6 +45,7 @@ const seoData = ref<Array<any>>([]);
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const postSeo = ref(false);
+const seoSnippets = ref(false);
 const showTempPreviewLink = ref(false);
 const tempPreviewMessage = ref("");
 let seoSocialType = ref(null);
@@ -108,6 +110,12 @@ const fetchParentData = async () => {
 };
 
 function toggleSeoModal() {
+    postSeo.value = !postSeo.value;
+}
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
     postSeo.value = !postSeo.value;
 }
 
@@ -223,7 +231,6 @@ watch(
     }, 600),
 );
 
-
 const postUrl = computed(() => {
     const { agency_domain } = authStore.user;
     const { slug, published } = formData.value;
@@ -233,7 +240,6 @@ const postUrl = computed(() => {
 
     return slug ? `${agency_domain}/preview/${slug}/` : `${agency_domain}/`;
 });
-
 
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
@@ -378,7 +384,7 @@ const toggleImageModalPostSocial = (args = null): void => {
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    postSeo.value = false;
+    seoSnippets.value = false;
 }
 
 function selectThisImage(image: Image, socialType = null) {
@@ -431,7 +437,7 @@ function PostTitle(text) {
                 @toggleCategoryModalPost="toggleCategoryModal"
             />
             <main>
-                <section class="">
+                <section>
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
                             <h2
@@ -568,36 +574,51 @@ function PostTitle(text) {
                             </transition>
                         </div>
                     </div>
-                    <PageSeoSetting
-                        v-if="postSeo"
-                        :page-id="formData.id"
-                        :agency-id="accountStore.companyProfile.id"
-                        :seoSelectedImage="seoSelectedImage"
-                        :slug="formData.slug"
-                        :title="formData.title"
-                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                        page-type="post"
-                        style="z-index: 9999"
-                        @closeModal="closeSeoModal"
-                        @openSeoGallery="toggleImageModalPostSocial"
-                        @selectSeoImage="selectThisImage"
-                        class="!z-[999999]"
-                    />
+
                     <div
                         class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
                         v-if="showTempPreviewLink"
                     >
                         <p class="inline-flex items-center">
                             {{ tempPreviewMessage }}
-                            <PreviewLink v-if="formData.published" :url="postUrl" class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg">
-                                <template #linkContent>
-                                    View post
-                                </template>
+                            <PreviewLink
+                                v-if="formData.published"
+                                :url="postUrl"
+                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                            >
+                                <template #linkContent> View post </template>
                             </PreviewLink>
                         </p>
                     </div>
                 </section>
+                <SeoAnalyzer
+                    :mode="postSeo"
+                    :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
+                    page-type="post"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                    :title="formData.title"
+                    :content="formData?.description"                    
+                    :focus-keywords="formData?.focus_keywords??[]"                    
+                    @handleSeoModal="handleSeoModal"
+                    @closeSeoAnalyzer="closeSeoAnalyzer"
+                />
             </main>
+            <PageSeoSetting
+                v-if="seoSnippets"
+                :page-id="formData.id"
+                :agency-id="accountStore.companyProfile.id"
+                :seoSelectedImage="seoSelectedImage"
+                :slug="formData.slug"
+                :title="formData.title"
+                :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                page-type="post"
+                style="z-index: 9999"
+                @closeModal="closeSeoModal"
+                @openSeoGallery="toggleImageModalPostSocial"
+                @selectSeoImage="selectThisImage"
+                class="!z-[9999999]"
+            />
         </div>
     </Layout>
 </template>

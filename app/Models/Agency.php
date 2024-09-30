@@ -268,6 +268,11 @@ class Agency extends Model
         return $this->hasOne(BookingFee::class, 'agency_id');
     }
 
+    public function review()
+    {
+        return $this->hasOne(Review::class, 'agency_id');
+    }
+
     protected static function booted()
     {
         static::saved(function ($model) {

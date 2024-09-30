@@ -6,7 +6,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
-import { onMounted,onUnmounted, ref } from "vue";
+import { onMounted,onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import Editor from "@/components/Editor.vue";
 import { useEventBus } from '@/eventBus';
@@ -118,6 +118,14 @@ onUnmounted(() => {
         createIncludeExcludes({is_toster:false});
     }
 });
+watch(
+    includesExcludes,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"includes_list", blocks: includesExcludes.value?.includes_list?.blocks});
+        emitEvent("trip-detail-event-handler",{type:"excludes_list", blocks: includesExcludes.value.excludes_list?.blocks});
+    },
+    { deep: true },
+);
 </script>
 <template>
     <div class="">

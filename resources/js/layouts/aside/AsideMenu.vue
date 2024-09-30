@@ -204,6 +204,11 @@ const allMenuItems = [
                     "custom-css",
                 ],
             },
+            {
+                label: "Reviews",
+                icon: false,
+                to: { name: "reviews" },
+            },
             { label: "Form Builder", icon: false, to: { name: "form" } },
         ],
     },
