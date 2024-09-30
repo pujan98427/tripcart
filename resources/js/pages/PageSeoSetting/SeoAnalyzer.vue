@@ -629,11 +629,10 @@ const checkFocusKeyword = async (): void => {
                 new RegExp(focusKeywordsForOperation.join("|"), "gi"),
             )?.length || 0; // Default to 0 if null
 
-        const keywordDensity = (
+        const keywordDensity = focusKeywordsForOperation.length?(
             (combinationAppears / pageContentText?.length) *
             100
-        ).toFixed(2);
-
+        ).toFixed(2):"0.00";
         const seoItem = additionalSEO.value[keywordDensityIndex];
 
         // Set title and alt based on keyword density
