@@ -262,11 +262,21 @@ const mapTripDetails = (data) => {
             case "faqs":
                 tripDetails.value.faqs = mapBlocks(data.blocks);
                 break;
+            case "tour-gallery":
+                tripDetails.value.galleries.tour = mapGallery(data.images);
+                break;
+            case "itinerary-gallery":
+                tripDetails.value.galleries.itinerary = mapGallery(data.images);
+                break;
+            case "map-gallery":
+                tripDetails.value.galleries.map = mapGallery(data.images);
+                break;
             default:
                 break;
         }
     }
 };
+
 const mapBlocks = (blocks) => {
     return blocks.map((block) => {
         if (block.type === "nestedList") {
@@ -305,6 +315,22 @@ const mapBlocks = (blocks) => {
             };
         }
         return block;
+    });
+};
+
+const mapGallery = (images) => {
+    return images.map((image) => {
+        return {
+            id: "img-" + Math.floor(Math.random() * 10000),
+            type: "image",
+            data: {
+                url: image.path,
+                caption: image.caption,
+                alt: image.alt_text,
+                width: image.width,
+                height: image.height,
+            },
+        };
     });
 };
 
