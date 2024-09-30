@@ -7,6 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class TripReview extends Component
 {
+    public $review_label = null;
     public $tripadvisor_reviews = null;
     public $google_reviews = null;
     public $trustpilot_reviews = null;
@@ -18,8 +19,9 @@ class TripReview extends Component
     public $trustpilotData = [];
     public $currentTrustpilotIndex = 0;
 
-    public function mount($tripadvisor_reviews, $google_reviews, $trustpilot_reviews)
+    public function mount($review_label, $tripadvisor_reviews, $google_reviews, $trustpilot_reviews)
     {
+        $this->review_label = $review_label;
         $this->tripadvisor_reviews = $tripadvisor_reviews;
         $this->google_reviews = $google_reviews;
         $this->trustpilot_reviews = $trustpilot_reviews;
