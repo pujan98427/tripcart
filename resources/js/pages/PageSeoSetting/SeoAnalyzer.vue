@@ -6,6 +6,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import VSelect from "vue-select";
 import { useAuthStore } from "@/store/useAuthStore.js";
+import ValidationError from "@/components/ValidationError.vue";
 import {
     getSeoSetting,
     fetchTripDetails,
@@ -59,7 +60,9 @@ const props = defineProps({
         default: null,
     },
 });
-
+const errors = ref({
+    focusKeyword: "",
+});
 const seoData = ref({
     title: "",
     description: "",
@@ -170,7 +173,6 @@ const titleReadabilitySEO = ref([
     },
 ]);
 
-const keywords = ref([]);
 const selectedKeywords = ref(props.focusKeywords);
 const typedKeyword = ref("");
 
@@ -178,10 +180,16 @@ const onSearch = (search) => {
     typedKeyword.value = search;
 };
 
-const addKeyword = () => {
-    if (typedKeyword.value && !keywords.value.includes(typedKeyword.value)) {
-        keywords.value.push(typedKeyword.value);
-        selectedKeywords.value.push(typedKeyword.value);
+const addKeyword = () => {    
+    if (
+        typedKeyword.value &&
+        !selectedKeywords.value.includes(typedKeyword.value)
+    ) {
+        if (selectedKeywords.value.length < 5) {
+            selectedKeywords.value.push(typedKeyword.value);
+        } else {
+            errors.value.focusKeyword = "You may include up to five target keywords for optimal focus.";
+        }
     }
     typedKeyword.value = "";
 };
@@ -629,10 +637,9 @@ const checkFocusKeyword = async (): void => {
                 new RegExp(focusKeywordsForOperation.join("|"), "gi"),
             )?.length || 0; // Default to 0 if null
 
-        const keywordDensity = focusKeywordsForOperation.length?(
-            (combinationAppears / pageContentText?.length) *
-            100
-        ).toFixed(2):"0.00";
+        const keywordDensity = focusKeywordsForOperation.length
+            ? ((combinationAppears / pageContentText?.length) * 100).toFixed(2)
+            : "0.00";
         const seoItem = additionalSEO.value[keywordDensityIndex];
 
         // Set title and alt based on keyword density
@@ -800,6 +807,7 @@ const setSEOStatus = (status: string): void => {
 watch(
     selectedKeywords,
     () => {
+        errors.value.focusKeyword = "";
         checkFocusKeyword();
     },
     { deep: true },
@@ -856,7 +864,7 @@ watch(
                         </label>
                         <v-select
                             v-model="selectedKeywords"
-                            :options="keywords"
+                            :options="selectedKeywords"
                             clearable
                             class="w-full mt-2 text-sm"
                             placeholder="Focus Keyword"
@@ -869,6 +877,7 @@ watch(
                                 <span>No options available</span>
                             </template>
                         </v-select>
+                        <ValidationError :error="errors?.focusKeyword" />
                     </fieldset>
                 </div>
                 <div class="border-b border-base-20 my-4"></div>
