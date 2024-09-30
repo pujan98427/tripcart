@@ -330,10 +330,6 @@
 @endsection
 
 @push("scripts")
-<<<<<<< HEAD
-    <script src="https://www.google.com/recaptcha/api.js" defer></script>
-=======
->>>>>>> e74ce437936cb7f83ea01c30e31c2ae45ec3efd1
     <script>
         let recaptchaLoaded = false;
     
