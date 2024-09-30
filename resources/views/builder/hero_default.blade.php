@@ -481,7 +481,7 @@
             const preloadFeaturedImage = document.createElement("link");
             preloadFeaturedImage.rel = "preload";
             preloadFeaturedImage.as = "image";
-            preloadFeaturedImage.href = `{{ $layout_settings[0]->options->image->value->path ?? asset('/images/static/hero_bg.jpg') }}`;
+            preloadFeaturedImage.href = `{{ $layout_settings[0]->options->image->value->path ?? \App::environment === 'local' ? asset('/images/static/hero_bg.jpg') : secure_asset('/images/static/hero_bg.jpg') }}`;
             document.head.appendChild(preloadFeaturedImage);
         });
     }
