@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusType;
+use App\Services\Cache\TripCacheService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -94,5 +95,15 @@ class Booking extends Model
     public function trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
     }
 }
