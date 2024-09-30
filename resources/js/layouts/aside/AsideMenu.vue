@@ -370,12 +370,12 @@ const currentOnboardingItem = computed(() => {
 });
 const nextWizard = () => {
     useOnBoarding.clickNext();
-    setActiveSubmenus(); // Recalculate active submenus based on new wizard step
+    setActiveSubmenus(); 
 };
 
 const previousWizard = () => {
     useOnBoarding.clickPrevious();
-    setActiveSubmenus(); // Recalculate active submenus based on previous wizard step
+    setActiveSubmenus(); 
 };
 
 watch(route, setActiveSubmenus, { immediate: true });
@@ -391,7 +391,7 @@ onBeforeMount(() => {
 const onboardingAside = ref(true);
 
 const handleOnboardingAsideChange = (value) => {
-  onboardingAside.value = value;
+    onboardingAside.value = value;
 };
 </script>
 

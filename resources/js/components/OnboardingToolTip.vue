@@ -20,14 +20,7 @@ function closeOnboardingAside() {
     useOnBoarding.emptyWizardIndex();
     onboardingAside.value = false;
     localStorage.setItem("hide-onboarding-aside", String(true));
-    // axios
-    //     .post("/api/v1/users/hide-onboarding")
-    //     .then((response) => {    
-    //       
-    //     })
-    //     .catch((error) => {
-    //         console.log(error.response.data);
-    //     });
+   
 }
 
 const props = defineProps<PropsInterface>();
