@@ -2,25 +2,45 @@
     <div class="relative trip-gallery">
         <div
             class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2 max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
-            
         >
             @foreach ($slide_galleries as $index => $gallery)
                 <a
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
-                   onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($gallery) }}')"
+                    onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
-                    <img
-                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image {{$index >= 1 ? 'h-[280px]':'h-full'}}"
-                        srcset="
-                            {{ $gallery["image"] }} 480w,
-                            {{ $gallery["image"] }} 800w
-                        "
-                        sizes="(max-width: 600px) 480px,
-                            800px"
-                        src="{{ $gallery["image"] }}"
-                        alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title']??$gallery['image_caption'])) }}"
-                        title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption']??$gallery['image_title'])) }}"
-                    />
+                @if($index > 0)
+                <img
+                    loading="lazy"
+                    class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
+                    srcset="
+                        {{ $gallery["thumbnail_image"] }} 480w,
+                        {{ $gallery["thumbnail_image"] }} 800w
+                    "
+                    sizes="(max-width: 600px) 480px,
+                        800px"
+                    src="{{ $gallery["thumbnail_image"] }}"
+                    width="{{ $gallery["image_width"] }}"
+                    height="{{ $gallery["image_height"] }}"
+                    alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                    title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                />
+                @else
+                <img
+                    loading="lazy"
+                    class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
+                    srcset="
+                        {{ $gallery["image"] }} 480w,
+                        {{ $gallery["image"] }} 800w
+                    "
+                    sizes="(max-width: 600px) 480px,
+                        800px"
+                    src="{{ $gallery["image"] }}"
+                    width="{{ $gallery["image_width"] }}"
+                    height="{{ $gallery["image_height"] }}"
+                    alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                    title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                />
+                @endif
 
                     <span
                         class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -48,7 +68,7 @@
             <button
                 id="openGallery"
                 class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-10 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
-               onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '')"
+                onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '')"
             >
                 <span>
                     <svg
@@ -71,20 +91,30 @@
             </button>
         @endif
     </div>
-
-
 </div>
 <script src="{{ asset("js/fslightbox.js") }}"></script>
 <script>
-    function openGallery(images, imageDetail='') {        
-        let startIndex=0;
+    // Preloading the featured image
+    const imagegalleries = @json($galleries);
+    document.addEventListener('DOMContentLoaded', function() {
+        if(Object.keys(imagegalleries).length > 0){
+            const preloadFeaturedImage = document.createElement("link");
+            preloadFeaturedImage.rel = "preload";
+            preloadFeaturedImage.as = "image";
+            preloadFeaturedImage.href = imagegalleries[0].image;
+            document.head.appendChild(preloadFeaturedImage);
+        }
+    });
+
+    function openGallery(images, imageDetail = '') {
+        let startIndex = 0;
         images = JSON.parse(images);
 
-        if(imageDetail){
+        if (imageDetail) {
             const image = JSON.parse(imageDetail);
             const index = images.indexOf(image.image);
             if (index !== -1) {
-                startIndex  = index;
+                startIndex = index;
             }
         }
 
@@ -94,9 +124,8 @@
         lightbox.open(startIndex);
     }
     document.addEventListener('livewire:init', () => {
-       Livewire.on('slideshowgallery', () => {
-           document.getElementById("openGallery").click();
-       });
+        Livewire.on('slideshowgallery', () => {
+            document.getElementById('openGallery').click();
+        });
     });
 </script>
-

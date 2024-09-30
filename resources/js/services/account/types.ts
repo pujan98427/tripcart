@@ -84,6 +84,7 @@ export type Agency = {
     country?: Country | null;
     website_info?: WebsiteInfo | null;
     site_password?: string | null;
+    accept_deposit_payment?: boolean | null;
     deposit_type?: string | null;
     deposit_value?: string | null;
 };

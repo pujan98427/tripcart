@@ -36,7 +36,7 @@ class TopFooter extends Component
         $this->layout_settings = $settings?$settings[0]->layout_settings:null;
         $this->style_settings = $settings?$settings[1]->style_settings:null;
         $this->showImage = $this->layout_settings && $this->layout_settings[0] && $this->layout_settings[0]->value;
-        $this->footerImage = $this->layout_settings && $this->layout_settings[1]->options && $this->layout_settings[1]->options->image && $this->layout_settings[1]->options->image->value?$this->layout_settings[1]->options->image->value->path:null;
+        $this->footerImage = $this->layout_settings && $this->layout_settings[1]->options && $this->layout_settings[1]->options->image && $this->layout_settings[1]->options->image->value?$this->layout_settings[1]->options->image->value:null;
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'104892')));
     }
 

@@ -4,10 +4,11 @@
             <figure class="w-[100px] h-[100px]">
                 @if ($trip->defaultImage)
                     <img class="rounded-2xl w-full h-full object-cover"
+                        loading="lazy"
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         height="100px" width="100px" alt="{{ $trip->defaultImage->image->title }}">
                 @else
-                    <img class="rounded-2xl w-full h-full object-cover" src="/images/blocks/activities/activities-1.jpg"
+                    <img class="rounded-2xl w-full h-full object-cover" loading="lazy" src="/images/blocks/activities/activities-1.jpg"
                         height="100px" width="100px" alt="fallback-img">
                 @endif
             </figure>
@@ -72,7 +73,7 @@
                                     <input type="hidden" name="category[{{ $loop->index }}][categoryDiscountAmount]"
                                         form="checkout-form" value="{{ $price['discount_amount'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][price]"
-                                        form="checkout-form" value="{{ $price['crossed_price'] }}" />
+                                        form="checkout-form" value="{{ $price['initial_selling_price'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][quantity]"
                                         form="checkout-form" value="{{ $travellerDetail[$price['category']] }}" />
                                 @endif
@@ -145,7 +146,7 @@
                         <span class="text-tc_sm">
                             {{ $bookingFee->booking_fee_label }}
                         </span>
-                        @if ($bookingFee->booking_fee_tooltip && $bookingFee->booking_fee_tooltip !== null)
+                        @if ($bookingFee->booking_fee_tooltip)
                             <div class="group relative">
                                 <x-svgs.TooltipSvg />
                                 <x-tooltip>{{ $bookingFee->booking_fee_tooltip }}</x-tooltip>

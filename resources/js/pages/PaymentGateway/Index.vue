@@ -182,7 +182,7 @@ const toggleImageModalCart = (args = null): void => {
 };
 
 function selectThisImage(image, socialType = null) {
-    editorImage.showImage(image.path, image.caption);
+    editorImage.showImage(image);
 }
 </script>
 

@@ -89,6 +89,7 @@
                 @foreach ($galleries as $image)
                     <img
                         class="rounded-2xl  align-top w-full h-full object-cover"
+                        loading="lazy"
                         src="{{ Storage::url( DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $image->image) }}"
                         width="321" height="250" alt="">
                 @endforeach
@@ -97,8 +98,10 @@
             <div
                 class="absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
                 <img
+                    loading="lazy"
                     class="rounded-2xl"
                     src="https://placehold.co/321x250"
+                    width="321" height="250"
                     alt="">
             </div>
         @endif

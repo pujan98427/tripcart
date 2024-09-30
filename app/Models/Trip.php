@@ -43,7 +43,8 @@ class Trip extends Model
         'difficulty_level_id',
         'other_info',
         'initial_factory',
-        'is_published'
+        'is_published',
+        'accept_deposit_payment',
     ];
 
     protected $hidden = [
@@ -171,7 +172,7 @@ class Trip extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
     }
 
     public function bookings(): HasMany
