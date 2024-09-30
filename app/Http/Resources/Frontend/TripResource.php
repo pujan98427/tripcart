@@ -6,6 +6,7 @@ use App\Services\GalleryService;
 use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 class TripResource extends JsonResource
 {
@@ -103,6 +104,14 @@ class TripResource extends JsonResource
     public function getGalleryImages($trip, $user_id)
     {
         $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
+
+            $thumbnail_image = null;
+            if(data_get($item, 'pivot.thumbnail_path')){
+                $thumbnail_image = App::Environment() === 'local' ? asset($item->pivot->thumbnail_path) : secure_asset($item->pivot->thumbnail_path);
+            } else if($item->image){
+                $thumbnail_image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
+            }
+            
             return [
                 'id'            => $item->id,
                 'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
@@ -110,7 +119,7 @@ class TripResource extends JsonResource
                 'image_caption' => $item->caption,
                 'image_width'   => $item->width,
                 'image_height'  => $item->height,
-                'thumbnail_image' => data_get($item, 'pivot.thumbnail_path') ? asset($item->pivot->thumbnail_path) : null,
+                'thumbnail_image' => $thumbnail_image,
             ];
         });
         $itinerary_gallery = collect([]);
