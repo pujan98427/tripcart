@@ -39,7 +39,7 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
 
     // Reset to the last index (used to jump to the last onboarding step)
     function emptyWizardIndex() {
-        wizardIndex.value = totalSteps.value - 1; // Set to the last step dynamically
+        wizardIndex.value = totalSteps.value ; // Set to the last step dynamically
     }
 
     // Set the onboarding steps to control the wizard navigation

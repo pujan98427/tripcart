@@ -231,7 +231,7 @@ const allMenuItems = [
                 to: { name: "custom-domain" },
                 title: "Custom Domain",
                 description: "Set custom domains",
-                onboarding: false,
+                onboarding: true,
             },
             {
                 label: "SEO",
@@ -239,7 +239,7 @@ const allMenuItems = [
                 to: { name: "seo" },
                 title: "SEO",
                 description: "Manage SEO settings",
-                onboarding: false,
+                onboarding: true,
             },
         ],
     },
@@ -261,7 +261,7 @@ const allMenuItems = [
                 to: { name: "payment-gateways" },
                 title: "Payment Gateways",
                 description: "Configure payment gateways",
-                onboarding: false,
+                onboarding: true,
             },
             {
                 label: "Tools",
@@ -280,7 +280,7 @@ const allMenuItems = [
                 to: { name: "form" },
                 title: "Tools",
                 description: "Manage tools and features",
-                onboarding: false,
+                onboarding: true,
             },
         ],
     },
@@ -299,6 +299,9 @@ const allMenuItems = [
         label: "Account Settings",
         icon: UserCircleSvg,
         to: { name: "personal-info" },
+        title: "SEO",
+        description: "Manage SEO settings",
+        onboarding: true,
     },
 ];
 
@@ -375,7 +378,6 @@ const previousWizard = () => {
     setActiveSubmenus(); // Recalculate active submenus based on previous wizard step
 };
 
-
 watch(route, setActiveSubmenus, { immediate: true });
 
 const getArrowRotationClass = (item) =>
@@ -385,6 +387,12 @@ onBeforeMount(() => {
     initializeMenuItems();
     setActiveSubmenus();
 });
+
+const onboardingAside = ref(true);
+
+const handleOnboardingAsideChange = (value) => {
+  onboardingAside.value = value;
+};
 </script>
 
 <template>
@@ -392,10 +400,17 @@ onBeforeMount(() => {
         class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"
     ></div>
     <aside
-        class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]"
+        class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] top-0 z-[9998]"
+        :class="onboardingAside ? 'absolute' : 'fixed'"
     >
-        <div class="h-screen overflow-y-auto overflow-x-visible small-scroll relative">
-            <ul class="py-24 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
+        <div
+            class="h-screen small-scroll relative"
+            :class="onboardingAside ? '' : 'overflow-y-auto'"
+        >
+            <ul
+                class="pb-10 d-menu-list text-sm mx-4 space-y-[2px]"
+                :class="onboardingAside ? 'py-12' : ' py-24'"
+            >
                 <template v-for="(item, index) in menuItems" :key="index">
                     <!-- DIVIDER -->
                     <li v-if="item.type === 'DIVIDER'" class="menu-separator">
@@ -411,11 +426,14 @@ onBeforeMount(() => {
                     >
                         <router-link
                             :to="item.to"
-                            :class="
-                                [checkActiveRoute(item)
+                            :class="[
+                                checkActiveRoute(item)
                                     ? 'bg-primary-20 text-primary-100 '
-                                    : 'layout-root-menuitem', item === currentOnboardingItem ? 'bg-primary-20' : '']
-                            "
+                                    : 'layout-root-menuitem',
+                                item === currentOnboardingItem
+                                    ? 'bg-primary-20'
+                                    : '',
+                            ]"
                             class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                         >
                             <span class="inline-flex items-center gap-3">
@@ -444,6 +462,7 @@ onBeforeMount(() => {
                             :description="item.description"
                             @nextClick="nextWizard"
                             @prevClick="previousWizard"
+                            @onboardingAsideChange="handleOnboardingAsideChange"
                         />
                     </li>
 
@@ -477,7 +496,15 @@ onBeforeMount(() => {
                             </span>
                         </a>
                         <ul
-                            :class="{ open: activeSubmenus[item.label] || item.submenu.some(submenu => submenu.onboarding && submenu === currentOnboardingItem) }"
+                            :class="{
+                                open:
+                                    activeSubmenus[item.label] ||
+                                    item.submenu.some(
+                                        (submenu) =>
+                                            submenu.onboarding &&
+                                            submenu === currentOnboardingItem,
+                                    ),
+                            }"
                             class="layout-submenu space-y-[2px]"
                         >
                             <template
@@ -489,11 +516,14 @@ onBeforeMount(() => {
                                 >
                                     <router-link
                                         :to="submenu.to"
-                                        :class="
-                                           [ checkActiveRoute(submenu)
+                                        :class="[
+                                            checkActiveRoute(submenu)
                                                 ? 'bg-primary-20 text-primary-100 '
-                                                : '',submenu === currentOnboardingItem ? 'bg-primary-20' : '']
-                                        "
+                                                : '',
+                                            submenu === currentOnboardingItem
+                                                ? 'bg-primary-20'
+                                                : '',
+                                        ]"
                                         class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                                     >
                                         <span class="layout-menuitem-text">{{
@@ -501,12 +531,15 @@ onBeforeMount(() => {
                                         }}</span>
                                     </router-link>
                                     <OnboardingToolTip
-                                    v-if="submenu === currentOnboardingItem"
+                                        v-if="submenu === currentOnboardingItem"
                                         :previous="previousWizard"
                                         :next="nextWizard"
                                         :title="submenu.title"
                                         :description="submenu.description"
                                         @nextClick="nextWizard"
+                                        @onboardingAsideChange="
+                                            handleOnboardingAsideChange
+                                        "
                                         @prevClick="previousWizard"
                                     />
                                 </li>

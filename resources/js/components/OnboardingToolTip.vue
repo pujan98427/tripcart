@@ -8,9 +8,8 @@ interface PropsInterface {
     next: boolean;
     previous: boolean;
     dropdown?: boolean;
-    skipContent?: boolean;
 }
-
+localStorage.setItem("hide-onboarding-aside", String(false));
 const onboardingAside = ref(
     localStorage.getItem("hide-onboarding-aside") == "true" ? false : true
 );
@@ -19,11 +18,12 @@ const useOnBoarding = useOnBoardingStore();
 
 function closeOnboardingAside() {
     useOnBoarding.emptyWizardIndex();
+    onboardingAside.value = false;
+    localStorage.setItem("hide-onboarding-aside", String(true));
     // axios
     //     .post("/api/v1/users/hide-onboarding")
-    //     .then((response) => {
-    //         localStorage.setItem("hide-onboarding-aside", String(true));
-    //         onboardingAside.value = false;
+    //     .then((response) => {    
+    //       
     //     })
     //     .catch((error) => {
     //         console.log(error.response.data);
@@ -35,7 +35,11 @@ const props = defineProps<PropsInterface>();
 const emits = defineEmits<{
     (e: "nextClick"): void;
     (e: "prevClick"): void;
+    (e: "onboardingAsideChange", value: boolean): void;
 }>();
+
+emits("onboardingAsideChange", onboardingAside.value);
+
 </script>
 
 <template>
@@ -83,7 +87,7 @@ const emits = defineEmits<{
                     @click="closeOnboardingAside"
                 >
                     <!-- Skip -->
-                    {{ props.skipContent ? "Okay" : "Skip" }}
+                    {{ useOnBoarding.showNext ? "Skip" : "Okay" }}
                 </button>
                 <button
                     class="rounded-lg nextClickableButton border inline-block align-middle cursor-pointer  text-primary-100 text-[14px] hover:bg-transparent py-2.5 px-8 whitespace-nowrap text-center border-transparent bg-white hover:text-white hover:border-white"
