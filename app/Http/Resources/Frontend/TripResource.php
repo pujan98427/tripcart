@@ -110,7 +110,7 @@ class TripResource extends JsonResource
                 'image_caption' => $item->caption,
                 'image_width'   => $item->width,
                 'image_height'  => $item->height,
-                'thumbnail_path'     => $item->thumbnail ? asset($item->thumbnail) : null,
+                'thumbnail_image' => data_get($item, 'pivot.thumbnail_path') ? asset($item->pivot->thumbnail_path) : null,
             ];
         });
         $itinerary_gallery = collect([]);
