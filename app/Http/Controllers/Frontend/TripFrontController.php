@@ -230,17 +230,19 @@ class TripFrontController extends Controller
                             $google_reviews = Cache::get($google_reviews_cache_name);
                         }else{
                             $review_data = ReviewRetrivalService::fetchGoogleReviews($review->google_place_id, $review->rapid_api_key);
-                            $average_rating = 0;
-                            if (count($review_data) > 0) {
-                                $average_rating = array_sum(array_column($review_data, 'rating')) / count($review_data);
+                            if (isset($review_data['data'])) {
+                                $average_rating = 0;
+                                if (($review_data['data']['rating']) > 0) {
+                                    $average_rating = (int) $review_data['data']['rating'];
+                                }
+                                $google_reviews = [
+                                    'reviews' => $review_data['data']['reviews'],
+                                    'review_count' => $review_data['data']['review_count'],
+                                    'review_link' => $review_data['data']['place_link'],
+                                    'average_rating' => round($average_rating,1)
+                                ];
+                                Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
                             }
-                            $google_reviews = [
-                                'reviews' => $review_data,
-                                'review_count' => count($review_data),
-                                'review_link' => "https://www.google.com/maps/place/?q=place_id:{$review->google_place_id}",
-                                'average_rating' => round($average_rating,1)
-                            ];
-                            Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
                         }
                     }
                     if ($review && $review->show_trustpilot_review) {

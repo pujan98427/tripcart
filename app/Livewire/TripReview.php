@@ -23,9 +23,15 @@ class TripReview extends Component
         $this->tripadvisor_reviews = $tripadvisor_reviews;
         $this->google_reviews = $google_reviews;
         $this->trustpilot_reviews = $trustpilot_reviews;
-        $this->loadMoreData('tripadvisor');
-        $this->loadMoreData('google');
-        $this->loadMoreData('trustpilot');
+        if ($this->tripadvisor_reviews) {
+            $this->loadMoreData('tripadvisor');
+        }
+        if ($this->google_reviews) {
+            $this->loadMoreData('google');
+        }
+        if ($this->trustpilot_reviews) {
+            $this->loadMoreData('trustpilot');
+        }
     }
 
     public function loadMoreData($review_type){

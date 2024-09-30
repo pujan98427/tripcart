@@ -78,16 +78,16 @@ class ReviewRetrivalService
     {
         // Scrape reviews from Goole using RapidAPI
         $client = new \GuzzleHttp\Client();
-        $response = $client->request('GET', 'https://google-map-places.p.rapidapi.com/maps/api/place/details/json', [
+        $response = $client->request('GET', 'https://maps-data.p.rapidapi.com/reviews.php', [
             'headers' => [
                 'x-rapidapi-key' => $rapidapikey,
-                'x-rapidapi-host' => 'google-map-places.p.rapidapi.com'
+                'x-rapidapi-host' => 'maps-data.p.rapidapi.com'
             ],
             'query' => [
                 'place_id' => $placeId,
-                'fields' => 'reviews'
+                'limit' => '20'
             ]
         ]);
-        return json_decode($response->getBody(), true)['result']['reviews'];
+        return json_decode($response->getBody(), true);
     }
 }

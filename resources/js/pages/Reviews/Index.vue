@@ -107,7 +107,7 @@ const fetchReviewData = async () => {
                             <a class="text-primary-100" href="https://docs.rapidapi.com/docs/keys-and-key-rotation#creating-or-rotating-a-rapid-api-key" target="_blank" rel="noopener noreferrer nofollow">here</a> 
                             and The documenation link for the RapidApi to enable the review integrations for 
                             <a class="text-primary-100" href="https://rapidapi.com/apidojo/api/travel-advisor/playground/apiendpoint_7999f2e7-a2ad-4414-b257-add960a4a7ed" target="_blank" rel="noopener noreferrer nofollow">Tripadvisor</a>,
-                            <a class="text-primary-100" href="https://rapidapi.com/gmapplatform/api/google-map-places/playground/apiendpoint_c31993a6-8835-4580-8c38-c2317fd82c73" target="_blank" rel="noopener noreferrer nofollow">Google</a> 
+                            <a class="text-primary-100" href="https://rapidapi.com/alexanderxbx/api/maps-data/playground/apiendpoint_2f487f1c-3516-49b6-87e4-b45a5d05e2e4" target="_blank" rel="noopener noreferrer nofollow">Google</a> 
                             and <a class="text-primary-100" href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/trustpilot-company-and-reviews-data/playground/apiendpoint_1d7284de-3d6f-400a-a94e-2c08b8fce60f" target="_blank" rel="noopener noreferrer nofollow">Trustpilot</a>.
                         </p>
                     </div>

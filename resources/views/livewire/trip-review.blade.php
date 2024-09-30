@@ -189,7 +189,7 @@
                             <div class="flex items-center gap-4">
                                 <img
                                     class="rounded-full w-16 h-16"
-                                    src="{{ $google_review['profile_photo_url'] }}"
+                                    src="{{ $google_review['user_avatar'] }}"
                                     alt="avatar"
                                     widht="64"
                                     height="64"
@@ -199,13 +199,13 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $google_review['author_name'] }}
+                                            {{ $google_review['user_name'] }}
                                         </strong>
                                         <span class="relative">
                                             <span
                                                 class="space-x-0.5 whitespace-nowrap text-[#FBBC05]"
                                             >
-                                                @for ($i = 0; $i < $google_review['rating']; $i++)
+                                                @for ($i = 0; $i < $google_review['review_rate']; $i++)
                                                     <span
                                                         class="inline-block align-middle"
                                                     >
@@ -217,17 +217,17 @@
                                         <span
                                             class="text-[rgb(var(--base-color-100))]"
                                         >
-                                            ({{ $google_review['rating'] }})
+                                            ({{ $google_review['review_rate'] }})
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
-                                        {{ \Carbon\Carbon::parse($google_review['relative_time_description'])->diffForHumans() }}
+                                        {{ \Carbon\Carbon::createFromTimestamp($google_review['review_timestamp']/1000000)->format('M d, Y') }}
                                     </span>
                                 </div>
                             </div>
                             <div class="mt-6">
                                 <div class="space-y-4 mt-4">
-                                    <p>{{ $google_review['text'] }}</p>
+                                    <p>{{ $google_review['review_text'] }}</p>
                                 </div>
                             </div>
                         </div>
