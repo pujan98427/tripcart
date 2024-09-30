@@ -16,6 +16,7 @@ const submitting = ref(false);
 const loading = ref(true);
 
 interface ReviewDataInterface {
+    review_label: string;
     rapid_api_key: string;
     show_tripadvisor_review: boolean;
     tripadvisor_business_url: string;
@@ -26,6 +27,7 @@ interface ReviewDataInterface {
 }
 
 interface ReviewDataErrorInterface {
+    review_label: Array<string>;
     rapid_api_key: Array<string>;
     tripadvisor_business_url: Array<string>;
     google_place_id: Array<string>;
@@ -33,6 +35,7 @@ interface ReviewDataErrorInterface {
 }
 
 const validationErrors = ref<ReviewDataErrorInterface>({
+    review_label: [],
     rapid_api_key: [],
     tripadvisor_business_url: [],
     google_place_id: [],
@@ -40,6 +43,7 @@ const validationErrors = ref<ReviewDataErrorInterface>({
 });
 
 const review = ref<ReviewDataInterface>({
+    review_label: "",
     rapid_api_key: "",
     show_tripadvisor_review: false,
     tripadvisor_business_url: "",
@@ -116,6 +120,23 @@ const fetchReviewData = async () => {
                     <TableLoader />
                 </template>
                 <form class="space-y-6" @submit.prevent="storeReviewData" v-else>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100">
+                                Review Label</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                v-model="review.review_label"
+                                class="w-full"
+                                placeholder="Traveller's Review"
+                                type="text"
+                            />
+                            <ValidationError :errors="validationErrors.review_label" />
+                        </div>
+                    </div>
+                    <div class="border-t border-base-20 mt-6 mb-8"></div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label class="text-sm font-semibold text-base-100">

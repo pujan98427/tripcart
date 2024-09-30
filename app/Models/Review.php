@@ -14,6 +14,7 @@ class Review extends Model
     protected $fillable = [
         "agency_id",
         "user_id",
+        "review_label",
         "rapid_api_key",
         "show_tripadvisor_review",
         "tripadvisor_business_url",

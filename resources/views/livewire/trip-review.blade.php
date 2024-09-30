@@ -1,5 +1,5 @@
 <div class="review-wrapper">
-    <h2 class="text-tc_4xl review-title">Traveler's Reviews</h2>
+    <h2 class="text-tc_4xl review-title">{{ $review_label?:"Traveller's Reviews" }}</h2>
     <div class="space-y-10 mt-8 md:space-y-[76px]">
         {{-- trip advisor --}}
         @if ($tripadvisor_reviews)

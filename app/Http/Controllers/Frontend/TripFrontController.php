@@ -198,10 +198,12 @@ class TripFrontController extends Controller
                         $inquiryFormInfo = $customForm;
                     }
                 }
+                $review_label = null;
                 $tripadvisor_reviews = null;
                 $google_reviews = null;
                 $trustpilot_reviews = null;
                 if ($review = $agency->review) {
+                    $review_label = $review->review_label;
                     if ($review && $review->show_tripadvisor_review) {
                         //check if the tripadvisor reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
                         $tripadvisor_reviews_cache_name = "tripadvisor_reviews_".clientDomainKey();
@@ -304,6 +306,7 @@ class TripFrontController extends Controller
                     "tripadvisor_reviews"    => $tripadvisor_reviews,
                     "google_reviews"         => $google_reviews,
                     "trustpilot_reviews"     => $trustpilot_reviews,
+                    "review_label"           => $review_label,
                 ]);
             } else {
                 abort(404);

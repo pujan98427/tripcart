@@ -174,6 +174,7 @@
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
                         <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
                             <livewire:trip-review
+                                :review_label="$review_label"
                                 :tripadvisor_reviews="$tripadvisor_reviews"
                                 :google_reviews="$google_reviews"
                                 :trustpilot_reviews="$trustpilot_reviews"

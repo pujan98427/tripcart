@@ -17,6 +17,7 @@ class ReviewResource extends JsonResource
         return [
             'agency_id' => $this->agency_id,
             'user_id' => $this->user_id,
+            'review_label' => $this->review_label,
             'rapid_api_key' => $this->rapid_api_key,
             'show_tripadvisor_review' => $this->show_tripadvisor_review,
             'tripadvisor_business_url' => $this->tripadvisor_business_url,

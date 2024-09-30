@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('review_label')->nullable();
             $table->string('rapid_api_key')->nullable();
             $table->boolean('show_tripadvisor_review')->default(false);
             $table->string('tripadvisor_business_url')->nullable();

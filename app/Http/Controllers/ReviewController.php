@@ -30,6 +30,7 @@ class ReviewController extends Controller
     public function store(Request $request)
     {
         $this->validate($request,[
+            'review_label'=>'required | string | max:255',
             'rapid_api_key'=>'required',
         ]);
         $validator = Validator::make([], []);
@@ -66,6 +67,7 @@ class ReviewController extends Controller
             'agency_id' => userAgency('id'),
         ],[
             'user_id' => auth()->id(),
+            'review_label' => $request->review_label,
             'rapid_api_key' => $request->rapid_api_key,
             'show_tripadvisor_review' => $request->show_tripadvisor_review,
             'tripadvisor_business_url' => $request->tripadvisor_business_url,
