@@ -30,7 +30,7 @@ class ReviewController extends Controller
     public function store(Request $request)
     {
         $this->validate($request,[
-            'review_label'=>'required | string | max:255',
+            'review_label'=>'nullable | string | max:255',
             'rapid_api_key'=>'required',
         ]);
         $validator = Validator::make([], []);
