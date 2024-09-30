@@ -1,0 +1,397 @@
+<div class="review-wrapper">
+    <h2 class="text-tc_4xl review-title">{{ $review_label?:"Traveller's Reviews" }}</h2>
+    <div class="space-y-10 mt-8 md:space-y-[76px]">
+        {{-- trip advisor --}}
+        @if ($tripadvisor_reviews)
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
+                    >
+                        <span
+                            class="text-[rgba(var(--base-color-100))] text-tc_2xl"
+                        >
+                            {{ $tripadvisor_reviews['average_rating'] }}
+                        </span>
+                    </div>
+                    <div class="">
+                        <strong
+                            class="font-semibold block text-[rgb(var(--base-color-100))]"
+                        >
+                            <x-svgs.TripadvisorTextSvg />
+                        </strong>
+                        <div class="flex items-center gap-2">
+                            <span class="relative">
+                                <span class="space-x-0.5 whitespace-nowrap">
+                                    @for ($i = 0; $i < 5; $i++)
+                                        <span
+                                            class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
+                                        ></span>
+                                    @endfor
+                                </span>
+                                {{-- <span
+                                    class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
+                                    style="width: 50%"
+                                >
+                                    @for ($i = 0; $i < 5; $i++)
+                                        <span
+                                            class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
+                                        ></span>
+                                    @endfor
+                                </span> --}}
+                            </span>
+                            <span
+                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            >
+                                {{ $tripadvisor_reviews['review_count'] }} review{{ $tripadvisor_reviews['review_count'] > 1 ? 's' : '' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                >
+                    @foreach ($tripadvisorData as $tripadvisor_review)
+                        <div class="">
+                            <div class="flex items-center gap-4">
+                                <img
+                                    class="rounded-full w-16 h-16"
+                                    src="{{ $tripadvisor_review['user']['avatar']['small']['url'] }}"
+                                    alt="avatar"
+                                    widht="64"
+                                    height="64"
+                                />
+                                <div class="">
+                                    <div class="flex gap-4 items-center">
+                                        <strong
+                                            class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        >
+                                            {{ $tripadvisor_review['user']['name']? $tripadvisor_review['user']['name'] : $tripadvisor_review['user']['username'] }}
+                                        </strong>
+                                        <span class="relative">
+                                            <span
+                                                class="space-x-0.5 whitespace-nowrap"
+                                            >
+                                                @for ($i = 0; $i < 5; $i++)
+                                                    <span
+                                                        class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
+                                                    ></span>
+                                                @endfor
+                                            </span>
+                                            {{-- <span
+                                                class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
+                                                style="width: 50%"
+                                            >
+                                                @for ($i = 0; $i < $tripadvisor_review['rating']; $i++)
+                                                    <span
+                                                        class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
+                                                    ></span>
+                                                @endfor
+                                            </span> --}}
+                                        </span>
+                                        <span
+                                            class="text-[rgb(var(--base-color-100))]"
+                                        >
+                                            ({{ $tripadvisor_review['rating'] }})
+                                        </span>
+                                    </div>
+                                    <span class="inline-block mt-0.5">
+                                        {{ \Carbon\Carbon::parse($tripadvisor_review['published_date'])->format('M d, Y') }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h3 class="text-tc_2xl">
+                                    {{ $tripadvisor_review['title'] }}
+                                </h3>
+                                <div class="space-y-4 mt-4">
+                                    <p>{{ $tripadvisor_review['text'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30"></div>
+                    @endforeach
+
+                    <div class="flex items-center justify-between gap-4">
+                        <x-button
+                            link="true"
+                            href="{{ $tripadvisor_reviews['review_link'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6"
+                        >
+                            <span>
+                                <x-svgs.TripadvisorSvg />
+                            </span>
+                            Write a Review
+                        </x-button>
+                        @if ($currentTripadvisorIndex < count($tripadvisor_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('tripadvisor')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endif
+        {{-- google review --}}
+        @if ($google_reviews)
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
+                    >
+                        <span
+                            class="text-[rgba(var(--base-color-100))] text-tc_2xl"
+                        >
+                            {{ $google_reviews['average_rating'] }}
+                        </span>
+                    </div>
+                    <div class="">
+                        <strong
+                            class="font-semibold block text-[rgb(var(--base-color-100))]"
+                        >
+                            <x-svgs.GoogleTextLogoSvg />
+                        </strong>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[rgb(var(--base-color-100))]">
+                                {{ $google_reviews['average_rating'] }} Stars
+                            </span>
+                            <span class="relative">
+                                <span
+                                    class="space-x-0.5 whitespace-nowrap text-[#FBBC05]"
+                                >
+                                    @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
+                                        <span class="inline-block align-middle">
+                                            <x-svgs.StarSvg />
+                                        </span>
+                                    @endfor
+                                </span>
+                            </span>
+                            <span
+                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            >
+                                {{ $google_reviews['review_count'] }} reviews
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                >
+                    @foreach ($googleData as $google_review)
+                        <div class="">
+                            <div class="flex items-center gap-4">
+                                <img
+                                    class="rounded-full w-16 h-16"
+                                    src="{{ $google_review['user_avatar'] }}"
+                                    alt="avatar"
+                                    widht="64"
+                                    height="64"
+                                />
+                                <div class="">
+                                    <div class="flex gap-4 items-center">
+                                        <strong
+                                            class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        >
+                                            {{ $google_review['user_name'] }}
+                                        </strong>
+                                        <span class="relative">
+                                            <span
+                                                class="space-x-0.5 whitespace-nowrap text-[#FBBC05]"
+                                            >
+                                                @for ($i = 0; $i < $google_review['review_rate']; $i++)
+                                                    <span
+                                                        class="inline-block align-middle"
+                                                    >
+                                                        <x-svgs.StarSvg />
+                                                    </span>
+                                                @endfor
+                                            </span>
+                                        </span>
+                                        <span
+                                            class="text-[rgb(var(--base-color-100))]"
+                                        >
+                                            ({{ $google_review['review_rate'] }})
+                                        </span>
+                                    </div>
+                                    <span class="inline-block mt-0.5">
+                                        {{ \Carbon\Carbon::createFromTimestamp($google_review['review_timestamp']/1000000)->format('M d, Y') }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <div class="space-y-4 mt-4">
+                                    <p>{{ $google_review['review_text'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30"></div>
+                    @endforeach
+
+                    <div class="flex items-center justify-between gap-4">
+                        <x-button
+                            link="true"
+                            href="{{ $google_reviews['review_link'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            class="flex rounded-[40px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6"
+                        >
+                            <span>
+                                <x-svgs.GoogleSvg />
+                            </span>
+                            Write a Review on Google
+                        </x-button>
+                        @if ($currentGoogleIndex < count($google_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('google')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        {{-- trust pilot --}}
+        @if ($trustpilot_reviews)
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
+                    >
+                        <span class="text-white text-tc_2xl">{{ $trustpilot_reviews['average_rating'] }}</span>
+                    </div>
+                    <div class="">
+                        <strong
+                            class="font-semibold block text-[rgb(var(--base-color-100))]"
+                        >
+                            <x-svgs.TrustPilotTextSvg />
+                        </strong>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[rgb(var(--base-color-100))]">
+                                {{ $trustpilot_reviews['average_rating'] }} Stars
+                            </span>
+                            <span class="relative">
+                                <span
+                                    class="space-x-0.5 whitespace-nowrap text-base-30"
+                                >
+                                    @for ($i = 0; $i < $trustpilot_reviews['average_rating']; $i++)
+                                        <span class="inline-block align-middle">
+                                            <x-svgs.TrustPilotStarSvg />
+                                        </span>
+                                    @endfor
+                                </span>
+                            </span>
+                            <span
+                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            >
+                                {{ $trustpilot_reviews['review_count'] }} review{{ $trustpilot_reviews['review_count']>1? 's':'' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="space-y-6 border border-base-20 shadow-6 rounded-[32px] p-6"
+                >
+                    @foreach ($trustpilotData as $trustpilot_review)
+                        <div class="">
+                            <div class="flex items-center gap-4">
+                                @if (array_key_exists('consumer_image', $trustpilot_review))
+                                    <img
+                                        class="rounded-full w-16 h-16"
+                                        src="{{ $trustpilot_review['consumer_image'] }}"
+                                        alt="avatar"
+                                        widht="64"
+                                        height="64"
+                                    />
+                                @else
+                                    @php
+                                        $imgName = Str::substr($trustpilot_review['consumer_name'], 0, 1);
+                                    @endphp
+                                    <img
+                                        class="rounded-full w-16 h-16"
+                                        src="{{ "https://ui-avatars.com/api/?name=$imgName&size=40&rounded=true&background=EAECF0&color=556575" }}"
+                                        alt="avatar"
+                                        widht="64"
+                                        height="64"
+                                    />
+                                @endif
+                                <div class="">
+                                    <div class="flex gap-4 items-center">
+                                        <strong
+                                            class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        >
+                                            {{ $trustpilot_review['consumer_name'] }}
+                                        </strong>
+                                        <span class="relative">
+                                            <span
+                                                class="space-x-0.5 whitespace-nowrap text-base-30"
+                                            >
+                                                @for ($i = 0; $i < $trustpilot_review['review_rating']; $i++)
+                                                    <span
+                                                        class="inline-block align-middle"
+                                                    >
+                                                        <x-svgs.TrustPilotStarSvg />
+                                                    </span>
+                                                @endfor
+                                            </span>
+                                        </span>
+                                        <span
+                                            class="text-[rgb(var(--base-color-100))]"
+                                        >
+                                            ({{ $trustpilot_review['review_rating'] }})
+                                        </span>
+                                    </div>
+                                    <span class="inline-block mt-0.5">
+                                        {{ \Carbon\Carbon::parse($trustpilot_review['review_time'])->format('M d, Y') }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h3 class="text-tc_2xl">
+                                    {{ $trustpilot_review['review_title'] }}
+                                </h3>
+                                <div class="space-y-4 mt-4">
+                                    <p>{{ $trustpilot_review['review_text'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30"></div>
+                    @endforeach
+
+                    <div class="flex items-center justify-between gap-4">
+                        <x-button
+                            link="true"
+                            href="{{ $trustpilot_reviews['review_link'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6"
+                        >
+                            <span>
+                                <x-svgs.TrustpilotSvg />
+                            </span>
+                            Write a Review on Trustpilot
+                        </x-button>
+                        @if ($currentTrustpilotIndex < count($trustpilot_reviews['reviews']))
+                            <button
+                                wire:click="loadMoreData('trustpilot')"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                Load More Reviews
+                            </button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endif
+    </div>
+</div>
