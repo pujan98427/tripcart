@@ -14,6 +14,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
+use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -197,6 +198,80 @@ class TripFrontController extends Controller
                         $inquiryFormInfo = $customForm;
                     }
                 }
+                $review_label = null;
+                $tripadvisor_reviews = null;
+                $google_reviews = null;
+                $trustpilot_reviews = null;
+                if ($review = $agency->review) {
+                    $review_label = $review->review_label;
+                    if ($review && $review->show_tripadvisor_review) {
+                        //check if the tripadvisor reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $tripadvisor_reviews_cache_name = "tripadvisor_reviews_".clientDomainKey();
+                        if (Cache::has($tripadvisor_reviews_cache_name)) {
+                            $tripadvisor_reviews = Cache::get($tripadvisor_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchTripadvisorReviews($review->tripadvisor_business_url, $review->rapid_api_key);
+                            //get average rating from the reviews
+                            $average_rating = 0;
+                            if (count($review_data['data']) > 0) {
+                                $average_rating = array_sum(array_column($review_data['data'], 'rating')) / count($review_data['data']);
+                            }
+                            $tripadvisor_reviews = [
+                                'reviews' => $review_data['data'],
+                                'review_count' => $review_data['paging']['total_results'],
+                                'review_link' => $review->tripadvisor_business_url,
+                                'average_rating' => round($average_rating,1)
+                            ];
+                            Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
+                        }
+                    }
+                    if ($review && $review->show_google_review) {
+                        //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $google_reviews_cache_name = "google_reviews_".clientDomainKey();
+                        if (Cache::has($google_reviews_cache_name)) {
+                            $google_reviews = Cache::get($google_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchGoogleReviews($review->google_place_id, $review->rapid_api_key);
+                            if (isset($review_data['data'])) {
+                                $average_rating = 0;
+                                if (($review_data['data']['rating']) > 0) {
+                                    $average_rating = (int) $review_data['data']['rating'];
+                                }
+                                $google_reviews = [
+                                    'reviews' => $review_data['data']['reviews'],
+                                    'review_count' => $review_data['data']['review_count'],
+                                    'review_link' => $review_data['data']['place_link'],
+                                    'average_rating' => round($average_rating,1)
+                                ];
+                                Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
+                            }
+                        }
+                    }
+                    if ($review && $review->show_trustpilot_review) {
+                        //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $trustpilot_reviews_cache_name = "trustpilot_reviews_".clientDomainKey();
+                        if (Cache::has($trustpilot_reviews_cache_name)) {
+                            $trustpilot_reviews = Cache::get($trustpilot_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchTrustPilotReviews($review->trustpilot_business_url, $review->rapid_api_key);
+                            //average rating for trust pilot
+                            $average_rating = 0;
+                            $sum_of_ratings = 0;
+                            foreach ($review_data['data']['rating_distribution'] as $rating => $count) {
+                                $sum_of_ratings += $rating * $count;
+                            }
+                            // Calculate the average rating (avoid division by zero)
+                            $average_rating =$review_data['data']['total_reviews'] > 0 ? $sum_of_ratings / $review_data['data']['total_reviews'] : 0;
+                            $trustpilot_reviews = [
+                                'reviews' => $review_data['data']['reviews'],
+                                'review_count' => $review_data['data']['total_reviews'],
+                                'review_link' => $review->trustpilot_business_url,
+                                'average_rating' => round($average_rating,1)
+                            ];
+                            Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
+                        }
+                    }
+                }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -225,9 +300,13 @@ class TripFrontController extends Controller
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,
-                    "inquiryFormInfo"         => $inquiryFormInfo,
-                    "related_trips"         => $related_trips,
-                    "formId"                => $formId,
+                    "inquiryFormInfo"        => $inquiryFormInfo,
+                    "related_trips"          => $related_trips,
+                    "formId"                 => $formId,
+                    "tripadvisor_reviews"    => $tripadvisor_reviews,
+                    "google_reviews"         => $google_reviews,
+                    "trustpilot_reviews"     => $trustpilot_reviews,
+                    "review_label"           => $review_label,
                 ]);
             } else {
                 abort(404);

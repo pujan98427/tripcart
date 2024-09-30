@@ -31,16 +31,16 @@ class TripDetailNav extends Component
             'id' => 'map',
         ],
         [
+            'name' => 'Reviews',
+            'id' => 'reviews',
+        ],
+        [
             'name' => 'FAQs',
             'id' => 'faq',
         ],
         [
             'name' => 'Other',
             'id' => 'other_infos',
-        ],
-        [
-            'name' => 'Reviews',
-            'id' => 'reviews',
         ],
     ];
     public $finalMenu = [];
