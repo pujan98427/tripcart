@@ -66,17 +66,56 @@ class PageSocialSeoSettingController extends Controller
                 $query->select('id','description');
             }])->find($tripID);
             if($tour){
+                $include_excludes = optional($tour->include_excludes);
+                $mapBlocks = function ($blocks) {
+                    return collect($blocks)->map(function ($block) {
+                        if ($block->type === 'nestedList') {
+                            return [
+                                'id'=>'list-'.rand(0,9999),
+                                'type'=>'paragraph',
+                                'data'=> [
+                                    'text'=>implode(', ', collect($block->data->items)->pluck('content')->toArray())
+                                ]
+                            ];
+                        }else if ($block->type === 'unorderedList') {
+                            return [
+                                'id'=>$block->id,
+                                'type'=>'paragraph',
+                                'data'=> [
+                                    'text'=>implode(', ', $block->data->items)
+                                ]
+                            ];
+                        }else if ($block->type === 'checklist') {
+                            return [
+                                'id'=>$block->id,
+                                'type'=>'paragraph',
+                                'data'=> [
+                                    'text'=>implode(', ', collect($block->data->items)->pluck('text')->toArray())
+                                ]
+                            ];
+                        }else if ($block->type === 'quote') {
+                            return [
+                                'id'=>$block->id,
+                                'type'=>'paragraph',
+                                'data'=> [
+                                    'text'=>$block->data->text
+                                ]
+                            ];
+                        }
+                        return $block;
+                    });
+                };
                 return ApiResponse::success([
-                    'description' => $tour->description,
-                    'other_info' => $tour->other_info,
-                    'itineraries' => optional($tour->itineraries)->map(function($itinerary){
-                        return $itinerary->description;
-                    }),
-                    'includes' => optional($tour->include_excludes)->includes_list,
-                    'excludes' => optional($tour->include_excludes)->excludes_list,
-                    'faqs' => optional($tour->faqs)->map(function($faq){
-                        return $faq->faq->description;
-                    })
+                    'description' => $tour->description ? $mapBlocks(json_decode($tour->description)->blocks) : [],
+                    'other_info' => $tour->other_info?$mapBlocks(json_decode($tour->other_info)->blocks):[],
+                    'itineraries' => $tour->itineraries?$mapBlocks(optional($tour->itineraries)->flatMap(function ($itinerary) {
+                        return $itinerary->description ? json_decode($itinerary->description)->blocks : [];
+                    })->toArray()):[],
+                    'includes' => $include_excludes->includes_list?$mapBlocks(json_decode($include_excludes->includes_list)->blocks):[],
+                    'excludes' => $include_excludes->excludes_list?$mapBlocks(json_decode($include_excludes->excludes_list)->blocks):[],
+                    'faqs' => $tour->faqs?$mapBlocks(optional($tour->faqs)->flatMap(function($faq){
+                        return $faq->faq->description?json_decode($faq->faq->description)->blocks:[];
+                    })):[]
                 ], "Trip details fetched successfully.");
             }
         } catch (\Exception $e) {

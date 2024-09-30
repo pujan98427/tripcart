@@ -231,34 +231,7 @@ const fetchTourDetails = async (): void => {
         if (props.pageType == "trip") {
             const response = await fetchTripDetails(props.pageId);
             if (response.data.data) {
-                const tripDetailResponse = response.data.data;
-                const detailsBlocks = JSON.parse(
-                    tripDetailResponse.description,
-                )?.blocks;
-                const itinerariesBlocks =
-                    tripDetailResponse?.itineraries?.flatMap((el) => {
-                        return JSON.parse(el)?.blocks || [];
-                    });
-                const includesBlocks = JSON.parse(
-                    tripDetailResponse.includes,
-                )?.blocks;
-                const excludesBlocks = JSON.parse(
-                    tripDetailResponse.excludes,
-                )?.blocks;
-                const faqsBlocks = tripDetailResponse?.faqs?.flatMap((el) => {
-                    return JSON.parse(el)?.blocks || [];
-                });
-                const otherinfoBlocks = JSON.parse(
-                    tripDetailResponse.other_info,
-                )?.blocks;
-                tripDetails.value = {
-                    description: detailsBlocks,
-                    itineraries: itinerariesBlocks,
-                    includes: includesBlocks,
-                    excludes: excludesBlocks,
-                    faqs: faqsBlocks,
-                    other_info: otherinfoBlocks,
-                };
+                tripDetails.value = response.data.data;
             } else {
                 tripDetails.value = {};
             }
@@ -269,41 +242,122 @@ const fetchTourDetails = async (): void => {
 };
 
 const mapTripDetails = (data) => {
-    switch (data.type) {
-        case "general":
-            tripDetails.value.description = data.blocks;
-            break;
-        case "others":
-            tripDetails.value.other_info = data.blocks;
-            break;
-        case "itinerary":
-            tripDetails.value.itineraries = data.blocks;
-            break;
-        case "includes_list":
-            tripDetails.value.includes = data.blocks;
-            break;
-        case "excludes_list":
-            tripDetails.value.excludes = data.blocks;
-            break;
-        case "faqs":
-            tripDetails.value.faqs = data.blocks;
-            break;
-        default:
-            break;
+    if (Object.keys(tripDetails.value).length) {
+        switch (data.type) {
+            case "general":
+                tripDetails.value.description = mapBlocks(data.blocks);
+                break;
+            case "others":
+                tripDetails.value.other_info = mapBlocks(data.blocks);
+                break;
+            case "itinerary":
+                tripDetails.value.itineraries = mapBlocks(data.blocks);
+                break;
+            case "includes_list":
+                tripDetails.value.includes = mapBlocks(data.blocks);
+                break;
+            case "excludes_list":
+                tripDetails.value.excludes = mapBlocks(data.blocks);
+                break;
+            case "faqs":
+                tripDetails.value.faqs = mapBlocks(data.blocks);
+                break;
+            default:
+                break;
+        }
     }
+};
+const mapBlocks = (blocks) => {
+    return blocks.map((block) => {
+        if (block.type === "nestedList") {
+            return {
+                id: "list-" + Math.floor(Math.random() * 10000),
+                type: "paragraph",
+                data: {
+                    text: block.data.items
+                        .map((item) => item.content)
+                        .join(", "),
+                },
+            };
+        } else if (block.type === "unorderedList") {
+            return {
+                id: block.id,
+                type: "paragraph",
+                data: {
+                    text: block.data.items.join(", "),
+                },
+            };
+        } else if (block.type === "checklist") {
+            return {
+                id: block.id,
+                type: "paragraph",
+                data: {
+                    text: block.data.items.map((item) => item.text).join(", "),
+                },
+            };
+        } else if (block.type === "quote") {
+            return {
+                id: block.id,
+                type: "paragraph",
+                data: {
+                    text: block.data.text,
+                },
+            };
+        }
+        return block;
+    });
 };
 
 const pageContent = computed(() => {
-    if (props.pageType == "trip" && Object.keys(tripDetails.value)?.length) {
-        const blocks = [
-            ...toArray(tripDetails.value.description),
-            ...toArray(tripDetails.value.itineraries),
-            ...toArray(tripDetails.value.includes),
-            ...toArray(tripDetails.value.excludes),
-            ...toArray(tripDetails.value.faqs),
-            ...toArray(tripDetails.value.other_info),
-        ];
-        return { blocks: blocks };
+    if (props.pageType == "trip") {
+        let blocks = [];
+        if (Object.keys(tripDetails.value)?.length) {
+            if (Array.isArray(tripDetails.value.description)) {
+                blocks.push(...tripDetails.value.description);
+            } else {
+                blocks.push(tripDetails.value.description);
+            }
+
+            if (Array.isArray(tripDetails.value.itineraries)) {
+                blocks.push(...tripDetails.value.itineraries);
+            } else {
+                blocks.push(tripDetails.value.itineraries);
+            }
+
+            if (Array.isArray(tripDetails.value.includes)) {
+                blocks.push(...tripDetails.value.includes);
+            } else {
+                blocks.push(tripDetails.value.includes);
+            }
+
+            if (Array.isArray(tripDetails.value.excludes)) {
+                blocks.push(...tripDetails.value.excludes);
+            } else {
+                blocks.push(tripDetails.value.excludes);
+            }
+
+            if (Array.isArray(tripDetails.value.faqs)) {
+                blocks.push(...tripDetails.value.faqs);
+            } else {
+                blocks.push(tripDetails.value.faqs);
+            }
+
+            if (Array.isArray(tripDetails.value.other_info)) {
+                blocks.push(...tripDetails.value.other_info);
+            } else {
+                blocks.push(tripDetails.value.other_info);
+            }
+            return {
+                time: Date.now(),
+                blocks: Array.isArray(blocks) ? blocks : Array.from(blocks),
+                version: "2.30.2",
+            };
+        }
+        return {
+            time: Date.now(),
+            blocks: blocks,
+            version: "2.30.2",
+        };
     }
 
     if (typeof props.content == "string") {
@@ -311,10 +365,6 @@ const pageContent = computed(() => {
     }
     return props.content;
 });
-
-const toArray = (value) => {
-    return Array.isArray(value) ? value : [value];
-};
 
 const basicSeoErrorCount = computed(() => {
     return basicSEO.value.filter((el) => el.status === "fail").length;
@@ -339,6 +389,7 @@ const checkFocusKeyword = async (): void => {
         ?.join(" ")
         ?.trim()
         ?.toLowerCase();
+
     const seoTitle = seoData.value?.title?.trim()?.toLowerCase();
     const seoDescription = seoData.value?.description?.trim()?.toLowerCase();
     // Check if selectedKeywords is empty
@@ -524,7 +575,7 @@ const checkFocusKeyword = async (): void => {
             )?.length || 0; // Default to 0 if null
 
         const keywordDensity = (
-            (combinationAppears / pageContentText.length) *
+            (combinationAppears / pageContentText?.length) *
             100
         ).toFixed(2);
 
@@ -592,7 +643,7 @@ const checkFocusKeyword = async (): void => {
 
     if (linkOutToExternalResourcesIndex !== -1) {
         // Use a regular expression to find all href attributes
-        const hrefs = [...pageContentText.matchAll(/href="(.*?)"/g)].map(
+        const hrefs = [...pageContentText?.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
         );
 
@@ -615,7 +666,7 @@ const checkFocusKeyword = async (): void => {
 
     if (internalLinksInContentIndex !== -1) {
         // Use a regular expression to find all href attributes
-        const hrefs = [...pageContentText.matchAll(/href="(.*?)"/g)].map(
+        const hrefs = [...pageContentText?.matchAll(/href="(.*?)"/g)].map(
             (match) => match[1],
         );
 

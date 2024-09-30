@@ -438,7 +438,7 @@ watch(() => activityFormData.value.name, debouncedSlugGenerator);
 watch(
     generalTrip,
     () => {
-        emitEvent("trip-detail-event-handler",{type:"general", blocks: {...generalTrip.value?.description?.blocks}});
+        emitEvent("trip-detail-event-handler",{type:"general", blocks: generalTrip.value?.description?.blocks});
         emitEvent("trip-detail-event-handler",{type:"others", blocks: generalTrip.value?.other_info?.blocks });
     },
     { deep: true },
