@@ -299,7 +299,7 @@
                     class="relative pl-7 text-tc_sm items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="budgetComponent()"
                     x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
+                    x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                 >
                     <span
                         class="inline-block absolute top-[6px] left-0 text-base-50"
@@ -365,7 +365,7 @@
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="durationComponent()"
                     x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
+                    x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                 >
                     <span
                         class="inline-block absolute top-1 left-0 text-base-50"
