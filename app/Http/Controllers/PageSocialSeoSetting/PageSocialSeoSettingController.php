@@ -93,7 +93,7 @@ class PageSocialSeoSettingController extends Controller
                         ];
                     });
                 })??[];
-                $mapImage = optional($tour->map->galleries)->map(function ($gallery) {
+                $mapImage = optional(optional($tour->map)->galleries)->map(function ($gallery) {
                     return [
                         "id"=> 'img-' . rand(0, 9999),
                         "type"=> "image",

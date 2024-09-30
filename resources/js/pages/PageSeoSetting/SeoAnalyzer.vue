@@ -278,60 +278,66 @@ const mapTripDetails = (data) => {
 };
 
 const mapBlocks = (blocks) => {
-    return blocks.map((block) => {
-        if (block.type === "nestedList") {
-            return {
-                id: "list-" + Math.floor(Math.random() * 10000),
-                type: "paragraph",
-                data: {
-                    text: block.data.items
-                        .map((item) => item.content)
-                        .join(", "),
-                },
-            };
-        } else if (block.type === "unorderedList") {
-            return {
-                id: block.id,
-                type: "paragraph",
-                data: {
-                    text: block.data.items.join(", "),
-                },
-            };
-        } else if (block.type === "checklist") {
-            return {
-                id: block.id,
-                type: "paragraph",
-                data: {
-                    text: block.data.items.map((item) => item.text).join(", "),
-                },
-            };
-        } else if (block.type === "quote") {
-            return {
-                id: block.id,
-                type: "paragraph",
-                data: {
-                    text: block.data.text,
-                },
-            };
-        }
-        return block;
-    });
+    return blocks
+        ? blocks.map((block) => {
+              if (block.type === "nestedList") {
+                  return {
+                      id: "list-" + Math.floor(Math.random() * 10000),
+                      type: "paragraph",
+                      data: {
+                          text: block.data.items
+                              .map((item) => item.content)
+                              .join(", "),
+                      },
+                  };
+              } else if (block.type === "unorderedList") {
+                  return {
+                      id: block.id,
+                      type: "paragraph",
+                      data: {
+                          text: block.data.items.join(", "),
+                      },
+                  };
+              } else if (block.type === "checklist") {
+                  return {
+                      id: block.id,
+                      type: "paragraph",
+                      data: {
+                          text: block.data.items
+                              .map((item) => item.text)
+                              .join(", "),
+                      },
+                  };
+              } else if (block.type === "quote") {
+                  return {
+                      id: block.id,
+                      type: "paragraph",
+                      data: {
+                          text: block.data.text,
+                      },
+                  };
+              }
+              return block;
+          })
+        : [];
 };
 
 const mapGallery = (images) => {
-    return images.map((image) => {
-        return {
-            id: "img-" + Math.floor(Math.random() * 10000),
-            type: "image",
-            data: {
-                url: image.path,
-                caption: image.caption,
-                alt: image.alt_text,
-                width: image.width,
-                height: image.height,
-            },
-        };
-    });
+    return images
+        ? images.map((image) => {
+              return {
+                  id: "img-" + Math.floor(Math.random() * 10000),
+                  type: "image",
+                  data: {
+                      url: image.path,
+                      caption: image.caption,
+                      alt: image.alt_text,
+                      width: image.width,
+                      height: image.height,
+                  },
+              };
+          })
+        : [];
 };
 
 const pageContent = computed(() => {
@@ -753,9 +759,8 @@ const checkFocusKeyword = async (): void => {
         );
 
     if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
-        const tenPercentLength = Math.floor(seoTitle.length * 0.5); // 50% of the title length
-        const firstHalfTitle = seoTitle.slice(0, tenPercentLength); // Extract the first 50% of the title
-
+        const tenPercentLength = Math.floor(seoTitle.length * 0.9);
+        const firstHalfTitle = seoTitle.slice(0, tenPercentLength);
         const isKeywordNearBeginning = focusKeywordsForOperation?.some(
             (keyword) => firstHalfTitle.includes(keyword),
         );
