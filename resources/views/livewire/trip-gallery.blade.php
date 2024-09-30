@@ -10,7 +10,6 @@
                 >
                 @if($index > 0)
                 <img
-                    loading="lazy"
                     class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
                     srcset="
                         {{ $gallery["thumbnail_image"] }} 480w,
@@ -26,7 +25,6 @@
                 />
                 @else
                 <img
-                    loading="lazy"
                     class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
                     srcset="
                         {{ $gallery["image"] }} 480w,

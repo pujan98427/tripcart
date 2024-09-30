@@ -153,7 +153,6 @@
                         class="h-full hero-image-wrapper w-full object-cover object-center"
                     >
                         <img
-                            loading="lazy"
                             src="/images/static/hero_bg.jpg"
                             alt="excurlo static hero banner image"
                             class="object-cover w-full h-full mx-auto"
@@ -166,7 +165,6 @@
             @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
                 @if ($layout_settings[0]->options->image->value)
                     <img
-                        loading="lazy"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
@@ -175,7 +173,6 @@
                     />
                 @else
                     <img
-                        loading="lazy"
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto"
@@ -185,7 +182,6 @@
                 @endif
             @else
                 <img
-                    loading="lazy"
                     src="/images/static/hero_bg.jpg"
                     alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto"
