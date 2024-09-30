@@ -12,10 +12,13 @@ class TripCacheService
         $related_trips_cache_name = "related_trips_{$trip->slug}_" . authUserDomainKey();
         $user_trip_info_cache_name = "user_trip_info_{$trip->id}";
         $agency_trip_durations_cache_name = "agency_trip_durations_".userAgency('id');
+        $trip_date_service_cache_name = "trip_date_service_{$trip->id}";
+
         self::clearCacheByKey($trip_by_slug_cache_name);
         self::clearCacheByKey($related_trips_cache_name);
         self::clearCacheByKey($user_trip_info_cache_name);
         self::clearCacheByKey($agency_trip_durations_cache_name);
+        self::clearCacheByKey($trip_date_service_cache_name);
     }
 
     public static function clearCacheByTripHighlight($tripHighlight)

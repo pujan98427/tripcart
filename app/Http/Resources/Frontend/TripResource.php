@@ -109,7 +109,8 @@ class TripResource extends JsonResource
                 'image_title'   => $item->title,
                 'image_caption' => $item->caption,
                 'image_width'   => $item->width,
-                'image_height'  => $item->height
+                'image_height'  => $item->height,
+                'thumbnail_path'     => $item->thumbnail ? asset($item->thumbnail) : null,
             ];
         });
         $itinerary_gallery = collect([]);
