@@ -175,12 +175,12 @@ const titleReadabilitySEO = ref([
 
 const selectedKeywords = ref(props.focusKeywords);
 const typedKeyword = ref("");
-
+const mySelect = ref(null);
 const onSearch = (search) => {
     typedKeyword.value = search;
 };
 
-const addKeyword = () => {    
+const addKeyword = () => {
     if (
         typedKeyword.value &&
         !selectedKeywords.value.includes(typedKeyword.value)
@@ -188,10 +188,13 @@ const addKeyword = () => {
         if (selectedKeywords.value.length < 5) {
             selectedKeywords.value.push(typedKeyword.value);
         } else {
-            errors.value.focusKeyword = "You may include up to five target keywords for optimal focus.";
+            errors.value.focusKeyword =
+                "You may include up to five target keywords for optimal focus.";
         }
     }
     typedKeyword.value = "";
+
+    mySelect.value?.setSearch("");
 };
 
 onMounted(async () => {
@@ -863,8 +866,10 @@ watch(
                             </span>
                         </label>
                         <v-select
+                            ref="mySelect"
                             v-model="selectedKeywords"
                             :options="selectedKeywords"
+                            :key="selectedKeywords.length"
                             clearable
                             class="w-full mt-2 text-sm"
                             placeholder="Focus Keyword"
