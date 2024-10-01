@@ -835,7 +835,7 @@ watch(
             class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[99998]"
         >
             <div
-                class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
+                class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-30 pb-8"
             >
                 <div class="flex items-center justify-between bg-base-10 p-4">
                     <strong class="font-medium text-sm">Seo Analytics</strong>
