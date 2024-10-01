@@ -25,6 +25,9 @@ export const useAuthStore = defineStore("useAuthStore", {
         isSubscribed() {
             return JSON.parse(localStorage.getItem('isSubscribed'));
         },
+        showOnboardingModal() {
+            return JSON.parse(localStorage.getItem('showOnboardingModal'));
+        },
         getAvatar() {
             return this.user.avatar;
         },
@@ -58,7 +61,8 @@ export const useAuthStore = defineStore("useAuthStore", {
                     let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
                     let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
                     let isSubscribed = response?.data?.data?.is_subscribed ?? false;
-                    await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed);
+                    let showOnboardingModal = response.data.data && response.data.data.hide?response.data.data.hide['onboarding'] : false;
+                    await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
                     //@ts-ignore
                     window.Laravel.jsPermissions = response.data.data.permissions;
 
@@ -70,12 +74,13 @@ export const useAuthStore = defineStore("useAuthStore", {
             }
         },
 
-        async setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed) {
+        async setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal) {
             localStorage.setItem('isAuthenticated', JSON.stringify(true));
             localStorage.setItem('isVerified', JSON.stringify(isVerified));
             localStorage.setItem('isAgencyConfigured', JSON.stringify(isAgencyConfigured));
             localStorage.setItem('trialRemainingDays', trialRemainingDays);
             localStorage.setItem('isSubscribed', JSON.stringify(isSubscribed));
+            localStorage.setItem('showOnboardingModal',JSON.stringify(showOnboardingModal));
         },
 
         clearAuthSession() {
@@ -84,6 +89,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             localStorage.removeItem('isAgencyConfigured');
             localStorage.removeItem('trialRemainingDays');
             localStorage.removeItem('isSubscribed');
+            localStorage.removeItem('showOnboardingModal');
             this.user = <Profile>{};
         }
     }

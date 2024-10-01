@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { storeOnboarding } from "@/services/account";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 
 interface PropsInterface {
@@ -9,19 +10,19 @@ interface PropsInterface {
     previous: boolean;
     dropdown?: boolean;
 }
-localStorage.setItem("hide-onboarding-aside", String(false));
 const onboardingAside = ref(
-    localStorage.getItem("hide-onboarding-aside") == "true" ? false : true
+    localStorage.getItem("showOnboardingModal") == "true" ? false : true
 );
 
 const useOnBoarding = useOnBoardingStore();
 
-function closeOnboardingAside() {
+const closeOnboardingAside = async () => {
     useOnBoarding.emptyWizardIndex();
     onboardingAside.value = false;
-    localStorage.setItem("hide-onboarding-aside", String(true));
-   
-}
+    const response = await storeOnboarding();
+    localStorage.setItem("showOnboardingModal", String(true));
+    onboardingAside.value = false;
+};
 
 const props = defineProps<PropsInterface>();
 
