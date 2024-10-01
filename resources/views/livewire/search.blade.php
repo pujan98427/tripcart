@@ -621,7 +621,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full mb-8 md:mb-12">
+                <div class="w-full mb-8 md:mb-12 overflow-x-hidden">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h2 class="text-tc_4xl page-title">
