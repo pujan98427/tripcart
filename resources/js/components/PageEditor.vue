@@ -19,6 +19,8 @@ import Api from "@/services/Api.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Button from "@/components/Button.vue";
+import Alert from 'editorjs-alerts';
+import AnyButton from "editorjs-button";
 
 interface PropsInterface {
     note?: object;
@@ -105,6 +107,23 @@ const tools = {
         class: Marker,
         shortcut: "CMD+SHIFT+M",
     },
+    alert: {
+        class: Alert,
+        inlineToolbar: true,
+        config: {
+            defaultType: "info",
+            messagePlaceholder: 'Enter something',
+        },
+    },
+    AnyButton: {
+        class: AnyButton,
+        inlineToolbar: false,
+        config: {
+            css:{
+                'btnColor': '#000',
+            }
+        },
+    },
 };
 
 if (props.customForm) {
@@ -123,6 +142,19 @@ const editor = new EditorJS({
         minHeight: 100,
     },
     tools: tools,
+    i18n: {
+        messages: {
+            tools: {
+                "AnyButton": {
+                    'Button Text': 'Button Text',
+                    'Link Url': 'Link Url',
+                    'Set': "Set",
+                    'Default Button': "Default Button",
+                    "ボタンを編集":"HA HA"
+                }
+            },
+        },
+    },
     onChange: () => {
         autoSave();
     },

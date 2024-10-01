@@ -13,6 +13,7 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\TripDate\TripCacheService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class DateController extends Controller
@@ -139,11 +140,19 @@ class DateController extends Controller
             return ApiResponse::error(message: 'Tour date not found');
         }
 
-        $date->prices()->each(function ($price) {
-            $price->groupDiscounts()->delete();
-        });
+        try {
+            DB::beginTransaction();
+            $date->prices()->each(function ($price) {
+                $price->groupDiscounts()->delete();
+            });
 
-        $date->delete();
+            $date->delete();
+            DB::commit();
+            \App\Services\Cache\TripCacheService::clearCacheByTrip($trip);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ApiResponse::error(message: 'Failed to delete');
+        }
 
         return ApiResponse::noContent();
     }
