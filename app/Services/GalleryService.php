@@ -41,6 +41,24 @@ class GalleryService
         return "";
     }
 
+    public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
+        $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image;
+        file_exists( $storagePath) || mkdir( $storagePath, 775, true);
+        $manager = new ImageManager(new Driver());
+        $thumbnailImage = $manager->read($fileLocation);
+        if($scaleHeigtht){
+            $thumbnailImage->cover($scaleWidth, $scaleHeigtht);
+        }else{
+            $thumbnailImage->scale(width: $scaleWidth);
+        }
+        $thumbnailPath = $storagePath . $image;
+        if (!file_exists(dirname($thumbnailPath))) {
+            mkdir(dirname($thumbnailPath), 775, true);
+        }
+        $thumbnailImage->save($thumbnailPath);
+        return $thumbnailPath;
+    }
+
     public static function storeBlobImages(Request $request)
     {
         foreach ($request->file('images') as $image) {
@@ -93,12 +111,12 @@ class GalleryService
                 /**
                  * Create Thumbnail
                  */
-                file_exists('storage/thumbnails') || mkdir('storage/thumbnails');
-                $manager = new ImageManager(new Driver());
-                $thumbnailImage = $manager->read($image);
-                $thumbnailImage->scale(width: 300);
-                $thumbnailPath = 'storage/thumbnails/' . $imageName;
-                $thumbnailImage->save($thumbnailPath);
+                $thumbnailPath = self::makeThumbnail($imageName, 'storage/tour-thumbnails/', 300);
+
+                /**
+                 * Create mobile thumbnail
+                 */
+                $mobileThumbnailPath = self::makeThumbnail($imageName, 'storage/mobile-thumbnails/', 800, 1000);
 
                 $image = Gallery::create([
                     'image' => $imageName,
@@ -111,7 +129,8 @@ class GalleryService
                     'size' => $fileSize . 'MB',
                     'full_path' => $fullPathName,
                     'blur_hash' => $imageHash,
-                    'thumbnail' => $thumbnailPath
+                    'thumbnail' => $thumbnailPath,
+                    'mobile_thumbnail' => $mobileThumbnailPath,
                 ]);
 
                 return $image;

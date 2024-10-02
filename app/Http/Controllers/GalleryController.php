@@ -31,7 +31,7 @@ class GalleryController extends Controller
     public function getImages(): AnonymousResourceCollection
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id'])
+            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id', 'mobile_thumbnail'])
                 ->where('user_id', auth()->id())
                 ->where('agency_id', userAgency('id'))
                 ->get()
