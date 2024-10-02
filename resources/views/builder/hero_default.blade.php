@@ -493,12 +493,14 @@
         const mobileHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg_mobile.jpg') : secure_asset('/images/static/hero_bg_mobile.jpg'))}}`;
         const desktopHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg.jpg') : secure_asset('/images/static/hero_bg.jpg'))}}`;
 
-        if (vw <= 768) {
-            setHeroBannerImage(mobileHeroImagePath);
-            preloadImage(mobileHeroImagePath);
-        } else if (blockHasImage && vw > 768) {
-            setHeroBannerImage(desktopHeroImagePath);
-            preloadImage(desktopHeroImagePath);
+        if(blockImage){
+            if (vw <= 768) {
+                setHeroBannerImage(mobileHeroImagePath);
+                preloadImage(mobileHeroImagePath);
+            } else if (vw > 768) {
+                setHeroBannerImage(desktopHeroImagePath);
+                preloadImage(desktopHeroImagePath);
+            }
         }
     });
     let filterDestination = null;

@@ -35,12 +35,19 @@ class Hero extends ComponentBuilder
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
 
+        $mobileThumbnail = null;
+        $desktopThumbnail = null;
+        if($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"){
+            $mobileThumbnail = $layout_settings[0]->options->image->value->mobile_thumbnail ?? $layout_settings[0]->options->image->value->path;
+            $desktopThumbnail = $layout_settings[0]->options->image->value->path;
+        }
+
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         $dateLists = generateMonthlyArray();
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'mobileThumbnail', 'desktopThumbnail')
         );
     }
 }
