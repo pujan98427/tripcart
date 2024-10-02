@@ -36,7 +36,6 @@ import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Editor from "@/components/Editor.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
-import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
@@ -57,7 +56,6 @@ const selectedImage = ref(null);
 const activitySeo = ref(false);
 let seoSelectedImage = ref({ facebook: null, twitter: null });
 const showActivitySetting = ref(false);
-const seoSnippets = ref(false);
 const seoImage = ref(null);
 
 onMounted(() => {
@@ -266,16 +264,11 @@ const galleryFormData = ref<galleryFormDataInterface>({
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
-function handleSeoModal() {
-    seoSnippets.value = !seoSnippets.value;
-}
-function closeSeoAnalyzer() {
-    activitySeo.value = !activitySeo.value;
-}
+
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    seoSnippets.value = false;
+    activitySeo.value = false;
     seoSocialType.value = null;
 }
 
@@ -646,7 +639,7 @@ const saveNote = (note) => {
                     </template>
                 </div>
                 <PageSeoSetting
-                    v-if="seoSnippets && accountStore.companyProfile.id"
+                    v-if="activitySeo && accountStore.companyProfile.id"
                     :description="seoData.description"
                     :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"
@@ -658,19 +651,7 @@ const saveNote = (note) => {
                     @openSeoGallery="toggleSeoImageDialog"
                     @selectSeoImage="selectThisImage"
                 />
-                <div
-                        class="fixed top-[58px] bottom-0 right-0 left-0 w-auto z-[99998]"
-                        v-if="activitySeo"
-                    >
-                        <div
-                            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
-                        >
-                            <SeoAnalyzer
-                                @handleSeoModal="handleSeoModal"
-                                @closeSeoAnalyzer="closeSeoAnalyzer"
-                            />
-                        </div>
-                    </div>
+               
             </section>
         </main>
         <Modal
