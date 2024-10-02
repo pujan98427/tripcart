@@ -169,7 +169,7 @@
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
                         width="{{$layout_settings[0]->options->image->value->width}}"
-                        height="{{$layout_settings[0]->options->image->value->height}}""  
+                        height="{{$layout_settings[0]->options->image->value->height}}"
                     />
                 @else
                     <img
@@ -472,11 +472,11 @@
 <script>
     // Preloading the banner image
     document.addEventListener('DOMContentLoaded', function() {
-        if({{$thumbnail}}){
+        if("{{$thumbnail}}"){
             const preloadLink = document.createElement("link");
             preloadLink.rel = "preload";
             preloadLink.as = "image";
-            preloadLink.href = thumbnail;
+            preloadLink.href = "{{$thumbnail}}";
             document.head.appendChild(preloadLink);
         };
     });
