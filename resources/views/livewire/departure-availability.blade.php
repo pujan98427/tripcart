@@ -164,8 +164,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </template>
+                                    </template>
+                                </div>
                                 <template
                                     x-if="date.price.discount"
                                 >
