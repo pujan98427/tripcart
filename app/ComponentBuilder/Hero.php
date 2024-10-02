@@ -10,6 +10,7 @@ use App\Models\TripDestination;
 use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
 use Illuminate\Support\Facades\Blade;
+use Jenssegers\Agent\Facades\Agent;
 
 class Hero extends ComponentBuilder
 {
@@ -35,11 +36,22 @@ class Hero extends ComponentBuilder
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
 
+        $agent = Agent::isMobile();
+        $thumbnail = null;
         $mobileThumbnail = null;
         $desktopThumbnail = null;
         if($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"){
-            $mobileThumbnail = $layout_settings[0]->options->image->value->mobile_thumbnail ?? $layout_settings[0]->options->image->value->path;
-            $desktopThumbnail = $layout_settings[0]->options->image->value->path;
+            if($agent){
+                if($layout_settings[0]->options->image->value->mobile_thumbnail){
+                    $thumbnail = '/' . $layout_settings[0]->options->image->value->mobile_thumbnail;
+                } else if($layout_settings[0]->options->image->value->path){
+                    $thumbnail = $layout_settings[0]->options->image->value->path;
+                } else{
+                    $thumbnail = "/images/static/hero_bg_mobile.jpg";
+                }
+            }else{
+                $thumbnail = $layout_settings[0]->options->image->value->path ?? "/images/static/hero_bg.jpg";
+            }
         }
 
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
@@ -47,7 +59,7 @@ class Hero extends ComponentBuilder
         $dateLists = generateMonthlyArray();
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'mobileThumbnail', 'desktopThumbnail')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail')
         );
     }
 }

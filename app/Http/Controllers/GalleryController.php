@@ -42,7 +42,7 @@ class GalleryController extends Controller
     {
         $filter = $request->filter;
         $query = Gallery::query();
-        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail']);
+        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail']);
         $query->where('user_id', auth()->id());
         $query->orderBy('id', 'desc');
         if (!blank($filter)) {

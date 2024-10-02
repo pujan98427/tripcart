@@ -30,7 +30,7 @@ class GalleryResource extends JsonResource
             'blur_hash' => $this->blur_hash,
             // 'thumbnail' => $this->thumbnail ? asset($this->thumbnail) : GalleryService::getFullImagePath($image),
             'thumbnail' => GalleryService::getFullImagePath($image),
-            'mobile_thumbnail' => $this->mobile_thumbnail ? GalleryService::getFullImagePath($this->mobile_thumbnail) : GalleryService::getFullImagePath($image),
+            'mobile_thumbnail' => $this->mobile_thumbnail ?? null,
         ];
     }
 }
