@@ -111,7 +111,7 @@ class GalleryService
                 /**
                  * Create Thumbnail
                  */
-                $thumbnailPath = self::makeThumbnail($imageName, 'storage/tour-thumbnails/', 300);
+                $thumbnailPath = self::makeThumbnail($imageName, 'storage/thumbnails/', 300);
 
                 /**
                  * Create mobile thumbnail
