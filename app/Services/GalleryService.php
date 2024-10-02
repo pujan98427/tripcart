@@ -42,8 +42,8 @@ class GalleryService
     }
 
     public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
-        $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image;
-        file_exists( $storagePath) || mkdir( $storagePath, 775, true);
+        $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
+        file_exists( $storagePath) || mkdir( $storagePath, permissions: 0775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
         if($scaleHeigtht){
@@ -53,7 +53,7 @@ class GalleryService
         }
         $thumbnailPath = $storagePath . $image;
         if (!file_exists(dirname($thumbnailPath))) {
-            mkdir(dirname($thumbnailPath), 775, true);
+            mkdir(dirname($thumbnailPath), 0775, true);
         }
         $thumbnailImage->save($thumbnailPath);
         return $thumbnailPath;
@@ -111,7 +111,7 @@ class GalleryService
                 /**
                  * Create Thumbnail
                  */
-                $thumbnailPath = self::makeThumbnail($imageName, 'storage/tour-thumbnails/', 300);
+                $thumbnailPath = self::makeThumbnail($imageName, 'storage/thumbnails/', 300);
 
                 /**
                  * Create mobile thumbnail
