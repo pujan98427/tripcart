@@ -24,7 +24,6 @@ import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
-import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -44,7 +43,6 @@ let submitting = ref(false);
 const selectedImage = ref("");
 const originalImageId = ref(null);
 const activitySeo = ref(false);
-const seoSnippets = ref(false);
 
 interface FormDataInterface {
     id: number;
@@ -237,16 +235,12 @@ const removeSelectedImage = () => {
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
-function handleSeoModal() {
-    seoSnippets.value = !seoSnippets.value;
-}
-function closeSeoAnalyzer() {
-    activitySeo.value = !activitySeo.value;
-}
+
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    seoSnippets.value = false;
+    activitySeo.value = false;
+
 }
 
 const removeSeoSelectedImage = (socialType) => {
@@ -426,7 +420,8 @@ const saveNote = (note) => {
                 </div>
 
                 <PageSeoSetting
-                    v-if="seoSnippets"
+                    v-if="activitySeo"
+
                     :description="formData.description"
                     :page-id="formData.id"
                     :agency-id="accountStore.companyProfile.id"
@@ -437,24 +432,13 @@ const saveNote = (note) => {
                         seoData.activity ?? ''
                     }/${formData.slug}/`"
                     page-type="activity"
-                    style="z-index: 99999"
+                    style="z-index: 9999"
+
                     @closeModal="closeSeoModal"
                     @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
-                <div
-                        class="fixed top-[58px] bottom-0 right-0 left-0 w-auto z-[99998]"
-                        v-if="activitySeo"
-                    >
-                        <div
-                            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
-                        >
-                            <SeoAnalyzer
-                                @handleSeoModal="handleSeoModal"
-                                @closeSeoAnalyzer="closeSeoAnalyzer"
-                            />
-                        </div>
-                    </div>
+              
             </section>
         </main>
 
