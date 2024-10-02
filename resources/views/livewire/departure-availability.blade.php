@@ -1,4 +1,3 @@
-
 <div>
     <div x-data="bookingComponent()" x-init="init">
         <div>
@@ -40,65 +39,99 @@
                         ></option>
                     </template>
                 </select>
-                <div
-                    class=" flex flex-col gap-7 lg:gap-10 booking-container"
-                >
+                <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
                         :key="index"
                         class="hidden"
                     >
-                    <template x-if="date.available == null || date.available > 0">
-                        <div
-                            class=" booking-item "
-                            x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
-                            x-init="calculateDiffInDays(startDate)"
-                            x-show="diffInDays >= cutOfTime"
+                        <template
+                            x-if="date.available == null || date.available > 0"
                         >
                             <div
-                                class="transition  transform  shadow-4  px-6 pt-10 pb-6 rounded-2xl"
+                                class="booking-item"
+                                x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
+                                x-init="calculateDiffInDays(startDate)"
+                                x-show="diffInDays >= cutOfTime"
                             >
-                                <template x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0">
-                                    <div
-                                        class="absolute inline-block -top-2 z-50 group-discount"
+                                <div
+                                    class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
+                                >
+                                    <template
+                                        x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0"
                                     >
-                                        <button
-                                            class="font-semibold   capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
-                                        >
-                                            Group Discount Available
-                                        </button>
-
                                         <div
-                                            class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0]  peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                            class="absolute inline-block -top-2 z-50 group-discount"
                                         >
-                                            <span
-                                                class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4 -translate-x-2/4 border-transparent border-b-white"
-                                            ></span>
-                                            <div class="py-5 px-6">
-                                                <div
-                                                    class="flex items-center justify-between"
-                                                >
-                                                    <strong
-                                                        class="font-medium traveller-count"
+                                            <button
+                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
+                                            >
+                                                Group Discount Available
+                                            </button>
+
+                                            <div
+                                                class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0] peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 top-full mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                            >
+                                                <div class="py-5 px-6">
+                                                    <div
+                                                        class="flex items-center justify-between"
                                                     >
-                                                        No. of Travellers
-                                                    </strong>
-                                                    <strong
-                                                        class="font-medium price-per-person"
-                                                    >
-                                                        Price/Person
-                                                    </strong>
-                                                </div>
-                                                <div
-                                                    class="border-b border-[rgb(var(--base-color-30))] separator my-4"
-                                                ></div>
-                                                <div class="space-y-4">
-                                                    <template x-if="groupDiscounts.length > 0 && date.datePriceDiscount.length < 1">
-                                                        <template
-                                                            x-for="(discount, discountIndex) in groupDiscounts"
-                                                            :key="discountIndex"
+                                                        <strong
+                                                            class="font-medium traveller-count"
                                                         >
-                                                            <template x-if="groupDiscounts[0].id == discount.id">
+                                                            No. of Travellers
+                                                        </strong>
+                                                        <strong
+                                                            class="font-medium price-per-person"
+                                                        >
+                                                            Price/Person
+                                                        </strong>
+                                                    </div>
+                                                    <div
+                                                        class="border-b border-[rgb(var(--base-color-30))] separator my-4"
+                                                    ></div>
+                                                    <div class="space-y-4">
+                                                        <template
+                                                            x-if="groupDiscounts.length > 0 && date.datePriceDiscount.length < 1"
+                                                        >
+                                                            <template
+                                                                x-for="(discount, discountIndex) in groupDiscounts"
+                                                                :key="discountIndex"
+                                                            >
+                                                                <template
+                                                                    x-if="groupDiscounts[0].id == discount.id"
+                                                                >
+                                                                    <div
+                                                                        class="flex items-center justify-between"
+                                                                    >
+                                                                        <span
+                                                                            class="inline-block"
+                                                                        >
+                                                                            <span
+                                                                                x-text="discount.min_person"
+                                                                            ></span>
+                                                                            -
+                                                                            <span
+                                                                                x-text="discount.max_person ? discount.max_person : 'Unlimited'"
+                                                                            ></span>
+                                                                            Pax
+                                                                        </span>
+                                                                        <span
+                                                                            class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
+                                                                        ></span>
+                                                                        <span
+                                                                            x-text="currency + discount.price"
+                                                                        ></span>
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                        </template>
+                                                        <template
+                                                            x-if="date.datePriceDiscount.length > 0"
+                                                        >
+                                                            <template
+                                                                x-for="(discount, indexDiscount) in date.datePriceDiscount"
+                                                            >
                                                                 <div
                                                                     class="flex items-center justify-between"
                                                                 >
@@ -106,11 +139,15 @@
                                                                         class="inline-block"
                                                                     >
                                                                         <span
-                                                                            x-text="discount.min_person"
+                                                                            x-text="JSON.stringify(discount.min_person)"
                                                                         ></span>
                                                                         -
                                                                         <span
-                                                                            x-text="discount.max_person ? discount.max_person : 'Unlimited'"
+                                                                            x-text="
+                                                                                JSON.stringify(discount.max_person)
+                                                                                    ? JSON.stringify(discount.max_person)
+                                                                                    : 'Unlimited'
+                                                                            "
                                                                         ></span>
                                                                         Pax
                                                                     </span>
@@ -123,125 +160,97 @@
                                                                 </div>
                                                             </template>
                                                         </template>
-                                                    </template>
-                                                    <template x-if="date.datePriceDiscount.length > 0">
-                                                        <template
-                                                            x-for="(discount, indexDiscount) in date.datePriceDiscount"
-                                                        >
-                                                            <div
-                                                                class="flex items-center justify-between"
-                                                            >
-                                                                <span
-                                                                    class="inline-block"
-                                                                >
-                                                                    <span
-                                                                        x-text="JSON.stringify(discount.min_person)"
-                                                                    ></span>
-                                                                    -
-                                                                    <span
-                                                                        x-text="JSON.stringify(discount.max_person) ? JSON.stringify(discount.max_person) : 'Unlimited'"
-                                                                    ></span>
-                                                                    Pax
-                                                                </span>
-                                                                <span
-                                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
-                                                                ></span>
-                                                                <span
-                                                                    x-text="currency + discount.price"
-                                                                ></span>
-                                                            </div>
-                                                        </template>
-                                                    </template>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </template>
-                                <template x-if="date.price.discount && date.price.discount > 0"
-                                >
-                                    <span
-                                    class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
-                                    x-text="date.price.discount_percentage + '%' + ' off'"
-                                    ></span>
-                                </template>
-                                <div
-                                    class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12"
-                                >
+                                    </template>
+                                    <template x-if="date.price.discount">
+                                        <span
+                                            class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
+                                            x-text="date.price.discount_percentage + '%' + ' off'"
+                                        ></span>
+                                    </template>
                                     <div
-                                        class="flex justify-between lg:items-center gap-8"
+                                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12"
                                     >
-                                        <div class="relative">
-                                            <div class="space-y-1">
-                                                <span
-                                                    class="block text-tc_sm font-semibold start-day"
-                                                    x-text="date.start.day"
-                                                ></span>
-                                                <strong
-                                                    class="text-tc_xl block start-date"
-                                                    x-text="date.start.date"
-                                                ></strong>
+                                        <div
+                                            class="flex justify-between lg:items-center gap-8"
+                                        >
+                                            <div class="relative">
+                                                <div class="space-y-1">
+                                                    <span
+                                                        class="block text-tc_sm font-semibold start-day"
+                                                        x-text="date.start.day"
+                                                    ></span>
+                                                    <strong
+                                                        class="text-tc_xl block start-date"
+                                                        x-text="date.start.date"
+                                                    ></strong>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <span>
-                                            <!-- Replace with your SVG component -->
-                                            <x-svgs.ArrowCircleRightSvg />
-                                        </span>
-                                        <div class="relative">
-                                            <div class="space-y-1">
-                                                <span
-                                                    class="block text-tc_sm font-semibold end-day"
-                                                    x-text="date.end.day"
-                                                ></span>
-                                                <strong
-                                                    class="text-tc_xl block end-date"
-                                                    x-text="date.end.date"
-                                                ></strong>
+                                            <span>
+                                                <!-- Replace with your SVG component -->
+                                                <x-svgs.ArrowCircleRightSvg />
+                                            </span>
+                                            <div class="relative">
+                                                <div class="space-y-1">
+                                                    <span
+                                                        class="block text-tc_sm font-semibold end-day"
+                                                        x-text="date.end.day"
+                                                    ></span>
+                                                    <strong
+                                                        class="text-tc_xl block end-date"
+                                                        x-text="date.end.date"
+                                                    ></strong>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
-                                    >
-                                        <div class="space-y-1  text-center">
-                                            <strong
-                                                class="text-tc_2xl block selling-price"
-                                                x-text="currency + date.price.selling"
-                                            ></strong>
-                                            <template x-if="date.price.crossed && date.price.crossed > date.price.selling">
-                                                <span
-                                                class="inline-block lg:whitespace-nowrap   font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                x-text="currency + date.price.crossed"
-                                                ></span>
-                                            </template>
                                         </div>
                                         <div
-                                            class="space-y-1 text-tc_sm md:text-center availability"
+                                            class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
                                         >
-                                            <span
-                                                class="block font-semibold date"
-                                                x-text="date.available"
-                                            ></span>
-                                            <span class="block">Available</span>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        @if($isPreview)
-                                        <a class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
-                                        >
-                                            Book Now
-                                        </a>
-                                        @else
-                                            <a :href="date.booking"
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
+                                            <div class="space-y-1 text-center">
+                                                <strong
+                                                    class="text-tc_2xl block selling-rpice"
+                                                    x-text="currency + date.price.selling"
+                                                ></strong>
+                                                <span
+                                                    class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
+                                                    x-text="currency + date.price.crossed"
+                                                ></span>
+                                            </div>
+                                            <div
+                                                class="space-y-1 text-tc_sm md:text-center availability"
                                             >
-                                                Book Now
-                                            </a>
-                                        @endif
+                                                <span
+                                                    class="block font-semibold date"
+                                                    x-text="date.available"
+                                                ></span>
+                                                <span class="block">
+                                                    Available
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            @if ($isPreview)
+                                                <a
+                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                >
+                                                    Book Now
+                                                </a>
+                                            @else
+                                                <a
+                                                    :href="date.booking"
+                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                >
+                                                    Book Now
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </template>
+                        </template>
                     </template>
                 </div>
             </div>
@@ -284,4 +293,3 @@
         };
     }
 </script>
-

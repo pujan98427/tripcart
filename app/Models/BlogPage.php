@@ -15,7 +15,9 @@ class BlogPage extends Model
 {
     use HasFactory;
     protected $guarded = ["id"];
-
+    protected $casts = [
+        'focus_keywords' => 'array',
+    ];
     public function user()
     {
         return $this->belongsTo(User::class);

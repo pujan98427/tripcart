@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\AgencyCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,5 +35,14 @@ class AgencyNavigationMenu extends Model
     public function submenus(): HasMany
     {
         return $this->hasMany(__CLASS__, 'parent_id');
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByAgencyNavigationMenu($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByAgencyNavigationMenu($model);
+        });
     }
 }

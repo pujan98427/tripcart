@@ -6,12 +6,14 @@ use App\Enums\DepositType;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
+use App\Http\Requests\Trip\TripRoomRequest;
 use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
+use App\Models\Gallery;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripActivity;
@@ -30,6 +32,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
@@ -147,10 +151,17 @@ class TripController extends Controller
                 Galleryable::where([['galleryable_id', $trip->id], ['galleryable_type', Trip::class],])->delete();
 
                 foreach (json_decode($request->gallery_ids, true) as $galleryId) {
+                    $galleryImage = Gallery::select(['image'])->where('id', $galleryId)->first();
+                    /**
+                     * Create Tour Image Thumbnail
+                     */
+                    $thumbnailPath = GalleryService::makeThumbnail($galleryImage->image, 'storage/tour-thumbnails/', 600, 400);
+
                     GalleryService::updateOrCreateGalleryAssociations([
                         'gallery_id'       => $galleryId,
                         'galleryable_id'   => $trip->id,
-                        'galleryable_type' => Trip::class
+                        'galleryable_type' => Trip::class,
+                        'thumbnail_path'        => $thumbnailPath,
                     ]);
                 }
             }
@@ -436,7 +447,7 @@ class TripController extends Controller
         ]);
     }
 
-    public function updateTripRooms(Request $request, $tripSlug)
+    public function updateTripRooms(TripRoomRequest $request, $tripSlug)
     {
         $trip = Trip::query()
             ->where('agency_id', userAgency('id'))
@@ -463,7 +474,7 @@ class TripController extends Controller
         $request->validate([
             'depositType' => ['required', Rule::enum(DepositType::class)],
             'depositValue' => [
-                'required',
+                'nullable',
                 'numeric',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->depositType === 'percentage' && $value > 100) {
@@ -475,6 +486,7 @@ class TripController extends Controller
 
         $agency = auth()->user()->agency;
         $agency->update([
+            'accept_deposit_payment' => $request->acceptDepositPayment,
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
         ]);

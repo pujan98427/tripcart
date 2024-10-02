@@ -17,7 +17,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
-
+use Illuminate\Support\Facades\Cache;
 class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
@@ -73,24 +73,34 @@ class Search extends Component
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
-        $agency = Agency::with([
-            'user',
-            'user.Seo',
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ])
-        ])->filterByDomain()->first();
-
-        $prices = TripPrice::whereHas(
-            'Trip',
-            function ($query) use ($agency) {
-                $query->whereAgencyId($agency->id);
-                $query->where('is_published', true);
-            }
-        )
-            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
-            ->where('is_default', true)
-            ->first();
+        $user_agency_default_menu_cache_name = "user_agency_default_menu_".clientDomainKey();
+        if (Cache::has($user_agency_default_menu_cache_name)) {
+            $agency = Cache::get($user_agency_default_menu_cache_name);
+        }else{
+            $agency = Agency::with([
+                'user.Seo',
+                'defaultOfManyMenu' => fn($q) => $q->with([
+                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+                ])
+            ])->filterByDomain()->first();
+            Cache::put($user_agency_default_menu_cache_name, $agency);
+        }   
+        $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
+        if (Cache::has($agency_trip_price_cache_name)) {
+            $prices = Cache::get($agency_trip_price_cache_name);
+        }else{ 
+            $prices = TripPrice::whereHas(
+                    'Trip',
+                    function ($query) use ($agency) {
+                        $query->whereAgencyId($agency->id);
+                        $query->where('is_published', true);
+                    }
+                )
+                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+                ->where('is_default', true)
+                ->first();
+            Cache::put($agency_trip_price_cache_name, $prices);
+        }   
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
 
@@ -197,45 +207,65 @@ class Search extends Component
             }
         }
 
-
-        $this->destinations = TripDestination::query()
-            ->where('agency_id', $agency->id)
-            ->where('parent_id', null)
-            ->with(
-                [
-                    'childDestinations' => function ($query) {
-                        $query->withCount(['trips' => function ($builder) {
-                            $builder->where('is_published', true);
-                        }]);
-                    }
-                ]
-            )
-            ->withCount(['trips' => function ($builder) {
-                $builder->where('is_published', true);
-            }])
-            ->get()
-            ->sortByDesc('created_by');
-
-        $this->durations = Trip::query()
-            ->where('agency_id', $agency->id)
-            ->where('duration_value_day', '<>', null)
-            ->where('is_published', true)
-            ->select('duration_value_day')
-            ->orderBy('duration_value_day')
-            ->groupBy('duration_value_day')
-            ->get()
-            ->pluck('duration_value_day');
+        $agency_trip_destinations_cache_name = "agency_trip_destinations_{$agency->id}";
+        if (Cache::has($agency_trip_destinations_cache_name)) {
+            $this->destinations = Cache::get($agency_trip_destinations_cache_name);
+        }else{
+            $this->destinations = TripDestination::query()
+                ->where('agency_id', $agency->id)
+                ->where('parent_id', null)
+                ->with(
+                    [
+                        'childDestinations' => function ($query) {
+                            $query->withCount(['trips' => function ($builder) {
+                                $builder->where('is_published', true);
+                            }]);
+                        }
+                    ]
+                )
+                ->withCount(['trips' => function ($builder) {
+                    $builder->where('is_published', true);
+                }])
+                ->get()
+                ->sortByDesc('created_by');
+            Cache::put($agency_trip_destinations_cache_name, $this->destinations);
+        }   
+        $agency_trip_durations_cache_name = "agency_trip_durations_{$agency->id}";
+        if (Cache::has($agency_trip_durations_cache_name)) {
+            $this->durations = Cache::get($agency_trip_durations_cache_name);
+        }else{
+            $this->durations = Trip::query()
+                ->where('agency_id', $agency->id)
+                ->where('duration_value_day', '<>', null)
+                ->where('is_published', true)
+                ->select('duration_value_day')
+                ->orderBy('duration_value_day')
+                ->groupBy('duration_value_day')
+                ->get()
+                ->pluck('duration_value_day');
+            Cache::put($agency_trip_durations_cache_name, $this->durations);
+        }   
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-
-        $this->activities = TripActivity::where('agency_id', agency()->id)->withCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }])->get();
-
-        $this->difficultyLevels = DifficultyLevel::where('agency_id', agency()->id)->withCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }])->get();
+        $agency_trip_activities_cache_name = "agency_trip_activities_{$agency->id}";
+        if (Cache::has($agency_trip_activities_cache_name)) {
+            $this->activities = Cache::get($agency_trip_activities_cache_name);
+        }else{
+            $this->activities = TripActivity::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
+            }])->get();
+            Cache::put($agency_trip_activities_cache_name, $this->activities);
+        }   
+        $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$agency->id}";
+        if (Cache::has($agency_difficulty_levels_cache_name)) {
+            $this->difficultyLevels = Cache::get($agency_difficulty_levels_cache_name);
+        }else{
+            $this->difficultyLevels = DifficultyLevel::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
+            }])->get();
+            Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels);
+        }   
     }
 
     private function setDefaultTitle(): void

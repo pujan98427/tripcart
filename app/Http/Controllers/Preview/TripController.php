@@ -47,7 +47,7 @@ class TripController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->first();
+            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'galleries', 'include_excludes', 'map','map.galleries', 'itineraries.galleries', 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->first();
             if ($trip) {
                 if($trip->is_published){
                     return redirect(route('trip.detail',$trip->slug));

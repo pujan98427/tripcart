@@ -22,6 +22,7 @@ import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
 import { Image } from "@/services/gallery/types.ts";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
@@ -39,6 +40,7 @@ const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const accountStore = useAccountStore();
 const pageSeo = ref(false);
+const seoSnippets = ref(false);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
@@ -50,11 +52,15 @@ let seoSelectedImage = ref({
     twitter: null,
 });
 
-
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
+    pageSeo.value = !pageSeo.value;
+}
 const removeSelectedImage = () => {
     selectedImage.value = null;
 };
@@ -358,7 +364,7 @@ const toggleImageModalPostSocial = (args = null): void => {
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    pageSeo.value = false;
+    seoSnippets.value = false;
 }
 
 function selectThisImage(image: Image, socialType = null) {
@@ -416,7 +422,7 @@ function PageTitle(text) {
                 @removeImageFromGallery="removeImageFromGallery"
                 :loading="submitting"
             />
-            <main>
+            <main >
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
@@ -495,21 +501,7 @@ function PageTitle(text) {
                             </div>
                         </div>
                     </div>
-                    <PageSeoSetting
-                        v-if="pageSeo"
-                        :page-id="formData.id"
-                        :agency-id="accountStore.companyProfile.id"
-                        :seoSelectedImage="seoSelectedImage"
-                        :slug="formData.slug"
-                        :title="formData.title"
-                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                        page-type="page"
-                        style="z-index: 9999"
-                        @closeModal="closeSeoModal"
-                        @openSeoGallery="toggleImageModalPostSocial"
-                        @selectSeoImage="selectThisImage"
-                        class="!z-[999999]"
-                    />
+                    
                     <div
                         class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
                         v-if="showTempPreviewLink"
@@ -528,7 +520,34 @@ function PageTitle(text) {
                         </p>
                     </div>
                 </section>
+                <SeoAnalyzer
+                    :mode="pageSeo"
+                    :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
+                    page-type="page"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                    :title="formData.title"
+                    :content="formData?.description"                    
+                    :focus-keywords="formData?.focus_keywords??[]" 
+                    @handleSeoModal="handleSeoModal"
+                    @closeSeoAnalyzer="closeSeoAnalyzer"
+                />
             </main>
+            <PageSeoSetting
+                        v-if="seoSnippets"
+                        :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
+                        :seoSelectedImage="seoSelectedImage"
+                        :slug="formData.slug"
+                        :title="formData.title"
+                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                        page-type="page"
+                        style="z-index: 9999"
+                        @closeModal="closeSeoModal"
+                        @openSeoGallery="toggleImageModalPostSocial"
+                        @selectSeoImage="selectThisImage"
+                        class="!z-[999999]"
+                    />
         </div>
     </layout>
 </template>

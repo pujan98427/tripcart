@@ -236,9 +236,11 @@ function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
 
+
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     activitySeo.value = false;
+
 }
 
 const removeSeoSelectedImage = (socialType) => {
@@ -419,6 +421,7 @@ const saveNote = (note) => {
 
                 <PageSeoSetting
                     v-if="activitySeo"
+
                     :description="formData.description"
                     :page-id="formData.id"
                     :agency-id="accountStore.companyProfile.id"
@@ -430,10 +433,12 @@ const saveNote = (note) => {
                     }/${formData.slug}/`"
                     page-type="activity"
                     style="z-index: 9999"
+
                     @closeModal="closeSeoModal"
                     @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
+              
             </section>
         </main>
 

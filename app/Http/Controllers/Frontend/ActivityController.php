@@ -31,7 +31,7 @@ class ActivityController extends Controller
             ['url' => '#', 'label' => 'Activities'],
         ];
         $activity_cache_name = "activities_list_" . clientDomainKey();
-        if (Cache::get($activity_cache_name)) {
+        if (Cache::has($activity_cache_name)) {
             $activities = Cache::get($activity_cache_name);
             return view(
                 'frontend.activities.index',

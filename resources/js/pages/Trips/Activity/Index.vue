@@ -265,6 +265,7 @@ function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
 
+
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     activitySeo.value = false;
@@ -650,6 +651,7 @@ const saveNote = (note) => {
                     @openSeoGallery="toggleSeoImageDialog"
                     @selectSeoImage="selectThisImage"
                 />
+               
             </section>
         </main>
         <Modal

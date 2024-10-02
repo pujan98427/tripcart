@@ -108,9 +108,9 @@ const saveBookingFeeData = async (): void => {
                     <div class="flex ">
                     <Input
                         v-model="bookingFee.booking_fee_percentage"
-                        class="max-w-[256px] deposit-percentage rounded-r-[0]"
+                        class="max-w-[256px] deposit-percentage rounded-r-[0] remove-spin-button"
                         placeholder="Booking Fee percentage"
-                        type="text"
+                        type="number"
                     />
                     <span class="border border-base-30 rounded-r-lg px-3 font-medium py-2">%</span>
                     </div>
@@ -138,3 +138,14 @@ const saveBookingFeeData = async (): void => {
         <Button class="pt-2" @click.prevent="saveBookingFeeData">Save</Button>
     </div>
 </template>
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

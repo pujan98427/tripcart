@@ -4,12 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
-use App\Models\Agency;
-use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
-use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\Booking\BookingService;
@@ -17,11 +14,10 @@ use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
-use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
@@ -120,9 +116,10 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
-        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
-        $navigations = agency()->navigationMenuProvider();
-        $bookingFee = $agency->bookingfee ?: null;
+        $tripDates            = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations          = agency()->navigationMenuProvider();
+        $bookingFee           = $agency->bookingfee ?: null;
+        $acceptDepositPayment = $agency->accept_deposit_payment;
 
         /**
          * Remove payment option from session
@@ -130,12 +127,14 @@ class CheckoutController extends Controller
         Session::forget('paymentOption');
 
         $tripRooms = TripRoomSetting::query()
-            ->with("globalRoomSetting")
+            ->withWhereHas('globalRoomSetting', function ($query) {
+                $query->where('status', 1);
+            })
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -212,7 +211,6 @@ class CheckoutController extends Controller
 
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
-
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
         BookingService::setTraveller($request->person);
@@ -232,7 +230,6 @@ class CheckoutController extends Controller
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;
         }
-
         /**
          * Verification
          */

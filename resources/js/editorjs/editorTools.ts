@@ -1,6 +1,5 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
 import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
@@ -57,20 +56,6 @@ export const editorTools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
-        config: {
-            services: {
-                youtube: true,
-                codepen: {
-                    regex: /https?:\/\/codepen.io\/([^\/\?\&]*)\/pen\/([^\/\?\&]*)/,
-                    embedUrl:
-            "https://codepen.io/<%= remote_id %>?height=300&theme-id=0&default-tab=css,result&embed-version=2",
-                    html: "<iframe height='300' scrolling='no' frameborder='no' allowtransparency='true' allowfullscreen='true' style='width: 100%;'></iframe>",
-                    height: 300,
-                    width: 600,
-                    id: (groups) => groups.join("/embed/")
-                }
-            }
-        }
     },
     Marker: {
         class: Marker,

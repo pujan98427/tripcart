@@ -359,13 +359,7 @@ class AgencyController extends Controller
              */
             $agency = userAgency();
 
-            $highlight = TripHighlight::where('agency_id', $agency->id)->first();
-            if (!$highlight) {
-                $highlight = new TripHighlight();
-            }
-            $highlight->agency_id = $agency->id;
-            $highlight->description = $request->description;
-            $highlight->save();
+            $highlight = TripHighlight::updateOrCreate(['agency_id'=> $agency->id],['description'=>$request->description]);
 
             $agency_slug = slug($agency->title);
             if ($request->has('inquiryForm') && !empty($request->inquiryForm) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
@@ -385,13 +379,9 @@ class AgencyController extends Controller
                     $inquiryForm->delete();
                     Cache::forget("trip_inquiry_form_$agency_slug");
                 }
-            }
-            /*
-             * Cache the trip highlight
-             */
-            $activity_cache_name = "trip_highlight_$agency_slug";
-            Cache::put($activity_cache_name, $highlight);
-
+            }           
+            $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
+            Cache::put($trip_highlight_cache_name, $highlight->refresh());
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());

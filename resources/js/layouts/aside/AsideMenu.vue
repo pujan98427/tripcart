@@ -74,7 +74,7 @@ const allMenuItems = [
                 ],
             },
             {
-                label: "Global Room Setting",
+                label: "Global Room Settings",
                 icon: false,
                 to: { name: "trip-global-room-setting" },
             },
@@ -203,6 +203,11 @@ const allMenuItems = [
                     "redirection",
                     "custom-css",
                 ],
+            },
+            {
+                label: "Reviews",
+                icon: false,
+                to: { name: "reviews" },
             },
             { label: "Form Builder", icon: false, to: { name: "form" } },
         ],

@@ -505,11 +505,12 @@ const saveNote = (note) => {
                         :title="formData.name"
                         :url="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
                         page-type="destination"
-                        style="z-index: 9999"
+                        style="z-index: 99999"
                         @closeModal="closeSeoModal"
                         @openSeoGallery="toggleSeoImageDialog"
                         @selectSeoImage="selectThisImage"
                     />
+                  
                 </div>
             </section>
         </main>

@@ -63,9 +63,10 @@ class BookingShowResource extends JsonResource
             ],
             "booking_id" => $this->booking_id ?? $this->slug,
             'note'       => $this->note,
-            'status'       => $this->completedPayment?ucfirst($this->completedPayment->status->value):($this->incompletedPayment?ucfirst($this->incompletedPayment->status->value):null),
+            'status'       => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : ($this->incompletedPayment ? ucfirst($this->incompletedPayment->status->value) : null),
             'payment'    => $this->provisionPayment($this->completedPayment),
             'incompletepayment'    => $this->provisionPayment($this->incompletedPayment),
+            'deposit_amount'    => $this->deposit_amount,
         ];
     }
 

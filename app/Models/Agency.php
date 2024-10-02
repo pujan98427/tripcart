@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\DepositType;
 use App\Services\AgencyNavigationLinksService;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Cache\AgencyCacheService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,7 +33,8 @@ class Agency extends Model
         'custom_domain',
         'trial_ends_at',
         'deposit_type',
-        'deposit_value'
+        'deposit_value',
+        'accept_deposit_payment'
     ];
 
     public function seo(): HasOne
@@ -85,8 +87,14 @@ class Agency extends Model
         //             ->menuForFrontend($linkService, $this->useAgencyHomePage($this));
         //     });
         // }
-
-        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))->first();
+        $agencyID = auth()->check() ? userAgency('id') : agency('id');
+        $agency_seo_cache_name = "agency_seo_{$agencyID}";
+        if (Cache::has($agency_seo_cache_name)) {
+            $seo = Cache::get($agency_seo_cache_name);
+        }else{
+            $seo = Seo::where('agency_id', $agencyID)->first();
+            Cache::put($agency_seo_cache_name, $seo);
+        }
 
         /**
          * * Cache will be cleared
@@ -258,5 +266,20 @@ class Agency extends Model
     public function bookingfee()
     {
         return $this->hasOne(BookingFee::class, 'agency_id');
+    }
+
+    public function review()
+    {
+        return $this->hasOne(Review::class, 'agency_id');
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
     }
 }

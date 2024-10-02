@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Enums\DepositType;
 use App\Models\BookingFee;
-use App\Models\GlobalRoomSetting;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -140,6 +139,7 @@ class TripSummary extends Component
                 $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             }
         }
+        $this->dispatch('update-deposit-amount');
     }
 
     #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
@@ -156,6 +156,7 @@ class TripSummary extends Component
                 $this->tripRoomPriceTotal         += intval($trip_room['price']) * $trip_room['quantity'];
             }
         }
+        $this->dispatch('update-deposit-amount');
     }
 
     #[Computed] public function totalTraveller(): int
@@ -204,7 +205,7 @@ class TripSummary extends Component
         if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
-        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal) * $this->bookingFee->booking_fee_percentage / 100;
+        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal) * $this->bookingFee->booking_fee_percentage / 100;
     }
 
     #[Computed] public function travellerTotalGrandPrice(): int
@@ -226,14 +227,17 @@ class TripSummary extends Component
             foreach ($tempPrice as $temp) {
                 foreach ($this->priceCategories as $category) {
                     if ($category->id === $temp['category_id']) {
-                        $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+//                        $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                         $this->initialPriceForReference[] = [
-                            'label'               => $category->localized ?? $category->label,
-                            'category'            => $category->id,
-                            'selling_price'       => $temp['selling_price'],
-                            'crossed_price'       => $temp['crossed_price'],
-                            'discount_amount'     => $temp['crossed_price'] - $temp['selling_price'],
-                            'discount_percentage' => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                            'label'                 => $category->localized ?? $category->label,
+                            'category'              => $category->id,
+                            'initial_selling_price' => $temp['selling_price'],
+                            'selling_price'         => $temp['selling_price'],
+                            'crossed_price'         => $temp['crossed_price'],
+//                            'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+//                            'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                            'discount_amount'       => 0,
+                            'discount_percentage'   => 0,
                         ];
                     }
                 }
@@ -250,14 +254,17 @@ class TripSummary extends Component
         foreach ($tempPrice as $temp) {
             foreach ($this->priceCategories as $category) {
                 if ($category->id === $temp['category_id']) {
-                    $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+//                    $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                     $this->initialPriceForReference[] = [
-                        'label'               => $category->localized ?? $category->label,
-                        'category'            => $category->id,
-                        'selling_price'       => $temp['selling_price'],
-                        'crossed_price'       => $temp['crossed_price'],
-                        'discount_amount'     => $temp['crossed_price'] - $temp['selling_price'],
-                        'discount_percentage' => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                        'label'                 => $category->localized ?? $category->label,
+                        'category'              => $category->id,
+                        'initial_selling_price' => $temp['selling_price'],
+                        'selling_price'         => $temp['selling_price'],
+                        'crossed_price'         => $temp['crossed_price'],
+//                        'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+//                        'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                        'discount_amount'       => 0,
+                        'discount_percentage'   => 0,
                     ];
                 }
             }
@@ -267,15 +274,15 @@ class TripSummary extends Component
     public function generateServicePrice()
     {
         foreach ($this->extraServices as $service) {
-            $item = $service->extra_service_items->first();
-            array_push($this->initialServicesForReference, [
-                'id'    => $service->id,
-                'title' => $service->title,
-                'service_title' => $item->title,
-                'price' => $item->price,
-                'quantity' => 0,
+            $item                                = $service->extra_service_items->first();
+            $this->initialServicesForReference[] = [
+                'id'                => $service->id,
+                'title'             => $service->title,
+                'service_title'     => $item->title,
+                'price'             => $item->price,
+                'quantity'          => 0,
                 'service_item_slug' => $item->slug
-            ]);
+            ];
         }
         foreach ($this->initialServicesForReference as $service) {
             $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
@@ -317,10 +324,10 @@ class TripSummary extends Component
     public function setDepositData()
     {
         if ($this->trip->deposit_value) {
-            $this->depositType = $this->trip->deposit_type;
+            $this->depositType  = $this->trip->deposit_type;
             $this->depositValue = $this->trip->deposit_value;
         } else {
-            $this->depositType = agency()->deposit_type;
+            $this->depositType  = agency()->deposit_type;
             $this->depositValue = agency()->deposit_value;
         }
 

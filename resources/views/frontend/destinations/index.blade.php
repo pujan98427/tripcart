@@ -1,8 +1,6 @@
-
 @extends("layouts.master")
 @section("meta")
- @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
-
+    @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
 @endsection
 
 <style>
@@ -53,7 +51,6 @@
         }
     }
 
-
     .m-destination-item figure {
         animation: heightFullToZero 300ms ease-in-out forwards;
     }
@@ -102,7 +99,7 @@
                 <div
                     class="text-center max-w-[864px] mx-auto mt-4 page-description"
                 >
-                    <x-editor-description :content="$page_description"/>
+                    <x-editor-description :content="$page_description" />
                 </div>
             @endif
         </div>
@@ -120,24 +117,30 @@
                     $url .= "/$destination_slug/";
                 @endphp
 
-                <div class="relative aspect-[5/6] rounded-lg group overflow-hidden">
-                    <figure
-                        class=" rounded-lg   dest-thumbnail"
-                    >
+                <div
+                    class="relative aspect-[5/6] rounded-lg group overflow-hidden"
+                >
+                    <figure class="rounded-lg dest-thumbnail">
                         @if ($destination["image"])
                             <img
+                                loading="lazy"
                                 class="rounded-lg w-full object-cover h-full"
                                 srcset="{{ $destination["image"] }} 428w"
                                 sizes="(max-width: 767px) 428px,
                     427px"
                                 src="{{ $destination["image"] }}"
                                 alt="{{ $destination["image_title"] }}"
+                                width="427"
+                                height="512"
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
                                 class="rounded-lg"
+                                width="427"
+                                height="512"
                             />
                         @endif
                     </figure>
@@ -163,7 +166,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>
@@ -207,14 +210,20 @@
                     >
                         @if ($destination["image"])
                             <img
+                                loading="lazy"
                                 class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
                                 src="{{ $destination["image"] }}"
                                 alt="{{ $destination["image_title"] }}"
+                                width="{{ $destination["image_width"] }}"
+                                height="{{ $destination["image_height"] }}"
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/destination/destination-0.jpg"
                                 alt="destination fallback image"
+                                width="427"
+                                height="512"
                                 class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
                             />
                         @endif
@@ -234,7 +243,7 @@
                         </h2>
                         @if ($destination["trips_count"] > 0)
                             <p
-                                class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                             >
                                 {{ $destination["trips_count"] }} tours
                             </p>
@@ -259,7 +268,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>

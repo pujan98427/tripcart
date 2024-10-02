@@ -15,7 +15,7 @@
             {!! $map['iframe'] !!}
         @else
             @if ($map['map_image'])
-                <img src="{{$map['map_image']}}" alt="{{$map['title']}}" title="{{$map['title']}}">
+                <img loading="lazy" src="{{$map['map_image']}}" alt="{{$map['title']}}" title="{{$map['title']}}">
             @endif
         @endif
     </div>
