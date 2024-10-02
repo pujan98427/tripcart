@@ -129,7 +129,7 @@ async function update(is_toaster = true) {
             toast.success("Room setting updated successfully");
         }
     } catch (e) {
-         if (is_toaster) {
+        if (is_toaster) {
             if (e.response.status === 422) {
                 toast.error(e.response.data.message);
             } else {
@@ -141,93 +141,98 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div>
-        <div class="w-full rounded-lg" v-if="loading">
+        <div class="" v-if="loading">
             <TableLoader />
         </div>
-        <table v-else class="w-full rounded-lg">
-            <thead class="w-full">
-                <tr class="rounded-t-2xl bg-base-10">
-                    <th
-                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                    >
-                        <span
-                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+        <div
+            class="text-left bg-white  border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+            v-else
+        >
+            <table class="w-full rounded-lg">
+                <thead class="w-full">
+                    <tr class="rounded-t-2xl bg-base-10">
+                        <th
+                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                         >
-                            Room Type
-                        </span>
-                    </th>
+                            <span
+                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                            >
+                                Room Type
+                            </span>
+                        </th>
 
-                    <th
-                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                    >
-                        <span
-                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        <th
+                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                         >
-                            No of Guests
-                        </span>
-                    </th>
+                            <span
+                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                            >
+                                No of Guests
+                            </span>
+                        </th>
 
-                    <th
-                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                    >
-                        <span
-                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        <th
+                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                         >
-                            Price({{ currency }})
-                        </span>
-                    </th>
+                            <span
+                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                            >
+                                Price({{ currency }})
+                            </span>
+                        </th>
 
-                    <th
-                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                    >
-                        <span
-                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                        <th
+                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                         >
-                            Status
-                        </span>
-                    </th>
-                </tr>
-            </thead>
-            <tbody class="w-full">
-                <transition-group name="slide-up" appear>
-                    <tr
-                        v-for="(tripRoom, index) in tripRooms"
-                        :key="index"
-                        class="border-b border-base-20 last:border-b-0"
-                    >
-                        <td
-                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
-                        >
-                            {{ tripRoom.room_type }}
-                        </td>
-
-                        <td
-                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
-                        >
-                            {{ tripRoom.no_of_guests }}
-                        </td>
-
-                        <td
-                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
-                        >
-                            <input
-                                type="number"
-                                class="openInput font-medium remove-spin-button"
-                                placeholder="250"
-                                v-model="tripRoom.price"
-                                v-numericOnly
-                            />
-                        </td>
-
-                        <td
-                            class="px-6 py-4 text-center inline-flex items-center gap-4"
-                        >
-                            <switch-toggle v-model="tripRoom.status" />
-                        </td>
+                            <span
+                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                            >
+                                Status
+                            </span>
+                        </th>
                     </tr>
-                </transition-group>
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="w-full">
+                    <transition-group name="slide-up" appear>
+                        <tr
+                            v-for="(tripRoom, index) in tripRooms"
+                            :key="index"
+                            class="border-b border-base-20 last:border-b-0"
+                        >
+                            <td
+                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                            >
+                                {{ tripRoom.room_type }}
+                            </td>
+
+                            <td
+                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                            >
+                                {{ tripRoom.no_of_guests }}
+                            </td>
+
+                            <td
+                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                            >
+                                <input
+                                    type="number"
+                                    class="openInput font-medium remove-spin-button"
+                                    placeholder="250"
+                                    v-model="tripRoom.price"
+                                    v-numericOnly
+                                />
+                            </td>
+
+                            <td
+                                class="px-6 py-4 text-center inline-flex items-center gap-4"
+                            >
+                                <switch-toggle v-model="tripRoom.status" />
+                            </td>
+                        </tr>
+                    </transition-group>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>
 <style scoped>

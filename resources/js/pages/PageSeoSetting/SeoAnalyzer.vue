@@ -175,12 +175,12 @@ const titleReadabilitySEO = ref([
 
 const selectedKeywords = ref(props.focusKeywords);
 const typedKeyword = ref("");
-
+const mySelect = ref(null);
 const onSearch = (search) => {
     typedKeyword.value = search;
 };
 
-const addKeyword = () => {    
+const addKeyword = () => {
     if (
         typedKeyword.value &&
         !selectedKeywords.value.includes(typedKeyword.value)
@@ -188,10 +188,13 @@ const addKeyword = () => {
         if (selectedKeywords.value.length < 5) {
             selectedKeywords.value.push(typedKeyword.value);
         } else {
-            errors.value.focusKeyword = "You may include up to five target keywords for optimal focus.";
+            errors.value.focusKeyword =
+                "You may include up to five target keywords for optimal focus.";
         }
     }
     typedKeyword.value = "";
+
+    mySelect.value?.setSearch("");
 };
 
 onMounted(async () => {
@@ -835,7 +838,7 @@ watch(
             class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[99998]"
         >
             <div
-                class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
+                class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-30 pb-8"
             >
                 <div class="flex items-center justify-between bg-base-10 p-4">
                     <strong class="font-medium text-sm">Seo Analytics</strong>
@@ -863,8 +866,10 @@ watch(
                             </span>
                         </label>
                         <v-select
+                            ref="mySelect"
                             v-model="selectedKeywords"
                             :options="selectedKeywords"
+                            :key="selectedKeywords.length"
                             clearable
                             class="w-full mt-2 text-sm"
                             placeholder="Focus Keyword"

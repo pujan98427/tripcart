@@ -69,7 +69,7 @@
                 @endif
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
-                <div class="flex-1">
+                <div class="flex-1 overflow-x-hidden">
                     <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
@@ -168,11 +168,15 @@
 
                     @if ($map)
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-map :map="$map" lazy/>
+                            <livewire:trip-map :map="$map" lazy />
                         </section>
                     @endif
+
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
-                        <section id="reviews" class="lg:mb-16 mb-8 scroll-mt-16">
+                        <section
+                            id="reviews"
+                            class="lg:mb-16 mb-8 scroll-mt-16"
+                        >
                             <livewire:trip-review
                                 :review_label="$review_label"
                                 :tripadvisor_reviews="$tripadvisor_reviews"
@@ -332,17 +336,17 @@
 @push("scripts")
     <script>
         let recaptchaLoaded = false;
-    
+
         function loadRecaptcha() {
             if (!recaptchaLoaded) {
                 let script = document.createElement('script');
-                script.src = "https://www.google.com/recaptcha/api.js";
+                script.src = 'https://www.google.com/recaptcha/api.js';
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
             }
         }
-    
+
         function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }

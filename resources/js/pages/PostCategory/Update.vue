@@ -35,12 +35,10 @@ import { Image } from "@/services/gallery/types";
 import { useAccountStore } from "@/store/account.store";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
-import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
 const toast = createToaster();
-const seoSnippets = ref(false);
 const route = useRoute();
 const accountStore = useAccountStore();
 const routeSlug = ref(null);
@@ -251,19 +249,14 @@ const destinationSeo = ref(false);
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
-function handleSeoModal() {
-    seoSnippets.value = !seoSnippets.value;
-}
-function closeSeoAnalyzer() {
-    destinationSeo.value = !destinationSeo.value;
-}
+
 function CategoryTitle(text) {
     formData.value.title = text;
 }
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    seoSnippets.value = false;
+    destinationSeo.value = false;
     seoSocialType.value = null;
 }
 
@@ -546,32 +539,9 @@ const previewUrl = computed(() => {
                             </div>
                         </form>
                     </div>
-                    <transition
-                    enter-active-class="transition ease-out duration-300"
-                    enter-from-class="transform opacity-0 scale-95"
-                    enter-to-class="transform opacity-100 scale-300"
-                    leave-active-class="transition ease-in duration-75"
-                    leave-from-class="transform opacity-100 scale-300"
-                    leave-to-class="transform opacity-0 scale-95"
-                >
-                    <div
-                        class="fixed top-[58px] bottom-0 right-0
-                         left-0   w-auto z-[99998]"
-                         v-if="destinationSeo"
-
-                    >
-                        <div
-                            class="w-[280px] overflow-y-auto bg-white ml-auto h-full border-l border-base-30 pb-8"
-                        >
-                            <SeoAnalyzer
-                                @handleSeoModal="handleSeoModal"
-                                @closeSeoAnalyzer="closeSeoAnalyzer"
-                            />
-                        </div>
-                    </div>
-                </transition>
+                
                     <PageSeoSetting
-                        v-if="seoSnippets"
+                        v-if="destinationSeo"
                         :description="formData.description"
                         :page-id="formData.id"
                         :agency-id="accountStore.companyProfile.id"
