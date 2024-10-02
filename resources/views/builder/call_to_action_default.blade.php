@@ -39,7 +39,7 @@
     >
         <div
             class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover"
-            style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? "background-image: url(" . $layout_settings[0]->options->image->value->path . ");" : "background-image:url(/images/static/hero_bg.jpg)" }}"
+            style="{{ $thumbnail ? "background-image: url(" . $thumbnail . ");" : "" }}"
         >
             <div
                 class="relative rounded-[32px] bg-gradient"

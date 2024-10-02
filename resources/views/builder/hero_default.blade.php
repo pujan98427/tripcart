@@ -165,7 +165,7 @@
             @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
                 @if ($layout_settings[0]->options->image->value)
                     <img
-                        src="{{ $layout_settings[0]->options->image->value->path }}"
+                        src="{{ $thumbnail }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
                         width="{{$layout_settings[0]->options->image->value->width}}"
