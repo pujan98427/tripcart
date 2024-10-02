@@ -153,7 +153,7 @@
                         class="h-full hero-image-wrapper w-full object-cover object-center"
                     >
                         <img
-                            src="/images/static/hero_bg.jpg"
+                            src="{{$thumbnail}}"
                             alt="excurlo static hero banner image"
                             class="object-cover w-full h-full mx-auto hero-banner-img"
                             srcset=""
@@ -165,15 +165,15 @@
             @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
                 @if ($layout_settings[0]->options->image->value)
                     <img
-                        src="{{ $layout_settings[0]->options->image->value->path }}"
+                        src="{{ $thumbnail }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
                         width="{{$layout_settings[0]->options->image->value->width}}"
-                        height="{{$layout_settings[0]->options->image->value->height}}""  
+                        height="{{$layout_settings[0]->options->image->value->height}}"
                     />
                 @else
                     <img
-                        src="/images/static/hero_bg.jpg"
+                        src="{{$thumbnail}}"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto hero-banner-img"
                         width="1920"
@@ -182,7 +182,7 @@
                 @endif
             @else
                 <img
-                    src="/images/static/hero_bg.jpg"
+                    src="{{$thumbnail}}"
                     alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto hero-banner-img"
                     srcset=""
@@ -472,34 +472,13 @@
 <script>
     // Preloading the banner image
     document.addEventListener('DOMContentLoaded', function() {
-        const layoutSettings = {!! json_encode($layout_settings) !!}; // Use JSON encoding to pass data from server
-        const blockHasImage = layoutSettings && layoutSettings[0] && layoutSettings[0].value === "image";
-        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-
-        const preloadImage = (imageUrl) => {
+        if("{{$thumbnail}}"){
             const preloadLink = document.createElement("link");
             preloadLink.rel = "preload";
             preloadLink.as = "image";
-            preloadLink.href = imageUrl;
+            preloadLink.href = "{{$thumbnail}}";
             document.head.appendChild(preloadLink);
         };
-
-        const setHeroBannerImage = (imagePath) => {
-            document.querySelectorAll('.hero-banner-img').forEach((img) => {
-                img.src = imagePath;
-            });
-        };
-
-        const mobileHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg_mobile.jpg') : secure_asset('/images/static/hero_bg_mobile.jpg'))}}`;
-        const desktopHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg.jpg') : secure_asset('/images/static/hero_bg.jpg'))}}`;
-
-        if (vw <= 768) {
-            setHeroBannerImage(mobileHeroImagePath);
-            preloadImage(mobileHeroImagePath);
-        } else if (blockHasImage && vw > 768) {
-            setHeroBannerImage(desktopHeroImagePath);
-            preloadImage(desktopHeroImagePath);
-        }
     });
     let filterDestination = null;
     let filterActivity = null;
