@@ -7,6 +7,7 @@ import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import Marker from "@editorjs/marker";
+import Alert from "editorjs-alert";
 
 export const editorTools = {
     header: {
@@ -60,6 +61,16 @@ export const editorTools = {
     Marker: {
         class: Marker,
         shortcut: "CMD+SHIFT+M",
+    },
+    alert: {
+        class: Alert,
+        inlineToolbar: true,
+        shortcut: 'CMD+SHIFT+A',
+        config: {
+            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
+            defaultType: 'primary',
+            messagePlaceholder: 'Enter something',
+        },
     },
 };
 

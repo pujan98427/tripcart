@@ -19,26 +19,13 @@ import Api from "@/services/Api.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Button from "@/components/Button.vue";
-import Alert from 'editorjs-alerts';
-import AnyButton from "editorjs-button";
+import Alert from "editorjs-alert";
 
 interface PropsInterface {
     note?: object;
     placeholder?: string;
     customForm?: boolean;
 }
-
-// class CustomEmbed extends Embed {
-//     render() {
-//         const element = super.render();
-//         element.style.overflow = "visible"; // Ensure the embed content is not cropped
-//         element.style.width = "100%"; // Ensure the embed takes full width
-//         element.style.height = "700px"; // Ensure the embed takes full height
-//         element.querySelector('iframe').style.width = "100%"; // Ensure the iframe takes full width
-//         element.querySelector('iframe').style.height = "100%"; // Ensure the iframe takes full height
-//         return element;
-//     }
-// }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     placeholder: "Type text or paste a link",
@@ -104,24 +91,16 @@ const tools = {
         inlineToolbar: true,
     },
     Marker: {
-        class: Marker,
-        shortcut: "CMD+SHIFT+M",
+        class: Marker, // if load from CDN, please try: window.ColorPlugin
     },
     alert: {
         class: Alert,
         inlineToolbar: true,
+        shortcut: 'CMD+SHIFT+A',
         config: {
-            defaultType: "info",
+            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
+            defaultType: 'primary',
             messagePlaceholder: 'Enter something',
-        },
-    },
-    AnyButton: {
-        class: AnyButton,
-        inlineToolbar: false,
-        config: {
-            css:{
-                'btnColor': '#000',
-            }
         },
     },
 };
