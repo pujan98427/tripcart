@@ -42,7 +42,7 @@ class GalleryService
     }
 
     public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
-        $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image;
+        $fileLocation = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->user()->id) . DIRECTORY_SEPARATOR . $image;
         file_exists( $storagePath) || mkdir( $storagePath, 775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
