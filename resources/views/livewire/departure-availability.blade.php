@@ -157,6 +157,14 @@
                                         </div>
                                     </div>
                                 </template>
+                                <template
+                                    x-if="date.price.discount"
+                                >
+                                  <span
+                                      class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
+                                      x-text="date.price.discount_percentage + '%' + ' off'"
+                                  ></span>
+                                </template>
                                 <span
                                     x-if="date.price.discount"
                                     class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
@@ -222,13 +230,13 @@
                                     </div>
                                     <div>
                                         @if($isPreview)
-                                        <a class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
+                                        <a class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                         >
                                             Book Now
                                         </a>
                                         @else
                                             <a :href="date.booking"
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"                                          
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                             >
                                                 Book Now
                                             </a>

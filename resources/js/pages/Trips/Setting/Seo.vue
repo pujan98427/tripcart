@@ -176,7 +176,7 @@ const finalUrl = computed<string>(() => {
         <AsideMenu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="" v-if="loading">
+                <div class="-mt-8" v-if="loading">
                     <TableLoader />
                 </div>
                 <div class="text-left" v-if="isSeoDataFetched">

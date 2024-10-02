@@ -153,10 +153,9 @@
                         class="h-full hero-image-wrapper w-full object-cover object-center"
                     >
                         <img
-                            loading="lazy"
                             src="/images/static/hero_bg.jpg"
                             alt="excurlo static hero banner image"
-                            class="object-cover w-full h-full mx-auto"
+                            class="object-cover w-full h-full mx-auto hero-banner-img"
                             srcset=""
                             width="1920"
                             height="802"
@@ -166,7 +165,6 @@
             @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
                 @if ($layout_settings[0]->options->image->value)
                     <img
-                        loading="lazy"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
@@ -175,20 +173,18 @@
                     />
                 @else
                     <img
-                        loading="lazy"
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
-                        class="object-cover w-full h-full mx-auto"
+                        class="object-cover w-full h-full mx-auto hero-banner-img"
                         width="1920"
                         height="802"  
                     />
                 @endif
             @else
                 <img
-                    loading="lazy"
                     src="/images/static/hero_bg.jpg"
                     alt="excurlo static hero banner image"
-                    class="object-cover w-full h-full mx-auto"
+                    class="object-cover w-full h-full mx-auto hero-banner-img"
                     srcset=""
                     width="1920"
                         height="802" 
@@ -303,7 +299,7 @@
                     class="relative pl-7 text-tc_sm items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="budgetComponent()"
                     x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
+                    x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                 >
                     <span
                         class="inline-block absolute top-[6px] left-0 text-base-50"
@@ -369,7 +365,7 @@
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="durationComponent()"
                     x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                    x-on:blur.window="! document.querySelector('.dropdown-panel').contains($event.target) && close()"
+                    x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                 >
                     <span
                         class="inline-block absolute top-1 left-0 text-base-50"
@@ -475,16 +471,36 @@
 <script src="{{ asset("noUiSlider/dist/nouislider.js") }}"></script>
 <script>
     // Preloading the banner image
-    const blockHasImage = {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"}};
-    if(blockHasImage){
-        document.addEventListener('DOMContentLoaded', function() {
-            const preloadFeaturedImage = document.createElement("link");
-            preloadFeaturedImage.rel = "preload";
-            preloadFeaturedImage.as = "image";
-            preloadFeaturedImage.href = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg.jpg') : secure_asset('/images/static/hero_bg.jpg'))}}`;
-            document.head.appendChild(preloadFeaturedImage);
-        });
-    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const layoutSettings = {!! json_encode($layout_settings) !!}; // Use JSON encoding to pass data from server
+        const blockHasImage = layoutSettings && layoutSettings[0] && layoutSettings[0].value === "image";
+        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+
+        const preloadImage = (imageUrl) => {
+            const preloadLink = document.createElement("link");
+            preloadLink.rel = "preload";
+            preloadLink.as = "image";
+            preloadLink.href = imageUrl;
+            document.head.appendChild(preloadLink);
+        };
+
+        const setHeroBannerImage = (imagePath) => {
+            document.querySelectorAll('.hero-banner-img').forEach((img) => {
+                img.src = imagePath;
+            });
+        };
+
+        const mobileHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg_mobile.jpg') : secure_asset('/images/static/hero_bg_mobile.jpg'))}}`;
+        const desktopHeroImagePath = `{{ $layout_settings[0]->options->image->value->path ?? (App::environment('local') ? asset('/images/static/hero_bg.jpg') : secure_asset('/images/static/hero_bg.jpg'))}}`;
+
+        if (vw <= 768) {
+            setHeroBannerImage(mobileHeroImagePath);
+            preloadImage(mobileHeroImagePath);
+        } else if (blockHasImage && vw > 768) {
+            setHeroBannerImage(desktopHeroImagePath);
+            preloadImage(desktopHeroImagePath);
+        }
+    });
     let filterDestination = null;
     let filterActivity = null;
     let minPrice = null;
