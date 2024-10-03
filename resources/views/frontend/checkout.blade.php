@@ -253,7 +253,7 @@
                                                     </span>
                                                     <img
                                                         loading="lazy"
-                                                        width="{{ $paymentGateway->name == "Stripe"?'132':'32' }}"
+                                                        width="32"
                                                         height="32"
                                                         class="max-h-32"
                                                         src="{{ asset($paymentGateway["icon"]) }}"
