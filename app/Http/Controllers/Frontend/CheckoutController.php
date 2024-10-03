@@ -93,14 +93,6 @@ class CheckoutController extends Controller
             return abort(404, 'Tour date not found');
         }
 
-        // Set crossed price if not set equal to selling price
-        foreach($date->prices as $price){
-            if(!$price->crossed_price){
-                $price->crossed_price = $price->selling_price;
-                $price->save();
-            }
-        }
-
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', agency()->id)
