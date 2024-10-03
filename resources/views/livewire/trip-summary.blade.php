@@ -239,7 +239,7 @@
                             {{ $bookingFee->booking_fee_label }}
                         </span>
                         @if ($bookingFee->booking_fee_tooltip)
-                            <div class="group relative">
+                            <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                 <x-svgs.TooltipSvg />
 
                                 <span
@@ -252,7 +252,7 @@
                                         {{ $bookingFee->booking_fee_tooltip }}
                                     </span>
                                 </span>
-                            </div>
+                            </span>
                         @endif
                     </div>
                     <span class="font-semibold whitespace-nowrap text-tc_sm">
