@@ -55,8 +55,8 @@ const allMenuItems = [
                 label: "All Tours",
                 icon: true,
                 to: { name: "tour-listing" },
-                title: "All Tours",
-                description: "View all tours",
+                title: "Create Tours",
+                description: "Add and edit the details of all your tours. You can include itineraries, maps, FAQs, difficulty levels, extra services, and room settings. You can also add activities and destinations to use as tags in your tour info.",
                 onboarding: true,
             },
             {
@@ -213,7 +213,7 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "editor" },
                 title: "Website Builder",
-                description: "Build your website",
+                description: "A drag-and-drop interface to visually create your website. Access a variety of customization settings and configure your site's SEO settings. You also get access to a predefined library of layouts for every section of your website. You can edit the contents of these layouts as you see fit or add additional blocks to your website.",
                 onboarding: true,
             },
             {
@@ -230,7 +230,7 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "custom-domain" },
                 title: "Custom Domain",
-                description: "Set custom domains",
+                description: "You can edit this subdomain to your preferred name. You also have the option to add your own domain with a few clicks.",
                 onboarding: true,
             },
             {
@@ -260,7 +260,7 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "payment-gateways" },
                 title: "Payment Gateways",
-                description: "Configure payment gateways",
+                description: "Integrate popular payment gateways like PayPal and Stripe on your website. You can also request the gateway you prefer or choose the option to receive payments later. Add a default gateway, terms & conditions, and a privacy policy. Also, add an option to show booking fees.",
                 onboarding: true,
             },
             {
@@ -290,7 +290,7 @@ const allMenuItems = [
         icon: EmailOutlineSvg,
         to: { name: "notifications" },
         title: "Email Notifications",
-        description: "Send Custom emails",
+        description: "Send custom confirmation, payment pending, and reminder emails automatically to customers and admins. You can use Tripcart's SMTP or configure your own. Provide the SMTP host, port, username, and password. Customize emails with custom headers and footers.",
         onboarding: true,
     },
     { type: "DIVIDER", label: "" },
