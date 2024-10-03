@@ -45,8 +45,8 @@ class TripDate extends Model
         static::saved(function ($model) {
             TripCacheService::clearCacheByTrip($model->Trip);
         });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByTrip($model->Trip);
-        });
+//        static::deleted(function ($model) {
+//            TripCacheService::clearCacheByTrip($model->Trip);
+//        });
     }
 }
