@@ -300,7 +300,7 @@ const allMenuItems = [
         icon: UserCircleSvg,
         to: { name: "personal-info" },
         title: "Account Settings",
-        description: "Manage account settings",
+        description: "Upload a profile picture, username, email, bio, and up to 5 popular social media links. You can select from various time zones to match your location. You also get the option for account deletion.",
         onboarding: true,
     },
 ];
