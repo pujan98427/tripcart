@@ -91,7 +91,7 @@ const tools = {
         inlineToolbar: true,
     },
     Marker: {
-        class: Marker, // if load from CDN, please try: window.ColorPlugin
+        class: Marker,
     },
     alert: {
         class: Alert,
