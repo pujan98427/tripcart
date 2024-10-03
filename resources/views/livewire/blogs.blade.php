@@ -40,31 +40,52 @@
                 <div
                     class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
                 >
-                    @foreach ($posts as $post)
+                    @foreach ($posts as $index => $post)
                         <div>
                             <figure class="aspect-[4/3] overflow-hidden">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 >
                                     @if ($post->featured_image)
-                                        <img
-                                            loading="lazy"
-                                            src="{{ $post->featured_image }}"
-                                            width="100%"
-                                            class="rounded-t-2xl w-full h-full object-cover"
-                                            alt="{{ $post->defaultImage->image->alt_text }}"
-                                            width="425"
-                                            height="319"
-                                        />
+                                        @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
+                                            <img
+                                                loading="lazy"
+                                                src="{{ $post->featured_image }}"
+                                                width="100%"
+                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @else
+                                            <img
+                                                src="{{ $post->featured_image }}"
+                                                width="100%"
+                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @endif
                                     @else
-                                        <img
-                                            loading="lazy"
-                                            src="/images/blocks/blog/blog-2.jpg"
-                                            alt="blog fallback image"
-                                            class="rounded-t-2xl w-full h-full fallback-img"
-                                            width="425"
-                                            height="319"
-                                        />
+                                        @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
+                                            <img
+                                                loading="lazy"
+                                                src="/images/blocks/blog/blog-2.jpg"
+                                                alt="blog fallback image"
+                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @else
+                                            <img
+                                                src="/images/blocks/blog/blog-2.jpg"
+                                                alt="blog fallback image"
+                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @endif
                                     @endif
                                 </a>
                             </figure>
