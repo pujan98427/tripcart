@@ -89,7 +89,7 @@
         </div>
         @if ($post->featured_image)
             <figure class="container-1320 mx-auto mt-10 md:mt-14 text-center feature-img">
-                <img loading="lazy" src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
+                <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
                 width="{{$post->defaultImage->image->width }}" height="{{$post->defaultImage->image->height }}"  
                 
                 >
