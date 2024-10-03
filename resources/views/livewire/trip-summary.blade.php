@@ -234,7 +234,7 @@
             </div>
             @if ($bookingFee && $bookingFee->show_booking_fee)
                 <div class="flex justify-between gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    {{-- <div class="basis-[200px] inline-flex items-center gap-1.5"> --}}
                         <span
                             class="inline-flex gap-2 text-tc_xs"
                         >
@@ -257,7 +257,7 @@
                                 </span>
                             @endif
                         </span>
-                    </div>
+                    {{-- </div> --}}
                     <span class="font-semibold whitespace-nowrap text-tc_sm">
                         {{ $currency }}{{ $this->travellerBookingFee }}
                     </span>
