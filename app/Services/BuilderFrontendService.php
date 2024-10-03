@@ -23,6 +23,14 @@ class BuilderFrontendService
             }else{
                 $thumbnail = $layout_settings[0]->options->image->value->path ?? "/images/static/hero_bg.jpg";
             }
+        }else if($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "video"){
+            if(!$layout_settings[0]->options->video->value){
+                if($agent){
+                    $thumbnail = "/images/static/hero_bg_mobile.jpg";
+                }else{
+                    $thumbnail = "/images/static/hero_bg.jpg";
+                }
+            }
         }
         $thumbnail = App::environment('local') ? asset($thumbnail) : secure_asset($thumbnail);
 
