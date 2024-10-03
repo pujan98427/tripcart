@@ -234,10 +234,8 @@
             </div>
             @if ($bookingFee && $bookingFee->show_booking_fee)
                 <div class="flex justify-between gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <span class="text-tc_sm">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5 text-tc_sm">
                             {{ $bookingFee->booking_fee_label }}
-                        </span>
                         @if ($bookingFee->booking_fee_tooltip)
                             <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                 <x-svgs.TooltipSvg />
