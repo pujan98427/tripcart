@@ -42,7 +42,7 @@ emits("onboardingAsideChange", onboardingAside.value);
         v-if="onboardingAside"
         :class="
             dropdown
-                ? 'right-[calc(100%_+_30px)] top-2/4 -translate-y-2/4'
+                ? 'left-2/4 top-[calc(100%_+_19px)] -translate-x-2/4'
                 : 'left-[calc(100%_+_30px)] top-2/4 -translate-y-2/4'
         "
     >
@@ -50,7 +50,7 @@ emits("onboardingAsideChange", onboardingAside.value);
             class="border-y-[8px] border-x-[10px] inline-block drop-shadow-1 absolute border-transparent"
             :class="
                 dropdown
-                    ? ' border-l-primary-100 -right-[19px] -translate-y-2/4 top-2/4'
+                    ? ' border-b-primary-100 left-2/4  -translate-y-2/4 -top-2'
                     : 'border-r-primary-100 -left-[19px] -translate-y-2/4 top-2/4'
             "
         ></span>

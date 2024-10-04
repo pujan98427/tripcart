@@ -6,36 +6,51 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
     const wizardIndex = ref(0); 
 
     const onboardingSteps = ref([]); 
+    const isAuthorWebsiteOnboarding = ref(false); // Flag for whether onboarding is completed
 
+    // Computed property for the active onboarding step index
     const activeWizardIndex = computed(() => wizardIndex.value);
-
+  
+    // Function to navigate to the previous step
     function clickPrevious() {
         do {
             if (wizardIndex.value > 0) {
-                wizardIndex.value -= 1;
+                wizardIndex.value -= 1; 
+               
             }
         } while (wizardIndex.value > 0 && !onboardingSteps.value[wizardIndex.value].onboarding);
     }
-
+    function clickLastPreview() {
+        isAuthorWebsiteOnboarding.value = false; 
+        wizardIndex.value -= 1; 
+        
+    }
+    // Function to navigate to the next step
     function clickNext() {
         do {
-            if (wizardIndex.value < totalSteps.value - 1) {
-                wizardIndex.value += 1;
-            }
+            if (wizardIndex.value < totalSteps.value + 1) {
+                wizardIndex.value += 1; // Move to the next step
+                if (wizardIndex.value === totalSteps.value) {
+                    completeOnboarding(); // Close the onboarding
+                }
+            } 
         } while (wizardIndex.value < totalSteps.value - 1 && !onboardingSteps.value[wizardIndex.value].onboarding);
     }
 
+    
+    const completeOnboarding = () => {
+        isAuthorWebsiteOnboarding.value = true; 
+    };
+
     const showPrevious = computed(() => wizardIndex.value > 0);
 
-    const showNext = computed(() => {
-        return wizardIndex.value < totalSteps.value - 1 && onboardingSteps.value.some((step, index) => index > wizardIndex.value && step.onboarding);
-    });
+    const showNext = computed(() => !isAuthorWebsiteOnboarding.value && wizardIndex.value < totalSteps.value + 1);
 
-    
     function emptyWizardIndex() {
-        wizardIndex.value = totalSteps.value ; 
+        wizardIndex.value = 0; 
     }
 
+    // Function to initialize onboarding steps
     function setOnboardingSteps(steps) {
         onboardingSteps.value = steps;
         totalSteps.value = steps.length;
@@ -46,8 +61,11 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
         clickNext,
         clickPrevious,
         showNext,
+        clickLastPreview,
         showPrevious,
         emptyWizardIndex,
         setOnboardingSteps, 
+        completeOnboarding,
+        isAuthorWebsiteOnboarding
     };
 });
