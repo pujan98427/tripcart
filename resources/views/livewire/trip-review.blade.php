@@ -29,18 +29,6 @@
                                         ></span>
                                     @endfor
                                 </span>
-                                {{--
-                                    <span
-                                    class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                    style="width: 50%"
-                                    >
-                                    @for ($i = 0; $i < 5; $i++)
-                                    <span
-                                    class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
-                                    ></span>
-                                    @endfor
-                                    </span>
-                                --}}
                             </span>
                             <span
                                 class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
@@ -84,23 +72,6 @@
                                                     ></span>
                                                 @endfor
                                             </span>
-                                            {{--
-                                                <span
-                                                class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                                style="width: 50%"
-                                                >
-                                                @for ($i = 0; $i < $tripadvisor_review['rating']; $i++)
-                                                <span
-                                                class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
-                                                ></span>
-                                                @endfor
-                                                </span>
-                                            --}}
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $tripadvisor_review["rating"] }})
-                                            </span>
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
@@ -109,7 +80,7 @@
                                 </div>
                             </div>
                             <div class="mt-6">
-                                <h3 class="text-tc_2xl">
+                                <h3 class="text-tc_lg">
                                     {{ $tripadvisor_review["title"] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">
@@ -226,11 +197,6 @@
                                                         <x-svgs.StarSvg />
                                                     </span>
                                                 @endfor
-                                            </span>
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $google_review["review_rate"] }})
                                             </span>
                                         </span>
                                     </div>
@@ -367,11 +333,6 @@
                                                     </span>
                                                 @endfor
                                             </span>
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $trustpilot_review["review_rating"] }})
-                                            </span>
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
@@ -380,7 +341,7 @@
                                 </div>
                             </div>
                             <div class="mt-6">
-                                <h3 class="text-tc_2xl">
+                                <h3 class="text-tc_lg">
                                     {{ $trustpilot_review["review_title"] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">

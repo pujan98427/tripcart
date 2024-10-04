@@ -211,7 +211,7 @@ class TripFrontController extends Controller
                             if (isset($review_data['data'])) {
                                 $average_rating = 0;
                                 if (($review_data['data']['rating']) > 0) {
-                                    $average_rating = (int) $review_data['data']['rating'];
+                                    $average_rating = $review_data['data']['rating'];
                                 }
                                 $google_reviews = [
                                     'reviews' => $review_data['data']['reviews'],
