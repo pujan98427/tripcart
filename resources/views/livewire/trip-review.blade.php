@@ -99,7 +99,7 @@
                             href="{{ $tripadvisor_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[50px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6 font-semibold"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TripadvisorSvg />
@@ -223,7 +223,7 @@
                             href="{{ $google_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.GoogleSvg />
@@ -363,7 +363,7 @@
                             href="{{ $trustpilot_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[50px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6 font-semibold"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TrustpilotSvg />
