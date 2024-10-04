@@ -106,31 +106,53 @@
 
     <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class="grid-cols-3 gap-5 hidden md:grid">
-            @foreach ($activities as $activity)
+            @foreach ($activities as $index => $activity)
                 <div
                     class="relative aspect-[5/6] rounded-lg group overflow-hidden"
                 >
                     <figure class="w-full h-full act-thumbnail">
                         @if ($activity["image"])
-                            <img
-                                loading="lazy"
-                                class="rounded-lg w-full object-cover h-full"
-                                srcset="{{ $activity["image"] }} 428w"
-                                sizes="(max-width: 767px) 428px,427px"
-                                src="{{ $activity["image"] }}"
-                                alt="{{ $activity["image_title"] }}"
-                                width="{{ $activity["image_width"] }}"
-                                height="{{ $activity["image_height"] }}"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $activity["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,427px"
+                                    src="{{ $activity["image"] }}"
+                                    alt="{{ $activity["image_title"] }}"
+                                    width="{{ $activity["image_width"] }}"
+                                    height="{{ $activity["image_height"] }}"
+                                />
+                            @else
+                                <img
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $activity["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,427px"
+                                    src="{{ $activity["image"] }}"
+                                    alt="{{ $activity["image_title"] }}"
+                                    width="{{ $activity["image_width"] }}"
+                                    height="{{ $activity["image_height"] }}"
+                                />
+                            @endif
                         @else
-                            <img
-                                loading="lazy"
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                class="rounded-lg"
-                                width="427"
-                                height="512"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (!\Agent::isMobile() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
@@ -178,34 +200,57 @@
         <div
             class="block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out"
         >
-            @foreach ($activities as $activity)
+            @foreach ($activities as $index => $activity)
                 <div
                     class="relative group overflow-hidden border-t-2 m-activitiy-item border-white rounded-lg transition-all duration-300 ease-in-out [&:not(:hover)+div]:-mt-4"
                 >
                     <figure
-                        class="pt-[38%] group-hover:pt-[100%] relative rounded-lg dest-thumbnai"
+                        class="pt-[38%] group-hover:pt-[100%] relative rounded-lg act-thumbnail"
                     >
                         @if ($activity["image"])
-                            <img
-                                loading="lazy"
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
-                                srcset="{{ $activity["image"] }} 428w"
-                                sizes="(max-width: 767px) 428px,
-                    427px"
-                                src="{{ $activity["image"] }}"
-                                alt="{{ $activity["image_title"] }}"
-                                width="427"
-                                height="512"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                    srcset="{{ $activity["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $activity["image"] }}"
+                                    alt="{{ $activity["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                    srcset="{{ $activity["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $activity["image"] }}"
+                                    alt="{{ $activity["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @else
-                            <img
-                                loading="lazy"
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                width="427"
-                                height="512"
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div

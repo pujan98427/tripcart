@@ -106,7 +106,7 @@
     </div>
     <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class="grid-cols-3 gap-5 hidden md:grid">
-            @foreach ($destinations as $destination)
+            @foreach ($destinations as $index => $destination)
                 @php
                     $parent_destination_slug = $destination["parent_destination_slug"];
                     $destination_slug = $destination["slug"];
@@ -122,26 +122,49 @@
                 >
                     <figure class="rounded-lg dest-thumbnail">
                         @if ($destination["image"])
-                            <img
-                                loading="lazy"
-                                class="rounded-lg w-full object-cover h-full"
-                                srcset="{{ $destination["image"] }} 428w"
-                                sizes="(max-width: 767px) 428px,
-                    427px"
-                                src="{{ $destination["image"] }}"
-                                alt="{{ $destination["image_title"] }}"
-                                width="427"
-                                height="512"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $destination["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $destination["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @else
-                            <img
-                                loading="lazy"
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                class="rounded-lg"
-                                width="427"
-                                height="512"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div
@@ -191,7 +214,7 @@
         <div
             class="block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out"
         >
-            @foreach ($destinations as $destination)
+            @foreach ($destinations as $index => $destination)
                 @php
                     $parent_destination_slug = $destination["parent_destination_slug"];
                     $destination_slug = $destination["slug"];
@@ -209,23 +232,43 @@
                         class="pt-[38%] group-hover:pt-[100%] relative rounded-lg dest-thumbnail"
                     >
                         @if ($destination["image"])
-                            <img
-                                loading="lazy"
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
-                                src="{{ $destination["image"] }}"
-                                alt="{{ $destination["image_title"] }}"
-                                width="{{ $destination["image_width"] }}"
-                                height="{{ $destination["image_height"] }}"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="{{ $destination["image_width"] }}"
+                                    height="{{ $destination["image_height"] }}"
+                                />
+                            @else
+                                <img
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="{{ $destination["image_width"] }}"
+                                    height="{{ $destination["image_height"] }}"
+                                />
+                            @endif
                         @else
-                            <img
-                                loading="lazy"
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                width="427"
-                                height="512"
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div

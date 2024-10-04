@@ -35,7 +35,7 @@
                     @if ($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
                         <span class="block [rgb(var(--base-color-80))] mt-1">
                             {{ $keeping->quantity }}
-                            {{ $keeping->accountable->title }} x
+                            {{ $keeping->accountable?$keeping->accountable->title:null }} x
                             {{ $currency }}{{ $keeping->base_price }}
                         </span>
                     @endif

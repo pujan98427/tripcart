@@ -320,12 +320,21 @@ let routes = [
         meta: {
             title: "Form Create",
         },
-    }, {
+    },
+    {
         path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
         meta: {
             title: "Form Create",
+        },
+    },
+    {
+        path: "/app/reviews",
+        name: "reviews",
+        component: importPageFromDir("Reviews", "Index"),
+        meta: {
+            title: "Reviews",
         },
     },
     {

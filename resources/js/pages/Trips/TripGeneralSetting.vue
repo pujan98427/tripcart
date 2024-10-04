@@ -435,7 +435,15 @@ const checkSlugAvailability = async (slug) => {
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
-// watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
+watch(
+    generalTrip,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"general", blocks: generalTrip.value?.description?.blocks});
+        emitEvent("trip-detail-event-handler",{type:"others", blocks: generalTrip.value?.other_info?.blocks });
+        emitEvent("trip-detail-event-handler",{type:"tour-gallery", images: generalTrip.value?.selectedImages });
+    },
+    { deep: true },
+);
 
 /**
  * Trip image handling
@@ -643,7 +651,7 @@ const selectedEditorTools = getAllTools();
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
                     >
-                        Section Title</label
+                        Tour Name</label
                     >
                 </div>
                 <div class="flex-1">
@@ -662,7 +670,7 @@ const selectedEditorTools = getAllTools();
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
-                        >URL</label
+                        >Link</label
                     >
                 </div>
                 <div class="flex-1">

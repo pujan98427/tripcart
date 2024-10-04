@@ -22,6 +22,7 @@ class PageResource extends JsonResource
             'id'           => $this->id,
             'title'        => $this->title,
             'slug'         => $this->slug,
+            'focus_keywords'         => $this->focus_keywords,
             'image'        => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
             'image_id'     => $firstGallery ? $firstGallery->id : null,
             'status'       => (bool)$this->status,

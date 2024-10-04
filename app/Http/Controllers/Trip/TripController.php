@@ -155,16 +155,7 @@ class TripController extends Controller
                     /**
                      * Create Tour Image Thumbnail
                      */
-                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $galleryImage->image;
-                    file_exists('storage/tour-thumbnails') || mkdir('storage/tour-thumbnails', 0775, true);
-                    $manager = new ImageManager(new Driver());
-                    $thumbnailImage = $manager->read($fileLocation);
-                    $thumbnailImage->scale(width: 600, height: 400);
-                    $thumbnailPath = 'storage/tour-thumbnails/' . $galleryImage->image;
-                    if (!file_exists(dirname($thumbnailPath))) {
-                        mkdir(dirname($thumbnailPath), 0775, true);
-                    }
-                    $thumbnailImage->save($thumbnailPath);
+                    $thumbnailPath = GalleryService::makeThumbnail($galleryImage->image, 'storage/tour-thumbnails/', 600, 400);
 
                     GalleryService::updateOrCreateGalleryAssociations([
                         'gallery_id'       => $galleryId,
@@ -496,8 +487,8 @@ class TripController extends Controller
         $agency = auth()->user()->agency;
         $agency->update([
             'accept_deposit_payment' => $request->acceptDepositPayment,
-            'deposit_type'           => $request->depositType,
-            'deposit_value'          => $request->depositValue,
+            'deposit_type' => $request->depositType,
+            'deposit_value' => $request->depositValue,
         ]);
 
         /**

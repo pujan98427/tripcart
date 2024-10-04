@@ -11,7 +11,7 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import { ref, onMounted,onUnmounted } from "vue";
+import { ref, onMounted,onUnmounted, watch } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
@@ -215,6 +215,17 @@ function deleteFaq(index: number | string): void {
 }
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
+
+watch(
+    faqs,
+    () => {
+        const faqBlocks = faqs.value?.flatMap(el=>{
+            return el?.description?.blocks;
+        });
+        emitEvent("trip-detail-event-handler",{type:"faqs", blocks: faqBlocks });
+    },
+    { deep: true },
+);
 </script>
 <template>
     <div>

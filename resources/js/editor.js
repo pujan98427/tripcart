@@ -11,6 +11,7 @@ import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
 import CustomForm from "./editorjs/CustomForm";
 import Marker from "@editorjs/marker";
+import Alert from "editorjs-alert";
 
 class CustomEditorJSEmbed extends Embed {
     render() {
@@ -62,6 +63,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
                 class: Marker,
                 shortcut: 'CMD+SHIFT+M',
             },
+            alert: Alert,
 
         },
         // onReady: () => {

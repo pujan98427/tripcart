@@ -64,6 +64,12 @@ onMounted(() => {
                 }
             },
             onChange: () => {
+                if (props.pasteWithoutFormatting) {
+                    const blocks = editorInstance.value.blocks.getBlocksCount();
+                    if (blocks > 1) {
+                        editorInstance.value.blocks.delete(blocks - 1);
+                    }
+                }
                 autoSave();
             },
         });

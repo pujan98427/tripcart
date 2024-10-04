@@ -48,7 +48,7 @@ class ShowMaster extends Component
     public $scrollToTopBgColor = '42, 133, 255';
     public $scrollToTopSize = '1.3em';
     public $scrollToTopRightOffset = '2.5em';
-    public $scrollToTopBottomOffset = '2.5em';
+    public $scrollToTopBottomOffset = '3.89em';
 
     public $bodyFontLink;
     public $headingFontLink;
@@ -93,7 +93,7 @@ class ShowMaster extends Component
         $this->scrollToTopBgColor = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bg_color ? $this->hexToRgb($scrollToTopSetting->bg_color->color) : '42, 133, 255';
         $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '20px';
         $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '40px';
-        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '40px';
+        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '70px';
         
         // Google font link
         if ($this->bodyFontFamily) {

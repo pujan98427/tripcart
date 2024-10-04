@@ -19,6 +19,7 @@ class TripSingleResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
+            'focus_keywords' => $this->focus_keywords,
             'duration_value_day' => $this->duration_value_day,
             'duration_type' => $this->duration_type,
             'age_range' => $this->age_range ?? [10, 70],
@@ -49,6 +50,10 @@ class TripSingleResource extends JsonResource
                 (function ($image) {
                     return [
                         'id' => $image->id,
+                        'alt_text' => $image->alt_text,
+                        'caption' => $image->caption,
+                        'width' => $image->width,
+                        'height' => $image->height,
                         'path' => GalleryService::getFullImagePath($image->image),
                         'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
                     ];

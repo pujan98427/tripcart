@@ -22,6 +22,7 @@ class Trip extends Model
 
     protected $casts = [
         'age_range' => 'array',
+        'focus_keywords' => 'array'
     ];
 
     protected $fillable = [
@@ -42,6 +43,7 @@ class Trip extends Model
         'faq_section_title',
         'difficulty_level_id',
         'other_info',
+        'focus_keywords',
         'initial_factory',
         'is_published',
         'accept_deposit_payment',
@@ -172,7 +174,7 @@ class Trip extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
     }
 
     public function bookings(): HasMany
