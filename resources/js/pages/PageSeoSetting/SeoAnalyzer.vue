@@ -194,7 +194,7 @@ const addKeyword = () => {
     }
     typedKeyword.value = "";
 
-    mySelect.value?.setSearch("");
+    // mySelect.value?.setSearch("");
 };
 
 onMounted(async () => {
@@ -567,8 +567,18 @@ const checkFocusKeyword = async (): void => {
 
         // Update alt and title with the word count
         const seoItem = basicSEO.value[contentWordCountIndex];
-        seoItem.alt = seoItem.alt.replace("{word_count}", wordCount);
-        seoItem.title = seoItem.title.replace("{word_count}", wordCount);
+
+        // Check if originalAlt and originalTitle are already set, if not, set them
+        if (!seoItem.originalAlt) {
+            seoItem.originalAlt = seoItem.alt;
+        }
+        if (!seoItem.originalTitle) {
+            seoItem.originalTitle = seoItem.title;
+        }
+
+        // Replace placeholders with the word count
+        seoItem.alt = seoItem.originalAlt.replace("{word_count}", wordCount);
+        seoItem.title = seoItem.originalTitle.replace("{word_count}", wordCount);
 
         // Update the status based on word count
         seoItem.status = wordCount >= 600 ? "correct" : "fail";
@@ -610,11 +620,10 @@ const checkFocusKeyword = async (): void => {
         const images = pageContent.value?.blocks?.filter(
             (el) => el.type === "image",
         );
-
         if (images) {
             // Extract alt texts from images, normalize them, and join into a single string
             const altTexts = images
-                .map((el) => el.data.alt.replaceAll("-", " ").toLowerCase())
+                .map((el) => el.data.alt?.replaceAll("-", " ").toLowerCase())
                 .join(" ");
 
             // Check if any focus keyword is in the image alt texts
@@ -635,39 +644,28 @@ const checkFocusKeyword = async (): void => {
 
     if (keywordDensityIndex !== -1) {
         // Appearance of the focus keyword
-        const combinationAppears =
+        const combinationAppears = focusKeywordsForOperation.length ?
             pageContentText?.match(
                 new RegExp(focusKeywordsForOperation.join("|"), "gi"),
-            )?.length || 0; // Default to 0 if null
-
+            )?.length || 0  // Default to 0 if null
+            : 0;
+        console.log(combinationAppears);
+        const wordCount = pageContentText?.split(/\s+/)?.length;
         const keywordDensity = focusKeywordsForOperation.length
-            ? ((combinationAppears / pageContentText?.length) * 100).toFixed(2)
+            ? ((combinationAppears / wordCount) * 100).toFixed(2)
             : "0.00";
         const seoItem = additionalSEO.value[keywordDensityIndex];
 
-        // Set title and alt based on keyword density
-        seoItem.title =
-            seoItem.alt = `Keyword Density is {focus_keyword_density} which is ${keywordDensity > 2.5 ? "high" : "low"}, the Focus Keyword and combination appears {combination_appears} times.`;
-
         if (combinationAppears) {
-            // Update keyword density status
-            seoItem.status =
-                keywordDensity > 0.5 && keywordDensity <= 2.5
-                    ? "correct"
-                    : "fail";
-
-            // Replace placeholders with actual values
-            seoItem.title = seoItem.title
-                .replace("{focus_keyword_density}", keywordDensity)
-                .replace("{combination_appears}", combinationAppears);
-            seoItem.alt = seoItem.alt
-                .replace("{focus_keyword_density}", keywordDensity)
-                .replace("{combination_appears}", combinationAppears);
+            if (Number(keywordDensity) > 2.5) {
+                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity} which is high. Focus keyword and combination appears ${combinationAppears} times.`;
+                seoItem.status = "fail";
+            }else{
+                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity}. Focus keyword and combination appears ${combinationAppears} times.`;
+                seoItem.status = Number(keywordDensity) <= 0.5 ? "warning" : "correct";
+            }
         } else {
-            seoItem.title =
-                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
-            seoItem.alt =
-                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
+            seoItem.title = seoItem.alt = "Keyword Density is 0.00 which is low. Focus keyword and combination appears 0 times.";
             seoItem.status = "fail";
         }
     }
@@ -681,12 +679,20 @@ const checkFocusKeyword = async (): void => {
         const slugCharacterCount = props.url.length;
         const seoItem = additionalSEO.value[urlCharacterCountIndex];
 
+        // set original title and alt if not already set
+        if (!seoItem.originalAlt) {
+            seoItem.originalAlt = seoItem.alt;
+        }
+        if (!seoItem.originalTitle) {
+            seoItem.originalTitle = seoItem.title;
+        }
+
         // Replace placeholders in title and alt
-        seoItem.title = seoItem.title.replace(
+        seoItem.title = seoItem.originalTitle.replace(
             "{slug_character_count}",
             slugCharacterCount,
         );
-        seoItem.alt = seoItem.alt.replace(
+        seoItem.alt = seoItem.originalAlt.replace(
             "{slug_character_count}",
             slugCharacterCount,
         );
@@ -1064,10 +1070,15 @@ watch(
 }
 :is(ol, ul) li.test-fail::before {
     background-color: #e84b4b;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z' stroke='%23E84B4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z' stroke='%23E84B4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z' stroke='%23E84B4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
 }
-:is(ol, ul) :is(.test-fail, .test-correct)::before {
+:is(ol, ul) li.test-warning::before {
+    background-color: #f0ad4e;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {
     -webkit-mask-size: contain;
     mask-size: contain;
     width: 16px;
