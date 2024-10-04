@@ -33,6 +33,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -334,6 +335,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
+        Route::post('/focus-keyword/{pageType}/{pageId}', [PageSocialSeoSettingController::class, 'focusKeyword']);
+        Route::get('/trip-details/{pageId}', [PageSocialSeoSettingController::class, 'tripDetails']);
     });
 
     /**
@@ -429,4 +432,12 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{slug}', 'destroy')->name('destroy');
             Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
         });
+
+    /**
+     * Review APIs
+     */
+    Route::prefix('reviews')->group(function () {
+        Route::get('/', [ReviewController::class, 'index']);
+        Route::post('/', [ReviewController::class, 'store']);
+    });
 });

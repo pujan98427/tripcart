@@ -544,7 +544,7 @@ const styles = reactive<Styles>({
         bottom_offset: {
             type: "",
             text: "",
-            value: 40,
+            value: 70,
             unit: "px",
         },
     },
@@ -627,7 +627,7 @@ watch(globalSettings, (newData) => {
         styles.scrollToTopSetting.right_offset.unit =
             globalSettings?.scroll_to_top_setting?.right_offset?.unit ?? "px";
         styles.scrollToTopSetting.bottom_offset.value =
-            globalSettings?.scroll_to_top_setting?.bottom_offset?.value ?? 40;
+            globalSettings?.scroll_to_top_setting?.bottom_offset?.value ?? 70;
         styles.scrollToTopSetting.bottom_offset.unit =
             globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value =

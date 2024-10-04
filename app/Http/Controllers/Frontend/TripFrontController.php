@@ -14,6 +14,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
+use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -42,7 +43,7 @@ class TripFrontController extends Controller
                 ]), "seo"
             ])->filterByDomain()->first();
             Cache::put($agency_default_menu_cache_name, $agency);
-        }    
+        }
         /*
          * Trip Highlight
          */
@@ -68,7 +69,7 @@ class TripFrontController extends Controller
             }else{
                 $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries', 'itineraries.galleries',  "map.galleries", "include_excludes", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
                 Cache::put($trip_by_slug_cache_name, $trip);
-            }    
+            }
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;
@@ -121,40 +122,16 @@ class TripFrontController extends Controller
                 }else{
                     $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                         if ($item->infoable) {
-                            return [
-                                'name'        => $item->infoable->name,
-                                'slug'        => $item->infoable->slug,
-                                'placeholder' => $item->infoable->placeholder,
-                                'type'        => $item->infoable->type,
-                                'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                                'icon'        => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                                'value'       => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                                'link'        => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                            ];
+                            return $this->getCustomizedTripInfoArr($item->infoable, $item->value, $trip, $seo, $home_page_url);
                         }
                     });
-                    Cache::put($user_trip_info_cache_name, $savedInfos);
-                }  
-                
-                if (count($savedInfos) < 1) {
-                    $custom_trip_info_cache_name = "custom_trip_info_{$agency->id}";
-                    if (Cache::has($custom_trip_info_cache_name)) {
-                        $savedInfos = Cache::get($custom_trip_info_cache_name);
-                    }else{
+
+                    if (count($savedInfos) < 1) {
                         $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                            return [
-                                'name'        => $item->name,
-                                'slug'        => $item->slug,
-                                'placeholder' => $item->placeholder,
-                                'type'        => $item->type,
-                                'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                                'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-                                'value'       => $item->value ?: $this->getTripInfo($item->name, $trip),
-                                'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                            ];
+                            return $this->getCustomizedTripInfoArr($item, $item->value, $trip, $seo, $home_page_url);
                         });
-                        Cache::put($custom_trip_info_cache_name, $savedInfos);
-                    }  
+                    }
+                    Cache::put($user_trip_info_cache_name, $savedInfos);
                 }
 
                 $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
@@ -176,8 +153,8 @@ class TripFrontController extends Controller
                         ->orderBy('created_at', 'desc')
                         ->get();
                     Cache::put($related_trips_cache_name, $related_trips);
-                } 
-                
+                }
+
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
                 $formId = null;
@@ -187,7 +164,7 @@ class TripFrontController extends Controller
                 }else{
                     $inquiryForm = TripInquiryForm::filterByAgency()->first();
                     Cache::put($trip_inquiry_form_cache_name, $inquiryForm??[]);
-                } 
+                }
                 if ($inquiryForm) {
                     $customForm = $this->formService->showClient($inquiryForm);
                     // Sending the custom form id to the frontend
@@ -195,6 +172,80 @@ class TripFrontController extends Controller
                     $formId = $customFormData ? $customFormData->id : null;
                     if ($customForm) {
                         $inquiryFormInfo = $customForm;
+                    }
+                }
+                $review_label = null;
+                $tripadvisor_reviews = null;
+                $google_reviews = null;
+                $trustpilot_reviews = null;
+                if ($review = $agency->review) {
+                    $review_label = $review->review_label;
+                    if ($review && $review->show_tripadvisor_review) {
+                        //check if the tripadvisor reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $tripadvisor_reviews_cache_name = "tripadvisor_reviews_".clientDomainKey();
+                        if (Cache::has($tripadvisor_reviews_cache_name)) {
+                            $tripadvisor_reviews = Cache::get($tripadvisor_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchTripadvisorReviews($review->tripadvisor_business_url, $review->rapid_api_key);
+                            //get average rating from the reviews
+                            $average_rating = 0;
+                            if (count($review_data['data']) > 0) {
+                                $average_rating = array_sum(array_column($review_data['data'], 'rating')) / count($review_data['data']);
+                            }
+                            $tripadvisor_reviews = [
+                                'reviews' => $review_data['data'],
+                                'review_count' => $review_data['paging']['total_results'],
+                                'review_link' => $review->tripadvisor_business_url,
+                                'average_rating' => round($average_rating,1)
+                            ];
+                            Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
+                        }
+                    }
+                    if ($review && $review->show_google_review) {
+                        //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $google_reviews_cache_name = "google_reviews_".clientDomainKey();
+                        if (Cache::has($google_reviews_cache_name)) {
+                            $google_reviews = Cache::get($google_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchGoogleReviews($review->google_place_id, $review->rapid_api_key);
+                            if (isset($review_data['data'])) {
+                                $average_rating = 0;
+                                if (($review_data['data']['rating']) > 0) {
+                                    $average_rating = $review_data['data']['rating'];
+                                }
+                                $google_reviews = [
+                                    'reviews' => $review_data['data']['reviews'],
+                                    'review_count' => $review_data['data']['review_count'],
+                                    'review_link' => $review_data['data']['place_link'],
+                                    'average_rating' => round($average_rating,1)
+                                ];
+                                Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
+                            }
+                        }
+                    }
+                    if ($review && $review->show_trustpilot_review) {
+                        //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $trustpilot_reviews_cache_name = "trustpilot_reviews_".clientDomainKey();
+                        if (Cache::has($trustpilot_reviews_cache_name)) {
+                            $trustpilot_reviews = Cache::get($trustpilot_reviews_cache_name);
+                        }else{
+                            $review_data = ReviewRetrivalService::fetchTrustPilotReviews($review->trustpilot_business_url, $review->rapid_api_key);
+                            //average rating for trust pilot
+                            $average_rating = 0;
+                            $sum_of_ratings = 0;
+                            foreach ($review_data['data']['rating_distribution'] as $rating => $count) {
+                                $sum_of_ratings += $rating * $count;
+                            }
+                            // Calculate the average rating (avoid division by zero)
+                            $average_rating =$review_data['data']['total_reviews'] > 0 ? $sum_of_ratings / $review_data['data']['total_reviews'] : 0;
+                            $trustpilot_reviews = [
+                                'reviews' => $review_data['data']['reviews'],
+                                'review_count' => $review_data['data']['total_reviews'],
+                                'review_link' => $review->trustpilot_business_url,
+                                'average_rating' => round($average_rating,1)
+                            ];
+                            Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
+                        }
                     }
                 }
                 return view('frontend.trip_detail', [
@@ -225,9 +276,13 @@ class TripFrontController extends Controller
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,
-                    "inquiryFormInfo"         => $inquiryFormInfo,
-                    "related_trips"         => $related_trips,
-                    "formId"                => $formId,
+                    "inquiryFormInfo"        => $inquiryFormInfo,
+                    "related_trips"          => $related_trips,
+                    "formId"                 => $formId,
+                    "tripadvisor_reviews"    => $tripadvisor_reviews,
+                    "google_reviews"         => $google_reviews,
+                    "trustpilot_reviews"     => $trustpilot_reviews,
+                    "review_label"           => $review_label,
                 ]);
             } else {
                 abort(404);
@@ -311,5 +366,28 @@ class TripFrontController extends Controller
     public function search()
     {
         return view('frontend.trip_search');
+    }
+
+    /**
+     * @param $item
+     * @param $value
+     * @param  mixed  $trip
+     * @param $seo
+     * @param  string  $home_page_url
+     * @return array
+     */
+    function getCustomizedTripInfoArr($item, $value, mixed $trip, $seo, string $home_page_url): array
+    {
+        return [
+            'name'        => $item->name,
+            'slug'        => $item->slug,
+            'placeholder' => $item->placeholder,
+            'type'        => $item->type,
+            'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+            'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
+            'value'       => $value ?: $this->getTripInfo($item->name, $trip),
+            'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity,
+                $home_page_url),
+        ];
     }
 }

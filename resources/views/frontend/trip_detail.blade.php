@@ -109,7 +109,7 @@
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
-                            'reviews' => false,
+                            'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]"
                         />
                     </div>
@@ -168,7 +168,21 @@
 
                     @if ($map)
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-map :map="$map" lazy/>
+                            <livewire:trip-map :map="$map" lazy />
+                        </section>
+                    @endif
+
+                    @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+                        <section
+                            id="reviews"
+                            class="lg:mb-16 mb-8 scroll-mt-16"
+                        >
+                            <livewire:trip-review
+                                :review_label="$review_label"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                            />
                         </section>
                     @endif
 
@@ -322,17 +336,17 @@
 @push("scripts")
     <script>
         let recaptchaLoaded = false;
-    
+
         function loadRecaptcha() {
             if (!recaptchaLoaded) {
                 let script = document.createElement('script');
-                script.src = "https://www.google.com/recaptcha/api.js";
+                script.src = 'https://www.google.com/recaptcha/api.js';
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
             }
         }
-    
+
         function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }

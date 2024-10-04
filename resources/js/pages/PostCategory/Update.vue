@@ -249,6 +249,7 @@ const destinationSeo = ref(false);
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
+
 function CategoryTitle(text) {
     formData.value.title = text;
 }
@@ -538,6 +539,7 @@ const previewUrl = computed(() => {
                             </div>
                         </form>
                     </div>
+                
                     <PageSeoSetting
                         v-if="destinationSeo"
                         :description="formData.description"

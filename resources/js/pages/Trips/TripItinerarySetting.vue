@@ -267,6 +267,21 @@ const toggleImageModalItinerary = (index): void => {
     selectedItineraryIndex.value = index;
 };
 watch(() => itinerariesList.value, debouncedTextEditor);
+watch(
+    itinerariesList,
+    () => {
+        const itinerariesBlocks = itinerariesList.value?.flatMap(el=>{
+            if (el.description){
+                return typeof el.description==="string" ? JSON.parse(el.description)?.blocks : el.description?.blocks;
+            }else{
+                return [];
+            }
+        });
+        emitEvent("trip-detail-event-handler",{type:"itinerary", blocks: itinerariesBlocks});
+        emitEvent("trip-detail-event-handler",{type:"itinerary-gallery", images: itinerariesList.value?.flatMap(el=>el.selectedImages)});
+    },
+    { deep: true },
+);
 function debouncedTextEditor() {
     showdescription.value = true;
 }

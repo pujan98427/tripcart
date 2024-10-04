@@ -820,6 +820,7 @@ const saveNote = (note) => {
                     @openSeoGallery="toggleSeoImageDialog"
                     @selectSeoImage="selectThisImage"
                 />
+              
             </section>
         </main>
 

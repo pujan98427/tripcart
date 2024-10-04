@@ -275,6 +275,14 @@ const allMenuItems = [
                 ],
             },
             {
+                label: "Reviews",
+                icon: false,
+                to: { name: "reviews" },
+                title: "Tools",
+                description: "Manage tools and features",
+                onboarding: false,
+            },
+            {
                 label: "Form Builder",
                 icon: false,
                 to: { name: "form" },

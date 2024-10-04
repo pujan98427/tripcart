@@ -49,7 +49,7 @@ const scrollToTopSettings = ref({
     bottom_offset: {
         type: "slider",
         text: "Bottom Offset",
-        value: 20,
+        value: 70,
         unit: "px",
     },
 });

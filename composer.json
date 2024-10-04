@@ -15,6 +15,7 @@
     "doctrine/dbal": "^3.8",
     "guzzlehttp/guzzle": "^7.2",
     "intervention/image": "^3.7",
+    "jenssegers/agent": "^2.6",
     "kornrunner/blurhash": "^1.2",
     "laravel/cashier": "^13.17",
     "laravel/fortify": "^1.19",

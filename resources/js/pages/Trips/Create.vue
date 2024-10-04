@@ -114,12 +114,12 @@ onMounted(() => {
         </the-section-header>
         <main class="">
             <div
-                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+                class="aside-overlay w-[282px] h-screen fixed top-0 z-[1] left-0 bottom-0"
             ></div>
             <aside
-                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="w-[282px] fixed small-scroll top-0 pb-8 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
-                <div class="pt-[104px]">
+                <div class="pt-[104px] pb-8">
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
