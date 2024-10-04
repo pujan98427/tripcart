@@ -111,7 +111,13 @@ class TripResource extends JsonResource
             } else if($item->image){
                 $thumbnail_image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
             }
-            
+
+            $mobileThumbnail = null;
+            if(App::environment('local') && $item->mobile_thumbnail){
+                $mobileThumbnail = asset($item->mobile_thumbnail);
+            } else if($item->mobile_thumbnail){
+                $mobileThumbnail = secure_asset($item->mobile_thumbnail);
+            }
             return [
                 'id'            => $item->id,
                 'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
@@ -120,7 +126,7 @@ class TripResource extends JsonResource
                 'image_width'   => $item->width,
                 'image_height'  => $item->height,
                 'thumbnail_image' => $thumbnail_image,
-                'mobile_thumbnail' => $item->mobile_thumbnail ?? null,
+                'mobile_thumbnail' => $mobileThumbnail,
             ];
         });
         $itinerary_gallery = collect([]);
