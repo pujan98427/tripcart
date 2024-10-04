@@ -83,3 +83,7 @@ export async function storeAgencyAddress(formData) {
 export async function getCurrentCountry(ip) {
     return await Api().get("/auth/current-country?ip=" + ip);
 }
+
+export async function storeOnboarding() {
+    return await Api().post("/auth/store-onboarding");
+}

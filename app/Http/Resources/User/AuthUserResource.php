@@ -4,6 +4,7 @@ namespace App\Http\Resources\User;
 
 use App\Http\Resources\TimezoneResource;
 use App\Models\Agency;
+use App\Models\UserToggle;
 use App\Services\EncipherService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
@@ -86,6 +87,28 @@ class AuthUserResource extends JsonResource
             'permissions' => $permissionsArray,
             'is_default_password' => $isDefaultPassword,
             'trial_remaining_days' => $trial_remaining_days,
+            'hide' => $this->toggleType(),
         ];
+    }
+
+    private function toggleType(): array
+    {
+        $toggles = UserToggle::where('user_id', $this->id)
+            ->get();
+
+        if (count($toggles) === 0) {
+            return [
+                'onboarding' => false,
+            ];
+        }
+
+        $hiddenFields = [];
+        $toggles->each(function ($t) use (&$hiddenFields) {
+            if ($t->identifier === UserToggle::$onboarding) {
+                $hiddenFields['onboarding'] = $t->value === 'true';
+            }
+        });
+
+        return $hiddenFields;
     }
 }
