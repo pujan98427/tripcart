@@ -10,7 +10,7 @@
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                     >
-                        <span class="text-tc_2xl">
+                        <span class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold">
                             {{ $tripadvisor_reviews["average_rating"] }}
                         </span>
                     </div>
@@ -99,7 +99,7 @@
                             href="{{ $tripadvisor_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6"
+                            class="flex rounded-[50px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TripadvisorSvg />
@@ -127,7 +127,7 @@
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
                     >
                         <span
-                            class="text-[rgba(var(--base-color-100))] text-tc_2xl"
+                            class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold"
                         >
                             {{ $google_reviews["average_rating"] }}
                         </span>
@@ -158,7 +158,8 @@
                             <span
                                 class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
-                                {{ $google_reviews["review_count"] }} reviews
+                                {{ $google_reviews["review_count"] }}
+                                review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
                             </span>
                         </div>
                     </div>
@@ -222,7 +223,7 @@
                             href="{{ $google_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6"
+                            class="flex rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.GoogleSvg />
@@ -249,7 +250,7 @@
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
                     >
-                        <span class="text-white text-tc_2xl">
+                        <span class="text-white text-tc_2xl font-semibold">
                             {{ $trustpilot_reviews["average_rating"] }}
                         </span>
                     </div>
@@ -362,7 +363,7 @@
                             href="{{ $trustpilot_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6"
+                            class="flex rounded-[50px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TrustpilotSvg />
