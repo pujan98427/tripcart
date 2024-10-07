@@ -81,6 +81,25 @@ const tools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
+        config: {
+            services: {
+                youtube: true,
+                facebook: true,
+                instagram: {
+                    regex: /^https:\/\/(?:www\.)?instagram\.com\/(?:reels|reel|p)\/(.*)/,
+                    embedUrl: 'https://www.instagram.com/p/<%= remote_id %>/embed',
+                    html: '<iframe width="400" height="505" style="margin: 0 auto;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>',
+                    height: 505,
+                    width: 400,
+                    id: (groups) => {
+                        if (groups.length > 0) {
+                            const item = groups[0].split("/");
+                            return item[0];
+                        }
+                    },
+                },
+            },
+        },
     },
 
     image: {
@@ -121,19 +140,6 @@ const editor = new EditorJS({
         minHeight: 100,
     },
     tools: tools,
-    i18n: {
-        messages: {
-            tools: {
-                "AnyButton": {
-                    'Button Text': 'Button Text',
-                    'Link Url': 'Link Url',
-                    'Set': "Set",
-                    'Default Button': "Default Button",
-                    "ボタンを編集":"HA HA"
-                }
-            },
-        },
-    },
     onChange: () => {
         autoSave();
     },
@@ -299,5 +305,13 @@ onMounted(() => {
     margin-left: 20%;
     border: 2px solid #f1f3f5;
     box-sizing: border-box;
+}
+.embed-container {
+    position: relative;
+    padding-bottom: 125%; /* 4:5 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
 }
 </style>
