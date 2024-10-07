@@ -11,7 +11,7 @@ interface PropsInterface {
     dropdown?: boolean;
 }
 const onboardingAside = ref(
-    localStorage.getItem("showOnboardingModal") == "true" ? false : true
+    localStorage.getItem("showOnboardingModal") == "true" ? true : false
 );
 
 const useOnBoarding = useOnBoardingStore();
@@ -19,9 +19,9 @@ const useOnBoarding = useOnBoardingStore();
 const closeOnboardingAside = async () => {
     useOnBoarding.emptyWizardIndex();
     onboardingAside.value = false;
+    emits("onboardingAsideChange", onboardingAside.value);
     const response = await storeOnboarding();
-    localStorage.setItem("showOnboardingModal", String(true));
-    onboardingAside.value = false;
+    localStorage.setItem("showOnboardingModal", String(false));
 };
 
 const props = defineProps<PropsInterface>();
@@ -31,8 +31,6 @@ const emits = defineEmits<{
     (e: "prevClick"): void;
     (e: "onboardingAsideChange", value: boolean): void;
 }>();
-
-emits("onboardingAsideChange", onboardingAside.value);
 
 </script>
 

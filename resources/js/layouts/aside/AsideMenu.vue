@@ -29,7 +29,9 @@ const route = useRoute();
 const activeSubmenus = ref({});
 const useOnBoarding = useOnBoardingStore();
 
-const onboardingAside = ref(true);
+const onboardingAside = ref(
+    localStorage.getItem("showOnboardingModal") == "true" ? true : false
+);
 
 const handleOnboardingAsideChange = (value) => {
     onboardingAside.value = value;
