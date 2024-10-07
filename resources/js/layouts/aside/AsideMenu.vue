@@ -29,6 +29,11 @@ const route = useRoute();
 const activeSubmenus = ref({});
 const useOnBoarding = useOnBoardingStore();
 
+const onboardingAside = ref(true);
+
+const handleOnboardingAsideChange = (value) => {
+    onboardingAside.value = value;
+};
 const allMenuItems = [
     {
         type: "LEVEL_1",
@@ -361,6 +366,9 @@ const setOnboardingSteps = () => {
     useOnBoarding.setOnboardingSteps(onboardingSteps);
 };
 const currentOnboardingItem = computed(() => {
+    if (onboardingAside.value==false) {
+        return null; 
+    }
     const onboardingSteps = [];
     allMenuItems.forEach((item) => {
         if (item.onboarding) {
@@ -396,11 +404,6 @@ onBeforeMount(() => {
     setActiveSubmenus();
 });
 
-const onboardingAside = ref(true);
-
-const handleOnboardingAsideChange = (value) => {
-    onboardingAside.value = value;
-};
 </script>
 
 <template>

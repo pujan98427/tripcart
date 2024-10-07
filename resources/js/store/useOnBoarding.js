@@ -10,6 +10,7 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
 
     // Computed property for the active onboarding step index
     const activeWizardIndex = computed(() => wizardIndex.value);
+
   
     // Function to navigate to the previous step
     function clickPrevious() {
