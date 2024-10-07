@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
+use App\Services\BuilderFrontendService;
 use App\Services\GalleryService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Jenssegers\Agent\Facades\Agent;
 
 class PostController extends Controller
 {
@@ -46,12 +48,20 @@ class PostController extends Controller
             ->latest()
             ->paginate(config('travel-sass.search_per_page'));
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
+            $featuredImage = null;
+            $postGallery = $post->galleries->first();
+            if($postGallery && $postGallery->image){
+                if($postGallery->mobile_thumbnail && Agent::isMobile()){
+                    $featuredImage = BuilderFrontendService::getImageSrcBasedOnEnv($postGallery->mobile_thumbnail);
+                }else{
+                    $featuredImage = GalleryService::getFullImagePathWithUser($postGallery->image, $agency->user_id);
+                }
+            }
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
             //            remove html tags and get first 55 characters for short description
             $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 120)) ;
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
-
+            $post->featured_image = $post->galleries->count() ? $featuredImage : null;
             return $post;
         });
 

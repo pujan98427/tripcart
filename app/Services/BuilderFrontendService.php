@@ -36,4 +36,9 @@ class BuilderFrontendService
 
         return $thumbnail;
     }
+
+    public static function getImageSrcBasedOnEnv($src): string
+    {
+        return App::environment('local') ? asset($src) : secure_asset($src);
+    }
 }

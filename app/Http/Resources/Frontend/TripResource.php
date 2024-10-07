@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Frontend;
 
+use App\Services\BuilderFrontendService;
 use App\Services\GalleryService;
 use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
@@ -113,10 +114,8 @@ class TripResource extends JsonResource
             }
 
             $mobileThumbnail = null;
-            if(App::environment('local') && $item->mobile_thumbnail){
-                $mobileThumbnail = asset($item->mobile_thumbnail);
-            } else if($item->mobile_thumbnail){
-                $mobileThumbnail = secure_asset($item->mobile_thumbnail);
+            if($item->mobile_thumbnail){
+                $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($item->mobile_thumbnail);
             }
             return [
                 'id'            => $item->id,
