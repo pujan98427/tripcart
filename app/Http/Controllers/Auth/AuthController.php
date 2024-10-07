@@ -39,6 +39,7 @@ use App\Models\Country;
 use App\Models\GatewayMethodConset;
 use App\Models\Post;
 use App\Models\SequenceEntry;
+use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
@@ -672,5 +673,23 @@ class AuthController extends Controller
             return redirect()->intended('/');
         }
         return back()->withErrors(['password' => 'Invalid password']);
+    }
+
+    public function storeOnboarding()
+    {
+        $modal = UserToggle::where('user_id', auth()->id())
+            ->where('identifier', UserToggle::$onboarding)
+            ->first();
+
+        if (!$modal) {
+            UserToggle::create([
+                'user_id' => auth()->id(),
+                'identifier' => UserToggle::$onboarding,
+                'value' => 'true',
+                'value_type' => 'bool'
+            ]);
+        }
+
+        return response()->json([], 204);
     }
 }

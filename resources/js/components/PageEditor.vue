@@ -19,24 +19,13 @@ import Api from "@/services/Api.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Button from "@/components/Button.vue";
+import Alert from "editorjs-alert";
 
 interface PropsInterface {
     note?: object;
     placeholder?: string;
     customForm?: boolean;
 }
-
-// class CustomEmbed extends Embed {
-//     render() {
-//         const element = super.render();
-//         element.style.overflow = "visible"; // Ensure the embed content is not cropped
-//         element.style.width = "100%"; // Ensure the embed takes full width
-//         element.style.height = "700px"; // Ensure the embed takes full height
-//         element.querySelector('iframe').style.width = "100%"; // Ensure the iframe takes full width
-//         element.querySelector('iframe').style.height = "100%"; // Ensure the iframe takes full height
-//         return element;
-//     }
-// }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     placeholder: "Type text or paste a link",
@@ -92,6 +81,25 @@ const tools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
+        config: {
+            services: {
+                youtube: true,
+                facebook: true,
+                instagram: {
+                    regex: /^https:\/\/(?:www\.)?instagram\.com\/(?:reels|reel|p)\/(.*)/,
+                    embedUrl: 'https://www.instagram.com/p/<%= remote_id %>/embed',
+                    html: '<iframe width="400" height="505" style="margin: 0 auto;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>',
+                    height: 505,
+                    width: 400,
+                    id: (groups) => {
+                        if (groups.length > 0) {
+                            const item = groups[0].split("/");
+                            return item[0];
+                        }
+                    },
+                },
+            },
+        },
     },
 
     image: {
@@ -103,7 +111,16 @@ const tools = {
     },
     Marker: {
         class: Marker,
-        shortcut: "CMD+SHIFT+M",
+    },
+    alert: {
+        class: Alert,
+        inlineToolbar: true,
+        shortcut: 'CMD+SHIFT+A',
+        config: {
+            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
+            defaultType: 'primary',
+            messagePlaceholder: 'Enter something',
+        },
     },
 };
 
@@ -288,5 +305,13 @@ onMounted(() => {
     margin-left: 20%;
     border: 2px solid #f1f3f5;
     box-sizing: border-box;
+}
+.embed-container {
+    position: relative;
+    padding-bottom: 125%; /* 4:5 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
 }
 </style>

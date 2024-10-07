@@ -1,5 +1,12 @@
 <script setup>
-import { ref, getCurrentInstance, watch, shallowRef, onBeforeMount } from "vue";
+import {
+    ref,
+    getCurrentInstance,
+    computed,
+    watch,
+    shallowRef,
+    onBeforeMount,
+} from "vue";
 import { useRoute } from "vue-router";
 import BookingSvg from "@/svgs/BookingSvg.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
@@ -13,11 +20,14 @@ import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import { useOnBoardingStore } from "@/store/useOnBoarding";
+import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
 const route = useRoute();
 const activeSubmenus = ref({});
+const useOnBoarding = useOnBoardingStore();
 
 const allMenuItems = [
     {
@@ -43,26 +53,45 @@ const allMenuItems = [
         submenu: [
             {
                 label: "All Tours",
-                icon: false,
+                icon: true,
                 to: { name: "tour-listing" },
+                title: "Create Tours",
+                description: "Add and edit the details of all your tours. You can include itineraries, maps, FAQs, difficulty levels, extra services, and room settings. You can also add activities and destinations to use as tags in your tour info.",
+                onboarding: true,
             },
             {
                 label: "Destinations",
                 icon: false,
                 to: { name: "destination-listing" },
                 activeRoutes: ["update-destination", "create-destination"],
+                title: "Destinations",
+                description: "Manage destinations",
+                onboarding: false,
             },
             {
                 label: "Activities",
                 icon: false,
                 to: { name: "activity-listing" },
                 activeRoutes: ["update-activity", "create-activity"],
+                title: "Activities",
+                description: "Manage activities",
+                onboarding: false,
             },
-            { label: "Tour Info", icon: false, to: { name: "tripinfo" } },
+            {
+                label: "Tour Info",
+                icon: false,
+                to: { name: "tripinfo" },
+                title: "Tour Info",
+                description: "View tour information",
+                onboarding: false,
+            },
             {
                 label: "Difficulty Level",
                 icon: false,
                 to: { name: "difficulty-level" },
+                title: "Difficulty Level",
+                description: "Set difficulty levels",
+                onboarding: false,
             },
             {
                 label: "Add-ons Services",
@@ -72,11 +101,17 @@ const allMenuItems = [
                     "trip-extra-services-edit",
                     "trip-extra-services-create",
                 ],
+                title: "Add-ons Services",
+                description: "Manage add-on services",
+                onboarding: false,
             },
             {
                 label: "Global Room Settings",
                 icon: false,
                 to: { name: "trip-global-room-setting" },
+                title: "Global Room Settings",
+                description: "Set global room settings",
+                onboarding: false,
             },
         ],
     },
@@ -90,25 +125,41 @@ const allMenuItems = [
                 label: "Price Category",
                 icon: false,
                 to: { name: "trip-pricing-category" },
+                title: "Price Category",
+                description: "Set price categories",
+                onboarding: false,
             },
             {
                 label: "Currency",
                 icon: false,
                 to: { name: "currency-setting" },
+                title: "Currency",
+                description: "Manage currencies",
+                onboarding: false,
             },
             {
                 label: "Deposit Payment",
                 icon: false,
                 to: { name: "deposit-payment" },
-             },{
+                title: "Deposit Payment",
+                description: "Configure deposit payments",
+                onboarding: false,
+            },
+            {
                 label: "Block Dates",
                 icon: false,
                 to: { name: "block-dates" },
+                title: "Block Dates",
+                description: "Manage block dates",
+                onboarding: false,
             },
             {
                 label: "Miscellaneous",
                 icon: false,
                 to: { name: "miscellaneous" },
+                title: "Miscellaneous",
+                description: "Miscellaneous settings",
+                onboarding: false,
             },
         ],
     },
@@ -157,22 +208,38 @@ const allMenuItems = [
         permission: "manage_posts | travel_admin",
         activeRoutes: ["navigation-create", "navigation-update"],
         submenu: [
-            { label: "Website Builder", icon: false, to: { name: "editor" } },
+            {
+                label: "Website Builder",
+                icon: false,
+                to: { name: "editor" },
+                title: "Website Builder",
+                description: "A drag-and-drop interface to visually create your website. Access a variety of customization settings and configure your site's SEO settings. You also get access to a predefined library of layouts for every section of your website. You can edit the contents of these layouts as you see fit or add additional blocks to your website.",
+                onboarding: true,
+            },
             {
                 label: "Menu",
                 icon: false,
                 to: { name: "navigation" },
                 activeRoutes: ["navigation-create", "navigation-update"],
+                title: "Menu",
+                description: "Manage website menus",
+                onboarding: false,
             },
             {
                 label: "Custom Domain",
                 icon: false,
                 to: { name: "custom-domain" },
+                title: "Custom Domain",
+                description: "You can edit this subdomain to your preferred name. You also have the option to add your own domain with a few clicks.",
+                onboarding: true,
             },
             {
                 label: "SEO",
                 icon: false,
                 to: { name: "seo" },
+                title: "SEO",
+                description: "Manage SEO settings",
+                onboarding: false,
             },
         ],
     },
@@ -192,6 +259,9 @@ const allMenuItems = [
                 label: "Payment Gateways",
                 icon: false,
                 to: { name: "payment-gateways" },
+                title: "Payment Gateways",
+                description: "Integrate popular payment gateways like PayPal and Stripe on your website. You can also request the gateway you prefer or choose the option to receive payments later. Add a default gateway, terms & conditions, and a privacy policy. Also, add an option to show booking fees.",
+                onboarding: true,
             },
             {
                 label: "Tools",
@@ -208,8 +278,18 @@ const allMenuItems = [
                 label: "Reviews",
                 icon: false,
                 to: { name: "reviews" },
+                title: "Tools",
+                description: "Manage tools and features",
+                onboarding: false,
             },
-            { label: "Form Builder", icon: false, to: { name: "form" } },
+            {
+                label: "Form Builder",
+                icon: false,
+                to: { name: "form" },
+                title: "Tools",
+                description: "Manage tools and features",
+                onboarding: false,
+            },
         ],
     },
     {
@@ -217,6 +297,9 @@ const allMenuItems = [
         label: "Email Notifications",
         icon: EmailOutlineSvg,
         to: { name: "notifications" },
+        title: "Email Notifications",
+        description: "Send custom confirmation, payment pending, and reminder emails automatically to customers and admins. You can use Tripcart's SMTP or configure your own. Provide the SMTP host, port, username, and password. Customize emails with custom headers and footers.",
+        onboarding: true,
     },
     { type: "DIVIDER", label: "" },
     {
@@ -224,6 +307,9 @@ const allMenuItems = [
         label: "Account Settings",
         icon: UserCircleSvg,
         to: { name: "personal-info" },
+        title: "Account Settings",
+        description: "Upload a profile picture, username, email, bio, and up to 5 popular social media links. You can select from various time zones to match your location. You also get the option for account deletion.",
+        onboarding: true,
     },
 ];
 
@@ -255,6 +341,49 @@ const initializeMenuItems = async () => {
         }
         return true;
     });
+    setActiveSubmenus();
+    setOnboardingSteps();
+};
+const setOnboardingSteps = () => {
+    const onboardingSteps = [];
+    allMenuItems.forEach((item) => {
+        if (item.onboarding) {
+            onboardingSteps.push(item);
+        }
+        if (item.submenu) {
+            item.submenu.forEach((submenu) => {
+                if (submenu.onboarding) {
+                    onboardingSteps.push(submenu);
+                }
+            });
+        }
+    });
+    useOnBoarding.setOnboardingSteps(onboardingSteps);
+};
+const currentOnboardingItem = computed(() => {
+    const onboardingSteps = [];
+    allMenuItems.forEach((item) => {
+        if (item.onboarding) {
+            onboardingSteps.push(item);
+        }
+        if (item.submenu) {
+            item.submenu.forEach((submenu) => {
+                if (submenu.onboarding) {
+                    onboardingSteps.push(submenu);
+                }
+            });
+        }
+    });
+    return onboardingSteps[useOnBoarding.activeWizardIndex];
+});
+const nextWizard = () => {
+    useOnBoarding.clickNext();
+    setActiveSubmenus(); 
+};
+
+const previousWizard = () => {
+    useOnBoarding.clickPrevious();
+    setActiveSubmenus(); 
 };
 
 watch(route, setActiveSubmenus, { immediate: true });
@@ -266,6 +395,12 @@ onBeforeMount(() => {
     initializeMenuItems();
     setActiveSubmenus();
 });
+
+const onboardingAside = ref(true);
+
+const handleOnboardingAsideChange = (value) => {
+    onboardingAside.value = value;
+};
 </script>
 
 <template>
@@ -273,10 +408,17 @@ onBeforeMount(() => {
         class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"
     ></div>
     <aside
-        class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]"
+        class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] top-0 z-[9998]"
+        :class="onboardingAside ? 'absolute' : 'fixed'"
     >
-        <div class="h-screen overflow-y-auto small-scroll">
-            <ul class="py-24 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
+        <div
+            class="h-screen small-scroll relative"
+            :class="onboardingAside ? '' : 'overflow-y-auto'"
+        >
+            <ul
+                class="pb-10 d-menu-list text-sm mx-4 space-y-[2px]"
+                :class="onboardingAside ? 'py-12' : ' py-24'"
+            >
                 <template v-for="(item, index) in menuItems" :key="index">
                     <!-- DIVIDER -->
                     <li v-if="item.type === 'DIVIDER'" class="menu-separator">
@@ -288,15 +430,18 @@ onBeforeMount(() => {
                     <!-- LEVEL 1 -->
                     <li
                         v-if="item.type === 'LEVEL_1'"
-                        class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen"
+                        class="d-menu-list-content relative cursor-pointer font-semibold text-base-70 hyphen"
                     >
                         <router-link
                             :to="item.to"
-                            :class="
+                            :class="[
                                 checkActiveRoute(item)
                                     ? 'bg-primary-20 text-primary-100 '
-                                    : 'layout-root-menuitem'
-                            "
+                                    : 'layout-root-menuitem',
+                                item === currentOnboardingItem
+                                    ? 'bg-primary-20'
+                                    : '',
+                            ]"
                             class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                         >
                             <span class="inline-flex items-center gap-3">
@@ -317,12 +462,22 @@ onBeforeMount(() => {
                                 }}</span>
                             </span>
                         </router-link>
+                        <OnboardingToolTip
+                            v-if="item === currentOnboardingItem"
+                            :previous="useOnBoarding.showPrevious"
+                            :next="useOnBoarding.showNext"
+                            :title="item.title"
+                            :description="item.description"
+                            @nextClick="nextWizard"
+                            @prevClick="previousWizard"
+                            @onboardingAsideChange="handleOnboardingAsideChange"
+                        />
                     </li>
 
                     <!-- LEVEL 2 -->
                     <li
                         v-if="item.type === 'LEVEL_2'"
-                        class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen overflow-hidden"
+                        class="d-menu-list-content relative cursor-pointer font-semibold text-base-70 hyphen"
                     >
                         <a
                             href="#"
@@ -349,7 +504,15 @@ onBeforeMount(() => {
                             </span>
                         </a>
                         <ul
-                            :class="{ open: activeSubmenus[item.label] }"
+                            :class="{
+                                open:
+                                    activeSubmenus[item.label] ||
+                                    item.submenu.some(
+                                        (submenu) =>
+                                            submenu.onboarding &&
+                                            submenu === currentOnboardingItem,
+                                    ),
+                            }"
                             class="layout-submenu space-y-[2px]"
                         >
                             <template
@@ -357,21 +520,36 @@ onBeforeMount(() => {
                                 :key="ind"
                             >
                                 <li
-                                    class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen"
+                                    class="d-menu-list-content relative cursor-pointer font-semibold text-base-70 hyphen"
                                 >
                                     <router-link
                                         :to="submenu.to"
-                                        :class="
+                                        :class="[
                                             checkActiveRoute(submenu)
                                                 ? 'bg-primary-20 text-primary-100 '
-                                                : ''
-                                        "
+                                                : '',
+                                            submenu === currentOnboardingItem
+                                                ? 'bg-primary-20'
+                                                : '',
+                                        ]"
                                         class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                                     >
                                         <span class="layout-menuitem-text">{{
                                             submenu.label
                                         }}</span>
                                     </router-link>
+                                    <OnboardingToolTip
+                                        v-if="submenu === currentOnboardingItem"
+                                        :previous="previousWizard"
+                                        :next="nextWizard"
+                                        :title="submenu.title"
+                                        :description="submenu.description"
+                                        @nextClick="nextWizard"
+                                        @onboardingAsideChange="
+                                            handleOnboardingAsideChange
+                                        "
+                                        @prevClick="previousWizard"
+                                    />
                                 </li>
                             </template>
                         </ul>
@@ -403,7 +581,7 @@ onBeforeMount(() => {
 }
 
 .d-menu-list .layout-submenu {
-    @apply px-4  mx-6 relative;
+    @apply px-4  ml-6 relative;
 
     &:before {
         @apply absolute content-[''] h-[calc(100%_-_30px)] top-[47%] -left-[4px] -translate-y-2/4 border-l w-1 border-primary-20;

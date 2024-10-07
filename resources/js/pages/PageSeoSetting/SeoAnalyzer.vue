@@ -194,7 +194,7 @@ const addKeyword = () => {
     }
     typedKeyword.value = "";
 
-    mySelect.value?.setSearch("");
+    // mySelect.value?.setSearch("");
 };
 
 onMounted(async () => {
@@ -567,8 +567,18 @@ const checkFocusKeyword = async (): void => {
 
         // Update alt and title with the word count
         const seoItem = basicSEO.value[contentWordCountIndex];
-        seoItem.alt = seoItem.alt.replace("{word_count}", wordCount);
-        seoItem.title = seoItem.title.replace("{word_count}", wordCount);
+
+        // Check if originalAlt and originalTitle are already set, if not, set them
+        if (!seoItem.originalAlt) {
+            seoItem.originalAlt = seoItem.alt;
+        }
+        if (!seoItem.originalTitle) {
+            seoItem.originalTitle = seoItem.title;
+        }
+
+        // Replace placeholders with the word count
+        seoItem.alt = seoItem.originalAlt.replace("{word_count}", wordCount);
+        seoItem.title = seoItem.originalTitle.replace("{word_count}", wordCount);
 
         // Update the status based on word count
         seoItem.status = wordCount >= 600 ? "correct" : "fail";
@@ -610,11 +620,10 @@ const checkFocusKeyword = async (): void => {
         const images = pageContent.value?.blocks?.filter(
             (el) => el.type === "image",
         );
-
         if (images) {
             // Extract alt texts from images, normalize them, and join into a single string
             const altTexts = images
-                .map((el) => el.data.alt.replaceAll("-", " ").toLowerCase())
+                .map((el) => el.data.alt?.replaceAll("-", " ").toLowerCase())
                 .join(" ");
 
             // Check if any focus keyword is in the image alt texts
@@ -635,39 +644,28 @@ const checkFocusKeyword = async (): void => {
 
     if (keywordDensityIndex !== -1) {
         // Appearance of the focus keyword
-        const combinationAppears =
+        const combinationAppears = focusKeywordsForOperation.length ?
             pageContentText?.match(
                 new RegExp(focusKeywordsForOperation.join("|"), "gi"),
-            )?.length || 0; // Default to 0 if null
-
+            )?.length || 0  // Default to 0 if null
+            : 0;
+        console.log(combinationAppears);
+        const wordCount = pageContentText?.split(/\s+/)?.length;
         const keywordDensity = focusKeywordsForOperation.length
-            ? ((combinationAppears / pageContentText?.length) * 100).toFixed(2)
+            ? ((combinationAppears / wordCount) * 100).toFixed(2)
             : "0.00";
         const seoItem = additionalSEO.value[keywordDensityIndex];
 
-        // Set title and alt based on keyword density
-        seoItem.title =
-            seoItem.alt = `Keyword Density is {focus_keyword_density} which is ${keywordDensity > 2.5 ? "high" : "low"}, the Focus Keyword and combination appears {combination_appears} times.`;
-
         if (combinationAppears) {
-            // Update keyword density status
-            seoItem.status =
-                keywordDensity > 0.5 && keywordDensity <= 2.5
-                    ? "correct"
-                    : "fail";
-
-            // Replace placeholders with actual values
-            seoItem.title = seoItem.title
-                .replace("{focus_keyword_density}", keywordDensity)
-                .replace("{combination_appears}", combinationAppears);
-            seoItem.alt = seoItem.alt
-                .replace("{focus_keyword_density}", keywordDensity)
-                .replace("{combination_appears}", combinationAppears);
+            if (Number(keywordDensity) > 2.5) {
+                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity} which is high. Focus keyword and combination appears ${combinationAppears} times.`;
+                seoItem.status = "fail";
+            }else{
+                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity}. Focus keyword and combination appears ${combinationAppears} times.`;
+                seoItem.status = Number(keywordDensity) <= 0.5 ? "warning" : "correct";
+            }
         } else {
-            seoItem.title =
-                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
-            seoItem.alt =
-                "Keyword Density is 0.00. Aim for around 1% Keyword Density.";
+            seoItem.title = seoItem.alt = "Keyword Density is 0.00 which is low. Focus keyword and combination appears 0 times.";
             seoItem.status = "fail";
         }
     }
@@ -681,12 +679,20 @@ const checkFocusKeyword = async (): void => {
         const slugCharacterCount = props.url.length;
         const seoItem = additionalSEO.value[urlCharacterCountIndex];
 
+        // set original title and alt if not already set
+        if (!seoItem.originalAlt) {
+            seoItem.originalAlt = seoItem.alt;
+        }
+        if (!seoItem.originalTitle) {
+            seoItem.originalTitle = seoItem.title;
+        }
+
         // Replace placeholders in title and alt
-        seoItem.title = seoItem.title.replace(
+        seoItem.title = seoItem.originalTitle.replace(
             "{slug_character_count}",
             slugCharacterCount,
         );
-        seoItem.alt = seoItem.alt.replace(
+        seoItem.alt = seoItem.originalAlt.replace(
             "{slug_character_count}",
             slugCharacterCount,
         );
@@ -838,19 +844,36 @@ watch(
             class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[99998]"
         >
             <div
-                class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-30 pb-8"
+                class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
             >
-                <div class="flex items-center justify-between bg-base-10 p-4">
+                <div class="flex items-center justify-between  px-4 py-3">
                     <strong class="font-medium text-sm">Seo Analytics</strong>
                     <span
-                        class="w-4 h-4 inline-flex cursor-pointer text-alert-red hover:opacity-70"
+                        class="w-4 h-4 inline-flex cursor-pointer text-base-100 hover:text-alert-red"
                         @click="closeSeoAnalyzer"
                     >
                         <CrossSvg />
                     </span>
                 </div>
-                <div class="px-4 pt-4">
-                    <Button @click="handleSeoModal" class="px-6 py-2 !text-sm">
+                <div class="border-b border-base-20 mb-4"></div>
+                <div class="px-4 ">
+                    <strong class="font-medium text-sm">
+                        Preview
+                    </strong>
+                    <a
+                                 
+                                    href=""
+                                    class="text-[13px] mt-3 block text-base-90 hover:text-primary-100"
+                                    target="_blank"
+                                >
+                                https://tripcart.com/everest-base-camp
+                                </a>
+                                <h3 class="text-primary-100 text-base mt-1">
+                                    Everest Base camp Trek: See the Majestic
+                                </h3>
+                                <p class="text-sm text-base-80 mt-1">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means...</p>
+
+                    <Button @click="handleSeoModal" class="mt-4 px-6 py-2 !text-sm">
                         Edit Snippet
                     </Button>
                 </div>
@@ -894,13 +917,13 @@ watch(
 
                                 <span
                                     v-if="!basicSeoErrorCount"
-                                    class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                                    class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
                                 </span>
                                 <span
                                     v-else
-                                    class="inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                                    class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ basicSeoErrorCount }}
                                     {{
@@ -951,7 +974,7 @@ watch(
                                 </span>
                                 <span
                                     v-else
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ additionalSeoErrorCount }}
                                     {{
@@ -1003,7 +1026,7 @@ watch(
                                 </span>
                                 <span
                                     v-else
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-red bg-red-100"
+                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ titleReadabilitySeoErrorCount }}
                                     {{
@@ -1059,22 +1082,25 @@ watch(
 }
 :is(ol, ul) li.test-correct::before {
     background-color: #58c27d;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.5 11L9.5 14L15.5 8M21 11C21 16.5228 16.5228 21 11 21C5.47715 21 1 16.5228 1 11C1 5.47715 5.47715 1 11 1C16.5228 1 21 5.47715 21 11Z' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-    mask-image: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.5 11L9.5 14L15.5 8M21 11C21 16.5228 16.5228 21 11 21C5.47715 21 1 16.5228 1 11C1 5.47715 5.47715 1 11 1C16.5228 1 21 5.47715 21 11Z' stroke='%2358C27D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cmask id='mask0_6529_357' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6529_357)'%3E%3Cpath d='M8.83335 13.8332L14.7084 7.95817L13.5417 6.7915L8.83335 11.4998L6.45835 9.12484L5.29169 10.2915L8.83335 13.8332ZM10 18.3332C8.84724 18.3332 7.76391 18.1144 6.75002 17.6769C5.73613 17.2394 4.85419 16.6457 4.10419 15.8957C3.35419 15.1457 2.76044 14.2637 2.32294 13.2498C1.88544 12.2359 1.66669 11.1526 1.66669 9.99984C1.66669 8.84706 1.88544 7.76373 2.32294 6.74984C2.76044 5.73595 3.35419 4.854 4.10419 4.104C4.85419 3.354 5.73613 2.76025 6.75002 2.32275C7.76391 1.88525 8.84724 1.6665 10 1.6665C11.1528 1.6665 12.2361 1.88525 13.25 2.32275C14.2639 2.76025 15.1459 3.354 15.8959 4.104C16.6459 4.854 17.2396 5.73595 17.6771 6.74984C18.1146 7.76373 18.3334 8.84706 18.3334 9.99984C18.3334 11.1526 18.1146 12.2359 17.6771 13.2498C17.2396 14.2637 16.6459 15.1457 15.8959 15.8957C15.1459 16.6457 14.2639 17.2394 13.25 17.6769C12.2361 18.1144 11.1528 18.3332 10 18.3332Z' fill='%2312B76A'/%3E%3C/g%3E%3C/svg%3E");
 }
 :is(ol, ul) li.test-fail::before {
     background-color: #e84b4b;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z' stroke='%23E84B4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
-    mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z' stroke='%23E84B4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cmask id='mask0_6529_357' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6529_357)'%3E%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='mask0_6672_449' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6672_449)'%3E%3Cpath d='M6.99999 14.1667L9.99999 11.1667L13 14.1667L14.1667 13.0001L11.1667 10.0001L14.1667 7.00008L13 5.83341L9.99999 8.83342L6.99999 5.83341L5.83332 7.00008L8.83332 10.0001L5.83332 13.0001L6.99999 14.1667ZM9.99999 18.3334C8.84721 18.3334 7.76388 18.1147 6.74999 17.6772C5.7361 17.2397 4.85416 16.6459 4.10416 15.8959C3.35416 15.1459 2.76041 14.264 2.32291 13.2501C1.88541 12.2362 1.66666 11.1529 1.66666 10.0001C1.66666 8.8473 1.88541 7.76397 2.32291 6.75008C2.76041 5.73619 3.35416 4.85425 4.10416 4.10425C4.85416 3.35425 5.7361 2.7605 6.74999 2.323C7.76388 1.8855 8.84721 1.66675 9.99999 1.66675C11.1528 1.66675 12.2361 1.8855 13.25 2.323C14.2639 2.7605 15.1458 3.35425 15.8958 4.10425C16.6458 4.85425 17.2396 5.73619 17.6771 6.75008C18.1146 7.76397 18.3333 8.8473 18.3333 10.0001C18.3333 11.1529 18.1146 12.2362 17.6771 13.2501C17.2396 14.264 16.6458 15.1459 15.8958 15.8959C15.1458 16.6459 14.2639 17.2397 13.25 17.6772C12.2361 18.1147 11.1528 18.3334 9.99999 18.3334Z' fill='%23F04438'/%3E%3C/g%3E%3C/svg%3E%3C/g%3E%3C/svg%3E");
 }
-:is(ol, ul) :is(.test-fail, .test-correct)::before {
+:is(ol, ul) li.test-warning::before {
+    background-color: #f0ad4e;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {
     -webkit-mask-size: contain;
     mask-size: contain;
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     content: "";
     position: absolute;
-    top: 4px;
+    top: 0;
     left: 0;
 }
 </style>

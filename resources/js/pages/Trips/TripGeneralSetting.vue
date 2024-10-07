@@ -651,7 +651,7 @@ const selectedEditorTools = getAllTools();
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
                     >
-                        Section Title</label
+                        Tour Name</label
                     >
                 </div>
                 <div class="flex-1">
@@ -670,7 +670,7 @@ const selectedEditorTools = getAllTools();
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
-                        >URL</label
+                        >Link</label
                     >
                 </div>
                 <div class="flex-1">

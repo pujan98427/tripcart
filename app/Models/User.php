@@ -212,6 +212,12 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasOne(Feature::class);
     }
+
+    public function toggles()
+    {
+        return $this->hasMany(UserToggle::class);
+    }
+
     protected static function booted()
     {
         static::saved(function ($model) {

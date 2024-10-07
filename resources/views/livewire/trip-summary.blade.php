@@ -234,27 +234,30 @@
             </div>
             @if ($bookingFee && $bookingFee->show_booking_fee)
                 <div class="flex justify-between gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <span class="text-tc_sm">
+                    {{-- <div class="basis-[200px] inline-flex items-center gap-1.5"> --}}
+                        <span
+                            class="inline-flex gap-2 text-tc_xs"
+                        >
                             {{ $bookingFee->booking_fee_label }}
-                        </span>
-                        @if ($bookingFee->booking_fee_tooltip)
-                            <div class="group relative">
-                                <x-svgs.TooltipSvg />
-
+                            @if ($bookingFee->booking_fee_tooltip)
                                 <span
-                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] -left-[60px] sm:-left-[28px] w-max max-w-[200px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-base-90 text-tc_xs font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                    class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                 >
+                                    <x-svgs.TooltipSvg />
                                     <span
-                                        class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[28%] sm:left-[10%] border-transparent border-t-base-90"
-                                    ></span>
-                                    <span>
-                                        {{ $bookingFee->booking_fee_tooltip }}
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                    >
+                                        <span
+                                            class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"
+                                        ></span>
+                                        <span>
+                                            {{ $bookingFee->booking_fee_tooltip }}
+                                        </span>
                                     </span>
                                 </span>
-                            </div>
-                        @endif
-                    </div>
+                            @endif
+                        </span>
+                    {{-- </div> --}}
                     <span class="font-semibold whitespace-nowrap text-tc_sm">
                         {{ $currency }}{{ $this->travellerBookingFee }}
                     </span>

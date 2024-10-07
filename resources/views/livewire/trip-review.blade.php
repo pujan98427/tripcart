@@ -10,7 +10,7 @@
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                     >
-                        <span class="text-tc_2xl">
+                        <span class="text-tc_2xl font-semibold">
                             {{ $tripadvisor_reviews["average_rating"] }}
                         </span>
                     </div>
@@ -22,7 +22,7 @@
                         </strong>
                         <div class="flex items-center gap-2">
                             <span class="relative">
-                                <span class="space-x-0.5 whitespace-nowrap">
+                                <span class="whitespace-nowrap">
                                     @for ($i = 0; $i < 5; $i++)
                                         <span
                                             class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
@@ -31,19 +31,16 @@
                                 </span>
                                 {{--
                                     <span
-                                    class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                    style="width: 50%"
+                                    className="absolute -top-1 left-0 space-x-1 overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                                    style="{{ width:`${props . width}%` }}"
                                     >
-                                    @for ($i = 0; $i < 5; $i++)
                                     <span
-                                    class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
+                                    class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
                                     ></span>
-                                    @endfor
-                                    </span>
                                 --}}
                             </span>
                             <span
-                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
                                 {{ $tripadvisor_reviews["review_count"] }}
                                 review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
@@ -75,31 +72,12 @@
                                             {{ $tripadvisor_review["user"]["name"] ? $tripadvisor_review["user"]["name"] : $tripadvisor_review["user"]["username"] }}
                                         </strong>
                                         <span class="relative">
-                                            <span
-                                                class="space-x-0.5 whitespace-nowrap"
-                                            >
+                                            <span class="whitespace-nowrap">
                                                 @for ($i = 0; $i < 5; $i++)
                                                     <span
                                                         class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
                                                     ></span>
                                                 @endfor
-                                            </span>
-                                            {{--
-                                                <span
-                                                class="absolute top-0 left-0 space-x-0.5 overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                                style="width: 50%"
-                                                >
-                                                @for ($i = 0; $i < $tripadvisor_review['rating']; $i++)
-                                                <span
-                                                class="inline-block rounded-full align-middle bg-[#00AA6C] w-[14px] h-[14px]"
-                                                ></span>
-                                                @endfor
-                                                </span>
-                                            --}}
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $tripadvisor_review["rating"] }})
                                             </span>
                                         </span>
                                     </div>
@@ -109,7 +87,7 @@
                                 </div>
                             </div>
                             <div class="mt-6">
-                                <h3 class="text-tc_2xl">
+                                <h3 class="text-tc_lg">
                                     {{ $tripadvisor_review["title"] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">
@@ -128,7 +106,7 @@
                             href="{{ $tripadvisor_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#00AA6C] !bg-[#00AA6C] !text-white hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TripadvisorSvg />
@@ -156,7 +134,7 @@
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
                     >
                         <span
-                            class="text-[rgba(var(--base-color-100))] text-tc_2xl"
+                            class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold"
                         >
                             {{ $google_reviews["average_rating"] }}
                         </span>
@@ -174,9 +152,7 @@
                                 {{ $google_reviews["average_rating"] }} Stars
                             </span>
                             <span class="relative">
-                                <span
-                                    class="space-x-0.5 whitespace-nowrap text-[#FBBC05]"
-                                >
+                                <span class="whitespace-nowrap text-[#FBBC05]">
                                     @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
                                         <span class="inline-block align-middle">
                                             <x-svgs.StarSvg />
@@ -185,9 +161,10 @@
                                 </span>
                             </span>
                             <span
-                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
-                                {{ $google_reviews["review_count"] }} reviews
+                                {{ $google_reviews["review_count"] }}
+                                review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
                             </span>
                         </div>
                     </div>
@@ -217,7 +194,7 @@
                                         </strong>
                                         <span class="relative">
                                             <span
-                                                class="space-x-0.5 whitespace-nowrap text-[#FBBC05]"
+                                                class="whitespace-nowrap text-[#FBBC05]"
                                             >
                                                 @for ($i = 0; $i < $google_review['review_rate']; $i++)
                                                     <span
@@ -226,11 +203,6 @@
                                                         <x-svgs.StarSvg />
                                                     </span>
                                                 @endfor
-                                            </span>
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $google_review["review_rate"] }})
                                             </span>
                                         </span>
                                     </div>
@@ -256,7 +228,7 @@
                             href="{{ $google_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#FBBC05] !bg-[#FBBC05] !text-base-100 hover:opacity-90 py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.GoogleSvg />
@@ -283,7 +255,7 @@
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
                     >
-                        <span class="text-white text-tc_2xl">
+                        <span class="text-white text-tc_2xl font-semibold">
                             {{ $trustpilot_reviews["average_rating"] }}
                         </span>
                     </div>
@@ -299,9 +271,7 @@
                                 Stars
                             </span>
                             <span class="relative">
-                                <span
-                                    class="space-x-0.5 whitespace-nowrap text-base-30"
-                                >
+                                <span class="whitespace-nowrap text-base-30">
                                     @for ($i = 0; $i < $trustpilot_reviews['average_rating']; $i++)
                                         <span class="inline-block align-middle">
                                             <x-svgs.TrustPilotStarSvg />
@@ -310,7 +280,7 @@
                                 </span>
                             </span>
                             <span
-                                class="border-b border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
                                 {{ $trustpilot_reviews["review_count"] }}
                                 review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
@@ -357,7 +327,7 @@
                                         </strong>
                                         <span class="relative">
                                             <span
-                                                class="space-x-0.5 whitespace-nowrap text-base-30"
+                                                class="whitespace-nowrap text-base-30"
                                             >
                                                 @for ($i = 0; $i < $trustpilot_review['review_rating']; $i++)
                                                     <span
@@ -367,11 +337,6 @@
                                                     </span>
                                                 @endfor
                                             </span>
-                                            <span
-                                                class="pl-2 text-[rgb(var(--base-color-100))]"
-                                            >
-                                                ({{ $trustpilot_review["review_rating"] }})
-                                            </span>
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
@@ -380,7 +345,7 @@
                                 </div>
                             </div>
                             <div class="mt-6">
-                                <h3 class="text-tc_2xl">
+                                <h3 class="text-tc_lg">
                                     {{ $trustpilot_review["review_title"] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">
@@ -401,7 +366,7 @@
                             href="{{ $trustpilot_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="flex rounded-[40px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6"
+                            class="flex !rounded-[50px] items-center gap-2.5 !border-[#00AA6C] hover:opacity-90 !text-white !bg-[#00AA6C] py-3.5 px-6 font-semibold"
                         >
                             <span>
                                 <x-svgs.TrustpilotSvg />
