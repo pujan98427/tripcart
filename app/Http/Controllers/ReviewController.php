@@ -69,12 +69,12 @@ class ReviewController extends Controller
             'user_id' => auth()->id(),
             'review_label' => $request->review_label,
             'rapid_api_key' => $request->rapid_api_key,
-            'show_tripadvisor_review' => $request->show_tripadvisor_review,
-            'tripadvisor_business_url' => $request->tripadvisor_business_url,
-            'show_google_review' => $request->show_google_review,
-            'google_place_id' => $request->google_place_id,
-            'show_trustpilot_review' => $request->show_trustpilot_review,
-            'trustpilot_business_url' => $request->trustpilot_business_url,
+            'show_tripadvisor_review' => $request->show_tripadvisor_review??false,
+            'tripadvisor_business_url' => $request->tripadvisor_business_url??null,
+            'show_google_review' => $request->show_google_review??false,
+            'google_place_id' => $request->google_place_id??null,
+            'show_trustpilot_review' => $request->show_trustpilot_review??false,
+            'trustpilot_business_url' => $request->trustpilot_business_url??null,
         ]);
         return response()->json([
             'message' => "Saved successfully"
