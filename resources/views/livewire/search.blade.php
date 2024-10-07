@@ -1260,7 +1260,7 @@
                                                                             @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img
                                                                                     loading="lazy"
-                                                                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                     class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
@@ -1268,7 +1268,7 @@
                                                                                 />
                                                                             @else
                                                                                 <img
-                                                                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                     class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
