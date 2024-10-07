@@ -13,25 +13,25 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
-    public function index() : JsonResponse
+    public function index(): JsonResponse
     {
-        try{
+        try {
             $reviewData = null;
             $review = Review::where("agency_id", userAgency('id'))->first();
-            if ($review){
+            if ($review) {
                 $reviewData = new ReviewResource($review);
             }
             return response()->json($reviewData);
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), 500);
         }
     }
 
     public function store(Request $request)
     {
-        $this->validate($request,[
-            'review_label'=>'nullable | string | max:255',
-            'rapid_api_key'=>'required',
+        $this->validate($request, [
+            'review_label' => 'nullable | string | max:255',
+            'rapid_api_key' => 'required',
         ]);
         $validator = Validator::make([], []);
         //Check whether the tripadvisor review is enabled and if yes check if url is valid
@@ -65,16 +65,16 @@ class ReviewController extends Controller
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),
-        ],[
+        ], [
             'user_id' => auth()->id(),
             'review_label' => $request->review_label,
             'rapid_api_key' => $request->rapid_api_key,
-            'show_tripadvisor_review' => $request->show_tripadvisor_review??false,
-            'tripadvisor_business_url' => $request->tripadvisor_business_url??null,
-            'show_google_review' => $request->show_google_review??false,
-            'google_place_id' => $request->google_place_id??null,
-            'show_trustpilot_review' => $request->show_trustpilot_review??false,
-            'trustpilot_business_url' => $request->trustpilot_business_url??null,
+            'show_tripadvisor_review' => $request->show_tripadvisor_review,
+            'tripadvisor_business_url' => $request->tripadvisor_business_url,
+            'show_google_review' => $request->show_google_review,
+            'google_place_id' => $request->google_place_id,
+            'show_trustpilot_review' => $request->show_trustpilot_review,
+            'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
         return response()->json([
             'message' => "Saved successfully"

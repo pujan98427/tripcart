@@ -10,7 +10,7 @@
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                     >
-                        <span class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold">
+                        <span class="text-tc_2xl font-semibold">
                             {{ $tripadvisor_reviews["average_rating"] }}
                         </span>
                     </div>
@@ -22,13 +22,22 @@
                         </strong>
                         <div class="flex items-center gap-2">
                             <span class="relative">
-                                <span class=" whitespace-nowrap">
+                                <span class="whitespace-nowrap">
                                     @for ($i = 0; $i < 5; $i++)
                                         <span
                                             class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
                                         ></span>
                                     @endfor
                                 </span>
+                                {{--
+                                    <span
+                                    className="absolute -top-1 left-0 space-x-1 overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                                    style="{{ width:`${props . width}%` }}"
+                                    >
+                                    <span
+                                    class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
+                                    ></span>
+                                --}}
                             </span>
                             <span
                                 class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
@@ -63,9 +72,7 @@
                                             {{ $tripadvisor_review["user"]["name"] ? $tripadvisor_review["user"]["name"] : $tripadvisor_review["user"]["username"] }}
                                         </strong>
                                         <span class="relative">
-                                            <span
-                                                class=" whitespace-nowrap"
-                                            >
+                                            <span class="whitespace-nowrap">
                                                 @for ($i = 0; $i < 5; $i++)
                                                     <span
                                                         class="inline-block rounded-full align-middle h-[14px] bg-[#00AA6C] w-[14px]"
@@ -145,9 +152,7 @@
                                 {{ $google_reviews["average_rating"] }} Stars
                             </span>
                             <span class="relative">
-                                <span
-                                    class=" whitespace-nowrap text-[#FBBC05]"
-                                >
+                                <span class="whitespace-nowrap text-[#FBBC05]">
                                     @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
                                         <span class="inline-block align-middle">
                                             <x-svgs.StarSvg />
@@ -189,7 +194,7 @@
                                         </strong>
                                         <span class="relative">
                                             <span
-                                                class=" whitespace-nowrap text-[#FBBC05]"
+                                                class="whitespace-nowrap text-[#FBBC05]"
                                             >
                                                 @for ($i = 0; $i < $google_review['review_rate']; $i++)
                                                     <span
@@ -266,9 +271,7 @@
                                 Stars
                             </span>
                             <span class="relative">
-                                <span
-                                    class=" whitespace-nowrap text-base-30"
-                                >
+                                <span class="whitespace-nowrap text-base-30">
                                     @for ($i = 0; $i < $trustpilot_reviews['average_rating']; $i++)
                                         <span class="inline-block align-middle">
                                             <x-svgs.TrustPilotStarSvg />
@@ -324,7 +327,7 @@
                                         </strong>
                                         <span class="relative">
                                             <span
-                                                class=" whitespace-nowrap text-base-30"
+                                                class="whitespace-nowrap text-base-30"
                                             >
                                                 @for ($i = 0; $i < $trustpilot_review['review_rating']; $i++)
                                                     <span
