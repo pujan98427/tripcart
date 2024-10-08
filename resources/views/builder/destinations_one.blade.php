@@ -43,7 +43,7 @@
                 class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
             >
                 <figure
-                    class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail"
+                    class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px] thumbnail"
                 >
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">

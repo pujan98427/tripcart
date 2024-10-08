@@ -36,4 +36,30 @@ class BuilderFrontendService
 
         return $thumbnail;
     }
+
+    /*
+     * Returns the image based on the environment
+     */
+    public static function getImageSrcBasedOnEnv($src): string
+    {
+        return App::environment('local') ? asset($src) : secure_asset($src);
+    }
+
+    /*
+     * The gallery collection's first data is sent in $gallery
+     * $userId is the agency's user id
+     * It returns the featured image of post and page in blog listing, single post and single page
+     */
+    public static function getFeaturedImage($gallery, $userId): ?string
+    {
+        $featuredImage = null;
+        if($gallery && $gallery->image){
+            if($gallery->mobile_thumbnail && Agent::isMobile()){
+                $featuredImage = self::getImageSrcBasedOnEnv($gallery->mobile_thumbnail);
+            }else{
+                $featuredImage = GalleryService::getFullImagePathWithUser($gallery->image, $userId);
+            }
+        }
+        return $featuredImage;
+    }
 }

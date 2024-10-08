@@ -18,6 +18,7 @@ use App\Models\Feature;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
@@ -174,8 +175,7 @@ class PageController extends Controller
 
             $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
                 \agency("id"), true));
-            $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image,
-                $agency->user_id) : null;
+            $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id) : null;
             $seoMataHeaders       = [];
             $seoMataHeader        = $page->seoSetting;
             if ($seoMataHeader) {
@@ -266,8 +266,7 @@ class PageController extends Controller
                 });
                 $customFormIds = $formIds->toArray();
             }
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image,
-                $agency->user_id) : null;
+            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id) : null;
 
             return view(
                 'frontend.posts.show',
