@@ -20,8 +20,9 @@ const closeOnboardingAside = async () => {
     useOnBoarding.emptyWizardIndex();
     onboardingAside.value = false;
     emits("onboardingAsideChange", onboardingAside.value);
-    const response = await storeOnboarding();
+    useOnBoarding.completeOnboarding();
     localStorage.setItem("showOnboardingModal", String(false));
+    const response = await storeOnboarding();
 };
 
 const props = defineProps<PropsInterface>();
