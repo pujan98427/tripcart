@@ -83,7 +83,7 @@ class GenerateSitemap implements ShouldQueue
     {
         $excludedKeywords = [
             '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire',
-            'sanctum', 'sitemap', '_ignition', '_debugbar'
+            'sanctum', 'sitemap', '_ignition', '_debugbar', 'get-laravel-permission-to-vuejs', 'robots', 'generate-thumbnail'
         ];
 
         if (!in_array('GET', $methods)) {
@@ -114,7 +114,7 @@ class GenerateSitemap implements ShouldQueue
         $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
         $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
         $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
-        $this->addPostsToSitemap($sitemap, $agency, $domain);   
+        $this->addPostsToSitemap($sitemap, $agency, $domain);
         $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
         $this->addUsersToSitemap($sitemap, $agency, $domain);
     }
