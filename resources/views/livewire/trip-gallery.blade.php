@@ -9,36 +9,36 @@
                     onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
                 @if($index > 0)
-                <img
-                    @if(\Agent::isMobile()) loading="lazy" @endif
-                    class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
-                    srcset="
-                        {{ $gallery["thumbnail_image"] }} 480w,
-                        {{ $gallery["thumbnail_image"] }} 800w
-                    "
-                    sizes="(max-width: 600px) 480px,
-                        800px"
-                    src="{{ $gallery["thumbnail_image"] }}"
-                    width="{{ $gallery["image_width"] }}"
-                    height="{{ $gallery["image_height"] }}"
-                    alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                    title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                />
+                    <img
+                        @if(\Agent::isMobile()) loading="lazy" @endif
+                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
+                        srcset="
+                            {{ $gallery["thumbnail_image"] }} 480w,
+                            {{ $gallery["thumbnail_image"] }} 800w
+                        "
+                        sizes="(max-width: 600px) 480px,
+                            800px"
+                        src="{{ $gallery["thumbnail_image"] }}"
+                        width="{{ $gallery["image_width"] }}"
+                        height="{{ $gallery["image_height"] }}"
+                        alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                        title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                    />
                 @else
-                <img
-                    class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
-                    srcset="
-                        {{ $gallery["image"] }} 480w,
-                        {{ $gallery["image"] }} 800w
-                    "
-                    sizes="(max-width: 600px) 480px,
-                        800px"
-                    src="{{ $gallery["image"] }}"
-                    width="{{ $gallery["image_width"] }}"
-                    height="{{ $gallery["image_height"] }}"
-                    alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                    title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                />
+                    <img
+                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
+                        srcset="
+                            {{ \Agent::isMobile() && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery["image"] }} 480w,
+                            {{ $gallery["image"] }} 800w
+                        "
+                        sizes="(max-width: 600px) 480px,
+                            800px"
+                        src="{{  \Agent::isMobile() && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery["image"] }}"
+                        width="{{ $gallery["image_width"] }}"
+                        height="{{ $gallery["image_height"] }}"
+                        alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                        title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                    />
                 @endif
 
                     <span

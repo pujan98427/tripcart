@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Frontend;
 
+use App\Services\BuilderFrontendService;
 use App\Services\GalleryService;
 use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
@@ -111,7 +112,11 @@ class TripResource extends JsonResource
             } else if($item->image){
                 $thumbnail_image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
             }
-            
+
+            $mobileThumbnail = null;
+            if($item->mobile_thumbnail){
+                $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($item->mobile_thumbnail);
+            }
             return [
                 'id'            => $item->id,
                 'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
@@ -120,6 +125,7 @@ class TripResource extends JsonResource
                 'image_width'   => $item->width,
                 'image_height'  => $item->height,
                 'thumbnail_image' => $thumbnail_image,
+                'mobile_thumbnail' => $mobileThumbnail,
             ];
         });
         $itinerary_gallery = collect([]);

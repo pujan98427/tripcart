@@ -218,7 +218,7 @@
                                                         @php
                                                             $payment_gateway_id = $defaultConsent
                                                                 ? $defaultConsent["payment_gateway_id"]
-                                                                : "";
+                                                                : ($paymentGateways[0]["id"] ?? null);
                                                         @endphp
 
                                                         <label
@@ -251,6 +251,16 @@
                                                             @endif
                                                         </label>
                                                     </span>
+                                                    @if ($paymentGateway->name == "Stripe")
+                                                        <img
+                                                            loading="lazy"
+                                                            width="125"
+                                                            height="125"
+                                                            class="max-h-125"
+                                                            src="{{ asset("images/payment/payByCard.png") }}"
+                                                            alt=""
+                                                        />
+                                                    @else
                                                     <img
                                                         loading="lazy"
                                                         width="32"
@@ -259,6 +269,7 @@
                                                         src="{{ asset($paymentGateway["icon"]) }}"
                                                         alt=""
                                                     />
+                                                    @endif
                                                 </span>
                                             </div>
                                         @endforeach

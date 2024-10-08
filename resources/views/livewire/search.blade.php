@@ -1204,7 +1204,7 @@
                             <div
                                 class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl"
                             >
-                                @foreach ($trips as $trip)
+                                @foreach ($trips as $index=> $trip)
                                     <div
                                         class="bg-[rgb(var(--white-color))] tour-list-item"
                                     >
@@ -1257,14 +1257,24 @@
                                                                         <figure
                                                                             class="overflow-hidden rounded-2xl pt-[81%] w-full h-full"
                                                                         >
-                                                                            <img
-                                                                                loading="lazy"
-                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
-                                                                                class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
-                                                                                alt="{{ $image->alt_text }}"
-                                                                                width="{{ $image->width }}"
-                                                                                height="{{ $image->height }}"
-                                                                            />
+                                                                            @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
+                                                                                <img
+                                                                                    loading="lazy"
+                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                    alt="{{ $image->alt_text }}"
+                                                                                    width="{{ $image->width }}"
+                                                                                    height="{{ $image->height }}"
+                                                                                />
+                                                                            @else
+                                                                                <img
+                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                    alt="{{ $image->alt_text }}"
+                                                                                    width="{{ $image->width }}"
+                                                                                    height="{{ $image->height }}"
+                                                                                />
+                                                                            @endif
                                                                         </figure>
                                                                     </div>
                                                                 @endforeach
