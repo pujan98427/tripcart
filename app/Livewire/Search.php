@@ -315,7 +315,11 @@ class Search extends Component
                 $query->whereHas('dates', function ($q) use ($year, $month) {
                     $q->where(function ($query) use ($year, $month) {
                         $query->where(function ($subQuery) use ($year, $month) {
-                            $subQuery->whereYear('starting_at', '<=', $year)->whereYear('repeat_ends_at', '>=', $year)
+                            $subQuery->whereYear('starting_at', '<=', $year)
+                                ->where(function ($innerQuery) use ($year) {
+                                    $innerQuery->whereYear('repeat_ends_at', '>=', $year)
+                                        ->orWhereNull('repeat_ends_at');
+                                })
                                 ->where(function ($innerQuery) use ($month) {
                                     $innerQuery->whereMonth('starting_at', '<=', $month)
                                         ->orWhere(function ($deepInnerQuery) use ($month) {
