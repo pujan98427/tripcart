@@ -61,7 +61,7 @@ export const useAuthStore = defineStore("useAuthStore", {
                     let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
                     let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
                     let isSubscribed = response?.data?.data?.is_subscribed ?? false;
-                    let showOnboardingModal = response.data.data && response.data.data.hide?response.data.data.hide['onboarding'] : false;
+                    let showOnboardingModal = response.data.data && response.data.data.hide?!response.data.data.hide['onboarding'] : true;
                     await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
                     //@ts-ignore
                     window.Laravel.jsPermissions = response.data.data.permissions;
