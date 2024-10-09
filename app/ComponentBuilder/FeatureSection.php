@@ -20,9 +20,8 @@ class FeatureSection extends ComponentBuilder
             $icons = json_decode($iconList, true);
             foreach ($layout_settings[2]->features as $feature) {
                 if (isset($feature[0]->value)) {
-                    $singleIcon = 'fas fa-' . $feature[0]->value;
-                    $feature[0]->path = $icons[$singleIcon]['path'];
-                    $feature[0]->viewBox = $icons[$singleIcon]['viewBox'];
+                    $feature[0]->path = $icons[$feature[0]->value]['path'];
+                    $feature[0]->viewBox = $icons[$feature[0]->value]['viewBox'];
                 }
             }
         }

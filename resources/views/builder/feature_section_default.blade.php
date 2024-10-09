@@ -54,7 +54,7 @@
                         class="inline-flex feature-icon items-center feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
                         style="--iconColor: {{ $rgb }}"
                     >
-                        @if ($feature[0] && $feature[0]->value)
+                        @if ($feature[0] && ($feature[0]->value || $feature[0]->value === "0"))
                             <svg width="18" height="18" viewBox="{{$feature[0]->viewBox}}" fill="currentcolor">
                                 <path d="{{$feature[0]->path}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                             </svg>
