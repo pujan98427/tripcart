@@ -84,11 +84,11 @@ class Search extends Component
                 ])
             ])->filterByDomain()->first();
             Cache::put($user_agency_default_menu_cache_name, $agency);
-        }   
+        }
         $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
         if (Cache::has($agency_trip_price_cache_name)) {
             $prices = Cache::get($agency_trip_price_cache_name);
-        }else{ 
+        }else{
             $prices = TripPrice::whereHas(
                     'Trip',
                     function ($query) use ($agency) {
@@ -100,7 +100,7 @@ class Search extends Component
                 ->where('is_default', true)
                 ->first();
             Cache::put($agency_trip_price_cache_name, $prices);
-        }   
+        }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
 
@@ -140,7 +140,7 @@ class Search extends Component
         $this->userId = $agency->user->id;
         $this->seoTripSlug = data_get($agency, 'seo.trip');
         $this->seoDestinationSlug = data_get($agency, 'seo.destination');
-        $this->seoActivitySlug = data_get($agency, 'seo.trip');
+        $this->seoActivitySlug = data_get($agency, 'seo.activity');
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
@@ -229,7 +229,7 @@ class Search extends Component
                 ->get()
                 ->sortByDesc('created_by');
             Cache::put($agency_trip_destinations_cache_name, $this->destinations);
-        }   
+        }
         $agency_trip_durations_cache_name = "agency_trip_durations_{$agency->id}";
         if (Cache::has($agency_trip_durations_cache_name)) {
             $this->durations = Cache::get($agency_trip_durations_cache_name);
@@ -244,7 +244,7 @@ class Search extends Component
                 ->get()
                 ->pluck('duration_value_day');
             Cache::put($agency_trip_durations_cache_name, $this->durations);
-        }   
+        }
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
@@ -256,7 +256,7 @@ class Search extends Component
                 $builder->where('is_published', true);
             }])->get();
             Cache::put($agency_trip_activities_cache_name, $this->activities);
-        }   
+        }
         $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$agency->id}";
         if (Cache::has($agency_difficulty_levels_cache_name)) {
             $this->difficultyLevels = Cache::get($agency_difficulty_levels_cache_name);
@@ -265,7 +265,7 @@ class Search extends Component
                 $builder->where('is_published', true);
             }])->get();
             Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels);
-        }   
+        }
     }
 
     private function setDefaultTitle(): void
@@ -315,7 +315,11 @@ class Search extends Component
                 $query->whereHas('dates', function ($q) use ($year, $month) {
                     $q->where(function ($query) use ($year, $month) {
                         $query->where(function ($subQuery) use ($year, $month) {
-                            $subQuery->whereYear('starting_at', '<=', $year)->whereYear('repeat_ends_at', '>=', $year)
+                            $subQuery->whereYear('starting_at', '<=', $year)
+                                ->where(function ($innerQuery) use ($year) {
+                                    $innerQuery->whereYear('repeat_ends_at', '>=', $year)
+                                        ->orWhereNull('repeat_ends_at');
+                                })
                                 ->where(function ($innerQuery) use ($month) {
                                     $innerQuery->whereMonth('starting_at', '<=', $month)
                                         ->orWhere(function ($deepInnerQuery) use ($month) {
