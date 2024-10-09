@@ -679,7 +679,7 @@ const selectedEditorTools = getAllTools();
                             :value="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/`"
-                            class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                             readonly
                             type="url"
                         />
