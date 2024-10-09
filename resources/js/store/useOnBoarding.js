@@ -48,7 +48,7 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
     const showNext = computed(() => !isAuthorWebsiteOnboarding.value && wizardIndex.value < totalSteps.value + 1);
 
     function emptyWizardIndex() {
-        wizardIndex.value = 0; 
+        wizardIndex.value = null; 
     }
 
     // Function to initialize onboarding steps

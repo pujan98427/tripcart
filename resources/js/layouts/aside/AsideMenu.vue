@@ -368,10 +368,10 @@ const setOnboardingSteps = () => {
     useOnBoarding.setOnboardingSteps(onboardingSteps);
 };
 const currentOnboardingItem = computed(() => {
-    if (onboardingAside.value==false) {
-        return null; 
-    }
     const onboardingSteps = [];
+    if (onboardingAside.value == false) {
+        return null;
+    }
     allMenuItems.forEach((item) => {
         if (item.onboarding) {
             onboardingSteps.push(item);
