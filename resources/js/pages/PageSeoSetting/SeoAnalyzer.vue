@@ -80,105 +80,121 @@ const seoData = ref({
 const tripDetails = ref({});
 const basicSEO = ref([
     {
-        title: "Add Focus Keyword to the SEO title.",
+        title: "No Focus Keyword found in the SEO Title.",
+        warning:"Don't forget to place the Focus Keyword in the SEO Title.",
         slug: "focus-keyword-to-seo-title",
-        alt: "Hurray! You're using Focus Keyword in the SEO Title.",
+        alt: "You’re using the Focus Keyword in your SEO Title. Excellent!",
         status: "fail",
     },
     {
-        title: "Add Focus Keyword to your SEO Meta Description.",
+        title: "Focus Keyword not found in the SEO Meta Description.",
+        warning:"Don't forget to include the Focus Keyword in the SEO meta description.",
         slug: "focus-keyword-to-seo-meta-description",
-        alt: "Focus Keyword used inside SEO Meta Description.",
+        alt: "You've included the Focus Keyword in the Meta Description. Awesome!",
         status: "fail",
     },
     {
-        title: "Use Focus Keyword in the URL.",
+        title: "Make sure to include the Focus Keyword in the SEO URL.",
+        warning: "Make sure to include the Focus Keyword in the SEO URL.",
         slug: "focus-keyword-in-url",
-        alt: "Focus Keyword used in the URL.",
+        alt: "Focus Keyword is used in the SEO URL. Fantastic!",
         status: "fail",
     },
     {
-        title: "Use Focus Keyword at the beginning of your content.",
+        title: "Focus Keyword should appear at the beginning of your content.",
+        warning: "Focus Keyword should appear at the beginning of your content.",
         slug: "focus-keyword-at-beginning-of-content",
-        alt: "Focus Keyword appears in the first 10% of the content.",
+        alt: "Focus Keyword shows up in the first 10% of the content.",
         status: "fail",
     },
     {
-        title: "Use Focus Keyword in the content.",
+        title: "Focus Keyword isn’t used in the content. Try including it.",
+        warning:"Include the Focus Keyword consistently throughout your content.",
         slug: "focus-keyword-in-content",
-        alt: "Focus Keyword found in the content.",
+        alt: "The Focus Keyword is present throughout the content.",
         status: "fail",
     },
     {
-        title: "Content is {word_count} words long. Consider using at least 600 words.",
+        title: "Make sure your content is at least 600 words long.",
+        warning: "Content is {word_count} words long. Consider using at least 600 words.",
         slug: "content-word-count",
-        alt: "Content is {word_count} words long.",
+        alt: "Congrats, your content is at least 600 words!",
         status: "fail",
     },
 ]);
 
 const additionalSEO = ref([
     {
-        title: "Use Focus Keyword in subheading(s) like H2, H3, H4, etc..",
+        title: "You haven’t used the Focus Keyword in any of the subheadings.",
+        warning:"Make sure your subheadings (H2, H3, H4, etc.) include the Focus Keyword.",
         slug: "focus-keyword-in-subheadings",
-        alt: "Focus Keyword found in the subheading(s).",
+        alt: "The Focus Keyword is present in the subheading/s.",
         status: "fail",
     },
     {
-        title: "Add an image with your Focus Keyword as alt text.",
+        title: "Make sure to include the Focus Keyword in the image alt text.",
+        warning: "Make sure to include the Focus Keyword in the image alt text.",
         slug: "focus-keyword-in-image-alt",
-        alt: "Focus Keyword found in image alt attribute(s).",
+        alt: "Image alt text includes Focus Keyword. Good job!",
         status: "fail",
     },
     {
-        title: "Keyword Density is {focus_keyword_density}. Aim for around 1% Keyword Density.",
+        title: "The Keyword Density is 0. Try to reach around 1%.",
+        warning:"Focus Keyword and its variations appear {combination_appears} times in the post.",
         slug: "keyword-density",
-        alt: "Keyword Density is {focus_keyword_density}, the Focus Keyword and combination appears {combination_appears} times.",
+        alt: "Keyword Density is {focus_keyword_density}. Perfect balance!",
         status: "fail",
     },
     {
-        title: "URL is {slug_character_count} characters long. Consider shortening it.",
+        title: "URL Length: {slug_character_count}. The URL is longer than recommended.",
+        warning:"URL Length: {slug_character_count}. A longer URL is recommended. Consider lengthening it.",
         slug: "url-character-count",
-        alt: "URL is {slug_character_count} characters long.",
+        alt: "URL Length: {slug_character_count}. The URL is {slug_character_count} characters long. Perfect!",
         status: "fail",
     },
     {
-        title: "Link out to external resources.",
+        title: "Remember to add external links in the content.",
+        warning: "Remember to add external links in the content.",
         slug: "link-out-to-external-resources",
-        alt: "Great! You are linking to external resources.",
+        alt: "The content contains at least 1 external link.",
         status: "fail",
     },
     {
-        title: "Add DoFollow links pointing to external resources.",
+        title: "Your content contains at least 1 external link, but it is marked as nofollow. Change it to Dofollow.",
+        warning:"Make sure to include DoFollow links to external resources.",
         slug: "dofollow-links-to-external-resources",
-        alt: "At least one external link with DoFollow found in your content.",
+        alt: "Your content contains at least 1 external link that is DoFollow.",
         status: "fail",
     },
     {
         title: "Add internal links in your content.",
+        warning: "Add internal links in your content.",
         slug: "internal-links-in-content",
         alt: "You are linking to other resources on your website which is great.",
         status: "fail",
     },
     {
         title: "Set a Focus Keyword for this content.",
+        warning:"Your content needs a Focus Keyword. Add one.",
         slug: "set-focus-keyword",
-        alt: "You haven't used this Focus Keyword before.",
+        alt: "You’ve never used this Focus Keyword before. Bravo!",
         status: "fail",
     },
 ]);
 
 const titleReadabilitySEO = ref([
     {
-        title: "Use the Focus Keyword near the beginning of SEO title.",
+        title: "The Focus Keyword does not appear at the beginning of the SEO title.",
+        warning:"Ensure the Focus Keyword is positioned at the beginning of the SEO title.",
         slug: "focus-keyword-near-beginning-of-seo-title",
-        alt: "Focus Keyword used at the beginning of SEO title.",
+        alt: "The Focus Keyword is appropriately placed at the beginning of your SEO title.",
         status: "fail",
     },
     {
-        title: "Your SEO title doesn't contain a number.",
+        title: "Consider including a number in the SEO title.",
+        warning: "Consider including a number in the SEO title.",
         slug: "seo-title-doesnt-contain-number",
-        alt: "You are using a number in your SEO title.",
+        alt: "The SEO title includes a number.",
         status: "fail",
     },
 ]);
@@ -203,8 +219,6 @@ const addKeyword = () => {
         }
     }
     typedKeyword.value = "";
-
-    // mySelect.value?.setSearch("");
 };
 
 onMounted(async () => {
@@ -591,6 +605,14 @@ const checkFocusKeyword = async (): void => {
         // Update the status based on whether the keyword is at the beginning of the content
         basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
             isKeywordAtBeginning ? "correct" : "fail";
+            const isStartWith = focusKeywordsForOperation?.some(
+            (keyword) => pageContentText?.toLowerCase().startsWith(keyword.toLowerCase()), // case-insensitive check
+        );
+        // Set alt text if the focus keyword starts the content
+        if (isStartWith) {
+            basicSEO.value[focusKeywordAtBeginningOfContentIndex].alt =
+                "Focus Keyword is included at the start of your content";
+        }
     }
 
     // Find the index of the focus keyword in content in basicSEO
@@ -618,23 +640,12 @@ const checkFocusKeyword = async (): void => {
     if (contentWordCountIndex !== -1) {
         const wordCount = pageContentText?.split(/\s+/)?.length;
 
-        // Update alt and title with the word count
-        const seoItem = basicSEO.value[contentWordCountIndex];
-
-        // Check if originalAlt and originalTitle are already set, if not, set them
-        if (!seoItem.originalAlt) {
-            seoItem.originalAlt = seoItem.alt;
-        }
-        if (!seoItem.originalTitle) {
-            seoItem.originalTitle = seoItem.title;
-        }
-
         // Replace placeholders with the word count
-        seoItem.alt = seoItem.originalAlt.replace("{word_count}", wordCount);
-        seoItem.title = seoItem.originalTitle.replace("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[contentWordCountIndex].alt.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].title = basicSEO.value[contentWordCountIndex].title.replaceAll("{word_count}", wordCount);
 
         // Update the status based on word count
-        seoItem.status = wordCount >= 600 ? "correct" : "fail";
+        basicSEO.value[contentWordCountIndex].status = wordCount >= 600 ? "correct" : "fail";
     }
 
     // Find the index of the focus keyword in subheadings in additionalSEO
@@ -702,24 +713,28 @@ const checkFocusKeyword = async (): void => {
                 new RegExp(focusKeywordsForOperation.join("|"), "gi"),
             )?.length || 0  // Default to 0 if null
             : 0;
-        console.log(combinationAppears);
         const wordCount = pageContentText?.split(/\s+/)?.length;
         const keywordDensity = focusKeywordsForOperation.length
             ? ((combinationAppears / wordCount) * 100).toFixed(2)
             : "0.00";
-        const seoItem = additionalSEO.value[keywordDensityIndex];
-
+        additionalSEO.value[keywordDensityIndex].alt = additionalSEO.value[keywordDensityIndex].alt.replaceAll(
+            "{focus_keyword_density}",
+            keywordDensity,
+        );
         if (combinationAppears) {
-            if (Number(keywordDensity) > 2.5) {
-                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity} which is high. Focus keyword and combination appears ${combinationAppears} times.`;
-                seoItem.status = "fail";
+            if(Number(keywordDensity) <= 0.5){
+                    additionalSEO.value[keywordDensityIndex].warning = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+                    additionalSEO.value[keywordDensityIndex].status = "warning";
+            }else if(Number(keywordDensity) > 2.5) {
+                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
+                additionalSEO.value[keywordDensityIndex].status = "fail";
             }else{
-                seoItem.title = seoItem.alt = `Keyword Density is ${keywordDensity}. Focus keyword and combination appears ${combinationAppears} times.`;
-                seoItem.status = Number(keywordDensity) <= 0.5 ? "warning" : "correct";
+                additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is ${keywordDensity}. Perfect balance!`;
+                additionalSEO.value[keywordDensityIndex].status = "correct";
             }
         } else {
-            seoItem.title = seoItem.alt = "Keyword Density is 0.00 which is low. Focus keyword and combination appears 0 times.";
-            seoItem.status = "fail";
+            additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+            additionalSEO.value[keywordDensityIndex].status = "fail";
         }
     }
 
@@ -730,28 +745,18 @@ const checkFocusKeyword = async (): void => {
 
     if (urlCharacterCountIndex !== -1) {
         const slugCharacterCount = props.url.length;
-        const seoItem = additionalSEO.value[urlCharacterCountIndex];
-
-        // set original title and alt if not already set
-        if (!seoItem.originalAlt) {
-            seoItem.originalAlt = seoItem.alt;
-        }
-        if (!seoItem.originalTitle) {
-            seoItem.originalTitle = seoItem.title;
-        }
-
         // Replace placeholders in title and alt
-        seoItem.title = seoItem.originalTitle.replace(
+        additionalSEO.value[urlCharacterCountIndex].title = additionalSEO.value[urlCharacterCountIndex].title.replaceAll(
             "{slug_character_count}",
             slugCharacterCount,
         );
-        seoItem.alt = seoItem.originalAlt.replace(
+        additionalSEO.value[urlCharacterCountIndex].alt = additionalSEO.value[urlCharacterCountIndex].alt.replaceAll(
             "{slug_character_count}",
             slugCharacterCount,
         );
 
         // Set status based on character count
-        seoItem.status = slugCharacterCount <= 75 ? "correct" : "fail";
+        additionalSEO.value[urlCharacterCountIndex].status = slugCharacterCount <= 75 ? "correct" : "fail";
     }
 
     // Find the index of the DoFollow links to external resources in additionalSEO
@@ -999,8 +1004,11 @@ watch(
                                         {{
                                             seo.status == "fail"
                                                 ? seo.title
+                                                : seo.status == "warning"
+                                                ? seo.warning
                                                 : seo.alt
                                         }}
+
                                     </span>
                                     <span
                                         class="ml-0.5 inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1052,8 +1060,11 @@ watch(
                                         {{
                                             seo.status == "fail"
                                                 ? seo.title
+                                                : seo.status == "warning"
+                                                ? seo.warning
                                                 : seo.alt
                                         }}
+
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1104,8 +1115,11 @@ watch(
                                         {{
                                             seo.status == "fail"
                                                 ? seo.title
+                                                : seo.status == "warning"
+                                                ? seo.warning
                                                 : seo.alt
                                         }}
+
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1145,7 +1159,7 @@ watch(
     background-color: #F79009;
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
     mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
-   
+
 }
 :is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {
     -webkit-mask-size: contain;
