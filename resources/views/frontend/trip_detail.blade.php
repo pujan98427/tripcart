@@ -248,6 +248,7 @@
                 </div>
             </div>
         </div>
+
         @if ($inquiryFormInfo)
             <div
                 class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
@@ -330,29 +331,79 @@
                 }, 5000);
             </script>
         @endif
+    </div>
 
-        <div
-            class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full"
-        >
-            <div class="max-w-md w-screen pointer-events-auto">
+    <div
+        class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+    >
+        <div class="max-w-md w-screen pointer-events-auto">
+            <div
+                class="bg-[rgb(var(--white-color))] py-8 shadow-xl h-full small-scroll overflow-y-auto"
+            >
                 <div
-                    class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto"
+                    class="flex items-center px-8 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                 >
-                    <div
-                        class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                    <h2 class="text-tc_2xl filter-title">Booking</h2>
+                    <button
+                        class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
                     >
-                        <button
-                            class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]"
-                        >
-                            <x-svgs.CrossSvg />
-                        </button>
-                        <h2 class="font-medium filter-title">Booking</h2>
-                    </div>
-                    <div
-                        class="border-b border-[rgb(var(--base-color-30))] my-6"
-                    ></div>
+                        <x-svgs.CrossSvg />
+                    </button>
+                </div>
+                <div
+                    class="border-b border-[rgb(var(--base-color-30))] my-6"
+                ></div>
 
-                    pujan
+                <div class="px-8">
+                    <label
+                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                    >
+                        Select a Package:
+                    </label>
+                    <select
+                        class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
+                    >
+                        <option>Budget Package</option>
+                        <option>Luxurious Package</option>
+                    </select>
+                </div>
+
+                <div class="mt-6 px-8">
+                    <label
+                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                    >
+                        Choose a Date
+                        <span class="text-alert-red">*</span>
+                    </label>
+                    <x-date-picker />
+                </div>
+
+                <div class="mt-6 px-8">
+                    <label
+                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                    >
+                        Choose a Time
+                        <span class="text-alert-red">*</span>
+                    </label>
+                    <select
+                        class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
+                    >
+                        <option>Budget Package</option>
+                        <option>Luxurious Package</option>
+                    </select>
+                    <input type="date" />
+                </div>
+                <div
+                    class="border-b border-[rgb(var(--base-color-30))] my-6"
+                ></div>
+                <div class="flex px-8 items-center justify-between gap-4">
+                    <strong class="font-semibold">Price(USD)</strong>
+                    <strong class="font-semibold whitespace-nowrap">
+                        $690.00
+                    </strong>
+                </div>
+                <div class="px-8 mt-6">
+                    <x-button class="w-full px-6 py-3">Book Now</x-button>
                 </div>
             </div>
         </div>
