@@ -231,6 +231,12 @@ class Trip extends Model
     {
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
     }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+    
     protected static function booted()
     {
         static::saved(function ($model) {
