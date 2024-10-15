@@ -199,6 +199,7 @@ const titleReadabilitySEO = ref([
     },
 ]);
 
+const reservedFocusKeywords = ref([]);
 const selectedKeywords = ref(props.focusKeywords);
 const typedKeyword = ref("");
 const mySelect = ref(null);
@@ -297,6 +298,7 @@ const fetchSeoSetting = async (): void => {
         } else {
             seoData.value.title = response.data.data.title;
             seoData.value.description = response.data.data.description;
+            reservedFocusKeywords.value = response?.data?.data?.reserved_focus_keywords??[]
         }
         checkTextWidth(seoData.value.title, seoData.value.description);
     } catch (error) {
@@ -815,14 +817,22 @@ const checkFocusKeyword = async (): void => {
     );
 
     if (setFocusKeywordIndex !== -1) {
+
         const isInContent = focusKeywordsForOperation?.some((keyword) =>
             pageContentText?.includes(keyword),
         );
 
-        // Set status based on the presence of focus keywords in content
-        additionalSEO.value[setFocusKeywordIndex].status = isInContent
-            ? "correct"
-            : "fail";
+        const isInReserved = focusKeywordsForOperation?.some((keyword) =>
+            reservedFocusKeywords.value?.includes(keyword),
+        );
+        if(isInReserved){
+            additionalSEO.value[setFocusKeywordIndex].status = 'fail';
+            additionalSEO.value[setFocusKeywordIndex].title = "You’ve already used this Focus Keyword in past content.";
+        }else{
+            additionalSEO.value[setFocusKeywordIndex].status = isInContent
+                ? "correct"
+                : "warning";
+        }
     }
 
     // Find the index of the focus keyword near the beginning of SEO title in titleReadabilitySEO
