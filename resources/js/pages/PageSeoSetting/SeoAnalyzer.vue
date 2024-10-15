@@ -66,6 +66,16 @@ const errors = ref({
 const seoData = ref({
     title: "",
     description: "",
+    width:{
+        titleWidth: 0,
+        maxTitleWidth: 580,
+        descriptionWidth: 0,
+        maxDescriptionWidth: 920
+    },
+    preview:{
+        title: "",
+        description: ""
+    }
 });
 const tripDetails = ref({});
 const basicSEO = ref([
@@ -204,6 +214,7 @@ onMounted(async () => {
     onEvent("seo-synchronizer", (data) => {
         seoData.value.title = data.title;
         seoData.value.description = data.description;
+        checkTextWidth(data.title, data.description);
         checkFocusKeyword();
     });
     onEvent("trip-detail-event-handler", (data) => {
@@ -217,6 +228,47 @@ onUnmounted(() => {
     offEvent("save-focus-keyword");
     offEvent("seo-synchronizer");
 });
+// Function to measure text width with specified font properties
+const getTextWidth = (text, fontStyle) => {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  context.font = fontStyle;
+  return Math.ceil(context.measureText(text).width);
+};
+
+// Function to check text width
+const checkTextWidth = (title, description) => {
+    const titleFontStyle = 'normal 400 20px Arial, sans-serif';
+    const descriptionFontStyle = 'normal 400 14px Arial, sans-serif';
+
+    seoData.value.width.titleWidth = getTextWidth(title, titleFontStyle);
+    seoData.value.width.descriptionWidth = getTextWidth(description, descriptionFontStyle);
+
+    if (seoData.value.width.titleWidth > seoData.value.width.maxTitleWidth) {
+        seoData.value.preview.title = truncateTextToFit(title, seoData.value.width.maxTitleWidth, titleFontStyle);
+    }else{
+        seoData.value.preview.title = title;
+    }
+
+    if (seoData.value.width.descriptionWidth > seoData.value.width.maxDescriptionWidth) {
+        seoData.value.preview.description = truncateTextToFit(description, seoData.value.width.maxDescriptionWidth, descriptionFontStyle);
+    }else{
+        seoData.value.preview.description = description;
+    }
+};
+
+// Function to truncate text to fit within the maximum width
+const truncateTextToFit = (text, maxWidth, fontStyle) => {
+  let truncatedText = text;
+  let width = getTextWidth(truncatedText, fontStyle);
+
+  while (width > maxWidth && truncatedText.length > 0) {
+    truncatedText = truncatedText.slice(0, -1); // Remove last character
+    width = getTextWidth(truncatedText + " ...", fontStyle); // Measure with ellipsis
+  }
+
+  return truncatedText + (width > maxWidth ? "" : " ...");
+};
 
 const fetchSeoSetting = async (): void => {
     try {
@@ -232,6 +284,7 @@ const fetchSeoSetting = async (): void => {
             seoData.value.title = response.data.data.title;
             seoData.value.description = response.data.data.description;
         }
+        checkTextWidth(seoData.value.title, seoData.value.description);
     } catch (error) {
         console.log("Seo Analyzer Error:", error.response.data.message);
     }
@@ -861,17 +914,17 @@ watch(
                         Preview
                     </strong>
                     <a
-                                 
+
                                     href=""
                                     class="text-[13px] mt-3 block text-base-90 hover:text-primary-100"
                                     target="_blank"
                                 >
-                                https://tripcart.com/everest-base-camp
+                                {{url}}
                                 </a>
                                 <h3 class="text-primary-100 text-base mt-1">
-                                    Everest Base camp Trek: See the Majestic
+                                    {{seoData?.preview?.title}}
                                 </h3>
-                                <p class="text-sm text-base-80 mt-1">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means...</p>
+                                <p class="text-sm text-base-80 mt-1">{{seoData?.preview?.description}}</p>
 
                     <Button @click="handleSeoModal" class="mt-4 px-6 py-2 !text-sm">
                         Edit Snippet
