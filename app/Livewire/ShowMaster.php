@@ -6,6 +6,7 @@ use App\Models\Agency;
 use App\Models\GlobalSetting;
 use Livewire\Component;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 
 class ShowMaster extends Component
 {
@@ -99,24 +100,34 @@ class ShowMaster extends Component
         if ($this->bodyFontFamily) {
             $bodyFontComponents = explode(',', $this->bodyFontFamily);
             $bodyFontFamilyOnly = $bodyFontComponents[0];
-            $bodyFontFamilyVariants = "";
-            if(count($bodyFontComponents) > 2){
-                $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
+            if(File::exists(public_path('fonts/' . agency('domain'))) && File::exists(public_path('fonts/' . agency('domain') . '/base.css'))){
+                $this->bodyFontLink = asset('fonts/' . agency('domain') . '/base.css');
+            } else{
+                $bodyFontComponents = explode(',', $this->bodyFontFamily);
+                $bodyFontFamilyOnly = $bodyFontComponents[0];
+                $bodyFontFamilyVariants = "";
+                if(count($bodyFontComponents) > 2){
+                    $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
+                }
+                $this->bodyFontFamily = $bodyFontFamilyOnly;
+                $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
+                $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
             }
-            $this->bodyFontFamily = $bodyFontFamilyOnly;
-            $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
         }
         if($this->headingFontFamily){
-            $headingFontComponents = explode(',', $this->headingFontFamily);
-            $headingFontFamilyOnly = $headingFontComponents[0];
-            $this->headingFontFamily = $headingFontFamilyOnly;
-            $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
-            $headingFontFamilyVariants = "";
-            if(count($headingFontComponents) > 2){
-                $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
+            if(public_path('fonts/' . agency('domain')) && public_path('fonts/' . agency('domain') . '/heading.css')){
+                $this->headingFontLink = asset('fonts/' . agency('domain') . '/heading.css');
+            } else{
+                $headingFontComponents = explode(',', $this->headingFontFamily);
+                $headingFontFamilyOnly = $headingFontComponents[0];
+                $this->headingFontFamily = $headingFontFamilyOnly;
+                $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
+                $headingFontFamilyVariants = "";
+                if(count($headingFontComponents) > 2){
+                    $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
+                }
+                $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
             }
-            $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
         }
     }
     public function render()

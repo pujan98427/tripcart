@@ -6,8 +6,6 @@
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         @yield("meta")
         <title>@yield("title")</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         @if($customHeaders && $customHeaders->custom_scripts_header)
             {!! json_decode($customHeaders->custom_scripts_header) !!}
         @endif
