@@ -229,9 +229,9 @@ onUnmounted(() => {
     offEvent("seo-synchronizer");
 });
 // Function to measure text width with specified font properties
-const getTextWidth = (text, fontStyle) => {
-  const canvas = document.createElement('canvas');
+const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
+const getTextWidth = (text, fontStyle) => {
   context.font = fontStyle;
   return Math.ceil(context.measureText(text).width);
 };
@@ -1142,9 +1142,10 @@ watch(
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cmask id='mask0_6529_357' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6529_357)'%3E%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='mask0_6672_449' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6672_449)'%3E%3Cpath d='M6.99999 14.1667L9.99999 11.1667L13 14.1667L14.1667 13.0001L11.1667 10.0001L14.1667 7.00008L13 5.83341L9.99999 8.83342L6.99999 5.83341L5.83332 7.00008L8.83332 10.0001L5.83332 13.0001L6.99999 14.1667ZM9.99999 18.3334C8.84721 18.3334 7.76388 18.1147 6.74999 17.6772C5.7361 17.2397 4.85416 16.6459 4.10416 15.8959C3.35416 15.1459 2.76041 14.264 2.32291 13.2501C1.88541 12.2362 1.66666 11.1529 1.66666 10.0001C1.66666 8.8473 1.88541 7.76397 2.32291 6.75008C2.76041 5.73619 3.35416 4.85425 4.10416 4.10425C4.85416 3.35425 5.7361 2.7605 6.74999 2.323C7.76388 1.8855 8.84721 1.66675 9.99999 1.66675C11.1528 1.66675 12.2361 1.8855 13.25 2.323C14.2639 2.7605 15.1458 3.35425 15.8958 4.10425C16.6458 4.85425 17.2396 5.73619 17.6771 6.75008C18.1146 7.76397 18.3333 8.8473 18.3333 10.0001C18.3333 11.1529 18.1146 12.2362 17.6771 13.2501C17.2396 14.264 16.6458 15.1459 15.8958 15.8959C15.1458 16.6459 14.2639 17.2397 13.25 17.6772C12.2361 18.1147 11.1528 18.3334 9.99999 18.3334Z' fill='%23F04438'/%3E%3C/g%3E%3C/svg%3E%3C/g%3E%3C/svg%3E");
 }
 :is(ol, ul) li.test-warning::before {
-    background-color: #f0ad4e;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 8V12' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16H12.01' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 22H22L12 2L2 22Z' stroke='%23F0AD4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-color: #F79009;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+    mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+   
 }
 :is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {
     -webkit-mask-size: contain;
