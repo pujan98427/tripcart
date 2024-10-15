@@ -330,6 +330,32 @@
                 }, 5000);
             </script>
         @endif
+
+        <div
+            class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full"
+        >
+            <div class="max-w-md w-screen pointer-events-auto">
+                <div
+                    class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto"
+                >
+                    <div
+                        class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                    >
+                        <button
+                            class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]"
+                        >
+                            <x-svgs.CrossSvg />
+                        </button>
+                        <h2 class="font-medium filter-title">Booking</h2>
+                    </div>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-6"
+                    ></div>
+
+                    pujan
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
