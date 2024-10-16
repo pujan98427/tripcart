@@ -25,7 +25,7 @@ class FontService
         // Define the path to store the CSS file
         $cssFilePath = $this->fontsDir . '/' . userAgency('domain');
         if(!File::exists($cssFilePath)){
-            File::makeDirectory($cssFilePath, 0777, true, true);
+            File::makeDirectory($cssFilePath, 777, true, true);
         }
         $cssFilePath = $cssFilePath . '/' . $type . '.css';
         if(File::exists($cssFilePath)){
@@ -90,7 +90,7 @@ class FontService
         $filename = basename($woff2Url);
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename; //update here TODO
         if (!File::exists(dirname($filePath))) {
-            File::makeDirectory(dirname($filePath), 0777, true, true);
+            File::makeDirectory(dirname($filePath), 777, true, true);
         }
 
         try {
