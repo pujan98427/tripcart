@@ -108,7 +108,7 @@ class FontService
     {
         foreach ($woff2Urls as $woff2Url) {
             $filename = basename($woff2Url);
-            $localUrl = env('APP_URL') . '/' . $this->fontsDir . '/' . $fontName . '/' . $filename; // storing the css files in the agency named directory
+            $localUrl = '/' . $this->fontsDir . '/' . $fontName . '/' . $filename;
             $cssContent = str_replace($woff2Url, $localUrl, $cssContent);
         }
         return $cssContent;

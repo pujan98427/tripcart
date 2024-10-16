@@ -100,11 +100,10 @@ class ShowMaster extends Component
         if ($this->bodyFontFamily) {
             $bodyFontComponents = explode(',', $this->bodyFontFamily);
             $bodyFontFamilyOnly = $bodyFontComponents[0];
+            $this->bodyFontFamily = $bodyFontFamilyOnly;
             if(File::exists(public_path('fonts/' . agency('domain'))) && File::exists(public_path('fonts/' . agency('domain') . '/base.css'))){
                 $this->bodyFontLink = asset('fonts/' . agency('domain') . '/base.css');
             } else{
-                $bodyFontComponents = explode(',', $this->bodyFontFamily);
-                $bodyFontFamilyOnly = $bodyFontComponents[0];
                 $bodyFontFamilyVariants = "";
                 if(count($bodyFontComponents) > 2){
                     $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
@@ -115,12 +114,12 @@ class ShowMaster extends Component
             }
         }
         if($this->headingFontFamily){
+            $headingFontComponents = explode(',', $this->headingFontFamily);
+            $headingFontFamilyOnly = $headingFontComponents[0];
+            $this->headingFontFamily = $headingFontFamilyOnly;
             if(public_path('fonts/' . agency('domain')) && public_path('fonts/' . agency('domain') . '/heading.css')){
                 $this->headingFontLink = asset('fonts/' . agency('domain') . '/heading.css');
             } else{
-                $headingFontComponents = explode(',', $this->headingFontFamily);
-                $headingFontFamilyOnly = $headingFontComponents[0];
-                $this->headingFontFamily = $headingFontFamilyOnly;
                 $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
                 $headingFontFamilyVariants = "";
                 if(count($headingFontComponents) > 2){
