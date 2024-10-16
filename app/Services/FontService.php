@@ -21,11 +21,11 @@ class FontService
 
     public function downloadFonts($url, $fontName, $type = 'base')
     {
-        // Step 1: Get the font URL from the request (e.g., Google Fonts API URL)
+        // Step 1: Get the font URL from the request
         $fontUrl = $url;
 
         // Define the path to store the CSS file
-        $domain = userAgency('domain'); // Fallback if domain is not found
+        $domain = userAgency('domain');
         $cssFilePath = $this->fontsDir . '/' . $domain;
         
         // Ensure the directory exists
