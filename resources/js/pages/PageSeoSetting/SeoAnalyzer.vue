@@ -504,11 +504,21 @@ const pageContent = computed(() => {
 const basicSeoErrorCount = computed(() => {
     return basicSEO.value.filter((el) => el.status === "fail").length;
 });
+const basicSeoWarningCount = computed(() => {
+    return basicSEO.value.filter((el) => el.status === "warning").length;
+});
 const additionalSeoErrorCount = computed(() => {
     return additionalSEO.value.filter((el) => el.status === "fail").length;
 });
+const additionalSeoWarningCount = computed(() => {
+    return additionalSEO.value.filter((el) => el.status === "warning").length;
+});
 const titleReadabilitySeoErrorCount = computed(() => {
     return titleReadabilitySEO.value.filter((el) => el.status === "fail")
+        .length;
+});
+const titleReadabilitySeoWarningCount = computed(() => {
+    return titleReadabilitySEO.value.filter((el) => el.status === "warning")
         .length;
 });
 
@@ -529,7 +539,7 @@ const checkFocusKeyword = async (): void => {
     const seoDescription = seoData.value?.description?.trim()?.toLowerCase();
     // Check if selectedKeywords is empty
     if (!selectedKeywords.value || selectedKeywords.value.length === 0) {
-        setSEOStatus("fail");
+        setSEOStatus("warning");
     }
     // Process focus keywords
     const focusKeywordsForOperation = selectedKeywords.value.map((keyword) =>
@@ -541,98 +551,234 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-to-seo-title",
     );
 
-    if (focusKeywordToSeoTitleIndex !== -1) {
-        const isKeywordInTitle = focusKeywordsForOperation?.some((keyword) =>
-            seoTitle.includes(keyword),
-        );
-        // Update the status based on whether the keyword is in the title
-        basicSEO.value[focusKeywordToSeoTitleIndex].status = isKeywordInTitle
-            ? "correct"
-            : "fail";
-    }
+    if (focusKeywordsForOperation.length){
+        if (focusKeywordToSeoTitleIndex !== -1) {
+            const isKeywordInTitle = focusKeywordsForOperation?.some((keyword) =>
+                seoTitle.includes(keyword),
+            );
+            // Update the status based on whether the keyword is in the title
+            basicSEO.value[focusKeywordToSeoTitleIndex].status = isKeywordInTitle
+                ? "correct"
+                : "fail";
+        }
 
-    // Find the index of the focus keyword to SEO title in basicSEO
-    const focusKeywordToSeoMetaDescriptionIndex = basicSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-to-seo-meta-description",
-    );
-
-    if (focusKeywordToSeoMetaDescriptionIndex !== -1) {
-        const isKeywordInDescription = focusKeywordsForOperation?.some(
-            (keyword) => seoDescription.includes(keyword),
-        );
-        // Update the status based on whether the keyword is in the meta description
-        basicSEO.value[focusKeywordToSeoMetaDescriptionIndex].status =
-            isKeywordInDescription ? "correct" : "fail";
-    }
-
-    // Find the index of the focus keyword in URL in basicSEO
-    const focusKeywordInUrlIndex = basicSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-in-url",
-    );
-
-    if (focusKeywordInUrlIndex !== -1) {
-        const isKeywordInUrl = focusKeywordsForOperation?.some((keyword) => {
-            const partialSlug = keyword
-                .trim()
-                .toLowerCase()
-                .replace(/\s+/g, "-")
-                .replace(/[^a-z0-9-]/g, "")
-                .replace(/-{2,}/g, "-");
-            return props.url.includes(partialSlug);
-        });
-
-        // Update the status based on whether the keyword is in the URL
-        basicSEO.value[focusKeywordInUrlIndex].status = isKeywordInUrl
-            ? "correct"
-            : "fail";
-    }
-
-    // Find the index of the focus keyword at the beginning of content in basicSEO
-    const focusKeywordAtBeginningOfContentIndex = basicSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-at-beginning-of-content",
-    );
-
-    if (focusKeywordAtBeginningOfContentIndex !== -1) {
-        const tenPercentLength = Math.floor(pageContentText?.length * 0.1); // 10% of the content length
-        const firstTenPercentContent = pageContentText?.slice(
-            0,
-            tenPercentLength,
-        ); // Extract the first 10% of the content
-
-        // Check if any focus keywords are present in the first 10% of the content
-        const isKeywordAtBeginning = focusKeywordsForOperation?.some(
-            (keyword) => firstTenPercentContent?.includes(keyword),
+        // Find the index of the focus keyword to SEO title in basicSEO
+        const focusKeywordToSeoMetaDescriptionIndex = basicSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-to-seo-meta-description",
         );
 
-        // Update the status based on whether the keyword is at the beginning of the content
-        basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
-            isKeywordAtBeginning ? "correct" : "fail";
+        if (focusKeywordToSeoMetaDescriptionIndex !== -1) {
+            const isKeywordInDescription = focusKeywordsForOperation?.some(
+                (keyword) => seoDescription.includes(keyword),
+            );
+            // Update the status based on whether the keyword is in the meta description
+            basicSEO.value[focusKeywordToSeoMetaDescriptionIndex].status =
+                isKeywordInDescription ? "correct" : "fail";
+        }
+
+        // Find the index of the focus keyword in URL in basicSEO
+        const focusKeywordInUrlIndex = basicSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-in-url",
+        );
+
+        if (focusKeywordInUrlIndex !== -1) {
+            const isKeywordInUrl = focusKeywordsForOperation?.some((keyword) => {
+                const partialSlug = keyword
+                    .trim()
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/[^a-z0-9-]/g, "")
+                    .replace(/-{2,}/g, "-");
+                return props.url.includes(partialSlug);
+            });
+
+            // Update the status based on whether the keyword is in the URL
+            basicSEO.value[focusKeywordInUrlIndex].status = isKeywordInUrl
+                ? "correct"
+                : "fail";
+        }
+
+        // Find the index of the focus keyword at the beginning of content in basicSEO
+        const focusKeywordAtBeginningOfContentIndex = basicSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-at-beginning-of-content",
+        );
+
+        if (focusKeywordAtBeginningOfContentIndex !== -1) {
+            const tenPercentLength = Math.floor(pageContentText?.length * 0.1); // 10% of the content length
+            const firstTenPercentContent = pageContentText?.slice(
+                0,
+                tenPercentLength,
+            ); // Extract the first 10% of the content
+
+            // Check if any focus keywords are present in the first 10% of the content
+            const isKeywordAtBeginning = focusKeywordsForOperation?.some(
+                (keyword) => firstTenPercentContent?.includes(keyword),
+            );
+
+            // Update the status based on whether the keyword is at the beginning of the content
+            basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
+                isKeywordAtBeginning ? "correct" : "fail";
             const isStartWith = focusKeywordsForOperation?.some(
-            (keyword) => pageContentText?.toLowerCase().startsWith(keyword.toLowerCase()), // case-insensitive check
+                (keyword) => pageContentText?.toLowerCase().startsWith(keyword.toLowerCase()), // case-insensitive check
+            );
+            // Set alt text if the focus keyword starts the content
+            if (isStartWith) {
+                basicSEO.value[focusKeywordAtBeginningOfContentIndex].alt =
+                    "Focus Keyword is included at the start of your content";
+            }
+        }
+
+        // Find the index of the focus keyword in content in basicSEO
+        const focusKeywordInContentIndex = basicSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-in-content",
         );
-        // Set alt text if the focus keyword starts the content
-        if (isStartWith) {
-            basicSEO.value[focusKeywordAtBeginningOfContentIndex].alt =
-                "Focus Keyword is included at the start of your content";
+
+        if (focusKeywordInContentIndex !== -1) {
+            // Check if any focus keywords are present in the page content
+            const isKeywordInContent = focusKeywordsForOperation?.some((keyword) =>
+                pageContentText?.includes(keyword),
+            );
+
+            // Update the status based on whether the keyword is in the content
+            basicSEO.value[focusKeywordInContentIndex].status = isKeywordInContent
+                ? "correct"
+                : "fail";
+        }
+
+        // Find the index of the focus keyword in subheadings in additionalSEO
+        const focusKeywordInSubheadingsIndex = additionalSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-in-subheadings",
+        );
+
+        if (focusKeywordInSubheadingsIndex !== -1) {
+            const headerContext = pageContent.value?.blocks
+                ?.filter(
+                    (el) =>
+                        el.type === "header" &&
+                        el.data.level >= 2 &&
+                        el.data.level <= 4,
+                )
+                ?.map((el) => el.data.text)
+                ?.join(" ")
+                ?.toLowerCase();
+
+            // Check if any focus keyword is in the header content
+            const isInHeaderContent = focusKeywordsForOperation?.some((keyword) =>
+                headerContext?.includes(keyword),
+            );
+
+            // Update the status based on the presence of focus keywords in headers
+            additionalSEO.value[focusKeywordInSubheadingsIndex].status =
+                isInHeaderContent ? "correct" : "fail";
+        }
+
+        // Find the index of the focus keyword in image alt in additionalSEO
+        const focusKeywordInImageAltIndex = additionalSEO.value.findIndex(
+            (el) => el.slug === "focus-keyword-in-image-alt",
+        );
+
+        if (focusKeywordInImageAltIndex !== -1) {
+            const images = pageContent.value?.blocks?.filter(
+                (el) => el.type === "image",
+            );
+            if (images) {
+                // Extract alt texts from images, normalize them, and join into a single string
+                const altTexts = images
+                    .map((el) => el.data.alt?.replaceAll("-", " ").toLowerCase())
+                    .join(" ");
+
+                // Check if any focus keyword is in the image alt texts
+                const isInAltText = focusKeywordsForOperation?.some((keyword) =>
+                    altTexts.includes(keyword),
+                );
+
+                // Update the status based on the presence of focus keywords in image alt texts
+                additionalSEO.value[focusKeywordInImageAltIndex].status =
+                    isInAltText ? "correct" : "fail";
+            }
+        }
+
+        // Find the index of the keyword density in additionalSEO
+        const keywordDensityIndex = additionalSEO.value.findIndex(
+            (el) => el.slug === "keyword-density",
+        );
+
+        if (keywordDensityIndex !== -1) {
+            // Appearance of the focus keyword
+            const combinationAppears = focusKeywordsForOperation.length ?
+                pageContentText?.match(
+                    new RegExp(focusKeywordsForOperation.join("|"), "gi"),
+                )?.length || 0  // Default to 0 if null
+                : 0;
+            const wordCount = pageContentText?.split(/\s+/)?.length;
+            const keywordDensity = focusKeywordsForOperation.length
+                ? ((combinationAppears / wordCount) * 100).toFixed(2)
+                : "0.00";
+            additionalSEO.value[keywordDensityIndex].alt = additionalSEO.value[keywordDensityIndex].alt.replaceAll(
+                "{focus_keyword_density}",
+                keywordDensity,
+            );
+            if (combinationAppears) {
+                if(Number(keywordDensity) <= 0.5){
+                    additionalSEO.value[keywordDensityIndex].warning = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+                    additionalSEO.value[keywordDensityIndex].status = "warning";
+                }else if(Number(keywordDensity) > 2.5) {
+                    additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
+                    additionalSEO.value[keywordDensityIndex].status = "fail";
+                }else{
+                    additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is ${keywordDensity}. Perfect balance!`;
+                    additionalSEO.value[keywordDensityIndex].status = "correct";
+                }
+            } else {
+                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+                additionalSEO.value[keywordDensityIndex].status = "fail";
+            }
+        }
+
+        // Find the index of the set focus keyword in additionalSEO
+        const setFocusKeywordIndex = additionalSEO.value.findIndex(
+            (el) => el.slug === "set-focus-keyword",
+        );
+
+        if (setFocusKeywordIndex !== -1) {
+
+            const isInContent = focusKeywordsForOperation?.some((keyword) =>
+                pageContentText?.includes(keyword),
+            );
+
+            const isInReserved = focusKeywordsForOperation?.some((keyword) =>
+                reservedFocusKeywords.value?.includes(keyword),
+            );
+            if(isInReserved){
+                additionalSEO.value[setFocusKeywordIndex].status = 'fail';
+                additionalSEO.value[setFocusKeywordIndex].title = "You’ve already used this Focus Keyword in past content.";
+            }else{
+                additionalSEO.value[setFocusKeywordIndex].status = isInContent
+                    ? "correct"
+                    : "warning";
+            }
+        }
+
+        // Find the index of the focus keyword near the beginning of SEO title in titleReadabilitySEO
+        const focusKeywordNearBeginningOfSeoTitleIndex =
+            titleReadabilitySEO.value.findIndex(
+                (el) => el.slug === "focus-keyword-near-beginning-of-seo-title",
+            );
+
+        if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
+            const tenPercentLength = Math.floor(seoTitle.length * 0.9);
+            const firstHalfTitle = seoTitle.slice(0, tenPercentLength);
+            const isKeywordNearBeginning = focusKeywordsForOperation?.some(
+                (keyword) => firstHalfTitle.includes(keyword),
+            );
+
+            // Set status based on the presence of focus keywords in the first half of the title
+            titleReadabilitySEO.value[
+                focusKeywordNearBeginningOfSeoTitleIndex
+                ].status = isKeywordNearBeginning ? "correct" : "fail";
         }
     }
 
-    // Find the index of the focus keyword in content in basicSEO
-    const focusKeywordInContentIndex = basicSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-in-content",
-    );
-
-    if (focusKeywordInContentIndex !== -1) {
-        // Check if any focus keywords are present in the page content
-        const isKeywordInContent = focusKeywordsForOperation?.some((keyword) =>
-            pageContentText?.includes(keyword),
-        );
-
-        // Update the status based on whether the keyword is in the content
-        basicSEO.value[focusKeywordInContentIndex].status = isKeywordInContent
-            ? "correct"
-            : "fail";
-    }
 
     // Find the index of the content word count in basicSEO
     const contentWordCountIndex = basicSEO.value.findIndex(
@@ -648,96 +794,6 @@ const checkFocusKeyword = async (): void => {
 
         // Update the status based on word count
         basicSEO.value[contentWordCountIndex].status = wordCount >= 600 ? "correct" : "fail";
-    }
-
-    // Find the index of the focus keyword in subheadings in additionalSEO
-    const focusKeywordInSubheadingsIndex = additionalSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-in-subheadings",
-    );
-
-    if (focusKeywordInSubheadingsIndex !== -1) {
-        const headerContext = pageContent.value?.blocks
-            ?.filter(
-                (el) =>
-                    el.type === "header" &&
-                    el.data.level >= 2 &&
-                    el.data.level <= 4,
-            )
-            ?.map((el) => el.data.text)
-            ?.join(" ")
-            ?.toLowerCase();
-
-        // Check if any focus keyword is in the header content
-        const isInHeaderContent = focusKeywordsForOperation?.some((keyword) =>
-            headerContext?.includes(keyword),
-        );
-
-        // Update the status based on the presence of focus keywords in headers
-        additionalSEO.value[focusKeywordInSubheadingsIndex].status =
-            isInHeaderContent ? "correct" : "fail";
-    }
-
-    // Find the index of the focus keyword in image alt in additionalSEO
-    const focusKeywordInImageAltIndex = additionalSEO.value.findIndex(
-        (el) => el.slug === "focus-keyword-in-image-alt",
-    );
-
-    if (focusKeywordInImageAltIndex !== -1) {
-        const images = pageContent.value?.blocks?.filter(
-            (el) => el.type === "image",
-        );
-        if (images) {
-            // Extract alt texts from images, normalize them, and join into a single string
-            const altTexts = images
-                .map((el) => el.data.alt?.replaceAll("-", " ").toLowerCase())
-                .join(" ");
-
-            // Check if any focus keyword is in the image alt texts
-            const isInAltText = focusKeywordsForOperation?.some((keyword) =>
-                altTexts.includes(keyword),
-            );
-
-            // Update the status based on the presence of focus keywords in image alt texts
-            additionalSEO.value[focusKeywordInImageAltIndex].status =
-                isInAltText ? "correct" : "fail";
-        }
-    }
-
-    // Find the index of the keyword density in additionalSEO
-    const keywordDensityIndex = additionalSEO.value.findIndex(
-        (el) => el.slug === "keyword-density",
-    );
-
-    if (keywordDensityIndex !== -1) {
-        // Appearance of the focus keyword
-        const combinationAppears = focusKeywordsForOperation.length ?
-            pageContentText?.match(
-                new RegExp(focusKeywordsForOperation.join("|"), "gi"),
-            )?.length || 0  // Default to 0 if null
-            : 0;
-        const wordCount = pageContentText?.split(/\s+/)?.length;
-        const keywordDensity = focusKeywordsForOperation.length
-            ? ((combinationAppears / wordCount) * 100).toFixed(2)
-            : "0.00";
-        additionalSEO.value[keywordDensityIndex].alt = additionalSEO.value[keywordDensityIndex].alt.replaceAll(
-            "{focus_keyword_density}",
-            keywordDensity,
-        );
-        if (combinationAppears) {
-            if(Number(keywordDensity) <= 0.5){
-                    additionalSEO.value[keywordDensityIndex].warning = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
-                    additionalSEO.value[keywordDensityIndex].status = "warning";
-            }else if(Number(keywordDensity) > 2.5) {
-                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
-                additionalSEO.value[keywordDensityIndex].status = "fail";
-            }else{
-                additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is ${keywordDensity}. Perfect balance!`;
-                additionalSEO.value[keywordDensityIndex].status = "correct";
-            }
-        } else {
-            additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
-            additionalSEO.value[keywordDensityIndex].status = "fail";
-        }
     }
 
     // Find the index of the URL character count in additionalSEO
@@ -809,49 +865,6 @@ const checkFocusKeyword = async (): void => {
         additionalSEO.value[internalLinksInContentIndex].status = isInternalLink
             ? "correct"
             : "fail";
-    }
-
-    // Find the index of the set focus keyword in additionalSEO
-    const setFocusKeywordIndex = additionalSEO.value.findIndex(
-        (el) => el.slug === "set-focus-keyword",
-    );
-
-    if (setFocusKeywordIndex !== -1) {
-
-        const isInContent = focusKeywordsForOperation?.some((keyword) =>
-            pageContentText?.includes(keyword),
-        );
-
-        const isInReserved = focusKeywordsForOperation?.some((keyword) =>
-            reservedFocusKeywords.value?.includes(keyword),
-        );
-        if(isInReserved){
-            additionalSEO.value[setFocusKeywordIndex].status = 'fail';
-            additionalSEO.value[setFocusKeywordIndex].title = "You’ve already used this Focus Keyword in past content.";
-        }else{
-            additionalSEO.value[setFocusKeywordIndex].status = isInContent
-                ? "correct"
-                : "warning";
-        }
-    }
-
-    // Find the index of the focus keyword near the beginning of SEO title in titleReadabilitySEO
-    const focusKeywordNearBeginningOfSeoTitleIndex =
-        titleReadabilitySEO.value.findIndex(
-            (el) => el.slug === "focus-keyword-near-beginning-of-seo-title",
-        );
-
-    if (focusKeywordNearBeginningOfSeoTitleIndex !== -1) {
-        const tenPercentLength = Math.floor(seoTitle.length * 0.9);
-        const firstHalfTitle = seoTitle.slice(0, tenPercentLength);
-        const isKeywordNearBeginning = focusKeywordsForOperation?.some(
-            (keyword) => firstHalfTitle.includes(keyword),
-        );
-
-        // Set status based on the presence of focus keywords in the first half of the title
-        titleReadabilitySEO.value[
-            focusKeywordNearBeginningOfSeoTitleIndex
-        ].status = isKeywordNearBeginning ? "correct" : "fail";
     }
 
     // Find the index of the SEO title that doesn't contain a number in titleReadabilitySEO
@@ -984,13 +997,13 @@ watch(
                                 Basic SEO
 
                                 <span
-                                    v-if="!basicSeoErrorCount"
+                                    v-if="!basicSeoErrorCount && !basicSeoWarningCount"
                                     class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
                                 </span>
                                 <span
-                                    v-else
+                                    v-if="basicSeoErrorCount"
                                     class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ basicSeoErrorCount }}
@@ -1038,13 +1051,13 @@ watch(
                                 Additional
 
                                 <span
-                                    v-if="!additionalSeoErrorCount"
+                                    v-if="!additionalSeoErrorCount && !additionalSeoWarningCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
                                 </span>
                                 <span
-                                    v-else
+                                    v-if="additionalSeoErrorCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ additionalSeoErrorCount }}
@@ -1093,13 +1106,13 @@ watch(
                             <strong class="font-medium text-sm">
                                 Title Readability
                                 <span
-                                    v-if="!titleReadabilitySeoErrorCount"
+                                    v-if="!titleReadabilitySeoErrorCount && !titleReadabilitySeoWarningCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                 >
                                     All Good
                                 </span>
                                 <span
-                                    v-else
+                                    v-if="titleReadabilitySeoErrorCount"
                                     class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
                                 >
                                     {{ titleReadabilitySeoErrorCount }}
@@ -1165,12 +1178,13 @@ watch(
     background-color: #e84b4b;
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cmask id='mask0_6529_357' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6529_357)'%3E%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='mask0_6672_449' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_6672_449)'%3E%3Cpath d='M6.99999 14.1667L9.99999 11.1667L13 14.1667L14.1667 13.0001L11.1667 10.0001L14.1667 7.00008L13 5.83341L9.99999 8.83342L6.99999 5.83341L5.83332 7.00008L8.83332 10.0001L5.83332 13.0001L6.99999 14.1667ZM9.99999 18.3334C8.84721 18.3334 7.76388 18.1147 6.74999 17.6772C5.7361 17.2397 4.85416 16.6459 4.10416 15.8959C3.35416 15.1459 2.76041 14.264 2.32291 13.2501C1.88541 12.2362 1.66666 11.1529 1.66666 10.0001C1.66666 8.8473 1.88541 7.76397 2.32291 6.75008C2.76041 5.73619 3.35416 4.85425 4.10416 4.10425C4.85416 3.35425 5.7361 2.7605 6.74999 2.323C7.76388 1.8855 8.84721 1.66675 9.99999 1.66675C11.1528 1.66675 12.2361 1.8855 13.25 2.323C14.2639 2.7605 15.1458 3.35425 15.8958 4.10425C16.6458 4.85425 17.2396 5.73619 17.6771 6.75008C18.1146 7.76397 18.3333 8.8473 18.3333 10.0001C18.3333 11.1529 18.1146 12.2362 17.6771 13.2501C17.2396 14.264 16.6458 15.1459 15.8958 15.8959C15.1458 16.6459 14.2639 17.2397 13.25 17.6772C12.2361 18.1147 11.1528 18.3334 9.99999 18.3334Z' fill='%23F04438'/%3E%3C/g%3E%3C/svg%3E%3C/g%3E%3C/svg%3E");
 }
-:is(ol, ul) li.test-warning::before {
-    background-color: #F79009;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
-    mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M6.24999 10.0001L8.74999 12.5001L13.75 7.50008M18.3333 10.0001C18.3333 14.6025 14.6024 18.3334 9.99999 18.3334C5.39762 18.3334 1.66666 14.6025 1.66666 10.0001C1.66666 5.39771 5.39762 1.66675 9.99999 1.66675C14.6024 1.66675 18.3333 5.39771 18.3333 10.0001Z' stroke='%23F79009' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_6529_382'%3E%3Crect width='20' height='20' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
 
+:is(ol, ul) li.test-warning::before {
+   background-color: #F79009;
+   -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
+   mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
 }
+
 :is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {
     -webkit-mask-size: contain;
     mask-size: contain;
