@@ -30,7 +30,7 @@ class FontService
         
         // Ensure the directory exists
         if (!File::exists($cssFilePath)) {
-            File::makeDirectory($cssFilePath, 0755, true);  // Use 0755 for more appropriate permissions
+            File::makeDirectory($cssFilePath, 777, true);
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '.css';
@@ -61,7 +61,7 @@ class FontService
 
         // Step 6: Save the updated CSS content to the local file
         if (!File::exists(dirname($cssFilePath))) {
-            File::makeDirectory(dirname($cssFilePath), 0755, true);
+            File::makeDirectory(dirname($cssFilePath), 777, true);
         }
         File::put($cssFilePath, $updatedCss);
 
@@ -106,7 +106,7 @@ class FontService
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename;
 
         if (!File::exists(dirname($filePath))) {
-            File::makeDirectory(dirname($filePath), 0755, true);
+            File::makeDirectory(dirname($filePath), 777, true);
         }
 
         try {
