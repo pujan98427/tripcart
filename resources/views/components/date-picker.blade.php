@@ -1,5 +1,5 @@
 <div x-data="app()" x-init="[initDate(), getNoOfDays()]" x-cloak>
-    <div class="relative">
+    <div class="relative z-[1]">
         <input
             type="hidden"
             name="date"
@@ -11,14 +11,14 @@
             x-on:click="showDatepicker = !showDatepicker"
             x-model="datepickerValue"
             x-on:keydown.escape="showDatepicker = false"
-            class="w-full pr-4 pl-10 py-3 leading-none rounded-md text-tc_xs border border-[rgb(var(--base-color-30))] focus:outline-none text-gray-600 font-medium focus:ring focus:ring-[rgb(var(--primary-color-100))]"
+            class="w-full pr-4 pl-10 py-4 leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border border-[rgb(var(--base-color-30))] focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
             placeholder="Select date"
             readonly
         />
 
-        <div class="absolute top-0 left-0 px-3 py-2">
+        <div class="absolute top-1 left-0 px-3 py-2 z-50">
             <svg
-                class="h-6 w-6 text-gray-400"
+                class="h-6 w-6 text-[rgb(var(--base-color-100))]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -127,14 +127,16 @@
                 >
                     <div
                         @click="getDateValue(date)"
-                        x-text="date"
-                        class="cursor-pointer w-10 h-10 flex items-center justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                        class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
-                        'bg-[rgb(var(--primary-color-100))]': isToday(date) == true,
+                        'bg-[rgb(var(--primary-color-100))] text-white': isToday(date) == true,
                         'text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false,
                         'bg-[rgb(var(--primary-color-100))] text-white ': isSelectedDate(date) == true
                       }"
-                    ></div>
+                    >
+                        <p x-text="date"></p>
+                        <div class="text-[12px]">$100</div>
+                    </div>
                 </template>
             </div>
         </div>

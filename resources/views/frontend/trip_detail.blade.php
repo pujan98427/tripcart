@@ -361,7 +361,7 @@
                         Select a Package:
                     </label>
                     <select
-                        class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
+                        class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
                     >
                         <option>Budget Package</option>
                         <option>Luxurious Package</option>
@@ -385,13 +385,35 @@
                         Choose a Time
                         <span class="text-alert-red">*</span>
                     </label>
-                    <select
-                        class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
+
+                    <div
+                        class="relative pl-9 pr-3 search-item text-tc_sm flex-1 border border-base-30 py-3 rounded-md"
                     >
-                        <option>Budget Package</option>
-                        <option>Luxurious Package</option>
-                    </select>
-                    <input type="date" />
+                        <span
+                            class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
+                        >
+                            <x-svgs.ClockSvg />
+                        </span>
+
+                        <?php $destinations = [
+                            "09:30 AM" => "09:30-AM",
+                            "10:30 AM" => "10:30-AM",
+                            "11:30 AM" => "11:30-AM",
+                            "12:30 AM" => "12:30-AM",
+                            "13:30 AM" => "13:30-AM",
+                            "14:30 AM" => "14:30-AM",
+                            "15:30 AM" => "15:30-AM",
+                            "16:30 AM" => "16:30-AM",
+                            "17:30 AM" => "17:30-AM",
+                            "18:30 AM" => "18:30-AM",
+                        ]; ?>
+
+                        <x-select
+                            class="text-[rgb(var(--base-color-100))] text-tc_sm"
+                            type="Destinations"
+                            :options="$destinations"
+                        />
+                    </div>
                 </div>
                 <div
                     class="border-b border-[rgb(var(--base-color-30))] my-6"
