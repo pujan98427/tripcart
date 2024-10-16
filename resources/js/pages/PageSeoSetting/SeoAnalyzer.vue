@@ -501,26 +501,17 @@ const pageContent = computed(() => {
     return props.content;
 });
 
-const basicSeoErrorCount = computed(() => {
-    return basicSEO.value.filter((el) => el.status === "fail").length;
-});
-const basicSeoWarningCount = computed(() => {
-    return basicSEO.value.filter((el) => el.status === "warning").length;
-});
-const additionalSeoErrorCount = computed(() => {
-    return additionalSEO.value.filter((el) => el.status === "fail").length;
-});
-const additionalSeoWarningCount = computed(() => {
-    return additionalSEO.value.filter((el) => el.status === "warning").length;
-});
-const titleReadabilitySeoErrorCount = computed(() => {
-    return titleReadabilitySEO.value.filter((el) => el.status === "fail")
-        .length;
-});
-const titleReadabilitySeoWarningCount = computed(() => {
-    return titleReadabilitySEO.value.filter((el) => el.status === "warning")
-        .length;
-});
+function seoStatusCount(seoArray, status) {
+    return computed(() => seoArray.value.filter((el) => el.status === status).length);
+}
+
+// Usage:
+const basicSeoWarningCount = seoStatusCount(basicSEO, "warning");
+const additionalSeoWarningCount = seoStatusCount(additionalSEO, "warning");
+const titleReadabilitySeoWarningCount = seoStatusCount(titleReadabilitySEO, "warning");
+const basicSeoErrorCount = seoStatusCount(basicSEO, "error");
+const additionalSeoErrorCount = seoStatusCount(additionalSEO, "error");
+const titleReadabilitySeoErrorCount = seoStatusCount(titleReadabilitySEO, "error");
 
 const checkFocusKeyword = async (): void => {
     if (
