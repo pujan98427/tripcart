@@ -96,37 +96,18 @@ class ShowMaster extends Component
         $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '40px';
         $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '70px';
         
-        // Google font link
+        // For body font
         if ($this->bodyFontFamily) {
             $bodyFontComponents = explode(',', $this->bodyFontFamily);
-            $bodyFontFamilyOnly = $bodyFontComponents[0];
-            $this->bodyFontFamily = $bodyFontFamilyOnly;
-            if(File::exists(public_path('fonts/' . agency('domain'))) && File::exists(public_path('fonts/' . agency('domain') . '/base.css'))){
-                $this->bodyFontLink = asset('fonts/' . agency('domain') . '/base.css');
-            } else{
-                $bodyFontFamilyVariants = "";
-                if(count($bodyFontComponents) > 2){
-                    $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
-                }
-                $this->bodyFontFamily = $bodyFontFamilyOnly;
-                $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-                $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
-            }
+            $this->bodyFontFamily = $bodyFontComponents[0];
+            $this->bodyFontLink = $this->getFontLink($bodyFontComponents, 'base');
         }
-        if($this->headingFontFamily){
+
+        // For heading font
+        if ($this->headingFontFamily) {
             $headingFontComponents = explode(',', $this->headingFontFamily);
-            $headingFontFamilyOnly = $headingFontComponents[0];
-            $this->headingFontFamily = $headingFontFamilyOnly;
-            if(public_path('fonts/' . agency('domain')) && public_path('fonts/' . agency('domain') . '/heading.css')){
-                $this->headingFontLink = asset('fonts/' . agency('domain') . '/heading.css');
-            } else{
-                $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
-                $headingFontFamilyVariants = "";
-                if(count($headingFontComponents) > 2){
-                    $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
-                }
-                $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
-            }
+            $this->headingFontFamily = $headingFontComponents[0];
+            $this->headingFontLink = $this->getFontLink($headingFontComponents, 'heading');
         }
     }
     public function render()
@@ -150,5 +131,21 @@ class ShowMaster extends Component
             }
         }
         return $variants;
+    }
+
+    private function getFontLink($fontFamilyComponents, $fontType)
+    {
+        $fontFamilyOnly = $fontFamilyComponents[0];
+
+        if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}.css")))) {
+            return asset('fonts/' . agency('domain') . "/{$fontType}.css");
+        } else {
+            $fontFamilyVariants = "";
+            if (count($fontFamilyComponents) > 2) {
+                $fontFamilyVariants = $this->getFontFamilyVariants($fontFamilyComponents);
+            }
+            $fontFamilyOnlyEncoded = str_replace(' ', '+', $fontFamilyOnly);
+            return "https://fonts.googleapis.com/css?family={$fontFamilyOnlyEncoded}" . ($fontFamilyVariants ? ":" . str_replace(' ', '+', $fontFamilyVariants) : '') . "&display=swap";
+        }
     }
 }

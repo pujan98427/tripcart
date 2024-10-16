@@ -9,6 +9,7 @@ use App\Response\ApiResponse;
 use App\Services\FontService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class GlobalSettingController extends Controller
 {
@@ -95,13 +96,19 @@ class GlobalSettingController extends Controller
 
         $fontLink = "https://fonts.googleapis.com/css?family={$fontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
 
-        $fontService = new FontService();
-        $fontLocalCreated = $fontService->downloadFonts($fontLink, $fontName, $type);
+        try{
+            $fontService = new FontService();
+            $fontLocalCreated = $fontService->downloadFonts($fontLink, $fontName, $type);
+            return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
+        } catch(\Exception $e){
+            Log::error('Font download failed: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function getFormattedFontName($fontFullName)
     {
-        return implode('-', explode(' ', strtolower($fontFullName)));
+        return str_replace(' ', '-', strtolower($fontFullName));
     }
     
     public function getFontFamilyVariants($components) : string

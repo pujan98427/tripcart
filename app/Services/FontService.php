@@ -45,7 +45,7 @@ class FontService
 
         if (!$cssContent) {
             Log::error("Failed to fetch CSS from: $fontUrl");
-            return response()->json(['error' => 'Failed to download CSS'], 500);
+            throw new \Exception('Failed to download CSS');
         }
 
         // Step 3: Extract WOFF2 URLs from the CSS
@@ -65,7 +65,7 @@ class FontService
         }
         File::put($cssFilePath, $updatedCss);
 
-        return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
+        return true;
     }
 
     // Fetch CSS from the provided URL
@@ -113,9 +113,12 @@ class FontService
             $response = $this->client->get($woff2Url);
             if ($response->getStatusCode() === 200) {
                 File::put($filePath, $response->getBody());
+            }else {
+                throw new \Exception("Failed to download WOFF2 file: $woff2Url");
             }
         } catch (\Exception $e) {
             Log::error("Failed to download WOFF2 file: $woff2Url, Error: " . $e->getMessage());
+            throw $e;
         }
     }
 
