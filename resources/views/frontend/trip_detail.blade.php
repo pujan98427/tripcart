@@ -58,7 +58,7 @@
         :slide_galleries="$slide_galleries"
     />
 
-    <div x-data="{ modal: @json($errors->any()) }">
+    <div x-data="{ modal: @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -331,150 +331,157 @@
                 }, 5000);
             </script>
         @endif
-    </div>
 
-    <div
-        class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
-    >
-        <div class="max-w-md w-screen pointer-events-auto">
-            <div
-                class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
-            >
+        <div
+            class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+            x-cloak
+            :class="toggleDate ? '' : 'translate-x-full'"
+        >
+            <div class="max-w-md w-screen pointer-events-auto">
                 <div
-                    class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                    class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
-                    <h2 class="text-tc_2xl filter-title">Booking</h2>
-                    <button
-                        class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
-                    >
-                        <x-svgs.CrossSvg />
-                    </button>
-                </div>
-                <div
-                    class="border-b border-[rgb(var(--base-color-30))] mb-6"
-                ></div>
-
-                <div class="px-8">
-                    <label
-                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                    >
-                        Select a Package:
-                    </label>
-                    <select
-                        class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
-                    >
-                        <option>Budget Package</option>
-                        <option>Luxurious Package</option>
-                    </select>
-                </div>
-
-                <div class="mt-6 px-8">
-                    <label
-                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                    >
-                        Choose a Date
-                        <span class="text-alert-red">*</span>
-                    </label>
-                    <x-date-picker />
-                </div>
-
-                <div class="mt-6 px-8">
-                    <label
-                        class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                    >
-                        Choose a Time
-                        <span class="text-alert-red">*</span>
-                    </label>
-
-                    <?php $destinations = [
-                        "09:30 AM" => "09:30-AM",
-                        "10:30 AM" => "10:30-AM",
-                        "11:30 AM" => "11:30-AM",
-                        "12:30 AM" => "12:30-AM",
-                        "13:30 AM" => "13:30-AM",
-                        "14:30 AM" => "14:30-AM",
-                        "15:30 AM" => "15:30-AM",
-                        "16:30 AM" => "16:30-AM",
-                        "17:30 AM" => "17:30-AM",
-                        "18:30 AM" => "18:30-AM",
-                    ]; ?>
-
                     <div
-                        class="relative pl-9 pr-3 search-item text-tc_xs flex-1 border border-base-30 py-3.5 rounded-md"
-                        x-data="timeComponent()"
-                        x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                        class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
-                        <span
-                            class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
-                        >
-                            <x-svgs.ClockSvg />
-                        </span>
+                        <h2 class="text-tc_2xl filter-title">Booking</h2>
                         <button
-                            x-ref="button1"
-                            x-on:click="toggle()"
-                            :aria-expanded="open.toString()"
-                            type="button"
-                            class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-normal gap-2 bg-white w-full"
+                            class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
+                            x-on:click="toggleDate = !toggleDate"
                         >
-                            <span x-html="durationLable"></span>
-                            <span class="inline-block text-base-50 rotate-180">
-                                <x-svgs.ChevronDownSvg />
-                            </span>
+                            <x-svgs.CrossSvg />
                         </button>
-                        <div
-                            x-ref="panel1"
-                            x-show="open"
-                            x-transition.origin.top.left
-                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
-                            style="display: none"
-                            class="dropdown-panel absolute left-0 w-full rounded bg-white shadow-md z-[999]"
+                    </div>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] mb-6"
+                    ></div>
+
+                    <div class="px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
+                            Select a Package:
+                        </label>
+                        <select
+                            class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-md"
+                        >
+                            <option>Budget Package</option>
+                            <option>Luxurious Package</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-6 px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                        >
+                            Choose a Date
+                            <span class="text-alert-red">*</span>
+                        </label>
+                        <x-date-picker />
+                    </div>
+
+                    <div class="mt-6 px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                        >
+                            Choose a Time
+                            <span class="text-alert-red">*</span>
+                        </label>
+
+                        <?php $destinations = [
+                            "09:30 AM" => "09:30-AM",
+                            "10:30 AM" => "10:30-AM",
+                            "11:30 AM" => "11:30-AM",
+                            "12:30 AM" => "12:30-AM",
+                            "13:30 AM" => "13:30-AM",
+                            "14:30 AM" => "14:30-AM",
+                            "15:30 AM" => "15:30-AM",
+                            "16:30 AM" => "16:30-AM",
+                            "17:30 AM" => "17:30-AM",
+                            "18:30 AM" => "18:30-AM",
+                        ]; ?>
+
+                        <div
+                            class="relative pl-9 pr-3 search-item text-tc_xs flex-1 border border-base-30 py-3.5 rounded-md"
+                            x-data="timeComponent()"
+                            x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                        >
+                            <span
+                                class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
+                            >
+                                <x-svgs.ClockSvg />
+                            </span>
+                            <button
+                                x-ref="button1"
+                                x-on:click="toggle()"
+                                :aria-expanded="open.toString()"
+                                type="button"
+                                class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-normal gap-2 bg-white w-full"
+                            >
+                                <span x-html="durationLable"></span>
+                                <span
+                                    class="inline-block text-base-50 rotate-180"
+                                >
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </button>
                             <div
-                                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]"
+                                x-ref="panel1"
+                                x-show="open"
+                                x-transition.origin.top.left
+                                x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                                style="display: none"
+                                class="dropdown-panel absolute left-0 w-full rounded bg-white shadow-md z-[999]"
                             >
                                 <div
-                                    class="filter-item"
-                                    x-data="{ activePrice: true }"
+                                    class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]"
                                 >
-                                    <ul
-                                        class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
-                                        x-show="open"
-                                        x-transition.origin.top.left
-                                        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
-                                        x-on:click.away="close(document.querySelector('.dropdown-button'))"
-                                        style="display: none"
+                                    <div
+                                        class="filter-item"
+                                        x-data="{ activePrice: true }"
                                     >
-                                        @foreach ($destinations as $option => $value)
-                                            <li
-                                                x-on:click="select('{{ $option }}', '{{ $value }}')"
-                                                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
-                                            >
-                                                {!! $option !!}
-                                                <span class="text-alert-green">
-                                                    - Available
-                                                </span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
+                                        <ul
+                                            class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                                            x-show="open"
+                                            x-transition.origin.top.left
+                                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                                            x-on:click.away="close(document.querySelector('.dropdown-button'))"
+                                            style="display: none"
+                                        >
+                                            @foreach ($destinations as $option => $value)
+                                                <li
+                                                    x-on:click="select('{{ $option }}', '{{ $value }}')"
+                                                    class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
+                                                >
+                                                    {!! $option !!}
+                                                    <span
+                                                        class="text-alert-green"
+                                                    >
+                                                        - Available
+                                                    </span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div
-                    class="border-b border-[rgb(var(--base-color-30))] my-6"
-                ></div>
-                <div
-                    class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
-                >
-                    <strong class="font-semibold">Price(USD)</strong>
-                    <strong class="font-semibold whitespace-nowrap">
-                        $690.00
-                    </strong>
-                </div>
-                <div class="px-8 mt-6">
-                    <x-button class="w-full px-6 py-3">Book Now</x-button>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-6"
+                    ></div>
+                    <div
+                        class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
+                    >
+                        <strong class="font-semibold">Price(USD)</strong>
+                        <strong class="font-semibold whitespace-nowrap">
+                            $690.00
+                        </strong>
+                    </div>
+                    <div class="px-8 mt-6">
+                        <x-button class="w-full px-6 py-3">Book Now</x-button>
+                    </div>
                 </div>
             </div>
         </div>
