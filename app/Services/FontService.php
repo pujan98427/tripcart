@@ -4,6 +4,7 @@ namespace App\Services;
 
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 
 class FontService
 {
@@ -17,30 +18,39 @@ class FontService
     {
         $this->client = new Client();
     }
+
     public function downloadFonts($url, $fontName, $type = 'base')
     {
         // Step 1: Get the font URL from the request (e.g., Google Fonts API URL)
         $fontUrl = $url;
 
         // Define the path to store the CSS file
-        $cssFilePath = $this->fontsDir . '/' . userAgency('domain');
-        if(!File::exists($cssFilePath)){
-            File::makeDirectory($cssFilePath, 755, true, true);
+        $domain = userAgency('domain'); // Fallback if domain is not found
+        $cssFilePath = $this->fontsDir . '/' . $domain;
+        
+        // Ensure the directory exists
+        if (!File::exists($cssFilePath)) {
+            File::makeDirectory($cssFilePath, 0755, true);  // Use 0755 for more appropriate permissions
         }
+
         $cssFilePath = $cssFilePath . '/' . $type . '.css';
-        if(File::exists($cssFilePath)){
+
+        // Delete the existing CSS file if it exists
+        if (File::exists($cssFilePath)) {
             File::delete($cssFilePath);
         }
-        
-        // Step 2: Fetch the CSS content from the Google Fonts URL
+
+        // Step 2: Fetch the CSS content from the URL
         $cssContent = $this->fetchCss($fontUrl);
 
         if (!$cssContent) {
+            Log::error("Failed to fetch CSS from: $fontUrl");
             return response()->json(['error' => 'Failed to download CSS'], 500);
         }
 
         // Step 3: Extract WOFF2 URLs from the CSS
         $woff2Urls = $this->extractWoff2Urls($cssContent);
+
         // Step 4: Download WOFF2 files and save locally
         foreach ($woff2Urls as $woff2Url) {
             $this->downloadWoff2File($woff2Url, $fontName);
@@ -51,14 +61,14 @@ class FontService
 
         // Step 6: Save the updated CSS content to the local file
         if (!File::exists(dirname($cssFilePath))) {
-            File::makeDirectory(dirname($cssFilePath), 755, true, true);
+            File::makeDirectory(dirname($cssFilePath), 0755, true);
         }
         File::put($cssFilePath, $updatedCss);
 
         return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
     }
 
-    // Fetch CSS from the provided Google Fonts URL
+    // Fetch CSS from the provided URL
     protected function fetchCss($url)
     {
         try {
@@ -75,8 +85,10 @@ class FontService
                 return $response->getBody()->getContents();
             }
         } catch (\Exception $e) {
+            Log::error('Failed to fetch CSS: ' . $e->getMessage());
             return null;
         }
+
         return null;
     }
 
@@ -92,8 +104,9 @@ class FontService
     {
         $filename = basename($woff2Url);
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename;
+
         if (!File::exists(dirname($filePath))) {
-            File::makeDirectory(dirname($filePath), 755, true, true);
+            File::makeDirectory(dirname($filePath), 0755, true);
         }
 
         try {
@@ -102,7 +115,7 @@ class FontService
                 File::put($filePath, $response->getBody());
             }
         } catch (\Exception $e) {
-            // Handle error if download fails
+            Log::error("Failed to download WOFF2 file: $woff2Url, Error: " . $e->getMessage());
         }
     }
 
