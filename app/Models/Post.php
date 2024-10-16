@@ -97,5 +97,9 @@ class Post extends Model
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
     }
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }
 
