@@ -94,4 +94,10 @@ return [
         'username' => 'notifications@tripcart.site',
         'password' => 'd7f802322352c0e4eaa57b33',
     ],
+    /**
+     *     Google Tag Manager
+     */
+    'gtm' => [
+        'id' => env('GTM_ID'),
+    ],
 ];
