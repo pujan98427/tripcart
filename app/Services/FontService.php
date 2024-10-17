@@ -33,11 +33,19 @@ class FontService
             File::makeDirectory($cssFilePath, 0755, true);
         }
 
-        $cssFilePath = $cssFilePath . '/' . $type . '.css';
+        $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
 
         // Delete the existing CSS file if it exists
         if (File::exists($cssFilePath)) {
-            File::delete($cssFilePath);
+            return true; // No need to re-download
+        }
+
+        // Check for existing `type-*.css` files and delete them
+        $existingBaseFiles = File::glob($this->fontsDir . '/' . $domain . '/' . $type . '-*.css');
+        foreach ($existingBaseFiles as $existingFile) {
+            if ($existingFile !== $cssFilePath) {
+                File::delete($existingFile);  // Delete any other base-*.css or heading-*.css files
+            }
         }
 
         // Step 2: Fetch the CSS content from the URL

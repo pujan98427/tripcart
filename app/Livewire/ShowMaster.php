@@ -136,9 +136,10 @@ class ShowMaster extends Component
     private function getFontLink($fontFamilyComponents, $fontType)
     {
         $fontFamilyOnly = $fontFamilyComponents[0];
+        $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
 
-        if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}.css")))) {
-            return asset('fonts/' . agency('domain') . "/{$fontType}.css");
+        if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css")))) {
+            return asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css");
         } else {
             $fontFamilyVariants = "";
             if (count($fontFamilyComponents) > 2) {
