@@ -377,7 +377,7 @@
                             Choose a Date
                             <span class="text-alert-red">*</span>
                         </label>
-                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []"/>
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency"/>
                     </div>
 
                     <div class="mt-6 px-8">

@@ -1,4 +1,4 @@
-<div x-data="app(@js($dates))" x-init="[initDate(), getNoOfDays()]" x-cloak>
+<div x-data="app(@js($dates), @js($currency))" x-init="[initDate(), getNoOfDays()]" x-cloak>
     <div class="relative z-[1]">
         <input type="hidden" name="date" x-ref="date" :value="datepickerValue" />
         <input type="text" x-on:click="showDatepicker = !showDatepicker" x-model="datepickerValue" x-on:keydown.escape="showDatepicker = false"
@@ -60,7 +60,7 @@
     const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sat'];
 
-    function app(dates) {
+    function app(dates, currency) {
         return {
             showDatepicker: false,
             datepickerValue: '',
@@ -83,7 +83,7 @@
                 this.datepickerValue = this.formatDateForDisplay(today);
                 let datePrices = dates.flatMap(date => date).map(date => {
                     return {
-                        [date.start.start_at.split(' ')[0]]: date.price.selling
+                        [date.start.start_at.split(' ')[0]]: `${currency}${date.price.selling}`
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
