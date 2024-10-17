@@ -1,4 +1,4 @@
-<div x-data="app()" x-init="[initDate(), getNoOfDays()]" x-cloak>
+<div x-data="app(@js($dates))" x-init="[initDate(), getNoOfDays()]" x-cloak>
     <div class="relative z-[1]">
         <input type="hidden" name="date" x-ref="date" :value="datepickerValue" />
         <input type="text" x-on:click="showDatepicker = !showDatepicker" x-model="datepickerValue" x-on:keydown.escape="showDatepicker = false"
@@ -60,7 +60,7 @@
     const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sat'];
 
-    function app() {
+    function app(dates) {
         return {
             showDatepicker: false,
             datepickerValue: '',
@@ -70,11 +70,7 @@
             year: '',
             no_of_days: [],
             blankdays: [],
-            prices: {
-                '2024-10-15': '$100',
-                '2024-10-16': '$120',
-                '2024-10-17': '$80',
-            },
+            prices: {},
             initDate() {
                 let today;
                 if (this.selectedDate) {
@@ -85,6 +81,12 @@
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
                 this.datepickerValue = this.formatDateForDisplay(today);
+                let datePrices = dates.flatMap(date => date).map(date => {
+                    return {
+                        [date.start.start_at.split(' ')[0]]: date.price.selling
+                    };
+                });
+                this.prices = Object.assign({}, ...datePrices);
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date

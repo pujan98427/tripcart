@@ -356,7 +356,7 @@
                         class="border-b border-[rgb(var(--base-color-30))] mb-6"
                     ></div>
 
-                    <div class="px-8">
+                    <!-- <div class="px-8">
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
@@ -368,7 +368,7 @@
                             <option>Budget Package</option>
                             <option>Luxurious Package</option>
                         </select>
-                    </div>
+                    </div> -->
 
                     <div class="mt-6 px-8">
                         <label
@@ -377,7 +377,7 @@
                             Choose a Date
                             <span class="text-alert-red">*</span>
                         </label>
-                        <x-date-picker />
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []"/>
                     </div>
 
                     <div class="mt-6 px-8">
