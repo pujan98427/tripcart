@@ -1,54 +1,139 @@
-<div x-data="app(@js($dates), @js($currency))" x-init="[initDate(), getNoOfDays()]" x-cloak>
+<div
+    x-data="app(@js($dates), @js($currency))"
+    x-init="[initDate(), getNoOfDays()]"
+    x-cloak
+>
     <div class="relative z-[1]">
-        <input type="hidden" name="date" x-ref="date" :value="datepickerValue" />
-        <input type="text" x-on:click="showDatepicker = !showDatepicker" x-model="datepickerValue" x-on:keydown.escape="showDatepicker = false"
-            class="w-full pr-4 pl-10 py-4 leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border border-[rgb(var(--base-color-30))] focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]" placeholder="Select date" readonly />
+        <input
+            type="hidden"
+            name="date"
+            x-ref="date"
+            :value="datepickerValue"
+        />
+        <input
+            type="text"
+            x-on:click="showDatepicker = !showDatepicker"
+            x-model="datepickerValue"
+            x-on:keydown.escape="showDatepicker = false"
+            class="w-full pr-4 pl-10 py-4 leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border border-[rgb(var(--base-color-30))] focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
+            placeholder="Select date"
+            readonly
+        />
 
         <div class="absolute top-1 left-0 px-3 py-2 z-50">
-            <svg class="h-6 w-6 text-[rgb(var(--base-color-100))]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <svg
+                class="h-6 w-6 text-[rgb(var(--base-color-100))]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
             </svg>
         </div>
 
-        <div class="bg-white mt-12 rounded-lg shadow p-4 w-full absolute top-0 left-0" x-show.transition="showDatepicker" @click.away="showDatepicker = false">
-            <div class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto">
-                <button type="button" class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]" @click="prevMonth()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none">
-                        <path d="M6 11L1 6L6 1" stroke="#344054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+        <div
+            class="bg-white mt-12 rounded-lg shadow p-4 w-full absolute top-0 left-0"
+            x-show.transition="showDatepicker"
+            @click.away="showDatepicker = false"
+        >
+            <div
+                class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto"
+            >
+                <button
+                    type="button"
+                    class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
+                    @click="prevMonth()"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="7"
+                        height="12"
+                        viewBox="0 0 7 12"
+                        fill="none"
+                    >
+                        <path
+                            d="M6 11L1 6L6 1"
+                            stroke="#344054"
+                            stroke-width="1.66667"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
                     </svg>
                 </button>
-                <div class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                <div
+                    class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                >
                     <span x-text="MONTH_NAMES[month]" class=" "></span>
                     <span x-text="year" class="ml-1"></span>
                 </div>
-                <button type="button" class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]" @click="nextMonth()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none">
-                        <path d="M1 11L6 6L1 1" stroke="#344054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                <button
+                    type="button"
+                    class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
+                    @click="nextMonth()"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="7"
+                        height="12"
+                        viewBox="0 0 7 12"
+                        fill="none"
+                    >
+                        <path
+                            d="M1 11L6 6L1 1"
+                            stroke="#344054"
+                            stroke-width="1.66667"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
                     </svg>
                 </button>
             </div>
 
-            <div class="flex items-center gap-2.5 justify-center flex-wrap mb-3">
+            <div
+                class="flex items-center gap-2.5 justify-center flex-wrap mb-3"
+            >
                 <template x-for="(day, index) in DAYS" :key="index">
                     <div class="w-10 h-10 flex items-center justify-center">
-                        <div x-text="day" class="text-[rgb(var(--base-color-100))] font-semibold text-center text-tc_xs"></div>
+                        <div
+                            x-text="day"
+                            class="text-[rgb(var(--base-color-100))] font-semibold text-center text-tc_xs"
+                        ></div>
                     </div>
                 </template>
             </div>
 
             <div class="flex flex-wrap gap-2.5 items-center">
                 <template x-for="blankday in blankdays">
-                    <div class="text-[rgb(var(--base-color-100))] w-10 h-10 font-semibold text-center text-tc_xs"></div>
+                    <div
+                        class="text-[rgb(var(--base-color-100))] w-10 h-10 font-semibold text-center text-tc_xs"
+                    ></div>
                 </template>
-                <template x-for="(date, dateIndex) in no_of_days" :key="dateIndex">
-                    <div @click="getDateValue(date)" class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                <template
+                    x-for="(date, dateIndex) in no_of_days"
+                    :key="dateIndex"
+                >
+                    <div
+                        @click="getDateValue(date)"
+                        class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
                         'bg-[rgb(var(--primary-color-100))] text-white': isToday(date) == true,
                         'text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false,
                         'bg-[rgb(var(--primary-color-100))] text-white ': isSelectedDate(date) == true
-                      }">
+                      }"
+                    >
                         <p x-text="date"></p>
-                        <div class="text-[12px]" x-text="prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`] || ''"></div>
+                        <div
+                            class="text-[12px] font-normal"
+                            x-text="
+                                prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`] ||
+                                    ''
+                            "
+                        ></div>
                     </div>
                 </template>
             </div>
@@ -57,12 +142,25 @@
 </div>
 
 <script>
-    const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTH_NAMES = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+    ];
     const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sat'];
 
     function app(dates, currency) {
         return {
-            price: "",
+            price: '',
             showDatepicker: false,
             datepickerValue: '',
             selectedDate: '',
@@ -82,19 +180,28 @@
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
                 this.datepickerValue = this.formatDateForDisplay(today);
-                let datePrices = dates.flatMap(date => date).map(date => {
-                    return {
-                        [date.start.start_at.split(' ')[0]]: `${currency}${date.price.selling}`
-                    };
-                });
+                let datePrices = dates
+                    .flatMap((date) => date)
+                    .map((date) => {
+                        return {
+                            [date.start.start_at.split(' ')[0]]:
+                                `${currency}${date.price.selling}`,
+                        };
+                    });
                 this.prices = Object.assign({}, ...datePrices);
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                this.$dispatch('date-selected', { date: this.datepickerValue, price: this.price });
+                this.$dispatch('date-selected', {
+                    date: this.datepickerValue,
+                    price: this.price,
+                });
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
-                let formattedMonthInNumber = ('0' + (parseInt(date.getMonth()) + 1)).slice(-2);
+                let formattedMonthInNumber = (
+                    '0' +
+                    (parseInt(date.getMonth()) + 1)
+                ).slice(-2);
                 let formattedYear = date.getFullYear();
                 if (this.dateFormat === 'DD-MM-YYYY') {
                     return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`; // 02-04-2021
@@ -106,7 +213,9 @@
             },
             isSelectedDate(date) {
                 const d = new Date(this.year, this.month, date);
-                return this.datepickerValue === this.formatDateForDisplay(d) ? true : false;
+                return this.datepickerValue === this.formatDateForDisplay(d)
+                    ? true
+                    : false;
             },
             isToday(date) {
                 const today = new Date();
@@ -119,10 +228,17 @@
                 this.showDatepicker = false;
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                this.$dispatch('date-selected', { date: this.datepickerValue, price: this.price });
+                this.$dispatch('date-selected', {
+                    date: this.datepickerValue,
+                    price: this.price,
+                });
             },
             getNoOfDays() {
-                let daysInMonth = new Date(this.year, this.month + 1, 0).getDate();
+                let daysInMonth = new Date(
+                    this.year,
+                    this.month + 1,
+                    0,
+                ).getDate();
                 let dayOfWeek = new Date(this.year, this.month).getDay();
                 let blankdaysArray = [];
                 for (var i = 1; i <= dayOfWeek; i++) {
@@ -152,7 +268,7 @@
                     this.month++;
                 }
                 this.getNoOfDays();
-            }
+            },
         };
     }
 </script>
