@@ -140,7 +140,7 @@ const additionalSEO = ref([
     },
     {
         title: "The Keyword Density is 0. Try to reach around 1%.",
-        warning:"Focus Keyword and its variations appear {combination_appears} times in the post.",
+        warning:"Focus Keyword and its variations appear 0 times in the post.",
         slug: "keyword-density",
         alt: "Keyword Density is {focus_keyword_density}. Perfect balance!",
         status: "fail",
