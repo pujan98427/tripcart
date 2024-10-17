@@ -7,8 +7,9 @@ use Livewire\Component;
 class TripInfo extends Component
 {
     public $tripInfos;
+    public $tripType;
 
-    public function mount($tripInfos): void
+    public function mount($tripInfos, $tripType): void
     {
         if ($tripInfos->count()>0) {
             $this->tripInfos = $tripInfos->filter(function($info) {
@@ -17,6 +18,7 @@ class TripInfo extends Component
                 }
             })->toArray();
         }
+        $this->tripType = $tripType;
     }
     public function render()
     {

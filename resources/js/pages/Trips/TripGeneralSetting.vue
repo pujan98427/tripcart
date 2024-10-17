@@ -726,7 +726,7 @@ const selectedEditorTools = getAllTools();
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                class="text-sm font-semibold text-base-100" 
+                                class="text-sm font-semibold text-base-100"
                                 for="email_address"
                                 >Tour Type</label
                             >
@@ -770,7 +770,7 @@ const selectedEditorTools = getAllTools();
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="generalTrip.type!='single day'">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
