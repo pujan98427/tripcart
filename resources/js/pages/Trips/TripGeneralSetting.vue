@@ -726,7 +726,7 @@ const selectedEditorTools = getAllTools();
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                class="text-sm font-semibold text-base-100"
+                                class="text-sm font-semibold text-base-100" 
                                 for="email_address"
                                 >Tour Type</label
                             >
