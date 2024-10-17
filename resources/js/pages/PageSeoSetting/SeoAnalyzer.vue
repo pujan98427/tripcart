@@ -509,9 +509,9 @@ function seoStatusCount(seoArray, status) {
 const basicSeoWarningCount = seoStatusCount(basicSEO, "warning");
 const additionalSeoWarningCount = seoStatusCount(additionalSEO, "warning");
 const titleReadabilitySeoWarningCount = seoStatusCount(titleReadabilitySEO, "warning");
-const basicSeoErrorCount = seoStatusCount(basicSEO, "error");
-const additionalSeoErrorCount = seoStatusCount(additionalSEO, "error");
-const titleReadabilitySeoErrorCount = seoStatusCount(titleReadabilitySEO, "error");
+const basicSeoErrorCount = seoStatusCount(basicSEO, "fail");
+const additionalSeoErrorCount = seoStatusCount(additionalSEO, "fail");
+const titleReadabilitySeoErrorCount = seoStatusCount(titleReadabilitySEO, "fail");
 
 const checkFocusKeyword = async (): void => {
     if (
@@ -901,6 +901,19 @@ watch(
     },
     { deep: true },
 );
+
+function getBadgeStatus(errorCount, warningCount) {
+    if (errorCount === 0 && warningCount === 0) {
+        return { label: 'All Good', class: 'text-alert-green bg-green-100' };
+    } else if (errorCount > 0) {
+        const errorLabel = `${errorCount} ${errorCount === 1 ? 'Error' : 'Errors'}`;
+        return { label: errorLabel, class: 'text-white bg-red-300' };
+    } else if (warningCount > 0) {
+        const warningLabel = `${warningCount} ${warningCount === 1 ? 'Warning' : 'Warnings'}`;
+        return { label: warningLabel, class: 'text-white bg-yellow-300' };
+    }
+    return null;
+}
 </script>
 <template>
     <transition
@@ -988,21 +1001,10 @@ watch(
                                 Basic SEO
 
                                 <span
-                                    v-if="!basicSeoErrorCount && !basicSeoWarningCount"
-                                    class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                                    v-if="getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount)"
+                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount).class}`"
                                 >
-                                    All Good
-                                </span>
-                                <span
-                                    v-if="basicSeoErrorCount"
-                                    class="inline-block ml-1 text-[12px] font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
-                                >
-                                    {{ basicSeoErrorCount }}
-                                    {{
-                                        basicSeoErrorCount == 1
-                                            ? "Error"
-                                            : "Errors"
-                                    }}
+                                  {{ getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount).label }}
                                 </span>
                             </strong>
                         </template>
@@ -1040,23 +1042,11 @@ watch(
                         <template #AccodionTitle>
                             <strong class="font-medium text-sm">
                                 Additional
-
                                 <span
-                                    v-if="!additionalSeoErrorCount && !additionalSeoWarningCount"
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                                    v-if="getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount)"
+                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount).class}`"
                                 >
-                                    All Good
-                                </span>
-                                <span
-                                    v-if="additionalSeoErrorCount"
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
-                                >
-                                    {{ additionalSeoErrorCount }}
-                                    {{
-                                        additionalSeoErrorCount == 1
-                                            ? "Error"
-                                            : "Errors"
-                                    }}
+                                  {{ getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount).label }}
                                 </span>
                             </strong>
                         </template>
@@ -1097,21 +1087,10 @@ watch(
                             <strong class="font-medium text-sm">
                                 Title Readability
                                 <span
-                                    v-if="!titleReadabilitySeoErrorCount && !titleReadabilitySeoWarningCount"
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
+                                    v-if="getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount)"
+                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).class}`"
                                 >
-                                    All Good
-                                </span>
-                                <span
-                                    v-if="titleReadabilitySeoErrorCount"
-                                    class="inline-block text-xs ml-1 font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-white bg-red-300"
-                                >
-                                    {{ titleReadabilitySeoErrorCount }}
-                                    {{
-                                        titleReadabilitySeoErrorCount == 1
-                                            ? "Error"
-                                            : "Errors"
-                                    }}
+                                  {{ getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).label }}
                                 </span>
                             </strong>
                         </template>
