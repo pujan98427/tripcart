@@ -56,7 +56,7 @@ class CloudFlare
      * @param [type] $content
      * @return void
      */
-    public function addDnsRecord($domain, $content)
+    public function addDnsRecord($domain, $content, $type="A")
     {
         $domain = $this->cleanDomain($domain);
         $zoneId = null;
@@ -72,7 +72,7 @@ class CloudFlare
 
         if (!$zoneId) return false;
 
-        $dns =  $this->addDnsToZone($zoneId, $content);
+        $dns =  $this->addDnsToZone($zoneId, $content,'@', $type);
 
         $zone = $domainZoneResponse ? $domainZoneResponse : $zoneResponse->result;
         return [
@@ -196,7 +196,7 @@ class CloudFlare
         $dnsPayload = [
             "content" => $content,
             "name" => $name,
-            "proxied" => true,
+            "proxied" => false,
             "type" => $type,
             "comment" => $comment,
             "id" => $zoneId,

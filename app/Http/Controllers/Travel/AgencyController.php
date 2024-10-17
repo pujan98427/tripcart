@@ -252,9 +252,10 @@ class AgencyController extends Controller
              */
             if (!blank($request->custom_domain)) {
                 $serverIp = config('travel-sass.server_ip') ?? request()->ip();
+                $cname = 'tripcart.site';
 
                 $cloudFlare = new CloudFlare();
-                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $serverIp, 'A');
+                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $cname, 'CNAME');
 
                 /*
                  * Get zone id and nameservers from Cloudflare
