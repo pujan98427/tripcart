@@ -62,9 +62,10 @@
 
     function app(dates, currency) {
         return {
+            price: "",
             showDatepicker: false,
             datepickerValue: '',
-            selectedDate: '2024-10-15',
+            selectedDate: '',
             dateFormat: 'DD-MM-YYYY',
             month: '',
             year: '',
@@ -87,6 +88,8 @@
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
+                const [day, month, year] = this.datepickerValue.split('-');
+                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
@@ -113,6 +116,8 @@
                 let selectedDate = new Date(this.year, this.month, date);
                 this.datepickerValue = this.formatDateForDisplay(selectedDate);
                 this.showDatepicker = false;
+                const [day, month, year] = this.datepickerValue.split('-');
+                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
             },
             getNoOfDays() {
                 let daysInMonth = new Date(this.year, this.month + 1, 0).getDate();
