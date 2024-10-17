@@ -90,6 +90,7 @@
                 this.prices = Object.assign({}, ...datePrices);
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.$dispatch('date-selected', { date: this.datepickerValue, price: this.price });
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
@@ -118,6 +119,7 @@
                 this.showDatepicker = false;
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.$dispatch('date-selected', { date: this.datepickerValue, price: this.price });
             },
             getNoOfDays() {
                 let daysInMonth = new Date(this.year, this.month + 1, 0).getDate();

@@ -338,7 +338,7 @@
             :class="toggleDate ? '' : 'translate-x-full'"
         >
             <div class="max-w-md w-screen pointer-events-auto">
-                <div
+                <div x-data="{ selectedDate: '', selectedPrice: '' }" @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
@@ -474,10 +474,8 @@
                     <div
                         class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                     >
-                        <strong class="font-semibold">Price(USD)</strong>
-                        <strong class="font-semibold whitespace-nowrap">
-                            $690.00
-                        </strong>
+                        <strong class="font-semibold">Price</strong>
+                        <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
                     </div>
                     <div class="px-8 mt-6">
                         <x-button class="w-full px-6 py-3">Book Now</x-button>
