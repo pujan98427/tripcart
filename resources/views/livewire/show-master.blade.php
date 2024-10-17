@@ -44,12 +44,14 @@
         bodyFontLink.setAttribute('data-font-link', 'body-font');
         document.head.appendChild(bodyFontLink);
 
-        const headingFontLink = document.createElement("link");
-        headingFontLink.type = "text/css";
-        headingFontLink.rel = "stylesheet";
-        headingFontLink.href = '{{$headingFontLink}}';
-        headingFontLink.setAttribute('data-font-link', 'heading-font');
-        document.head.appendChild(headingFontLink);
+        if('{{$headingFontLink}}' !== '{{$bodyFontLink}}'){
+            const headingFontLink = document.createElement("link");
+            headingFontLink.type = "text/css";
+            headingFontLink.rel = "stylesheet";
+            headingFontLink.href = '{{$headingFontLink}}';
+            headingFontLink.setAttribute('data-font-link', 'heading-font');
+            document.head.appendChild(headingFontLink);
+        }
     </script>
 @endpush
 <p></p>
