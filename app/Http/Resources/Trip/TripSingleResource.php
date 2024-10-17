@@ -17,6 +17,7 @@ class TripSingleResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'type' => $this->type,
             'name' => $this->name,
             'slug' => $this->slug,
             'focus_keywords' => $this->focus_keywords,

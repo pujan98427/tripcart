@@ -46,6 +46,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const oldSlug = ref("");
 
     const generalTrip = ref({
+        type: "",
         name: "",
         slug: "",
         tripLink: "",
@@ -222,6 +223,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         tripSaved.value = false;
         oldSlug.value = "";
         generalTrip.value = {
+            type: "",
             name: "",
             slug: "",
             tripLink: "",
