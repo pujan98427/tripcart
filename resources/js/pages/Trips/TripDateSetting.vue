@@ -25,6 +25,9 @@ import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import DeleteModal from "@/components/DeleteModal.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
+import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import MoonSvg from "@/svgs/MoonSvg.vue";
 
 const apiResource = apiResourceStatus();
 
@@ -995,7 +998,103 @@ async function confirmDelete() {
                                                 "
                                             />
                                         </template>
+                                        <div
+                                            class="border-b border-base-20 my-4"
+                                        ></div>
+                                        <div
+                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                        >
+                                            <div
+                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Enable Hours</label
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center gap-1.5 flex-1"
+                                            >
+                                                <SwitchToggle
+                                                   
+                                                />
+                                              
+                                            </div>
+                                        </div>
+                                        <div >
+                                            <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-4">
+                                                    <SwitchToggle
+                                                   
+                                                />
+                                                <label
+                                                  
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Monday</label
+                                                >
+                                                </div>
+                                                <div class="">
+                                                    <div class="flex items-center flex-wrap gap-3.5">
+                                                        <span class="relative">
+                                                            <Input
+                                                                class="input-time font-medium min-w-[136px]"
+                                                                type="time"
+                                                               />
+                                                            <span class="absolute top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
+                                                                <CrossSvg />
+                                                            </span>
+                                                        </span>
+                                                           <span class="text-primary-100 cursor-pointer hover:opacity-80">
+    
+                                                               <AddInsideCircleSvg />
+                                                           </span>
+                                                           
+                                                    </div>
 
+                                                </div>
+                                    
+                                            </div>
+                                             <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-4">
+                                                    <SwitchToggle
+                                                   
+                                                />
+                                                <label
+                                                  
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Tuesday</label
+                                                >
+                                                </div>
+                                                <div class="flex-1">
+                                                    <div class="flex items-center flex-wrap gap-3.5" v-if="particularDay">
+                                                        <span class="relative">
+                                                            <Input
+                                                                class="input-time font-medium min-w-[136px]"
+                                                                type="time"
+                                                               />
+                                                            <span class="absolute top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
+                                                                <CrossSvg />
+                                                            </span>
+                                                        </span>
+                                                           <span class="text-primary-100 cursor-pointer hover:opacity-80">
+    
+                                                               <AddInsideCircleSvg />
+                                                           </span>
+                                                    </div>
+                                                    <div class="px-3.5 flex font-medium bg-primary-10 rounded items-center gap-4 text-sm text-base-60 py-3">
+                                                        <MoonSvg />
+                                                        <span>Closed</span>
+
+                                                    </div>
+                                                       
+                                                </div>
+                                    
+                                            </div>
+                                        </div>
                                         <div
                                             class="border-b border-base-20 my-4"
                                         ></div>
@@ -1508,3 +1607,17 @@ async function confirmDelete() {
             />
     </div>
 </template>
+<style scoped>
+input[type=time].input-time::-webkit-datetime-edit-hour-field {
+  padding: 19px 4px;
+}
+
+
+input[type=time].input-time::-webkit-datetime-edit-minute-field {
+  padding: 19px 4px;
+}
+input[type="time"].input-time::-webkit-calendar-picker-indicator {
+   display: none;
+}
+
+</style>
