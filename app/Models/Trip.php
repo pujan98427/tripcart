@@ -26,6 +26,7 @@ class Trip extends Model
     ];
 
     protected $fillable = [
+        'type',
         'name',
         'slug',
         'duration_type',
@@ -236,7 +237,7 @@ class Trip extends Model
     {
         return $query->where('agency_id', userAgency('id'));
     }
-    
+
     protected static function booted()
     {
         static::saved(function ($model) {
