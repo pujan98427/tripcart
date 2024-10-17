@@ -107,7 +107,12 @@ class ShowMaster extends Component
         if ($this->headingFontFamily) {
             $headingFontComponents = explode(',', $this->headingFontFamily);
             $this->headingFontFamily = $headingFontComponents[0];
-            $this->headingFontLink = $this->getFontLink($headingFontComponents, 'heading');
+            // ommiting the redundant request for font link if the heading font is same as body font
+            if($this->headingFontFamily !== $this->bodyFontFamily){
+                $this->headingFontLink = $this->getFontLink($headingFontComponents, 'heading');
+            } else{
+                $this->headingFontLink = $this->bodyFontLink;
+            }
         }
     }
     public function render()
