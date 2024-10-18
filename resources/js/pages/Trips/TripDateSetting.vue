@@ -48,7 +48,43 @@ const blockDates=ref([
         repeat_every_year: false,
     },
 ]);
-
+const timeSlots = ref([
+        {
+            day: 'sunday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'monday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'tuesday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'wednesday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'thursday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'friday',
+            is_enabled: true,
+            slots: [""]
+        },
+        {
+            day: 'saturday',
+            is_enabled: true,
+            slots: [""]
+        }
+    ]);
 const bufferTime = ref([
     // {
     //     title: "Select a time duration",
@@ -177,16 +213,25 @@ function createDate(date: string): void {
         repeatIn: "daily",
         repeatSpecific: [],
         repeatUntil: "",
+        is_hours_enabled: false,
+        timeSlots: timeSlots.value
     });
 
     localDate.value = "";
 }
 
+const addTimeSlot = (index,timeSlotIndex) => {
+    dates.value[index].timeSlots[timeSlotIndex].slots.push("");
+}
+
+const removeTimeSlot = (index,timeSlotIndex, timeIndex) => {
+    dates.value[index].timeSlots[timeSlotIndex].slots.splice(timeIndex, 1);
+}
 /**
  * Store date
  */
 async function saveDate(payload:any): void {
-    if(apiResource.hitStatus('tour-date-update')){        
+    if(apiResource.hitStatus('tour-date-update')){
         return;
     }
     apiResource.keepHit('tour-date-update',{timeout:0,state:true})
@@ -212,7 +257,7 @@ async function saveDate(payload:any): void {
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
-        if (showToast) {            
+        if (showToast) {
             // toast.success("Saved successfully");
             emitEvent('tripSavedEventHandler');
         }
@@ -222,7 +267,7 @@ async function saveDate(payload:any): void {
             datesError.value = error.response.data.errors;
         }
         toast.error("Unable to save trip date");
-    }    
+    }
 }
 
 function formatSelectedDate(
@@ -558,7 +603,7 @@ function createBlockDate(date: string): void {
         identifier: null,
         repeat_every_year: false,
     });
-    
+
 }
 
 /**
@@ -619,7 +664,7 @@ async function confirmDelete() {
     }
     try {
         const response = await deleteBlockDates(deleteId.value);
-        if (response) {            
+        if (response) {
             toast.success("Block date deleted successfully");
             blockDates.value = blockDates.value.filter((date) => date.identifier !== deleteId.value);
         }
@@ -637,7 +682,7 @@ async function confirmDelete() {
 <template>
     <div class="">
         <div class="">
-           
+
             <div class="space-y-6">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -1018,81 +1063,43 @@ async function confirmDelete() {
                                                 class="flex items-center gap-1.5 flex-1"
                                             >
                                                 <SwitchToggle
-                                                   
+                                                    v-model="date.is_hours_enabled"
                                                 />
-                                              
+
                                             </div>
                                         </div>
-                                        <div >
-                                            <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                                        <div v-if="date.is_hours_enabled">
+                                            <div v-for="(timeSlot, timeSlotIndex) in date.timeSlots" :key="`time-slot-${timeSlotIndex}`" class="flex flex-col tablet-md:flex-row gap-4 mt-4">
                                                 <div class="basis-[248px] inline-flex items-center gap-4">
                                                     <SwitchToggle
-                                                   
+                                                    v-model="timeSlot.is_enabled"
                                                 />
                                                 <label
-                                                  
+
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Monday</label
+                                                    {{ timeSlot.day }}
+                                                    </label
                                                 >
                                                 </div>
                                                 <div class="">
                                                     <div class="flex items-center flex-wrap gap-3.5">
-                                                        <span class="relative">
+                                                        <span v-for="(time, timeIndex) in timeSlot.slots" :key="`time-${timeIndex}`" class="relative">
                                                             <Input
                                                                 class="input-time font-medium min-w-[136px]"
                                                                 type="time"
+                                                                v-model="timeSlot.slots[timeIndex]"
+                                                                :disabled="!timeSlot.is_enabled"
                                                                />
                                                             <span class="absolute top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
-                                                                <CrossSvg />
+                                                                <CrossSvg @click="removeTimeSlot(index,timeSlotIndex, timeIndex)"/>
                                                             </span>
                                                         </span>
                                                            <span class="text-primary-100 cursor-pointer hover:opacity-80">
-    
-                                                               <AddInsideCircleSvg />
-                                                           </span>
-                                                           
-                                                    </div>
-
-                                                </div>
-                                    
-                                            </div>
-                                             <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
-                                                <div class="basis-[248px] inline-flex items-center gap-4">
-                                                    <SwitchToggle
-                                                   
-                                                />
-                                                <label
-                                                  
-                                                    class="text-sm font-semibold text-base-100"
-                                                >
-                                                    Tuesday</label
-                                                >
-                                                </div>
-                                                <div class="flex-1">
-                                                    <div class="flex items-center flex-wrap gap-3.5" v-if="particularDay">
-                                                        <span class="relative">
-                                                            <Input
-                                                                class="input-time font-medium min-w-[136px]"
-                                                                type="time"
-                                                               />
-                                                            <span class="absolute top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
-                                                                <CrossSvg />
-                                                            </span>
-                                                        </span>
-                                                           <span class="text-primary-100 cursor-pointer hover:opacity-80">
-    
-                                                               <AddInsideCircleSvg />
+                                                               <AddInsideCircleSvg @click="addTimeSlot(index,timeSlotIndex)"/>
                                                            </span>
                                                     </div>
-                                                    <div class="px-3.5 flex font-medium bg-primary-10 rounded items-center gap-4 text-sm text-base-60 py-3">
-                                                        <MoonSvg />
-                                                        <span>Closed</span>
-
-                                                    </div>
-                                                       
                                                 </div>
-                                    
                                             </div>
                                         </div>
                                         <div
@@ -1166,7 +1173,7 @@ async function confirmDelete() {
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        
+
                                                     />
                                                     <label
                                                         :for="`dateWeekly-${index}`"
@@ -1233,11 +1240,11 @@ async function confirmDelete() {
                                                 </template>
                                             </div>
                                             <!-- field -->
-                                           
+
                                                  <div
                                                      @click="date.repeatIn = 'monthly'"
                                                      class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
-                                                   
+
                                                  >
                                                      <span
                                                          class="inline-flex items-center gap-3"
@@ -1248,7 +1255,7 @@ async function confirmDelete() {
                                                              value="monthly"
                                                              :id="`dateMonthly-${index}`"
                                                              class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                         
+
                                                          />
                                                          <label
                                                              :for="`dateMonthly-${index}`"
@@ -1315,7 +1322,7 @@ async function confirmDelete() {
                                                      </template>
                                                  </div>
 
-                                           
+
                                             <!-- field -->
                                             <label
                                                 :for="`dateYearly-${index}`"
@@ -1436,7 +1443,7 @@ async function confirmDelete() {
                     </div>
                 </template>
             </div>
-            
+
             <div class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
             <!-- Block Dates -->
             <div class="space-y-6 mt-6">
@@ -1473,8 +1480,8 @@ async function confirmDelete() {
                     </template>
                     <template v-else>
                         <div class="space-y-6 mt-8">
-                            <div class="flex items-start gap-4"  v-for="(date, index) in blockDates"
-                            :key="index">
+                            <div class="flex items-start gap-4"  v-for="(date, blockIndex) in blockDates"
+                            :key="blockIndex">
                                 <template v-if="date.start_date && date.end_date">
                                     <div
                                             class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
@@ -1510,7 +1517,7 @@ async function confirmDelete() {
                                         </div>
                                     <button
                                         class="text-alert-red hover:text-alert-red/90 mt-6"
-                                        @click.prevent="removeBlockDateFromList(index)"
+                                        @click.prevent="removeBlockDateFromList(blockIndex)"
                                     >
                                         <DeleteSvg />
                                     </button>
@@ -1519,7 +1526,7 @@ async function confirmDelete() {
                         </div>
                     </template>
                 </form>
-            
+
             </div>
             <!-- <Button
                 @button-clicked="saveDate"
@@ -1545,9 +1552,9 @@ async function confirmDelete() {
                     <div class="space-y-4">
                         <div
                             class="flex items-center"
-                            v-for="(discount, index) in dates[selectedDateIndex]
+                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="index"
+                            :key="discountIndex"
                         >
                             <Input
                                 v-model="discount.min"
@@ -1565,7 +1572,7 @@ async function confirmDelete() {
                                 min="0"
                                 placeholder="Unlimited"
                                 @update:model-value="
-                                    calculatePriceDiscount(index)
+                                    calculatePriceDiscount(discountIndex)
                                 "
                                 autofocus
                             />
@@ -1583,9 +1590,9 @@ async function confirmDelete() {
                     <div class="space-y-4">
                         <div
                             class="flex items-center"
-                            v-for="(discount, index) in dates[selectedDateIndex]
+                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="index"
+                            :key="discountIndex"
                         >
                             <Input
                                 v-model="discount.amount"

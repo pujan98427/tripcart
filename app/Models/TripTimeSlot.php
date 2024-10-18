@@ -16,4 +16,9 @@ class TripTimeSlot extends Model
         'time_slots',
         'is_hours_enabled',
     ];
+
+    protected $casts = [
+        'time_slots' => 'array',
+        'is_hours_enabled' => 'boolean',
+    ];
 }

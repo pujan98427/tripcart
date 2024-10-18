@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('trip_id');
             $table->unsignedBigInteger('trip_date_id');
-            $table->json('time_slots')->nullable();
+            $table->text('time_slots')->nullable();
             $table->boolean('is_hours_enabled')->default(false);
             $table->foreign('trip_id')->references('id')->on('trips')->cascadeOnDelete();
             $table->foreign('trip_date_id')->references('id')->on('trip_dates')->cascadeOnDelete();
