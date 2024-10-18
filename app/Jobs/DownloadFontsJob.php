@@ -38,7 +38,9 @@ class DownloadFontsJob implements ShouldQueue
     public function handle()
     {
         try {
+            Log::info('Domain: ' . $this->agencyDomain);
             $this->client = new Client(); // Initialize the Guzzle client
+            Log::info("New Client initiated");
             // Fetch the CSS and download the fonts as needed
             $this->downloadFonts($this->fontLink, $this->fontName, $this->type, $this->agencyDomain);
         } catch (\Exception $e) {
