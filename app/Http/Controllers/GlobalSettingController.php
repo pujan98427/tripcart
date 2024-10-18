@@ -97,8 +97,7 @@ class GlobalSettingController extends Controller
         $fontLink = "https://fonts.googleapis.com/css?family={$fontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
 
         try{
-            Log::info("Dispatching job to download fonts and CSS");
-            DownloadFontsJob::dispatch($fontLink, $fontName, $type);
+            DownloadFontsJob::dispatch($fontLink, $fontName, $type, userAgency('domain'));
             return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
         } catch(\Exception $e){
             Log::error('Font download failed: ' . $e->getMessage());
