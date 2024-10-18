@@ -60,13 +60,17 @@ class DownloadFontsJob implements ShouldQueue
         
         // Ensure the directory exists
         if (!File::exists($cssFilePath)) {
+            Log::info("Creating directory: $cssFilePath");
             File::makeDirectory($cssFilePath, 0755, true);
+        }else{
+            Log::info("Directory exists: $cssFilePath");
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
 
         // Delete the existing CSS file if it exists
         if (File::exists($cssFilePath)) {
+            Log::info("Base file exists");
             return true; // No need to re-download
         }
 
@@ -99,10 +103,14 @@ class DownloadFontsJob implements ShouldQueue
 
         // Step 6: Save the updated CSS content to the local file
         if (!File::exists(dirname($cssFilePath))) {
+            Log::info("Creating directory: " . dirname($cssFilePath));
             File::makeDirectory(dirname($cssFilePath), 0755, true);
+        } else{
+            Log::info("Directory exists: " . dirname($cssFilePath));
         }
         File::put($cssFilePath, $updatedCss);
 
+        Log::info("Downloaded fonts for $fontName");
         return true;
     }
 
