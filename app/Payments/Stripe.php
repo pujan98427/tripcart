@@ -7,19 +7,15 @@ namespace App\Payments;
 use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
-use App\Exceptions\PaymentException;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
-use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Route;
 use Stripe\Checkout\Session;
 
 class Stripe extends Payment
 {
-
     public function processPayment(): string | int
     {
         try {
@@ -30,65 +26,34 @@ class Stripe extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED);
 
             $currency  = BookingService::getCurrencyCode($this->booking, false);
-            if (Route::current()->parameter('account')) {
-                $session = Session::create([
-                    'line_items' => [
-                        [
-                            'price_data' => [
-                                'currency' => $currency,
-                                'product_data' => [
-                                    'name' => $this->booking->trip->name,
-                                ],
-                                'unit_amount' => $orderAmount * 100,
+            $session = Session::create([
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => $currency,
+                            'product_data' => [
+                                'name' => $this->booking->trip->name,
                             ],
-                            'quantity' => 1,
+                            'unit_amount' => $orderAmount * 100,
                         ],
+                        'quantity' => 1,
                     ],
-                    'mode' => 'payment',
-                    'success_url' => urldecode(
-                        route(
-                            'payments.success',
-                            [
-                                'paymentId' => encrypt($payment->id),
-                                'session_id' => '{CHECKOUT_SESSION_ID}',
-                            ]
-                        )
-                    ),
-                    'cancel_url' => route(
-                        'payments.cancel',
-                        ['paymentId' => encrypt($payment->id)]
-                    ),
-                ]);
-            } else {
-                $session = Session::create([
-                    'line_items' => [
+                ],
+                'mode' => 'payment',
+                'success_url' => urldecode(
+                    route(
+                        'payments.success',
                         [
-                            'price_data' => [
-                                'currency' => $currency,
-                                'product_data' => [
-                                    'name' => $this->booking->trip->name,
-                                ],
-                                'unit_amount' => $orderAmount * 100,
-                            ],
-                            'quantity' => 1,
-                        ],
-                    ],
-                    'mode' => 'payment',
-                    'success_url' => urldecode(
-                        route(
-                            'payments.success',
-                            [
-                                'paymentId' => encrypt($payment->id),
-                                'session_id' => '{CHECKOUT_SESSION_ID}',
-                            ]
-                        )
-                    ),
-                    'cancel_url' => route(
-                        'payments.cancel',
-                        ['paymentId' => encrypt($payment->id)]
-                    ),
-                ]);
-            }
+                            'paymentId' => encrypt($payment->id),
+                            'session_id' => '{CHECKOUT_SESSION_ID}',
+                        ]
+                    )
+                ),
+                'cancel_url' => route(
+                    'payments.cancel',
+                    ['paymentId' => encrypt($payment->id)]
+                ),
+            ]);
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
