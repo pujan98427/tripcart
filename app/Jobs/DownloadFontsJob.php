@@ -163,7 +163,7 @@ class DownloadFontsJob implements ShouldQueue
     {
         foreach ($woff2Urls as $woff2Url) {
             $filename = basename($woff2Url);
-            $localUrl = '/' . $this->fontsDir . '/' . $fontName . '/' . $filename;
+            $localUrl = '/fonts' . '/' . $fontName . '/' . $filename;
             $cssContent = str_replace($woff2Url, $localUrl, $cssContent);
         }
         return $cssContent;
