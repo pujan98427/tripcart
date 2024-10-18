@@ -29,7 +29,7 @@ class DownloadFontsJob implements ShouldQueue
         public string $agencyDomain
         )
     {
-        $this->fontsDir = 'fonts';
+        $this->fontsDir = 'public/fonts';
     }
 
     /**
@@ -38,9 +38,7 @@ class DownloadFontsJob implements ShouldQueue
     public function handle()
     {
         try {
-            Log::info('Domain: ' . $this->agencyDomain);
             $this->client = new Client(); // Initialize the Guzzle client
-            Log::info("New Client initiated");
             // Fetch the CSS and download the fonts as needed
             $this->downloadFonts($this->fontLink, $this->fontName, $this->type, $this->agencyDomain);
         } catch (\Exception $e) {
@@ -60,17 +58,13 @@ class DownloadFontsJob implements ShouldQueue
         
         // Ensure the directory exists
         if (!File::exists($cssFilePath)) {
-            Log::info("Creating directory: $cssFilePath");
             File::makeDirectory($cssFilePath, 0755, true);
-        }else{
-            Log::info("Directory exists: $cssFilePath");
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
 
         // Delete the existing CSS file if it exists
         if (File::exists($cssFilePath)) {
-            Log::info("Base file exists");
             return true; // No need to re-download
         }
 
@@ -103,14 +97,10 @@ class DownloadFontsJob implements ShouldQueue
 
         // Step 6: Save the updated CSS content to the local file
         if (!File::exists(dirname($cssFilePath))) {
-            Log::info("Creating directory: " . dirname($cssFilePath));
             File::makeDirectory(dirname($cssFilePath), 0755, true);
-        } else{
-            Log::info("Directory exists: " . dirname($cssFilePath));
         }
         File::put($cssFilePath, $updatedCss);
 
-        Log::info("Downloaded fonts for $fontName");
         return true;
     }
 
