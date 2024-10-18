@@ -27,8 +27,7 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
-
+        $trip = Trip::with(['dates.prices.groupDiscounts','dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
