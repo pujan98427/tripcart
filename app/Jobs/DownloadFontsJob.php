@@ -36,6 +36,7 @@ class DownloadFontsJob implements ShouldQueue
      */
     public function handle()
     {
+        Log::info("Initiating font download for {$this->fontName}");
         try {
             $this->client = new Client(); // Initialize the Guzzle client
             // Fetch the CSS and download the fonts as needed
@@ -60,6 +61,8 @@ class DownloadFontsJob implements ShouldQueue
             File::makeDirectory($cssFilePath, 0755, true);
         }
 
+        Log::info("Agency directory for fonts created");
+
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
 
         // Delete the existing CSS file if it exists
@@ -75,6 +78,7 @@ class DownloadFontsJob implements ShouldQueue
             }
         }
 
+        Log::info("Removed existing CSS files");
         // Step 2: Fetch the CSS content from the URL
         $cssContent = $this->fetchCss($fontUrl);
 
@@ -86,11 +90,13 @@ class DownloadFontsJob implements ShouldQueue
         // Step 3: Extract WOFF2 URLs from the CSS
         $woff2Urls = $this->extractWoff2Urls($cssContent);
 
+        Log::info("Extracted WOFF2 URLs from CSS");
         // Step 4: Download WOFF2 files and save locally
         foreach ($woff2Urls as $woff2Url) {
             $this->downloadWoff2File($woff2Url, $fontName);
         }
 
+        Log::info("Downloaded WOFF2 files");
         // Step 5: Update the CSS content to use local WOFF2 files
         $updatedCss = $this->updateCssForLocalFiles($cssContent, $woff2Urls, $fontName);
 
@@ -98,8 +104,10 @@ class DownloadFontsJob implements ShouldQueue
         if (!File::exists(dirname($cssFilePath))) {
             File::makeDirectory(dirname($cssFilePath), 0755, true);
         }
+        Log::info("Saving updated CSS to: $cssFilePath");
         File::put($cssFilePath, $updatedCss);
 
+        Log::info("Font download completed for: $fontName");
         return true;
     }
 
