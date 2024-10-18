@@ -144,7 +144,7 @@ class ShowMaster extends Component
         $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
 
         if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css")))) {
-            return asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css");
+            return \App::environment('local') ? asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css") : secure_asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css");
         } else {
             $fontFamilyVariants = "";
             if (count($fontFamilyComponents) > 2) {
