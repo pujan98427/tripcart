@@ -6,10 +6,9 @@ use App\Http\Requests\GlobalSettingRequest;
 use App\Http\Resources\GlobalSettingResource;
 use App\Models\GlobalSetting;
 use App\Response\ApiResponse;
+use App\Services\DownloadFontService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use App\Jobs\DownloadFontsJob;
 
 class GlobalSettingController extends Controller
 {
@@ -97,7 +96,8 @@ class GlobalSettingController extends Controller
         $fontLink = "https://fonts.googleapis.com/css?family={$fontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
 
         try{
-            DownloadFontsJob::dispatch($fontLink, $fontName, $type, userAgency('domain'));
+            $fontService = new DownloadFontService();
+            $fontService->downloadFonts($fontLink, $fontName, $type, userAgency('domain'));
             return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
         } catch(\Exception $e){
             Log::error('Font download failed: ' . $e->getMessage());

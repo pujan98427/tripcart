@@ -1,52 +1,22 @@
 <?php
 
-namespace App\Jobs;
+namespace App\Services;
 
 use GuzzleHttp\Client;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
-class DownloadFontsJob implements ShouldQueue
+class DownloadFontService
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    protected $fontsDir = 'public/fonts';
 
-    // Directory to save fonts
-    protected $fontsDir;
+    // Guzzle client for making HTTP requests
     protected $client;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(
-        public string $fontLink,
-        public string $fontName,
-        public string $type,
-        public string $agencyDomain
-        )
+    public function __construct()
     {
-        $this->fontsDir = 'public/fonts';
+        $this->client = new Client();
     }
-
-    /**
-     * Execute the job.
-     */
-    public function handle()
-    {
-        try {
-            $this->client = new Client(); // Initialize the Guzzle client
-            // Fetch the CSS and download the fonts as needed
-            $this->downloadFonts($this->fontLink, $this->fontName, $this->type, $this->agencyDomain);
-        } catch (\Exception $e) {
-            Log::error("Font download failed for {$this->fontName}: " . $e->getMessage());
-            throw $e;
-        }
-    }
-
     public function downloadFonts($url, $fontName, $type = 'base', $agencyDomain)
     {
         // Step 1: Get the font URL from the request
