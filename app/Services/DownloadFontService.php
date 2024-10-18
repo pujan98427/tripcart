@@ -28,7 +28,7 @@ class DownloadFontService
         
         // Ensure the directory exists
         if (!File::exists($cssFilePath)) {
-            File::makeDirectory($cssFilePath, 0755, true);
+            mkdir($cssFilePath, 0755, true);
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
@@ -67,7 +67,7 @@ class DownloadFontService
 
         // Step 6: Save the updated CSS content to the local file
         if (!File::exists(dirname($cssFilePath))) {
-            File::makeDirectory(dirname($cssFilePath), 0755, true);
+            mkdir(dirname($cssFilePath), 0755, true);
         }
         File::put($cssFilePath, $updatedCss);
 
@@ -112,7 +112,7 @@ class DownloadFontService
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename;
 
         if (!File::exists(dirname($filePath))) {
-            File::makeDirectory(dirname($filePath), 0755, true);
+            mkdir(dirname($filePath), 0755, true);
         }
 
         try {
