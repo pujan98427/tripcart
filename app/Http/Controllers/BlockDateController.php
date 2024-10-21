@@ -7,6 +7,7 @@ use App\Http\Resources\BlockDateResource;
 use App\Models\BlockDate;
 use App\Models\Trip;
 use App\Response\ApiResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 
 class BlockDateController extends Controller
@@ -51,6 +52,17 @@ class BlockDateController extends Controller
                 'repeat_every_year' => (bool) $date['repeat_every_year'],
             ]);
             $data[$index]['identifier'] = Crypt::encryptString($blockDate->id);
+        }
+
+        if(!isset($tripId)){
+            // Remove the cache of all the trips if the block date is global
+            $agencyTrips = Trip::where('agency_id', userAgency('id'))->pluck('id');
+            foreach($agencyTrips as $tripId){
+                $trip_date_service_cache_name = "trip_date_service_" . $tripId;
+                $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $tripId;
+                Cache::forget($trip_date_service_cache_name);
+                Cache::forget($trip_next_departure_service_cache_name);
+            }
         }
 
         return ApiResponse::success(['blockDates' => $data], 'Block dates added successfully');
