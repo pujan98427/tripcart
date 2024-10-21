@@ -255,19 +255,23 @@ class AgencyController extends Controller
                 $cname = 'tripcart.site';
 
                 $cloudFlare = new CloudFlare();
-                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $cname, 'CNAME');
-
+                $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain,'35d9d52c0b280d5b155d23c049119fd8');
+                // $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $cname, 'CNAME');
                 /*
                  * Get zone id and nameservers from Cloudflare
                  * and save to agency
                  */
-                $zone = $cloudFlareResponse['zone'] ?? null;
-                if (isset($zone->id)) {
-                    $agency->cloudflare_zone_id = $zone->id;
-                    $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
-                    $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
+                if (isset($cloudFlareResponse->result)) {
+                    $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
                     $agency->save();
                 }
+                // $zone = $cloudFlareResponse['zone'] ?? null;
+                // if (isset($zone->id)) {
+                //     $agency->cloudflare_zone_id = $zone->id;
+                //     $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
+                //     $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
+                //     $agency->save();
+                // }
             } else {
                 /**
                  * Reset fields if custom domain is not provided
@@ -275,7 +279,8 @@ class AgencyController extends Controller
                  */
                 if (!blank($agency->cloudflare_zone_id)) {
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeZone($agency->cloudflare_zone_id);
+                    // $cloudFlareResponse = $cloudFlare->removeZone($agency->cloudflare_zone_id);
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname('35d9d52c0b280d5b155d23c049119fd8',$agency->cloudflare_zone_id);
                 }
 
                 $agency->cloudflare_zone_id = null;
