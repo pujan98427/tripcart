@@ -79,6 +79,7 @@
 
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
+                                :tripType="$tripType"
                                 :pricing="$pricing"
                                 :currency="$currency"
                                 :highlight="$highlight"
@@ -102,6 +103,7 @@
                     >
                         <livewire:trip-detail-nav
                             :trip="[
+                            'tripType' => $tripType,
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
                             'includeExclude' => $hasIncludeExcludes ? true : false,
@@ -149,8 +151,7 @@
                             />
                         </section>
                     @endif
-
-                    @if ($dates && count($dates["dates"]) > 0)
+                    @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                         <section
                             id="availability"
                             class="lg:mb-16 mb-8 scroll-mt-16 trip-availability"
@@ -212,6 +213,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <div class="sticky top-6">
                         <livewire:trip-booking-widget
+                            :tripType="$tripType"
                             :pricing="$pricing"
                             :currency="$currency"
                             :highlight="$highlight"
