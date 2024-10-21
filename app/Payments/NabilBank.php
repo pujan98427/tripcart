@@ -4,112 +4,68 @@ declare(strict_types=1);
 
 namespace App\Payments;
 
-use App\Enums\PaymentGatewayCredentialFieldKeyType;
-use App\Enums\PaymentGatewayType;
-use App\Enums\PaymentStatusType;
-use App\Exceptions\UserPaymentCredentialNotFoundException;
-use App\Models\Payment as PaymentModel;
-use App\Services\Booking\BookingService;
+
 use Exception;
-use Illuminate\Support\Facades\Log;
-use Stripe\Checkout\Session;
 
-class NabilBank extends Payment
+class NabilPaymentService
 {
-    public function processPayment(): string | int
+    protected string $url;
+    protected string $certFile;
+    protected string $keyFile;
+
+    public function __construct()
     {
-        try {
-            $this->setConfig();
-            \Stripe\Stripe::setApiKey($this->config['secret_key']);
-
-            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-            $payment = $this->createPayment(PaymentStatusType::STARTED);
-
-            $currency  = BookingService::getCurrencyCode($this->booking, false);
-            $session = Session::create([
-                'line_items' => [
-                    [
-                        'price_data' => [
-                            'currency' => $currency,
-                            'product_data' => [
-                                'name' => $this->booking->trip->name,
-                            ],
-                            'unit_amount' => $orderAmount * 100,
-                        ],
-                        'quantity' => 1,
-                    ],
-                ],
-                'mode' => 'payment',
-                'success_url' => urldecode(
-                    route(
-                        'payments.success',
-                        [
-                            'paymentId' => encrypt($payment->id),
-                            'session_id' => '{CHECKOUT_SESSION_ID}',
-                        ]
-                    )
-                ),
-                'cancel_url' => route(
-                    'payments.cancel',
-                    ['paymentId' => encrypt($payment->id)]
-                ),
-            ]);
-
-            $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
-            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
-
-            return $session->url;
-        } catch (Exception $exception) {
-            Log::error($exception->getMessage());
-            abort(404, 'Payment failed');
-        }
+        $this->url = "https://api.compassplus.com:11611/Exec";
+        $this->certFile = base_path('payment/test/tripcart.com.crt');
+        $this->keyFile = base_path('payment/test/tripcart.com.key');
     }
 
-    /**
-     * @throws UserPaymentCredentialNotFoundException
-     */
-    public function setConfig(): void
+    public function pay(int $orderId, $amount, $approveUrl, $cancelUrl, $declineUrl): string
     {
-        $this->setPaymentGatewayType(PaymentGatewayType::STRIPE);
-        $userCredentials = $this->getUserCredentials();
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>
+            <TKKPG>
+                <Request>
+                    <Operation>CreateOrder</Operation>
+                    <Language>EN</Language>
+                    <Order>
+                        <OrderType>Purchase</OrderType>
+                        <Merchant>NABIL106757</Merchant>
+                        <Amount>' . $amount . '</Amount>
+                        <Currency>524</Currency>
+                        <Description>' . $orderId . '</Description>
+                        <ApproveURL>' . $approveUrl . '</ApproveURL>
+                        <CancelURL>' . $cancelUrl . '</CancelURL>
+                        <DeclineURL>' . $declineUrl . '</DeclineURL>
+                        <Fee>0</Fee>
+                    </Order>
+                </Request>
+            </TKKPG>';
 
-        $this->config = [
-            'publishable_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-            'secret_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
-        ];
-    }
 
-    public function success(array $request, PaymentModel $payment): PaymentModel|null
-    {
-        $this->setConfig();
-        \Stripe\Stripe::setApiKey($this->config['secret_key']);
+        $headers = array(
+            "Content-type: text/xml",
+            "Content-length: " . strlen($xml),
+            "Connection: close",
+        );
 
-        $sessionId = $request['session_id'];
-        $response = Session::retrieve($sessionId);
-        if (
-            isset($response['status'])
-            && $response['status'] == 'complete'
-            && $payment['session_id'] === session()->getId()
-            && $this->verifyAmount($response->toArray())
-            && $this->paymentRepository->updateStatus(
-                $payment,
-                PaymentStatusType::COMPLETED,
-                $this->booking->user_id
-            )
-        ) {
-            return $payment;
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL,$this->url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $xml);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_SSLCERT, $this->certFile);
+        curl_setopt($ch, CURLOPT_SSLKEY, $this->keyFile);
+
+        $data = curl_exec($ch);
+        curl_close($ch);
+
+        if (!$data) {
+            throw new Exception('Failed to connect to payment gateway');
+        } else {
+            return htmlentities($data);
         }
-
-        return null;
-    }
-
-    private function verifyAmount(array $response): bool
-    {
-        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
-            return true;
-        }
-
-        return false;
     }
 }
+
