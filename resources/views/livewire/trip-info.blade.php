@@ -106,4 +106,3 @@
         @endif
     @endforeach
 </div>
-<script src="{{ asset("js/all.min.js") }}"></script>
