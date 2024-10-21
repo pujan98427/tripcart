@@ -88,7 +88,7 @@ const basicSEO = ref([
     },
     {
         title: "Focus Keyword not found in the SEO Meta Description.",
-        warning:"Don't forget to include the Focus Keyword in the SEO meta description.",
+        warning:"Don't forget to include the Focus Keyword in the SEO Meta Description.",
         slug: "focus-keyword-to-seo-meta-description",
         alt: "You've included the Focus Keyword in the Meta Description. Awesome!",
         status: "fail",
@@ -115,10 +115,10 @@ const basicSEO = ref([
         status: "fail",
     },
     {
-        title: "Make sure your content is at least 600 words long.",
+        title: "Word Count: {word_count}. Make sure your content is at least 600 words long.",
         warning: "Content is {word_count} words long. Consider using at least 600 words.",
         slug: "content-word-count",
-        alt: "Congrats, your content is at least 600 words!",
+        alt: "Word Count: {word_count}. Congrats, your content is at least 600 words!",
         status: "fail",
     },
 ]);
@@ -140,7 +140,7 @@ const additionalSEO = ref([
     },
     {
         title: "The Keyword Density is 0. Try to reach around 1%.",
-        warning:"Focus Keyword and its variations appear 0 times in the post.",
+        warning:"The Keyword Density is 0. Try to reach around 1%.",
         slug: "keyword-density",
         alt: "Keyword Density is {focus_keyword_density}. Perfect balance!",
         status: "fail",
@@ -167,8 +167,8 @@ const additionalSEO = ref([
         status: "fail",
     },
     {
-        title: "Add internal links in your content.",
-        warning: "Add internal links in your content.",
+        title: "Remember to add internal links in the content.",
+        warning: "Remember to add internal links in the content.",
         slug: "internal-links-in-content",
         alt: "You are linking to other resources on your website which is great.",
         status: "fail",
@@ -184,17 +184,17 @@ const additionalSEO = ref([
 
 const titleReadabilitySEO = ref([
     {
-        title: "The Focus Keyword does not appear at the beginning of the SEO title.",
-        warning:"Ensure the Focus Keyword is positioned at the beginning of the SEO title.",
+        title: "The Focus Keyword does not appear at the beginning of the SEO Title.",
+        warning:"Ensure the Focus Keyword is positioned at the beginning of the SEO Title.",
         slug: "focus-keyword-near-beginning-of-seo-title",
-        alt: "The Focus Keyword is appropriately placed at the beginning of your SEO title.",
+        alt: "The Focus Keyword is appropriately placed at the beginning of your SEO Title.",
         status: "fail",
     },
     {
-        title: "Consider including a number in the SEO title.",
-        warning: "Consider including a number in the SEO title.",
+        title: "Consider including a number in the SEO Title.",
+        warning: "Consider including a number in the SEO Title.",
         slug: "seo-title-doesnt-contain-number",
-        alt: "The SEO title includes a number.",
+        alt: "The SEO Title includes a number.",
         status: "fail",
     },
 ]);
@@ -693,7 +693,6 @@ const checkFocusKeyword = async (): void => {
         const keywordDensityIndex = additionalSEO.value.findIndex(
             (el) => el.slug === "keyword-density",
         );
-
         if (keywordDensityIndex !== -1) {
             // Appearance of the focus keyword
             const combinationAppears = focusKeywordsForOperation.length ?
@@ -705,23 +704,21 @@ const checkFocusKeyword = async (): void => {
             const keywordDensity = focusKeywordsForOperation.length
                 ? ((combinationAppears / wordCount) * 100).toFixed(2)
                 : "0.00";
-            additionalSEO.value[keywordDensityIndex].alt = additionalSEO.value[keywordDensityIndex].alt.replaceAll(
-                "{focus_keyword_density}",
-                keywordDensity,
-            );
+
             if (combinationAppears) {
                 if(Number(keywordDensity) <= 0.5){
                     additionalSEO.value[keywordDensityIndex].warning = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
                     additionalSEO.value[keywordDensityIndex].status = "warning";
                 }else if(Number(keywordDensity) > 2.5) {
-                    additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
+                    additionalSEO.value[keywordDensityIndex].title = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
                     additionalSEO.value[keywordDensityIndex].status = "fail";
                 }else{
                     additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is ${keywordDensity}. Perfect balance!`;
                     additionalSEO.value[keywordDensityIndex].status = "correct";
                 }
             } else {
-                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].warning = "The Keyword Density is 0. Try to reach around 1%.";
+                additionalSEO.value[keywordDensityIndex].alt = "Keyword Density is {focus_keyword_density}. Perfect balance!";
                 additionalSEO.value[keywordDensityIndex].status = "fail";
             }
         }
@@ -780,8 +777,9 @@ const checkFocusKeyword = async (): void => {
         const wordCount = pageContentText?.split(/\s+/)?.length;
 
         // Replace placeholders with the word count
-        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[contentWordCountIndex].alt.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].warning = basicSEO.value[contentWordCountIndex].warning.replaceAll("{word_count}", wordCount);
         basicSEO.value[contentWordCountIndex].title = basicSEO.value[contentWordCountIndex].title.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[contentWordCountIndex].alt.replaceAll("{word_count}", wordCount);
 
         // Update the status based on word count
         basicSEO.value[contentWordCountIndex].status = wordCount >= 600 ? "correct" : "fail";
@@ -831,9 +829,9 @@ const checkFocusKeyword = async (): void => {
 
         // Set statuses based on the presence of external links
         additionalSEO.value[linkOutToExternalResourcesIndex].status =
-            isExternalLink ? "correct" : "fail";
+            isExternalLink ? "correct" : "warning";
         additionalSEO.value[dofollowLinksToExternalResourcesIndex].status =
-            isExternalLink ? "correct" : "fail";
+            isExternalLink ? "correct" : "warning";
     }
 
     // Find the index of the internal links in content in additionalSEO
