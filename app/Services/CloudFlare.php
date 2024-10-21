@@ -227,15 +227,12 @@ class CloudFlare
     public function addCustomHostname($domain,$zoneId){
         $url = str_replace("{zoneId}", $zoneId, $this->URL['addCustomHostname']);
         $domain = $this->cleanDomain($domain);
-        Log::info($domain);
+
         $payload = [
             'hostname' => $domain,
         ];
-        Log::info($payload);
-        Log::info($url);
         try {
             $response = Http::withHeaders($this->headers)->post($url, $payload);
-            Log::info($response->body());
             return json_decode($response->body());
         } catch (\Exception $e) {
             Log::error($e->getMessage());
@@ -254,7 +251,6 @@ class CloudFlare
 
         try {
             $response = Http::withHeaders($this->headers)->delete($url);
-            Log::info($response->body());
             return json_decode($response->body());
         } catch (\Exception $e) {
             Log::error($e->getMessage());
