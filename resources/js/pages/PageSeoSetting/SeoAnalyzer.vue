@@ -118,7 +118,7 @@ const basicSEO = ref([
         title: "Word Count: {word_count}. Make sure your content is at least 600 words long.",
         warning: "Content is {word_count} words long. Consider using at least 600 words.",
         slug: "content-word-count",
-        alt: "Congrats, your content is at least 600 words!",
+        alt: "Word Count: {word_count}. Congrats, your content is at least 600 words!",
         status: "fail",
     },
 ]);
@@ -779,6 +779,7 @@ const checkFocusKeyword = async (): void => {
         // Replace placeholders with the word count
         basicSEO.value[contentWordCountIndex].warning = basicSEO.value[contentWordCountIndex].warning.replaceAll("{word_count}", wordCount);
         basicSEO.value[contentWordCountIndex].title = basicSEO.value[contentWordCountIndex].title.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[contentWordCountIndex].alt.replaceAll("{word_count}", wordCount);
 
         // Update the status based on word count
         basicSEO.value[contentWordCountIndex].status = wordCount >= 600 ? "correct" : "fail";
@@ -828,9 +829,9 @@ const checkFocusKeyword = async (): void => {
 
         // Set statuses based on the presence of external links
         additionalSEO.value[linkOutToExternalResourcesIndex].status =
-            isExternalLink ? "correct" : "fail";
+            isExternalLink ? "correct" : "warning";
         additionalSEO.value[dofollowLinksToExternalResourcesIndex].status =
-            isExternalLink ? "correct" : "fail";
+            isExternalLink ? "correct" : "warning";
     }
 
     // Find the index of the internal links in content in additionalSEO
