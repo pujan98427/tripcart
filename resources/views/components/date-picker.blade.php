@@ -170,6 +170,7 @@
             no_of_days: [],
             blankdays: [],
             prices: {},
+            datePricesFlatMap: [],
             initDate() {
                 let today;
                 if (this.selectedDate) {
@@ -180,9 +181,8 @@
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
                 this.datepickerValue = this.formatDateForDisplay(today);
-                let datePrices = dates
-                    .flatMap((date) => date)
-                    .map((date) => {
+                this.datePricesFlatMap = dates.flatMap((date) => date);
+                let datePrices = this.datePricesFlatMap.map((date) => {
                         return {
                             [date.start.start_at.split(' ')[0]]:
                                 `${currency}${date.price.selling}`,
@@ -191,10 +191,7 @@
                 this.prices = Object.assign({}, ...datePrices);
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                this.$dispatch('date-selected', {
-                    date: this.datepickerValue,
-                    price: this.price,
-                });
+                this.dispatchData();
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
@@ -228,9 +225,25 @@
                 this.showDatepicker = false;
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.dispatchData();
+            },
+            dispatchData(){
+                const [day, month, year] = this.datepickerValue.split('-');
+                let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                let matchedDate = this.datePricesFlatMap.find(item => {
+                    let startDate = item.start.start_at.split(' ')[0];
+                    return startDate === generatedDate;
+                });
+                let timeSlots = [];
+                if (matchedDate) {
+                    let selectedDate = new Date(`${year}-${month}-${day}`);
+                    let dayName = selectedDate.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+                    timeSlots = matchedDate.timeSlots.find(slot => slot.day == dayName)?.slots;
+                }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
                     price: this.price,
+                    timeSlots: timeSlots
                 });
             },
             getNoOfDays() {

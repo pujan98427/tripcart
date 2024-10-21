@@ -51,10 +51,27 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::where('slug', $dateSlug)->first();
+        $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
         $trip = Trip::where('id', $tripDate->trip_id)->first();
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
         $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
+        $timeSlots = [];
+
+        if($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
+            // Assuming time_slots is an array
+            $slots = $tripDate->timeSlot->time_slots;
+
+            // Filter time slots where is_enabled is true and nested 'slots' have valid values
+            $timeSlots = array_filter($slots, function($slot) {
+                // Remove null and empty string elements from the nested 'slots' array
+                $isSlotsAvailable = array_filter($slot['slots'], function($value) {
+                    return !is_null($value) && $value !== "";
+                });
+
+                // Return only if 'is_enabled' is true and there are valid slots
+                return $slot['is_enabled'] == true && !empty($isSlotsAvailable);
+            });
+        }
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
@@ -73,6 +90,7 @@ class RepeatDateService
                 $startingDate->format('Y-m-d')
             ),
             'hasGroupDiscount' => $hasGroupDiscount,
+            'timeSlots' => $timeSlots
         ];
     }
 
