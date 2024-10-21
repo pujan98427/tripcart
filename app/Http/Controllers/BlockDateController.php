@@ -57,9 +57,9 @@ class BlockDateController extends Controller
         if(!isset($tripId)){
             // Remove the cache of all the trips if the block date is global
             $agencyTrips = Trip::where('agency_id', userAgency('id'))->pluck('id');
-            foreach($agencyTrips as $tripId){
-                $trip_date_service_cache_name = "trip_date_service_" . $tripId;
-                $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $tripId;
+            foreach($agencyTrips as $agencyTripId){
+                $trip_date_service_cache_name = "trip_date_service_" . $agencyTripId;
+                $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $agencyTripId;
                 Cache::forget($trip_date_service_cache_name);
                 Cache::forget($trip_next_departure_service_cache_name);
             }
