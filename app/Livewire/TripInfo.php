@@ -15,7 +15,7 @@ class TripInfo extends Component
             $icons = json_decode($iconList, true);
             $this->tripInfos = $tripInfos->map(function($info) use($icons) {
                 // Setting the value to null if it's value is null
-                if(!$info['value']){
+                if(!isset($info['value']) && !$info['value']){
                     return null;
                 }
                 // Setting the path and viewBox for the icon
