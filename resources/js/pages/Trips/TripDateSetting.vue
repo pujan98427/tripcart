@@ -361,7 +361,12 @@ function warningIfRepeatDateExceeds(
 async function fetchDates() {
     try{
         const response = await getTripDate(useTrip.getOldSlug);
-        dates.value = response.data.data;
+        dates.value = response.data.data.map(item => {
+            return {
+                ...item,
+                timeSlots: item.timeSlots.length === 0 ? timeSlots.value : item.timeSlots
+            };
+        });
     }catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
