@@ -6,8 +6,9 @@ use App\Http\Requests\GlobalSettingRequest;
 use App\Http\Resources\GlobalSettingResource;
 use App\Models\GlobalSetting;
 use App\Response\ApiResponse;
+use App\Services\DownloadFontService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class GlobalSettingController extends Controller
 {
@@ -50,6 +51,15 @@ class GlobalSettingController extends Controller
                 'user_id' => auth()->id(),
                 'typography_setting' => $data['typography_setting'] ? json_encode($data['typography_setting']) : null,
             ]);
+            // For base font
+            $baseFontFamily = data_get($data, 'typography_setting.base_font.font_family.value');
+            $headingFontFamily = data_get($data, 'typography_setting.heading_font.font_family.value');
+            if($baseFontFamily){
+                $this->generateFontLinkAndName($baseFontFamily, 'base');
+            }
+            if($headingFontFamily){
+                $this->generateFontLinkAndName($headingFontFamily, 'heading');
+            }
         }
         if(array_key_exists('button_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
@@ -70,5 +80,45 @@ class GlobalSettingController extends Controller
         return response()->json([
             'message' => "Saved successfully"
         ], 200);
+    }
+
+    public function generateFontLinkAndName($font, $type = 'base')
+    {
+        $fontComponents = explode(',', $font);
+        $fontFamilyOnly = $fontComponents[0];
+        $fontName = $this->getFormattedFontName($fontFamilyOnly);
+        $fontFamilyOnly = str_replace(' ', '+', $fontFamilyOnly);
+        $headingFontFamilyVariants = "";
+        if(count($fontComponents) > 2){
+            $headingFontFamilyVariants = $this->getFontFamilyVariants($fontComponents);
+        }
+
+        $fontLink = "https://fonts.googleapis.com/css?family={$fontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
+
+        try{
+            $fontService = new DownloadFontService();
+            $fontService->downloadFonts($fontLink, $fontName, $type, userAgency('domain'));
+            return response()->json(['message' => 'Fonts and CSS downloaded successfully']);
+        } catch(\Exception $e){
+            Log::error('Font download failed: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getFormattedFontName($fontFullName)
+    {
+        return str_replace(' ', '-', strtolower($fontFullName));
+    }
+    
+    public function getFontFamilyVariants($components) : string
+    {
+        $variants = "";
+        for($i = 2; $i < count($components); $i++){
+            $variants .= trim($components[$i], ' ');
+            if ($i < count($components) - 1) {
+                $variants .= ',';
+            }
+        }
+        return $variants;
     }
 }

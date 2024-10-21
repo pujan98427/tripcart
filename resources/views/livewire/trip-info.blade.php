@@ -26,11 +26,11 @@
                             @default
                         @endswitch
                     @else
-                        <i
-                            width="18"
-                            height="18"
-                            class="fas fa-{{ $tripInfo["icon"] }}"
-                        ></i>
+                        @if ($tripInfo["icon"] || $tripInfo["icon"] === "0")
+                            <svg width="18" height="18" viewBox="{{$tripInfo['viewBox']}}" fill="currentcolor">
+                                <path d="{{$tripInfo['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        @endif
                     @endif
                 </div>
                 <div class="">
@@ -106,4 +106,3 @@
         @endif
     @endforeach
 </div>
-<script src="{{ asset("js/all.min.js") }}"></script>

@@ -6,6 +6,7 @@ use App\Models\Agency;
 use App\Models\GlobalSetting;
 use Livewire\Component;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 
 class ShowMaster extends Component
 {
@@ -95,28 +96,23 @@ class ShowMaster extends Component
         $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '40px';
         $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '70px';
         
-        // Google font link
+        // For body font
         if ($this->bodyFontFamily) {
             $bodyFontComponents = explode(',', $this->bodyFontFamily);
-            $bodyFontFamilyOnly = $bodyFontComponents[0];
-            $bodyFontFamilyVariants = "";
-            if(count($bodyFontComponents) > 2){
-                $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
-            }
-            $this->bodyFontFamily = $bodyFontFamilyOnly;
-            $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
+            $this->bodyFontFamily = $bodyFontComponents[0];
+            $this->bodyFontLink = $this->getFontLink($bodyFontComponents, 'base');
         }
-        if($this->headingFontFamily){
+
+        // For heading font
+        if ($this->headingFontFamily) {
             $headingFontComponents = explode(',', $this->headingFontFamily);
-            $headingFontFamilyOnly = $headingFontComponents[0];
-            $this->headingFontFamily = $headingFontFamilyOnly;
-            $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
-            $headingFontFamilyVariants = "";
-            if(count($headingFontComponents) > 2){
-                $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
+            $this->headingFontFamily = $headingFontComponents[0];
+            // ommiting the redundant request for font link if the heading font is same as body font
+            if($this->headingFontFamily !== $this->bodyFontFamily){
+                $this->headingFontLink = $this->getFontLink($headingFontComponents, 'heading');
+            } else{
+                $this->headingFontLink = $this->bodyFontLink;
             }
-            $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
         }
     }
     public function render()
@@ -140,5 +136,22 @@ class ShowMaster extends Component
             }
         }
         return $variants;
+    }
+
+    private function getFontLink($fontFamilyComponents, $fontType)
+    {
+        $fontFamilyOnly = $fontFamilyComponents[0];
+        $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
+
+        if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css")))) {
+            return \App::environment('local') ? asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css") : secure_asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css");
+        } else {
+            $fontFamilyVariants = "";
+            if (count($fontFamilyComponents) > 2) {
+                $fontFamilyVariants = $this->getFontFamilyVariants($fontFamilyComponents);
+            }
+            $fontFamilyOnlyEncoded = str_replace(' ', '+', $fontFamilyOnly);
+            return "https://fonts.googleapis.com/css?family={$fontFamilyOnlyEncoded}" . ($fontFamilyVariants ? ":" . str_replace(' ', '+', $fontFamilyVariants) : '') . "&display=swap";
+        }
     }
 }
