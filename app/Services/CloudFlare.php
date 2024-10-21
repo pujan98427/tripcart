@@ -233,6 +233,9 @@ class CloudFlare
         ];
         try {
             $response = Http::withHeaders($this->headers)->post($url, $payload);
+            if (!$response['success']) {
+                return $response["errors"];
+            }
             return json_decode($response->body());
         } catch (\Exception $e) {
             Log::error($e->getMessage());
