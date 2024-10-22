@@ -400,19 +400,6 @@
                             <span class="text-alert-red">*</span>
                         </label>
 
-                        <?php $destinations = [
-                            "09:30 AM" => "09:30-AM",
-                            "10:30 AM" => "10:30-AM",
-                            "11:30 AM" => "11:30-AM",
-                            "12:30 AM" => "12:30-AM",
-                            "13:30 AM" => "13:30-AM",
-                            "14:30 AM" => "14:30-AM",
-                            "15:30 AM" => "15:30-AM",
-                            "16:30 AM" => "16:30-AM",
-                            "17:30 AM" => "17:30-AM",
-                            "18:30 AM" => "18:30-AM",
-                        ]; ?>
-
                         <div
                             class="relative pl-9 pr-3 search-item text-tc_xs flex-1 border border-base-30 py-3.5 rounded-md"
                             x-data="timeComponent()"
@@ -462,14 +449,14 @@
                                             style="display: none"
                                         >
                                             <template
-                                                x-for="(day, index) in timeSlots"
+                                                x-for="(time, index) in timeSlots"
                                             >
                                                 <li
                                                     :key="index"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
-                                                        x-text="day"
+                                                        x-text="time"
                                                     ></span>
                                                     <span
                                                         class="text-alert-green"
