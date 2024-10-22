@@ -10,23 +10,12 @@ class TripInfo extends Component
 
     public function mount($tripInfos): void
     {
-        if ($tripInfos->count() > 0) {
-            $iconList = file_get_contents(public_path('icons/icons.json'));
-            $icons = json_decode($iconList, true);
-            $this->tripInfos = $tripInfos->map(function($info) use($icons) {
-                // Setting the value to null if it's value is null
-                if(!$info['value']){
-                    return null;
+        if ($tripInfos->count()>0) {
+            $this->tripInfos = $tripInfos->filter(function($info) {
+                if($info && array_key_exists('value', $info)) {
+                    return $info['value'];
                 }
-                // Setting the path and viewBox for the icon
-                if ($info && array_key_exists('value', $info) && $info['slug'] !== 'difficulty') {
-                    $info['path'] = $icons[$info['icon']]['path'];
-                    $info['viewBox'] = $icons[$info['icon']]['viewBox'];
-                }
-                return $info;
             })->toArray();
-            // Filtering the infos which don't have value
-            $this->tripInfos = array_filter($this->tripInfos);
         }
     }
     public function render()
