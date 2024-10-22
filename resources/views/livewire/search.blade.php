@@ -5,7 +5,7 @@
 @assets
     <link
         rel="stylesheet"
-        href="{{ asset("noUiSlider/dist/nouislider.css") }}"
+        href="{{ asset("noUiSlider/dist/nouislider.min.css") }}"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1592,7 +1592,7 @@
     </div>
 </div>
 @push("scripts")
-    <script src="{{ asset("noUiSlider/dist/nouislider.js") }}"></script>
+    <script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}"></script>
     <script>
         const filter = {
             init: function () {
