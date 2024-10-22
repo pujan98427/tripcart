@@ -462,6 +462,9 @@
                                                 <li
                                                     :key="index"
                                                     x-on:click="selectTime(time)"
+                                                    :class="{
+                                                        'bg-[rgba(var(--primary-color-100),0.1)]': selectedTime === time
+                                                    }"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
