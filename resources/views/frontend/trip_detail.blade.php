@@ -453,10 +453,14 @@
                                             >
                                                 <li
                                                     :key="index"
+                                                    x-on:click="selectTime(time)"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
                                                         x-text="time"
+                                                    ></span>
+                                                    <span
+                                                        x-text="selectedTime"
                                                     ></span>
                                                     <span
                                                         class="text-alert-green"
@@ -519,11 +523,11 @@
             return {
                 open: false,
                 durationLable: 'Duration',
+                selectedTime: '',
                 toggle() {
                     this.open = !this.open;
                     if (this.open) {
                         this.$refs.button1.focus();
-                        this.initSlider();
                     } else {
                         this.close();
                     }
@@ -532,6 +536,12 @@
                     this.open = false;
                     if (focusAfter) focusAfter.focus();
                 },
+                selectTime(time) {
+                    this.selectedTime = time;
+                    this.close();
+                    console.log(this.selectedTime);
+
+                }
             };
         }
     </script>
