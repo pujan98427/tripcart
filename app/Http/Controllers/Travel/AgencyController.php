@@ -251,17 +251,20 @@ class AgencyController extends Controller
              * Add DNS record to Cloudflare
              */
             if (!blank($request->custom_domain)) {
-                $zoneId = config('travel-sass.zone_id');
+                //check if requested custom domain is same as the saved one in the database
+                if ($request->custom_domain !== $agency->custom_domain) {
+                    $zoneId = config('travel-sass.zone_id');
 
-                $cloudFlare = new CloudFlare();
-                $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain,$zoneId);
-                /*
-                 * Get zone id and nameservers from Cloudflare
-                 * and save to agency
-                 */
-                if (isset($cloudFlareResponse->result)) {
-                    $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
-                    $agency->save();
+                    $cloudFlare = new CloudFlare();
+                    $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain,$zoneId);
+                    /*
+                    * Get zone id and nameservers from Cloudflare
+                    * and save to agency
+                    */
+                    if (isset($cloudFlareResponse->result)) {
+                        $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
+                        $agency->save();
+                    }
                 }
             } else {
                 /**
