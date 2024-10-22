@@ -1096,7 +1096,7 @@ async function confirmDelete() {
                                                                 v-model="timeSlot.slots[timeIndex]"
                                                                 :disabled="!timeSlot.is_enabled"
                                                                />
-                                                            <span class="absolute top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
+                                                            <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
                                                                 <CrossSvg @click="removeTimeSlot(index,timeSlotIndex, timeIndex)"/>
                                                             </span>
                                                         </span>
