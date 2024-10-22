@@ -19,7 +19,14 @@ class TripInfo extends Component
                     return null;
                 }
                 // Setting the path and viewBox for the icon
-                if ($info && array_key_exists('value', $info) && array_key_exists('icon', $info) && $info['slug'] !== 'difficulty') {
+                if ($info && 
+                    array_key_exists('value', $info) &&
+                    array_key_exists('icon', $info) &&
+                    !empty($info['slug']) &&
+                    !empty($info['icon']) &&
+                    !empty($info['value']) &&
+                    $info['slug'] !== 'difficulty' 
+                ) {
                     $info['path'] = $icons[$info['icon']]['path'];
                     $info['viewBox'] = $icons[$info['icon']]['viewBox'];
                 }
