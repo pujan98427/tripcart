@@ -20,25 +20,37 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::PAYPAL)->value('id'),
                 'label' => 'Client ID',
                 'field_name' => 'clientId',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC,
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::PAYPAL)->value('id'),
                 'label' => 'Secret',
                 'field_name' => 'secret',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::STRIPE)->value('id'),
                 'label' => 'Publishable key',
                 'field_name' => 'publishableKey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC,
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::STRIPE)->value('id'),
                 'label' => 'Secret key',
                 'field_name' => 'secretKey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::NABIL_BANK)->value('id'),
+                'label' => 'Certificate Key',
+                'field_name' => 'certificateKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::NABIL_BANK)->value('id'),
+                'label' => 'Secret Key',
+                'field_name' => 'secretKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
             ]
         ];
 

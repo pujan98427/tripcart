@@ -7,7 +7,7 @@ namespace App\Payments;
 
 use Exception;
 
-class NabilPaymentService
+class NabilBank
 {
     protected string $url;
     protected string $certFile;

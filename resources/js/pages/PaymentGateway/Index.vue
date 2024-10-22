@@ -489,24 +489,25 @@ function selectThisImage(image, socialType = null) {
                                     v-if="credential.input_type == 'text'"
                                     class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
                                 >
-                                    <EyeSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'password'
-                                        "
-                                    />
-                                </span>
+                                <EyeSvg
+                                    class="stroke-base-50 w-5"
+                                    @click.prevent="
+                                        credential.input_type = 'password'
+                                    "
+                                />
+                            </span>
                                 <span
                                     v-else
                                     class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
                                 >
-                                    <EyeOffSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'text'
-                                        "
-                                    />
-                                </span>
+                                <EyeOffSvg
+                                    class="stroke-base-50 w-5"
+                                    @click.prevent="
+                                        credential.input_type = 'text'
+                                    "
+                                />
+                            </span>
+
                             </div>
                             <ValidationError
                                 :errors="validationErrors?.credential"
