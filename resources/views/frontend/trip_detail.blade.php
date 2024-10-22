@@ -75,7 +75,10 @@
                     {{-- Trip Info Section --}}
 
                     <div class="mb-10">
-                        <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" />
+                        <livewire:trip-info
+                            :tripInfos="$tripInfos"
+                            :tripType="$tripType"
+                        />
 
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
@@ -151,6 +154,7 @@
                             />
                         </section>
                     @endif
+
                     @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                         <section
                             id="availability"
@@ -340,21 +344,16 @@
             :class="toggleDate ? '' : 'translate-x-full'"
         >
             <div class="max-w-md w-screen pointer-events-auto">
-                <div x-data="{ selectedDate: '', selectedPrice: '', timeSlots: [] }" @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; }"
+                <div
+                    x-data="{ selectedDate: '', selectedPrice: '', timeSlots: [] }"
+                    @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
                         class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
                         <h2 class="text-tc_2xl filter-title">Booking</h2>
-                        <template x-for="(day, index) in timeSlots" :key="index">
-                            <div class="w-10 h-10 flex items-center justify-center">
-                                <div
-                                    x-text="day"
-                                    class="text-[rgb(var(--base-color-100))] font-semibold text-center text-tc_xs"
-                                ></div>
-                            </div>
-                        </template>
+
                         <button
                             class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
                             x-on:click="toggleDate = !toggleDate"
@@ -387,7 +386,10 @@
                             Choose a Date
                             <span class="text-alert-red">*</span>
                         </label>
-                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency"/>
+                        <x-date-picker
+                            :dates="isset($dates['dates']) ? $dates['dates'] : []"
+                            :currency="$currency"
+                        />
                     </div>
 
                     <div class="mt-6 px-8">
@@ -459,19 +461,23 @@
                                             x-on:click.away="close(document.querySelector('.dropdown-button'))"
                                             style="display: none"
                                         >
-                                            @foreach ($destinations as $option => $value)
+                                            <template
+                                                x-for="(day, index) in timeSlots"
+                                            >
                                                 <li
-                                                    x-on:click="select('{{ $option }}', '{{ $value }}')"
+                                                    :key="index"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
-                                                    {!! $option !!}
+                                                    <span
+                                                        x-text="day"
+                                                    ></span>
                                                     <span
                                                         class="text-alert-green"
                                                     >
                                                         - Available
                                                     </span>
                                                 </li>
-                                            @endforeach
+                                            </template>
                                         </ul>
                                     </div>
                                 </div>
@@ -485,7 +491,10 @@
                         class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                     >
                         <strong class="font-semibold">Price</strong>
-                        <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
+                        <strong
+                            x-text="selectedPrice"
+                            class="font-semibold whitespace-nowrap"
+                        ></strong>
                     </div>
                     <div class="px-8 mt-6">
                         <x-button class="w-full px-6 py-3">Book Now</x-button>
