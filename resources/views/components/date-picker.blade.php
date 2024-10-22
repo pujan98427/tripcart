@@ -239,12 +239,7 @@
                 let booking = '';
                 if (matchedDate) {
                     let selectedDate = new Date(`${year}-${month}-${day}`);
-                    let dayName = selectedDate
-                        .toLocaleDateString('en-US', { weekday: 'long' })
-                        .toLowerCase();
-                    timeSlots = matchedDate.timeSlots.find(
-                        (slot) => slot.day == dayName,
-                    )?.slots;
+                    timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
                 }
                 this.$dispatch('date-selected', {

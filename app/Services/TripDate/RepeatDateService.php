@@ -56,20 +56,14 @@ class RepeatDateService
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
         $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
         $timeSlots = [];
-
+        $dayName = strtolower($startingDate->format('l'));
         if($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
-            // Assuming time_slots is an array
-            $slots = $tripDate->timeSlot->time_slots;
-
             // Filter time slots where is_enabled is true and nested 'slots' have valid values
-            $timeSlots = array_filter($slots, function($slot) {
-                // Remove null and empty string elements from the nested 'slots' array
-                $isSlotsAvailable = array_filter($slot['slots'], function($value) {
-                    return !is_null($value) && $value !== "";
-                });
-
-                // Return only if 'is_enabled' is true and there are valid slots
-                return $slot['is_enabled'] == true && !empty($isSlotsAvailable);
+            $slots = array_values(array_filter($tripDate->timeSlot->time_slots, function($slot) use($dayName) {
+                return $slot['is_enabled'] == true && $slot['day']==$dayName;
+            }))[0] ?? [];
+            $timeSlots = array_filter($slots['slots'] ?? [], function($value) {
+                return $value !== '' && $value !== null; // Remove '' and null values
             });
         }
         return [
