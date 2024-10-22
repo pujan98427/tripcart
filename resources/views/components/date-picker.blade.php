@@ -201,10 +201,10 @@
                 ).slice(-2);
                 let formattedYear = date.getFullYear();
                 if (this.dateFormat === 'DD-MM-YYYY') {
-                    return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`; // 02-04-2021
+                    return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`;
                 }
                 if (this.dateFormat === 'YYYY-MM-DD') {
-                    return `${formattedYear}-${formattedMonthInNumber}-${formattedDate}`; // 2021-04-02
+                    return `${formattedYear}-${formattedMonthInNumber}-${formattedDate}`;
                 }
                 return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`;
             },
@@ -235,15 +235,18 @@
                     return startDate === generatedDate;
                 });
                 let timeSlots = [];
+                let booking = '';
                 if (matchedDate) {
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     let dayName = selectedDate.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
                     timeSlots = matchedDate.timeSlots.find(slot => slot.day == dayName)?.slots;
+                    booking = matchedDate.booking;
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
                     price: this.price,
-                    timeSlots: timeSlots
+                    timeSlots: timeSlots,
+                    booking: booking,
                 });
             },
             getNoOfDays() {
