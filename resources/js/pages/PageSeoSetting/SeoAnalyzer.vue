@@ -924,7 +924,7 @@ function getBadgeStatus(errorCount, warningCount) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <section
-            class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[99998]"
+            class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[9999998]"
         >
             <div
                 class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
@@ -946,7 +946,7 @@ function getBadgeStatus(errorCount, warningCount) {
                     <a
 
                                     href=""
-                                    class="text-[13px] mt-3 block text-base-90 hover:text-primary-100"
+                                    class="text-[13px] [word-break:break-word] mt-3 block text-base-90 hover:text-primary-100"
                                     target="_blank"
                                 >
                                 {{url}}
