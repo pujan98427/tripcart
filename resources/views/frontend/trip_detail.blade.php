@@ -345,7 +345,12 @@
         >
             <div class="max-w-md w-screen pointer-events-auto">
                 <div
-                    x-data="{ selectedDate: '', selectedPrice: '', timeSlots: [], booking: '' }"
+                    x-data="{
+                        selectedDate: '',
+                        selectedPrice: '',
+                        timeSlots: [],
+                        booking: '',
+                    }"
                     @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
@@ -418,7 +423,7 @@
                                 type="button"
                                 class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-normal gap-2 bg-white w-full"
                             >
-                                <span x-html="durationLable"></span>
+                                <span x-html="selectedTime"></span>
                                 <span
                                     class="inline-block text-base-50 rotate-180"
                                 >
@@ -459,9 +464,7 @@
                                                     <span
                                                         x-text="time"
                                                     ></span>
-                                                    <span
-                                                        x-text="selectedTime"
-                                                    ></span>
+
                                                     <span
                                                         class="text-alert-green"
                                                     >
@@ -522,8 +525,7 @@
         function timeComponent() {
             return {
                 open: false,
-                durationLable: 'Duration',
-                selectedTime: '',
+                selectedTime: 'Choose Time',
                 toggle() {
                     this.open = !this.open;
                     if (this.open) {
@@ -539,9 +541,7 @@
                 selectTime(time) {
                     this.selectedTime = time;
                     this.close();
-                    console.log(this.selectedTime);
-
-                }
+                },
             };
         }
     </script>
