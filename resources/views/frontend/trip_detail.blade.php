@@ -424,7 +424,7 @@
                                 type="button"
                                 class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-normal gap-2 bg-white w-full"
                             >
-                                <span x-html="selectedTime"></span>
+                                <span x-html="formatTimeWithMeridian(selectedTime)"></span>
                                 <span
                                     class="inline-block text-base-50 rotate-180"
                                 >
@@ -463,7 +463,7 @@
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
-                                                        x-text="time"
+                                                        x-text="formatTimeWithMeridian(time)"
                                                     ></span>
                                                     <span
                                                         class="text-alert-green"
@@ -544,6 +544,16 @@
                     this.selectedTime = time;
                     this.close();
                 },
+                formatTimeWithMeridian(time) {
+                    if(time === 'Choose Time') {
+                        return time;
+                    }
+                    let [hour, minute] = time.split(':');
+                    hour = parseInt(hour, 10);
+                    const meridian = hour >= 12 ? 'PM' : 'AM';
+                    hour = hour % 12 || 12; // Convert to 12-hour format
+                    return `${hour}:${minute} ${meridian}`;
+                }
             };
         }
     </script>
