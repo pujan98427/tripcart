@@ -15,8 +15,9 @@
             x-on:click="showDatepicker = !showDatepicker"
             x-model="datepickerValue"
             x-on:keydown.escape="showDatepicker = false"
-            class="w-full pr-4 pl-10 py-4 leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border border-[rgb(var(--base-color-30))] focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
-            placeholder="Select date"
+            class="w-full pr-4 pl-10 py-4 font-medium leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
+            :class="showDatepicker ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-[rgb(var(--base-color-30))]'"
+            placeholder="Date"
             readonly
         />
 
@@ -37,7 +38,7 @@
         </div>
 
         <div
-            class="bg-white mt-12 rounded-lg shadow p-4 w-full absolute top-0 left-0"
+            class="bg-white mt-12 rounded-lg shadow-[0px_12px_16px_-4px_rgba(16,_24,_40,_0.08),_0px_4px_6px_-2px_rgba(16,_24,_40,_0.03)] p-4 w-full absolute top-[8px] left-0"
             x-show.transition="showDatepicker"
             @click.away="showDatepicker = false"
         >
@@ -183,11 +184,11 @@
                 this.datepickerValue = this.formatDateForDisplay(today);
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
-                        return {
-                            [date.start.start_at.split(' ')[0]]:
-                                `${currency}${date.price.selling}`,
-                        };
-                    });
+                    return {
+                        [date.start.start_at.split(' ')[0]]:
+                            `${currency}${date.price.selling}`,
+                    };
+                });
                 this.prices = Object.assign({}, ...datePrices);
                 const [day, month, year] = this.datepickerValue.split('-');
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
@@ -227,10 +228,10 @@
                 this.price = this.prices[`${year}-${month}-${day}`] ?? '';
                 this.dispatchData();
             },
-            dispatchData(){
+            dispatchData() {
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                let matchedDate = this.datePricesFlatMap.find(item => {
+                let matchedDate = this.datePricesFlatMap.find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
@@ -238,8 +239,12 @@
                 let booking = '';
                 if (matchedDate) {
                     let selectedDate = new Date(`${year}-${month}-${day}`);
-                    let dayName = selectedDate.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-                    timeSlots = matchedDate.timeSlots.find(slot => slot.day == dayName)?.slots;
+                    let dayName = selectedDate
+                        .toLocaleDateString('en-US', { weekday: 'long' })
+                        .toLowerCase();
+                    timeSlots = matchedDate.timeSlots.find(
+                        (slot) => slot.day == dayName,
+                    )?.slots;
                     booking = matchedDate.booking;
                 }
                 this.$dispatch('date-selected', {
