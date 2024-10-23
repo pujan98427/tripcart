@@ -468,7 +468,7 @@
     @endif
 </section>
 
-<script src="{{ asset("noUiSlider/dist/nouislider.js") }}" defer></script>
+<script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}" defer></script>
 <script>
     // Preloading the banner image
     document.addEventListener('DOMContentLoaded', function () {
