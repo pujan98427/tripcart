@@ -251,35 +251,33 @@ class AgencyController extends Controller
              * Add DNS record to Cloudflare
              */
             if (!blank($request->custom_domain)) {
-                $serverIp = config('travel-sass.server_ip') ?? request()->ip();
+                //check if requested custom domain is same as the saved one in the database
+                if ($request->custom_domain !== $agency->custom_domain) {
+                    $zoneId = config('travel-sass.zone_id');
 
-                $cloudFlare = new CloudFlare();
-                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $serverIp, 'A');
-
-                /*
-                 * Get zone id and nameservers from Cloudflare
-                 * and save to agency
-                 */
-                $zone = $cloudFlareResponse['zone'] ?? null;
-                if (isset($zone->id)) {
-                    $agency->cloudflare_zone_id = $zone->id;
-                    $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
-                    $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
-                    $agency->save();
+                    $cloudFlare = new CloudFlare();
+                    $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain,$zoneId);
+                    /*
+                    * Get zone id and nameservers from Cloudflare
+                    * and save to agency
+                    */
+                    if (isset($cloudFlareResponse->result)) {
+                        $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
+                        $agency->save();
+                    }
                 }
             } else {
                 /**
                  * Reset fields if custom domain is not provided
-                 * Remove domain/zone from cloudflare
+                 * Remove custom hostname from cloudflare
                  */
                 if (!blank($agency->cloudflare_zone_id)) {
+                    $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeZone($agency->cloudflare_zone_id);
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId,$agency->cloudflare_zone_id);
                 }
 
                 $agency->cloudflare_zone_id = null;
-                $agency->cloudflare_nameserver_1 = null;
-                $agency->cloudflare_nameserver_2 = null;
                 $agency->save();
             }
 
