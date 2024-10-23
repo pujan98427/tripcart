@@ -34,28 +34,35 @@ class ReviewController extends Controller
             'rapid_api_key' => 'required',
         ]);
         $validator = Validator::make([], []);
+        $review = Review::where("agency_id", userAgency('id'))->first();
         //Check whether the tripadvisor review is enabled and if yes check if url is valid
         if ($request->show_tripadvisor_review) {
-            try {
-                ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key);
-            } catch (\Throwable $th) {
-                $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
+            if (!$review || ($review && $review->tripadvisor_business_url != $request->tripadvisor_business_url)) {
+                try {
+                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
+                }
             }
         }
         //Check whether the google review is enabled and if yes check if place id is valid
         if ($request->show_google_review) {
-            try {
-                ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key);
-            } catch (\Throwable $th) {
-                $validator->errors()->add('google_place_id', "We can't find google place.");
+            if (!$review || ($review && $review->google_place_id != $request->google_place_id)) {
+                try {
+                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('google_place_id', "We can't find google place.");
+                }
             }
         }
         //Check whether the trustpilot review is enabled and if yes check if url is valid
         if ($request->show_trustpilot_review) {
-            try {
-                ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key);
-            } catch (\Throwable $th) {
-                $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
+            if (!$review || ($review && $review->trustpilot_business_url != $request->trustpilot_business_url)) {
+                try {
+                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
+                }
             }
         }
         // If there are any validation errors, throw a ValidationException
