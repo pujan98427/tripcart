@@ -461,7 +461,7 @@
                                             >
                                                 <li
                                                     :key="index"
-                                                    x-on:click="selectTime(slot.time)"
+                                                    x-on:click="slot.status=='Available'?selectTime(slot.time):null"
                                                     :class="{
                                                         'bg-[rgba(var(--primary-color-100),0.1)]': selectedTime === slot.time
                                                     }"
