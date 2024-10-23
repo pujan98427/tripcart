@@ -142,6 +142,14 @@ class Trip extends Model
     {
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
+    
+    public function defaultCategoryPrice(): HasOne
+    {
+        return $this->hasOne(TripPrice::class)
+            ->whereHas('TripPriceCategory', function($query) {
+                $query->where('is_default', true);
+            });
+    }
 
     public function groupDiscounts()
     {

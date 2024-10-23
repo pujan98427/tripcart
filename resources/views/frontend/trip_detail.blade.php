@@ -455,21 +455,19 @@
                                             style="display: none"
                                         >
                                             <template
-                                                x-for="(time, index) in timeSlots"
+                                                x-for="(slot, index) in timeSlots"
                                             >
                                                 <li
                                                     :key="index"
-                                                    x-on:click="selectTime(time); bookingTime=time"
+                                                    x-on:click="selectTime(slot.time); bookingTime=slot.time"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
-                                                        x-text="formatTimeWithMeridian(time)"
+                                                        x-text="formatTimeWithMeridian(slot.time)"
                                                     ></span>
-                                                    <span
+                                                    <span x-text="slot.status"
                                                         class="text-alert-green"
-                                                    >
-                                                        - Available
-                                                    </span>
+                                                    ></span>
                                                 </li>
                                             </template>
                                         </ul>
