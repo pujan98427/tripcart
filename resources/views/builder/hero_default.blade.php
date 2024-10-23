@@ -153,7 +153,7 @@
                         class="h-full hero-image-wrapper w-full object-cover object-center"
                     >
                         <img
-                            src="{{$thumbnail}}"
+                            src="{{ $thumbnail }}"
                             alt="excurlo static hero banner image"
                             class="object-cover w-full h-full mx-auto hero-banner-img"
                             srcset=""
@@ -168,26 +168,26 @@
                         src="{{ $thumbnail }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                         class="object-cover w-full h-full mx-auto"
-                        width="{{$layout_settings[0]->options->image->value->width}}"
-                        height="{{$layout_settings[0]->options->image->value->height}}"
+                        width="{{ $layout_settings[0]->options->image->value->width }}"
+                        height="{{ $layout_settings[0]->options->image->value->height }}"
                     />
                 @else
                     <img
-                        src="{{$thumbnail}}"
+                        src="{{ $thumbnail }}"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto hero-banner-img"
                         width="1920"
-                        height="802"  
+                        height="802"
                     />
                 @endif
             @else
                 <img
-                    src="{{$thumbnail}}"
+                    src="{{ $thumbnail }}"
                     alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto hero-banner-img"
                     srcset=""
                     width="1920"
-                        height="802" 
+                    height="802"
                 />
             @endif
         </div>
@@ -468,17 +468,17 @@
     @endif
 </section>
 
-<script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}"></script>
+<script src="{{ asset("noUiSlider/dist/nouislider.js") }}" defer></script>
 <script>
     // Preloading the banner image
-    document.addEventListener('DOMContentLoaded', function() {
-        if("{{$thumbnail}}"){
-            const preloadLink = document.createElement("link");
-            preloadLink.rel = "preload";
-            preloadLink.as = "image";
-            preloadLink.href = "{{$thumbnail}}";
+    document.addEventListener('DOMContentLoaded', function () {
+        if ('{{ $thumbnail }}') {
+            const preloadLink = document.createElement('link');
+            preloadLink.rel = 'preload';
+            preloadLink.as = 'image';
+            preloadLink.href = '{{ $thumbnail }}';
             document.head.appendChild(preloadLink);
-        };
+        }
     });
     let filterDestination = null;
     let filterActivity = null;

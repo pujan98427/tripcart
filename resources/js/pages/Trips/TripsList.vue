@@ -345,7 +345,7 @@ const isAllChecked = computed(() => {
                                                                     :alt="
                                                                         trip.name
                                                                     "
-                                                                    class="w-10 h-10 rounded-lg"
+                                                                    class="w-10 h-10 object-cover rounded-lg"
                                                                 />
                                                             </span>
                                                             <span

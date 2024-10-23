@@ -47,6 +47,11 @@
     .editor-content h6 {
         font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
     }
+    .trip--map__container > iframe,
+    .trip--map__container > img {
+        width: 100%;
+        border-radius: 1em;
+    }
 </style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
