@@ -1081,7 +1081,7 @@ async function confirmDelete() {
                                                 />
                                                 <label
 
-                                                    class="text-sm font-semibold text-base-100"
+                                                    class="text-sm font-semibold text-base-100 capitalize"
                                                 >
                                                     {{ timeSlot.day }}
                                                     </label
