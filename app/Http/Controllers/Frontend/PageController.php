@@ -79,6 +79,7 @@ class PageController extends Controller
             $lines[] = 'Disallow: /password-notification/';
             $lines[] = 'Disallow: /verify-email/';
             $lines[] = 'Disallow: /agency-info/';
+            $lines[] = 'Disallow: /checkout/';
             $lines[] = 'Allow: /';
             $lines[] = 'Sitemap: '.secureURL("sitemap.xml");
         } else {
