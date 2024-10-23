@@ -39,6 +39,18 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
                 'label' => 'Secret key',
                 'field_name' => 'secretKey',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Merchant ID',
+                'field_name' => 'merchantId',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Secret key',
+                'field_name' => 'secretKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
             ]
         ];
 

@@ -24,12 +24,17 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Accept credit cards and other payments through Stripe.'
             ],
             [
+                'name' => 'Cybersource',
+                'type' => 'cybersource',
+                'description' => 'Accept credit cards and other payments through Stripe.'
+            ],
+            [
                 'name' => 'Book Now & Pay Later',
                 'type' => 'book_now_and_pay_later',
                 'description' => 'Allow booking without payment.'
             ]
         ];
-        array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
+        array_walk($paymentGateways, fn($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
         $this->call([
             // BankTransferSeeder::class,
             PaymentGatewaysIconSeeder::class,
