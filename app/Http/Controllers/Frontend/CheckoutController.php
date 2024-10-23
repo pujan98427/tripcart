@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
+use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -131,6 +132,7 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
+        dd($this->paymentService, $request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -251,5 +253,11 @@ class CheckoutController extends Controller
         BookingService::bookingCount($trip, $date, $request);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
+    }
+
+    public function nabilCheck(Request $request)
+    {
+        $booking = Booking::find(92);
+        $this->paymentService->processPayment($booking, 'nabil_bank');
     }
 }
