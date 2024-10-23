@@ -370,10 +370,6 @@
                                                     class="text-tc_sm text-[rgb(var(--base-color-50))]"
                                                 >
                                                     {{ $destination->trips_count }}
-                                                    {{--
-                                                        {{ $destination->parentTripsCount +
-                                                        $destination->childDestinations->sum('trips_count') }}
-                                                    --}}
                                                 </span>
                                             </div>
                                             @if (isset($destination->childDestinations))
@@ -1204,7 +1200,7 @@
                             <div
                                 class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl"
                             >
-                                @foreach ($trips as $index=> $trip)
+                                @foreach ($trips as $index => $trip)
                                     <div
                                         class="bg-[rgb(var(--white-color))] tour-list-item"
                                     >
@@ -1242,7 +1238,6 @@
                                                                 </div>
                                                             @endif
 
-                                                            {{-- overflow-hidden rounded-2xl pt-[75%] w-full h-full --}}
                                                             <!--Carousel items-->
                                                             <div
                                                                 class="relative w-full overflow-hidden after:clear-both after:block after:content-['']"
@@ -1257,10 +1252,10 @@
                                                                         <figure
                                                                             class="overflow-hidden rounded-2xl pt-[81%] w-full h-full"
                                                                         >
-                                                                            @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
+                                                                            @if ((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img
                                                                                     loading="lazy"
-                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    src="{{ \Agent::isMobile() && $image->mobile_thumbnail ? (DIRECTORY_SEPARATOR . $image->mobile_thumbnail) : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                     class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
@@ -1268,7 +1263,7 @@
                                                                                 />
                                                                             @else
                                                                                 <img
-                                                                                    src="{{ \Agent::isMobile() &&  $image->mobile_thumbnail ? $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                    src="{{ \Agent::isMobile() && $image->mobile_thumbnail ? (DIRECTORY_SEPARATOR . $image->mobile_thumbnail) : Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                     class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
@@ -1365,15 +1360,7 @@
                                                             {{ $trip->name }}
                                                         </a>
                                                     </h3>
-                                                    {{--
-                                                        <div class="flex gap-2 items-center mt-2">
-                                                        <strong class="  font-semibold">4.9</strong>
-                                                        <span class="inline-block text-[#FBB040]">
-                                                        <StarSvg />
-                                                        </span>
-                                                        <span>(12 reviews)</span>
-                                                        </div>
-                                                    --}}
+
                                                     <div
                                                         class="mt-2 text-tc_sm line-clamp-2 description"
                                                     >
@@ -1592,7 +1579,10 @@
     </div>
 </div>
 @push("scripts")
-    <script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}"></script>
+    <script
+        src="{{ asset("noUiSlider/dist/nouislider.min.js") }}"
+        defer
+    ></script>
     <script>
         const filter = {
             init: function () {
@@ -1636,28 +1626,6 @@
                         return false;
                     }
                 }, 1000);
-                // filterToggles = document.querySelectorAll('.filter-toggle');
-                // filterToggles.forEach(filterToggle => {
-                //     const filterContentWrapper = filterToggle.nextElementSibling;
-                //     filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
-                //     let filterContentHeight = filterContentWrapper.dataset.clientHeight;
-                //     filterContentWrapper.style.height = filterContentHeight;
-
-                //     filterToggle.addEventListener('click', () => {
-                //         const parentElement = filterToggle.parentElement;
-                //         const filterContentWrapper = filterToggle.nextElementSibling;
-                //         if (parentElement.classList.contains('active')) {
-                //             filterContentWrapper.dataset.clientHeight =
-                //                 `${filterContentWrapper.clientHeight}px`;
-                //             filterContentWrapper.style.maxHeight = `0px`;
-                //             parentElement.classList.remove('active');
-                //             return;
-                //         }
-                //         filterContentWrapper.style.maxHeight = filterContentHeight;
-                //         parentElement.classList.add('active');
-                //         return;
-                //     });
-                // });
             },
         };
 
@@ -1671,11 +1639,7 @@
                 start: [0, {{ $durations->last() }}],
                 step: 1,
                 connect: true,
-                // tooltips: {
-                //     to: function(value) {
-                //         return parseInt(value);
-                //     }
-                // },
+
                 range: {
                     min: 0,
                     max: {{ $durations->last() }},
