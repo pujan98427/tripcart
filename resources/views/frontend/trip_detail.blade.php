@@ -350,6 +350,7 @@
                         selectedPrice: '',
                         timeSlots: [],
                         booking: '',
+                        bookingTime: '',
                     }"
                     @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
@@ -461,7 +462,12 @@
                                             >
                                                 <li
                                                     :key="index"
-                                                    x-on:click="slot.status=='Available'?selectTime(slot.time):null"
+                                                    x-on:click="() => {
+                                                            if (slot.status === 'Available') {
+                                                                selectTime(slot.time);
+                                                                bookingTime = slot.time;
+                                                            }
+                                                        }"
                                                     :class="{
                                                         'bg-[rgba(var(--primary-color-100),0.1)]': selectedTime === slot.time
                                                     }"
@@ -491,9 +497,11 @@
                     </div>
                     <div class="px-8 mt-6">
                         <a
-                            :href="booking"
+                            :href="booking && bookingTime ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                        >
+                            :class="{'cursor-not-allowed opacity-50': !booking || !bookingTime}"
+                            :disabled="!booking || !bookingTime"
+                            >
                             Book Now
                         </a>
                     </div>
