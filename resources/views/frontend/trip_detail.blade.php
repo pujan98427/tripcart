@@ -350,9 +350,9 @@
                         selectedPrice: '',
                         timeSlots: [],
                         booking: '',
-                        bookingTime: '',
+                        bookingTime: 'Time',
                     }"
-                    @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; }"
+                    @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
@@ -427,7 +427,7 @@
                                 type="button"
                                 class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
                             >
-                                <span x-html="formatTimeWithMeridian(selectedTime)"></span>
+                                <span x-html="formatTimeWithMeridian(bookingTime)"></span>
                                 <span
                                     class="inline-block text-base-50 rotate-180"
                                 >
@@ -469,7 +469,7 @@
                                                             }
                                                         }"
                                                     :class="{
-                                                        'bg-[rgba(var(--primary-color-100),0.1)]': selectedTime === slot.time
+                                                        'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time
                                                     }"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
@@ -497,10 +497,10 @@
                     </div>
                     <div class="px-8 mt-6">
                         <a
-                            :href="booking && bookingTime ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !booking || !bookingTime}"
-                            :disabled="!booking || !bookingTime"
+                            :class="{'cursor-not-allowed opacity-50': !booking || bookingTime=='Time'}"
+                            :disabled="!booking || bookingTime=='Time'"
                             >
                             Book Now
                         </a>
@@ -532,7 +532,6 @@
         function timeComponent() {
             return {
                 open: false,
-                selectedTime: 'Time',
                 toggle() {
                     this.open = !this.open;
                     if (this.open) {
@@ -546,7 +545,6 @@
                     if (focusAfter) focusAfter.focus();
                 },
                 selectTime(time) {
-                    this.selectedTime = time;
                     this.close();
                 },
                 formatTimeWithMeridian(time) {
