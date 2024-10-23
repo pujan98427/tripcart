@@ -350,7 +350,6 @@
                         selectedPrice: '',
                         timeSlots: [],
                         booking: '',
-                        bookingTime:''
                     }"
                     @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; }"
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
@@ -392,10 +391,12 @@
                             Choose a Date
                             <span class="text-alert-red">*</span>
                         </label>
-                        <x-date-picker
-                            :dates="isset($dates['dates']) ? $dates['dates'] : []"
-                            :currency="$currency"
-                        />
+                        <div class="mt-3">
+                            <x-date-picker
+                                :dates="isset($dates['dates']) ? $dates['dates'] : []"
+                                :currency="$currency"
+                            />
+                        </div>
                     </div>
 
                     <div class="mt-6 px-8">
@@ -407,7 +408,8 @@
                         </label>
 
                         <div
-                            class="relative pl-9 pr-3 search-item text-tc_xs flex-1 border border-base-30 py-3.5 rounded-md"
+                            class="relative pl-9 pr-3 mt-3 search-item text-tc_xs flex-1 border py-3.5 rounded-md"
+                            :class="open ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-base-30'"
                             x-data="timeComponent()"
                             x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
                             x-on:click.outside="close(document.querySelector('.dropdown-button'))"
@@ -422,7 +424,7 @@
                                 x-on:click="toggle()"
                                 :aria-expanded="open.toString()"
                                 type="button"
-                                class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-normal gap-2 bg-white w-full"
+                                class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
                             >
                                 <span x-html="formatTimeWithMeridian(selectedTime)"></span>
                                 <span
@@ -437,17 +439,17 @@
                                 x-transition.origin.top.left
                                 x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                                 style="display: none"
-                                class="dropdown-panel absolute left-0 w-full rounded bg-white shadow-md z-[999]"
+                                class="dropdown-panel absolute left-0 top-[calc(100%_+_5px)] w-full rounded bg-white shadow-md z-[999]"
                             >
                                 <div
-                                    class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]"
+                                    class="cursor-pointer px-4 text-left border-[rgb(var(--base-color-30))]"
                                 >
                                     <div
                                         class="filter-item"
                                         x-data="{ activePrice: true }"
                                     >
                                         <ul
-                                            class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                                            class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 list-none w-full rounded bg-white shadow-md z-[999]"
                                             x-show="open"
                                             x-transition.origin.top.left
                                             x-on:click.outside="close(document.querySelector('.dropdown-button'))"
@@ -459,15 +461,14 @@
                                             >
                                                 <li
                                                     :key="index"
-                                                    x-on:click="selectTime(slot.time); bookingTime=slot.time"
+                                                    x-on:click="selectTime(slot.time)"
+                                                    :class="{
+                                                        'bg-[rgba(var(--primary-color-100),0.1)]': selectedTime === slot.time
+                                                    }"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
-                                                    <span
-                                                        x-text="formatTimeWithMeridian(slot.time)"
-                                                    ></span>
-                                                    <span x-text="slot.status"
-                                                        class="text-alert-green"
-                                                    ></span>
+                                                    <span x-text="formatTimeWithMeridian(slot.time)"></span>
+                                                    <span x-text="` - ${slot.status}`" :class="slot.status=='Available'?'text-alert-green':'text-alert-red'" class="text-alert-green"></span>
                                                 </li>
                                             </template>
                                         </ul>
@@ -490,11 +491,9 @@
                     </div>
                     <div class="px-8 mt-6">
                         <a
-                            :href="booking && bookingTime ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            :href="booking"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !booking || !bookingTime}"
-                            :disabled="!booking || !bookingTime"
-                            >
+                        >
                             Book Now
                         </a>
                     </div>
@@ -525,7 +524,7 @@
         function timeComponent() {
             return {
                 open: false,
-                selectedTime: 'Choose Time',
+                selectedTime: 'Time',
                 toggle() {
                     this.open = !this.open;
                     if (this.open) {
@@ -543,7 +542,7 @@
                     this.close();
                 },
                 formatTimeWithMeridian(time) {
-                    if(time === 'Choose Time') {
+                    if(time === 'Time') {
                         return time;
                     }
                     let [hour, minute] = time.split(':');
