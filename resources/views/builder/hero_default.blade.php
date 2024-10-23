@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ asset("noUiSlider/dist/nouislider.css") }}" />
+<link rel="stylesheet" href="{{ asset("noUiSlider/dist/nouislider.min.css") }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -468,7 +468,7 @@
     @endif
 </section>
 
-<script src="{{ asset("noUiSlider/dist/nouislider.js") }}" defer></script>
+<script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}" defer></script>
 <script>
     // Preloading the banner image
     document.addEventListener('DOMContentLoaded', function () {
