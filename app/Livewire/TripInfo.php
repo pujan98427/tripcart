@@ -7,8 +7,9 @@ use Livewire\Component;
 class TripInfo extends Component
 {
     public $tripInfos;
+    public $tripType;
 
-    public function mount($tripInfos): void
+    public function mount($tripInfos, $tripType): void
     {
         if ($tripInfos->count() > 0) {
             $iconList = file_get_contents(public_path('icons/icons.json'));
@@ -35,6 +36,7 @@ class TripInfo extends Component
             // Filtering the infos which don't have value
             $this->tripInfos = array_filter($this->tripInfos);
         }
+        $this->tripType = $tripType;
     }
     public function render()
     {

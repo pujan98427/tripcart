@@ -19,6 +19,7 @@ class TripRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'type' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', Rule::unique("trips")
                 ->where("agency_id", userAgency("id"))
