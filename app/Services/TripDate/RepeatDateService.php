@@ -7,6 +7,7 @@ use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Services\Booking\BookingService;
 use App\Services\RRule\Recurrence;
@@ -54,7 +55,17 @@ class RepeatDateService
         $tripDate = TripDate::where('slug', $dateSlug)->first();
         $trip = Trip::where('id', $tripDate->trip_id)->first();
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
+        $totalPax = $tripDate->total_pax;
+        if (!isset($tripDate->total_pax)) {
+            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : static::$agency->id)
+            ->where('is_default', true)
+            ->first();
+            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
+            ->where('trip_id', $trip->id)
+            ->first() : null;
+            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+        }
+        $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],

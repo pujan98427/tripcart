@@ -46,7 +46,7 @@
                         class="hidden"
                     >
                         <template
-                            x-if="date.available == null || date.available > 0"
+                            x-if="date.available == null || date.available >= 0"
                         >
                             <div
                                 class="booking-item"
@@ -165,7 +165,7 @@
                                             </div>
                                         </div>
                                     </template>
-                                    <template x-if="date.price.discount">
+                                    <template x-if="date.price.discount && date.available != 0">
                                         <span
                                             class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="date.price.discount_percentage + '%' + ' off'"
@@ -206,39 +206,51 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div
-                                            class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
-                                        >
-                                            <div class="space-y-1 text-center">
-                                                <strong
-                                                    class="text-tc_2xl block selling-rpice"
-                                                    x-text="currency + date.price.selling"
-                                                ></strong>
-                                                <span
-                                                    class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                    x-text="currency + date.price.crossed"
-                                                ></span>
-                                            </div>
+                                        <template x-if="date.available != 0">
+
                                             <div
-                                                class="space-y-1 text-tc_sm md:text-center availability"
+                                                class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
                                             >
-                                                <span
-                                                    class="block font-semibold date"
-                                                    x-text="date.available"
-                                                ></span>
-                                                <span class="block">
-                                                    Available
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            @if ($isPreview)
-                                                <a
-                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                <div class="space-y-1 text-center">
+                                                    <strong
+                                                        class="text-tc_2xl block selling-rpice"
+                                                        x-text="currency + date.price.selling"
+                                                    ></strong>
+                                                    <span
+                                                        class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
+                                                        x-text="currency + date.price.crossed"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="space-y-1 text-tc_sm md:text-center availability"
                                                 >
-                                                    Book Now
+                                                    <span
+                                                        class="block font-semibold date"
+                                                        x-text="date.available"
+                                                    ></span>
+                                                    <span class="block">
+                                                        Available
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <div>
+                                            <template x-if="date.available == 0">
+                                                <a
+                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[#F04438] bg-opacity-40 border-none cursor-not-allowed"
+                                                aria-disabled="true"
+                                                >
+                                                    Sold Out
                                                 </a>
-                                            @else
+                                            </template>
+                                            <template x-if="date.available != 0">
+                                                @if ($isPreview)
+                                                    <a
+                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                    >
+                                                        Book Now
+                                                    </a>
+                                                @else
                                                 <a
                                                     :href="date.booking"
                                                     class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
@@ -246,6 +258,7 @@
                                                     Book Now
                                                 </a>
                                             @endif
+                                        </template>
                                         </div>
                                     </div>
                                 </div>
