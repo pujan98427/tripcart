@@ -15,6 +15,7 @@ Disallow: /server.php
 Disallow: /routes/
 Disallow: /logs/
 Disallow: /bootstrap/
+Disallow: /checkout/
 
 Allow: /
 Allow: /public/index.php

@@ -7,8 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('meta')
     <title>
-        @yield('title') |
-        {{ config('app.name') }}
+        @yield('title')
     </title>
     @if($customHeaders && $customHeaders->custom_scripts_header)
         {!! json_decode($customHeaders->custom_scripts_header) !!}
