@@ -251,8 +251,6 @@ class AgencyController extends Controller
              * Add DNS record to Cloudflare
              */
             if (!blank($request->custom_domain)) {
-                //check if requested custom domain is same as the saved one in the database
-                if ($request->custom_domain !== $agency->custom_domain) {
                     $zoneId = config('travel-sass.zone_id');
 
                     $cloudFlare = new CloudFlare();
@@ -265,7 +263,6 @@ class AgencyController extends Controller
                         $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
                         $agency->save();
                     }
-                }
             } else {
                 /**
                  * Reset fields if custom domain is not provided
