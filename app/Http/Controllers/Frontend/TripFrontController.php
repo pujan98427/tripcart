@@ -255,6 +255,7 @@ class TripFrontController extends Controller
 //                    'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs'            => $breadcrumbs,
                     'breadcrumb_settings'    => $breadcrumb_settings,
+                    'tripType'              => $trip['type'],
                     'tripTitle'              => $trip['title'],
                     'durationType'           => $trip['duration_type'],
                     'itinerary_title'        => $trip['itinerary_title'],

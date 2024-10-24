@@ -370,10 +370,6 @@
                                                     class="text-tc_sm text-[rgb(var(--base-color-50))]"
                                                 >
                                                     {{ $destination->trips_count }}
-                                                    {{--
-                                                        {{ $destination->parentTripsCount +
-                                                        $destination->childDestinations->sum('trips_count') }}
-                                                    --}}
                                                 </span>
                                             </div>
                                             @if (isset($destination->childDestinations))
@@ -1242,7 +1238,6 @@
                                                                 </div>
                                                             @endif
 
-                                                            {{-- overflow-hidden rounded-2xl pt-[75%] w-full h-full --}}
                                                             <!--Carousel items-->
                                                             <div
                                                                 class="relative w-full overflow-hidden after:clear-both after:block after:content-['']"
@@ -1365,15 +1360,7 @@
                                                             {{ $trip->name }}
                                                         </a>
                                                     </h3>
-                                                    {{--
-                                                        <div class="flex gap-2 items-center mt-2">
-                                                        <strong class="  font-semibold">4.9</strong>
-                                                        <span class="inline-block text-[#FBB040]">
-                                                        <StarSvg />
-                                                        </span>
-                                                        <span>(12 reviews)</span>
-                                                        </div>
-                                                    --}}
+
                                                     <div
                                                         class="mt-2 text-tc_sm line-clamp-2 description"
                                                     >
@@ -1592,7 +1579,10 @@
     </div>
 </div>
 @push("scripts")
-    <script src="{{ asset("noUiSlider/dist/nouislider.min.js") }} defe"></script>
+    <script
+        src="{{ asset("noUiSlider/dist/nouislider.min.js") }}"
+        defer
+    ></script>
     <script>
         const filter = {
             init: function () {
