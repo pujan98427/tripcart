@@ -6,5 +6,5 @@ enum PaymentGatewayCredentialFieldKeyType: string
 {
     case PUBLIC = 'public';
     case SECRET = 'secret';
-    case MERCHANT_ID = 'merchant_id';
+    case PROFILE_ID = 'profile_id';
 }

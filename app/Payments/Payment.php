@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Payments;
 
@@ -24,10 +24,9 @@ abstract class Payment
     public function __construct(
         protected readonly PaymentGatewayRepository $paymentGatewayRepository,
         protected readonly PaymentRepository $paymentRepository,
-    ) {
-    }
+    ) {}
 
-    abstract public function processPayment(): string|int;
+    abstract public function processPayment();
 
     abstract public function success(array $request, PaymentModel $payment): PaymentModel|null;
 

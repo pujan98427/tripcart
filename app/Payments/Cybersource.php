@@ -7,200 +7,14 @@ namespace App\Payments;
 use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
-use App\Exceptions\PaymentException;
-use App\Exceptions\UserPaymentCredentialNotFoundException;
 use App\Models\Payment as PaymentModel;
-use App\Repositories\PaymentGatewayRepository;
-use App\Repositories\PaymentRepository;
 use App\Services\Booking\BookingService;
-use CyberSource\Api\PaymentsApi;
-use CyberSource\ApiClient;
-use CyberSource\Model\CreatePaymentRequest;
-use CyberSource\Configuration;
-use Exception;
-use Illuminate\Support\Facades\Log;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Session;
 
 class CyberSource extends Payment
 {
-    private $apiClient;
-
-    public function __construct(
-        PaymentGatewayRepository $paymentGatewayRepository,
-        PaymentRepository $paymentRepository
-    ) {
-        // Initialize the parent class with required dependencies
-        parent::__construct($paymentGatewayRepository, $paymentRepository);
-
-        // Initialize CyberSource-specific configurations
-        $this->apiClient = new Configuration();
-    }
-
-    public function processPayment(): string | int
-    {
-        $requestBody = '{
-  "clientReferenceInformation": {
-    "code": "TC50171_3"
-  },
-  "paymentInformation": {
-    "card": {
-      "number": "4111111111111111",
-      "expirationMonth": "12",
-      "expirationYear": "2031"
-    }
-  },
-  "orderInformation": {
-    "amountDetails": {
-      "totalAmount": "102.21",
-      "currency": "USD"
-    },
-    "billTo": {
-      "firstName": "John",
-      "lastName": "Doe",
-      "address1": "1 Market St",
-      "locality": "san francisco",
-      "administrativeArea": "CA",
-      "postalCode": "94105",
-      "country": "US",
-      "email": "test@cybs.com",
-      "phoneNumber": "4158880000"
-    }
-  }
-}';
-        // $requestBody = json_encode([
-        //     'clientReferenceInformation' => [
-        //         'code' => 'TC50171_3'
-        //     ],
-        //     'paymentInformation' => [
-        //         'card' => [
-        //             'number' => '4111111111111111',
-        //             'expirationMonth' => '12',
-        //             'expirationYear' => '2031',
-        //             'securityCode' => '123'
-        //         ]
-        //     ],
-        //     'orderInformation' => [
-        //         'amountDetails' => [
-        //             'totalAmount' => '102.21',
-        //             'currency' => 'USD'
-        //         ],
-        //         'billTo' => [
-        //             'firstName' => 'John',
-        //             'lastName' => 'Doe',
-        //             'address1' => '1 Market St',
-        //             'locality' => 'San Francisco',
-        //             'administrativeArea' => 'CA',
-        //             'postalCode' => '94105',
-        //             'country' => 'US',
-        //             'email' => 'test@cybs.com',
-        //             'phoneNumber' => '4158880000'
-        //         ]
-        //     ]
-        // ]);
-        $hashedBody = hash('sha256', $requestBody, true);
-        // dd($hashedBody);
-        // Step 2: Base64 encode the hashed body
-        $base64Digest = base64_encode($hashedBody);
-
-        // Step 3: Format the Digest header as "SHA-256=<Base64_encoded_hash>"
-        $digestHeader = 'SHA-256=' . $base64Digest;
-
-        $signature = $this->generateSignature(
-            "100710070000596",
-            "64b546f7-a19a-4faa-b037-a48148bdc188",
-            "xDw2jyrpXgaheP7BR60kxRkBCuzmNYZhYCEV/eWvLWw=",
-            '(request-target): post /pts/v2/payments',
-            'apitest.cybersource.com',
-            $digestHeader,
-            date('r')
-        );
-        dd($signature);
-
-        // try {
-        $this->setConfig();
-
-        $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        // dd($orderAmount);
-        $payment = $this->createPayment(PaymentStatusType::STARTED);
-        // dd($payment);
-        $currency = BookingService::getCurrencyCode($this->booking, false);
-
-        $paymentRequest = new CreatePaymentRequest([
-            'clientReferenceInformation' => [
-                'code' => $this->booking->id // CHANGE THIS TO UNIQUE ORDER ID
-            ],
-            'processingInformation' => [
-                'commerceIndicator' => 'internet',
-            ],
-            'paymentInformation' => [
-                'card' => [
-                    'number' => $this->booking->card_number ?? '4111111111111111',
-                    'securityCode' => $this->booking->cvv ?? '123',
-                    'expirationMonth' => $this->booking->expiration_month ?? '12',
-                    'expirationYear' => $this->booking->expiration_year ?? '2031',
-                ],
-            ],
-            'orderInformation' => [
-                'amountDetails' => [
-                    'totalAmount' => $orderAmount,
-                    'currency' => $currency,
-                ],
-                'lineItems' => [
-                    [
-                        'productIdentifier' => $this->booking->trip->name,
-                        'quantity' => 1,
-                        'unitPrice' => $orderAmount,
-                    ],
-                ],
-            ],
-        ]);
-
-        $paymentsApi = new PaymentsApi($this->apiClient);
-        dd($paymentsApi);
-        $response = $paymentsApi->createPayment($paymentRequest);
-
-        $this->paymentRepository->updateTokenById($payment->id, $response->id, $this->booking->user_id);
-        $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
-
-        return $response->id; // or any other relevant information
-        // } catch (Exception $exception) {
-        //     Log::error($exception->getMessage());
-        //     abort(404, 'Payment failed');
-        // }
-    }
-
-    function generateSignature($merchantId, $keyId, $secretKey, $requestTarget, $host, $digest, $date)
-    {
-        // Step 1: Define the headers you are signing
-        $headersToSign = [
-            "(request-target): $requestTarget",
-            "host: $host",
-            "date: $date",
-            "digest: $digest",
-            "v-c-merchant-id: $merchantId"
-        ];
-
-        // Step 2: Concatenate the headers into a single string
-        $signatureString = implode("\n", $headersToSign);
-
-        // Step 3: Hash the concatenated string using HMAC-SHA256 with the secret key
-        $signatureHash = hash_hmac('sha256', $signatureString, base64_decode($secretKey), true);
-
-        // Step 4: Base64 encode the result of the hash
-        $base64Signature = base64_encode($signatureHash);
-
-        // Step 5: Format the signature header
-        $signatureHeader = sprintf(
-            'keyid="%s", algorithm="HmacSHA256", headers="(request-target) host date digest v-c-merchant-id", signature="%s"',
-            $keyId,
-            $base64Signature
-        );
-
-        return $signatureHeader;
-    }
-
-    /**
-     * @throws UserPaymentCredentialNotFoundException
-     */
     public function setConfig(): void
     {
         $this->setPaymentGatewayType(PaymentGatewayType::CYBERSOURCE);
@@ -211,32 +25,109 @@ class CyberSource extends Payment
         ];
     }
 
+    public function processPayment()
+    {
+        // $this->setConfig();
+        $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        // $payment = $this->createPayment(PaymentStatusType::STARTED);
+
+        $currency  = BookingService::getCurrencyCode($this->booking, false);
+
+        $access_key = "5fd1651f73f03e6b87d49fb482d6005a";
+        $profile_id = "BF700B9A-F35F-43D3-A952-4484D3F7635E";
+        $secret_key = "9e08385c305c4c9a911521e087884a89e8af8c2834dd45f7b0df80fe2d09f5f221059d61ee054607aa3222c7cc265052a3780c4c90014c4782c45e3b35f51898feb68dca9dda46678b06a9bd9879d5e2fb688a023c944193b18da7d6d330a17d6e36f2f107af4d7281118b8c7eb9618bf6c8e6a5bc7b4ca28aafae597ae76d07";
+
+        /**
+         * Signed Fields
+         */
+        $signed_field_names = "access_key,profile_id,transaction_uuid,signed_field_names,unsigned_field_names,signed_date_time,locale,transaction_type,reference_number,amount,currency,payment_method,bill_to_forename,bill_to_surname,bill_to_email,bill_to_phone,bill_to_address_line1,bill_to_address_city,bill_to_address_state,bill_to_address_country,bill_to_address_postal_code";
+        $unsigned_field_name = "card_type,card_number,card_expiry_date";
+        $signed_date = gmdate("Y-m-d\TH:i:s\Z");
+        $locale = "en";
+        $transaction_uuid = uniqid();
+        $transaction_type = "sale";
+        $reference_number = $transaction_uuid;
+        $amount = $orderAmount;
+        $currency = $currency;
+        $payment_method = "card";
+        $bill_to_forename = "Bishal";
+        $bill_to_surname = "Khatri";
+        $bill_to_email = "bishal.khatri343@gmail.com";
+        $bill_to_phone = "9842721343";
+        $bill_to_address_line1 = "Chandol";
+        $bill_to_address_city = "Kathmendu";
+        $bill_to_address_state = "Bagmati";
+        $bill_to_address_country = "NP";
+        $bill_to_address_postal_code = "44600";
+
+        $params = array(
+            "access_key" => $access_key,
+            "profile_id" => $profile_id,
+            "signed_field_names" => $signed_field_names,
+            "unsigned_field_names" => $unsigned_field_name,
+            "signed_date_time" => $signed_date,
+            "locale" => $locale,
+            "transaction_uuid" => $transaction_uuid,
+            "transaction_type" => $transaction_type,
+            "reference_number" => $reference_number,
+            "amount" => $amount,
+            "currency" => $currency,
+            "payment_method" => $payment_method,
+            "bill_to_forename" => $bill_to_forename,
+            "bill_to_surname" => $bill_to_surname,
+            "bill_to_email" => $bill_to_email,
+            "bill_to_phone" => $bill_to_phone,
+            "bill_to_address_line1" => $bill_to_address_line1,
+            "bill_to_address_city" => $bill_to_address_city,
+            "bill_to_address_state" => $bill_to_address_state,
+            "bill_to_address_country" => $bill_to_address_country,
+            "bill_to_address_postal_code" => $bill_to_address_postal_code,
+        );
+        $signature = $this->sign($params, $secret_key);
+        $params['signature'] = $signature;
+
+        /**
+         * Unsigned Fields
+         */
+        $card_type = "";
+        $card_number = "";
+        $card_expiry_date = "";
+
+        $params['card_type'] = $card_type;
+        $params['card_number'] = $card_number;
+        $params['card_expiry_date'] = $card_expiry_date;
+
+        Session::put('params', $params);
+        return route('cybersource-pay');
+    }
+
+    private function sign($params, $secretKey)
+    {
+        return $this->signData($this->buildDataToSign($params), $secretKey);
+    }
+
+    private function signData($data, $secretKey)
+    {
+        return base64_encode(hash_hmac('sha256', $data, $secretKey, true));
+    }
+
+    private function buildDataToSign($params)
+    {
+        $signedFieldNames = explode(",", $params["signed_field_names"]);
+        foreach ($signedFieldNames as $field) {
+            $dataToSign[] = $field . "=" . $params[$field];
+        }
+        return $this->commaSeparate($dataToSign);
+    }
+
+    private function commaSeparate($dataToSign)
+    {
+        return implode(",", $dataToSign);
+    }
+
+
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->setConfig();
-
-        // You might need to retrieve payment status from CyberSource
-        // Here you should implement the logic to verify the payment
-        // This is an example structure
-        $response = $this->retrievePaymentStatus($request['paymentId']);
-
-        if ($response && $response['status'] === 'COMPLETED' && $this->verifyAmount($response)) {
-            $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
-            return $payment;
-        }
-
         return null;
-    }
-
-    private function retrievePaymentStatus($paymentId)
-    {
-        $paymentsApi = new PaymentsApi($this->apiClient);
-        return $paymentsApi->getPayment($paymentId);
-    }
-
-    private function verifyAmount(array $response): bool
-    {
-        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        return (float)$response['orderInformation']['amountDetails']['totalAmount'] === (float)$bookingAmount;
     }
 }

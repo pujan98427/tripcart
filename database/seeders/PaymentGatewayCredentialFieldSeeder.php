@@ -42,8 +42,14 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
-                'label' => 'Merchant ID',
-                'field_name' => 'merchantId',
+                'label' => 'Profile ID',
+                'field_name' => 'profileId',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PROFILE_ID
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Access Key',
+                'field_name' => 'accessKey',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
             ],
             [

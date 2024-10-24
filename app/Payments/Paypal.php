@@ -35,7 +35,6 @@ class Paypal extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
             $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-            dd($orderAmount);
             if (Route::current()->parameter('account')) {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
