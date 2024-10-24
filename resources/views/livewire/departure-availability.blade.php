@@ -237,8 +237,8 @@
                                         <div>
                                             <template x-if="date.available == 0">
                                                 <a
-                                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[#F04438] bg-opacity-40 border-none cursor-not-allowed"
-                                                aria-disabled="true"
+                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[#F04438] bg-opacity-40 border-none cursor-not-allowed"
+                                                    aria-disabled="true"
                                                 >
                                                     Sold Out
                                                 </a>
@@ -251,14 +251,14 @@
                                                         Book Now
                                                     </a>
                                                 @else
-                                                <a
-                                                    :href="date.booking"
-                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                                >
-                                                    Book Now
-                                                </a>
-                                            @endif
-                                        </template>
+                                                    <a
+                                                        :href="date.booking"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                    >
+                                                        Book Now
+                                                    </a>
+                                                @endif
+                                            </template>
                                         </div>
                                     </div>
                                 </div>
