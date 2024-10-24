@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Payments;
 
 
-use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Models\Payment as PaymentModel;
@@ -14,27 +13,25 @@ use Exception;
 class NabilBank extends Payment
 {
     protected string $url;
-    protected string $certFile;
-    protected string $keyFile;
 
     public function processPayment(): string
     {
         $this->url = "https://api.compassplus.com:11611/Exec";
-//        $this->certFile = base_path('payment/test/tripcart.com.crt');
-//        $this->keyFile = base_path('payment/test/tripcart.com.key');
         $this->setConfig();
-        $this->pay();
-        $payment = $this->createPayment(PaymentStatusType::STARTED);
+        $payment  = $this->createPayment(PaymentStatusType::STARTED);
+        $response = $this->pay($payment->id);
 
+        return $response['PaymentUrl'];
     }
 
-    public function pay(): string
+    public function pay($orderId): array
     {
-        $amount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        $orderId = $this->booking->id;
-        $approveUrl = "";
-        $declineUrl = "";
-        $cancelUrl = "";
+        $amount     = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $approveUrl = route('payments.success', ['paymentId' => encrypt($orderId)]);
+        $declineUrl = route('payments.declined', ['paymentId' => encrypt($orderId)]);
+        $cancelUrl  = route('payments.cancel', ['paymentId' => encrypt($orderId)]);
+        $description = "Payment for ".$this->booking->trip->name;
+        $merchantId = $this->config['merchantId'];
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>
             <TKKPG>
@@ -43,13 +40,13 @@ class NabilBank extends Payment
                     <Language>EN</Language>
                     <Order>
                         <OrderType>Purchase</OrderType>
-                        <Merchant>NABIL106757</Merchant>
-                        <Amount>' . (int) ($amount * 100) . '</Amount>
+                        <Merchant>'.$merchantId.'</Merchant>
+                        <Amount>'.(int) ($amount * 100).'</Amount>
                         <Currency>524</Currency>
-                        <Description>' . $orderId . '</Description>
-                        <ApproveURL>' . $approveUrl . '</ApproveURL>
-                        <CancelURL>' . $cancelUrl . '</CancelURL>
-                        <DeclineURL>' . $declineUrl . '</DeclineURL>
+                        <Description>'.$description.'</Description>
+                        <ApproveURL>'.$approveUrl.'</ApproveURL>
+                        <CancelURL>'.$cancelUrl.'</CancelURL>
+                        <DeclineURL>'.$declineUrl.'</DeclineURL>
                         <Fee>0</Fee>
                     </Order>
                 </Request>
@@ -57,7 +54,7 @@ class NabilBank extends Payment
 
         $headers = array(
             "Content-type: text/xml",
-            "Content-length: " . strlen($xml),
+            "Content-length: ".strlen($xml),
             "Connection: close",
         );
 
@@ -68,25 +65,65 @@ class NabilBank extends Payment
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $xml);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_SSLCERT, $this->certFile);
-        curl_setopt($ch, CURLOPT_SSLKEY, $this->keyFile);
+        curl_setopt($ch, CURLOPT_SSLCERT, $this->config['certFile']);
+        curl_setopt($ch, CURLOPT_SSLKEY, $this->config['keyFile']);
 
-        $data = curl_exec($ch);
+        $responseBody = curl_exec($ch);
         curl_close($ch);
-        // Clean up: Remove the temporary files
-        unlink($this->certFile);
-        unlink($this->keyFile);
+        unlink($this->config['certFile']);
+        unlink($this->config['keyFile']);
 
-        if (!$data) {
-            throw new Exception('Failed to connect to payment gateway');
+        $data =
+            json_decode(
+                json_encode(
+                    (array) simplexml_load_string($responseBody)
+                ),
+                false
+            );
+
+        $response = $data->Response;
+        $order    = $response->Order;
+        $status   = $response->Status;
+        $data     = null;
+        if ($status === '00') {
+            $data = [
+                'URL'        => $order->URL,
+                'OrderId'    => $order->OrderID,
+                'SessionId'  => $order->SessionID,
+                'PaymentUrl' => $order->URL.'?'.
+                    'ORDERID='.$order->OrderID.'&'.
+                    'SESSIONID='.$order->SessionID
+            ];
+        }
+        if (!$responseBody) {
+            throw new Exception('Could not initiate payment');
         } else {
-            return htmlentities($data);
+            return $data;
         }
     }
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        // TODO: Implement success() method.
+        $this->setConfig();
+        $orderId = $request['paymentId'];
+        $payment = $this->paymentRepository->getPaymentById(decrypt($orderId));
+        $this->setProvider();
+        $this->provider->setApiCredentials($this->config);
+        $this->provider->getAccessToken();
+        $response = $this->provider->capturePaymentOrder($request['token']);
+
+        if (
+            isset($response['status'])
+            && $response['status'] == 'COMPLETED'
+            && $payment['session_id'] === session()->getId()
+            && $this->verifyAmount($response)
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
+        ) {
+            return $payment;
+        } else {
+            Log::error("Payment error for id: $payment->id. Response json: ".json_encode($response));
+        }
+        return null;
     }
 
 
@@ -94,29 +131,26 @@ class NabilBank extends Payment
     {
         $this->setPaymentGatewayType(PaymentGatewayType::NABIL_BANK);
         $userCredentials = $this->getUserCredentials();
-//        $this->config = [
-//            'certificate_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-//            'secret_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
-//        ];
-        $cert = $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value];
-        $privateKey = $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value];
+
+        $cert       = $userCredentials["certificateKey"];
+        $privateKey = $userCredentials["secretKey"];
+        $merchantId = $userCredentials["merchantId"];
 
         // Create temporary files for the cert and key
         $certFile = tempnam(sys_get_temp_dir(), 'cert_').".crt";
-        $keyFile = tempnam(sys_get_temp_dir(), 'key_').".key";
+        $keyFile  = tempnam(sys_get_temp_dir(), 'key_').".key";
 
 //        $certFile = storage_path('app/temp/cert_') . uniqid() . ".crt";
 //        $keyFile = storage_path('app/temp/key_') . uniqid() . ".key";
 
         // Reformat the certificate to ensure proper PEM format
         $sslCertFormatted = str_replace(" ", "\n", $cert);
-        $sslCertFormatted = preg_replace('/(-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----)/', "\n$1\n", $sslCertFormatted);
+        $sslCertFormatted = preg_replace('/(-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----)/', "\n$1\n",
+            $sslCertFormatted);
 
-        // Further ensure 64-character lines within the certificate body
-        $sslCertFormatted = preg_replace('/([A-Za-z0-9+\/=]{64})(?=[A-Za-z0-9+\/=])/', "$1\n", $sslCertFormatted);
 
         // Remove excessive spaces and ensure proper line breaks
-        $sslCertFormatted = str_replace(" ", "\n", $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value]);
+        $sslCertFormatted = str_replace(" ", "\n", $sslCertFormatted);
 
         // Make sure the BEGIN and END markers are properly formatted with no extra newlines
         $sslCertFormatted = str_replace(
@@ -127,7 +161,8 @@ class NabilBank extends Payment
 
         // Reformat the private key to ensure proper PEM format
         $sslKeyFormatted = str_replace(" ", "\n", $privateKey);
-        $sslKeyFormatted = preg_replace('/(-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----)/', "\n$1\n", $sslKeyFormatted);
+        $sslKeyFormatted = preg_replace('/(-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----)/', "\n$1\n",
+            $sslKeyFormatted);
 
         // Further ensure 64-character lines within the private key body
         $sslKeyFormatted = preg_replace('/([A-Za-z0-9+\/=]{64})(?=[A-Za-z0-9+\/=])/', "$1\n", $sslKeyFormatted);
@@ -145,8 +180,21 @@ class NabilBank extends Payment
         file_put_contents($certFile, $sslCertFormatted);
         file_put_contents($keyFile, $sslKeyFormatted);
 
-        $this->certFile = $certFile;
-        $this->keyFile = $keyFile;
+        $this->config   = [
+            'merchantId' => $merchantId,
+            'certFile'   => $certFile,
+            'keyFile'    => $keyFile,
+        ];
+    }
+
+    private function verifyAmount(array $response): bool
+    {
+        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
+            return true;
+        }
+
+        return false;
     }
 }
 

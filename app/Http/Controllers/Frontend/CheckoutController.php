@@ -132,7 +132,6 @@ class CheckoutController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        dd($this->paymentService, $request->all());
         $agency = agency();
         $navigations = agency()->navigationMenuProvider();
 
@@ -257,7 +256,8 @@ class CheckoutController extends Controller
 
     public function nabilCheck(Request $request)
     {
-        $booking = Booking::find(92);
-        $this->paymentService->processPayment($booking, 'nabil_bank');
+        $booking = Booking::find(55);
+        $url = $this->paymentService->processPayment($booking, 'nabil_bank');
+        return redirect()->away($url);
     }
 }
