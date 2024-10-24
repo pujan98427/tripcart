@@ -58,7 +58,7 @@
                                     class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
                                 >
                                     <template
-                                        x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0"
+                                        x-if="(date.datePriceDiscount.length > 0 || groupDiscounts.length > 0) && date.available != 0"
                                     >
                                         <div
                                             class="absolute inline-block -top-2 z-50 group-discount"
