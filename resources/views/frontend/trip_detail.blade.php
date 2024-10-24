@@ -172,6 +172,7 @@
                                 :cutOfTime="$cutOfDetail['cutoff_time']"
                                 :cutOfUnit="$cutOfDetail['cutoff_type']"
                                 :isPreview="isset($preview) ? $preview : false"
+                                :inquiryFormInfo="$inquiryFormInfo"
                             />
                         </section>
                     @endif

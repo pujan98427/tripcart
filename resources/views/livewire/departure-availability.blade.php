@@ -243,12 +243,18 @@
                                         </div>
                                         <div>
                                             <template x-if="date.available == 0">
-                                                <a
-                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[#F04438] bg-opacity-40 border-none cursor-not-allowed"
-                                                    aria-disabled="true"
-                                                >
-                                                    Sold Out
-                                                </a>
+                                                @if($inquiryFormInfo)
+                                                    <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
+                                                        {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                                                    </x-button>
+                                                @else
+                                                    <a
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
+                                                        aria-disabled="true"
+                                                    >
+                                                        Sold Out
+                                                    </a>
+                                                @endif
                                             </template>
                                             <template x-if="date.available != 0">
                                                 @if ($isPreview)
