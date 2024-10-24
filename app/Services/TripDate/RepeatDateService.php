@@ -56,6 +56,7 @@ class RepeatDateService
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
         $totalPax = $tripDate->total_pax;
+        // Setting the max pax of primary category if max pax of date is not set
         if (!isset($tripDate->total_pax)) {
             $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : static::$agency->id)
             ->where('is_default', true)
