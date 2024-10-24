@@ -206,34 +206,41 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <template x-if="date.available != 0">
-
+                                        <div
+                                            class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
+                                        >
+                                            <div class="space-y-1 text-center">
+                                                <strong
+                                                    class="text-tc_2xl block selling-rpice"
+                                                    x-text="currency + date.price.selling"
+                                                ></strong>
+                                                <span
+                                                    class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
+                                                    x-text="currency + date.price.crossed"
+                                                ></span>
+                                            </div>
                                             <div
-                                                class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
+                                                class="space-y-1 text-tc_sm md:text-center availability"
                                             >
-                                                <div class="space-y-1 text-center">
-                                                    <strong
-                                                        class="text-tc_2xl block selling-rpice"
-                                                        x-text="currency + date.price.selling"
-                                                    ></strong>
-                                                    <span
-                                                        class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
-                                                        x-text="currency + date.price.crossed"
-                                                    ></span>
-                                                </div>
-                                                <div
-                                                    class="space-y-1 text-tc_sm md:text-center availability"
-                                                >
+                                                <template x-if="date.available != 0">
                                                     <span
                                                         class="block font-semibold date"
                                                         x-text="date.available"
                                                     ></span>
+                                                </template>
+                                                {{-- Both the spans were not rendering when kept inside same template tag  --}}
+                                                <template x-if="date.available != 0">
                                                     <span class="block">
                                                         Available
                                                     </span>
-                                                </div>
+                                                </template>
+                                                <template x-if="date.available == 0">
+                                                    <span class="block text-[#F04438]">
+                                                        Sold Out
+                                                    </span>
+                                                </template>
                                             </div>
-                                        </template>
+                                        </div>
                                         <div>
                                             <template x-if="date.available == 0">
                                                 <a
