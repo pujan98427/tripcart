@@ -49,8 +49,8 @@ class TripResource extends JsonResource
             Cache::put($trip_date_service_cache_name, $trip_date_service);
         }
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
-
         return [
+            'type'              => $this->type,
             'title'              => $title,
             'description'        => $this->description,
             'itinerary_title'    => $this->itinerary_title,

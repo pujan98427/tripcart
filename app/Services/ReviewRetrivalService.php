@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Log;
+
 class ReviewRetrivalService
 {
     public static function fetchTripadvisorReviews($tripadvisorUrl, $rapidapikey)
@@ -10,15 +12,18 @@ class ReviewRetrivalService
         $regex = '/tripadvisor\.[^\/]+\/(?:.*?)-(d\d+)-[^\/]*\.html/i';
         preg_match($regex, $tripadvisorUrl, $matches);
         if (empty($matches)) {
-            throw new \Exception('Invalid TripAdvisor URL.');
+            Log::error('Invalid TripAdvisor URL.');
         }
         // Extract the page ID from the URL
         $pageId = $matches[1] ?? null;
         // Remove the 'd' prefix from the page ID
         $pageId = substr($pageId, 1);
-
-        $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey);
-        return $reviews;
+        try {
+            $reviews = static::getTripAdvisorReviews($pageId, $rapidapikey);
+            return $reviews;
+        } catch (\Throwable $th) {
+            Log::error('Failed to fetch TripAdvisor reviews.');
+        }
     }
 
     private static function getTripAdvisorReviews($pageId, $rapidapikey)
@@ -42,13 +47,16 @@ class ReviewRetrivalService
         preg_match($regex, $trustPilotUrl, $matches);
 
         if (empty($matches)) {
-            throw new \Exception('Invalid Trustpilot URL.');
+            Log::error('Invalid Trustpilot URL.');
         }
 
         $businessId = $matches[1] ?? null;
-
-        $reviews = static::getTrustPilotReviews($businessId, $rapidapikey);
-        return $reviews;
+        try {
+            $reviews = static::getTrustPilotReviews($businessId, $rapidapikey);
+            return $reviews;
+        } catch (\Throwable $th) {
+            Log::error('Failed to fetch Trustpilot reviews.');
+        }
     }
 
     private static function getTrustPilotReviews($businessId ,$rapidapikey)
@@ -68,10 +76,15 @@ class ReviewRetrivalService
     public static function fetchGoogleReviews($placeId, $rapidapikey)
     {
         if (empty($placeId)) {
-            throw new \Exception('Invalid Google Place ID');
+            Log::error('Invalid Google Place ID');
         }
-        $reviews = static::getGoogleReviews($placeId, $rapidapikey);
-        return $reviews;
+
+        try {
+            $reviews = static::getGoogleReviews($placeId, $rapidapikey);
+            return $reviews;
+        } catch (\Throwable $th) {
+            Log::error('Failed to fetch Google reviews.');
+        }
     }
 
     private static function getGoogleReviews($placeId ,$rapidapikey)
