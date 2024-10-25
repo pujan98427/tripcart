@@ -40,4 +40,8 @@ class PaymentGateway extends Model
     {
         return $this->hasOne(GatewayMethodConset::class,'default_payment_gateway_id','id')->where('agency_id',userAgency('id'));
     }
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }
