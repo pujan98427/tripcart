@@ -223,16 +223,15 @@
                                                 class="space-y-1 text-tc_sm md:text-center availability"
                                             >
                                                 <template x-if="date.available != 0">
-                                                    <span
-                                                        class="block font-semibold date"
-                                                        x-text="date.available"
-                                                    ></span>
-                                                </template>
-                                                {{-- Both the spans were not rendering when kept inside same template tag  --}}
-                                                <template x-if="date.available != 0">
-                                                    <span class="block">
-                                                        Available
-                                                    </span>
+                                                    <div>
+                                                        <span
+                                                            class="block font-semibold date"
+                                                            x-text="date.available"
+                                                        ></span>
+                                                        <span class="block">
+                                                            Available
+                                                        </span>
+                                                    </div>
                                                 </template>
                                                 <template x-if="date.available == 0">
                                                     <span class="block text-[#F04438]">
