@@ -24,9 +24,9 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Accept credit cards and other payments through Stripe.'
             ],
             [
-                'name' => 'Cybersource',
+                'name' => 'Credit/Debit Card',
                 'type' => 'cybersource',
-                'description' => 'Accept credit cards and other payments through Stripe.'
+                'description' => 'Accept credit/debit cards.'
             ],
             [
                 'name' => 'Book Now & Pay Later',
