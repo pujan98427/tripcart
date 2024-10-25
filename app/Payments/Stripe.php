@@ -57,7 +57,6 @@ class Stripe extends Payment
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
-
             return $session->url;
         } catch (Exception $exception) {
             Log::error($exception->getMessage());

@@ -24,9 +24,16 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Accept credit cards and other payments through Stripe.'
             ],
             [
+
+                'name' => 'Credit/Debit Card',
+                'type' => 'cybersource',
+                'description' => 'Accept credit/debit cards.'
+            ],
+            [
                 'name' => 'Nabil Bank',
                 'type' => 'nabil_bank',
                 'description' => 'Accept cards through nabil card payment system.'
+
             ],
             [
                 'name' => 'Book Now & Pay Later',
@@ -34,7 +41,7 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Allow booking without payment.'
             ]
         ];
-        array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
+        array_walk($paymentGateways, fn($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
         $this->call([
             // BankTransferSeeder::class,
             PaymentGatewaysIconSeeder::class,

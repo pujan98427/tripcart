@@ -26,6 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
+
+
+
 require base_path('routes/dynamic.php');
 
 Route::get('/{capture_route?}', function () {
