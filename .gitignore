@@ -6,6 +6,7 @@
 !/public/fonts/*
 /public/storage
 /public/sitemap/*
+/public/fonts
 /storage/*.key
 /vendor
 .env

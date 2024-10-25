@@ -93,6 +93,18 @@ class MidFooter extends Component
                 $this->siteLogo = $headerSiteLogo;
             }
             $menu_id_2 = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'slug') && $this->layout_settings[5]->menu_id->slug?$this->layout_settings[5]->menu_id->slug:null;
+
+            // Getting svgs from icons.json
+            if (isset($this->layout_settings[4]->features)) {
+                $iconList = file_get_contents(public_path('icons/icons.json'));
+                $icons = json_decode($iconList, true);
+                foreach ($this->layout_settings[4]->features as $feature) {
+                    if (isset($feature[0]->value)) {
+                        $feature[0]->path = $icons[$feature[0]->value]['path'];
+                        $feature[0]->viewBox = $icons[$feature[0]->value]['viewBox'];
+                    }
+                }
+            }
             if ($menu_id_2) {
                 $this->navigations_2_title = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'name') && $this->layout_settings[5]->menu_id->name?$this->layout_settings[5]->menu_id->name:'Default';
                 $this->navigations_2 = $this->getMenuNavigations($menu_id_2,$agency);

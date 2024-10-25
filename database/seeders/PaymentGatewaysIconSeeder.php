@@ -22,22 +22,27 @@ class PaymentGatewaysIconSeeder extends Seeder
             [
                 'type' => 'stripe',
                 'icon' => 'images/payment/stripe.png',
-                'sort_order' => 1
+                'sort_order'=> 2
             ],
             [
                 'type' => 'book_now_and_pay_later',
                 'icon' => 'images/payment/book_now_and_pay_later.png',
-                'sort_order' => 4
+                'sort_order'=> 3
             ],
             [
                 'type' => 'bank_transfer',
                 'icon' => 'images/payment/bank_transfer.png',
-                'sort_order' => 3
+                'sort_order' => 4
             ],
             [
                 'type' => 'cybersource',
                 'icon' => 'images/payment/bank_transfer.png',
                 'sort_order' => 5
+            ],
+            [
+                'type' => 'nabil_bank',
+                'icon' => 'images/payment/nabil_bank.png',
+                'sort_order'=> 6
             ]
         ];
 

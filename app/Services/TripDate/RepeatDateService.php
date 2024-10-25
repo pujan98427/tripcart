@@ -7,6 +7,7 @@ use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Services\Booking\BookingService;
 use App\Services\RRule\Recurrence;
@@ -51,10 +52,63 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::where('slug', $dateSlug)->first();
-        $trip = Trip::where('id', $tripDate->trip_id)->first();
+        $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
+        $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
+        $totalPax = $tripDate->total_pax;
+        // Setting the max pax of primary category if max pax of date is not set
+        if (!isset($tripDate->total_pax)) {
+            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : static::$agency->id)
+            ->where('is_default', true)
+            ->first();
+            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
+            ->where('trip_id', $trip->id)
+            ->first() : null;
+            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+        }
+        $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+        $timeSlots = [];
+        $timeSlotStatus = [];
+        $dayName = strtolower($startingDate->format('l'));
+        if($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
+            // Filter time slots where is_enabled is true and nested 'slots' have valid values
+            $slots = array_values(array_filter($tripDate->timeSlot->time_slots, function($slot) use($dayName) {
+                return $slot['is_enabled'] == true && $slot['day']==$dayName;
+            }))[0] ?? [];
+            $timeSlots = array_filter($slots['slots'] ?? [], function($value) {
+                return $value !== '' && $value !== null;
+            });
+            $dateYMD = $startingDate->format('Y-m-d');
+            foreach($timeSlots as $key => $slot) {
+                $startsAt = "$dateYMD $slot:00";
+                $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at'=> $startsAt])->first();
+                $tripDates = collect($trip->dates);
+
+                $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
+                    $startingAt = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
+                    $repeatEndsAt = isset($item['repeat_ends_at']) ? \Carbon\Carbon::parse($item['repeat_ends_at'])->format('Y-m-d') : null;
+                    return $startingAt <= $dateYMD && ($repeatEndsAt === null || $repeatEndsAt >= $dateYMD);
+                });
+                $totalPax = '';
+                if($firstDate){
+                    $totalPax = $firstDate->total_pax??'';
+                }else if($trip->defaultCategoryPrice){
+                    $totalPax = $trip->defaultCategoryPrice->max_pax??'';
+                }
+                $status = 'Available';
+                if($totalPax){
+                    $bookedPax = 0;
+                    if($bookingStatus){
+                        $bookedPax = $bookingStatus->booking_count??0;
+                    }
+                    $status = ((int)$totalPax - (int)$bookedPax)>0? 'Available':'Sold Out';
+                }
+                $timeSlotStatus[] = [
+                    'time' => $slot,
+                    'status' => $status
+                ];
+            }
+        }
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
@@ -73,6 +127,8 @@ class RepeatDateService
                 $startingDate->format('Y-m-d')
             ),
             'hasGroupDiscount' => $hasGroupDiscount,
+            'timeSlots' => $timeSlotStatus,
+            // 'timeSlotStatus' => $timeSlotStatus,
         ];
     }
 

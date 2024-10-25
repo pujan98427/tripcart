@@ -189,12 +189,20 @@
                             >
                                 @csrf
 
-                                <input type="hidden" name="reference"
-                                    value="{{ request()->has('reference') ? request()->reference : '' }}" />
+                                <input
+                                    type="hidden"
+                                    name="reference"
+                                    value="{{ request()->has("reference") ? request()->reference : "" }}"
+                                />
 
-                                @if($acceptDepositPayment)
-                                    <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
+                                @if ($acceptDepositPayment)
+                                    <livewire:deposit-amount
+                                        :trip="$trip"
+                                        :currency="$currency"
+                                        :default-consent="$defaultConsent"
+                                    />
                                 @endif
+
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
@@ -210,7 +218,7 @@
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span
                                                     key="index"
-                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4"
+                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4"
                                                 >
                                                     <span
                                                         class="inline-flex gap-4 items-center"
@@ -218,7 +226,7 @@
                                                         @php
                                                             $payment_gateway_id = $defaultConsent
                                                                 ? $defaultConsent["payment_gateway_id"]
-                                                                : ($paymentGateways[0]["id"] ?? null);
+                                                                : $paymentGateways[0]["id"] ?? null;
                                                         @endphp
 
                                                         <label
@@ -246,11 +254,14 @@
                                                                 {{ $paymentGateway->name }}
                                                             @elseif ($paymentGateway->name == "Stripe")
                                                                 Pay by Card
+                                                            @elseif ($paymentGateway->name == "Nabil Bank")
+                                                                Credit/Debit Card
                                                             @else
                                                                 {{ $paymentGateway->name }}
                                                             @endif
                                                         </label>
                                                     </span>
+
                                                     @if ($paymentGateway->name == "Stripe")
                                                         <img
                                                             loading="lazy"
@@ -261,14 +272,14 @@
                                                             alt=""
                                                         />
                                                     @else
-                                                    <img
-                                                        loading="lazy"
-                                                        width="32"
-                                                        height="32"
-                                                        class="max-h-32"
-                                                        src="{{ asset($paymentGateway["icon"]) }}"
-                                                        alt=""
-                                                    />
+                                                        <img
+                                                            loading="lazy"
+                                                            width="32"
+                                                            height="32"
+                                                            class="max-h-32"
+                                                            src="{{ asset($paymentGateway["icon"]) }}"
+                                                            alt=""
+                                                        />
                                                     @endif
                                                 </span>
                                             </div>

@@ -47,6 +47,11 @@
     .editor-content h6 {
         font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
     }
+    .trip--map__container > iframe,
+    .trip--map__container > img {
+        width: 100%;
+        border-radius: 1em;
+    }
 </style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
@@ -58,7 +63,7 @@
         :slide_galleries="$slide_galleries"
     />
 
-    <div x-data="{ modal: @json($errors->any()) }">
+    <div x-data="{ modal: @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -75,10 +80,14 @@
                     {{-- Trip Info Section --}}
 
                     <div class="mb-10">
-                        <livewire:trip-info :tripInfos="$tripInfos" />
+                        <livewire:trip-info
+                            :tripInfos="$tripInfos"
+                            :tripType="$tripType"
+                        />
 
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
+                                :tripType="$tripType"
                                 :pricing="$pricing"
                                 :currency="$currency"
                                 :highlight="$highlight"
@@ -102,6 +111,7 @@
                     >
                         <livewire:trip-detail-nav
                             :trip="[
+                            'tripType' => $tripType,
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
                             'includeExclude' => $hasIncludeExcludes ? true : false,
@@ -150,7 +160,7 @@
                         </section>
                     @endif
 
-                    @if ($dates && count($dates["dates"]) > 0)
+                    @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                         <section
                             id="availability"
                             class="lg:mb-16 mb-8 scroll-mt-16 trip-availability"
@@ -162,6 +172,7 @@
                                 :cutOfTime="$cutOfDetail['cutoff_time']"
                                 :cutOfUnit="$cutOfDetail['cutoff_type']"
                                 :isPreview="isset($preview) ? $preview : false"
+                                :inquiryFormInfo="$inquiryFormInfo"
                             />
                         </section>
                     @endif
@@ -212,6 +223,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <div class="sticky top-6">
                         <livewire:trip-booking-widget
+                            :tripType="$tripType"
                             :pricing="$pricing"
                             :currency="$currency"
                             :highlight="$highlight"
@@ -248,6 +260,7 @@
                 </div>
             </div>
         </div>
+
         @if ($inquiryFormInfo)
             <div
                 class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
@@ -330,6 +343,177 @@
                 }, 5000);
             </script>
         @endif
+
+        <div
+            class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+            x-cloak
+            :class="toggleDate ? '' : 'translate-x-full'"
+        >
+            <div class="max-w-md w-screen pointer-events-auto">
+                <div
+                    x-data="{
+                        selectedDate: '',
+                        selectedPrice: '',
+                        timeSlots: [],
+                        booking: '',
+                        bookingTime: 'Time',
+                    }"
+                    @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                    class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
+                >
+                    <div
+                        class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                    >
+                        <h2 class="text-tc_2xl filter-title">Booking</h2>
+
+                        <button
+                            class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
+                            x-on:click="toggleDate = !toggleDate"
+                        >
+                            <x-svgs.CrossSvg />
+                        </button>
+                    </div>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] mb-6"
+                    ></div>
+
+                    <!-- <div class="px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                        >
+                            Select a Package:
+                        </label>
+                        <select
+                            class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-md"
+                        >
+                            <option>Budget Package</option>
+                            <option>Luxurious Package</option>
+                        </select>
+                    </div> -->
+
+                    <div class="mt-6 px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                        >
+                            Choose a Date
+                            <span class="text-alert-red">*</span>
+                        </label>
+                        <div class="mt-3">
+                            <x-date-picker
+                                :dates="isset($dates['dates']) ? $dates['dates'] : []"
+                                :currency="$currency"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="mt-6 px-8">
+                        <label
+                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                        >
+                            Choose a Time
+                            <span class="text-alert-red">*</span>
+                        </label>
+
+                        <div
+                            class="relative pl-9 pr-3 mt-3 search-item text-tc_xs flex-1 border py-3.5 rounded-md"
+                            :class="open ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-base-30'"
+                            x-data="timeComponent()"
+                            x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                        >
+                            <span
+                                class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
+                            >
+                                <x-svgs.ClockSvg />
+                            </span>
+                            <button
+                                x-ref="button1"
+                                x-on:click="toggle()"
+                                :aria-expanded="open.toString()"
+                                type="button"
+                                class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
+                            >
+                                <span x-html="formatTimeWithMeridian(bookingTime)"></span>
+                                <span
+                                    class="inline-block text-base-50 rotate-180"
+                                >
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </button>
+                            <div
+                                x-ref="panel1"
+                                x-show="open"
+                                x-transition.origin.top.left
+                                x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                                style="display: none"
+                                class="dropdown-panel absolute left-0 top-[calc(100%_+_5px)] w-full rounded bg-white shadow-md z-[999]"
+                            >
+                                <div
+                                    class="cursor-pointer px-4 text-left border-[rgb(var(--base-color-30))]"
+                                >
+                                    <div
+                                        class="filter-item"
+                                        x-data="{ activePrice: true }"
+                                    >
+                                        <ul
+                                            class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 list-none w-full rounded bg-white shadow-md z-[999]"
+                                            x-show="open"
+                                            x-transition.origin.top.left
+                                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                                            x-on:click.away="close(document.querySelector('.dropdown-button'))"
+                                            style="display: none"
+                                        >
+                                            <template
+                                                x-for="(slot, index) in timeSlots"
+                                            >
+                                                <li
+                                                    :key="index"
+                                                    x-on:click="() => {
+                                                            if (slot.status === 'Available') {
+                                                                selectTime(slot.time);
+                                                                bookingTime = slot.time;
+                                                            }
+                                                        }"
+                                                    :class="{
+                                                        'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time
+                                                    }"
+                                                    class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
+                                                >
+                                                    <span x-text="formatTimeWithMeridian(slot.time)"></span>
+                                                    <span x-text="` - ${slot.status}`" :class="slot.status=='Available'?'text-alert-green':'text-alert-red'" class="text-alert-green"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-6"
+                    ></div>
+                    <div
+                        class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
+                    >
+                        <strong class="font-semibold">Price</strong>
+                        <strong
+                            x-text="selectedPrice"
+                            class="font-semibold whitespace-nowrap"
+                        ></strong>
+                    </div>
+                    <div class="px-8 mt-6">
+                        <a
+                            :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                            :class="{'cursor-not-allowed opacity-50': !booking || bookingTime=='Time'}"
+                            :disabled="!booking || bookingTime=='Time'"
+                            >
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -349,6 +533,37 @@
 
         function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+
+        function timeComponent() {
+            return {
+                open: false,
+                toggle() {
+                    this.open = !this.open;
+                    if (this.open) {
+                        this.$refs.button1.focus();
+                    } else {
+                        this.close();
+                    }
+                },
+                close(focusAfter = null) {
+                    this.open = false;
+                    if (focusAfter) focusAfter.focus();
+                },
+                selectTime(time) {
+                    this.close();
+                },
+                formatTimeWithMeridian(time) {
+                    if(time === 'Time') {
+                        return time;
+                    }
+                    let [hour, minute] = time.split(':');
+                    hour = parseInt(hour, 10);
+                    const meridian = hour >= 12 ? 'PM' : 'AM';
+                    hour = hour % 12 || 12; // Convert to 12-hour format
+                    return `${hour}:${minute} ${meridian}`;
+                }
+            };
         }
     </script>
 @endpush

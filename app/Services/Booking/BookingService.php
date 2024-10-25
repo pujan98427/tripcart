@@ -74,7 +74,13 @@ class BookingService extends SetterService
     public static function bookingCount($trip, $date, $request): void
     {
 
-        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+        if($request->has('time')){
+            $startsAt = "$request->on $request->time:00";
+        }else{
+            $startsAt = "$request->on 00:00:00";
+        }
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id, 'starts_at'=> $startsAt])->first();
+
         if ($bookingStatus) {
             // Increment the booking count if a record exists
             DB::table('trip_booking_status')
@@ -82,7 +88,7 @@ class BookingService extends SetterService
                     'trip_id' => $trip->id,
                     'trip_date_id' => $date->id,
                 ])
-                ->whereDate('starts_at', $request->on)
+                ->where('starts_at', $startsAt)
                 ->update([
                     'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
                 ]);
@@ -92,7 +98,7 @@ class BookingService extends SetterService
                 'trip_id' => $trip->id,
                 'trip_date_id' => $date->id,
                 'booking_count' => count($request->person),
-                'starts_at' => $request->on,
+                'starts_at' => $startsAt,
             ]);
         }
     }

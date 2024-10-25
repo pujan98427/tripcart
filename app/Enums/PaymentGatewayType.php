@@ -9,4 +9,5 @@ enum PaymentGatewayType: string
     case BOOK_NOW_AND_PAY_LATER = 'book_now_and_pay_later';
     case BANK_TRANSFER = 'bank_transfer';
     case CYBERSOURCE = 'cybersource';
+    case NABIL_BANK = 'nabil_bank';
 }
