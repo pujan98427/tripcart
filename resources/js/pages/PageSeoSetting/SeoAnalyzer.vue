@@ -78,7 +78,9 @@ const seoData = ref({
     }
 });
 const tripDetails = ref({});
-const basicSEO = ref([
+
+
+const basicSEOValidator = ref([
     {
         title: "No Focus Keyword found in the SEO Title.",
         warning:"Don't forget to place the Focus Keyword in the SEO Title.",
@@ -122,8 +124,7 @@ const basicSEO = ref([
         status: "fail",
     },
 ]);
-
-const additionalSEO = ref([
+const additionalSEOValidator = ref([
     {
         title: "You haven’t used the Focus Keyword in any of the subheadings.",
         warning:"Make sure your subheadings (H2, H3, H4, etc.) include the Focus Keyword.",
@@ -181,8 +182,7 @@ const additionalSEO = ref([
         status: "fail",
     },
 ]);
-
-const titleReadabilitySEO = ref([
+const titleReadabilitySEOValidator = ref([
     {
         title: "The Focus Keyword does not appear at the beginning of the SEO Title.",
         warning:"Ensure the Focus Keyword is positioned at the beginning of the SEO Title.",
@@ -198,6 +198,12 @@ const titleReadabilitySEO = ref([
         status: "fail",
     },
 ]);
+
+
+// Create deep copies of the original validators
+const basicSEO = ref(JSON.parse(JSON.stringify(basicSEOValidator.value)));
+const additionalSEO = ref(JSON.parse(JSON.stringify(additionalSEOValidator.value)));
+const titleReadabilitySEO = ref(JSON.parse(JSON.stringify(titleReadabilitySEOValidator.value)));
 
 const reservedFocusKeywords = ref([]);
 const selectedKeywords = ref(props.focusKeywords);
@@ -514,6 +520,11 @@ const additionalSeoErrorCount = seoStatusCount(additionalSEO, "fail");
 const titleReadabilitySeoErrorCount = seoStatusCount(titleReadabilitySEO, "fail");
 
 const checkFocusKeyword = async (): void => {
+
+    basicSEO.value = JSON.parse(JSON.stringify(basicSEOValidator.value));
+    additionalSEO.value = JSON.parse(JSON.stringify(additionalSEOValidator.value));
+    titleReadabilitySEO.value = JSON.parse(JSON.stringify(titleReadabilitySEOValidator.value));
+
     if (
         pageContent.value?.blocks &&
         pageContent.value.blocks.some((block) => block === undefined)
