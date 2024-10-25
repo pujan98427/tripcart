@@ -13,7 +13,7 @@ class BuilderFrontendService
         $thumbnail = null;
         if($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image"){
             if($agent){
-                if($layout_settings && $layout_settings[0] && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->mobile_thumbnail){
+                if($layout_settings && $layout_settings[0] && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value && array_key_exists('mobile_thumbnail', $layout_settings[0]->options->image->value) && $layout_settings[0]->options->image->value->mobile_thumbnail){
                     $thumbnail = $layout_settings[0]->options->image->value->mobile_thumbnail;
                 } else if($layout_settings && $layout_settings[0] && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path){
                     $thumbnail = $layout_settings[0]->options->image->value->path;
