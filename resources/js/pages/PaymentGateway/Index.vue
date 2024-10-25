@@ -161,6 +161,7 @@ const saveGateway = async () => {
         paymentLabel: paymentLabel.value,
     });
     toast.success(response.data?.message);
+    fetchPaymentGateways();
     useGateway.gatewayReset();
 };
 
