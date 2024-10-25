@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
-use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
@@ -16,17 +15,13 @@ use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
-use App\Notifications\AdminBookingDetails;
-use App\Notifications\ClientBookingDetails;
 use App\Services\Payment\PaymentService;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Crypt;
-use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 
 class PaymentController extends Controller
 {
@@ -43,7 +38,14 @@ class PaymentController extends Controller
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
-    public function cancel(Payment $payment, Request $request): View
+    public function nabilCancel(Request $request): RedirectResponse
+    {
+        $payment = Payment::where('id', decrypt($request->orderId))->first();
+        $payment->update(['status' => 'declined']);
+        return redirect()->to(route('payments.cancel', ['paymentId' => encrypt($payment->id)]));
+    }
+
+    public function cancel(Request $request, Payment $payment): View
     {
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
@@ -56,6 +58,9 @@ class PaymentController extends Controller
             $message = 'Your are not allowed to cancel this payment';
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
+            if (in_array("declined", \request()->segments())){
+                $message = 'Payment has been declined. Please check your card details and try again.';
+            }
         }
         $navigations = agency()->navigationMenuProvider();
         $booking = Booking::where('id', $payment->booking->id)->first();

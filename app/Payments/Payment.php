@@ -54,7 +54,7 @@ abstract class Payment
             $fieldId = $userCredential['payment_gateway_credential_field_id'];
             foreach ($credentialFields as $credentialField) {
                 if ($credentialField['id'] === $fieldId) {
-                    $credentials[$credentialField['key_type']] = Crypt::decryptString($userCredential['value']);
+                    $credentials[$credentialField['field_name']] = Crypt::decryptString($userCredential['value']);
                 }
             }
         }

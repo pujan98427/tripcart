@@ -24,6 +24,11 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Accept credit cards and other payments through Stripe.'
             ],
             [
+                'name' => 'Nabil Bank',
+                'type' => 'nabil_bank',
+                'description' => 'Accept cards through nabil card payment system.'
+            ],
+            [
                 'name' => 'Book Now & Pay Later',
                 'type' => 'book_now_and_pay_later',
                 'description' => 'Allow booking without payment.'

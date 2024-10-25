@@ -8,16 +8,15 @@
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
                     onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
-                    @if ($index > 0)
-                        <img
-                            @if(\Agent::isMobile()) loading="lazy" @endif
-                            class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
-                            srcset="
-                                {{ $gallery["thumbnail_image"] }} 480w,
-                                {{ $gallery["thumbnail_image"] }} 800w
-                            "
-                            sizes="(max-width: 600px) 480px,
-                            800px"
+                @if($index > 0 && isset($gallery["thumbnail_image"])))
+                    <img
+                        @if(\Agent::isMobile()) loading="lazy" @endif
+                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
+                        srcset="
+                            {{ $gallery["thumbnail_image"] }} 480w,
+                            {{ $gallery["thumbnail_image"] }} 800w
+                        "
+                        sizes="(max-width: 600px) 480px, 800px"
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"

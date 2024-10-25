@@ -246,6 +246,8 @@
                                                                 {{ $paymentGateway->name }}
                                                             @elseif ($paymentGateway->name == "Stripe")
                                                                 Pay by Card
+                                                            @elseif ($paymentGateway->name == "Nabil Bank")
+                                                                Credit/Debit Card
                                                             @else
                                                                 {{ $paymentGateway->name }}
                                                             @endif
