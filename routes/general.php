@@ -25,13 +25,15 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-    Route::get('/nabil-test', [CheckoutController::class, 'nabilCheck'])->name('nabil.check');
+//    Route::get('/nabil-test', [CheckoutController::class, 'nabilCheck'])->name('nabil.check');
     Route::post('/checkout', [CheckoutController::class, 'store']);
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
-        Route::match(['get', 'post'],'success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
-        Route::match(['get', 'post'], 'cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
-        Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');
+        Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
+        Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+        Route::post('nabil/success/{orderId}', [PaymentController::class, 'nabilCancel'])->name('payments.nabil.success');
+        Route::post('nabil/cancel/{orderId}', [PaymentController::class, 'nabilCancel'])->name('payments.nabil.cancel');
+        Route::post('nabil/declined/{orderId}', [PaymentController::class, 'nabilCancel'])->name('payments.nabil.declined');
         Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });

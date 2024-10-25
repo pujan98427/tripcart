@@ -30,11 +30,7 @@ class PaymentController extends Controller
     public function __construct(
         private readonly PaymentService $paymentService,
         private readonly UserPaymentGatewayCredentialService $credentialService
-    ) {
-//        dd(Route::current()->parameter("paymentId"));
-//        dd(decrypt(Route::current()->parameters()["paymentId"]));
-
-    }
+    ) {}
 
     public function fail(): View
     {
@@ -42,7 +38,14 @@ class PaymentController extends Controller
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
-    public function cancel(Payment $payment, Request $request): View
+    public function nabilCancel(Request $request): RedirectResponse
+    {
+        $payment = Payment::where('id', decrypt($request->orderId))->first();
+        $payment->update(['status' => 'declined']);
+        return redirect()->to(route('payments.cancel', ['paymentId' => encrypt($payment->id)]));
+    }
+
+    public function cancel(Request $request, Payment $payment): View
     {
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [

@@ -27,9 +27,9 @@ class NabilBank extends Payment
     public function pay($orderId): array
     {
         $amount     = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        $approveUrl = route('payments.success', ['paymentId' => encrypt($orderId)]);
-        $declineUrl = route('payments.declined', ['paymentId' => encrypt($orderId)]);
-        $cancelUrl  = route('payments.cancel', ['paymentId' => encrypt($orderId)]);
+        $approveUrl = route('payments.nabil.success', ['orderId' => encrypt($orderId)]);
+        $declineUrl = route('payments.nabil.declined', ['orderId' => encrypt($orderId)]);
+        $cancelUrl  = route('payments.nabil.cancel', ['orderId' => encrypt($orderId)]);
         $description = "Payment for ".$this->booking->trip->name;
         $merchantId = $this->config['merchantId'];
 
