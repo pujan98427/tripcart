@@ -1,5 +1,5 @@
 <div>
-    @if($scrollTopEnabled)
+    @if ($scrollTopEnabled)
         <div
             x-data="{ showScrollTop: false }"
             @scroll.window="showScrollTop = window.scrollY > 300 ? true : false"

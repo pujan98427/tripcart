@@ -21,13 +21,13 @@ class BlockDateService
         
         // Fetch global block dates for the current agency
         $globalBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
-            ->where('agency_id', agency('id'))
+            ->where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
             ->where('is_global', true)
             ->get();
 
         // Fetch trip-specific block dates for the current agency and trip
         $tripBlockDates = BlockDate::select(['start_date', 'end_date', 'repeat_every_year'])
-            ->where('agency_id', agency('id'))
+            ->where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
             ->where('trip_id', $trip->id)
             ->where('is_global', false)
             ->get();

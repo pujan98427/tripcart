@@ -301,6 +301,7 @@ const updateTrip = async (payload: any): void => {
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
+    form.append("type", generalTrip.value.type);
     form.append("name", generalTrip.value.name);
     form.append("slug", generalTrip.value.slug);
     form.append("duration_type", generalTrip.value.duration_type);
@@ -719,8 +720,57 @@ const selectedEditorTools = getAllTools();
             </div>
             <div class="flex gap-8 mt-6">
                 <div class="space-y-6 flex-1">
+                     <!-- field  -->
+                     <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                >Tour Type</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <span class="block flex-1">
+                                    <input
+                                        id="tour_type_single"
+                                        name="tour_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="single day"
+                                        v-model="generalTrip.type"
+                                    />
+                                    <label
+                                        for="tour_type_single"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Single Day
+                                    </label>
+                                </span>
+                                <span class="block flex-1">
+                                    <input
+                                        id="tour_type_multi"
+                                        name="tour_type"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="multi day"
+                                        v-model="generalTrip.type"
+                                    />
+                                    <label
+                                        for="tour_type_multi"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Multi Day
+                                    </label>
+                                </span>
+                            </fieldset>
+
+                        </div>
+                    </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="generalTrip.type!='single day'">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >

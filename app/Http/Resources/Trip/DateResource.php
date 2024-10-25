@@ -24,7 +24,9 @@ class DateResource extends JsonResource
             'repeatIn' => $repeatingParam ? (property_exists($repeatingParam, 'in') ? $repeatingParam->in : 'daily') : 'daily',
             'repeatSpecific' => $repeatingParam ? (property_exists($repeatingParam, 'when') ? $repeatingParam->when : []) : [],
             'repeatUntil' => $this->repeat_ends_at ? $this->repeat_ends_at->format('Y-m-d') : null,
-            'pricing' => DatePriceResource::collection($this->prices)
+            'pricing' => DatePriceResource::collection($this->prices),
+            'is_hours_enabled' => $this->timeSlot?$this->timeSlot->is_hours_enabled:false,
+            'timeSlots'=> $this->timeSlot?$this->timeSlot->time_slots:[]
         ];
     }
 }

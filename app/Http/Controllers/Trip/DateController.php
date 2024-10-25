@@ -10,6 +10,7 @@ use App\Models\TripDate;
 use App\Models\TripDatePrice;
 use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
+use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
 use App\Services\TripDate\TripCacheService;
 use Illuminate\Http\Request;
@@ -26,8 +27,7 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
-
+        $trip = Trip::with(['dates.prices.groupDiscounts','dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
@@ -114,6 +114,13 @@ class DateController extends Controller
                     ]);
                 }
             }
+            TripTimeSlot::updateOrCreate([
+                'trip_id' => $trip->id,
+                'trip_date_id' => $tripDate->id
+            ], [
+                'time_slots' => $date['timeSlots'],
+                'is_hours_enabled' => $date['is_hours_enabled']
+            ]);
         }
         $this->tripCacheService->setTripDatesCache($trip->id);
         return ApiResponse::created('Created successfully');
@@ -142,6 +149,7 @@ class DateController extends Controller
 
         try {
             DB::beginTransaction();
+            $date->timeSlot()->delete();
             $date->prices()->each(function ($price) {
                 $price->groupDiscounts()->delete();
             });

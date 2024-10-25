@@ -1,52 +1,21 @@
 <?php
 
-namespace App\Jobs;
+namespace App\Services;
 
 use GuzzleHttp\Client;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
-class DownloadFontsJob implements ShouldQueue
+class DownloadFontService
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    protected $fontsDir = 'fonts';
 
-    // Directory to save fonts
-    protected $fontsDir;
+    // Guzzle client for making HTTP requests
     protected $client;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(
-        public string $fontLink,
-        public string $fontName,
-        public string $type,
-        public string $agencyDomain
-        )
+    public function __construct()
     {
-        $this->fontsDir = 'fonts';
+        $this->client = new Client();
     }
-
-    /**
-     * Execute the job.
-     */
-    public function handle()
-    {
-        try {
-            $this->client = new Client(); // Initialize the Guzzle client
-            // Fetch the CSS and download the fonts as needed
-            $this->downloadFonts($this->fontLink, $this->fontName, $this->type, $this->agencyDomain);
-        } catch (\Exception $e) {
-            Log::error("Font download failed for {$this->fontName}: " . $e->getMessage());
-            throw $e;
-        }
-    }
-
     public function downloadFonts($url, $fontName, $type = 'base', $agencyDomain)
     {
         // Step 1: Get the font URL from the request
@@ -57,22 +26,22 @@ class DownloadFontsJob implements ShouldQueue
         $cssFilePath = $this->fontsDir . '/' . $domain;
         
         // Ensure the directory exists
-        if (!File::exists($cssFilePath)) {
-            File::makeDirectory($cssFilePath, 0755, true);
+        if (!file_exists($cssFilePath)) {
+            mkdir($cssFilePath, 0755, true);
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
 
         // Delete the existing CSS file if it exists
-        if (File::exists($cssFilePath)) {
+        if (file_exists($cssFilePath)) {
             return true; // No need to re-download
         }
 
         // Check for existing `type-*.css` files and delete them
-        $existingBaseFiles = File::glob($this->fontsDir . '/' . $domain . '/' . $type . '-*.css');
+        $existingBaseFiles = glob($this->fontsDir . '/' . $domain . '/' . $type . '-*.css');
         foreach ($existingBaseFiles as $existingFile) {
             if ($existingFile !== $cssFilePath) {
-                File::delete($existingFile);  // Delete any other base-*.css or heading-*.css files
+                unlink($existingFile);  // Delete any other base-*.css or heading-*.css files
             }
         }
 
@@ -96,10 +65,10 @@ class DownloadFontsJob implements ShouldQueue
         $updatedCss = $this->updateCssForLocalFiles($cssContent, $woff2Urls, $fontName);
 
         // Step 6: Save the updated CSS content to the local file
-        if (!File::exists(dirname($cssFilePath))) {
-            File::makeDirectory(dirname($cssFilePath), 0755, true);
+        if (!file_exists(dirname($cssFilePath))) {
+            mkdir(dirname($cssFilePath), 0755, true);
         }
-        File::put($cssFilePath, $updatedCss);
+        file_put_contents($cssFilePath, $updatedCss);
 
         return true;
     }
@@ -141,14 +110,14 @@ class DownloadFontsJob implements ShouldQueue
         $filename = basename($woff2Url);
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename;
 
-        if (!File::exists(dirname($filePath))) {
-            File::makeDirectory(dirname($filePath), 0755, true);
+        if (!file_exists(dirname($filePath))) {
+            mkdir(dirname($filePath), 0755, true);
         }
 
         try {
             $response = $this->client->get($woff2Url);
             if ($response->getStatusCode() === 200) {
-                File::put($filePath, $response->getBody());
+                file_put_contents($filePath, $response->getBody());
             }else {
                 throw new \Exception("Failed to download WOFF2 file: $woff2Url");
             }
@@ -163,7 +132,7 @@ class DownloadFontsJob implements ShouldQueue
     {
         foreach ($woff2Urls as $woff2Url) {
             $filename = basename($woff2Url);
-            $localUrl = '/' . $this->fontsDir . '/' . $fontName . '/' . $filename;
+            $localUrl = '/fonts' . '/' . $fontName . '/' . $filename;
             $cssContent = str_replace($woff2Url, $localUrl, $cssContent);
         }
         return $cssContent;
