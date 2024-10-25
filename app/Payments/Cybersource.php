@@ -20,9 +20,9 @@ class CyberSource extends Payment
         $this->setPaymentGatewayType(PaymentGatewayType::CYBERSOURCE);
         $userCredentials = $this->getUserCredentials();
         $this->config = [
-            'profileId' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PROFILE_ID->value],
-            'accessKey' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-            'secretKey' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
+            'profileId' => $userCredentials["profileId"],
+            'accessKey' => $userCredentials["accessKey"],
+            'secretKey' => $userCredentials["secretKey"],
         ];
     }
 
