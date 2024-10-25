@@ -8,7 +8,6 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
-use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
@@ -35,7 +34,6 @@ class Paypal extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
             $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-            dd($orderAmount);
             if (Route::current()->parameter('account')) {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
@@ -118,8 +116,8 @@ class Paypal extends Payment
             'mode' => $paymentMode,
             // Can only be 'sandbox' Or 'live'. If empty or invalid, 'live' will be used.
             $paymentMode => [
-                'client_id' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-                'client_secret' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
+                'client_id' => $userCredentials["clientId"],
+                'client_secret' => $userCredentials["secret"],
             ],
 
             'payment_action' => 'Sale',
