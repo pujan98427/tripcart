@@ -26,12 +26,12 @@ class NabilBank extends Payment
 
     public function pay($orderId): array
     {
-        $amount     = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        $approveUrl = route('payments.nabil.success', ['orderId' => encrypt($orderId)]);
-        $declineUrl = route('payments.nabil.declined', ['orderId' => encrypt($orderId)]);
-        $cancelUrl  = route('payments.nabil.cancel', ['orderId' => encrypt($orderId)]);
+        $amount      = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $approveUrl  = route('payments.nabil.success', ['orderId' => encrypt($orderId)]);
+        $declineUrl  = route('payments.nabil.declined', ['orderId' => encrypt($orderId)]);
+        $cancelUrl   = route('payments.nabil.cancel', ['orderId' => encrypt($orderId)]);
         $description = "Payment for ".$this->booking->trip->name;
-        $merchantId = $this->config['merchantId'];
+        $merchantId  = $this->config['merchantId'];
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>
             <TKKPG>
@@ -95,11 +95,50 @@ class NabilBank extends Payment
                     'SESSIONID='.$order->SessionID
             ];
         }
+
+//test
+// Key for encryption and decryption
+        $keyValue = '0123456789abcdef';
+
+// Sample data to encrypt
+        $orderId = '1234567890';
+        $sessionId = 'abcdefghij';
+
+        // Encrypting Order ID and Session ID
+        $encryptedOrderId = $this->encryptData($orderId, $keyValue);
+        $encryptedSessionId = $this->encryptData($sessionId, $keyValue);
+
+        dump("Encrypted Order ID: $encryptedOrderId");
+        dump("Encrypted Session ID: $encryptedSessionId");
+
+        // Decrypting Order ID and Session ID
+        $opensslDecryptOrderId = $this->decryptData($encryptedOrderId, $keyValue);
+        $opensslDecryptSessionId = $this->decryptData($encryptedSessionId, $keyValue);
+
+        dump("Decrypted Order ID: $opensslDecryptOrderId");
+        dump("Decrypted Session ID: $opensslDecryptSessionId");
+//test end
+
         if (!$responseBody) {
             throw new Exception('Could not initiate payment');
         } else {
             return $data;
         }
+    }
+
+    // Encryption function
+    function encryptData($data, $key) {
+        $cipherMethod = 'des-ecb';
+        $encryptedData = openssl_encrypt($data, $cipherMethod, hex2bin($key), OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING);
+        dd($encryptedData);
+        return bin2hex($encryptedData); // Convert binary data to hexadecimal
+    }
+
+// Decryption function
+    function decryptData($encryptedHex, $key) {
+        $cipherMethod = 'des-ecb';
+        $decryptedData = openssl_decrypt(hex2bin($encryptedHex), $cipherMethod, hex2bin($key), OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING);
+        return $decryptedData;
     }
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
@@ -180,7 +219,7 @@ class NabilBank extends Payment
         file_put_contents($certFile, $sslCertFormatted);
         file_put_contents($keyFile, $sslKeyFormatted);
 
-        $this->config   = [
+        $this->config = [
             'merchantId' => $merchantId,
             'certFile'   => $certFile,
             'keyFile'    => $keyFile,
@@ -190,7 +229,7 @@ class NabilBank extends Payment
     private function verifyAmount(array $response): bool
     {
         $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
+        if ((float) $response['amount_total'] == (float) $bookingAmount * 100) {
             return true;
         }
 

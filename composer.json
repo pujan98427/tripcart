@@ -30,7 +30,8 @@
     "spatie/laravel-sitemap": "^7.2",
     "srmklive/paypal": "~3.0",
       "ext-curl": "*",
-      "ext-simplexml": "*"
+      "ext-simplexml": "*",
+      "ext-openssl": "*"
   },
   "require-dev": {
     "barryvdh/laravel-debugbar": "^3.9",

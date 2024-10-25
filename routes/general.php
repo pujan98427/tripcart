@@ -25,7 +25,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-//    Route::get('/nabil-test', [CheckoutController::class, 'nabilCheck'])->name('nabil.check');
+    Route::get('/nabil-test', [CheckoutController::class, 'nabilCheck'])->name('nabil.check');
     Route::post('/checkout', [CheckoutController::class, 'store']);
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
