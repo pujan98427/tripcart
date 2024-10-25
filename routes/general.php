@@ -36,6 +36,9 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::post('nabil/declined/{orderId}', [PaymentController::class, 'nabilCancel'])->name('payments.nabil.declined');
         Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+        Route::get('cybersource-payment', function () {
+            return view('cybersource-pay');
+        })->name('cybersource-pay');
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     if (agency() && !app()->runningInConsole()) {
