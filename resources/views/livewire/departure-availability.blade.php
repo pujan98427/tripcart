@@ -223,7 +223,7 @@
                                                 class="space-y-1 text-tc_sm md:text-center availability"
                                             >
                                                 <template x-if="date.available != 0">
-                                                    <div>
+                                                    <span>
                                                         <span
                                                             class="block font-semibold date"
                                                             x-text="date.available"
@@ -231,7 +231,7 @@
                                                         <span class="block">
                                                             Available
                                                         </span>
-                                                    </div>
+                                                    </span>
                                                 </template>
                                                 <template x-if="date.available == 0">
                                                     <span class="block text-[#F04438]">
