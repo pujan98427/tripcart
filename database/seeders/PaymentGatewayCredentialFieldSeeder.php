@@ -38,7 +38,25 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::STRIPE)->value('id'),
                 'label' => 'Secret key',
                 'field_name' => 'secretKey',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Profile ID',
+                'field_name' => 'profileId',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PROFILE_ID
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Access Key',
+                'field_name' => 'accessKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
+            ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::CYBERSOURCE)->value('id'),
+                'label' => 'Secret key',
+                'field_name' => 'secretKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
             ],
             [
                 'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::NABIL_BANK)->value('id'),

@@ -26,6 +26,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
+Route::get('/cybersource-payment', function () {
+    return view('cybersource-pay');
+})->name('cybersource-pay');
+
+
 require base_path('routes/dynamic.php');
 
 Route::get('/{capture_route?}', function () {
