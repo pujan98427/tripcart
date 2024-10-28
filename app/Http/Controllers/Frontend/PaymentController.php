@@ -21,6 +21,7 @@ use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -38,15 +39,14 @@ class PaymentController extends Controller
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
-    public function nabilCancel(Request $request): RedirectResponse
+    public function cancel(Request $request, $paymentId): View
     {
-        $payment = Payment::where('id', decrypt($request->orderId))->first();
-        $payment->update(['status' => 'declined']);
-        return redirect()->to(route('payments.cancel', ['paymentId' => encrypt($payment->id)]));
-    }
+        $payment = Payment::where('id', decrypt($paymentId))->firstOrFail();
 
-    public function cancel(Request $request, Payment $payment): View
-    {
+        if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
+            //Log the response`
+            Log::channel('nabil_logs')->info('Order Cancelled', ['response' => $request->all()]);
+        }
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
             'trip' => $payment->booking->user->seo->trip,
@@ -77,8 +77,10 @@ class PaymentController extends Controller
         ]);
     }
 
-    public function success(Request $request,  Payment $payment): View|RedirectResponse
+    public function success(Request $request,  $paymentId): View|RedirectResponse
     {
+        $payment = Payment::where('id', decrypt($paymentId))->firstOrFail();
+
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
@@ -100,10 +102,12 @@ class PaymentController extends Controller
             }
         }
 
-//        if payment is Paypal or Stripe and deposit amount is 0(means full payment), then update the booking as paid
-        if (($paymentDetail->paymentGateway->name == 'Paypal' || $paymentDetail->paymentGateway->name == 'Stripe') && $booking->deposit_amount == 0) {
+//        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
+        $paymentGatewayType = $paymentDetail->paymentGateway->type;
+        if ((in_array($paymentGatewayType, ["paypal", "stripe", "nabil_bank"])) && $booking->deposit_amount == 0) {
             $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
         }
+
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $bookingFeeAmount = 0;
