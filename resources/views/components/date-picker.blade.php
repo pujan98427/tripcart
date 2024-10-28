@@ -118,11 +118,12 @@
                     x-for="(date, dateIndex) in no_of_days"
                     :key="dateIndex"
                 >
+                    {{-- text-base-40 --}}
                     <div
                         @click="getDateValue(date)"
                         class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
-                        'bg-[rgb(var(--primary-color-100))] text-white': isToday(date) == true,
+                        'bg-[rgb(var(--primary-color-50))] text-white': isToday(date) == true,
                         'text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false,
                         'bg-[rgb(var(--primary-color-100))] text-white ': isSelectedDate(date) == true
                       }"
