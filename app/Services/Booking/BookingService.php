@@ -196,7 +196,12 @@ class BookingService extends SetterService
             ->first() : null;
             $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
         }
-        $availabilityCount = $totalPax && isset($totalPax) ? (int)$totalPax - $bookingsCount : null;
+        // If total pax is 0, then availability count is 0
+        if($tripDate->total_pax == 0){
+            $availabilityCount = $tripDate->total_pax;
+        }else{
+            $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+        }
 
         return $availabilityCount;
     }
