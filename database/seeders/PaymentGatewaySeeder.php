@@ -27,7 +27,7 @@ class PaymentGatewaySeeder extends Seeder
             ],
             [
 
-                'name' => 'Credit/Debit Card',
+                'name' => 'Cybersource',
                 'type' => 'cybersource',
                 'payment_label' => 'Credit/Debit Card',
                 'description' => 'Accept credit/debit cards.'
