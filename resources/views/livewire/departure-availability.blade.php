@@ -58,7 +58,7 @@
                                     class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
                                 >
                                     <template
-                                        x-if="(date.datePriceDiscount.length > 0 || groupDiscounts.length > 0) && date.available != 0"
+                                        x-if="(date.datePriceDiscount.length > 0 || groupDiscounts.length > 0) && date.available != 0 && date.available != null"
                                     >
                                         <div
                                             class="absolute inline-block -top-2 z-50 group-discount"
@@ -165,7 +165,7 @@
                                             </div>
                                         </div>
                                     </template>
-                                    <template x-if="date.price.discount && date.available != 0">
+                                    <template x-if="date.price.discount && date.available != 0 && date.available != null">
                                         <span
                                             class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="date.price.discount_percentage + '%' + ' off'"
@@ -222,7 +222,7 @@
                                             <div
                                                 class="space-y-1 text-tc_sm md:text-center availability"
                                             >
-                                                <template x-if="date.available != 0">
+                                                <template x-if="date.available != 0 && date.available != null">
                                                     <span>
                                                         <span
                                                             class="block font-semibold date"
@@ -233,7 +233,7 @@
                                                         </span>
                                                     </span>
                                                 </template>
-                                                <template x-if="date.available == 0">
+                                                <template x-if="date.available == 0 || date.available == null">
                                                     <span class="block text-[#F04438]">
                                                         Sold Out
                                                     </span>
@@ -241,7 +241,7 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <template x-if="date.available == 0">
+                                            <template x-if="date.available == 0 || date.available == null">
                                                 @if($inquiryFormInfo)
                                                     <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
                                                         {{$inquiryFormInfo['button_label']??'Ask a Question'}}
@@ -255,7 +255,7 @@
                                                     </a>
                                                 @endif
                                             </template>
-                                            <template x-if="date.available != 0">
+                                            <template x-if="date.available != 0 && date.available != null">
                                                 @if ($isPreview)
                                                     <a
                                                     class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"

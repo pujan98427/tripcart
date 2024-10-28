@@ -54,19 +54,10 @@ class RepeatDateService
 
         $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
-        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $totalPax = $tripDate->total_pax;
-        // Setting the max pax of primary category if max pax of date is not set
-        if (!isset($tripDate->total_pax)) {
-            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : static::$agency->id)
-            ->where('is_default', true)
-            ->first();
-            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
-            ->where('trip_id', $trip->id)
-            ->first() : null;
-            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
-        }
-        $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+
+        // Get available pax for the date
+        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
+
         $timeSlots = [];
         $timeSlotStatus = [];
         $dayName = strtolower($startingDate->format('l'));

@@ -7,6 +7,8 @@ use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -178,5 +180,24 @@ class BookingService extends SetterService
                 'starts_at' => $startAt,
             ])
             ->value('booking_count') ?? 0;
+    }
+
+    public static function getAvailablePax($trip, $tripDate, $startingDate)
+    {
+        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $totalPax = $tripDate->total_pax;
+        // Setting the max pax of primary category if max pax of date is not set
+        if (!isset($tripDate->total_pax)) {
+            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
+            ->where('is_default', true)
+            ->first();
+            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
+            ->where('trip_id', $trip->id)
+            ->first() : null;
+            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+        }
+        $availabilityCount = $totalPax && isset($totalPax) ? (int)$totalPax - $bookingsCount : null;
+
+        return $availabilityCount;
     }
 }
