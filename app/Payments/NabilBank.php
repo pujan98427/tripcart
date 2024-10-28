@@ -96,49 +96,11 @@ class NabilBank extends Payment
             ];
         }
 
-//test
-// Key for encryption and decryption
-        $keyValue = '0123456789abcdef';
-
-// Sample data to encrypt
-        $orderId = '1234567890';
-        $sessionId = 'abcdefghij';
-
-        // Encrypting Order ID and Session ID
-        $encryptedOrderId = $this->encryptData($orderId, $keyValue);
-        $encryptedSessionId = $this->encryptData($sessionId, $keyValue);
-
-        dump("Encrypted Order ID: $encryptedOrderId");
-        dump("Encrypted Session ID: $encryptedSessionId");
-
-        // Decrypting Order ID and Session ID
-        $opensslDecryptOrderId = $this->decryptData($encryptedOrderId, $keyValue);
-        $opensslDecryptSessionId = $this->decryptData($encryptedSessionId, $keyValue);
-
-        dump("Decrypted Order ID: $opensslDecryptOrderId");
-        dump("Decrypted Session ID: $opensslDecryptSessionId");
-//test end
-
         if (!$responseBody) {
             throw new Exception('Could not initiate payment');
         } else {
             return $data;
         }
-    }
-
-    // Encryption function
-    function encryptData($data, $key) {
-        $cipherMethod = 'des-ecb';
-        $encryptedData = openssl_encrypt($data, $cipherMethod, hex2bin($key), OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING);
-        dd($encryptedData);
-        return bin2hex($encryptedData); // Convert binary data to hexadecimal
-    }
-
-// Decryption function
-    function decryptData($encryptedHex, $key) {
-        $cipherMethod = 'des-ecb';
-        $decryptedData = openssl_decrypt(hex2bin($encryptedHex), $cipherMethod, hex2bin($key), OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING);
-        return $decryptedData;
     }
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
