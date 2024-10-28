@@ -249,16 +249,7 @@
                                                             class="text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
                                                         >
-                                                            @if ($paymentGateway->name == "PayPal")
-                                                                Pay with
-                                                                {{ $paymentGateway->name }}
-                                                            @elseif ($paymentGateway->name == "Stripe")
-                                                                Pay by Card
-                                                            @elseif ($paymentGateway->name == "Nabil Bank")
-                                                                Credit/Debit Card
-                                                            @else
-                                                                {{ $paymentGateway->name }}
-                                                            @endif
+                                                            {{ $paymentGateway->payment_label }}
                                                         </label>
                                                     </span>
 

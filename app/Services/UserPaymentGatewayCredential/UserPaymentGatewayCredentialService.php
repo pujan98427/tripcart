@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace App\Services\UserPaymentGatewayCredential;
 
 use App\Models\GatewayMethodConset;
+use App\Models\PaymentGateway;
 use App\Repositories\AgencyRepository;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\UserPaymentGatewayCredentialRepository;
@@ -63,10 +64,15 @@ class UserPaymentGatewayCredentialService
                             $credentialField->id,
                             Crypt::encryptString($credentialFieldValue)
                         );
-                    }                    
+                    }
                 }
             }
         );
+    }
+
+    public function updatePaymentLabel(string $paymentGatewayType, string $paymentLabel): void
+    {
+        PaymentGateway::query()->where(['type' => $paymentGatewayType])->update(['payment_label' => $paymentLabel]);
     }
 
     public function deleteCredentials(string $paymentGatewayType): void
@@ -86,7 +92,7 @@ class UserPaymentGatewayCredentialService
         $agency = $this->agencyRepository->findByDomain();
         return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
     }
-    
+
     public function paymentGatewaysWithDefaultTop($payment_gateway_id): \Illuminate\Database\Eloquent\Collection
     {
         $agency = $this->agencyRepository->findByDomain();

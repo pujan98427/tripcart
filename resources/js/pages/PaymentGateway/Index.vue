@@ -63,6 +63,8 @@ const validationErrors = ref<ValidationErrorsInterface>({
     message: [],
 });
 
+const paymentLabel = ref('');
+
 onMounted(() => {
     fetchPaymentGateways();
 });
@@ -140,6 +142,7 @@ const handleGatewayToggleChange = async (index, status) => {
 const handleGatewayConfiguration = (gatewayDetail) => {
     gatewayModal.value.isOpen = true;
     gateway.value = { ...gatewayDetail, input_type: "password" };
+    paymentLabel.value = gatewayDetail?.payment_label;
 };
 
 const closeGatewayModal = () => {
@@ -155,8 +158,10 @@ const saveGateway = async () => {
     );
     const response = await savePaymentConfiguration(gateway.value.type, {
         ...payload,
+        paymentLabel: paymentLabel.value,
     });
     toast.success(response.data?.message);
+    fetchPaymentGateways();
     useGateway.gatewayReset();
 };
 
@@ -450,6 +455,27 @@ function selectThisImage(image, socialType = null) {
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                > Payment Label </label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <div class="relative">
+                                <Input
+                                    v-model="paymentLabel"
+                                    class="w-full flex-1 pr-10"
+                                    :placeholder="gateway.payment_label??gateway.name"
+                                    type="text"
+                                />
+                            </div>
+                        </div>
+                    </div>
                     <!-- field -->
                     <template v-if="gateway.name == 'Bank Transfer'">
                         <!-- <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea> -->
