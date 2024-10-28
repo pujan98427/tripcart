@@ -121,12 +121,11 @@
                     {{-- text-base-40 --}}
                     <div
                         @click="getDateValue(date)"
-                        class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                        class="w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
 
-                        'text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
-                        'text-[rgb(var(--base-color-40))] ': !prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
-
+                        'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
+                        'text-[rgb(var(--base-color-40))] pointer-event-none': !prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
                         'bg-[rgb(var(--primary-color-100))] text-white ': isSelectedDate(date) == true
                       }"
                     >
