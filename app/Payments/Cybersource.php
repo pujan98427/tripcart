@@ -169,6 +169,7 @@ class CyberSource extends Payment
             "bill_to_address_postal_code" => $bill_to_address_postal_code,
             "success_url" => route('payments.success', $this->booking->id),
             "override_custom_cancel_page" => route('payments.cancel', $this->booking->id),
+            "override_custom_receipt_page" => route('payments.success', $this->booking->id),
         );
         $signature = $this->sign($params, $secret_key);
         $params['signature'] = $signature;
