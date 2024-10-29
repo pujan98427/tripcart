@@ -20,7 +20,6 @@
         },
         close(focusAfter = null) {
             this.open = false
-            if (focusAfter) focusAfter.focus()
         },
         select(option, value, type) {
             this.selected = option

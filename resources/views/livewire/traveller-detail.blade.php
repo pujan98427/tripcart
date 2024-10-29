@@ -1,4 +1,14 @@
 <div class="">
+    <style>
+    .remove-spin-button::-webkit-outer-spin-button,
+    .remove-spin-button::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    .remove-spin-button[type="number"] {
+        -moz-appearance: textfield;
+    }
+    </style>
     <form class="mt-6 space-y-4 md:space-y-6">
         @if($errors)
             @foreach($errors as $error)
@@ -86,12 +96,12 @@
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold text-tc_sm">Phone Number <span class="text-alert-red">*</span></label>
-                            <input id="phone-{{$traveller_index}}" placeholder="+1 1234567890" type="text"
+                            <input id="phone-{{$traveller_index}}" placeholder="+1 1234567890" type="number"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    required
                                    value="{{ $oldData['person'][$loop->index]['phone'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  remove-spin-button shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                                    <x-validationError  props="phone-{{$traveller_index}}"/>
                             @if ($errors)
                                 @foreach($errors as $error)

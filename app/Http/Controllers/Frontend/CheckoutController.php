@@ -255,8 +255,8 @@ class CheckoutController extends Controller
         // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
         $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
         $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-
         Cache::forget($trip_date_service_cache_name);
+        Cache::forget($trip_next_departure_service_cache_name);
         Cache::forget($trip_next_departure_service_cache_name);
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
