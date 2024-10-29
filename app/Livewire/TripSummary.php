@@ -24,6 +24,7 @@ class TripSummary extends Component
 
     public $type = 'desktop';
     public $trip = [];
+    public $params = [];
     public $tripDates = [];
     public array $categoryId = [];
     public $priceCategories = [];
@@ -50,6 +51,7 @@ class TripSummary extends Component
 
     public function mount(
         Trip $trip,
+        $params,
         Collection $tripDates,
         Collection $categories,
         TripDate $date,
@@ -61,6 +63,7 @@ class TripSummary extends Component
         $tripRooms
     ): void {
         $this->trip          = $trip;
+        $this->params          = $params;
         $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
         $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);

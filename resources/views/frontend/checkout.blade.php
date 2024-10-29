@@ -130,6 +130,7 @@
                     >
                         <livewire:trip-summary
                             :trip="$trip"
+                            :params="$params"
                             :trip-dates="$tripDates"
                             :categories="$priceCategories"
                             :date="$date"
@@ -337,6 +338,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary
                         :trip="$trip"
+                        :params="$params"
                         :trip-dates="$tripDates"
                         :categories="$priceCategories"
                         :date="$date"

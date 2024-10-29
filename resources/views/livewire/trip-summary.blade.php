@@ -29,6 +29,28 @@
             <h3 class="flex-1 text-tc_sm">{{ $trip->name }}</h3>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+        @if($trip['type']=="single day")
+        <div class="space-y-4">
+            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">Duration:</label>
+                <span class="flex-1 font-semibold">1 Day</span>
+            </div>
+
+            <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">Date:</label>
+                <span class="flex-1 font-semibold">
+                    {{ \Carbon\Carbon::parse($params['on'])->format('d M, Y (D)') }}
+                </span>
+            </div>
+
+            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">Starts on:</label>
+                <span class="flex-1 font-semibold">
+                {{ Carbon\Carbon::parse($params['time'])->format('h:i A') }}
+                </span>
+            </div>
+        </div>
+        @else
         <div class="space-y-4">
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
@@ -70,6 +92,7 @@
                 </span>
             </div>
         </div>
+        @endif
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="space-y-4">
             <h4 class="text-tc_lg">Price Details</h4>
