@@ -115,7 +115,7 @@ class NabilBank extends Payment
             && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
         ) {
             //Log the response
-            Log::channel('nabil_logs')->info('Payment Success Response for '.$orderId, ['response' => $response]);
+            Log::channel('nabil_logs')->info('Payment Success Response for '.$orderId, ['response' => $request]);
 
             return $payment;
         } else {
