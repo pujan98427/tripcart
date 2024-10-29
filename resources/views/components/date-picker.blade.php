@@ -183,7 +183,7 @@
                 }
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
-                this.datepickerValue = this.formatDateForDisplay(today);
+                // this.datepickerValue = this.formatDateForDisplay(today);
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
@@ -192,9 +192,9 @@
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
-                const [day, month, year] = this.datepickerValue.split('-');
-                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                this.dispatchData();
+                // const [day, month, year] = this.datepickerValue.split('-');
+                // this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                // this.dispatchData();
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date

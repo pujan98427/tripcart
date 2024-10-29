@@ -39,7 +39,7 @@
             <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Date:</label>
                 <span class="flex-1 font-semibold">
-                    {{ Carbon\Carbon::parse($params['on'])->format('d M, Y') }}
+                    {{ \Carbon\Carbon::parse($params['on'])->format('d M, Y (D)') }}
                 </span>
             </div>
 
