@@ -252,6 +252,11 @@ async function saveDate(payload:any): void {
             dates: dates.value,
             is_published:is_published
         });
+        // Updating the data if the date is updated
+        if(dates.value != response.data.dates){
+            dates.value = response.data.dates;
+        }
+        
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(!is_updated){

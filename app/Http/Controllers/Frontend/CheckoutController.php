@@ -14,6 +14,7 @@ use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
+use App\Services\TripDate\TripCacheService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
@@ -29,6 +30,7 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
         private readonly PaymentService                      $paymentService,
+        private readonly TripCacheService $tripCacheService,
     ) {}
 
     public function index(Request $request)
@@ -252,13 +254,8 @@ class CheckoutController extends Controller
 
         BookingService::bookingCount($trip, $date, $request);
 
-        // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
-        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        Cache::forget($trip_date_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
+        // Clearing and setting the cache of the trip after checkout as the available number is reduced by the booking count
+        $this->tripCacheService->setTripDatesCache($trip->id);
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
 
