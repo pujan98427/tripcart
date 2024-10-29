@@ -127,8 +127,8 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment'));
+        $params = $request->all();
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 
     public function store(StoreBookingRequest $request)
