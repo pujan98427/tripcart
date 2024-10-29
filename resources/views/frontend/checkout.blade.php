@@ -272,7 +272,7 @@
                                                             width="125"
                                                             height="125"
                                                             class="max-h-125"
-                                                            src="{{ asset("images/payment/payByCard.png") }}"
+                                                            src="{{ asset("images/payment/visa&master&union.png") }}"
                                                             alt=""
                                                         />
                                                     @endif
