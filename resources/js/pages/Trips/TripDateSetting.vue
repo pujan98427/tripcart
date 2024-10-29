@@ -1048,11 +1048,11 @@ async function confirmDelete() {
                                                     <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
                                                         <CrossSvg @click="removeTimeSlot(index, timeIndex)"/>
                                                     </span>
-                                                </span>                                                           
+                                                </span>   
+                                                <span class="text-primary-100 cursor-pointer hover:opacity-80">
+                                                    <AddInsideCircleSvg @click="addTimeSlot(index)"/>
+                                                </span>                                                        
                                             </div>
-                                            <span class="text-primary-100 cursor-pointer hover:opacity-80">
-                                                <AddInsideCircleSvg @click="addTimeSlot(index)"/>
-                                            </span>
                                         </div>
                                         <div
                                             class="border-b border-base-20 my-4"
