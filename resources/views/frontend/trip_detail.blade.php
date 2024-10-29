@@ -416,13 +416,18 @@
 
                         <div
                             class="relative pl-9 pr-3 mt-3 search-item text-tc_xs flex-1 border py-3.5 rounded-md"
-                            :class="open ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-base-30'"
+                            :class="{
+                                'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100': open,
+                                'border-base-30': !open,
+                                'cursor-not-allowed bg-base-10': !timeSlots || !timeSlots.length
+                            }"
                             x-data="timeComponent()"
                             x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"                            
+                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                         >
                             <span
-                                class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
+                                class="inline-block absolute top-[14px] left-2.5"
+                                :class=" !timeSlots || !timeSlots.length ? 'text-[rgb(var(--base-color-30))]' : 'text-[rgb(var(--base-color-100))]'"
                             >
                                 <x-svgs.ClockSvg />
                             </span>
