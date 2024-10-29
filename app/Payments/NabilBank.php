@@ -32,7 +32,7 @@ class NabilBank extends Payment
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $ISOCurrencyCode = constant("App\Constants\CurrencyCodes::$currency");
         $amount          = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        $approveUrl      = secure_url(secure_route('payments.success', ['paymentId' => encrypt($orderId)]));
+        $approveUrl      = secure_url(route('payments.success', ['paymentId' => encrypt($orderId)]));
         $declineUrl      = secure_url(route('payments.declined', ['paymentId' => encrypt($orderId)]));
         $cancelUrl       = secure_url(route('payments.cancel', ['paymentId' => encrypt($orderId)]));
         $description     = "Payment for ".$this->booking->trip->name;
