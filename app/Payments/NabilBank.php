@@ -58,7 +58,7 @@ class NabilBank extends Payment
             </TKKPG>';
 
         // Log the request payload
-        Log::channel('nabil_logs')->info('Fetching order status for order Id '.$orderId, ['payload' => $xml]);
+        Log::channel('nabil_logs')->info('Creating Order', ['payload' => $xml]);
 
         $responseBody = $this->execute($xml);
         //Log the response
