@@ -419,7 +419,7 @@
                             :class="open ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-base-30'"
                             x-data="timeComponent()"
                             x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"                            
                         >
                             <span
                                 class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
@@ -432,6 +432,8 @@
                                 :aria-expanded="open.toString()"
                                 type="button"
                                 class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
+                                :class="{'cursor-not-allowed opacity-50': !timeSlots?.length}"
+                                :disabled="!timeSlots?.length"
                             >
                                 <span
                                     x-html="formatTimeWithMeridian(bookingTime)"
