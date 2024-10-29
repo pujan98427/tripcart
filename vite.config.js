@@ -34,5 +34,11 @@ export default defineConfig({
             "@scss": path.resolve(__dirname, "resources/scss/"),
         },
     },
-
+    server: {
+        http: {
+            key: "D:/laragon/etc/ssl/laragon.key",
+            cert: "D:/laragon/etc/ssl/laragon.crt",
+        },
+        host: "travel-saas.test",
+    },
 });
