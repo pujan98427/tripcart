@@ -258,11 +258,4 @@ class CheckoutController extends Controller
         $this->tripCacheService->setTripDatesCache($trip->id);
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
-
-    public function nabilCheck(Request $request)
-    {
-        $booking = Booking::find(55);
-        $url = $this->paymentService->processPayment($booking, 'nabil_bank');
-        return redirect()->away($url);
-    }
 }

@@ -1,4 +1,7 @@
-<link rel="stylesheet" href="{{ asset("noUiSlider/dist/nouislider.min.css") }}" />
+<link
+    rel="stylesheet"
+    href="{{ asset("noUiSlider/dist/nouislider.min.css") }}"
+/>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -505,7 +508,6 @@
             },
             close(focusAfter = null) {
                 this.open = false;
-                if (focusAfter) focusAfter.focus();
             },
             initSlider() {
                 const budgetSlider =
@@ -559,7 +561,6 @@
             },
             close(focusAfter = null) {
                 this.open = false;
-                if (focusAfter) focusAfter.focus();
             },
             initSlider() {
                 const durationSlider =
