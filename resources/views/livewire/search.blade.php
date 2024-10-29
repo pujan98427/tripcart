@@ -1548,7 +1548,7 @@
                                                                             class="italic"
                                                                         >
                                                                             ({{ $nextDeparture["available"] }}
-                                                                            seats
+                                                                            {{ $nextDeparture["available"] == 1 ? 'seat' : 'seats' }}
                                                                             available)
                                                                         </span>
                                                                     </li>

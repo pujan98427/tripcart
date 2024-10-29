@@ -142,13 +142,7 @@
                                                                             x-text="JSON.stringify(discount.min_person)"
                                                                         ></span>
                                                                         -
-                                                                        <span
-                                                                            x-text="
-                                                                                JSON.stringify(discount.max_person)
-                                                                                    ? JSON.stringify(discount.max_person)
-                                                                                    : 'Unlimited'
-                                                                            "
-                                                                        ></span>
+                                                                        <span x-text="discount.max_person ?? 'Unlimited'"></span>
                                                                         Pax
                                                                     </span>
                                                                     <span
