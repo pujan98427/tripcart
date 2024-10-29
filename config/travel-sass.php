@@ -5,6 +5,7 @@ return [
      * Application name
      */
     'server_ip' => env('SERVER_IP', ''),
+    'zone_id' => env('ZONE_ID', ''),
     /**
      * Application security code or signature to encrypt the data
      */

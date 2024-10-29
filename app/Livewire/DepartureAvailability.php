@@ -17,8 +17,9 @@ class DepartureAvailability extends Component
     public $isDataLoading = false;
     public $isPreview = false;
     public $currency = '';
+    public $inquiryFormInfo = [];
 
-    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview)
+    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo)
     {
         $this->dates = $dates;
         $this->currency = $currency;
@@ -26,6 +27,7 @@ class DepartureAvailability extends Component
         $this->cutOfTime = $cutOfTime;
         $this->cutOfUnit = $cutOfUnit;
         $this->isPreview = $isPreview;
+        $this->inquiryFormInfo = $inquiryFormInfo;
     }
 
     public function toggleHandler($index): void

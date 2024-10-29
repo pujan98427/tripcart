@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->enum('type', ['single day', 'multi day'])->default('single day')->after('id');
+            $table->enum('type', ['single day', 'multi day'])->default('multi day')->after('id');
         });
     }
 

@@ -7,6 +7,7 @@ use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Services\Booking\BookingService;
 use App\Services\RRule\Recurrence;
@@ -53,8 +54,10 @@ class RepeatDateService
 
         $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
-        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
+
+        // Get available pax for the date
+        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
+
         $timeSlots = [];
         $timeSlotStatus = [];
         $dayName = strtolower($startingDate->format('l'));

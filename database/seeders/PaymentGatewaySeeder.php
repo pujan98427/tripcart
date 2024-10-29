@@ -16,20 +16,42 @@ class PaymentGatewaySeeder extends Seeder
             [
                 'name' => 'PayPal',
                 'type' => 'paypal',
+                'payment_label' => 'Pay with PayPal',
                 'description' => 'Accept credit cards and other payments through PayPal.'
             ],
             [
                 'name' => 'Stripe',
                 'type' => 'stripe',
+                'payment_label' => 'Pay by Card',
                 'description' => 'Accept credit cards and other payments through Stripe.'
+            ],
+            [
+
+                'name' => 'Cybersource',
+                'type' => 'cybersource',
+                'payment_label' => 'Credit/Debit Card',
+                'description' => 'Accept credit/debit cards.'
+            ],
+            [
+                'name' => 'Nabil Bank',
+                'type' => 'nabil_bank',
+                'payment_label' => 'Credit/Debit Card',
+                'description' => 'Accept cards through nabil card payment system.'
+
             ],
             [
                 'name' => 'Book Now & Pay Later',
                 'type' => 'book_now_and_pay_later',
+                'payment_label' => 'Book Now & Pay Later',
                 'description' => 'Allow booking without payment.'
             ]
         ];
-        array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
+        foreach ($paymentGateways as $paymentGateway) {
+            PaymentGateway::updateOrCreate(
+                ['type' => $paymentGateway['type']],
+                $paymentGateway
+            );
+        }
         $this->call([
             // BankTransferSeeder::class,
             PaymentGatewaysIconSeeder::class,

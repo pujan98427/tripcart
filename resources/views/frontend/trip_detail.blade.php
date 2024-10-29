@@ -47,6 +47,11 @@
     .editor-content h6 {
         font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
     }
+    .trip--map__container > iframe,
+    .trip--map__container > img {
+        width: 100%;
+        border-radius: 1em;
+    }
 </style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
@@ -167,6 +172,7 @@
                                 :cutOfTime="$cutOfDetail['cutoff_time']"
                                 :cutOfUnit="$cutOfDetail['cutoff_type']"
                                 :isPreview="isset($preview) ? $preview : false"
+                                :inquiryFormInfo="$inquiryFormInfo"
                             />
                         </section>
                     @endif
@@ -552,7 +558,7 @@
                 },
                 close(focusAfter = null) {
                     this.open = false;
-                    if (focusAfter) focusAfter.focus();
+                    // if (focusAfter) focusAfter.focus();
                 },
                 selectTime(time) {
                     this.close();
