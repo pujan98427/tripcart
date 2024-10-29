@@ -31,42 +31,45 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e): JsonResponse|Response|RedirectResponse
     {
-        if ($e instanceof ModelNotFoundException) {
-            $message = @class_basename($e->getModel()) . ' not found.';
-            $code = HttpResponse::HTTP_NOT_FOUND;
-            return ApiResponse::error([], $message, $code);
-        }
-
-        if ($e instanceof ClassNotFoundException) {
-            return ApiResponse::error([], $e->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
-        }
-
-        if ($e instanceof UserPaymentCredentialNotFoundException) {
-            return ApiResponse::error([], $e->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
-        }
-
-        if ($e instanceof ItemNotFoundException) {
-            return ApiResponse::error([], $e->getMessage());
-        }
-
-        if ($e instanceof UnauthorizedException) {
-            return ApiResponse::error([], $e->getMessage());
-        }
-
-        if ($e instanceof ThrottleRequestsException) {
-            $retryAfter = $e->getHeaders()['Retry-After'] ?? null;
-
-            $message = 'Too Many Requests.';
-            if ($retryAfter) {
-                $waitingTime = $this->formatRetryAfter($retryAfter);
-
-                $message .= " Please try again in $waitingTime later.";
-            } else {
-                $message .= ' You have exceeded the rate limit. Please try again later.';
+        if ($request->expectsJson()){
+            if ($e instanceof ModelNotFoundException) {
+                $message = @class_basename($e->getModel()) . ' not found.';
+                $code = HttpResponse::HTTP_NOT_FOUND;
+                return ApiResponse::error([], $message, $code);
             }
-            return ApiResponse::error([], $message);
+
+            if ($e instanceof ClassNotFoundException) {
+                return ApiResponse::error([], $e->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+            }
+
+            if ($e instanceof UserPaymentCredentialNotFoundException) {
+                return ApiResponse::error([], $e->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+            }
+
+            if ($e instanceof ItemNotFoundException) {
+                return ApiResponse::error([], $e->getMessage());
+            }
+
+            if ($e instanceof UnauthorizedException) {
+                return ApiResponse::error([], $e->getMessage());
+            }
+
+            if ($e instanceof ThrottleRequestsException) {
+                $retryAfter = $e->getHeaders()['Retry-After'] ?? null;
+
+                $message = 'Too Many Requests.';
+                if ($retryAfter) {
+                    $waitingTime = $this->formatRetryAfter($retryAfter);
+
+                    $message .= " Please try again in $waitingTime later.";
+                } else {
+                    $message .= ' You have exceeded the rate limit. Please try again later.';
+                }
+                return ApiResponse::error([], $message);
+            }
         }
-    
+
+
         return parent::render($request, $e);
     }
 
