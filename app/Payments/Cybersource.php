@@ -70,10 +70,10 @@ class CyberSource extends Payment
                 'payments.cancel',
                 ['paymentId' => $encPaymentId]
             )),
-            "override_custom_receipt_page" => route(
+            "override_custom_receipt_page" => secureURL(route(
                 'payments.success',
                 ['paymentId' => $encPaymentId]
-            ),
+            )),
             "access_key" => $access_key,
             "profile_id" => $profile_id,
             "signed_field_names" => $signed_field_names,
