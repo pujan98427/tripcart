@@ -87,7 +87,7 @@ class PriceController extends Controller
                     $trip->dates()->create([
                         'slug' => Str::random(),
                         'starting_at' => now(),
-                        'total_pax' => 0,
+                        'total_pax' => null,
                         'cutoff_time' => 2,
                         'cutoff_type' => 'day',
                         'repeat_enabled' => true,
