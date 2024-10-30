@@ -70,7 +70,12 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
-        $formattedStartDate    = DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        $formattedStartDate    = isset($params['on'])?$params['on']:DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        if($trip->type=="single day" && isset($params['time'])){
+            $formattedStartDate = "$formattedStartDate ".$params['time'].":00";
+        }else{
+            $formattedStartDate = "$formattedStartDate 00:00:00";
+        }
         $bookingsCount         = BookingService::getAvailableBookingCount(
             $trip->id,
             $this->dateWithPrice->id,
