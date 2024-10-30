@@ -41,7 +41,10 @@ class PaymentController extends Controller
 
     public function cancel(Request $request, $paymentId): View
     {
-        $payment = Payment::where('id', decrypt($paymentId))->firstOrFail();
+        if (!is_numeric($paymentId)) {
+            $paymentId = decrypt($paymentId);
+        }
+        $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
             //Log the response`
@@ -58,7 +61,7 @@ class PaymentController extends Controller
             $message = 'Your are not allowed to cancel this payment';
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
-            if (in_array("declined", \request()->segments())){
+            if (in_array("declined", \request()->segments())) {
                 $message = 'Payment has been declined. Please check your card details and try again.';
             }
         }
@@ -79,7 +82,10 @@ class PaymentController extends Controller
 
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        $payment = Payment::where('id', decrypt($paymentId))->firstOrFail();
+        if (!is_numeric($paymentId)) {
+            $paymentId = decrypt($paymentId);
+        }
+        $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
@@ -102,7 +108,7 @@ class PaymentController extends Controller
             }
         }
 
-//        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
+        //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
         $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
         if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
