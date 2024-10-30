@@ -12,16 +12,13 @@ use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
-use App\Services\TripDate\TripCacheService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class DateController extends Controller
 {
-    public function __construct(
-        private readonly TripCacheService $tripCacheService,
-    ) {}
     /**
      * Display a listing of the resource.
      */
@@ -135,8 +132,11 @@ class DateController extends Controller
             );
         }
 
-        // Cache the updated trip dates
-        $this->tripCacheService->setTripDatesCache($trip->id);
+        // Removed the cache of trip dates and next departure
+        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
+        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
+        Cache::forget($trip_date_service_cache_name);
+        Cache::forget($trip_next_departure_service_cache_name);
         return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
     }
 
