@@ -67,6 +67,10 @@ class NabilBank extends Payment
         unlink($this->config['certFile']);
         unlink($this->config['keyFile']);
 
+        if (is_bool($responseBody)) {
+            abort(403, 'Could not initiate payment, please contact admin');
+        }
+
         $data =
             json_decode(
                 json_encode(
