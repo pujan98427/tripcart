@@ -63,7 +63,7 @@ class CyberSource extends Payment
         $bill_to_surname = $lastName;
         $bill_to_email = $traveler->email;
 
-        $encPaymentId = encrypt($payment->id);
+        $encPaymentId = $payment->id;
 
         $params = array(
             "override_custom_cancel_page" => secureURL(route(
@@ -106,7 +106,7 @@ class CyberSource extends Payment
 
         Session::put($payment->session_id, $params);
         Log::info('CyberSource Payment Params: ', $params);
-        Log::info('CyberSource Payment ID ENC: ', $encPaymentId);
+        Log::info('CyberSource Payment ID ENC: ' . $encPaymentId);
         return route('cybersource-pay', $payment->session_id);
     }
 
