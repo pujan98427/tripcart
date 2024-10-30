@@ -11,6 +11,7 @@ use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 class CyberSource extends Payment
@@ -62,14 +63,16 @@ class CyberSource extends Payment
         $bill_to_surname = $lastName;
         $bill_to_email = $traveler->email;
 
+        $encPaymentId = encrypt($payment->id);
+
         $params = array(
             "override_custom_cancel_page" => secureURL(route(
                 'payments.cancel',
-                ['paymentId' => encrypt($payment->id)]
+                ['paymentId' => $encPaymentId]
             )),
             "override_custom_receipt_page" => secureURL(route(
                 'payments.success',
-                ['paymentId' => encrypt($payment->id)]
+                ['paymentId' => $encPaymentId]
             )),
             "access_key" => $access_key,
             "profile_id" => $profile_id,
@@ -100,10 +103,11 @@ class CyberSource extends Payment
         $params['card_type'] = $card_type;
         $params['card_number'] = $card_number;
         $params['card_expiry_date'] = $card_expiry_date;
-        $params['customer_success_url'] = route('payments.success', ['paymentId' => encrypt($payment->id)]);
 
-        Session::put('params', $params);
-        return route('cybersource-pay');
+        Session::put($payment->session_id, $params);
+        Log::info('CyberSource Payment Params: ', $params);
+        Log::info('CyberSource Payment ID ENC: ', $encPaymentId);
+        return route('cybersource-pay', $payment->session_id);
     }
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
