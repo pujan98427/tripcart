@@ -23,7 +23,7 @@ class BookingResource extends JsonResource
             'amount'     => $this->amount,
             'remaining'  => $this->amount - $this->paid_amount,
             'date'       => $this->created_at->format('d M Y'),
-            'status'     => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : 'Pending'
+            'status'     => $this->completedPayment ? ($this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid") : 'Pending'
         ];
     }
 }
