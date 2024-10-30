@@ -978,7 +978,7 @@ function goBack(): void {
                                                     readonly
                                                 />
                                                 <span
-                                                    class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                                    class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
                                                 >{{ currency}}</span>
                                             </div>
                                         </div>
