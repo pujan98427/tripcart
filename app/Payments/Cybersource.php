@@ -63,17 +63,17 @@ class CyberSource extends Payment
         $bill_to_surname = $lastName;
         $bill_to_email = $traveler->email;
 
-        $encPaymentId = $payment->id;
+        $encPaymentId = base64_encode((string)$payment->id);
 
         $params = array(
             "override_custom_cancel_page" => secureURL(route(
                 'payments.cancel',
                 ['paymentId' => $encPaymentId]
             )),
-            "override_custom_receipt_page" => secureURL(route(
+            "override_custom_receipt_page" => route(
                 'payments.success',
                 ['paymentId' => $encPaymentId]
-            )),
+            ),
             "access_key" => $access_key,
             "profile_id" => $profile_id,
             "signed_field_names" => $signed_field_names,
@@ -105,8 +105,6 @@ class CyberSource extends Payment
         $params['card_expiry_date'] = $card_expiry_date;
 
         Session::put($payment->session_id, $params);
-        Log::info('CyberSource Payment Params: ', $params);
-        Log::info('CyberSource Payment ID ENC: ' . $encPaymentId);
         return route('cybersource-pay', $payment->session_id);
     }
 
