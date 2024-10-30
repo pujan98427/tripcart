@@ -118,7 +118,7 @@ function paginationData(pagination_param, page_no) {
                                             class="align-middle inline-flex items-center gap-1"
                                         > ID
 
-                                         
+
                                         </span>
                                     </th>
                                     <th
@@ -210,8 +210,7 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                 :class="
-                                                    booking.status ===
-                                                    'Completed'
+                                                    booking.status === 'Completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
                                                         : 'text-[#F79009] bg-[#FFF6EB]'
                                                 "
