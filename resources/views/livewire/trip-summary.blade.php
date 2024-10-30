@@ -29,8 +29,8 @@
             <h3 class="flex-1 text-tc_sm">{{ $trip->name }}</h3>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-        @if($trip['type']=="single day")
         <div class="space-y-4">
+        @if($trip['type']=="single day")
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
                 <span class="flex-1 font-semibold">1 Day</span>
@@ -49,9 +49,7 @@
                 {{ Carbon\Carbon::parse($params['time'])->format('h:i A') }}
                 </span>
             </div>
-        </div>
         @else
-        <div class="space-y-4">
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
                 @if (strtolower($trip->duration_type) === "day")
@@ -81,8 +79,8 @@
                 <span class="flex-1 font-semibold">
                     {{ $tripDates["end"] }}
                 </span>
-            </div>
-
+            </div>            
+        @endif
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">
                     No. of Travellers:
@@ -92,7 +90,6 @@
                 </span>
             </div>
         </div>
-        @endif
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="space-y-4">
             <h4 class="text-tc_lg">Price Details</h4>
