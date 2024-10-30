@@ -12,7 +12,7 @@ class PaymentGatewayRepository
 {
     public function findAll(): Collection
     {
-        return PaymentGateway::query()->with('credentialFields.credential')->where('type','!=','bank_transfer')->orderBy('sort_order')->get();
+        return PaymentGateway::query()->with('credentialFields.credential','label')->where('type','!=','bank_transfer')->orderBy('sort_order')->get();
     }
 
     /**
@@ -51,6 +51,7 @@ class PaymentGatewayRepository
     public function getUserPaymentGateways(int $userId): Collection
     {
         return PaymentGateway::query()
+        ->with('label')
         ->where(function ($query) use ($userId) {
             $query->whereHas('userCredentials', function ($q) use ($userId) {
                     $q->where('user_id', '=', $userId);
