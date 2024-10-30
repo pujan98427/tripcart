@@ -61,16 +61,16 @@ class CyberSource extends Payment
         $bill_to_forename = $firstName;
         $bill_to_surname = $lastName;
         $bill_to_email = $traveler->email;
-        \Log::info( encrypt($payment->id));
+
         $params = array(
-            "override_custom_cancel_page" => route(
+            "override_custom_cancel_page" => secureURL(route(
                 'payments.cancel',
                 ['paymentId' => encrypt($payment->id)]
-            ),
-            "override_custom_receipt_page" => route(
+            )),
+            "override_custom_receipt_page" => secureURL(route(
                 'payments.success',
                 ['paymentId' => encrypt($payment->id)]
-            ),
+            )),
             "access_key" => $access_key,
             "profile_id" => $profile_id,
             "signed_field_names" => $signed_field_names,
@@ -100,7 +100,7 @@ class CyberSource extends Payment
         $params['card_type'] = $card_type;
         $params['card_number'] = $card_number;
         $params['card_expiry_date'] = $card_expiry_date;
-        $params['customer_success_url'] = route('payments.success', ['paymentId' => encrypt($payment->id)]);
+        $params['customer_success_url'] = secureURL(route('payments.success', ['paymentId' => encrypt($payment->id)]));
 
         Session::put('params', $params);
         return route('cybersource-pay');
