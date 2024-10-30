@@ -322,14 +322,8 @@ class Search extends Component
                                     ->orWhereNull('repeat_ends_at');
                             })
                             ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '<=', $month)
-                                    ->where(function ($deepInnerQuery) use ($month) {
-                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month)
-                                            ->orWhereNull('repeat_ends_at');
-                                    });
-//                                    ->orWhere(function ($deepInnerQuery) use ($month) {
-//                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-//                                    });
+                                $innerQuery->whereMonth('starting_at', '=', $month)
+                                    ->orWhereNull('repeat_ends_at');
                             });
                     });
                 });
@@ -358,15 +352,17 @@ class Search extends Component
                 ->where('agency_id', agency('id'))
                 ->where('is_published', true)
                 ->where('initial_factory', false)
-                ->whereHas('dates', function ($query) use ($year, $month) {
-                    $query->where(function ($subQuery) use ($year, $month) {
-                        $subQuery->whereYear('starting_at', '<=', $year)
-                            ->whereYear('repeat_ends_at', '>=', $year)
+                ->whereHas('dates', function ($q) use ($year, $month) {
+                    $q->where(function ($subQuery) use ($year, $month) {
+                        $subQuery
+                            ->whereYear('starting_at', '<=', $year)
+                            ->where(function ($innerQuery) use ($year) {
+                                $innerQuery->whereYear('repeat_ends_at', '>=', $year)
+                                    ->orWhereNull('repeat_ends_at');
+                            })
                             ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '<=', $month)
-                                    ->orWhere(function ($deepInnerQuery) use ($month) {
-                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                    });
+                                $innerQuery->whereMonth('starting_at', '=', $month)
+                                    ->orWhereNull('repeat_ends_at');
                             });
                     });
                 })
