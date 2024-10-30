@@ -42,7 +42,7 @@ class PaymentGateway extends Model
     }
     public function label(): HasOne
     {
-        return $this->hasOne(PaymentLabel::class)->where('agency_id',userAgency('id'));
+        return $this->hasOne(PaymentLabel::class, 'payment_gateway_id', 'id')->where('agency_id',userAgency('id'));
     }
     public function scopeActive($query)
     {
