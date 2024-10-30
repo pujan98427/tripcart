@@ -67,11 +67,11 @@ class CyberSource extends Payment
 
         $params = array(
             "override_custom_cancel_page" => secureURL(route(
-                'payments.cancel',
+                'payments.cybercancel',
                 ['paymentId' => $encPaymentId]
             )),
             "override_custom_receipt_page" => secureURL(route(
-                'payments.success',
+                'payments.cybersuccess',
                 ['paymentId' => $encPaymentId]
             )),
             "access_key" => $access_key,
