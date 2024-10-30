@@ -4,9 +4,11 @@ namespace App\Services\TripDate;
 
 use App\Enums\DateRepeatInEnum;
 use App\Models\Agency;
+use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
 use App\Models\TripPriceCategory;
+use App\Services\Booking\BookingService;
 use App\Services\RRule\Recurrence;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
@@ -45,6 +47,11 @@ class NextDepartureRepeatDateService
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
+        $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
+        $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
+
+        // Get available pax for the date
+        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
 
         return [
             'start' => [
@@ -56,7 +63,7 @@ class NextDepartureRepeatDateService
             'date'=>$startingDate,
             'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
-            'available' => $availability,
+            'available' => $availabilityCount,
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
@@ -111,6 +118,10 @@ class NextDepartureRepeatDateService
                 $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax);
             }
         }
+        // Filter the dates that are not available
+        $producedDates = array_filter($producedDates, function ($date) {
+            return $date['available'] !== 0;
+        });
         return $producedDates;
     }
 

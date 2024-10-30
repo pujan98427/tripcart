@@ -969,13 +969,18 @@ function goBack(): void {
                                             <label class="font-semibold"
                                                 >Total Amount
                                             </label>
-                                            <Input
-                                                placeholder="$6000"
-                                                type="number"
-                                                class="min-h-[56px]"
-                                                v-model="booking.payment.total"
-                                                readonly
-                                            />
+                                            <div class="flex">
+                                                <Input
+                                                    placeholder="$6000"
+                                                    type="number"
+                                                    class="min-h-[56px] rounded-r-[0]"
+                                                    v-model="booking.payment.total"
+                                                    readonly
+                                                />
+                                                <span
+                                                    class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                                >{{ currency}}</span>
+                                            </div>
                                         </div>
                                     </div>
                                     <div

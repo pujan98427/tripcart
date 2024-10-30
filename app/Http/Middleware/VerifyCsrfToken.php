@@ -13,5 +13,8 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         "api/v1/upload-file",
+        "payments/success/*",
+        "payments/cancel/*",
+        "payments/declined/*",
     ];
 }

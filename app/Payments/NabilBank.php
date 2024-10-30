@@ -8,7 +8,9 @@ namespace App\Payments;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Models\Payment as PaymentModel;
+use App\Services\Booking\BookingService;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class NabilBank extends Payment
 {
@@ -20,18 +22,21 @@ class NabilBank extends Payment
         $this->setConfig();
         $payment  = $this->createPayment(PaymentStatusType::STARTED);
         $response = $this->pay($payment->id);
+        $payment->update(['token' => $response['OrderId'], 'session_id' => $response['SessionId']]);
 
         return $response['PaymentUrl'];
     }
 
     public function pay($orderId): array
     {
-        $amount     = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        $approveUrl = route('payments.nabil.success', ['orderId' => encrypt($orderId)]);
-        $declineUrl = route('payments.nabil.declined', ['orderId' => encrypt($orderId)]);
-        $cancelUrl  = route('payments.nabil.cancel', ['orderId' => encrypt($orderId)]);
-        $description = "Payment for ".$this->booking->trip->name;
-        $merchantId = $this->config['merchantId'];
+        $currency        = BookingService::getCurrencyCode($this->booking, true);
+        $ISOCurrencyCode = constant("App\Constants\CurrencyCodes::$currency");
+        $amount          = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $approveUrl      = secureURL(route('payments.success', ['paymentId' => encrypt($orderId)]));
+        $declineUrl      = secureURL(route('payments.declined', ['paymentId' => encrypt($orderId)]));
+        $cancelUrl       = secureURL(route('payments.cancel', ['paymentId' => encrypt($orderId)]));
+        $description     = "Payment for ".$this->booking->trip->name;
+        $merchantId      = $this->config['merchantId'];
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>
             <TKKPG>
@@ -42,7 +47,7 @@ class NabilBank extends Payment
                         <OrderType>Purchase</OrderType>
                         <Merchant>'.$merchantId.'</Merchant>
                         <Amount>'.(int) ($amount * 100).'</Amount>
-                        <Currency>524</Currency>
+                        <Currency>'.$ISOCurrencyCode.'</Currency>
                         <Description>'.$description.'</Description>
                         <ApproveURL>'.$approveUrl.'</ApproveURL>
                         <CancelURL>'.$cancelUrl.'</CancelURL>
@@ -52,24 +57,13 @@ class NabilBank extends Payment
                 </Request>
             </TKKPG>';
 
-        $headers = array(
-            "Content-type: text/xml",
-            "Content-length: ".strlen($xml),
-            "Connection: close",
-        );
+        // Log the request payload
+        Log::channel('nabil_logs')->info('Creating Order', ['payload' => $xml]);
 
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $this->url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $xml);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_SSLCERT, $this->config['certFile']);
-        curl_setopt($ch, CURLOPT_SSLKEY, $this->config['keyFile']);
+        $responseBody = $this->execute($xml);
+        //Log the response
+        Log::channel('nabil_logs')->info('Order status response for order Id '.$orderId, ['response' => $responseBody]);
 
-        $responseBody = curl_exec($ch);
-        curl_close($ch);
         unlink($this->config['certFile']);
         unlink($this->config['keyFile']);
 
@@ -84,7 +78,6 @@ class NabilBank extends Payment
         $response = $data->Response;
         $order    = $response->Order;
         $status   = $response->Status;
-        $data     = null;
         if ($status === '00') {
             $data = [
                 'URL'        => $order->URL,
@@ -95,6 +88,7 @@ class NabilBank extends Payment
                     'SESSIONID='.$order->SessionID
             ];
         }
+
         if (!$responseBody) {
             throw new Exception('Could not initiate payment');
         } else {
@@ -104,24 +98,28 @@ class NabilBank extends Payment
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->setConfig();
-        $orderId = $request['paymentId'];
-        $payment = $this->paymentRepository->getPaymentById(decrypt($orderId));
-        $this->setProvider();
-        $this->provider->setApiCredentials($this->config);
-        $this->provider->getAccessToken();
-        $response = $this->provider->capturePaymentOrder($request['token']);
-
+        $response    = json_decode(
+            json_encode(
+                (array) simplexml_load_string($request['xmlmsg'])
+            ),
+            false
+        );
+        $orderId     = $response->OrderID;
+        $sessionId   = $response->SessionId;
+        $orderStatus = $response->OrderStatus;
         if (
-            isset($response['status'])
-            && $response['status'] == 'COMPLETED'
-            && $payment['session_id'] === session()->getId()
-            && $this->verifyAmount($response)
+            $orderStatus == 'APPROVED'
+//            && $payment->token === $orderId
+//            && $payment->session_id === $sessionId
+            && $this->verifyAmount($response->PurchaseAmount)
             && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
         ) {
+            //Log the response
+            Log::channel('nabil_logs')->info('Payment Success Response for '.$orderId, ['response' => $request]);
+
             return $payment;
         } else {
-            Log::error("Payment error for id: $payment->id. Response json: ".json_encode($response));
+            Log::error("Payment error for id: $payment->id");
         }
         return null;
     }
@@ -180,21 +178,84 @@ class NabilBank extends Payment
         file_put_contents($certFile, $sslCertFormatted);
         file_put_contents($keyFile, $sslKeyFormatted);
 
-        $this->config   = [
+        $this->config = [
             'merchantId' => $merchantId,
             'certFile'   => $certFile,
             'keyFile'    => $keyFile,
         ];
     }
 
-    private function verifyAmount(array $response): bool
+    private function getOrderStatus($orderId, $sessionId): ?string
+    {
+        $merchantId = $this->config['merchantId'];
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>
+            <TKKPG>
+             <Request>
+             <Operation>GetOrderStatus</Operation>
+             <Language>EN</Language>
+             <Order>
+             <Merchant>'.$merchantId.'</Merchant>
+             <OrderID>'.$orderId.'</OrderID>
+             </Order>
+             <SessionID>'.$sessionId.'</SessionID>
+             </Request>
+            </TKKPG>';
+
+        // Log the request payload
+        Log::channel('nabil_logs')->info('Fetching order status for order Id '.$orderId, ['payload' => $xml]);
+
+        $data = $this->execute($xml);
+//        Log the response
+        Log::channel('nabil_logs')->info('Order status response for order Id '.$orderId, ['response' => $data]);
+        $data = json_decode(
+            json_encode(
+                (array) simplexml_load_string($data)
+            ),
+            false
+        );
+        if ($data->Response->Status == '00') {
+            return $data->Response->Order->orderStatus;
+        }
+        return null;
+    }
+
+    private function verifyAmount($purchaseAmount): bool
     {
         $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
+        if ((float) $purchaseAmount == (float) $bookingAmount * 100) {
             return true;
         }
 
         return false;
+    }
+
+    /**
+     * @param  string  $xml
+     * @return bool|string
+     */
+    private function execute(string $xml): string|bool
+    {
+        $headers = array(
+            "Content-type: text/xml",
+            "Content-length: ".strlen($xml),
+            "Connection: close",
+        );
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $this->url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $xml);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_SSLCERT, $this->config['certFile']);
+        curl_setopt($ch, CURLOPT_SSLKEY, $this->config['keyFile']);
+
+        $data = curl_exec($ch);
+        curl_close($ch);
+
+        return $data;
     }
 }
 

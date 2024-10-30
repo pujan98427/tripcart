@@ -139,6 +139,11 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
+        'nabil_logs' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/nabil/' . date('Y-m-d') . '.log'),
+            'level' => 'info',
+        ],
     ],
 
 ];

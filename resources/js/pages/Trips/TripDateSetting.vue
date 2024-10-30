@@ -48,43 +48,7 @@ const blockDates=ref([
         repeat_every_year: false,
     },
 ]);
-const timeSlots = ref([
-        {
-            day: 'sunday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'monday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'tuesday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'wednesday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'thursday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'friday',
-            is_enabled: true,
-            slots: [""]
-        },
-        {
-            day: 'saturday',
-            is_enabled: true,
-            slots: [""]
-        }
-    ]);
+const timeSlots = ref(['']);
 const bufferTime = ref([
     // {
     //     title: "Select a time duration",
@@ -220,12 +184,12 @@ function createDate(date: string): void {
     localDate.value = "";
 }
 
-const addTimeSlot = (index,timeSlotIndex) => {
-    dates.value[index].timeSlots[timeSlotIndex].slots.push("");
+const addTimeSlot = (index) => {
+    dates.value[index].timeSlots.push('');
 }
 
-const removeTimeSlot = (index,timeSlotIndex, timeIndex) => {
-    dates.value[index].timeSlots[timeSlotIndex].slots.splice(timeIndex, 1);
+const removeTimeSlot = (index, timeIndex) => {
+    dates.value[index].timeSlots.splice(timeIndex, 1);
 }
 /**
  * Store date
@@ -252,6 +216,11 @@ async function saveDate(payload:any): void {
             dates: dates.value,
             is_published:is_published
         });
+        // Updating the data if the date is updated
+        if(dates.value != response.data.dates){
+            dates.value = response.data.dates;
+        }
+        
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(!is_updated){
@@ -1049,10 +1018,11 @@ async function confirmDelete() {
                                             />
                                         </template>
                                         <div
-                                            class="border-b border-base-20 my-4"
+                                            class="border-b border-base-20 my-4" v-if="generalTrip.type=='single day'"
                                         ></div>
                                         <div
                                             class="flex flex-col tablet-md:flex-row gap-4"
+                                            v-if="generalTrip.type=='single day'"
                                         >
                                             <div
                                                 class="basis-[248px] inline-flex items-center gap-1.5"
@@ -1073,38 +1043,21 @@ async function confirmDelete() {
 
                                             </div>
                                         </div>
-                                        <div v-if="date.is_hours_enabled">
-                                            <div v-for="(timeSlot, timeSlotIndex) in date.timeSlots" :key="`time-slot-${timeSlotIndex}`" class="flex flex-col tablet-md:flex-row gap-4 mt-4">
-                                                <div class="basis-[248px] inline-flex items-center gap-4">
-                                                    <SwitchToggle
-                                                    v-model="timeSlot.is_enabled"
-                                                />
-                                                <label
-
-                                                    class="text-sm font-semibold text-base-100 capitalize"
-                                                >
-                                                    {{ timeSlot.day }}
-                                                    </label
-                                                >
-                                                </div>
-                                                <div class="">
-                                                    <div class="flex items-center flex-wrap gap-3.5">
-                                                        <span v-for="(time, timeIndex) in timeSlot.slots" :key="`time-${timeIndex}`" class="relative">
-                                                            <Input
-                                                                class="input-time font-medium min-w-[136px]"
-                                                                type="time"
-                                                                v-model="timeSlot.slots[timeIndex]"
-                                                                :disabled="!timeSlot.is_enabled"
-                                                               />
-                                                            <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
-                                                                <CrossSvg @click="removeTimeSlot(index,timeSlotIndex, timeIndex)"/>
-                                                            </span>
-                                                        </span>
-                                                           <span class="text-primary-100 cursor-pointer hover:opacity-80">
-                                                               <AddInsideCircleSvg @click="addTimeSlot(index,timeSlotIndex)"/>
-                                                           </span>
-                                                    </div>
-                                                </div>
+                                        <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
+                                            <div class="flex items-center flex-wrap gap-3.5">
+                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative">
+                                                    <Input
+                                                        class="input-time font-medium min-w-[136px]"
+                                                        type="time"
+                                                        v-model="date.timeSlots[timeIndex]"
+                                                        />
+                                                    <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
+                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)"/>
+                                                    </span>
+                                                </span>   
+                                                <span class="text-primary-100 cursor-pointer hover:opacity-80">
+                                                    <AddInsideCircleSvg @click="addTimeSlot(index)"/>
+                                                </span>                                                        
                                             </div>
                                         </div>
                                         <div

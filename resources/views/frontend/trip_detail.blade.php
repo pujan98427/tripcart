@@ -416,13 +416,18 @@
 
                         <div
                             class="relative pl-9 pr-3 mt-3 search-item text-tc_xs flex-1 border py-3.5 rounded-md"
-                            :class="open ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-base-30'"
+                            :class="{
+                                'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100': open,
+                                'border-base-30': !open,
+                                'cursor-not-allowed bg-base-10': !timeSlots || !timeSlots.length
+                            }"
                             x-data="timeComponent()"
                             x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
                             x-on:click.outside="close(document.querySelector('.dropdown-button'))"
                         >
                             <span
-                                class="inline-block absolute top-[14px] left-2.5 text-[rgb(var(--base-color-100))]"
+                                class="inline-block absolute top-[14px] left-2.5"
+                                :class=" !timeSlots || !timeSlots.length ? 'text-[rgb(var(--base-color-30))]' : 'text-[rgb(var(--base-color-100))]'"
                             >
                                 <x-svgs.ClockSvg />
                             </span>
@@ -432,8 +437,12 @@
                                 :aria-expanded="open.toString()"
                                 type="button"
                                 class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
+                                :class="{'cursor-not-allowed opacity-50': !timeSlots?.length}"
+                                :disabled="!timeSlots?.length"
                             >
-                                <span x-html="formatTimeWithMeridian(bookingTime)"></span>
+                                <span
+                                    x-html="formatTimeWithMeridian(bookingTime)"
+                                ></span>
                                 <span
                                     class="inline-block text-base-50 rotate-180"
                                 >
@@ -468,19 +477,27 @@
                                             >
                                                 <li
                                                     :key="index"
-                                                    x-on:click="() => {
+                                                    x-on:click="
+                                                        () => {
                                                             if (slot.status === 'Available') {
-                                                                selectTime(slot.time);
-                                                                bookingTime = slot.time;
+                                                                selectTime(slot.time)
+                                                                bookingTime = slot.time
                                                             }
-                                                        }"
+                                                        }
+                                                    "
                                                     :class="{
                                                         'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time
                                                     }"
                                                     class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
                                                 >
-                                                    <span x-text="formatTimeWithMeridian(slot.time)"></span>
-                                                    <span x-text="` - ${slot.status}`" :class="slot.status=='Available'?'text-alert-green':'text-alert-red'" class="text-alert-green"></span>
+                                                    <span
+                                                        x-text="formatTimeWithMeridian(slot.time)"
+                                                    ></span>
+                                                    <span
+                                                        x-text="` - ${slot.status}`"
+                                                        :class="slot.status=='Available'?'text-alert-green':'text-alert-red'"
+                                                        class="text-alert-green"
+                                                    ></span>
                                                 </li>
                                             </template>
                                         </ul>
@@ -501,13 +518,13 @@
                             class="font-semibold whitespace-nowrap"
                         ></strong>
                     </div>
-                    <div class="px-8 mt-6">
+                    <div class="px-8 mt-5">
                         <a
                             :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                             :class="{'cursor-not-allowed opacity-50': !booking || bookingTime=='Time'}"
                             :disabled="!booking || bookingTime=='Time'"
-                            >
+                        >
                             Book Now
                         </a>
                     </div>
@@ -548,13 +565,13 @@
                 },
                 close(focusAfter = null) {
                     this.open = false;
-                    if (focusAfter) focusAfter.focus();
+                    // if (focusAfter) focusAfter.focus();
                 },
                 selectTime(time) {
                     this.close();
                 },
                 formatTimeWithMeridian(time) {
-                    if(time === 'Time') {
+                    if (time === 'Time') {
                         return time;
                     }
                     let [hour, minute] = time.split(':');
@@ -562,7 +579,7 @@
                     const meridian = hour >= 12 ? 'PM' : 'AM';
                     hour = hour % 12 || 12; // Convert to 12-hour format
                     return `${hour}:${minute} ${meridian}`;
-                }
+                },
             };
         }
     </script>

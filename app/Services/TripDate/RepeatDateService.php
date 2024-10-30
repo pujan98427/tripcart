@@ -54,59 +54,89 @@ class RepeatDateService
 
         $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
-        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $totalPax = $tripDate->total_pax;
-        // Setting the max pax of primary category if max pax of date is not set
-        if (!isset($tripDate->total_pax)) {
-            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : static::$agency->id)
-            ->where('is_default', true)
-            ->first();
-            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
-            ->where('trip_id', $trip->id)
-            ->first() : null;
-            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
-        }
-        $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+
+        // Get available pax for the date
+        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
+
         $timeSlots = [];
         $timeSlotStatus = [];
         $dayName = strtolower($startingDate->format('l'));
         if($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
-            // Filter time slots where is_enabled is true and nested 'slots' have valid values
-            $slots = array_values(array_filter($tripDate->timeSlot->time_slots, function($slot) use($dayName) {
-                return $slot['is_enabled'] == true && $slot['day']==$dayName;
-            }))[0] ?? [];
-            $timeSlots = array_filter($slots['slots'] ?? [], function($value) {
+            $timeSlots = array_filter($tripDate->timeSlot->time_slots ?? [], function($value) {
                 return $value !== '' && $value !== null;
             });
-            $dateYMD = $startingDate->format('Y-m-d');
-            foreach($timeSlots as $key => $slot) {
-                $startsAt = "$dateYMD $slot:00";
-                $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at'=> $startsAt])->first();
-                $tripDates = collect($trip->dates);
 
-                $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
-                    $startingAt = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
-                    $repeatEndsAt = isset($item['repeat_ends_at']) ? \Carbon\Carbon::parse($item['repeat_ends_at'])->format('Y-m-d') : null;
-                    return $startingAt <= $dateYMD && ($repeatEndsAt === null || $repeatEndsAt >= $dateYMD);
-                });
-                $totalPax = '';
-                if($firstDate){
-                    $totalPax = $firstDate->total_pax??'';
-                }else if($trip->defaultCategoryPrice){
-                    $totalPax = $trip->defaultCategoryPrice->max_pax??'';
-                }
-                $status = 'Available';
-                if($totalPax){
-                    $bookedPax = 0;
-                    if($bookingStatus){
-                        $bookedPax = $bookingStatus->booking_count??0;
+            $dateYMD = $startingDate->format('Y-m-d');
+            $monthName = strtolower($startingDate->format('M'));
+            $dayName = strtolower($startingDate->format('D'));
+            $tripRepeat = json_decode($tripDate->repeats);
+            $isTimeSlotsEnabled = false;
+            switch (strtolower(trim($tripRepeat->in))) {
+                case "daily":
+                    $isTimeSlotsEnabled = true;
+                    break; 
+                case "weekly":
+                    if($tripRepeat->when && in_array($dayName, $tripRepeat->when)){
+                        $isTimeSlotsEnabled = true;
                     }
-                    $status = ((int)$totalPax - (int)$bookedPax)>0? 'Available':'Sold Out';
+                    break;
+                case "monthly":
+                    if($tripRepeat->when && in_array($monthName, $tripRepeat->when)){
+                        $isTimeSlotsEnabled = true;
+                    }
+                    break;
+                case "yearly":
+                    $year = (int) $startingDate->format('Y');
+                    $startingYear = (int) $tripDate->starting_at->format('Y');
+                    $repeatEndsYear = $tripDate->repeat_ends_at ? (int) $tripDate->repeat_ends_at->format('Y') : null;
+                    if ($year >= $startingYear) {
+                        if ($tripDate->repeat_enabled) {
+                            if ($repeatEndsYear && $repeatEndsYear >= $year) {
+                                $isTimeSlotsEnabled = true;
+                            }
+                        } else {
+                            $isTimeSlotsEnabled = true;
+                        }
+                    }
+                    break;                
+                default:
+                    $isTimeSlotsEnabled = false;
+                    break;
+            }
+            if($isTimeSlotsEnabled){
+                foreach($timeSlots as $key => $slot) {
+                    // check if slot is string or not
+                    if(!is_string($slot)){
+                        continue;
+                    }
+                    $startsAt = "$dateYMD $slot:00";
+                    $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at'=> $startsAt])->first();
+                    $tripDates = collect($trip->dates);
+
+                    $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
+                        $startingAt = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
+                        $repeatEndsAt = isset($item['repeat_ends_at']) ? \Carbon\Carbon::parse($item['repeat_ends_at'])->format('Y-m-d') : null;
+                        return $startingAt <= $dateYMD && ($repeatEndsAt === null || $repeatEndsAt >= $dateYMD);
+                    });
+                    $totalPax = '';
+                    if($firstDate){
+                        $totalPax = $firstDate->total_pax??'';
+                    }else if($trip->defaultCategoryPrice){
+                        $totalPax = $trip->defaultCategoryPrice->max_pax??'';
+                    }
+                    $status = 'Available';
+                    if($totalPax){
+                        $bookedPax = 0;
+                        if($bookingStatus){
+                            $bookedPax = $bookingStatus->booking_count??0;
+                        }
+                        $status = ((int)$totalPax - (int)$bookedPax)>0? 'Available':'Sold Out';
+                    }
+                    $timeSlotStatus[] = [
+                        'time' => $slot,
+                        'status' => $status
+                    ];
                 }
-                $timeSlotStatus[] = [
-                    'time' => $slot,
-                    'status' => $status
-                ];
             }
         }
         return [

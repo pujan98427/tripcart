@@ -118,13 +118,15 @@
                     x-for="(date, dateIndex) in no_of_days"
                     :key="dateIndex"
                 >
+                    {{-- text-base-40 --}}
                     <div
-                        @click="getDateValue(date)"
-                        class="cursor-pointer w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                        @click="prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`]?getDateValue(date):null"
+                        class="w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
-                        'bg-[rgb(var(--primary-color-100))] text-white': isToday(date) == true,
-                        'text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isToday(date) == false && isSelectedDate(date) == false,
-                        'bg-[rgb(var(--primary-color-100))] text-white ': isSelectedDate(date) == true
+
+                        'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
+                        'text-[rgb(var(--base-color-40))] pointer-event-none': !prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
+                        'bg-[rgb(var(--primary-color-100))] text-white pointer-event-none': isSelectedDate(date) == true
                       }"
                     >
                         <p x-text="date"></p>
@@ -181,7 +183,7 @@
                 }
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
-                this.datepickerValue = this.formatDateForDisplay(today);
+                // this.datepickerValue = this.formatDateForDisplay(today);
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
@@ -190,9 +192,9 @@
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
-                const [day, month, year] = this.datepickerValue.split('-');
-                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                this.dispatchData();
+                // const [day, month, year] = this.datepickerValue.split('-');
+                // this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                // this.dispatchData();
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date

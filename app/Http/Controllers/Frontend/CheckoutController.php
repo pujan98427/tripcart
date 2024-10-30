@@ -127,8 +127,8 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment'));
+        $params = $request->all();
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -255,16 +255,9 @@ class CheckoutController extends Controller
         // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
         $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
         $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        
         Cache::forget($trip_date_service_cache_name);
         Cache::forget($trip_next_departure_service_cache_name);
-        return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
-    }
 
-    public function nabilCheck(Request $request)
-    {
-        $booking = Booking::find(55);
-        $url = $this->paymentService->processPayment($booking, 'nabil_bank');
-        return redirect()->away($url);
+        return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
 }

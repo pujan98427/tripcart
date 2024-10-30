@@ -244,9 +244,11 @@ class AddIndexesToTablesCommand extends Command
             ], [
                 'table' => 'user_trip_infos',
                 'columns' => ['order', 'value', 'infoable_id', 'infoable_type']
+            ], [
+                'table' => 'trip_booking_status',
+                'columns' => ['booking_count', 'starts_at']
             ]
         ];
-
         foreach ($indexes as $index) {
             $table_original_name = $index['table'];
             $columns = $index['columns'];

@@ -130,6 +130,7 @@
                     >
                         <livewire:trip-summary
                             :trip="$trip"
+                            :params="$params"
                             :trip-dates="$tripDates"
                             :categories="$priceCategories"
                             :date="$date"
@@ -214,6 +215,7 @@
                                                 *
                                             </span>
                                         </label>
+                                        {{-- @dd($paymentGateways) --}}
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span
@@ -262,7 +264,31 @@
                                                             src="{{ asset("images/payment/payByCard.png") }}"
                                                             alt=""
                                                         />
-                                                    @else
+                                                    @endif
+
+                                                    @if ($paymentGateway->name == "Nabil Bank")
+                                                        <img
+                                                            loading="lazy"
+                                                            width="125"
+                                                            height="125"
+                                                            class="max-h-125"
+                                                            src="{{ asset("images/payment/visa&master&union.png") }}"
+                                                            alt=""
+                                                        />
+                                                    @endif
+
+                                                    @if ($paymentGateway->name == "Cybersource")
+                                                        <img
+                                                            loading="lazy"
+                                                            width="85"
+                                                            height="28"
+                                                            class="max-h-[28px] object-contain"
+                                                            src="{{ asset("images/payment/visa&master.png") }}"
+                                                            alt=""
+                                                        />
+                                                    @endif
+
+                                                    @if ($paymentGateway->name != "Stripe" && $paymentGateway->name != "Nabil Bank" && $paymentGateway->name != "Cybersource")
                                                         <img
                                                             loading="lazy"
                                                             width="32"
@@ -337,6 +363,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary
                         :trip="$trip"
+                        :params="$params"
                         :trip-dates="$tripDates"
                         :categories="$priceCategories"
                         :date="$date"

@@ -142,13 +142,7 @@
                                                                             x-text="JSON.stringify(discount.min_person)"
                                                                         ></span>
                                                                         -
-                                                                        <span
-                                                                            x-text="
-                                                                                JSON.stringify(discount.max_person)
-                                                                                    ? JSON.stringify(discount.max_person)
-                                                                                    : 'Unlimited'
-                                                                            "
-                                                                        ></span>
+                                                                        <span x-text="discount.max_person ?? 'Unlimited'"></span>
                                                                         Pax
                                                                     </span>
                                                                     <span
@@ -222,7 +216,7 @@
                                             <div
                                                 class="space-y-1 text-tc_sm md:text-center availability"
                                             >
-                                                <template x-if="date.available != 0">
+                                                <template x-if="date.available != 0 || date.available == null">
                                                     <span>
                                                         <span
                                                             class="block font-semibold date"
@@ -255,7 +249,7 @@
                                                     </a>
                                                 @endif
                                             </template>
-                                            <template x-if="date.available != 0">
+                                            <template x-if="date.available != 0 || date.available == null">
                                                 @if ($isPreview)
                                                     <a
                                                     class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
