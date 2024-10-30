@@ -79,7 +79,6 @@ class PaymentController extends Controller
 
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        \Log::info("Received payment id ". $paymentId);
         $payment = Payment::where('id', decrypt($paymentId))->firstOrFail();
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
