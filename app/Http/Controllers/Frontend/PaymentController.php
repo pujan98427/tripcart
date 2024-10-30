@@ -41,7 +41,9 @@ class PaymentController extends Controller
 
     public function cancel(Request $request, $paymentId): View
     {
-        if (!is_numeric($paymentId)) {
+        if ($this->isBase64Encoded($paymentId)) {
+            $paymentId = base64_decode($paymentId, true);
+        } else {
             $paymentId = decrypt($paymentId);
         }
         $payment = Payment::where('id', $paymentId)->firstOrFail();
@@ -80,9 +82,30 @@ class PaymentController extends Controller
         ]);
     }
 
+    private function isBase64Encoded($string)
+    {
+        // Check if the string has a length that is a multiple of 4
+        if (strlen($string) % 4 !== 0) {
+            return false;
+        }
+
+        // Check if the string only contains valid Base64 characters
+        if (!preg_match('/^[A-Za-z0-9+\/=]+$/', $string)) {
+            return false;
+        }
+
+        // Try decoding the string
+        $decoded = base64_decode($string, true);
+
+        // Check if the decoded string is not false and is a valid binary string
+        return $decoded !== false && base64_encode($decoded) === $string;
+    }
+
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        if (!is_numeric($paymentId)) {
+        if ($this->isBase64Encoded($paymentId)) {
+            $paymentId = base64_decode($paymentId, true);
+        } else {
             $paymentId = decrypt($paymentId);
         }
         $payment = Payment::where('id', $paymentId)->firstOrFail();
