@@ -33,7 +33,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');
         Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
-        Route::get('cybersource-payment', function () {
+        Route::get('cybersource-payment/{session_id}', function () {
             return view('cybersource-pay');
         })->name('cybersource-pay');
     });
