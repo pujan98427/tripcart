@@ -105,6 +105,10 @@ class RepeatDateService
             }
             if($isTimeSlotsEnabled){
                 foreach($timeSlots as $key => $slot) {
+                    // check if slot is string or not
+                    if(!is_string($slot)){
+                        continue;
+                    }
                     $startsAt = "$dateYMD $slot:00";
                     $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at'=> $startsAt])->first();
                     $tripDates = collect($trip->dates);

@@ -100,7 +100,7 @@ class CyberSource extends Payment
         $params['card_type'] = $card_type;
         $params['card_number'] = $card_number;
         $params['card_expiry_date'] = $card_expiry_date;
-        $params['customer_success_url'] = route('payments.success', $this->booking->id);
+        $params['customer_success_url'] = route('payments.success', ['paymentId' => encrypt($payment->id)]);
 
         Session::put('params', $params);
         return route('cybersource-pay');
