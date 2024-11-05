@@ -257,6 +257,27 @@
                     >
                         Choose your date
                     </a>
+
+                    {{--
+                        @if ($isChooseDateButtonEnabled)
+                        @if ($tripType == "single day")
+                        <x-button
+                        x-on:click="toggleDate = !toggleDate"
+                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                        >
+                        Choose your date
+                        </x-button>
+                        @else
+                        <x-button
+                        link="true"
+                        href="#availability"
+                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                        >
+                        Choose your date
+                        </x-button>
+                        @endif
+                        @endif
+                    --}}
                 </div>
             </div>
         </div>
@@ -415,7 +436,7 @@
                         </label>
 
                         <div
-                            class="relative pl-9 pr-3 mt-3 search-item text-tc_xs flex-1 border py-3.5 rounded-md"
+                            class="relative mt-3 search-item text-tc_xs flex-1 border rounded-md"
                             :class="{
                                 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100': open,
                                 'border-base-30': !open,
@@ -436,7 +457,7 @@
                                 x-on:click="toggle()"
                                 :aria-expanded="open.toString()"
                                 type="button"
-                                class="dropdown-button text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
+                                class="dropdown-button rounded-md pl-9 pr-3 py-3.5 text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
                                 :class="{'cursor-not-allowed opacity-50': !timeSlots?.length}"
                                 :disabled="!timeSlots?.length"
                             >
