@@ -1018,10 +1018,11 @@ async function confirmDelete() {
                                             />
                                         </template>
                                         <div
-                                            class="border-b border-base-20 my-4"
+                                            class="border-b border-base-20 my-4" v-if="generalTrip.type=='single day'"
                                         ></div>
                                         <div
                                             class="flex flex-col tablet-md:flex-row gap-4"
+                                            v-if="generalTrip.type=='single day'"
                                         >
                                             <div
                                                 class="basis-[248px] inline-flex items-center gap-1.5"
@@ -1042,7 +1043,7 @@ async function confirmDelete() {
 
                                             </div>
                                         </div>
-                                        <div v-if="date.is_hours_enabled">
+                                        <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
                                             <div class="flex items-center flex-wrap gap-3.5">
                                                 <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative">
                                                     <Input
