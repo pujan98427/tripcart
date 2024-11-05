@@ -41,15 +41,11 @@ class PaymentController extends Controller
 
     public function cancel(Request $request, $paymentId): View
     {
-        if ($this->isBase64Encoded($paymentId)) {
-            $paymentId = base64_decode($paymentId, true);
-        } else {
-            $paymentId = decrypt($paymentId);
-        }
+        $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
-            //Log the response`
+            //Log the response
             Log::channel('nabil_logs')->info('Order Cancelled', ['response' => $request->all()]);
         }
         $domain = agencyDomain();
@@ -82,32 +78,9 @@ class PaymentController extends Controller
         ]);
     }
 
-    private function isBase64Encoded($string)
-    {
-        // Check if the string has a length that is a multiple of 4
-        if (strlen($string) % 4 !== 0) {
-            return false;
-        }
-
-        // Check if the string only contains valid Base64 characters
-        if (!preg_match('/^[A-Za-z0-9+\/=]+$/', $string)) {
-            return false;
-        }
-
-        // Try decoding the string
-        $decoded = base64_decode($string, true);
-
-        // Check if the decoded string is not false and is a valid binary string
-        return $decoded !== false && base64_encode($decoded) === $string;
-    }
-
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        if ($this->isBase64Encoded($paymentId)) {
-            $paymentId = base64_decode($paymentId, true);
-        } else {
-            $paymentId = decrypt($paymentId);
-        }
+        $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
@@ -202,5 +175,20 @@ class PaymentController extends Controller
             ]);
         }
         return redirect()->to(route('payments.fail'));
+    }
+
+    private function decodePaymentId($paymentId)
+    {
+        try {
+            if ((int)base64_decode($paymentId, true)) {
+                $id = (int)base64_decode($paymentId, true);
+            } else {
+                $id = decrypt($paymentId);
+            }
+            return $id;
+        } catch (\Exception $e) {
+            Log::error('Error decoding payment id', ['error' => $e->getMessage()]);
+            return null;
+        }
     }
 }
