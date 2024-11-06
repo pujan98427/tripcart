@@ -165,6 +165,13 @@ class StoreService
             ];
         }
 
+        if ('tour' === $type) {
+            return [
+                'resource_type' => Trip::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
         if ('activity' === $type) {
             return [
                 'resource_type' => TripActivity::class,
