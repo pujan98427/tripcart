@@ -90,7 +90,7 @@ class ShowService
                         ];
                     });
 
-                $seoTripSlug = $seo ? $seo->trip : 'trip';
+                $seoTripSlug = $seo ? $seo->trip : 'tour';
 
                 foreach ($ids as $id) {
                     if ($id) {
