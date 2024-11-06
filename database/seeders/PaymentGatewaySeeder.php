@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use Illuminate\Database\Seeder;
 
 class PaymentGatewaySeeder extends Seeder
@@ -46,10 +47,19 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Allow booking without payment.'
             ]
         ];
-        foreach ($paymentGateways as $paymentGateway) {
-            PaymentGateway::updateOrCreate(
-                ['type' => $paymentGateway['type']],
-                $paymentGateway
+        foreach ($paymentGateways as $paymentGatewayData) {
+            // Create or update PaymentGateway
+            $gateway = PaymentGateway::updateOrCreate(
+                ['type' => $paymentGatewayData['type']],
+                [
+                    'name' => $paymentGatewayData['name'],
+                    'description' => $paymentGatewayData['description']
+                ]
+            );
+
+            // Create or update PaymentLabel associated with this PaymentGateway
+            PaymentLabel::where(['payment_gateway_id' => $gateway->id])->update(
+                ['payment_label' => $paymentGatewayData['payment_label']]
             );
         }
         $this->call([

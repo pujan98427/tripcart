@@ -63,7 +63,7 @@ class CyberSource extends Payment
         $bill_to_surname = $lastName;
         $bill_to_email = $traveler->email;
 
-        $encPaymentId = ($payment->id);
+        $encPaymentId = base64_encode((string)$payment->id);
 
         $params = array(
             "override_custom_cancel_page" => secureURL(route(
