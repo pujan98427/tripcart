@@ -65,6 +65,7 @@ class PaymentGatewayRepository
     public function paymentGatewaysWithDefaultTop(int $userId,$payment_gateway_id): Collection
     {
         return PaymentGateway::query()
+            ->with('label')
             ->where(function ($query) use ($userId) {
                 $query->whereHas('userCredentials', function ($q) use ($userId) {
                         $q->where('user_id', '=', $userId);
