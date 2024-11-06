@@ -7,6 +7,8 @@ use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -74,7 +76,13 @@ class BookingService extends SetterService
     public static function bookingCount($trip, $date, $request): void
     {
 
-        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+        if($request->has('time')){
+            $startsAt = "$request->on $request->time:00";
+        }else{
+            $startsAt = "$request->on 00:00:00";
+        }
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id, 'starts_at'=> $startsAt])->first();
+
         if ($bookingStatus) {
             // Increment the booking count if a record exists
             DB::table('trip_booking_status')
@@ -82,7 +90,7 @@ class BookingService extends SetterService
                     'trip_id' => $trip->id,
                     'trip_date_id' => $date->id,
                 ])
-                ->whereDate('starts_at', $request->on)
+                ->where('starts_at', $startsAt)
                 ->update([
                     'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
                 ]);
@@ -92,7 +100,7 @@ class BookingService extends SetterService
                 'trip_id' => $trip->id,
                 'trip_date_id' => $date->id,
                 'booking_count' => count($request->person),
-                'starts_at' => $request->on,
+                'starts_at' => $startsAt,
             ]);
         }
     }
@@ -172,5 +180,29 @@ class BookingService extends SetterService
                 'starts_at' => $startAt,
             ])
             ->value('booking_count') ?? 0;
+    }
+
+    public static function getAvailablePax($trip, $tripDate, $startingDate)
+    {
+        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $totalPax = $tripDate->total_pax;
+        // Setting the max pax of primary category if max pax of date is not set
+        if (!isset($tripDate->total_pax)) {
+            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
+            ->where('is_default', true)
+            ->first();
+            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
+            ->where('trip_id', $trip->id)
+            ->first() : null;
+            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+        }
+        // If total pax is 0, then availability count is 0
+        if($tripDate->total_pax == 0){
+            $availabilityCount = $tripDate->total_pax;
+        }else{
+            $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+        }
+
+        return $availabilityCount;
     }
 }

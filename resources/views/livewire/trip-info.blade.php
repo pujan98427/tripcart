@@ -2,7 +2,7 @@
     class="bg-base-10 trip-info border border-[rgb(var(--base-color-30))] py-6 px-6 lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8 {{ count($tripInfos) > 0 ? "" : "hidden" }}"
 >
     @foreach ($tripInfos as $tripInfo)
-        @if ($tripInfo["value"])
+    @if ($tripInfo['value'] && !($tripInfo['name'] == 'Duration' && $tripType == 'single day'))
             <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
                 <div class="text-[rgb(var(--base-color-60))]">
                     @if ($tripInfo["slug"] == "difficulty")
@@ -26,11 +26,11 @@
                             @default
                         @endswitch
                     @else
-                        <i
-                            width="18"
-                            height="18"
-                            class="fas fa-{{ $tripInfo["icon"] }}"
-                        ></i>
+                        @if ($tripInfo["icon"] || $tripInfo["icon"] === "0")
+                            <svg width="18" height="18" viewBox="{{$tripInfo['viewBox']}}" fill="currentcolor">
+                                <path d="{{$tripInfo['path']}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        @endif
                     @endif
                 </div>
                 <div class="">
@@ -106,4 +106,3 @@
         @endif
     @endforeach
 </div>
-<script src="{{ asset("js/all.min.js") }}"></script>

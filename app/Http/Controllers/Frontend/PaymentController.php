@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
-use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
@@ -16,17 +15,14 @@ use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
-use App\Notifications\AdminBookingDetails;
-use App\Notifications\ClientBookingDetails;
 use App\Services\Payment\PaymentService;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Crypt;
-use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 
 class PaymentController extends Controller
 {
@@ -43,8 +39,15 @@ class PaymentController extends Controller
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
-    public function cancel(Payment $payment, Request $request): View
+    public function cancel(Request $request, $paymentId): View
     {
+        $paymentId = $this->decodePaymentId($paymentId);
+        $payment = Payment::where('id', $paymentId)->firstOrFail();
+
+        if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
+            //Log the response
+            Log::channel('nabil_logs')->info('Order Cancelled', ['response' => $request->all()]);
+        }
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
             'trip' => $payment->booking->user->seo->trip,
@@ -56,6 +59,9 @@ class PaymentController extends Controller
             $message = 'Your are not allowed to cancel this payment';
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
+            if (in_array("declined", \request()->segments())) {
+                $message = 'Payment has been declined. Please check your card details and try again.';
+            }
         }
         $navigations = agency()->navigationMenuProvider();
         $booking = Booking::where('id', $payment->booking->id)->first();
@@ -71,9 +77,12 @@ class PaymentController extends Controller
             'navigations' => $navigations
         ]);
     }
-
-    public function success(Request $request,  Payment $payment): View|RedirectResponse
+  
+    public function success(Request $request,  $paymentId): View|RedirectResponse
     {
+        $paymentId = $this->decodePaymentId($paymentId);
+        $payment = Payment::where('id', $paymentId)->firstOrFail();
+
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
@@ -95,10 +104,13 @@ class PaymentController extends Controller
             }
         }
 
-//        if payment is Paypal or Stripe and deposit amount is 0(means full payment), then update the booking as paid
-        if (($paymentDetail->paymentGateway->name == 'Paypal' || $paymentDetail->paymentGateway->name == 'Stripe') && $booking->deposit_amount == 0) {
+        //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
+        $paymentGatewayType = $paymentDetail->paymentGateway->type;
+
+        if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
             $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
         }
+
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $bookingFeeAmount = 0;
@@ -163,5 +175,20 @@ class PaymentController extends Controller
             ]);
         }
         return redirect()->to(route('payments.fail'));
+    }
+
+    private function decodePaymentId($paymentId)
+    {
+        try {
+            if ((int)base64_decode($paymentId, true)) {
+                $id = (int)base64_decode($paymentId, true);
+            } else {
+                $id = decrypt($paymentId);
+            }
+            return $id;
+        } catch (\Exception $e) {
+            Log::error('Error decoding payment id', ['error' => $e->getMessage()]);
+            return null;
+        }
     }
 }

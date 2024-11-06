@@ -45,13 +45,15 @@
                             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
                                 <div class="space-y-5">
                                     @foreach ($layout_settings[4]->features as $field)
-                                        <div class="flex items-baseline gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]">
+                                        <div class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]">
                                             <span
                                                 class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
                                             >
-                                                <i
-                                                    class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"
-                                                ></i>
+                                                @if ($field[0] && ($field[0]->value || $field[0]->value === "0"))
+                                                    <svg width="16" height="16" viewBox="{{$field[0]->viewBox}}" fill="currentcolor">
+                                                        <path d="{{$field[0]->path}}" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                    </svg>
+                                                @endif
                                             </span>
                                             <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
                                         </div>

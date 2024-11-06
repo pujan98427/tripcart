@@ -20,6 +20,7 @@ class PaymentGatewayResource extends JsonResource
     {
         return [
             'name' => $this->name,
+            'payment_label' => optional($this->label)->payment_label,
             'icon' => $this->icon,
             'type' => $this->type,
             'description' => $this->description,

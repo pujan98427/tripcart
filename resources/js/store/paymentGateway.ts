@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 export const useGatewayStore = defineStore("useGatewayStore", () => {
     const gateway = ref({
         name: "",
+        payment_label: "",
         type: "",
         input_type: "password",
         description: "",
@@ -30,6 +31,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
     function gatewayReset() {
         gateway.value = {
             name: "",
+            payment_label: "",
             type: "",
             input_type: "password",
             description: "",

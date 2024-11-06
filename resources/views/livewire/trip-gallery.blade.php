@@ -8,7 +8,7 @@
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
                     onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
-                @if($index > 0)
+                @if($index > 0 && isset($gallery["thumbnail_image"]))
                     <img
                         @if(\Agent::isMobile()) loading="lazy" @endif
                         class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
@@ -16,30 +16,29 @@
                             {{ $gallery["thumbnail_image"] }} 480w,
                             {{ $gallery["thumbnail_image"] }} 800w
                         "
-                        sizes="(max-width: 600px) 480px,
+                        sizes="(max-width: 600px) 480px, 800px"
+                            src="{{ $gallery["thumbnail_image"] }}"
+                            width="{{ $gallery["image_width"] }}"
+                            height="{{ $gallery["image_height"] }}"
+                            alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                            title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                        />
+                    @else
+                        <img
+                            class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
+                            srcset="
+                                {{ \Agent::isMobile() && $gallery["mobile_thumbnail"] ? $gallery["mobile_thumbnail"] : $gallery["image"] }} 480w,
+                                {{ $gallery["image"] }}                                                                                     800w
+                            "
+                            sizes="(max-width: 600px) 480px,
                             800px"
-                        src="{{ $gallery["thumbnail_image"] }}"
-                        width="{{ $gallery["image_width"] }}"
-                        height="{{ $gallery["image_height"] }}"
-                        alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                        title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                    />
-                @else
-                    <img
-                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
-                        srcset="
-                            {{ \Agent::isMobile() && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery["image"] }} 480w,
-                            {{ $gallery["image"] }} 800w
-                        "
-                        sizes="(max-width: 600px) 480px,
-                            800px"
-                        src="{{  \Agent::isMobile() && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery["image"] }}"
-                        width="{{ $gallery["image_width"] }}"
-                        height="{{ $gallery["image_height"] }}"
-                        alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                        title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                    />
-                @endif
+                            src="{{ \Agent::isMobile() && $gallery["mobile_thumbnail"] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
+                            width="{{ $gallery["image_width"] }}"
+                            height="{{ $gallery["image_height"] }}"
+                            alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
+                            title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
+                        />
+                    @endif
 
                     <span
                         class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -91,15 +90,15 @@
         @endif
     </div>
 </div>
-<script src="{{ asset("js/fslightbox.js") }}"></script>
+<script src="{{ asset("js/fslightbox.js") }}" defer></script>
 <script>
     // Preloading the featured image
     const imagegalleries = @json($galleries);
-    document.addEventListener('DOMContentLoaded', function() {
-        if(Object.keys(imagegalleries).length > 0){
-            const preloadFeaturedImage = document.createElement("link");
-            preloadFeaturedImage.rel = "preload";
-            preloadFeaturedImage.as = "image";
+    document.addEventListener('DOMContentLoaded', function () {
+        if (Object.keys(imagegalleries).length > 0) {
+            const preloadFeaturedImage = document.createElement('link');
+            preloadFeaturedImage.rel = 'preload';
+            preloadFeaturedImage.as = 'image';
             preloadFeaturedImage.href = imagegalleries[0].image;
             document.head.appendChild(preloadFeaturedImage);
         }

@@ -26,6 +26,7 @@ class Trip extends Model
     ];
 
     protected $fillable = [
+        'type',
         'name',
         'slug',
         'duration_type',
@@ -141,6 +142,14 @@ class Trip extends Model
     {
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
+    
+    public function defaultCategoryPrice(): HasOne
+    {
+        return $this->hasOne(TripPrice::class)
+            ->whereHas('TripPriceCategory', function($query) {
+                $query->where('is_default', true);
+            });
+    }
 
     public function groupDiscounts()
     {
@@ -231,6 +240,12 @@ class Trip extends Model
     {
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
     }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+
     protected static function booted()
     {
         static::saved(function ($model) {

@@ -1,5 +1,5 @@
 <style>
- 
+
     .price-highlights .cdx-list{
          padding-left: 0;
     }
@@ -87,9 +87,15 @@
         {{-- @endfor --}}
 </ul>
     @if ($isChooseDateButtonEnabled)
-        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-            Choose your date
-        </x-button>
+        @if($tripType == 'single day')
+            <x-button  x-on:click="toggleDate = !toggleDate"  class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                Choose your date
+            </x-button>
+        @else
+            <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                Choose your date
+            </x-button>
+        @endif
     @endif
     @if($inquiryFormInfo)
     <x-button type="button" id="ask-qstn-btn"  x-on:click="loadRecaptcha(); modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
@@ -100,12 +106,12 @@
 @if(!blank($highlight))
 @push("scripts")
     <script>
-        
+
         window.editors = window.editors || [];
         window.editors.push({
             editorId: "editorJsBookingWidget{{$index}}",
             blocksId: "blocksBookingWidget{{$index}}"
-        });        
+        });
     </script>
 @endpush
 @endif

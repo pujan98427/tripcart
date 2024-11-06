@@ -42,9 +42,9 @@ class RouteServiceProvider extends ServiceProvider
         });
 
         // Change encrypted paymentId to Model for controller model binding
-        Route::bind('paymentId', function ($value) {
-            return Payment::where('id', decrypt($value))->firstOrFail();
-        });
+//        Route::bind('paymentId', function ($value) {
+//            return Payment::where('id', decrypt($value))->firstOrFail();
+//        });
 
         $this->routes(function () {
             Route::middleware('web')

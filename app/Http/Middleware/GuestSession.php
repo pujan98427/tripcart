@@ -20,7 +20,7 @@ class GuestSession
          * sessionId is the hash of the site_password
          * Set session id if request has a session ID and it matches the site password
          */
-        if ($request->has('sessionId')) {
+        if ($request->has('sessionId') && !in_array("payments", $request->segments())) {
             if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
                 if($request->has('agencyKey')){
@@ -35,7 +35,7 @@ class GuestSession
                 if($request->has('agencyKey')){
                     unset($queryParams['agencyKey']);
                 }
-                $query = http_build_query($queryParams);                
+                $query = http_build_query($queryParams);
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }

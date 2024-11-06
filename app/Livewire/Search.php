@@ -281,6 +281,7 @@ class Search extends Component
 
     private function applySearch()
     {
+//        dd($this->filterDates);
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('agency_id', agency('id'))
@@ -313,20 +314,17 @@ class Search extends Component
                 $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
                 $query->whereHas('dates', function ($q) use ($year, $month) {
-                    $q->where(function ($query) use ($year, $month) {
-                        $query->where(function ($subQuery) use ($year, $month) {
-                            $subQuery->whereYear('starting_at', '<=', $year)
-                                ->where(function ($innerQuery) use ($year) {
-                                    $innerQuery->whereYear('repeat_ends_at', '>=', $year)
-                                        ->orWhereNull('repeat_ends_at');
-                                })
-                                ->where(function ($innerQuery) use ($month) {
-                                    $innerQuery->whereMonth('starting_at', '<=', $month)
-                                        ->orWhere(function ($deepInnerQuery) use ($month) {
-                                            $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                        });
-                                });
-                        });
+                    $q->where(function ($subQuery) use ($year, $month) {
+                        $subQuery
+                            ->whereYear('starting_at', '<=', $year)
+                            ->where(function ($innerQuery) use ($year) {
+                                $innerQuery->whereYear('repeat_ends_at', '>=', $year)
+                                    ->orWhereNull('repeat_ends_at');
+                            })
+                            ->where(function ($innerQuery) use ($month) {
+                                $innerQuery->whereMonth('starting_at', '=', $month)
+                                    ->orWhereNull('repeat_ends_at');
+                            });
                     });
                 });
             })
@@ -354,15 +352,17 @@ class Search extends Component
                 ->where('agency_id', agency('id'))
                 ->where('is_published', true)
                 ->where('initial_factory', false)
-                ->whereHas('dates', function ($query) use ($year, $month) {
-                    $query->where(function ($subQuery) use ($year, $month) {
-                        $subQuery->whereYear('starting_at', '<=', $year)
-                            ->whereYear('repeat_ends_at', '>=', $year)
+                ->whereHas('dates', function ($q) use ($year, $month) {
+                    $q->where(function ($subQuery) use ($year, $month) {
+                        $subQuery
+                            ->whereYear('starting_at', '<=', $year)
+                            ->where(function ($innerQuery) use ($year) {
+                                $innerQuery->whereYear('repeat_ends_at', '>=', $year)
+                                    ->orWhereNull('repeat_ends_at');
+                            })
                             ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '<=', $month)
-                                    ->orWhere(function ($deepInnerQuery) use ($month) {
-                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                    });
+                                $innerQuery->whereMonth('starting_at', '=', $month)
+                                    ->orWhereNull('repeat_ends_at');
                             });
                     });
                 })
