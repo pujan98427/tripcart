@@ -58,12 +58,11 @@ class NabilBank extends Payment
             </TKKPG>';
 
         // Log the request payload
-        Log::channel('nabil_logs')->info('Creating Order', ['payload' => $xml]);
+        Log::channel('nabil_logs')->info('Create order Request '. $xml);
 
         $responseBody = $this->execute($xml);
         //Log the response
-        Log::channel('nabil_logs')->info('Order status response for order Id '.$orderId, ['response' => $responseBody]);
-
+        Log::channel('nabil_logs')->info('create order response: '. $responseBody);
         unlink($this->config['certFile']);
         unlink($this->config['keyFile']);
 
@@ -119,7 +118,7 @@ class NabilBank extends Payment
             && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
         ) {
             //Log the response
-            Log::channel('nabil_logs')->info('Payment Success Response for '.$orderId, ['response' => $request]);
+            Log::channel('nabil_logs')->info('Payment Response xmlout '.$orderId . ": " . $request['xmlmsg']);
 
             return $payment;
         } else {
@@ -138,49 +137,33 @@ class NabilBank extends Payment
         $privateKey = $userCredentials["secretKey"];
         $merchantId = $userCredentials["merchantId"];
 
-        // Create temporary files for the cert and key
-        $certFile = tempnam(sys_get_temp_dir(), 'cert_').".crt";
-        $keyFile  = tempnam(sys_get_temp_dir(), 'key_').".key";
 
-//        $certFile = storage_path('app/temp/cert_') . uniqid() . ".crt";
-//        $keyFile = storage_path('app/temp/key_') . uniqid() . ".key";
+        // Create temporary files for the cert and key
+//        $certFile = tempnam(sys_get_temp_dir(), 'cert_').".crt";
+//        $keyFile  = tempnam(sys_get_temp_dir(), 'key_').".key";
+
+        $certFile = storage_path('app/temp/cert_') . uniqid() . ".crt";
+        $keyFile = storage_path('app/temp/key_') . uniqid() . ".key";
 
         // Reformat the certificate to ensure proper PEM format
-        $sslCertFormatted = str_replace(" ", "\n", $cert);
-        $sslCertFormatted = preg_replace('/(-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----)/', "\n$1\n",
-            $sslCertFormatted);
-
-
-        // Remove excessive spaces and ensure proper line breaks
-        $sslCertFormatted = str_replace(" ", "\n", $sslCertFormatted);
-
-        // Make sure the BEGIN and END markers are properly formatted with no extra newlines
-        $sslCertFormatted = str_replace(
-            ["-----BEGIN\nCERTIFICATE-----\n", "-----END\nCERTIFICATE-----"],
-            ["-----BEGIN CERTIFICATE-----\n", "-----END CERTIFICATE-----"],
-            $sslCertFormatted
+        $sslCertFormatted = preg_replace(
+            ['/ /', '/(-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----)/', '/-----BEGIN\nCERTIFICATE-----\n/', '/-----END\nCERTIFICATE-----/'],
+            ["\n", "\n$1\n", "-----BEGIN CERTIFICATE-----\n", "-----END CERTIFICATE-----\n"],
+            $cert
         );
 
-        // Reformat the private key to ensure proper PEM format
-        $sslKeyFormatted = str_replace(" ", "\n", $privateKey);
-        $sslKeyFormatted = preg_replace('/(-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----)/', "\n$1\n",
-            $sslKeyFormatted);
-
-        // Further ensure 64-character lines within the private key body
-        $sslKeyFormatted = preg_replace('/([A-Za-z0-9+\/=]{64})(?=[A-Za-z0-9+\/=])/', "$1\n", $sslKeyFormatted);
-
-        // Remove excessive spaces and ensure proper line breaks
-        $sslKeyFormatted = str_replace(" ", "\n", $sslKeyFormatted);
-
-        // Make sure the BEGIN and END markers are properly formatted with no extra newlines
-        $sslKeyFormatted = str_replace(
-            ["-----BEGIN\nPRIVATE\nKEY-----\n", "-----END\nPRIVATE\nKEY-----"],
-            ["-----BEGIN PRIVATE KEY-----\n", "-----END PRIVATE KEY-----"],
-            $sslKeyFormatted
+        // Reformat the key to ensure proper PEM format
+        $sslKeyFormatted = preg_replace(
+            ['/ /', '/(-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----)/', '/([A-Za-z0-9+\/=]{64})(?=[A-Za-z0-9+\/=])/', '/-----BEGIN\nPRIVATE\nKEY-----\n/', '/-----END\nPRIVATE\nKEY-----/'],
+            ["\n", "\n$1\n", "$1\n", "-----BEGIN PRIVATE KEY-----\n", "-----END PRIVATE KEY-----\n"],
+            $privateKey
         );
 
         file_put_contents($certFile, $sslCertFormatted);
         file_put_contents($keyFile, $sslKeyFormatted);
+
+        chmod($certFile, 0600);
+        chmod($keyFile, 0600);
 
         $this->config = [
             'merchantId' => $merchantId,
@@ -258,6 +241,11 @@ class NabilBank extends Payment
 
         $data = curl_exec($ch);
         curl_close($ch);
+
+//        if error log error
+        if ($data === false) {
+            Log::error('Error occurred while executing request', ['error' => curl_error($ch)]);
+        }
 
         return $data;
     }
