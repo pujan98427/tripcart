@@ -28,7 +28,7 @@ class AgencyNavigationLinksService
             [
                 'label' => 'Tours',
                 'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $trip),
-                'gid' => ':id/trip'
+                'gid' => ':id/tour'
             ]
         ];
 
