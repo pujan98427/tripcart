@@ -110,7 +110,7 @@
                         @php
                             $isDurationAvailable = false;
                             if (isset($params)) {
-                                $isDurationAvailable = in_array('startDuration', array_keys($params));
+                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
                             }
                         @endphp
 
@@ -196,7 +196,7 @@
                         @php
                             $isPriceAvailable = false;
                             if (isset($params)) {
-                                $isPriceAvailable = in_array('minPrice', array_keys($params));
+                                $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
                             }
                         @endphp
 
