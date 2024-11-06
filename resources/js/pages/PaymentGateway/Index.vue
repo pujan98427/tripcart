@@ -63,6 +63,8 @@ const validationErrors = ref<ValidationErrorsInterface>({
     message: [],
 });
 
+const GatewayErrors = ref({});
+
 const paymentLabel = ref('');
 
 onMounted(() => {
@@ -150,19 +152,29 @@ const closeGatewayModal = () => {
 };
 
 const saveGateway = async () => {
-    const payload = Object.fromEntries(
-        gateway.value.credential_fields.map((configuration) => [
-            configuration.field_name,
-            configuration.credential,
-        ]),
-    );
-    const response = await savePaymentConfiguration(gateway.value.type, {
-        ...payload,
-        paymentLabel: paymentLabel.value,
-    });
-    toast.success(response.data?.message);
-    fetchPaymentGateways();
-    useGateway.gatewayReset();
+    try {
+        const payload = Object.fromEntries(
+            gateway.value.credential_fields.map((configuration) => [
+                configuration.field_name,
+                configuration.credential,
+            ]),
+        );
+        const response = await savePaymentConfiguration(gateway.value.type, {
+            ...payload,
+            paymentLabel: paymentLabel.value,
+        });
+        toast.success(response.data?.message);
+        fetchPaymentGateways();
+        useGateway.gatewayReset();
+    } catch (error) {
+        loadingPaymentRequest.value = false;
+        if (error.response?.status !== 422) {
+            toast.error(error.response.data.message);
+        }
+        if (error.response?.status === 422) {
+            GatewayErrors.value = error.response.data.errors;
+        }
+    }
 };
 
 const emits = defineEmits<{
@@ -474,6 +486,9 @@ function selectThisImage(image, socialType = null) {
                                     type="text"
                                 />
                             </div>
+                            <ValidationError
+                                :errors="GatewayErrors?.paymentLabel"
+                            />
                         </div>
                     </div>
                     <!-- field -->
@@ -545,7 +560,7 @@ function selectThisImage(image, socialType = null) {
 
                             </div>
                             <ValidationError
-                                :errors="validationErrors?.credential"
+                                :errors="GatewayErrors[credential.field_name]"
                             />
                         </div>
                     </div>

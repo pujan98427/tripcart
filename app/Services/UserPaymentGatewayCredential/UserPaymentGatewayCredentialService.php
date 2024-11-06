@@ -6,6 +6,7 @@ namespace App\Services\UserPaymentGatewayCredential;
 
 use App\Models\GatewayMethodConset;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Repositories\AgencyRepository;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\UserPaymentGatewayCredentialRepository;
@@ -72,7 +73,12 @@ class UserPaymentGatewayCredentialService
 
     public function updatePaymentLabel(string $paymentGatewayType, string $paymentLabel): void
     {
-        PaymentGateway::query()->where(['type' => $paymentGatewayType])->update(['payment_label' => $paymentLabel]);
+        if($gateway = PaymentGateway::where(['type' => $paymentGatewayType])->first()){
+            PaymentLabel::updateOrCreate(
+                ['payment_gateway_id'=>$gateway->id,'agency_id'=>userAgency('id')],
+                ['payment_label'=>$paymentLabel]
+            );
+        }
     }
 
     public function deleteCredentials(string $paymentGatewayType): void
