@@ -31,8 +31,8 @@ class PaymentLabelSeeder extends Seeder
         return [
             ['type' => 'paypal', 'payment_label' => 'Pay with PayPal'],
             ['type' => 'stripe', 'payment_label' => 'Pay by Card'],
-            ['type' => 'cybersource', 'payment_label' => 'Credit/Debit Card'],
-            ['type' => 'nabil_bank', 'payment_label' => 'Credit/Debit Card'],
+            ['type' => 'cybersource', 'payment_label' => 'Cerdit/Debit Card with Cybersource'],
+            ['type' => 'nabil_bank', 'payment_label' => 'Credit/Debit Card with Nabil Bank'],
             ['type' => 'book_now_and_pay_later', 'payment_label' => 'Book Now & Pay Later'],
         ];
     }
