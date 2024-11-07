@@ -125,7 +125,7 @@ interface FormDataInterface {
     slug: string;
     status: boolean;
     published: boolean;
-    description: string;
+    description: object;
     gallery_id: string;
     author_id: number | null;
     post_category_id: [];
@@ -172,7 +172,7 @@ const formData = ref<FormDataInterface>({
     slug: "",
     status: true,
     published: false,
-    description: "",
+    description: {},
     gallery_id: "",
     author_id: null,
     post_category_id: [],
@@ -598,8 +598,8 @@ function PostTitle(text) {
                     page-type="post"
                     :url="`${authStore.user.agency_domain}/${formData.slug}/`"
                     :title="formData.title"
-                    :content="formData?.description"                    
-                    :focus-keywords="formData?.focus_keywords??[]"                    
+                    :content="formData?.description"
+                    :focus-keywords="formData?.focus_keywords??[]"
                     @handleSeoModal="handleSeoModal"
                     @closeSeoAnalyzer="closeSeoAnalyzer"
                 />
