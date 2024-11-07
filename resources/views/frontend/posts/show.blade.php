@@ -234,10 +234,10 @@
             {{-- related posts --}}
             <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">Related Posts</h2>
             <div
-                class="flex justify-center flex-wrap gap-5 md:gap-[22px] posts"
+                class="flex justify-center max-lg:flex-wrap gap-5 md:gap-[22px] posts"
             >
                 @foreach ($related_posts as $post)
-                    <div class="md:max-w-[420px] w-full ">
+                    <div class="md:max-w-[32.1%] w-full ">
                         <figure class="aspect-[4/3] overflow-hidden post-thumbnail">
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
