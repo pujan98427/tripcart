@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
+use App\Jobs\NabilLog;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
@@ -46,7 +47,7 @@ class PaymentController extends Controller
 
         if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
             //Log the response
-            Log::channel('nabil_logs')->info('Order Cancelled', ['response' => $request->all()]);
+            NabilLog::dispatch("Payment Response xmlout for order id: {$request['orderId']}\n{$request['xmlmsg']}");
         }
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [

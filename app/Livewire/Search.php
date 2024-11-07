@@ -11,6 +11,7 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -315,19 +316,10 @@ class Search extends Component
             })->when(!empty($this->filterDates), function ($query) {
                 $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
-                $query->whereHas('dates', function ($q) use ($year, $month) {
-                    $q->where(function ($subQuery) use ($year, $month) {
-                        $subQuery
-                            ->whereYear('starting_at', '<=', $year)
-                            ->where(function ($innerQuery) use ($year) {
-                                $innerQuery->whereYear('repeat_ends_at', '>=', $year)
-                                    ->orWhereNull('repeat_ends_at');
-                            })
-                            ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '=', $month)
-                                    ->orWhereNull('repeat_ends_at');
-                            });
-                    });
+                $endOfMonth = Carbon::parse($year. '-'. $month . '-01')->endOfMonth()->format('Y-m-d');
+                $startOfMonth = Carbon::parse($year. '-'. $month . '-01')->startOfMonth()->format('Y-m-d');
+                $query->whereHas('dates', function ($q) use ($year, $month, $endOfMonth, $startOfMonth) {
+                    $this->applyDateFilter($q, $year, $month, $endOfMonth, $startOfMonth);
                 });
             })
             ->when(!empty($this->filterDurations), function ($query) {
@@ -342,36 +334,46 @@ class Search extends Component
             ->paginate(config('travel-sass.search_per_page'));
     }
 
+    private function applyDateFilter($query, $year, $month, $endOfMonth, $startOfMonth): void
+    {
+        $query->where(function ($query) use ($year, $month, $endOfMonth, $startOfMonth) {
+            $query->where(function ($subQuery) use ($year, $month) {
+                $subQuery->where('repeat_enabled', 0)
+                    ->whereYear('starting_at', $year)
+                    ->whereMonth('starting_at', $month);
+            })->orWhere(function ($subQuery) use ($endOfMonth, $startOfMonth) {
+                $subQuery->where('repeat_enabled', 1)
+                    ->whereDate('starting_at', '<=', $endOfMonth)
+                    ->where(function ($innerQuery) use ($startOfMonth) {
+                        $innerQuery->whereNull('repeat_ends_at')
+                            ->orWhereDate('repeat_ends_at', '>=', $startOfMonth);
+                    });
+            });
+        });
+    }
+
     private function getMonthlyTripCounts()
     {
         $monthlyDates = generateMonthlyArray();
         $result = [];
 
         foreach ($monthlyDates as $key => $date) {
+            $yearMonth = $date . '-01';
             list($year, $month) = explode('-', $date);
-
+            $endOfMonth = Carbon::parse($yearMonth . '-01')->endOfMonth()->format('Y-m-d');
+            $startOfMonth = Carbon::parse($yearMonth . '-01')->startOfMonth()->format('Y-m-d');
             $tripCount = Trip::query()
                 ->where('agency_id', agency('id'))
                 ->where('is_published', true)
                 ->where('initial_factory', false)
-                ->whereHas('dates', function ($q) use ($year, $month) {
-                    $q->where(function ($subQuery) use ($year, $month) {
-                        $subQuery
-                            ->whereYear('starting_at', '<=', $year)
-                            ->where(function ($innerQuery) use ($year) {
-                                $innerQuery->whereYear('repeat_ends_at', '>=', $year)
-                                    ->orWhereNull('repeat_ends_at');
-                            })
-                            ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '=', $month)
-                                    ->orWhereNull('repeat_ends_at');
-                            });
-                    });
+                ->whereHas('dates', function ($q) use ($year, $month, $endOfMonth, $startOfMonth) {
+                    $this->applyDateFilter($q, $year, $month, $endOfMonth, $startOfMonth);
                 })
                 ->count();
 
             $result[$key] = ['date' => $date, 'count' => $tripCount];
         }
+
 
         return $result;
     }
