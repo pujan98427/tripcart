@@ -13,6 +13,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
+use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 
@@ -149,11 +150,69 @@ class TripController extends Controller
                             $inquiryFormInfo = $customForm;
                         }
                     }
+                    $review_label = null;
+                $tripadvisor_reviews = null;
+                $google_reviews = null;
+                $trustpilot_reviews = null;
+                if ($review = $agency->review) {
+                    $review_label = $review->review_label;
+                    if ($review && $review->show_tripadvisor_review) {
+                        //check if the tripadvisor reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
+                        $review_data = ReviewRetrivalService::fetchTripadvisorReviews($review->tripadvisor_business_url, $review->rapid_api_key);
+                        //get average rating from the reviews
+                        $average_rating = 0;
+                        if (isset($review_data['data'])) {
+                            if (count($review_data['data']) > 0) {
+                                $average_rating = array_sum(array_column($review_data['data'], 'rating')) / count($review_data['data']);
+                            }
+                            $tripadvisor_reviews = [
+                                'reviews' => $review_data['data'],
+                                'review_count' => $review_data['paging']['total_results'],
+                                'review_link' => $review->tripadvisor_business_url,
+                                'average_rating' => round($average_rating,1)
+                            ];
+                        }
+                    }
+                    if ($review && $review->show_google_review) {
+                        $review_data = ReviewRetrivalService::fetchGoogleReviews($review->google_place_id, $review->rapid_api_key);
+                        if (isset($review_data['data'])) {
+                            $average_rating = 0;
+                            if (($review_data['data']['rating']) > 0) {
+                                $average_rating = $review_data['data']['rating'];
+                            }
+                            $google_reviews = [
+                                'reviews' => $review_data['data']['reviews'],
+                                'review_count' => $review_data['data']['review_count'],
+                                'review_link' => $review_data['data']['place_link'],
+                                'average_rating' => round($average_rating,1)
+                            ];
+                        }
+                    }
+                    if ($review && $review->show_trustpilot_review) {
+                        $review_data = ReviewRetrivalService::fetchTrustPilotReviews($review->trustpilot_business_url, $review->rapid_api_key);
+                            //average rating for trust pilot
+                            $average_rating = 0;
+                            $sum_of_ratings = 0;
+                            if (isset($review_data['data'])) {
+                                foreach ($review_data['data']['rating_distribution'] as $rating => $count) {
+                                    $sum_of_ratings += $rating * $count;
+                                }
+                                // Calculate the average rating (avoid division by zero)
+                                $average_rating =$review_data['data']['total_reviews'] > 0 ? $sum_of_ratings / $review_data['data']['total_reviews'] : 0;
+                                $trustpilot_reviews = [
+                                    'reviews' => $review_data['data']['reviews'],
+                                    'review_count' => $review_data['data']['total_reviews'],
+                                    'review_link' => $review->trustpilot_business_url,
+                                    'average_rating' => round($average_rating,1)
+                                ];
+                            }
+                    }
+                }
                     return view('frontend.trip_detail', [
                         'seo'                    => $seo,
                         'faq_schemas'            => $faq_schemas,
                         'itineraries'            => $trip['itineraries'],
-                        //                    'decodedtripDescription' => $decodedDescription,
+                        'tripType'              => $trip['type'],
                         'breadcrumbs'            => $breadcrumbs,
                         'breadcrumb_settings'    => $breadcrumb_settings,
                         'tripTitle'              => $trip['title'],
@@ -181,6 +240,10 @@ class TripController extends Controller
                         "related_trips"         => $related_trips,
                         "formId"                => $formId,
                         "preview"               => true,
+                        "tripadvisor_reviews"    => $tripadvisor_reviews,
+                        "google_reviews"         => $google_reviews,
+                        "trustpilot_reviews"     => $trustpilot_reviews,
+                        "review_label"           => $review_label,
                     ]);
                 }
             }
