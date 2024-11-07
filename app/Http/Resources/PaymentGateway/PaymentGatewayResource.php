@@ -24,7 +24,7 @@ class PaymentGatewayResource extends JsonResource
             'icon' => $this->icon,
             'type' => $this->type,
             'description' => $this->description,
-            'is_active' => $this->is_active,
+            'is_active' => optional($this->label)->is_active,
             'credential_fields' => $this->credentialFields->map(function ($credentialField) {
                 $credential = optional($credentialField->credential);
                 if($this->type->value==PaymentGatewayType::BANK_TRANSFER->value){

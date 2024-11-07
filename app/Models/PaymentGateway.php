@@ -48,8 +48,4 @@ class PaymentGateway extends Model
         }
         return $query->where('agency_id',userAgency('id'));
     }
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
 }

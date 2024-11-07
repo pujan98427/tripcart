@@ -58,7 +58,9 @@ class PaymentGatewayRepository
                 })
                 ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER);
         })
-        ->where('is_active', true)
+        ->whereHas('label', function ($query) {
+            $query->where('is_active', true);
+        })
         ->orderBy('sort_order')
         ->get();
     }
@@ -72,13 +74,16 @@ class PaymentGatewayRepository
                     })
                     ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER);
             })
-            ->where('is_active', true)
+            ->whereHas('label', function ($query) {
+                $query->where('is_active', true);
+            })
             ->orderByRaw("CASE WHEN id = $payment_gateway_id THEN 0 ELSE sort_order END")
             ->get();
     }
     public function paymentGatewayByType($type)
     {
         return PaymentGateway::query()
+            ->with('label')
             ->where('type', $type)
             ->first();
     }
