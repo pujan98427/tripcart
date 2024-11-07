@@ -42,9 +42,7 @@ class PaymentController extends Controller
 
     public function cancel(Request $request, $paymentId): View
     {
-        if (!is_numeric($paymentId)) {
-            $paymentId = decrypt($paymentId);
-        }
+        $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         if ($payment->paymentGateway->type->value == PaymentGatewayType::NABIL_BANK->value) {
@@ -80,13 +78,10 @@ class PaymentController extends Controller
             'navigations' => $navigations
         ]);
     }
-
-
+  
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        if (!is_numeric($paymentId)) {
-            $paymentId = decrypt($paymentId);
-        }
+        $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
@@ -181,5 +176,20 @@ class PaymentController extends Controller
             ]);
         }
         return redirect()->to(route('payments.fail'));
+    }
+
+    private function decodePaymentId($paymentId)
+    {
+        try {
+            if ((int)base64_decode($paymentId, true)) {
+                $id = (int)base64_decode($paymentId, true);
+            } else {
+                $id = decrypt($paymentId);
+            }
+            return $id;
+        } catch (\Exception $e) {
+            Log::error('Error decoding payment id', ['error' => $e->getMessage()]);
+            return null;
+        }
     }
 }
