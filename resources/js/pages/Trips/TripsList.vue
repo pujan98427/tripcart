@@ -410,12 +410,9 @@ const isAllChecked = computed(() => {
                                                     >
                                                         <span class="space-x-4">
                                                             <PreviewLink
-                                                                v-if="
-                                                                    trip.status ===
-                                                                    'Published'
-                                                                "
-                                                                :url="`${authStore.user.agency_domain}/${seoData.trip}/${trip.slug}/`"
+                                                                :url="`${authStore.user.agency_domain}/${trip.status === 'Published' ? '' : 'preview/'}${seoData.trip}/${trip.slug}/`"
                                                             />
+
                                                             <router-link
                                                                 class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                                 :to="{
