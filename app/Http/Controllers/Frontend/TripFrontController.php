@@ -64,12 +64,11 @@ class TripFrontController extends Controller
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
-            if (Cache::has($trip_by_slug_cache_name)) {
-                $trip = Cache::get($trip_by_slug_cache_name);
-            }else{
+            if (!($trip = Cache::get($trip_by_slug_cache_name))) {
                 $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries', 'itineraries.galleries',  "map.galleries", "include_excludes", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
                 Cache::put($trip_by_slug_cache_name, $trip);
             }
+
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;

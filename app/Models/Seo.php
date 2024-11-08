@@ -31,7 +31,7 @@ class Seo extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function seo(): BelongsTo
+    public function agency(): BelongsTo
     {
         return $this->belongsTo(Agency::class);
     }
@@ -43,7 +43,7 @@ class Seo extends Model
 
     public function scopeFilterByAgency($query)
     {
-        return $query->where('agency_id', agency('id'));      
+        return $query->where('agency_id', agency('id'));
     }
     protected static function booted()
     {
