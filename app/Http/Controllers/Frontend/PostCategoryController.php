@@ -35,8 +35,8 @@ class PostCategoryController extends Controller
         if (!$category || (($category->parentPostCategory->slug ?? null) !== $parentSlug)) {
             abort(404);
         }
-        $category->description    = json_decode($category->description, true);
-        $category->description    = ($category->description['blocks'][0]['data']['text']) ?? '';
+//        $category->description    = json_decode($category->description, true);
+//        $category->description    = ($category->description['blocks'][0]['data']['text']) ?? '';
         $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
         $navigations         = $agency->navigationMenuProvider();
