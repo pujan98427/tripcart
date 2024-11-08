@@ -20,6 +20,7 @@ import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Button from "@/components/Button.vue";
 import Alert from "editorjs-alert";
+import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
 interface PropsInterface {
     note?: object;
@@ -122,6 +123,7 @@ const tools = {
             messagePlaceholder: 'Enter something',
         },
     },
+    iframe: Iframe,
 };
 
 if (props.customForm) {

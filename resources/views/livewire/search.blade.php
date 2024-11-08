@@ -236,7 +236,7 @@
                         @php
                             $isDestinationAvailable = 'false';
                             if (isset($params)) {
-                                $isDestinationAvailable = 
+                                $isDestinationAvailable =
                                 in_array('destination', array_keys($params)) ? 'true' : 'false';
                             }
                         @endphp
@@ -310,7 +310,7 @@
                         @php
                             $isActivityAvailable = false;
                             if (isset($params)) {
-                                $isActivityAvailable = 
+                                $isActivityAvailable =
                                 in_array('activity', array_keys($params)) ? 'true' : 'false';
                             }
                         @endphp
@@ -461,8 +461,8 @@
                             @endif
                         </div>
                         <div class="mt-4 description">
-                            {{-- {{ $description }} --}}
-                            <x-single-editor-description :content="$description" />
+{{--                            <x-single-editor-description :content="$description" />--}}
+                            <x-editor-description :content="$description" />
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
