@@ -123,7 +123,9 @@ class Search extends Component
         }
 
         if (!blank(request('activity'))) {
-            $activity = TripActivity::whereSlug(request('activity'))->first();
+            $activity = TripActivity::whereSlug(request('activity'))
+                ->whereAgencyId($agency->id)
+                ->first();
             if ($activity) {
                 $this->filterActivities = [$activity->id];
             }
