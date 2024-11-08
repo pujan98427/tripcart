@@ -45,6 +45,7 @@
         "@fortawesome/fontawesome-svg-core": "^6.5.1",
         "@fortawesome/free-solid-svg-icons": "^6.5.1",
         "@fortawesome/vue-fontawesome": "^3.0.3",
+        "@hammaadhrasheedh/editorjs-iframe": "^1.0.21",
         "@headlessui/vue": "^1.7.16",
         "@heroicons/vue": "^2.0.18",
         "@mertasan/tailwindcss-variables": "^2.6.1",
