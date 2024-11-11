@@ -329,7 +329,8 @@ class TripFrontController extends Controller
         switch ($type) {
             case 'Destination':
                 return $trip->destinations->map(function ($destination) use ($destination_slug, $home_page_url) {
-                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
+                    return $destination->url;
+//                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
                 });
                 break;
             case 'Activities':
