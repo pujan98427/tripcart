@@ -46,7 +46,7 @@
                     >
                         @if ($trip->defaultImage)
                             <a
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 aria-label="link"
                             >
                                 <img
@@ -114,7 +114,7 @@
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 aria-label="link"
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
                             </a>
@@ -232,7 +232,7 @@
                         <div class="">
                             <x-button
                                 link="true"
-                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="py-3.5 px-6 block group relative w-full overflow-hidden text-center rounded-lg font-medium transition-all tour-btn"
                             >
                                 View Details
