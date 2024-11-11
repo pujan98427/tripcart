@@ -243,7 +243,7 @@ function selectThisImage(image, socialType = null) {
                             :key="index"
                         >
                             <div class="flex items-center py-4">
-                                <div class="flex gap-4 flex-1">
+                                <div class="flex gap-4 items-center flex-1">
                                     <figure>
                                         <img
                                             :src="`/${paymentGateway.icon}`"
@@ -252,10 +252,10 @@ function selectThisImage(image, socialType = null) {
                                         />
                                     </figure>
                                     <div class="">
-                                        <h3 class="text-base-100 text-lg">
+                                        <h3 class="text-base-100 ">
                                             {{ paymentGateway.name }}
                                         </h3>
-                                        <p class="mt-0.5 text-sm">
+                                        <p class="mt-0.5 text-sm ">
                                             {{ paymentGateway.description }}
                                         </p>
                                     </div>
