@@ -13,11 +13,13 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
 
   
     // Function to navigate to the previous step
-    function clickPrevious() {
+    function clickPrevious() {        
         do {
-            if (wizardIndex.value > 0) {
-                wizardIndex.value -= 1; 
-               
+            if(wizardIndex.value==0 && !isAuthorWebsiteOnboarding.value){
+                isAuthorWebsiteOnboarding.value = true;
+                isAsideMenuOnboarding.value = false;
+            } else if (wizardIndex.value > 0) {
+                wizardIndex.value -= 1;
             }
         } while (wizardIndex.value > 0 && !onboardingSteps.value[wizardIndex.value].onboarding);
     }
@@ -52,12 +54,11 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
   
 
     const showPrevious = computed(() => {
-        console.log(wizardIndex.value, isAuthorWebsiteOnboarding.value); // This will log the current value of wizardIndex
         return wizardIndex.value > 0 || !isAuthorWebsiteOnboarding.value;
     });
  
 
-    const showNext = computed(() => wizardIndex.value < totalSteps.value + 1);
+    const showNext = computed(() => wizardIndex.value < totalSteps.value - 1 );
 
     function emptyWizardIndex() {
         wizardIndex.value = null; 
