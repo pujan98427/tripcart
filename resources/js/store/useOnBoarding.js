@@ -6,8 +6,8 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
     const wizardIndex = ref(0); 
 
     const onboardingSteps = ref([]); 
-    const isAuthorWebsiteOnboarding = ref(false); // Flag for whether onboarding is completed
-
+    const isAuthorWebsiteOnboarding = ref(true); // Flag for whether onboarding is completed
+    const isAsideMenuOnboarding = ref(false);  
     // Computed property for the active onboarding step index
     const activeWizardIndex = computed(() => wizardIndex.value);
 
@@ -39,13 +39,25 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
     }
 
     
-    const completeOnboarding = () => {
-        isAuthorWebsiteOnboarding.value = true; 
-    };
+    function completeOnboarding() {
+        if (isAuthorWebsiteOnboarding.value) {
+            isAuthorWebsiteOnboarding.value = false;  // End authorwebsite onboarding
+            isAsideMenuOnboarding.value = true;       // Start aside menu onboarding
+        } else {
+            isAsideMenuOnboarding.value = false;      // End aside menu onboarding
+        }
+    }
+ 
 
-    const showPrevious = computed(() => wizardIndex.value > 0);
+  
 
-    const showNext = computed(() => !isAuthorWebsiteOnboarding.value && wizardIndex.value < totalSteps.value + 1);
+    const showPrevious = computed(() => {
+        console.log(wizardIndex.value, isAuthorWebsiteOnboarding.value); // This will log the current value of wizardIndex
+        return wizardIndex.value > 0 || !isAuthorWebsiteOnboarding.value;
+    });
+ 
+
+    const showNext = computed(() => wizardIndex.value < totalSteps.value + 1);
 
     function emptyWizardIndex() {
         wizardIndex.value = null; 
@@ -67,6 +79,7 @@ export const useOnBoardingStore = defineStore("useOnBoarding", () => {
         emptyWizardIndex,
         setOnboardingSteps, 
         completeOnboarding,
+        isAsideMenuOnboarding,
         isAuthorWebsiteOnboarding
     };
 });
