@@ -45,7 +45,7 @@
                         <div class="relative overflow-hidden">
                             @if ($trip->defaultImage)
                                 <a
-                                    href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                    href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                     aria-label="link"
                                 >
                                     <img
@@ -100,7 +100,7 @@
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 aria-label="link"
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
                             </a>
@@ -236,7 +236,7 @@
 
                             <x-button
                                 link="true"
-                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
                                 View Details
