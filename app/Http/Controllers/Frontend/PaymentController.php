@@ -89,10 +89,6 @@ class PaymentController extends Controller
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail'));
-        }
-
         $agency = agency();
 
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
