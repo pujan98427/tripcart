@@ -44,7 +44,7 @@
                     >
                         <figure class="relative aspect-[4/3] tour-thumbnail">
                             <a
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="block"
                                 aria-label="link"
                             >
@@ -97,7 +97,7 @@
                                 <a
                                     class="hover:text-[rgba(var(--primary-color-100),1)]"
                                     aria-label="link"
-                                    href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                    href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 >
                                     {{ $trip->name }}
                                 </a>

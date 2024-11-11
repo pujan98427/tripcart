@@ -38,7 +38,7 @@
             >
                 <figure class="relative aspect-[4/3] tour-thumbnail">
                     <a
-                        href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                         aria-label="link"
                     >
                         @if ($trip->defaultImage)
@@ -92,7 +92,7 @@
                         <a
                             class="hover:text-[rgba(var(--primary-color-100),1)]"
                             aria-label="link"
-                            href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                         >
                             {{ $trip->name }}
                         </a>
@@ -232,7 +232,7 @@
 
                         <x-button
                             link="true"
-                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             outline="true"
                             class="px-6 py-3.5 inline-block group md:whitespace-nowrap relative text-center overflow-hidden rounded-lg font-medium transition-all tour-btn"
                         >

@@ -31,7 +31,7 @@
             >
                 <figure class="act-thumbnail">
                     <a
-                        href="{{ "/" . $seoActivitySlug . "/" . $activity->slug }}"
+                        href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}"
                         aria-label="link"
                     >
                         @if ($activity->defaultImage)
@@ -61,7 +61,7 @@
                         <a
                             aria-label="link"
                             class="hover:text-[rgb(var(--primary-color-100))]"
-                            href="{{ "/" . $seoActivitySlug . "/" . $activity->slug }}"
+                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}"
                         >
                             {{ $activity->name }}
                         </a>
