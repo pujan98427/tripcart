@@ -71,7 +71,7 @@
                     <a
                         class="hover:text-[rgb(var(--primary-color-100))]"
                         aria-label="link"
-                        href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}/"
+                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                     >
                         {{ $trip->name }}
                     </a>
