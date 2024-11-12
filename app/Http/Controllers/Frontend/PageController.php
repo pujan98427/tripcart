@@ -68,6 +68,7 @@ class PageController extends Controller
 
     public function robots()
     {
+
         $lines = [
             'User-agent: *',
         ];
