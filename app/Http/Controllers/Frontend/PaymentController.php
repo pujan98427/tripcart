@@ -34,9 +34,12 @@ class PaymentController extends Controller
         private readonly UserPaymentGatewayCredentialService $credentialService
     ) {}
 
-    public function fail(): View
+    public function fail(Booking $booking): View
     {
         $navigations = agency()->navigationMenuProvider();
+        $booking->travellers()->delete();
+        $booking->bookkeepings()->delete();
+        $booking->delete();
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
@@ -86,15 +89,15 @@ class PaymentController extends Controller
 
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail'));
-        }
-
         $agency = agency();
 
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
+
+        if (!$paymentDetail) {
+            return redirect()->to(route('payments.fail', ['booking' => $booking]));
+        }
         $bankDetails = null;
         if ($paymentDetail->paymentGateway->name == 'Bank Transfer') {
             $paymentGateways = $this->credentialService->getPaymentGateways();
@@ -148,7 +151,7 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            return redirect()->to(route('payments.fail'));
+            return redirect()->to(route('payments.fail', ['booking' => $booking]));
         }
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
@@ -175,7 +178,7 @@ class PaymentController extends Controller
                 'bankDetails'      => $bankDetails
             ]);
         }
-        return redirect()->to(route('payments.fail'));
+        return redirect()->to(route('payments.fail', ['booking' => $booking]));
     }
 
     private function decodePaymentId($paymentId)
