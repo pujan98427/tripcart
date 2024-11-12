@@ -12,6 +12,7 @@ import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
+import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 
 import useAuthHelper from "@/composables/useAuthHelper";
 
@@ -118,6 +119,43 @@ async function handleDateFilter(date, type) {
         }
     }
 }
+const steps = [
+    {
+        name: "Add Your Tour Packages",
+        description:
+            "Upload and configure tour packages with descriptions, pricing, and images.",
+        href: "#",
+        status: "complete",
+    },
+    {
+        name: "Connect Your Payment Gateway",
+        description:
+            "Set up secure payment methods to start accepting bookings.",
+        href: "#",
+        status: "current",
+    },
+    {
+        name: "Set Up Email Notifications",
+        description:
+            "Automate booking confirmations and follow-up emails for smooth communication.",
+        href: "#",
+        status: "upcoming",
+    },
+    {
+        name: "Setup Your Landing Page",
+        description:
+            "Create a captivating landing page to highlight your top tours and offers.",
+        href: "#",
+        status: "upcoming",
+    },
+    {
+        name: "Connect Your Domain",
+        description:
+            "Link a custom domain to personalize and enhance your website's branding.",
+        href: "#",
+        status: "upcoming",
+    },
+];
 </script>
 
 <template>
@@ -127,6 +165,129 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
+                    <div class="border border-base-30 rounded-xl pb-6">
+                        <h2 class='px-6 py-4 text-xl border-b border-base-30 mb-6'>Getting Started</h2>
+                        <nav aria-label="Progress" class="px-6">
+                            <ol role="list" class="overflow-hidden">
+                                <li
+                                    v-for="(step, stepIdx) in steps"
+                                    :key="step.name"
+                                    :class="[
+                                        stepIdx !== steps.length - 1 ? 'pb-10' : '',
+                                        'relative',
+                                    ]"
+                                >
+                                    <template v-if="step.status === 'complete'">
+                                        <div
+                                            v-if="stepIdx !== steps.length - 1"
+                                            class="absolute left-3 top-4 -ml-px mt-0.5 h-full w-0.5 bg-primary-100"
+                                            aria-hidden="true"
+                                        />
+                                        <a
+                                            :href="step.href"
+                                            class="group relative flex items-start"
+                                        >
+                                            <span class="flex h-9 items-center">
+                                                <span
+                                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 group-hover:bg-indigo-800"
+                                                >
+                                                    <FencyCheckedSvg
+                                                        class="text-white"
+                                                        aria-hidden="true"
+                                                    />
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="ml-3 flex min-w-0 flex-col"
+                                            >
+                                                <span class="text-sm font-medium">{{
+                                                    step.name
+                                                }}</span>
+                                                <span
+                                                    class="text-sm text-gray-500"
+                                                    >{{ step.description }}</span
+                                                >
+                                            </span>
+                                        </a>
+                                    </template>
+                                    <template v-else-if="step.status === 'current'">
+                                        <div
+                                            v-if="stepIdx !== steps.length - 1"
+                                            class="absolute left-3 top-4 -ml-px mt-0.5 h-full w-0.5 bg-gray-300"
+                                            aria-hidden="true"
+                                        />
+                                        <a
+                                            :href="step.href"
+                                            class="group relative flex items-start"
+                                            aria-current="step"
+                                        >
+                                            <span
+                                                class="flex h-9 items-center"
+                                                aria-hidden="true"
+                                            >
+                                                <span
+                                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-primary-100 bg-white"
+                                                >
+                                                    <span
+                                                        class="text-sm font-semibold text-primary-100"
+                                                    > {{ stepIdx }}</span>
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="ml-3 flex min-w-0 flex-col"
+                                            >
+                                                <span
+                                                    class="text-sm font-medium text-primary-100"
+                                                    >{{ step.name }}</span
+                                                >
+                                                <span
+                                                    class="text-sm text-gray-500"
+                                                    >{{ step.description }}</span
+                                                >
+                                            </span>
+                                        </a>
+                                    </template>
+                                    <template v-else>
+                                        <div
+                                            v-if="stepIdx !== steps.length - 1"
+                                            class="absolute left-3 top-4 -ml-px mt-0.5 h-full w-0.5 bg-gray-300"
+                                            aria-hidden="true"
+                                        />
+                                        <a
+                                            :href="step.href"
+                                            class="group relative flex items-start"
+                                        >
+                                            <span
+                                                class="flex h-9 items-center"
+                                                aria-hidden="true"
+                                            >
+                                                <span
+                                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 border-gray-300 bg-white group-hover:border-gray-400"
+                                                >
+                                                    <span
+                                                        class="text-sm font-semibold text-base-40 group-hover:bg-gray-300"
+                                                    >{{ stepIdx }}</span>
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="ml-3 flex min-w-0 flex-col"
+                                            >
+                                                <span
+                                                    class="text-sm font-medium text-gray-500"
+                                                    >{{ step.name }}</span
+                                                >
+                                                <span
+                                                    class="text-sm text-gray-500"
+                                                    >{{ step.description }}</span
+                                                >
+                                            </span>
+                                        </a>
+                                    </template>
+                                </li>
+                            </ol>
+                        </nav>
+
+                    </div>
                     <!-- <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
                         v-if="
@@ -570,7 +731,8 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        > ID
+                                                    >
+                                                        ID
                                                     </span>
                                                 </th>
                                                 <th
@@ -760,7 +922,8 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        > ID
+                                                    >
+                                                        ID
                                                     </span>
                                                 </th>
                                                 <th
@@ -932,4 +1095,3 @@ async function handleDateFilter(date, type) {
         </main>
     </Layout>
 </template>
-
