@@ -199,7 +199,7 @@ class TripFrontController extends Controller
                                     $average_rating = array_sum(array_column($review_data['data'], 'rating')) / count($review_data['data']);
                                 }
                                 $best_tripadvisor_rating = 0;
-                                $worst_tripadvisor_rating = 0;
+                                $worst_tripadvisor_rating = 5;
                                 foreach ($review_data['data'] as $reviewdata) {
                                     $rating = (int) $reviewdata['rating'];
                                     $rating_schemas[] = [
@@ -254,7 +254,7 @@ class TripFrontController extends Controller
                                     $average_rating = $review_data['data']['rating'];
                                 }
                                 $best_google_rating = 0;
-                                $worst_google_rating = 0;
+                                $worst_google_rating = 5;
                                 foreach ($review_data['data']['reviews'] as $reviewdata) {
                                     $rating = (int) $reviewdata['review_rate'];
                                     // Update best rating if current rating is higher
@@ -303,12 +303,11 @@ class TripFrontController extends Controller
                             $trustpilot_reviews = Cache::get($trustpilot_reviews_cache_name);
                         }else{
                             $review_data = ReviewRetrivalService::fetchTrustPilotReviews($review->trustpilot_business_url, $review->rapid_api_key);
-                            dd($review_data);
                             //average rating for trust pilot
                             $average_rating = 0;
                             $sum_of_ratings = 0;
                             $best_trustpilot_rating = 0;
-                            $worst_trustpilot_rating = 0;
+                            $worst_trustpilot_rating = 5;
                             if (isset($review_data['data'])) {
                                 foreach ($review_data['data']['rating_distribution'] as $rating => $count) {
                                     $sum_of_ratings += $rating * $count;
