@@ -54,6 +54,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -675,22 +676,31 @@ const selectedEditorTools = getAllTools();
                     >
                 </div>
                 <div class="flex-1">
-                    <div class="flex items-center">
+                    <div class="">
+                       
                         <Input
+                            :value="`${generalTrip.slug}`"
+                            class=" flex-1 "
+                            placeholder="tour-name"
+                            type="text"
+                            @keyup="checkSlugAvailability($event.target.value)"
+                        />
+                        <div class="text-base-50 mt-1 text-sm ">
+                            <span>{{ `${authStore.user.agency_domain}/${
+                                seoData.trip ?? ''
+                            }/${generalTrip.slug}/ `}}</span>
+                             <PreviewLink :url="`${authStore.user.agency_domain}/${
+                                seoData.trip ?? ''
+                            }/${generalTrip.slug}/ `"  class="align-text-bottom"/>
+                        </div>
+                        <!-- <Input
                             :value="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/`"
                             class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                             readonly
                             type="url"
-                        />
-                        <Input
-                            :value="`${generalTrip.slug}`"
-                            class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            placeholder="tour-name"
-                            type="text"
-                            @keyup="checkSlugAvailability($event.target.value)"
-                        />
+                        /> -->
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
                     <small v-if="checkingSlugAvailability" class="flex mt-1"
