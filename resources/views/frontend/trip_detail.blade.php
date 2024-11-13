@@ -142,6 +142,7 @@
                         >
                             <livewire:trip-detail-itinerary
                                 :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'"
+                                :tripType="$tripType"
                                 :itineraries="$itineraries"
                                 :durationType="$durationType"
                                 :galleries="$galleries"
@@ -430,7 +431,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 px-8">
+                    <div class="mt-6 px-8" x-show="timeSlots && timeSlots.length">
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
@@ -544,10 +545,10 @@
                     </div>
                     <div class="px-8 mt-5">
                         <a
-                            :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            :href="booking ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` : 'javascript:void(0)'"
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !booking || bookingTime=='Time'}"
-                            :disabled="!booking || bookingTime=='Time'"
+                            :class="{'cursor-not-allowed opacity-50': !selectedDate}"
+                            :disabled="!selectedDate"
                         >
                             Book Now
                         </a>

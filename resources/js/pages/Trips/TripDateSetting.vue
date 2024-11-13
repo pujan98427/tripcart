@@ -1031,7 +1031,7 @@ async function confirmDelete() {
                                                     for="email_address"
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Enable Hours</label
+                                                Time</label
                                                 >
                                             </div>
                                             <div
@@ -1073,7 +1073,7 @@ async function confirmDelete() {
                                                     for="email_address"
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Enable Repeat</label
+                                                    Repeat</label
                                                 >
                                             </div>
                                             <div
