@@ -9,11 +9,12 @@ use Livewire\Attributes\On;
 class Accommodation extends Component
 {
     public mixed $tripRooms = [];
+    public array $travellerQuantities = [];
     public array $tripRoomQuantities = [];
     public $oldData = [];
     public string $currency = '';
     public int $travellerCount = 1;
-
+    public int $nomadTraveller = 1;
     /**
      * Mount the component with initial data.
      *
@@ -40,6 +41,11 @@ class Accommodation extends Component
         if (count($oldData)) {
             $this->travellerCount = count($oldData['person']) ?? 1;
         }
+
+        $this->travellerQuantities = [
+            0 => '0 Traveller',
+            1 => '1 Traveller',
+        ];
 
         $this->currency = $currency;
         $this->oldData  = $oldData;
@@ -68,34 +74,40 @@ class Accommodation extends Component
         } else {
             $this->travellerCount--;
         }
-        $this->dispatch('update-total-rooms', $this->tripRooms);
 
+        for ($i = 2; $i <= $this->travellerCount; $i++) {
+            $this->travellerQuantities[$i] = $i . ' Travellers';
+        }
+
+        $this->nomadTraveller = $this->travellerCount;
+
+        $this->dispatch('update-total-rooms', $this->tripRooms);
     }
 
     /**
      * Update the quantity of a specific room.
      *
      * @param  int  $index
-     * @param  mixed  $value
+     * @param  mixed  $travellerCount
      * @return void
      */
-    public function updateRoomQuantity(int $index, mixed $value): void
+    public function updateRoomQuantity(int $index, mixed $travellerCount): void
     {
-        if (!is_numeric($value)) {
+        if (!is_numeric($travellerCount)) {
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid number.';
             return;
         }
-        if (intval($value) != floatval($value)) {
-            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid room quantity.';
-            $this->tripRooms[$index]['quantity']                 = 0;
-            return;
-        }
-        if ($value < 0) {
-            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a positive number.';
-            $this->tripRooms[$index]['quantity']                 = 0;
-            return;
-        }
-        $this->validateQuantities($index, $value);
+//        if (intval($value) != floatval($value)) {
+//            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid room quantity.';
+//            $this->tripRooms[$index]['quantity']                 = 0;
+//            return;
+//        }
+//        if ($value < 0) {
+//            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a positive number.';
+//            $this->tripRooms[$index]['quantity']                 = 0;
+//            return;
+//        }
+        $this->validateQuantities($index, $travellerCount);
     }
 
     /**
@@ -105,46 +117,34 @@ class Accommodation extends Component
      * @param $value
      * @return void
      */
-    private function validateQuantities($index, $value): void
+    private function validateQuantities($index, $travellerCount): void
     {
         // Store the previous value of quantity
         $previousQuantity                    = $this->tripRoomQuantities[$index] ?? 0;
-        $this->tripRooms[$index]['quantity'] = $value;
+        $roomCapacity = $this->tripRooms[$index]['no_of_guests'];
+        try {
+            $roomCount = ($travellerCount % $roomCapacity) == 0 ? $travellerCount / $roomCapacity : throw new \Exception('Invalid traveller count');
+        }catch (\Exception $e){
+            $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
+            $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
+            return;
+        }
+        $this->tripRooms[$index]['quantity']         = $roomCount;
+        $this->tripRooms[$index]['travellers_count'] = $travellerCount;
+
 
         $totalSelectedRoomCapacity   = $this->getTotalSelectedRoomCapacity();
-        $currentSelectedRoomCapacity = ($this->tripRooms[$index]['no_of_guests'] * $value) - ($this->tripRooms[$index]['no_of_guests'] * $previousQuantity);
+        $currentSelectedRoomCapacity = ($this->tripRooms[$index]['no_of_guests'] * $roomCount) - ($this->tripRooms[$index]['no_of_guests'] * $previousQuantity);
         $alreadySelectedRoomCapacity = max(($totalSelectedRoomCapacity - $currentSelectedRoomCapacity), 0);
-        $nomadTraveller              = $this->travellerCount - $alreadySelectedRoomCapacity;
-
+        $this->nomadTraveller              = $this->travellerCount - $totalSelectedRoomCapacity;
 //        make all validation_error_message empty
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['validation_error_message'] = '';
             return $tripRoom;
         }, $this->tripRooms);
 
-        if ($currentSelectedRoomCapacity > $nomadTraveller) {
-            if ($this->travellerCount == $alreadySelectedRoomCapacity) {
-                $this->tripRooms[$index]['validation_error_message'] = 'You have already selected rooms for all the travellers.';
-            }
-            else if ($this->tripRooms[$index]['no_of_guests'] > $this->travellerCount) {
-                $this->tripRooms[$index]['validation_error_message'] = 'This room needs '.$this->tripRooms[$index]['no_of_guests'].' travellers. Please add '.$this->tripRooms[$index]['no_of_guests'].' travellers or choose another room.';
-            }
-            else{
-                $this->tripRooms[$index]['validation_error_message'] = "You can not select ${value} quantities of this room as it exceeds the number of travellers.";
-            }
-            $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
-            return;
-        }
 
-        // disable rooms with capacity greater than the number of nomads Traveller
-//        $this->tripRooms = array_map(function ($tripRoom) use ($totalSelectedRoomCapacity, $index) {
-//            $nomadTraveller = $this->travellerCount - $totalSelectedRoomCapacity;
-//            if ($tripRoom != $this->tripRooms[$index]) {
-//                $tripRoom['enabled'] = $tripRoom['no_of_guests'] <= $nomadTraveller;
-//            }
-//            return $tripRoom;
-//        }, $this->tripRooms);
-        $this->tripRoomQuantities[$index] = $value;
+        $this->tripRoomQuantities[$index] = $roomCount;
         $this->dispatch('update-total-rooms', $this->tripRooms);
     }
 
@@ -158,9 +158,6 @@ class Accommodation extends Component
         $totalQuantity = 0;
         foreach ($this->tripRooms as $tripRoom) {
                 $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
-        }
-        if (is_float($totalQuantity)) {
-            dd($totalQuantity, $this->tripRooms);
         }
         return $totalQuantity;
     }

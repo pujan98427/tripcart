@@ -61,12 +61,8 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Rooms
+                                Accommodation
                             </h3>
-
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-4"
-                            ></div>
 
                             <livewire:accommodation
                                 :trip-rooms="$tripRooms"

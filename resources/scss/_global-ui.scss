@@ -318,7 +318,7 @@ button[disabled] {
 }
 
 option[disabled]:not([value="null"]) {
-    @apply text-base-100;
+    @apply text-base-50 ;
 }
 
 .color-picker--wrapper {
