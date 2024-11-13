@@ -21,7 +21,7 @@ class Activities extends ComponentBuilder
     {
         $settings = $userPageBlock->settings;
 
-        $seoActivitySlug = data_get($userPageBlock, 'user.seo.activity');
+        $seoActivitySlug = data_get($userPageBlock, 'agency.seo.activity','activities');
         $settings = json_decode((data_get($userPageBlock, 'settings', null)));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;

@@ -20,8 +20,8 @@ class Hero extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $userSeo = Seo::select(['trip'])->where('agency_id', data_get($userPageBlock, 'user.agency_id'))->first();
-        $userDestinations = TripDestination::select(['id','name', 'slug', 'parent_id', 'agency_id'])->where('agency_id', data_get($userPageBlock, 'user.agency_id'))->orderBy('parent_id')->get()->groupBy(function($item) {
+        $userSeo = Seo::select(['trip'])->where('agency_id', data_get($userPageBlock, 'agency_id'))->first();
+        $userDestinations = TripDestination::select(['id','name', 'slug', 'parent_id', 'agency_id'])->where('agency_id', data_get($userPageBlock, 'agency_id'))->orderBy('parent_id')->get()->groupBy(function($item) {
             if ($item['parent_id'] != null && $item['parent_id'] != $item['id']) {
                 return $item['parent_id'];
             } else {
@@ -29,7 +29,7 @@ class Hero extends ComponentBuilder
             }
         })->toArray();
 
-        $userActivities = TripActivity::select(['name', 'slug', 'agency_id'])->where('agency_id', data_get($userPageBlock, 'user.agency_id'))->get()->toArray();
+        $userActivities = TripActivity::select(['name', 'slug', 'agency_id'])->where('agency_id', data_get($userPageBlock, 'agency_id'))->get()->toArray();
 
         $settings = json_decode((data_get($userPageBlock, 'settings', null)));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
