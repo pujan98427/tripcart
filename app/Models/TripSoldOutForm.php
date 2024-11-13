@@ -20,5 +20,10 @@ class TripSoldOutForm extends Model
         return $this->belongsTo(CustomForm::class);
     }
 
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));     
+    }
+
     // later on add the method like in the TripInquiryForm model for cache clearing
 }
