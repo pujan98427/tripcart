@@ -22,9 +22,9 @@ class TourPackages extends ComponentBuilder
         $count = 3;
         $settings = $userPageBlock->settings;
 
-        $currency = data_get($userPageBlock, 'user.agency.currency');
-        $seoDestinationSlug = data_get($userPageBlock, 'user.seo.destination', 'destinations');
-        $seoTripSlug = data_get($userPageBlock,'user.seo.trip', 'tour');
+        $currency = data_get($userPageBlock, 'agency.currency');
+        $seoDestinationSlug = data_get($userPageBlock, 'agency.seo.destination', 'destinations');
+        $seoTripSlug = data_get($userPageBlock,'agency.seo.trip', 'tour');
         $settings = json_decode(data_get($userPageBlock, 'settings'));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
