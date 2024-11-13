@@ -21,7 +21,7 @@ class Destinations extends ComponentBuilder
     {
         $settings = $userPageBlock->settings;
 
-        $seoDestinationSlug = data_get($userPageBlock, 'agency.seo.destination');
+        $seoDestinationSlug = data_get($userPageBlock, 'agency.seo.destination', 'destinations');
         $settings = json_decode(data_get($userPageBlock, 'settings', null));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
