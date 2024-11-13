@@ -55,6 +55,7 @@ class StoreService
             if ($hasChildren) {
                 foreach ($item['links'] as $secondMenu) {
                     $hasChildren = $this->itemHasChildren($secondMenu);
+                    $secondMenu['gid'] = $secondMenu['gid'] ?? ':id/home';
                     $paths = $this->explodeGid($secondMenu['gid']);
                     $isCollection = count($paths) < 3;
 
@@ -80,6 +81,7 @@ class StoreService
                     if ($hasChildren) {
                         foreach ($secondMenu['links'] as $lastMenu) {
                             $hasChildren = $this->itemHasChildren($lastMenu);
+                            $lastMenu['gid'] = $lastMenu['gid'] ?? ':id/home';
                             $paths = $this->explodeGid($lastMenu['gid']);
                             $isCollection = count($paths) < 3;
 
