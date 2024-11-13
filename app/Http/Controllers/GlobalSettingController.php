@@ -121,4 +121,14 @@ class GlobalSettingController extends Controller
         }
         return $variants;
     }
+
+    // Check if global setting is saved in the dashboard onboarding wizard
+    public function isGlobalSettingsaved()
+    {
+        $globalSetting = GlobalSetting::where("agency_id", userAgency('id'))->first();
+        if ($globalSetting){
+            return response()->json(['isGlobalSettingSaved' => true]);
+        }
+        return response()->json(['isGlobalSettingSaved' => false]);
+    }
 }

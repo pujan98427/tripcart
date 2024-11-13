@@ -391,6 +391,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::prefix('global-settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index']);
         Route::post('/', [GlobalSettingController::class, 'store']);
+        Route::get('is-saved', [GlobalSettingController::class, 'isGlobalSettingsaved']);
     });
 
     /**
