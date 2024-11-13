@@ -130,7 +130,7 @@ class Search extends Component
         $this->userId = $agency->user->id;
         $this->seoTripSlug = data_get($agency, 'seo.trip');
         $this->seoDestinationSlug = data_get($agency, 'seo.destination');
-        $this->seoActivitySlug = data_get($agency, 'seo.trip');
+        $this->seoActivitySlug = data_get($agency, 'seo.activity');
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
