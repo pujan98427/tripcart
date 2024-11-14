@@ -102,7 +102,7 @@ const setupWidget = ref({
 const checkTripList = async () => {
     try {
         const response = await getTrips();
-        setupWidget.value.tripList = response.data?.data?.length > 1;
+        setupWidget.value.tripList = response.data?.data?.length > 0;
     } catch (error) {
         setupWidget.value.tripList = false;
     } finally {
@@ -159,8 +159,8 @@ const checkPayment = async () => {
     <div class="border border-base-30 rounded-xl pb-6 mb-8">
         <div class="px-6 py-4 border-b border-base-30 mb-6">
             <h2 class="text-xl">Setup Guide</h2>
-            <p class="text-base-70">
-                Follow these quick steps to launch your site.
+            <p class="text-base-70 text-sm">
+                Follow these quick steps to launch your site. You can visit your staging site at <a class="text-primary-100">everesttour.tripcart.site.</a>
             </p>
         </div>
         <nav aria-label="Progress" class="px-6">
@@ -180,9 +180,9 @@ const checkPayment = async () => {
                             aria-hidden="true"
                         />
                         <div class="flex items-center justify-between">
-                            <a
-                                href="javascript:void(0)"
-                                class="group relative flex items-baseline cursor-default"
+                              <router-link
+                                :to="{ name: `${step.href}` }"
+                                class="group relative flex items-baseline "
                             >
                                 <span class="flex h-9 items-center">
                                     <span
@@ -202,7 +202,7 @@ const checkPayment = async () => {
                                         step.description
                                     }}</span>
                                 </span>
-                            </a>
+                              </router-link>
                             <span
                                 class="text-base-40 inline-flex items-center gap-2 font-medium"
                                 >Completed
@@ -214,21 +214,13 @@ const checkPayment = async () => {
                         <div
                             v-if="stepIdx !== steps.length - 1"
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-base-30"
-                            :class="
-                                step.status !== 'complete' ? 'opacity-40' : ''
-                            "
                             aria-hidden="true"
                         />
                         <div class="flex items-center justify-between">
                             <router-link
                                 :to="{ name: `${step.href}` }"
                                 class="group relative flex items-baseline"
-                                :class="
-                                    (step.status !== 'complete') &
-                                    (step.status !== 'current')
-                                        ? 'opacity-40'
-                                        : ''
-                                "
+                                
                                 aria-current="step"
                             >
                                 <span
@@ -266,23 +258,13 @@ const checkPayment = async () => {
                         <div
                             v-if="stepIdx !== steps.length - 1"
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-base-30"
-                            :class="
-                                (step.status !== 'complete') &
-                                (step.status !== 'current')
-                                    ? 'opacity-40'
-                                    : ''
-                            "
+                           
                             aria-hidden="true"
                         />
                         <div class="flex items-center justify-between">
                             <router-link
                                 :to="{ name: `${step.href}` }"
-                                :class="
-                                    (step.status !== 'complete') &
-                                    (step.status !== 'current')
-                                        ? 'opacity-40'
-                                        : ''
-                                "
+                                
                                 class="group relative flex items-baseline bg-white"
                             >
                                 <span
@@ -290,10 +272,10 @@ const checkPayment = async () => {
                                     aria-hidden="true"
                                 >
                                     <span
-                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-300 bg-white group-hover:border-gray-400"
+                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-base-100 bg-white "
                                     >
                                         <span
-                                            class="text-sm font-semibold text-base-40"
+                                            class="text-sm font-semibold text-base-100"
                                             >{{ stepIdx + 1 }}</span
                                         >
                                     </span>

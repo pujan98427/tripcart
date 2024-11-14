@@ -134,7 +134,7 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
-                   <h2 v-if="!setupComplete" class="text-center text-3xl mb-6" >Congrats on Your New Site!</h2>
+                   
                     <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
                         v-if="
@@ -172,6 +172,7 @@ async function handleDateFilter(date, type) {
 
                         </div>
                     </div>
+                    <h2 v-if="!setupComplete" class=" text-3xl mb-6" >Welcome Pujan, Congrats on Your New Site!</h2>
                     <SetupWidget v-if="!setupComplete"/>
                     <div class="grid gap-5 grid-cols-3">
                         <div
