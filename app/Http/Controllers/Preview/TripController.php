@@ -17,6 +17,7 @@ use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 class TripController extends Controller
 {
@@ -149,6 +150,11 @@ class TripController extends Controller
                 $formId = $infquiryFormData['formId'];
                 $soldOutFormInfo = $soldOutFormData['formInfo'];
                 $soldOutFormId = $soldOutFormData['formId'];
+
+                // Getting the site key of recaptcha
+                $feature = $agency->feature;
+                $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+
                     $review_label = null;
                 $tripadvisor_reviews = null;
                 $google_reviews = null;
@@ -245,6 +251,7 @@ class TripController extends Controller
                         "review_label"           => $review_label,
                         "soldOutFormInfo"        => $soldOutFormInfo,
                         "soldOutFormId"          => $soldOutFormId,
+                        "siteKey"                => $siteKey,
                     ]);
                 }
             }
