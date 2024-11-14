@@ -149,8 +149,7 @@ const checkPayment = async () => {
         
     } finally {
         setupWidgetStatus();
-        console.log(setupWidget.value);
-        console.log(steps.value);
+        
     }
 };
 
