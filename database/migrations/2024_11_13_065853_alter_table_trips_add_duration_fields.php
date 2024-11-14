@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('trips', function (Blueprint $table) {
-            $table->integer('hours')->nullable();
-            $table->integer('minutes')->nullable();
+            $table->integer('hours')->after('duration_value_day')->nullable();
+            $table->integer('minutes')->after('hours')->nullable();
         });
     }
 

@@ -213,6 +213,8 @@ class TripController extends Controller
                         'faq_schemas'            => $faq_schemas,
                         'itineraries'            => $trip['itineraries'],
                         'tripType'              => $trip['type'],
+                        'hours'              => $trip['hours'],
+                        'minutes'              => $trip['minutes'],
                         'breadcrumbs'            => $breadcrumbs,
                         'breadcrumb_settings'    => $breadcrumb_settings,
                         'tripTitle'              => $trip['title'],

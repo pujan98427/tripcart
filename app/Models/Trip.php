@@ -31,6 +31,8 @@ class Trip extends Model
         'slug',
         'duration_type',
         'duration_value_day',
+        'hours',
+        'minutes',
         'starting_date_time',
         'age_range',
         'excerpt',

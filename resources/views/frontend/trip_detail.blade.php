@@ -83,6 +83,8 @@
                         <livewire:trip-info
                             :tripInfos="$tripInfos"
                             :tripType="$tripType"
+                            :hours="$hours"
+                            :minutes="$minutes"
                         />
 
                         <div class="lg:hidden mt-6">

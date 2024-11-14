@@ -173,6 +173,8 @@ interface ValidationErrorsInterface {
     slug?: Array<string>;
     duration_type?: Array<string>;
     duration_value_day?: Array<string>;
+    hours?: Array<string>;
+    minutes?: Array<string>;
     starting_date_time?: Array<string>;
     age_range?: Array<string>;
     description?: Array<string>;
@@ -282,6 +284,8 @@ const resetValidationErrors = () => {
         slug: [],
         duration_type: [],
         duration_value_day: [],
+        hours: [],
+        minutes: [],
         starting_date_time: [],
         age_range: [],
         description: [],
@@ -306,6 +310,8 @@ const updateTrip = async (payload: any): void => {
     form.append("slug", generalTrip.value.slug);
     form.append("duration_type", generalTrip.value.duration_type);
     form.append("duration_value_day", generalTrip.value.duration_value_day);
+    form.append("hours", generalTrip.value.hours);
+    form.append("minutes", generalTrip.value.minutes);
     form.append("description", JSON.stringify(generalTrip.value.description));
     form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
@@ -770,7 +776,7 @@ const selectedEditorTools = getAllTools();
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="generalTrip.type!='single day'">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
@@ -780,7 +786,38 @@ const selectedEditorTools = getAllTools();
                                 >Duration</label
                             >
                         </div>
-                        <div class="">
+                        <div class="" v-if="generalTrip.type=='single day'">
+                            <div class="flex items-center gap-1.5">
+                                <div class="">
+                                    <label for="">Hours</label>
+                                    <Input
+                                        v-model="generalTrip.hours"
+                                        class="max-w-[100px]"
+                                        type="number"
+                                        v-numericOnly
+                                    />
+                                </div>
+
+                                <div class="">
+                                    <label for="">Minutes</label>
+                                    <Input
+                                        v-model="generalTrip.minutes"
+                                        class="max-w-[100px]"
+                                        type="number"
+                                        v-numericOnly
+                                    />
+                                </div>
+                            </div>
+                            <ValidationError
+                                :errors="validationErrors.hours"
+                                class="w-full"
+                            />
+                            <ValidationError
+                                :errors="validationErrors.minutes"
+                                class="w-full"
+                            />
+                        </div>
+                        <div class="" v-else>
                             <div class="flex items-center gap-1.5">
                                 <div class="">
                                     <Input
