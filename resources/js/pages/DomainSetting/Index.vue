@@ -288,7 +288,7 @@ async function SaveCustomDomain() {
                                     leave-to-class="transform opacity-0 scale-95"
                                 >
                                     <div
-                                        class="flex items-center gap-2"
+                                        class="flex items-center gap-2 transition-all"
                                         v-if="toggleCustomDomainAction"
                                     >
                                         <button

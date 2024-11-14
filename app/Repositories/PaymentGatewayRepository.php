@@ -31,15 +31,15 @@ class PaymentGatewayRepository
     }
 
 
-    public function getUserCredentialsByUserIdAndType(int $userId, PaymentGatewayType $type): PaymentGateway
+    public function getUserCredentialsByUserIdAndType(int $agencyId, PaymentGatewayType $type): PaymentGateway
     {
         /** @var PaymentGateway $paymentGateway */
         $paymentGateway = PaymentGateway::query()
             ->whereHas('credentialFields')
             ->whereHas(
                 'userCredentials',
-                function ($q) use ($userId) {
-                    $q->where('user_id', '=', $userId);
+                function ($q) use ($agencyId) {
+                    $q->where('agency_id', '=', $agencyId);
                 }
             )
             ->where('type', '=', $type->value)
@@ -64,13 +64,13 @@ class PaymentGatewayRepository
         ->orderBy('sort_order')
         ->get();
     }
-    public function paymentGatewaysWithDefaultTop(int $userId,$payment_gateway_id): Collection
+    public function paymentGatewaysWithDefaultTop(int $agencyId,$payment_gateway_id): Collection
     {
         return PaymentGateway::query()
             ->with('label')
-            ->where(function ($query) use ($userId) {
-                $query->whereHas('userCredentials', function ($q) use ($userId) {
-                        $q->where('user_id', '=', $userId);
+            ->where(function ($query) use ($agencyId) {
+                $query->whereHas('userCredentials', function ($q) use ($agencyId) {
+                        $q->where('agency_id', '=', $agencyId);
                     })
                     ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER);
             })
