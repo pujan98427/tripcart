@@ -238,8 +238,11 @@
                         <div class="flex items-center justify-between mt-6">
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
-                                <strong
-                                    class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+                                @if($booking->bookingDate)
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}</strong>
+                                @else
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+                                @endif
                             </div>
                             <div class="">
                                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -252,6 +255,7 @@
                                     {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
                                 </strong>
                             </div>
+                            @if($booking->bookingDate && $booking->bookingDate->time)
                             <div class="">
                                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
                                     <x-svgs.ArrowCircleRightSvg />
@@ -259,10 +263,9 @@
                             </div>
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Time:</span>
-                                <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
-                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
-                                </strong>
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}</strong>
                             </div>
+                            @endif
                         </div>
                     @else
                         <div class="flex items-center justify-between mt-6">
