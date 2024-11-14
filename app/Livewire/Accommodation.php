@@ -29,10 +29,12 @@ class Accommodation extends Component
 
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
-            $tripRoom['quantity'] = 0;
+            $tripRoom['quantity']         = 0;
+            $tripRoom['travellers_count'] = 0;
             if (count($oldTripRooms)) {
-                $oldTripRoom          = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
-                $tripRoom["quantity"] = $oldTripRoom["quantity"] ?? 0;
+                $oldTripRoom                  = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
+                $tripRoom["quantity"]         = $oldTripRoom["quantity"] ?? 0;
+                $tripRoom["travellers_count"] = $oldTripRoom["travellers_count"] ?? 0;
             }
             $tripRoom['enabled'] = true;
             return $tripRoom;
@@ -64,6 +66,7 @@ class Accommodation extends Component
         // Make all trip rooms quantity = 0
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity']                 = 0;
+            $tripRoom['travellers_count']         = 0;
             $tripRoom['enabled']                  = true;
             $tripRoom['validation_error_message'] = '';
             return $tripRoom;
@@ -133,10 +136,9 @@ class Accommodation extends Component
         $this->tripRooms[$index]['travellers_count'] = $travellerCount;
 
 
-        $totalSelectedRoomCapacity   = $this->getTotalSelectedRoomCapacity();
-        $currentSelectedRoomCapacity = ($this->tripRooms[$index]['no_of_guests'] * $roomCount) - ($this->tripRooms[$index]['no_of_guests'] * $previousQuantity);
-        $alreadySelectedRoomCapacity = max(($totalSelectedRoomCapacity - $currentSelectedRoomCapacity), 0);
-        $this->nomadTraveller              = $this->travellerCount - $totalSelectedRoomCapacity;
+        $totalSelectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
+        $this->nomadTraveller      = $this->travellerCount - $totalSelectedRoomCapacity;
+
 //        make all validation_error_message empty
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['validation_error_message'] = '';

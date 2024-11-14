@@ -79,7 +79,7 @@
                 <span class="flex-1 font-semibold">
                     {{ $tripDates["end"] }}
                 </span>
-            </div>            
+            </div>
         @endif
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">
@@ -207,7 +207,7 @@
                             <div class="[rgb(var(--base-color-80))] text-tc_xs">
                                 {{ $tripRoom["room_type"] }}
                                 <span class="[rgb(var(--base-color-80))] pt-1">
-                                    {{ $tripRoom["quantity"] }} x
+                                    {{ $tripRoom["quantity"] }} ({{ $tripRoom["travellers_count"] }} traveller) x
                                     {{ $currency }}{{ $tripRoom["price"] }}
                                 </span>
 

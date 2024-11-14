@@ -4,7 +4,7 @@
     <span class="text-red-500 mb-2">{{ $message }}</span>
     @enderror
     <p class="mt-2">
-        Please choose a room for <span class="text-primary-100 font-bold">{{$travellerCount}} travellers</span>.
+        Please choose a room for <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers</span>.
     </p>
     <div
         class="border-b border-[rgb(var(--base-color-30))] my-4 md:my-6"
@@ -29,24 +29,14 @@
                 <div
                     class="flex item-center justify-between gap-4 sm:flex-[0_1_128px]"
                 >
-{{--                    <input--}}
-{{--                        id="accommodation_{{$index}}"--}}
-{{--                        wire:model="tripRooms.{{ $index }}.quantity"--}}
-{{--                        data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"--}}
-{{--                        wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"--}}
-{{--                        {{!($tripRoom['enabled']) ? 'disabled' : ''}}--}}
-{{--                        type="number"--}}
-{{--                        class="max-w-32 sm:max-w-none rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4"--}}
-{{--                        min="0"--}}
-{{--                        max="{{$travellerCount}}"--}}
-{{--                    />--}}
-                    <select aria-label="trip sorting"
+                    <select aria-label="traveller quantity"
                             id="accommodation_{{$index}}"
                             wire:model="tripRooms.{{ $index }}.travellers_count"
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
+                            {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
                             class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
                         @foreach($travellerQuantities as $quantity => $travellerQuantityLabel)
-                            @if($quantity > $nomadTraveller)
+                            @if($quantity > $nomadTraveller && ( $quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
                                 <option value="{{ $quantity }}" disabled>
                             @else
                                 <option value="{{ $quantity }}">

@@ -154,12 +154,14 @@ class TripSummary extends Component
     {
         $this->tripRoomsSummary   = [];
         $this->tripRoomPriceTotal = 0;
+//        dd($trip_rooms);
         foreach ($trip_rooms as $trip_room) {
             if ($trip_room['quantity'] > 0) {
                 $room["room_type"]                = $trip_room['global_room_setting']['room_type'];
                 $room["global_room_setting_slug"] = $trip_room['global_room_setting']['slug'];
                 $room["price"]                    = $trip_room['price'];
                 $room["quantity"]                 = $trip_room['quantity'];
+                $room["travellers_count"]         = $trip_room['travellers_count'];
                 $this->tripRoomsSummary[]         = $room;
                 $this->tripRoomPriceTotal         += intval($trip_room['price']) * $trip_room['quantity'];
             }
