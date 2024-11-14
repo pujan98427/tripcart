@@ -11,6 +11,7 @@ use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripSoldOutForm;
 use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
@@ -139,17 +140,15 @@ class TripController extends Controller
                         ->orderBy('created_at', 'desc')
                         ->get();
                     $trip = (new TripResource($trip))->resolve();
-                    $inquiryFormInfo = [];
-                    $formId = null;
-                    if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
-                        $customForm = $this->formService->showClient($inquiryForm);
-                        // Sending the custom form id to the frontend
-                        $customFormData = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
-                        $formId = $customFormData ? $customFormData->id : null;
-                        if ($customForm) {
-                            $inquiryFormInfo = $customForm;
-                        }
-                    }
+
+                $infquiryFormData = $this->getFormIdAndData(TripInquiryForm::filterByAgency()->first());
+                $soldOutFormData = $this->getFormIdAndData(TripSoldOutForm::filterByAgency()->first());
+
+                // Get the form info and form id for inquiry and sold out form
+                $inquiryFormInfo = $infquiryFormData['formInfo'];
+                $formId = $infquiryFormData['formId'];
+                $soldOutFormInfo = $soldOutFormData['formInfo'];
+                $soldOutFormId = $soldOutFormData['formId'];
                     $review_label = null;
                 $tripadvisor_reviews = null;
                 $google_reviews = null;
@@ -244,6 +243,8 @@ class TripController extends Controller
                         "google_reviews"         => $google_reviews,
                         "trustpilot_reviews"     => $trustpilot_reviews,
                         "review_label"           => $review_label,
+                        "soldOutFormInfo"        => $soldOutFormInfo,
+                        "soldOutFormId"          => $soldOutFormId,
                     ]);
                 }
             }
@@ -296,5 +297,24 @@ class TripController extends Controller
                 return '#';
                 break;
         }
+    }
+
+    public function getFormIdAndData($form)
+    {
+        $formInfo = [];
+        $formId = null;
+        if ($form) {
+            $customForm = $this->formService->showClient($form);
+            // Sending the custom form id to the frontend
+            $customFormData = CustomForm::with('fields')->find($form->custom_form_id);
+            $formId = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? $customFormData->fields->first()->id : null;
+            if ($customForm) {
+                $formInfo = $customForm;
+            }
+        }
+        return [
+            'formInfo' => $formInfo,
+            'formId' => $formId
+        ];
     }
 }
