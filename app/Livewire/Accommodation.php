@@ -30,9 +30,10 @@ class Accommodation extends Component
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
             $tripRoom['quantity']         = 0;
+            $tripRoom['price']            = $tripRoom['price'] ?? 0;
             $tripRoom['travellers_count'] = 0;
             if (count($oldTripRooms)) {
-                $oldTripRoom                  = $oldTripRooms->where('global', $tripRoom->globalRoomSetting->slug)->first();
+                $oldTripRoom                  = $oldTripRooms->where('global',$tripRoom->globalRoomSetting->slug)->first();
                 $tripRoom["quantity"]         = $oldTripRoom["quantity"] ?? 0;
                 $tripRoom["travellers_count"] = $oldTripRoom["travellers_count"] ?? 0;
             }
@@ -100,16 +101,7 @@ class Accommodation extends Component
             $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid number.';
             return;
         }
-//        if (intval($value) != floatval($value)) {
-//            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a valid room quantity.';
-//            $this->tripRooms[$index]['quantity']                 = 0;
-//            return;
-//        }
-//        if ($value < 0) {
-//            $this->tripRooms[$index]['validation_error_message'] = 'Please enter a positive number.';
-//            $this->tripRooms[$index]['quantity']                 = 0;
-//            return;
-//        }
+
         $this->validateQuantities($index, $travellerCount);
     }
 
@@ -125,18 +117,24 @@ class Accommodation extends Component
         // Store the previous value of quantity
         $previousQuantity                    = $this->tripRoomQuantities[$index] ?? 0;
         $roomCapacity = $this->tripRooms[$index]['no_of_guests'];
-        try {
-            $roomCount = ($travellerCount % $roomCapacity) == 0 ? $travellerCount / $roomCapacity : throw new \Exception('Invalid traveller count');
-        }catch (\Exception $e){
-            $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
-            $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
-            return;
+        if ($this->tripRooms[$index]["price"] == 0) {
+            $roomCount                           = ceil($travellerCount / $roomCapacity);
+            $this->tripRooms[$index]['quantity'] = $roomCount;
+            $totalSelectedRoomCapacity           = $travellerCount;
+        }else{
+            try {
+                $roomCount                           = ($travellerCount % $roomCapacity) == 0 ? $travellerCount / $roomCapacity : throw new \Exception('Invalid traveller count');
+                $this->tripRooms[$index]['quantity'] = $roomCount;
+                $totalSelectedRoomCapacity           = $this->getTotalSelectedRoomCapacity();
+            }catch (\Exception $e){
+                $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
+                $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
+                return;
+            }
         }
-        $this->tripRooms[$index]['quantity']         = $roomCount;
+
         $this->tripRooms[$index]['travellers_count'] = $travellerCount;
 
-
-        $totalSelectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
         $this->nomadTraveller      = $this->travellerCount - $totalSelectedRoomCapacity;
 
 //        make all validation_error_message empty
@@ -159,7 +157,12 @@ class Accommodation extends Component
     {
         $totalQuantity = 0;
         foreach ($this->tripRooms as $tripRoom) {
+            logger($tripRoom);
+            if ($tripRoom['price'] == 0) {
+                $totalQuantity += $tripRoom['travellers_count'];
+            }else{
                 $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
+            }
         }
         return $totalQuantity;
     }
