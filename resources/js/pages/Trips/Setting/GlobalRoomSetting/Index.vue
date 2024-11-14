@@ -11,6 +11,7 @@ import {
     getGlobalRoomSettings,
     updateGlobalRoomSettingStatus,
 } from "@/services/trip";
+import Subdued from "@/components/Subdued.vue";
 
 const globalRoomSettings = ref([]);
 const toast = createToaster();
@@ -45,8 +46,11 @@ const fetchGlobalRoomSettings = async () => {
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-3xl text-base-90">Global Room Settings</h2>
+                <div class="">
+                    <h2 class="text-3xl text-base-90">Accommodation</h2>
+                    <Subdued>
+                        Effortlessly manage room types & bookings
+                                </subdued>
                 </div>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
@@ -60,6 +64,7 @@ const fetchGlobalRoomSettings = async () => {
                         title="No Global Room Settings"
                     >
                     </EmptyCase>
+
                     <div
                         v-if="globalRoomSettings.length > 0"
                         class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"

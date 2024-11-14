@@ -113,7 +113,7 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
-                label: "Global Room Settings",
+                label: "Accommodation",
                 icon: false,
                 to: { name: "trip-global-room-setting" },
                 title: "Global Room Settings",
