@@ -5,45 +5,45 @@ import { getDomainData } from "@/services/domain";
 import { isGlobalSettingSaved } from "@/services/global_setting/index.ts";
 import { isGatewayConfigured } from "@/services/payment";
 import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
+import CheckedSvg from "@/svgs/CheckedSvg.vue";
+import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 
 onMounted(async () => {
     await Promise.all([checkTripList(), checkLandingPage(), checkDomain(),checkPayment()]);
 });
 const steps = ref([
     {
-        name: "Add Your Tour Packages",
+        name: "Create a Tour",
         description:
-            "Upload and configure tour packages with descriptions, pricing, and images.",
-        href: "#",
+            "Build your first tour package with itinerary, dates, pricing, and other details.",
+        href: "trips-create",
         status: "upcoming",
+        label: "Customize",
     },
     {
-        name: "Connect Your Payment Gateway",
+        name: "Customize Your Website",
         description:
-            "Set up secure payment methods to start accepting bookings.",
-        href: "#",
+            "Tailor your site to match your brand and attract more customers.",
+            href: "editor",
         status: "upcoming",
+        label: "Customize",
     },
     {
-        name: "Set Up Email Notifications",
+        name: "Set Up Payment",
         description:
-            "Automate booking confirmations and follow-up emails for smooth communication.",
-        href: "#",
+            "Enable secure payments to start accepting bookings online.",
+            href: "payment-gateways",
         status: "upcoming",
+        label: "Connect",
     },
+   
     {
-        name: "Setup Your Landing Page",
+        name: "Set Up Your Custom Domain",
         description:
-            "Create a captivating landing page to highlight your top tours and offers.",
-        href: "#",
+            "Use your own domain to give your site a professional look. ",
+        href: "custom-domain",
         status: "upcoming",
-    },
-    {
-        name: "Connect Your Domain",
-        description:
-            "Link a custom domain to personalize and enhance your website's branding.",
-        href: "#",
-        status: "upcoming",
+        label: "Connect",
     },
 ]);
 const setupWidgetStatus = () => {
@@ -142,9 +142,7 @@ const checkPayment = async () => {
                     :class="[
                         stepIdx !== steps.length - 1 ? 'pb-10' : '',
                         'relative',
-                        step.status !== 'complete' && step.status !== 'current'
-                            ? 'opacity-40'
-                            : '',
+                        
                     ]"
                 >
                     <template v-if="step.status === 'complete'">
@@ -153,98 +151,134 @@ const checkPayment = async () => {
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-primary-100"
                             aria-hidden="true"
                         />
-                        <a
-                            :href="step.href"
-                            class="group relative flex items-start"
-                        >
-                            <span class="flex h-9 items-center">
-                                <span
-                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100"
-                                >
-                                    <FencyCheckedSvg
-                                        class="text-white"
-                                        aria-hidden="true"
-                                    />
+                        <div class="flex items-center justify-between">
+                            <a
+                                href="javascript:void(0)"
+                                class="group relative flex items-baseline cursor-default"
+                            >
+                                <span class="flex h-9 items-center">
+                                    <span
+                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100"
+                                    >
+                                        <FencyCheckedSvg
+                                            class="text-white"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
                                 </span>
+                                <span class="ml-3 flex min-w-0 flex-col">
+                                    <span class="text-sm font-medium">{{
+                                        step.name
+                                    }}</span>
+                                    <span class="text-sm text-base-70">{{
+                                        step.description
+                                    }}</span>
+                                </span>
+                            </a>
+                            <span
+                                class="text-base-40 inline-flex items-center gap-2 font-medium"
+                                >Completed
+                                <CheckedSvg class="w-4 h-4" />
                             </span>
-                            <span class="ml-3 flex min-w-0 flex-col">
-                                <span class="text-sm font-medium">{{
-                                    step.name
-                                }}</span>
-                                <span class="text-sm text-base-70">{{
-                                    step.description
-                                }}</span>
-                            </span>
-                        </a>
+                        </div>
                     </template>
                     <template v-else-if="step.status === 'current'">
                         <div
                             v-if="stepIdx !== steps.length - 1"
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-base-30"
+                            :class="
+                                step.status !== 'complete' ? 'opacity-40' : ''
+                            "
                             aria-hidden="true"
                         />
-                        <a
-                            :href="step.href"
-                            class="group relative flex items-start"
-                            aria-current="step"
-                        >
-                            <span
-                                class="flex h-9 items-center"
-                                aria-hidden="true"
+                        <div class="flex items-center justify-between">
+                             <router-link
+                                :to="{ name: `${step.href}` }"
+                                class="group relative flex items-baseline"
+                                :class="
+                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
+                            "
+                                aria-current="step"
                             >
                                 <span
-                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-primary-100 bg-white"
+                                    class="flex h-9 items-center"
+                                    aria-hidden="true"
                                 >
                                     <span
-                                        class="text-sm font-semibold text-primary-100"
+                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-primary-100 bg-white"
                                     >
-                                        {{ stepIdx + 1 }}</span
-                                    >
+                                        <span
+                                            class="text-sm font-semibold text-primary-100"
+                                        >
+                                            {{ stepIdx + 1 }}</span
+                                        >
+                                    </span>
                                 </span>
-                            </span>
-                            <span class="ml-3 flex min-w-0 flex-col">
-                                <span class="text-sm font-medium">{{
-                                    step.name
-                                }}</span>
-                                <span class="text-sm text-base-70">{{
-                                    step.description
-                                }}</span>
-                            </span>
-                        </a>
+                                <span class="ml-3 flex min-w-0 flex-col">
+                                    <span class="text-sm font-medium">{{
+                                        step.name
+                                    }}</span>
+                                    <span class="text-sm text-base-70">{{
+                                        step.description
+                                    }}</span>
+                                </span>
+                            </router-link>
+                            <router-link
+                               :to="{ name: `${step.href}` }"
+                                class="text-base-100 inline-flex hover:text-primary-100 items-center gap-2 font-medium"
+                                >{{ step.label }}
+                                <ChevronRightSvg class="w-4 h-4" />
+                            </router-link>
+                        </div>
                     </template>
                     <template v-else>
                         <div
                             v-if="stepIdx !== steps.length - 1"
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-base-30"
+                            :class="
+                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
+                            "
                             aria-hidden="true"
                         />
-                        <a
-                            :href="step.href"
-                            class="group relative flex items-start bg-white"
-                        >
-                            <span
-                                class="flex h-9 items-center bg-white"
-                                aria-hidden="true"
+                        <div class="flex items-center justify-between">
+                             <router-link
+                                :to="{ name: `${step.href}` }"
+                                :class="
+                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
+                            "
+                                class="group relative flex items-baseline bg-white"
                             >
                                 <span
-                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-300 bg-white group-hover:border-gray-400"
+                                    class="flex h-9 items-center bg-white"
+                                    aria-hidden="true"
                                 >
                                     <span
-                                        class="text-sm font-semibold text-base-40"
-                                        >{{ stepIdx + 1 }}</span
+                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-300 bg-white group-hover:border-gray-400"
                                     >
+                                        <span
+                                            class="text-sm font-semibold text-base-40"
+                                            >{{ stepIdx + 1 }}</span
+                                        >
+                                    </span>
                                 </span>
-                            </span>
-                            <span class="ml-3 flex min-w-0 flex-col">
-                                <span
-                                    class="text-sm font-medium text-base-100"
-                                    >{{ step.name }}</span
-                                >
-                                <span class="text-sm text-base-70">{{
-                                    step.description
-                                }}</span>
-                            </span>
-                        </a>
+                                <span class="ml-3 flex min-w-0 flex-col">
+                                    <span
+                                        class="text-sm font-medium text-base-100"
+                                        >{{ step.name }}</span
+                                    >
+                                    <span class="text-sm text-base-70">{{
+                                        step.description
+                                    }}</span>
+                                </span>
+                            </router-link>
+
+                            <router-link
+                                :to="{ name: `${step.href}` }"
+                                class="text-base-100 inline-flex hover:text-primary-100 items-center gap-2 font-medium"
+                                >{{ step.label }}
+                                <ChevronRightSvg class="w-4 h-4" />
+                            </router-link>
+                        </div>
                     </template>
                 </li>
             </ol>
