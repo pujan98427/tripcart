@@ -70,6 +70,7 @@ const setupWidgetStatus = () => {
         } else if (!currentSet) {
             steps.value[index].status = "current";
             currentSet = true;
+           
         }
     });
 
@@ -85,14 +86,11 @@ const setupWidgetStatus = () => {
         });
     } else if (!currentSet) {
         // If no step is set to "current," set the last step as "current"
+        emitEvent("setup-complete");
         steps.value[steps.value.length - 1].status = "current";
     }
        
 };
-
-
-
-
 const setupWidget = ref({
     tripList: false,
     paymentGateway: false,
