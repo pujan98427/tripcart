@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
 import { getTrips } from "@/services/trip";
 import { getDomainData } from "@/services/domain";
 import { isGlobalSettingSaved } from "@/services/global_setting/index.ts";
@@ -7,9 +7,17 @@ import { isGatewayConfigured } from "@/services/payment";
 import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
+import { useEventBus } from "@/eventBus";
+
+const { emitEvent } = useEventBus();
 
 onMounted(async () => {
-    await Promise.all([checkTripList(), checkLandingPage(), checkDomain(),checkPayment()]);
+    await Promise.all([
+        checkTripList(),
+        checkLandingPage(),
+        checkDomain(),
+        checkPayment(),
+    ]);
 });
 const steps = ref([
     {
@@ -24,7 +32,7 @@ const steps = ref([
         name: "Customize Your Website",
         description:
             "Tailor your site to match your brand and attract more customers.",
-            href: "editor",
+        href: "editor",
         status: "upcoming",
         label: "Customize",
     },
@@ -32,11 +40,11 @@ const steps = ref([
         name: "Set Up Payment",
         description:
             "Enable secure payments to start accepting bookings online.",
-            href: "payment-gateways",
+        href: "payment-gateways",
         status: "upcoming",
         label: "Connect",
     },
-   
+
     {
         name: "Set Up Your Custom Domain",
         description:
@@ -47,6 +55,7 @@ const steps = ref([
     },
 ]);
 const setupWidgetStatus = () => {
+    // Initialize all steps to "upcoming"
     steps.value.forEach((step) => {
         step.status = "upcoming";
     });
@@ -64,15 +73,29 @@ const setupWidgetStatus = () => {
         }
     });
 
-    if (!currentSet) {
+    // Check if all steps are complete
+    const allComplete = steps.value.every(step => step.status === "complete");
+
+    if (allComplete) {
+        // If all steps are complete, ensure all statuses reflect "complete"
+        
+        steps.value.forEach(step => {
+            step.status = "complete";
+            emitEvent("setup-complete");
+        });
+    } else if (!currentSet) {
+        // If no step is set to "current," set the last step as "current"
         steps.value[steps.value.length - 1].status = "current";
     }
+       
 };
+
+
+
 
 const setupWidget = ref({
     tripList: false,
     paymentGateway: false,
-    emailNotification: false,
     landingPage: false,
     domain: false,
 });
@@ -120,20 +143,29 @@ const checkPayment = async () => {
     try {
         const response = await isGatewayConfigured();
         setupWidget.value.paymentGateway =
-            response.data?.data?.credentails_count>0?true:false;
+            response.data?.data?.credentials_count > 0 ? true : false;
     } catch (error) {
         setupWidget.value.paymentGateway = false;
+        
     } finally {
         setupWidgetStatus();
+        console.log(setupWidget.value);
+        console.log(steps.value);
     }
 };
+
+
+
 </script>
 
 <template>
     <div class="border border-base-30 rounded-xl pb-6 mb-8">
-        <h2 class="px-6 py-4 text-xl border-b border-base-30 mb-6">
-            Getting Started
-        </h2>
+        <div class="px-6 py-4 border-b border-base-30 mb-6">
+            <h2 class="text-xl">Setup Guide</h2>
+            <p class="text-base-70">
+                Follow these quick steps to launch your site.
+            </p>
+        </div>
         <nav aria-label="Progress" class="px-6">
             <ol role="list" class="overflow-hidden">
                 <li
@@ -142,7 +174,6 @@ const checkPayment = async () => {
                     :class="[
                         stepIdx !== steps.length - 1 ? 'pb-10' : '',
                         'relative',
-                        
                     ]"
                 >
                     <template v-if="step.status === 'complete'">
@@ -192,12 +223,15 @@ const checkPayment = async () => {
                             aria-hidden="true"
                         />
                         <div class="flex items-center justify-between">
-                             <router-link
+                            <router-link
                                 :to="{ name: `${step.href}` }"
                                 class="group relative flex items-baseline"
                                 :class="
-                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
-                            "
+                                    (step.status !== 'complete') &
+                                    (step.status !== 'current')
+                                        ? 'opacity-40'
+                                        : ''
+                                "
                                 aria-current="step"
                             >
                                 <span
@@ -224,7 +258,7 @@ const checkPayment = async () => {
                                 </span>
                             </router-link>
                             <router-link
-                               :to="{ name: `${step.href}` }"
+                                :to="{ name: `${step.href}` }"
                                 class="text-base-100 inline-flex hover:text-primary-100 items-center gap-2 font-medium"
                                 >{{ step.label }}
                                 <ChevronRightSvg class="w-4 h-4" />
@@ -236,16 +270,22 @@ const checkPayment = async () => {
                             v-if="stepIdx !== steps.length - 1"
                             class="absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5 bg-base-30"
                             :class="
-                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
+                                (step.status !== 'complete') &
+                                (step.status !== 'current')
+                                    ? 'opacity-40'
+                                    : ''
                             "
                             aria-hidden="true"
                         />
                         <div class="flex items-center justify-between">
-                             <router-link
+                            <router-link
                                 :to="{ name: `${step.href}` }"
                                 :class="
-                                step.status !== 'complete' & step.status !=='current' ? 'opacity-40' : ''
-                            "
+                                    (step.status !== 'complete') &
+                                    (step.status !== 'current')
+                                        ? 'opacity-40'
+                                        : ''
+                                "
                                 class="group relative flex items-baseline bg-white"
                             >
                                 <span

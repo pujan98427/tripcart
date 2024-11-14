@@ -48,7 +48,7 @@ class UserPaymentGatewayCredentialController extends Controller
 
     public function checkIfUserHasCredentials(): JsonResponse
     {
-        $credentails_count = UserPaymentGatewayCredential::where('agency_id', userAgency('id'))->count();
-        return ApiResponse::success(['credentails_count'=>$credentails_count]);
+        $credentials_count = UserPaymentGatewayCredential::where('agency_id', userAgency('id'))->count();
+        return ApiResponse::success(['credentials_count'=>$credentials_count]);
     }
 }

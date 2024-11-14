@@ -8,15 +8,16 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import { fetchRecords, getBookingsAndRevenues } from "@/services/dashboard";
-
+import { useEventBus } from "@/eventBus";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
-
 import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
+import { login } from "@/services/auth";
 
+const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
 const authStore = useAuthStore();
 const chartBookings = ref([]);
@@ -32,6 +33,7 @@ const bookingSelectedFilter = ref("");
 const revenueSelectedFilter = ref("");
 const bookingDate = ref([]);
 const revenueDate = ref([]);
+const setupComplete = ref(false);
 
 const chart = [
     { label: "Bookings Chart", current: "booking" },
@@ -70,9 +72,10 @@ const fetchData = async () => {
 onMounted(() => {
     redirectIfAuthenticated();
     fetchData();
-
+    onEvent("setup-complete", () => {
+        setupComplete.value = true;
+    });
 });
-
 const chartCurrent = ref(chart[0].current);
 const chartIntervalCurrent = ref(chartInterval[0].current);
 
@@ -131,8 +134,8 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
-                   <SetupWidget />
-                    <!-- <div
+                   <h2 v-if="setupComplete" class="text-center text-3xl mb-6" >Congrats on Your New Site!</h2>
+                    <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
                         v-if="
                             authStore.user?.trial_remaining_days &&
@@ -168,7 +171,8 @@ async function handleDateFilter(date, type) {
                             </p>
 
                         </div>
-                    </div> -->
+                    </div>
+                    <SetupWidget v-if="setupComplete"/>
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"
