@@ -31,15 +31,15 @@ class PaymentGatewayRepository
     }
 
 
-    public function getUserCredentialsByUserIdAndType(int $userId, PaymentGatewayType $type): PaymentGateway
+    public function getUserCredentialsByUserIdAndType(int $agencyId, PaymentGatewayType $type): PaymentGateway
     {
         /** @var PaymentGateway $paymentGateway */
         $paymentGateway = PaymentGateway::query()
             ->whereHas('credentialFields')
             ->whereHas(
                 'userCredentials',
-                function ($q) use ($userId) {
-                    $q->where('user_id', '=', $userId);
+                function ($q) use ($agencyId) {
+                    $q->where('agencyId', '=', $agencyId);
                 }
             )
             ->where('type', '=', $type->value)
