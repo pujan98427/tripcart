@@ -239,7 +239,7 @@ class TripFrontController extends Controller
                         $review_count += $tripadvisor_reviews['review_count'];
                         $best_rating = $tripadvisor_reviews['best_rating'];
                         $worst_rating = $tripadvisor_reviews['worst_rating'];
-                        $rating_value = $tripadvisor_reviews['average_rating'];
+                        $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
                     }
                     if ($review && $review->show_google_review) {
                         //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -294,7 +294,7 @@ class TripFrontController extends Controller
                         $review_count += $google_reviews['review_count'];
                         $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
                         $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
-                        $rating_value = $rating_value && $rating_value > 0 ? ($rating_value + $google_reviews['average_rating'])/2:$google_reviews['average_rating'];
+                        $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
                     }
                     if ($review && $review->show_trustpilot_review) {
                         //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -353,7 +353,7 @@ class TripFrontController extends Controller
                         $review_count += $trustpilot_reviews['review_count'];
                         $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
                         $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
-                        $rating_value = $rating_value && $rating_value > 0 ? ($rating_value + $trustpilot_reviews['average_rating'])/2:$trustpilot_reviews['average_rating'];
+                        $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
                     }
                 }
                 return view('frontend.trip_detail', [
@@ -393,7 +393,7 @@ class TripFrontController extends Controller
                     "trustpilot_reviews"     => $trustpilot_reviews,
                     "review_label"           => $review_label,
                     "review_count"           => $review_count,
-                    "rating_value"           => $rating_value,
+                    "rating_value"           => $review_count>0? $rating_value/$review_count: 0,
                     "best_rating"            => $best_rating,
                     "worst_rating"           => $worst_rating,
                     "rating_schemas"         => $rating_schemas
