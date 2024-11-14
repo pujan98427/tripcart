@@ -165,6 +165,11 @@ class TripFrontController extends Controller
                 $inquiryFormInfo = $inquiryFormData['formInfo'];
                 $soldOutFormId = $soldOutFormData['formId'];
                 $soldOutFormInfo = $soldOutFormData['formInfo'];
+
+                // Getting the site key of recaptcha
+                $feature = $agency->feature;
+                $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+
                 $review_label = null;
                 $tripadvisor_reviews = null;
                 $google_reviews = null;
@@ -281,6 +286,7 @@ class TripFrontController extends Controller
                     "review_label"           => $review_label,
                     "soldOutFormInfo"        => $soldOutFormInfo,
                     "soldOutFormId"          => $soldOutFormId,
+                    "siteKey"                => $siteKey,
                 ]);
             } else {
                 abort(404);
@@ -404,7 +410,7 @@ class TripFrontController extends Controller
             $customForm = $this->formService->showClient($formData);
             // Sending the custom form id to the frontend
             $customFormData = CustomForm::with('fields')->find($formData->custom_form_id);
-            $formId = $customFormData ? $customFormData->id : null;
+            $formId = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? $customFormData->fields->first()->id : null;
             if ($customForm) {
                 $formInfo = $customForm;
             }

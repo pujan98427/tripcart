@@ -613,20 +613,41 @@
         function loadRecaptcha() {
             if (!recaptchaLoaded) {
                 let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js';
+                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
             }
         }
 
-        function onSubmit{{ $formId }}(token) {
-            document.getElementById(`CustomForm{{ $formId }}`).submit();
-            // grecaptcha.reset(formId);
+        // Callback function to render reCAPTCHA instances dynamically
+        function onRecaptchaLoadCallback() {
+            if (typeof grecaptcha !== 'undefined') {
+                // Find all elements with the .g-recaptcha class
+                document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                    const sitekey = element.getAttribute('data-sitekey');
+                    const formId = element.getAttribute('data-form-id');
+
+                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                    if (element && sitekey && !element.getAttribute('data-rendered')) {
+                        grecaptcha.render(element, {
+                            'sitekey': sitekey
+                        });
+
+                        // Mark the element as rendered to avoid duplicate renders
+                        element.setAttribute('data-rendered', 'true');
+                    }
+                });
+            } else {
+                console.log("grecaptcha is not defined");
+            }
         }
-        function onSubmit{{ $soldOutFormId }}(token) {
+
+        function onSubmitCustomForm{{ $formId }}(token) {
+            document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
             document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
-            // grecaptcha.reset(formId);
         }
 
         function timeComponent() {
