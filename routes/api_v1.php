@@ -301,6 +301,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('/booking-fee', [BookingFeeController::class, 'store']);
         });
     Route::prefix('user-payment-gateway-credentials')->group(function () {
+        Route::get('is-configured', [UserPaymentGatewayCredentialController::class, 'checkIfUserHasCredentials']);
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);

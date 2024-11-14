@@ -3,10 +3,11 @@ import { onMounted, ref } from "vue";
 import { getTrips } from "@/services/trip";
 import { getDomainData } from "@/services/domain";
 import { isGlobalSettingSaved } from "@/services/global_setting/index.ts";
+import { isGatewayConfigured } from "@/services/payment";
 import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 
 onMounted(async () => {
-    await Promise.all([checkTripList(), checkLandingPage(), checkDomain()]);
+    await Promise.all([checkTripList(), checkLandingPage(), checkDomain(),checkPayment()]);
 });
 const steps = ref([
     {
@@ -109,6 +110,19 @@ const checkLandingPage = async () => {
             response.data?.isGlobalSettingSaved ?? false;
     } catch (error) {
         setupWidget.value.landingPage = false;
+    } finally {
+        setupWidgetStatus();
+    }
+};
+
+// Check payment gateway connection
+const checkPayment = async () => {
+    try {
+        const response = await isGatewayConfigured();
+        setupWidget.value.paymentGateway =
+            response.data?.data?.credentails_count>0?true:false;
+    } catch (error) {
+        setupWidget.value.paymentGateway = false;
     } finally {
         setupWidgetStatus();
     }
