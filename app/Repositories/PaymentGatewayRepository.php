@@ -39,7 +39,7 @@ class PaymentGatewayRepository
             ->whereHas(
                 'userCredentials',
                 function ($q) use ($agencyId) {
-                    $q->where('agencyId', '=', $agencyId);
+                    $q->where('agency_id', '=', $agencyId);
                 }
             )
             ->where('type', '=', $type->value)
