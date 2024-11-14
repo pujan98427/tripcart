@@ -199,7 +199,7 @@ class AgencyController extends Controller
         return ApiResponse::success([
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
-            'custom_domain' => $agency->custom_domain,
+            'custom_domain' => $agency->custom_domain?preg_replace('/^https?:\/\//', '', $agency->custom_domain):null,
             'nameserver_1' => $agency->cloudflare_nameserver_1,
             'nameserver_2' => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
@@ -213,6 +213,9 @@ class AgencyController extends Controller
         try {
             $agency = userAgency();
 
+            if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
+                $request->custom_domain = 'https://' . $request->custom_domain;
+            }
             $this->validate($request, [
                 'subdomain' => [
                     'required',
@@ -220,7 +223,6 @@ class AgencyController extends Controller
                 ],
                 'custom_domain' => [
                     'nullable',
-                    'url',
                     Rule::unique('agencies', 'custom_domain')->ignore($agency->id),
                     'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
                 ],
