@@ -90,7 +90,7 @@ class UserPaymentGatewayCredentialService
     public function paymentGatewaysWithDefaultTop($payment_gateway_id): \Illuminate\Database\Eloquent\Collection
     {
         $agency = $this->agencyRepository->findByDomain();
-        return $this->paymentGatewayRepository->paymentGatewaysWithDefaultTop($agency->user_id,$payment_gateway_id);
+        return $this->paymentGatewayRepository->paymentGatewaysWithDefaultTop($agency->id,$payment_gateway_id);
     }
     public function defaultConsent()
     {
