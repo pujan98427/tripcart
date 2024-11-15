@@ -246,4 +246,11 @@ class DashboardController extends Controller
         return $this->getBookingsAndRevenues($filteredBookings ?? $bookings, $startAt ?? 1, $endAt, $timeFrame, $time,
             $period);
     }
+
+    public function markSetupWidgetComplete(): JsonResponse
+    {
+        $agency = userAgency();
+        $agency->update(["setup_widget_complete" => true]);
+        return ApiResponse::success([], 'success', 200);
+    }
 }

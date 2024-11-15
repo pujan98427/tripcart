@@ -8,7 +8,9 @@ import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import { useEventBus } from "@/eventBus";
+import { useAuthStore } from "@/store/useAuthStore";
 
+const authStore = useAuthStore();
 const { emitEvent } = useEventBus();
 
 onMounted(async () => {
@@ -160,7 +162,7 @@ const checkPayment = async () => {
         <div class="px-6 py-4 border-b border-base-30 mb-6">
             <h2 class="text-xl">Setup Guide</h2>
             <p class="text-base-70 text-sm">
-                Follow these quick steps to launch your site. You can visit your staging site at <a class="text-primary-100">everesttour.tripcart.site.</a>
+                Follow these quick steps to launch your site. You can visit your staging site at <a :href="authStore.user?.agency_domain" target="_blank" class="text-primary-100">{{ authStore.user?.agency_domain }}.</a>
             </p>
         </div>
         <nav aria-label="Progress" class="px-6">

@@ -7,7 +7,7 @@ import TrendUpSvg from "@/svgs/TrendUpSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import EyeSvg from "@/svgs/EyeSvg.vue";
-import { fetchRecords, getBookingsAndRevenues } from "@/services/dashboard";
+import { fetchRecords, getBookingsAndRevenues, markSetupWidgetComplete } from "@/services/dashboard";
 import { useEventBus } from "@/eventBus";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
@@ -33,7 +33,6 @@ const bookingSelectedFilter = ref("");
 const revenueSelectedFilter = ref("");
 const bookingDate = ref([]);
 const revenueDate = ref([]);
-const setupComplete = ref(false);
 
 const chart = [
     { label: "Bookings Chart", current: "booking" },
@@ -73,7 +72,9 @@ onMounted(() => {
     redirectIfAuthenticated();
     fetchData();
     onEvent("setup-complete", () => {
-        setupComplete.value = true;
+        authStore.user.setup_widget_complete = true;
+        //call api to set the value to true for agency-> setrup_widget_complete
+        markSetupWidgetComplete();
     });
 });
 const chartCurrent = ref(chart[0].current);
@@ -172,8 +173,8 @@ async function handleDateFilter(date, type) {
 
                         </div>
                     </div>
-                    <h2 v-if="!setupComplete" class=" text-3xl mb-6" >Welcome Pujan, Congrats on Your New Site!</h2>
-                    <SetupWidget v-if="!setupComplete"/>
+                    <h2 v-if="!authStore.user.setup_widget_complete" class=" text-3xl mb-6" >Welcome {{ authStore.user?.first_name }}, Congrats on Your New Site!</h2>
+                    <SetupWidget v-if="!authStore.user.setup_widget_complete"/>
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"

@@ -34,7 +34,8 @@ class Agency extends Model
         'trial_ends_at',
         'deposit_type',
         'deposit_value',
-        'accept_deposit_payment'
+        'accept_deposit_payment',
+        'setup_widget_complete',
     ];
 
     public function seo(): HasOne
