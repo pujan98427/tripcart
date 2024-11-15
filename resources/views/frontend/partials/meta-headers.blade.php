@@ -411,28 +411,15 @@
                             },
                             "aggregateRating": {
                                 "@type": "AggregateRating",
-                                "ratingValue": "",
-                                "bestRating": "",
-                                "worstRating": "",
-                                "reviewCount": ""
-                            },
-                            "review": [
-                                {
-                                    "@type": "Review",
-                                    "author": {
-                                        "@type": "Person",
-                                        "name": ""
-                                    },
-                                    "datePublished": "",
-                                    "reviewBody": "",
-                                    "reviewRating": {
-                                        "@type": "Rating",
-                                        "ratingValue": "",
-                                        "bestRating": "",
-                                        "worstRating": ""
-                                    }
-                                }
-                            ]
+                                "ratingValue": "{{ $rating_value }}",
+                                "bestRating": "{{ $best_rating }}",
+                                "worstRating": "{{ $worst_rating }}",
+                                "reviewCount": "{{ $review_count }}"
+                            }
+                            @if(isset($rating_schemas) && count($rating_schemas))
+                                ,
+                                "review": @json($rating_schemas)
+                            @endif
                         }
                         @endif
                         @if(isset($faq_schemas) && count($faq_schemas))
