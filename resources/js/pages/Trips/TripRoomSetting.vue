@@ -162,7 +162,7 @@ async function update(is_toaster = true) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b border-base-20 text-center text-base-70 font-medium text-sm"
                         >
                             <span
                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -172,7 +172,7 @@ async function update(is_toaster = true) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b border-base-20 text-center text-base-70 font-medium text-sm"
                         >
                             <span
                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -206,17 +206,17 @@ async function update(is_toaster = true) {
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium text-sm text-base-100 text-center align-middle"
                             >
                                 {{ tripRoom.no_of_guests }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium text-sm text-base-100 text-center align-middle"
                             >
                                 <input
                                     type="number"
-                                    class="openInput font-medium remove-spin-button"
+                                    class=" font-medium remove-spin-button"
                                     placeholder="250"
                                     v-model="tripRoom.price"
                                     v-numericOnly
