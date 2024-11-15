@@ -8,5 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class GlobalRoomSetting extends Model
 {
     use HasFactory;
-    protected $fillable = ['agency_id', 'status'];
+
+    protected $fillable = [
+        'agency_id', 'room_type', 'slug', 'no_of_guests', 'description', 'long_description', 'status'
+    ];
 }

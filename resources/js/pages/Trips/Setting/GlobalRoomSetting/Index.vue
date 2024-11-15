@@ -19,11 +19,14 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import Modal from "@/components/Modal.vue";
 import Editor from "@/components/Editor.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 const globalRoomSettings = ref([]);
 const toast = createToaster();
 const loading = ref(true);
-const AccommodationModal = ref(false)
+const AccommodationModal = ref(false);
+const selectedEditorTools = getSelectedTools(["header"]);
+const currentRoom = ref({});
+const longDescription = ref("");
 
 onMounted(() => {
     fetchGlobalRoomSettings();
@@ -45,6 +48,20 @@ const fetchGlobalRoomSettings = async () => {
     } finally {
         loading.value = false;
     }
+};
+
+const saveDescription = (description) => {
+    longDescription.value = description;
+};
+
+const toggleModal = (globalRoomSetting = "") => {
+    if (!AccommodationModal.value) {
+        currentRoom.value = globalRoomSetting;
+    }else{
+        currentRoom.value.long_description = longDescription.value;
+        currentRoom.value = {};
+    }
+    AccommodationModal.value = !AccommodationModal.value;
 };
 </script>
 
@@ -129,7 +146,8 @@ const fetchGlobalRoomSettings = async () => {
                                         <td
                                             class="px-6 py-4 w-[232px] font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <Input class="min-w-[200px]"
+                                            <Input
+                                                class="min-w-[200px]"
                                                 v-model="
                                                     globalRoomSetting.room_type
                                                 "
@@ -151,7 +169,8 @@ const fetchGlobalRoomSettings = async () => {
                                             class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
                                         >
                                             {{}}
-                                            <Input class="text-base-90 font-normal min-w-[300px]"
+                                            <Input
+                                                class="text-base-90 font-normal min-w-[300px]"
                                                 v-model="
                                                     globalRoomSetting.description
                                                 "
@@ -159,67 +178,73 @@ const fetchGlobalRoomSettings = async () => {
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 w-[200px] text-center "
+                                            class="px-6 py-4 w-[200px] text-center"
                                         >
-                                        
-                                        <span class="space-x-4 inline-flex items-center ">
-                                            <Button class="whitespace-nowrap" @button-clicked="AccommodationModal= !AccommodationModal" :outline="true">Add Details</Button>
-                                            <switch-toggle
-                                                v-model="
-                                                    globalRoomSetting.status
-                                                "
-                                                @update:model-value="
-                                                    updateStatus(
-                                                        globalRoomSetting.slug,
-                                                    )
-                                                "
-                                            />
                                             <span
-                                                class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                
+                                                class="space-x-4 inline-flex items-center"
                                             >
-                                                <DeleteSvg />
-                                                <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                <Button
+                                                    class="whitespace-nowrap"
+                                                    :outline="true"
+                                                    @button-clicked="toggleModal(globalRoomSetting)"
+                                                    >Add Details</Button
                                                 >
+                                                <switch-toggle
+                                                    v-model="globalRoomSetting.status"
+                                                />
+                                                <span
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                >
+                                                    <DeleteSvg />
                                                     <span
-                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                    ></span>
-                                                    Delete
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
+                                                    </span>
                                                 </span>
                                             </span>
-                                        </span>
                                         </td>
                                     </tr>
                                 </transition-group>
                             </tbody>
                         </table>
                     </div>
-                    <ButtonOutline
-                            class="py-[11px] px-6 mt-6"
-                        >
-                            <AddSvg />
-                            Add More Options
-                        </ButtonOutline>
-                        <div class="border-t border-base-30 mt-6 mb-8"></div>
-                        <div class="flex gap-4 ">
-                            <Button type="submit" class="py-2.5 px-6">
-                                Save
-                            </Button>
-                            <Button  :outline="true" class="py-2.5 px-6">
-                                Cancel
-                            </Button>
-                        </div>
-                        <Modal  title="Twin Room " v-if="AccommodationModal" @closeModal="AccommodationModal= !AccommodationModal">
-                            <div class="mt-6">
+                    <ButtonOutline class="py-[11px] px-6 mt-6"
+                        @button-clicked="globalRoomSettings.push({ room_type: '', no_of_guests: '', description: '', status: true })"
+                    >
+                        <AddSvg />
+                        Add More Options
+                    </ButtonOutline>
+                    <div class="border-t border-base-30 mt-6 mb-8"></div>
+                    <div class="flex gap-4">
+                        <Button type="submit" class="py-2.5 px-6">
+                            Save
+                        </Button>
+                        <Button :outline="true" class="py-2.5 px-6">
+                            Cancel
+                        </Button>
+                    </div>
+                    <Modal
+                        v-if="AccommodationModal"
+                        :title="currentRoom.room_type"
+                        @close-modal="AccommodationModal = !AccommodationModal"
+                    >
+                        <div class="mt-6">
                             <Editor
                                 :gallery-image-tool="true"
                                 :autofocus="true"
-                                default-block="unorderedList"
-                                :tools="tools"
+                                :tools="selectedEditorTools"
+                                :note="currentRoom.long_description"
+                                @save-note="saveDescription"
                             />
+                            <Button type="submit" class="py-2.5 px-6 mt-10" @button-clicked="toggleModal()">
+                                Save & Continue
+                            </Button>
                         </div>
-                        </Modal>
+                    </Modal>
                 </template>
             </section>
         </main>
