@@ -23,7 +23,7 @@ class TourPackages extends ComponentBuilder
         $settings = $userPageBlock->settings;
 
         $currency = data_get($userPageBlock, 'agency.currency');
-        $seoDestinationSlug = data_get($userPageBlock, 'agency.seo.destination', 'destinations');
+        $seoDestinationSlug = data_get($userPageBlock, 'seo.destination', 'destinations');
         $seoTripSlug = data_get($userPageBlock,'agency.seo.trip', 'tour');
         $settings = json_decode(data_get($userPageBlock, 'settings'));
         $layout_settings = $settings?$settings[0]->layout_settings:null;

@@ -119,7 +119,7 @@
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration">
-                                <h3 class="filter-item__title">Duration</h3>
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Duration</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDuration ? 'rotate-180' : 'rotate-0'">
@@ -159,7 +159,7 @@
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
-                                <h3 class="filter-item__title">Dates</h3>
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Dates</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDate ? 'rotate-180' : 'rotate-0'">
@@ -203,7 +203,7 @@
                         <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice">
-                                <h3 class="filter-item__title">Price</h3>
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Price</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activePrice ? 'rotate-180' : 'rotate-0'">
@@ -245,7 +245,7 @@
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination">
-                                <h3 class="filter-item__title">Destination</h3>
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Destination</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDestination ? 'rotate-180' : 'rotate-0'">
@@ -320,7 +320,7 @@
                         }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities">
-                                <h3 class="filter-item__title">Activities</h3>
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Activities</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeActivities ? 'rotate-180' : 'rotate-0'">
@@ -400,9 +400,9 @@
                         <div class="filter-item" x-data="{ activeDifficulty: true }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty">
-                                <h3 class="filter-item__title">
+                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                     Difficulty Level
-                                </h3>
+                                </strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDifficulty ? 'rotate-180' : 'rotate-0'">
@@ -509,9 +509,9 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Duration
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activeDuration ? 'rotate-180' : 'rotate-0'">
@@ -551,9 +551,9 @@
                                             <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activePrice = !activePrice">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Price
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activePrice ? 'rotate-180' : 'rotate-0'">
@@ -596,9 +596,9 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDestination = !activeDestination">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Destination
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activeDestination ? 'rotate-180' : 'rotate-0'">
@@ -682,9 +682,9 @@
                                             }">
                                                 <div class="flex items-center justify-between cursor-pointer"
                                                     x-on:click="activeActivities = !activeActivities">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Activities
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activeActivities ? 'rotate-180' : 'rotate-0'">
@@ -733,9 +733,9 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDate = !activeDate">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Dates
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activeDate ? 'rotate-180' : 'rotate-0'">
@@ -765,9 +765,9 @@
                                             <div class="filter-item" x-data="{ activeDifficulty: true }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDifficulty = !activeDifficulty">
-                                                    <h3 class="filter-item__title">
+                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         Difficulty Level
-                                                    </h3>
+                                                    </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                                         :class="activeDifficulty ? 'rotate-180' : 'rotate-0'">

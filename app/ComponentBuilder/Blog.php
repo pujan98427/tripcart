@@ -22,7 +22,7 @@ class Blog extends ComponentBuilder
         $settings = $userPageBlock->settings;
         $agencyId = userAgency('id') ?? agency('id');
 
-        $seoPostSlug = data_get($userPageBlock, 'agency.seo.post', 'blog');
+        $seoPostSlug = data_get($userPageBlock, 'agency.seo.post','blog');
         $settings = json_decode(data_get($userPageBlock, 'settings', null));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
