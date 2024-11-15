@@ -14,6 +14,7 @@ import { useEventBus } from "@/eventBus";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
+import Input from "@/components/Input.vue";
 
 const useAuth = useAuthStore();
 
@@ -187,7 +188,7 @@ async function update(is_toaster = true) {
                             <span
                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
                             >
-                                Status
+                               Action
                             </span>
                         </th>
                     </tr>
@@ -200,7 +201,7 @@ async function update(is_toaster = true) {
                             class="border-b border-base-20 last:border-b-0"
                         >
                             <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium w-[368px] text-sm text-base-100 text-left align-middle"
                             >
                                 {{ tripRoom.room_type }}
                             </td>
@@ -214,9 +215,9 @@ async function update(is_toaster = true) {
                             <td
                                 class="px-6 py-4 font-medium text-sm text-base-100 text-center align-middle"
                             >
-                                <input
+                                <Input
                                     type="number"
-                                    class=" font-medium remove-spin-button"
+                                    class="w-[192px] font-medium remove-spin-button"
                                     placeholder="250"
                                     v-model="tripRoom.price"
                                     v-numericOnly

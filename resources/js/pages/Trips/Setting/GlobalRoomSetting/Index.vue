@@ -18,6 +18,7 @@ import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import Modal from "@/components/Modal.vue";
 import Editor from "@/components/Editor.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
 
 const globalRoomSettings = ref([]);
 const toast = createToaster();
