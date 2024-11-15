@@ -5,7 +5,7 @@
     @enderror
     <p class="mt-2 flex gap-2 items-center">
         @if($nomadTraveller == 0)
-            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCircleSvg /></span>All travellers assigned!
+            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCicleBrokenSvg /></span>All travellers assigned!
         @else
             Please choose a room for <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers</span>.
         @endif

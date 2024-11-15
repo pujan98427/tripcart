@@ -120,12 +120,10 @@ class Accommodation extends Component
         if ($this->tripRooms[$index]["price"] == 0) {
             $roomCount                           = ceil($travellerCount / $roomCapacity);
             $this->tripRooms[$index]['quantity'] = $roomCount;
-            $totalSelectedRoomCapacity           = $travellerCount;
         }else{
             try {
                 $roomCount                           = ($travellerCount % $roomCapacity) == 0 ? $travellerCount / $roomCapacity : throw new \Exception('Invalid traveller count');
                 $this->tripRooms[$index]['quantity'] = $roomCount;
-                $totalSelectedRoomCapacity           = $this->getTotalSelectedRoomCapacity();
             }catch (\Exception $e){
                 $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
                 $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
@@ -134,6 +132,7 @@ class Accommodation extends Component
         }
 
         $this->tripRooms[$index]['travellers_count'] = $travellerCount;
+        $totalSelectedRoomCapacity           = $this->getTotalSelectedRoomCapacity();
 
         $this->nomadTraveller      = $this->travellerCount - $totalSelectedRoomCapacity;
 
@@ -157,7 +156,6 @@ class Accommodation extends Component
     {
         $totalQuantity = 0;
         foreach ($this->tripRooms as $tripRoom) {
-            logger($tripRoom);
             if ($tripRoom['price'] == 0) {
                 $totalQuantity += $tripRoom['travellers_count'];
             }else{
