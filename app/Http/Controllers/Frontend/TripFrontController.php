@@ -12,12 +12,14 @@ use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripSoldOutForm;
 use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 
 class TripFrontController extends Controller
 {
@@ -155,24 +157,18 @@ class TripFrontController extends Controller
                 }
 
                 $trip = (new TripResource($trip))->resolve();
-                $inquiryFormInfo = [];
-                $formId = null;
-                $trip_inquiry_form_cache_name = "trip_inquiry_form_".clientDomainKey();
-                if (Cache::has($trip_inquiry_form_cache_name)) {
-                    $inquiryForm = Cache::get($trip_inquiry_form_cache_name);
-                }else{
-                    $inquiryForm = TripInquiryForm::filterByAgency()->first();
-                    Cache::put($trip_inquiry_form_cache_name, $inquiryForm??[]);
-                }
-                if ($inquiryForm) {
-                    $customForm = $this->formService->showClient($inquiryForm);
-                    // Sending the custom form id to the frontend
-                    $customFormData = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
-                    $formId = $customFormData ? $customFormData->id : null;
-                    if ($customForm) {
-                        $inquiryFormInfo = $customForm;
-                    }
-                }
+                // Get the data for the inquiry form and sold out form
+                $inquiryFormData = $this->getFormDataAndId(TripInquiryForm::class, "trip_inquiry_form_".clientDomainKey());
+                $soldOutFormData = $this->getFormDataAndId(TripSoldOutForm::class, "trip_sold_out_form_".clientDomainKey());
+                $formId = $inquiryFormData['formId'];
+                $inquiryFormInfo = $inquiryFormData['formInfo'];
+                $soldOutFormId = $soldOutFormData['formId'];
+                $soldOutFormInfo = $soldOutFormData['formInfo'];
+
+                // Getting the site key of recaptcha
+                $feature = $agency->feature;
+                $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+
                 $review_label = null;
                 $tripadvisor_reviews = null;
                 $google_reviews = null;
@@ -396,7 +392,10 @@ class TripFrontController extends Controller
                     "rating_value"           => $review_count>0? $rating_value/$review_count: 0,
                     "best_rating"            => $best_rating,
                     "worst_rating"           => $worst_rating,
-                    "rating_schemas"         => $rating_schemas
+                    "rating_schemas"         => $rating_schemas,
+                    "soldOutFormInfo"        => $soldOutFormInfo,
+                    "soldOutFormId"          => $soldOutFormId,
+                    "siteKey"                => $siteKey,
                 ]);
             } else {
                 abort(404);
@@ -439,7 +438,8 @@ class TripFrontController extends Controller
         switch ($type) {
             case 'Destination':
                 return $trip->destinations->map(function ($destination) use ($destination_slug, $home_page_url) {
-                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
+                    return $destination->url;
+//                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
                 });
                 break;
             case 'Activities':
@@ -502,6 +502,32 @@ class TripFrontController extends Controller
             'value'       => $value ?: $this->getTripInfo($item->name, $trip),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity,
                 $home_page_url),
+        ];
+    }
+
+    public function getFormDataAndId($className, $cacheName)
+    {
+        $formId = null;
+        $formInfo = [];
+        if (Cache::has($cacheName)) {
+            $formData = Cache::get($cacheName);
+        }else{
+            $formData = $className::filterByAgency()->first();
+            Cache::put($cacheName, $formData??[]);
+        }
+        if ($formData) {
+            $customForm = $this->formService->showClient($formData);
+            // Sending the custom form id to the frontend
+            $customFormData = CustomForm::with('fields')->find($formData->custom_form_id);
+            $formId = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? $customFormData->fields->first()->id : null;
+            if ($customForm) {
+                $formInfo = $customForm;
+            }
+        }
+
+        return [
+            'formInfo' => $formInfo,
+            'formId' => $formId
         ];
     }
 }

@@ -40,14 +40,13 @@ function copyToClipboard() {
     inputText.select();
     navigator.clipboard.writeText(inputText.value);
 }
-
 function nextWizard() {
-    useOnBoarding.nextStep();
+    useOnBoarding.completeOnboarding(); 
 }
-function previousWizard() {
-    useOnBoarding.clickLastPreview();
-}
-
+const skipWizard = () => {
+    useOnBoarding.isAsideMenuOnboarding = false;  // Skip asidemenu onboarding
+    localStorage.setItem("showOnboardingModal", String(false));
+};
 </script>
 
 <template>
@@ -97,13 +96,12 @@ function previousWizard() {
         <OnboardingToolTip
         v-if="useOnBoarding.isAuthorWebsiteOnboarding"
         :dropdown="true"
-            :previous="useOnBoarding.showPrevious"
+            :previous="false"
             :next="useOnBoarding.showNext"
             :title="'Visit Website'"
             :description="'Take a peek at your live website and let others see it too with shareable passwords.'"
             @nextClick="nextWizard"
-            @prevClick="previousWizard"
-            @onboardingAsideChange="handleOnboardingAsideChange"
+             @onboardingAsideChange="skipWizard"
         />
         <!-- drop down -->
         <transition

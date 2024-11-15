@@ -38,7 +38,7 @@ abstract class Payment
     public function getUserCredentials(): array
     {
         $this->paymentGateway = $this->paymentGatewayRepository->getUserCredentialsByUserIdAndType(
-            $this->booking->user_id,
+            $this->booking->agency_id,
             $this->paymentGatewayType
         );
 

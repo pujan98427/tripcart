@@ -251,15 +251,23 @@ async function SaveCustomDomain() {
                                 >
                             </div>
                             <div class="flex-1 flex items-center gap-3">
-                                <div class="flex-1">
-                                    <Input
+                               
+                                <div class="flex items-center flex-1 transition-all">
+                                        <Input
+                                            type="url"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[100px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            value="https://"
+                                            readonly
+                                        />
+                                        <Input
                                         type="text"
-                                        placeholder="https://example.com"
-                                        class="w-full"
+                                         class="w-full rounded-tl-[0] flex-1 rounded-bl-[0] transition-all"
+                                        placeholder="example.com"
                                         v-model="agencyData.custom_domain"
                                         :disabled="!toggleCustomDomainAction"
                                     />
-                                </div>
+                                 
+                                    </div>
                                 <transition
                                     enter-active-class="transition ease-out duration-100"
                                     enter-from-class="transform opacity-0 scale-95"
@@ -288,7 +296,7 @@ async function SaveCustomDomain() {
                                     leave-to-class="transform opacity-0 scale-95"
                                 >
                                     <div
-                                        class="flex items-center gap-2"
+                                        class="flex items-center gap-2 transition-all"
                                         v-if="toggleCustomDomainAction"
                                     >
                                         <button
