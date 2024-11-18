@@ -1081,7 +1081,7 @@ const selectedDayNight = ref(dayNight.value[0].slug);
                                                                 :time="true"
                                                                 class="max-w-[144px] w-full "
                                                             />
-                                                    <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:opacity-80">
+                                                    <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:bg-[#db2222]">
                                                         <CrossSvg @click="removeTimeSlot(index, timeIndex)" class="w-3 h-3"/>
                                                     </span>
                                                 </span>   
