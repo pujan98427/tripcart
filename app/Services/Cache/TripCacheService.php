@@ -45,6 +45,11 @@ class TripCacheService
         $trip_inquiry_form_cache_name = "trip_inquiry_form_".authUserDomainKey();
         self::clearCacheByKey($trip_inquiry_form_cache_name);
     }
+    public static function clearCacheBySoldOutForm($soldOutForm)
+    {
+        $trip_sold_out_form_cache_name = "trip_sold_out_form_".authUserDomainKey();
+        self::clearCacheByKey($trip_sold_out_form_cache_name);
+    }
     public static function clearCacheByKey($key)
     {
         if (Cache::has($key)) {

@@ -351,8 +351,8 @@ export async function deletePriceCategory(slug) {
 export async function getTourHighlight() {
     return await Api().get("get-trip-highlight");
 }
-export async function getInquiryForm() {
-    return await Api().get("get-inquiry-form");
+export async function getFormData() {
+    return await Api().get("get-form-data");
 }
 
 export async function saveTourHighlight(formData) {

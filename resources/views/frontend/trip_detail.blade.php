@@ -63,7 +63,7 @@
         :slide_galleries="$slide_galleries"
     />
 
-    <div x-data="{ modal: @json($errors->any()), toggleDate: false }">
+    <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -176,6 +176,7 @@
                                 :cutOfUnit="$cutOfDetail['cutoff_type']"
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
+                                :soldOutFormInfo="$soldOutFormInfo"
                             />
                         </section>
                     @endif
@@ -329,6 +330,53 @@
                             ></div>
 
                             {!! $inquiryFormInfo["form"] !!}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        @if ($soldOutFormInfo)
+            <div
+                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                x-cloak
+                x-init="soldOutModal"
+                x-show="soldOutModal"
+            >
+                <div
+                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
+                >
+                    <div
+                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        x-on:click="soldOutModal = !soldOutModal"
+                    ></div>
+
+                    <div
+                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                    >
+                        <div
+                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
+                        >
+                            <h3 class="text-tc_lg">
+                                {{ $soldOutFormInfo["title"] }}
+                            </h3>
+                            <button
+                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                                x-on:click="soldOutModal = !soldOutModal"
+                            >
+                                <x-svgs.CrossSvg />
+                            </button>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-6"
+                            ></div>
+
+                            {!! $soldOutFormInfo["form"] !!}
                         </div>
                     </div>
                 </div>
@@ -568,15 +616,41 @@
         function loadRecaptcha() {
             if (!recaptchaLoaded) {
                 let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js';
+                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
             }
         }
 
-        function onSubmit{{ $formId }}(token) {
+        // Callback function to render reCAPTCHA instances dynamically
+        function onRecaptchaLoadCallback() {
+            if (typeof grecaptcha !== 'undefined') {
+                // Find all elements with the .g-recaptcha class
+                document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                    const sitekey = element.getAttribute('data-sitekey');
+                    const formId = element.getAttribute('data-form-id');
+
+                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                    if (element && sitekey && !element.getAttribute('data-rendered')) {
+                        grecaptcha.render(element, {
+                            'sitekey': sitekey
+                        });
+
+                        // Mark the element as rendered to avoid duplicate renders
+                        element.setAttribute('data-rendered', 'true');
+                    }
+                });
+            } else {
+                console.log("grecaptcha is not defined");
+            }
+        }
+
+        function onSubmitCustomForm{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
         }
 
         function timeComponent() {
