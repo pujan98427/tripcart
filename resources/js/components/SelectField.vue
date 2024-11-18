@@ -71,7 +71,8 @@ const selectedList = computed<string>(() => {
                                 active
                                     ? 'bg-primary-100 text-white'
                                     : 'text-base-100',
-                                'relative cursor-default select-none py-2 pl-8 pr-4',
+                                     time ? 'pl-6' : ' pl-8 pr-4',
+                                'relative cursor-default select-none py-2',
                             ]"
                         >
                             <span
@@ -86,6 +87,7 @@ const selectedList = computed<string>(() => {
                                 v-if="selected"
                                 :class="[
                                     active ? 'text-white' : 'text-primary-100',
+                                    time ? 'w-5' : ' ',
                                     'absolute inset-y-0 left-0 flex items-center pl-1.5',
                                 ]"
                             >
