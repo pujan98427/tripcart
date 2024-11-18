@@ -56,7 +56,7 @@ async function fetchInquiryForm() {
                 };
                 buttonLabel.value = inquiryData.button_label;
             } else {
-                inquiryForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
+                inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
 
             const soldOutData = response.data.data?.soldOutForm?.form;
@@ -67,7 +67,7 @@ async function fetchInquiryForm() {
                 };
                 soldOutButtonLabel.value = soldOutData.button_label;
             } else {
-                soldOutForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
+                soldOutForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
             loadEditor.value = true;
         }
