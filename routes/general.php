@@ -32,7 +32,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::match(['get', 'post'], 'cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
         Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');
         Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
-        Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+        Route::get('fail/{booking}', [PaymentController::class, 'fail'])->name('payments.fail');
         Route::get('cybersource-payment/{session_id}', function () {
             return view('cybersource-pay');
         })->name('cybersource-pay');
@@ -53,8 +53,8 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
         Route::get("/$seoActivity", [ActivityController::class, 'index']);
         Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
         Route::get("/$seoActivity/{activitySlug}", $searchClass);
-        Route::get("/$seoDestination/{destinationSlug}", $searchClass);
-        Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
+        Route::get("/$seoDestination/{destinationSlug}", $searchClass)->name('destination.index');
+        Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass)->name('child_destination.index');
         Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
         Route::get("/$seoCategory/{parentSlug}/{slug}", [PostCategoryController::class, 'index'])->name('child_category.index');
         Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');

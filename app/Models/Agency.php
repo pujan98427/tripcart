@@ -274,6 +274,11 @@ class Agency extends Model
         return $this->hasOne(Review::class, 'agency_id');
     }
 
+    public function soldOutForm(): HasOne
+    {
+        return $this->hasOne(TripSoldOutForm::class);
+    }
+
     protected static function booted()
     {
         static::saved(function ($model) {
