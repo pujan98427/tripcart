@@ -156,7 +156,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getTripsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (
