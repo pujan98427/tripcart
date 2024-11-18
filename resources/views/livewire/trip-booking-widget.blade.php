@@ -41,67 +41,263 @@
     "highlight" => "",
     "index" => "",
 ])
-<div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 booking-widget">
-    @if ($pricing['discount_percentage']>0)
-        <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
-        before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-            after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
-        ">
-            <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
-            ">{{ $pricing['discount_percentage'] }}% Off</span>
-        </div>
-    @endif
-    @if($pricing['starting_price'])
-        <div class="trip-price">
-            <span class="text-tc_sm font-semibold mb-1"> From <del
-                    class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
-        </div>
-    @endif
-        @if(!blank(data_get($highlight, 'blocks.0.data.items')))
-            <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
-{{--                <x-editor-description :content="json_encode($highlight)" />--}}
-                <div id="editorJsBookingWidget{{$index}}"></div>
-                <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
-                          hidden>{{ json_encode($highlight) }}</textarea>
+<div>
+
+    <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 booking-widget">
+        @if ($pricing['discount_percentage']>0)
+            <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
+            before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
+                after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
+            ">
+                <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
+                ">{{ $pricing['discount_percentage'] }}% Off</span>
             </div>
-        @else
-        <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
-            <li class="flex items-start gap-3 text-tc_xs font-medium">
-            <span class="text-[#58C27D]">
-                <x-svgs.CheckCicleBrokenSvg />
-            </span>Best Price Guaranteed
-            </li>
-            <li class="flex items-start gap-3 text-tc_xs font-medium">
-            <span class="text-[#58C27D]">
-                <x-svgs.CheckCicleBrokenSvg />
-            </span>Professional Local Guide
-            </li>
-            <li class="flex items-start gap-3 text-tc_xs font-medium">
-            <span class="text-[#58C27D]">
-                <x-svgs.CheckCicleBrokenSvg />
-            </span>Your Happiness Guaranteed
-            </li>
-        </ul>
         @endif
-        {{-- @endfor --}}
-</ul>
-    @if ($isChooseDateButtonEnabled)
-        @if($tripType == 'single day')
-            <x-button  x-on:click="toggleDate = !toggleDate"  class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                Choose your date
-            </x-button>
-        @else
-            <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                Choose your date
-            </x-button>
+        @if($pricing['starting_price'])
+            <div class="trip-price">
+                <span class="text-tc_sm font-semibold mb-1"> From <del
+                        class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
+                    <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+            </div>
         @endif
+        @if ($rating_value && $review_count)
+            <div class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row">
+                <span class="relative">
+                    <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
+                        @for ($i = 0; $i < 5 ; $i++)
+                            <span class="inline-block align-middle">
+                                <x-svgs.StarSvg />
+                            </span>
+                        @endfor
+                    </span>
+                    <span
+                        class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                        style="width: {{ ($rating_value/ 5) * 100 }}%;"
+                    >
+                        @for ($i = 0; $i < $rating_value ; $i++)
+                            <span class="inline-block align-middle">
+                                <x-svgs.StarSvg />
+                            </span>
+                        @endfor
+                    </span>
+                </span>
+                <span>
+                    ({{ $review_count }} review{{ $review_count > 1 ? "s" : "" }})
+                </span>
+            </div>
+        @endif
+            @if(!blank(data_get($highlight, 'blocks.0.data.items')))
+                <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
+    {{--                <x-editor-description :content="json_encode($highlight)" />--}}
+                    <div id="editorJsBookingWidget{{$index}}"></div>
+                    <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
+                              hidden>{{ json_encode($highlight) }}</textarea>
+                </div>
+            @else
+            <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
+                <li class="flex items-start gap-3 text-tc_xs font-medium">
+                <span class="text-[#58C27D]">
+                    <x-svgs.CheckCicleBrokenSvg />
+                </span>Best Price Guaranteed
+                </li>
+                <li class="flex items-start gap-3 text-tc_xs font-medium">
+                <span class="text-[#58C27D]">
+                    <x-svgs.CheckCicleBrokenSvg />
+                </span>Professional Local Guide
+                </li>
+                <li class="flex items-start gap-3 text-tc_xs font-medium">
+                <span class="text-[#58C27D]">
+                    <x-svgs.CheckCicleBrokenSvg />
+                </span>Your Happiness Guaranteed
+                </li>
+            </ul>
+            @endif
+            {{-- @endfor --}}
+    </ul>
+        @if ($isChooseDateButtonEnabled)
+            @if($tripType == 'single day')
+                <x-button  x-on:click="toggleDate = !toggleDate"  class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                    Choose your date
+                </x-button>
+            @else
+                <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                    Choose your date
+                </x-button>
+            @endif
+        @endif
+        @if($inquiryFormInfo)
+        <x-button type="button" id="ask-qstn-btn"  x-on:click="loadRecaptcha(); modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
+            {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+        </x-button>
+        @endif
+    </div>
+    @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+    @if ($tripadvisor_reviews)
+        <div class="space-y-6">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
+                >
+                    <span class="text-tc_2xl font-semibold">
+                        {{ $tripadvisor_reviews["average_rating"] }}
+                    </span>
+                </div>
+                <div class="">
+                    <strong
+                        class="font-semibold block text-[rgb(var(--base-color-100))]"
+                    >
+                        <x-svgs.TripadvisorTextSvg />
+                    </strong>
+                    <div class="flex items-center gap-2">
+                        <span class="relative">
+                            <span class="whitespace-nowrap -space-x-[2px]">
+                                @for ($i = 0; $i < 5; $i++)
+                                    <span
+                                        class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
+                                    ></span>
+                                @endfor
+                            </span>
+                            <span
+                                class="absolute top-0 left-0 -space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
+                                style="width: {{ ($tripadvisor_reviews["average_rating"] / 5) * 100 }}%;"
+                                >
+                                @for ($i = 0; $i < $tripadvisor_reviews['average_rating']; $i++)
+                                    <span
+                                        class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
+                                    ></span>
+                                @endfor
+                            </span>
+                        </span>
+                        <span>
+                            <a
+                                href="{{ $tripadvisor_reviews['review_link'] }}"
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            >
+                                {{ $tripadvisor_reviews["review_count"] }}
+                                review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
-    @if($inquiryFormInfo)
-    <x-button type="button" id="ask-qstn-btn"  x-on:click="loadRecaptcha(); modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
-        {{$inquiryFormInfo['button_label']??'Ask a Question'}}
-    </x-button>
+    @if ($google_reviews)
+        <div class="space-y-6">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
+                >
+                    <span
+                        class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold"
+                    >
+                        {{ $google_reviews["average_rating"] }}
+                    </span>
+                </div>
+                <div class="">
+                    <strong
+                        class="font-semibold block text-[rgb(var(--base-color-100))]"
+                    >
+                        <x-svgs.GoogleTextLogoSvg />
+                    </strong>
+                    <div
+                        class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
+                    >
+                        <span class="text-[rgb(var(--base-color-100))]">
+                            {{ $google_reviews["average_rating"] }} Stars
+                        </span>
+                        <span class="relative">
+                            <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
+                                @for ($i = 0; $i < 5 ; $i++)
+                                    <span class="inline-block align-middle">
+                                        <x-svgs.StarSvg />
+                                    </span>
+                                @endfor
+                            </span>
+                            <span
+                                class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                                style="width: {{ ($google_reviews['average_rating'] / 5) * 100 }}%;"
+                            >
+                                @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
+                                    <span class="inline-block align-middle">
+                                        <x-svgs.StarSvg />
+                                    </span>
+                                @endfor
+                            </span>
+                        </span>
+                        <span>
+                            <a
+                                href="{{ $google_reviews['review_link'] }}"
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            >
+                                {{ $google_reviews["review_count"] }}
+                                review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
+    @if ($trustpilot_reviews)
+        <div class="space-y-6">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
+                >
+                    <span class="text-white text-tc_2xl font-semibold">
+                        {{ $trustpilot_reviews["average_rating"] }}
+                    </span>
+                </div>
+                <div class="">
+                    <strong
+                        class="font-semibold block text-[rgb(var(--base-color-100))]"
+                    >
+                        <x-svgs.TrustPilotTextSvg />
+                    </strong>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span class="text-[rgb(var(--base-color-100))]">
+                            {{ $trustpilot_reviews["average_rating"] }}
+                            Stars
+                        </span>
+                        <span class="relative">
+                            <span class="whitespace-nowrap text-base-30">
+                                @for ($i = 0; $i < 5; $i++)
+                                    <span class="inline-block align-middle">
+                                        <x-svgs.TrustPilotStarSvg />
+                                    </span>
+                                @endfor
+                            </span>
+                            <span
+                                class="absolute top-0 left-0 overflow-hidden whitespace-nowrap text-[#29B062]"
+                                style="width: {{ ($trustpilot_reviews['average_rating'] / 5) * 100 }}%;"
+                                >
+                                @for ($i = 0; $i < $trustpilot_reviews['average_rating']; $i++)
+                                    <span class="inline-block align-middle">
+                                        <x-svgs.TrustPilotStarSvg />
+                                    </span>
+                                @endfor
+                            </span>
+                        </span>
+                        <a
+                            href="{{ $trustpilot_reviews['review_link'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                        >
+                            {{ $trustpilot_reviews["review_count"] }}
+                            review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+@endif
 </div>
 @if(!blank($highlight))
 @push("scripts")

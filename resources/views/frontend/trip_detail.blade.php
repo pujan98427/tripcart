@@ -94,6 +94,11 @@
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                                :review_count="$review_count"
+                                :rating_value="$rating_value"
                             />
                         </div>
                     </div>
@@ -231,6 +236,11 @@
                             :inquiryFormInfo="$inquiryFormInfo"
                             :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                             :index="2"
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews"
+                            :review_count="$review_count"
+                            :rating_value="$rating_value"
                         />
                     </div>
                 </div>
