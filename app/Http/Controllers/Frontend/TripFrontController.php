@@ -198,7 +198,7 @@ class TripFrontController extends Controller
                                 $worst_tripadvisor_rating = 5;
                                 foreach ($review_data['data'] as $reviewdata) {
                                     $rating = (int) $reviewdata['rating'];
-                                    $rating_schemas[] = [
+                                    $rating_schemas_tripadvisor[] = [
                                         '@type'        => "Review",
                                         'author'       => [
                                             '@type'    => "Person",
@@ -227,7 +227,8 @@ class TripFrontController extends Controller
                                     'worst_rating'=>$worst_tripadvisor_rating,
                                     'review_count' => $review_data['paging']['total_results'],
                                     'review_link' => $review->tripadvisor_business_url,
-                                    'average_rating' => round($average_rating,1)
+                                    'average_rating' => round($average_rating,1),
+                                    'rating_schemas' => $rating_schemas_tripadvisor
                                 ];
                                 Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
                             }
@@ -236,6 +237,7 @@ class TripFrontController extends Controller
                         $best_rating = $tripadvisor_reviews['best_rating'];
                         $worst_rating = $tripadvisor_reviews['worst_rating'];
                         $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
                     }
                     if ($review && $review->show_google_review) {
                         //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -261,7 +263,7 @@ class TripFrontController extends Controller
                                     if ($rating < $worst_google_rating) {
                                         $worst_google_rating = $rating;
                                     }
-                                    $rating_schemas[] = [
+                                    $rating_schemas_google[] = [
                                         '@type'        => "Review",
                                         'author'       => [
                                             '@type'    => "Person",
@@ -282,7 +284,8 @@ class TripFrontController extends Controller
                                     'worst_rating'=>$worst_google_rating,
                                     'review_count' => $review_data['data']['review_count'],
                                     'review_link' => $review_data['data']['place_link'],
-                                    'average_rating' => round($average_rating,1)
+                                    'average_rating' => round($average_rating,1),
+                                    'rating_schemas' => $rating_schemas_google
                                 ];
                                 Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
                             }
@@ -291,6 +294,7 @@ class TripFrontController extends Controller
                         $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
                         $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
                         $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
                     }
                     if ($review && $review->show_trustpilot_review) {
                         //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -318,7 +322,7 @@ class TripFrontController extends Controller
                                     if ($rating < $worst_trustpilot_rating) {
                                         $worst_trustpilot_rating = $rating;
                                     }
-                                    $rating_schemas[] = [
+                                    $rating_schemas_trustpilot[] = [
                                         '@type'        => "Review",
                                         'author'       => [
                                             '@type'    => "Person",
@@ -341,7 +345,8 @@ class TripFrontController extends Controller
                                     'worst_rating'=>$worst_trustpilot_rating,
                                     'review_count' => $review_data['data']['total_reviews'],
                                     'review_link' => $review->trustpilot_business_url,
-                                    'average_rating' => round($average_rating,1)
+                                    'average_rating' => round($average_rating,1),
+                                    'rating_schemas' => $rating_schemas_trustpilot
                                 ];
                                 Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
                             }
@@ -350,6 +355,7 @@ class TripFrontController extends Controller
                         $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
                         $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
                         $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
+                        $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
                     }
                 }
                 return view('frontend.trip_detail', [
