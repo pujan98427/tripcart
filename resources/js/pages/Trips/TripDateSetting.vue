@@ -650,6 +650,17 @@ async function confirmDelete() {
         isDataLoading.value = false;
     }
 }
+const dayNight = ref([
+    {
+        title: "AM",
+        slug: "am",
+    },
+    {
+        title: "PM",
+        slug: "pm",
+    },
+]);
+const selectedDayNight = ref(dayNight.value[0].slug);
 
 </script>
 
@@ -669,7 +680,7 @@ async function confirmDelete() {
                         >
                     </div>
                     <div class="flex items-center gap-1.5 w-full max-w-[336px]">
-                        <Input
+                        <!-- <Input
                             type="number"
                             placeholder="2"
                             class="w-full"
@@ -684,7 +695,16 @@ async function confirmDelete() {
                             class="max-w-[205px] w-full"
                             disabled="true"
                             v-model="generalTrip.bufferTime.duration"
-                        />
+                        /> -->
+                        <div class="bg-base-20 rounded">
+                                    <Input
+                                    v-model="generalTrip.bufferTime.time"
+                                    v-numericOnly
+                                        class="max-w-[163px] !rounded  !rounded-r-[0]"
+                                        type="number"
+                                    />
+                                    <label class="text-sm py-2.5 px-4 " for="">Day(s)</label>
+                                </div>
                     </div>
                 </div>
                 <!-- field -->
@@ -1045,14 +1065,24 @@ async function confirmDelete() {
                                         </div>
                                         <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
                                             <div class="flex items-center flex-wrap gap-3.5">
-                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative">
+                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative flex ">
                                                     <Input
-                                                        class="input-time font-medium min-w-[136px]"
+                                                        class="input-time !px-3 font-medium w-[79px] rounded-r-[0]"
                                                         type="time"
                                                         v-model="date.timeSlots[timeIndex]"
                                                         />
-                                                    <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
-                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)"/>
+                                                        <SelectField
+                                                                :lists="
+                                                                    dayNight
+                                                                "
+                                                                v-model="selectedDayNight"
+                                                                valueKey="slug"
+                                                                nameKey="title"
+                                                                :time="true"
+                                                                class="max-w-[144px] w-full "
+                                                            />
+                                                    <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:opacity-80">
+                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)" class="w-3 h-3"/>
                                                     </span>
                                                 </span>   
                                                 <span class="text-primary-100 cursor-pointer hover:opacity-80">
@@ -1582,6 +1612,9 @@ input[type=time].input-time::-webkit-datetime-edit-minute-field {
   padding: 19px 4px;
 }
 input[type="time"].input-time::-webkit-calendar-picker-indicator {
+   display: none;
+}
+input[type="time"].input-time::-webkit-datetime-edit-ampm-field {
    display: none;
 }
 
