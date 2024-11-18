@@ -94,7 +94,7 @@
         <div class="space-y-2">
             <h4 class="text-tc_base">Price Details</h4>
             <div class="space-y-1">
-                <h3 class="text-tc_sm">Traveller(s):</h3>
+                <label class="text-tc_sm font-semibold block">Traveller(s):</label>
 
                
                     <label class="max-w-[210px]  align-middle w-full leading-[1.5] space-y-1" for="">
@@ -167,7 +167,7 @@
         
 
             <div class="space-y-1">
-                <h3 class="text-tc_sm">Accommodation</h3>
+                <label class="text-tc_sm font-semibold block">Accommodation</label>
                 <div class="space-y-1">
                 @foreach ($tripRoomsSummary as $tripRoom)
                     <div class="flex justify-between items-center gap-4 ">
@@ -208,7 +208,7 @@
             </div>
             <div class="space-y-1">
                 
-                <h3 class="text-tc_sm">Add-ons</h3>
+                <label class="text-tc_sm font-semibold block"> Extra Services</label>
                 <div class="space-y-1">
                     @foreach ($initialServicesForReference as $service)
                         @if ($service["quantity"] > 0)
@@ -218,7 +218,7 @@
                                     <div
                                         class="[rgb(var(--base-color-80))] text-tc_xs"
                                     >
-                                        {{ $service["service_title"] }}
+                                        {{ $service["service_title"] }}:
                                         <span
                                             class="[rgb(var(--base-color-70))] "
                                         >
