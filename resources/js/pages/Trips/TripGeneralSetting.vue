@@ -748,7 +748,7 @@ const selectedEditorTools = getAllTools();
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         id="tour_type_single"
@@ -760,7 +760,7 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_single"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Activity/Single-Day
                                     </label>
@@ -776,7 +776,7 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_multi"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Multi Day
                                     </label>
@@ -797,26 +797,27 @@ const selectedEditorTools = getAllTools();
                             >
                         </div>
                         <div class="" v-if="generalTrip.type=='single day'">
-                            <div class="flex items-center gap-1.5">
-                                <div class="">
-                                    <label for="">Hours</label>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-base-20 rounded">
                                     <Input
                                         v-model="generalTrip.hours"
-                                        class="max-w-[100px]"
+                                        class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
                                         type="number"
                                         v-numericOnly
                                     />
+                                    <label class="text-sm py-2.5 px-3.5" for="">Hours</label>
                                 </div>
-
-                                <div class="">
-                                    <label for="">Minutes</label>
+                                <div class="bg-base-20 rounded">
                                     <Input
                                         v-model="generalTrip.minutes"
-                                        class="max-w-[100px]"
+                                        class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
                                         type="number"
                                         v-numericOnly
                                     />
+                                    <label class="text-sm py-2.5 px-3.5" for="">Min(s)</label>
                                 </div>
+
+                           
                             </div>
                             <ValidationError
                                 :errors="validationErrors.hours"
