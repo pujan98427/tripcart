@@ -15,12 +15,13 @@ class GlobalRoomSettingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'           => $this->id,
-            'room_type'    => $this->room_type,
-            'slug'         => $this->slug,
-            'no_of_guests' => $this->no_of_guests,
-            'description'  => $this->description,
-            'status'       => $this->status
+            'id'               => $this->id,
+            'room_type'        => $this->room_type,
+            'slug'             => $this->slug,
+            'no_of_guests'     => $this->no_of_guests,
+            'description'      => $this->description,
+            'long_description' => json_decode($this->long_description, true),
+            'status'           => $this->status
         ];
     }
 }

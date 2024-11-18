@@ -156,7 +156,7 @@ if (!function_exists('layoutSettings')) {
                 })
                 ->first();
             Cache::put($user_page_blocks_cache_name, $results);
-        }   
+        }
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -358,7 +358,7 @@ if (!function_exists('agencyPaymentMethods')) {
         }else{
             $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
             Cache::put($default_gateway_method_conset_cache_name, $methodSlugs??[]);
-        } 
+        }
         if ($methodSlugs) {
             $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_".implode('_', $methodSlugs);
             if (Cache::has($gateway_method_by_method_slug_cache_name)) {
@@ -372,6 +372,7 @@ if (!function_exists('agencyPaymentMethods')) {
     }
 }
 
+//for backend
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {

@@ -8,8 +8,8 @@ import { createToaster } from "@/toast";
 import { onMounted, ref } from "vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import {
-    getGlobalRoomSettings,
-    updateGlobalRoomSettingStatus,
+    getGlobalRoomSettings, removeGlobalRoomSetting, saveGlobalRoomSettings,
+    updateGlobalRoomSettingStatus
 } from "@/services/trip";
 import Subdued from "@/components/Subdued.vue";
 import Input from "@/components/Input.vue";
@@ -20,11 +20,12 @@ import Modal from "@/components/Modal.vue";
 import Editor from "@/components/Editor.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import DeleteModal from "@/components/DeleteModal.vue";
 const globalRoomSettings = ref([]);
 const toast = createToaster();
 const loading = ref(true);
 const AccommodationModal = ref(false);
-const selectedEditorTools = getSelectedTools(["header"]);
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const currentRoom = ref({});
 const longDescription = ref("");
 
@@ -37,6 +38,22 @@ const updateStatus = async (slug) => {
         toast.success("Status updated");
     } catch (error) {
         toast.error("Error in updating status");
+    }
+};
+
+const storeGlobalRoomSettings = async () => {
+    try {
+        globalRoomSettings.value.forEach((globalRoomSetting) => {
+            globalRoomSetting.long_description = JSON.stringify(globalRoomSetting.long_description);
+        });
+        await saveGlobalRoomSettings(globalRoomSettings.value);
+        toast.success("Saved !!!");
+    } catch (error) {
+        if (error.response.status === 422) {
+            toast.error(error.response.data.message);
+            return;
+        }
+        toast.error("Error in updating data");
     }
 };
 const fetchGlobalRoomSettings = async () => {
@@ -62,6 +79,42 @@ const toggleModal = (globalRoomSetting = "") => {
         currentRoom.value = {};
     }
     AccommodationModal.value = !AccommodationModal.value;
+};
+
+
+const deleteGlobalRoomSetting = async (index, slug = null): void => {
+    if (slug) {
+        try {
+            await removeGlobalRoomSetting(slug);
+            globalRoomSettings.value.splice(index, 1);
+            toast.success("Deleted successfully");
+        } catch (error) {
+            toast.error("Error while deleting Room Setting");
+        }
+    }
+};
+
+const show_delete_modal = ref(false);
+const roomSettingIndex = ref("");
+const deleteSlug = ref("");
+
+const toggleDeleteModal = (index, slug: string): void => {
+    if (slug) {
+        show_delete_modal.value = !show_delete_modal.value;
+        deleteSlug.value = slug;
+        roomSettingIndex.value = index;
+    }else {
+        globalRoomSettings.value.splice(index, 1);
+    }
+};
+
+const confirmDelete = (): void => {
+    show_delete_modal.value = false;
+    deleteGlobalRoomSetting(roomSettingIndex.value, deleteSlug.value);
+};
+
+const cancelDelete = (): void => {
+    show_delete_modal.value = false;
 };
 </script>
 
@@ -191,9 +244,15 @@ const toggleModal = (globalRoomSetting = "") => {
                                                 >
                                                 <switch-toggle
                                                     v-model="globalRoomSetting.status"
+                                                    @update:model-value="
+                                                    updateStatus(
+                                                        globalRoomSetting.slug,
+                                                    )
+                                                "
                                                 />
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    @click="toggleDeleteModal(index, globalRoomSetting.slug)"
                                                 >
                                                     <DeleteSvg />
                                                     <span
@@ -210,6 +269,21 @@ const toggleModal = (globalRoomSetting = "") => {
                                     </tr>
                                 </transition-group>
                             </tbody>
+                            <transition
+                                enter-active-class="transition ease-out duration-100"
+                                enter-from-class="transform opacity-0 scale-95"
+                                enter-to-class="transform opacity-100 scale-100"
+                                leave-active-class="transition ease-in duration-75"
+                                leave-from-class="transform opacity-100 scale-100"
+                                leave-to-class="transform opacity-0 scale-95"
+                            >
+                                <DeleteModal
+                                    v-if="show_delete_modal"
+                                    @confirmDelete="confirmDelete"
+                                    @cancelDelete="cancelDelete"
+                                    submitting
+                                />
+                            </transition>
                         </table>
                     </div>
                     <ButtonOutline class="py-[11px] px-6 mt-6"
@@ -220,7 +294,7 @@ const toggleModal = (globalRoomSetting = "") => {
                     </ButtonOutline>
                     <div class="border-t border-base-30 mt-6 mb-8"></div>
                     <div class="flex gap-4">
-                        <Button type="submit" class="py-2.5 px-6">
+                        <Button type="submit" class="py-2.5 px-6" @button-clicked="storeGlobalRoomSettings">
                             Save
                         </Button>
                         <Button :outline="true" class="py-2.5 px-6">
@@ -232,7 +306,7 @@ const toggleModal = (globalRoomSetting = "") => {
                         :title="currentRoom.room_type"
                         @close-modal="AccommodationModal = !AccommodationModal"
                     >
-                        <div class="mt-6">
+                        <div class="mt-6 accommodation-editor">
                             <Editor
                                 :gallery-image-tool="true"
                                 :autofocus="true"
@@ -250,3 +324,8 @@ const toggleModal = (globalRoomSetting = "") => {
         </main>
     </Layout>
 </template>
+<style>
+.accommodation-editor .codex-editor__redactor {
+    padding-bottom: 200px !important;
+}
+</style>

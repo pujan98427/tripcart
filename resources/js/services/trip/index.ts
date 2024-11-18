@@ -287,6 +287,14 @@ export async function getGlobalRoomSettings() {
     return await Api().get("/global-room-settings/");
 }
 
+export async function saveGlobalRoomSettings(formData) {
+    return await Api().post("/global-room-settings/", formData);
+}
+
+export async function removeGlobalRoomSetting(slug) {
+    return await Api().delete(`/global-room-settings/${slug}`);
+}
+
 export async function getSelectedGlobalRoomSettings() {
     return await Api().get("/selected-global-room-settings/");
 }
