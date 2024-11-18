@@ -104,8 +104,8 @@ class Stripe extends Payment
         $userCredentials = $this->getUserCredentials();
 
         $this->config = [
-            'publishable_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-            'secret_key' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
+            'publishable_key' => $userCredentials["publishableKey"],
+            'secret_key' => $userCredentials["secretKey"],
         ];
     }
 

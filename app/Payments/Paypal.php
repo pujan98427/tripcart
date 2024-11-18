@@ -116,8 +116,8 @@ class Paypal extends Payment
             'mode' => $paymentMode,
             // Can only be 'sandbox' Or 'live'. If empty or invalid, 'live' will be used.
             $paymentMode => [
-                'client_id' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
-                'client_secret' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
+                'client_id' => $userCredentials["clientId"],
+                'client_secret' => $userCredentials["secret"],
             ],
 
             'payment_action' => 'Sale',

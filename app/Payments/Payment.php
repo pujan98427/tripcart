@@ -38,29 +38,17 @@ abstract class Payment
      */
     public function getUserCredentials(): array
     {
-        $this->paymentGateway = $this->paymentGatewayRepository->getUserCredentialsByUserIdAndType(
-            $this->booking->agency_id,
-            $this->paymentGatewayType
-        );
-
-        if ($this->paymentGateway->userCredentials->isEmpty()) {
-            throw new UserPaymentCredentialNotFoundException('User payment credential not found for payment');
-        }
-        $credentialFields = $this->paymentGateway->credentialFields->toArray();
-        $userCredentials = $this->paymentGateway->userCredentials->toArray();
-        $credentials = [];
-
-        foreach ($userCredentials as $userCredential) {
-            $fieldId = $userCredential['payment_gateway_credential_field_id'];
-            foreach ($credentialFields as $credentialField) {
-                if ($credentialField['id'] === $fieldId) {
-                    $credentials[$credentialField['key_type']] = Crypt::decryptString($userCredential['value']);
-                }
+        $this->paymentGateway = PaymentGateway::with(["credentialFields.agencyCredential"])->whereHas('credentialFields.agencyCredential')->where('type',$this->paymentGatewayType)->first();
+        if($this->paymentGateway){
+            $credentials = [];
+            foreach($this->paymentGateway->credentialFields as $credentialField){
+                $credentials[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
             }
+            return $credentials;
         }
-
-        return $credentials;
+        throw new UserPaymentCredentialNotFoundException('User payment credential not found for payment');
     }
+
 
     public function cancelPayment(PaymentModel $payment, int $userId): bool
     {
