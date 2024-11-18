@@ -28,7 +28,7 @@ const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
 const soldOutForm = ref({});
-const soldOutButtonLabel = ref("Ask a Question");
+const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
 
 async function getTripHighlight() {
@@ -48,26 +48,26 @@ async function fetchInquiryForm() {
         const response = await getFormData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            if (response.data.data?.inquiryForm.form) {
+            const inquiryData = response.data.data?.inquiryForm.form;
+            if (inquiryData) {
                 inquiryForm.value = {
-                    title: response.data.data?.inquiryForm.form.title,
-                    slug: response.data.data?.inquiryForm.form.slug,
+                    title: inquiryData.title,
+                    slug: inquiryData.slug 
                 };
-                buttonLabel.value =
-                    response.data.data?.inquiryForm.form.button_label;
-            }else{
-                const inquireForm = customForms.value.find((form) => form.slug == "inquiry-form");
-                if(inquireForm){
-                    inquiryForm.value = {...inquireForm};
-                }
+                buttonLabel.value = inquiryData.button_label;
+            } else {
+                inquiryForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
             }
-            if (response.data.data?.soldOutForm?.form) {
+
+            const soldOutData = response.data.data?.soldOutForm?.form;
+            if (soldOutData) {
                 soldOutForm.value = {
-                    title: response.data.data?.soldOutForm.form.title,
-                    slug: response.data.data?.soldOutForm.form.slug,
+                    title: soldOutData.title,
+                    slug: soldOutData.slug 
                 };
-                soldOutButtonLabel.value =
-                    response.data.data?.soldOutForm.form.button_label;
+                soldOutButtonLabel.value = soldOutData.button_label;
+            } else {
+                soldOutForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
             }
             loadEditor.value = true;
         }
