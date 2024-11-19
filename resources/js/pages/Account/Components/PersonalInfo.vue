@@ -16,6 +16,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
+import { useRouter } from 'vue-router';
 import "vue-select/dist/vue-select.css";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -23,6 +24,7 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
+const router = useRouter();
 
 const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>(
@@ -80,8 +82,11 @@ async function updateProfile() {
         usernameLoading.value = false;
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
-        toast.success(response.data.message);
         await authStore.fetchUser();
+        if(response.data.data.isEmailChanged){
+            toast.success(response.data.message);
+            router.push({ name: 'verify-email' });
+        }
     } catch (error) {
         validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
@@ -364,7 +369,6 @@ watch(
                         v-model="profile.email"
                         type="email"
                         placeholder="Enter email address"
-                        :disabled="profile.email_verified"
                     />
                     <ValidationError
                         v-if="validationErrors.email"

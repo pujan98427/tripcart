@@ -22,6 +22,7 @@ class UpdateProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'email' => 'required|email',
             'username' => 'required|string',
             'first_name' => 'required|string',
             'last_name' => 'required|string',
