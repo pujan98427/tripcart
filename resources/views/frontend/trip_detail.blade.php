@@ -130,6 +130,7 @@
                         >
                             <x-overview
                                 :content="$tripDescription"
+                                title=""
                                 page="trip_description"
                             />
                         </section>

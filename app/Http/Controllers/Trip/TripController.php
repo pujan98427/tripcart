@@ -376,7 +376,7 @@ class TripController extends Controller
     public function allTrips()
     {
         return ApiResponse::success([
-            'trips' => userAgency()?->trips()->select(['id', 'name as label'])->where(
+            'trips' => userAgency()?->trips()->select(['id', 'name as label', 'duration_value_day', 'duration_type'])->where(
                 'initial_factory',
                 0
             )->where('is_active', 1)->get()
