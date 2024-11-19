@@ -28,7 +28,7 @@ onMounted(() => {
 
 watch( props, () => {
     getNavigations();
-});
+}, { deep: true });
 </script>
 <template>
     
