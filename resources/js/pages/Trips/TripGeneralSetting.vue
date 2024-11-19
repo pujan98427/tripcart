@@ -452,7 +452,22 @@ watch(
     },
     { deep: true },
 );
-
+watch(
+    () => generalTrip.value.hours,
+    (hours) => {
+        generalTrip.value.hours = hours>=0?hours:0;
+    },
+);
+watch(
+    () => generalTrip.value.minutes,
+    (minutes) => {
+        if(minutes<0){
+            generalTrip.value.minutes = 0;
+        }else if(minutes > 59){
+            generalTrip.value.minutes = 59;
+        }
+    },
+);
 /**
  * Trip image handling
  */
@@ -642,6 +657,8 @@ function updateAgeRange(count: string, index: number): void {
 }
 
 const selectedEditorTools = getAllTools();
+
+
 </script>
 
 <template>
