@@ -2,6 +2,9 @@
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($post->title)])
 @endsection
+@push("styles")
+    @vite('resources/js/editor.js')
+@endpush
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -29,7 +32,7 @@
     }
     @supports (animation-timeline: view()){
     .editor-content img{
-      
+
         animation:fade-in2 linear forwards;
         animation-timeline:view();
         animation-range:entry -100px;
@@ -37,7 +40,7 @@
 }
 @keyframes fade-in2{
     from {
-       
+
     opacity: 0;
     scale: 0.95;
   }
@@ -68,8 +71,8 @@
             @endforeach
         </span>
             <h1 class="text-tc_6xl title ">{{ $post->title }}</h1>
-            
-        
+
+
             <div
                 class="mt-4 inline-flex text-tc_sm items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 post-author">
                 @if ($post->author)
@@ -90,8 +93,8 @@
         @if ($post->featured_image)
             <figure class="container-1320 mx-auto mt-10 md:mt-14 text-center feature-img">
                 <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
-                width="{{$post->defaultImage->image->width }}" height="{{$post->defaultImage->image->height }}"  
-                
+                width="{{$post->defaultImage->image->width }}" height="{{$post->defaultImage->image->height }}"
+
                 >
                 {{-- @else
                 <img src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
@@ -104,8 +107,8 @@
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
-                <textarea type="hidden" id="blocks" class="hidden" name="blocks"
-                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
+{{--                <textarea type="hidden" id="blocks" class="hidden" name="blocks"--}}
+{{--                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>--}}
             </div>
         @endif
 
@@ -167,8 +170,8 @@
                     <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
                     <p class="mt-2   bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
-                    
-                    
+
+
                     <div
                             class="flex items-center justify-center md:justify-start gap-4 mt-6 social-links"
                         >
@@ -326,7 +329,10 @@
                 document.getElementById("CustomForm{{ $customFormId }}").submit();
             }
         @endforeach
+        // Call the initializeEditor function
+        document.addEventListener('DOMContentLoaded', () => {
+            reInitializeEditor(@json($post->description ?? ''));
+        });
     </script>
 @endpush
 
-@vite('resources/js/editor.js')

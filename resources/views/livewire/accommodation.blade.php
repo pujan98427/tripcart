@@ -22,7 +22,9 @@
                     class="relative sm:max-w-[300px] lg:max-w-[200px] xl:max-w-[300px] max-sm:w-full"
                 >
                     <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
-                        <span x-on:click="accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
+{{--                        <span x-on:click="accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>--}}
+{{--                        <span x-on:click="accommodationDetailToggle=!accommodationDetailToggle; $wire.set('selectedRoomIndex', {{ $index }})" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>--}}
+                        <span x-on:click="accommodationDetailToggle=!accommodationDetailToggle; $wire.toggleAccommodationDetail({{ $index }})" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
                     </h3>
                     <p class="mt-2 text-tc_sm addon-description leading-[1.73]">
                         {{ $tripRoom["global_room_setting"]["description"] }}
@@ -115,7 +117,7 @@
                     class="bg-white relative rounded-2xl px-6 pt-10 pb-20 "
                 >
                     <h3 class="text-tc_4xl text-center ">
-                        Single Room
+                        {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["room_type"]) ?? "Room" }}
                     </h3>
                     <button
                         class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
@@ -124,8 +126,10 @@
                         <x-svgs.CrossSvg />
                     </button>
                     <div class="max-w-[650px] mx-auto mt-6 editor-content">
-                        <p>When it comes to travel, finding the right accommodation can make or break your experience. For solo travelers, the Single Room Accommodation is often the perfect choice, offering a balance of comfort, privacy, and affordability.z</p>
-
+                        <div id="editorjs"></div>
+                        <textarea type="hidden" id="blocks" name="blocks" hidden>
+                            {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["long_description"]) ?? "" }}
+                        </textarea>
                     </div>
 
                 </div>
@@ -134,3 +138,15 @@
     </div>
 
 </div>
+@push('scripts')
+    @vite("resources/js/editor.js")
+
+    <script>
+        // Call the initializeEditor function
+        document.addEventListener('DOMContentLoaded', () => {
+            Livewire.on('accommodationDetailToggleEvent', (data) => {
+                reInitializeEditor(data[0]);
+            });
+        });
+    </script>
+@endpush

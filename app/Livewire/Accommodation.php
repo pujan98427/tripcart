@@ -15,6 +15,7 @@ class Accommodation extends Component
     public string $currency = '';
     public int $travellerCount = 1;
     public int $nomadTraveller = 1;
+    public mixed $selectedRoomIndex = null;
     /**
      * Mount the component with initial data.
      *
@@ -40,6 +41,7 @@ class Accommodation extends Component
             $tripRoom['enabled'] = true;
             return $tripRoom;
         })->toArray();
+//        dd($this->tripRooms);
 
         if (count($oldData)) {
             $this->travellerCount = count($oldData['person']) ?? 1;
@@ -52,6 +54,13 @@ class Accommodation extends Component
 
         $this->currency = $currency;
         $this->oldData  = $oldData;
+    }
+
+    public function toggleAccommodationDetail($index)
+    {
+        $this->selectedRoomIndex = $index;
+        $desc = $this->tripRooms[$index]['global_room_setting']['long_description'] ?? '';
+        $this->dispatch('accommodationDetailToggleEvent', $desc);
     }
 
     /**

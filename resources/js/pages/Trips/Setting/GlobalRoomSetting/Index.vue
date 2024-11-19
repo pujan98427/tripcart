@@ -43,10 +43,14 @@ const updateStatus = async (slug) => {
 
 const storeGlobalRoomSettings = async () => {
     try {
-        globalRoomSettings.value.forEach((globalRoomSetting) => {
-            globalRoomSetting.long_description = JSON.stringify(globalRoomSetting.long_description);
-        });
-        await saveGlobalRoomSettings(globalRoomSettings.value);
+        // copying the object and converting the long_description to string
+        const clonedSettings = globalRoomSettings.value.map(setting => ({
+            ...setting,
+            long_description: JSON.stringify(setting.long_description)
+        }));
+
+        await saveGlobalRoomSettings(clonedSettings);
+
         toast.success("Saved !!!");
     } catch (error) {
         if (error.response.status === 422) {

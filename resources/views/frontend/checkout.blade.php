@@ -2,7 +2,9 @@
 @section("title")
     Checkout
 @endsection
-
+@push("styles")
+    @vite('resources/js/editor.js')
+@endpush
 @section("content")
     @php
         $path = public_path("js/nationalities.json");
