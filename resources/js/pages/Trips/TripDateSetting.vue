@@ -202,6 +202,49 @@ const removeTimeSlot = (index, timeIndex) => {
     dates.value[index].timeSlots.splice(timeIndex, 1);
 }
 
+const validateTime = (index, timeIndex, flag = '') => {
+    const timeSlot = dates.value[index]?.timeSlots[timeIndex];
+    if (!timeSlot) return;
+
+    const counter = timeSlot[flag];
+    const normalizedFlag = flag.toLowerCase().trim();
+
+    switch (normalizedFlag) {
+        case 'hour': {
+            let hour, presenter;
+            if (counter < 1) {
+                hour = "01";
+                presenter = 'AM';
+            } else if (counter > 12 && counter <= 24) {
+                hour = (counter - 12).toString().padStart(2, '0');
+                presenter = 'PM';
+            } else {
+                hour = (Math.min(counter, 12)).toString().padStart(2, '0');
+                presenter = counter > 12 ? 'PM' : 'AM';
+            }
+            timeSlot.hour = hour;
+            timeSlot.presenter = presenter;
+            break;
+        }
+        case 'minute': {
+            let minute;
+            if (counter < 0) {
+                minute = "00";
+            } else if (counter > 59) {
+                minute = "59";
+            } else {
+                minute = counter.toString().padStart(2, '0');
+            }
+            timeSlot.minute = minute;
+            break;
+        }
+        default:
+            // No action for unsupported flags
+            break;
+    }
+};
+
+
 const convertTo24HourFormat = (timeStr) => {
     // Split the input into time and period (AM/PM)
     let [time, period] = timeStr.split(" ");
@@ -1148,12 +1191,14 @@ const dayNight = ref([
                                                                 type="number"
                                                                 v-model="timeSlot.hour"
                                                                 placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'hour')"
                                                                 />
                                                                 <span class="">:</span>
                                                                 <input
                                                                 class="rounded-l-lg pl-2 pr-1 w-9 openInput placeholder-base-100 remove-spin-button"
                                                                 type="number"
                                                                 placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'minute')"
                                                                 v-model="timeSlot.minute"
                                                                 />
 
