@@ -1066,11 +1066,22 @@ const selectedDayNight = ref(dayNight.value[0].slug);
                                         <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
                                             <div class="flex items-center flex-wrap gap-3.5">
                                                 <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative flex ">
-                                                    <Input
-                                                        class="input-time !px-3 font-medium w-[79px] rounded-r-[0]"
-                                                        type="time"
-                                                        v-model="date.timeSlots[timeIndex]"
-                                                        />
+                                                    <div class="flex items-center font-medium  border px-1 border-base-30 max-w-[84px] rounded-l-lg ">
+                                                            <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
+                                                                type="number"
+                                                                v-model="date.timeSlots[timeIndex]"
+                                                                placeholder="--"
+                                                                />
+                                                                <span class="">:</span>
+                                                                <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput placeholder-base-100 remove-spin-button"
+                                                                type="number"
+                                                                placeholder="--"
+                                                                v-model="date.timeSlots[timeIndex]"
+                                                                />
+
+                                                        </div>
                                                         <SelectField
                                                                 :lists="
                                                                     dayNight
@@ -1603,7 +1614,7 @@ const selectedDayNight = ref(dayNight.value[0].slug);
     </div>
 </template>
 <style scoped>
-input[type=time].input-time::-webkit-datetime-edit-hour-field {
+/* input[type=time].input-time::-webkit-datetime-edit-hour-field {
   padding: 19px 4px;
 }
 
@@ -1616,6 +1627,18 @@ input[type="time"].input-time::-webkit-calendar-picker-indicator {
 }
 input[type="time"].input-time::-webkit-datetime-edit-ampm-field {
    display: none;
+} */
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
 
 </style>
