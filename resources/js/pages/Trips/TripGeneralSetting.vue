@@ -832,9 +832,7 @@ const selectedEditorTools = getAllTools();
                                         v-numericOnly
                                     />
                                     <label class="text-sm py-2.5 px-3.5" for="">Min(s)</label>
-                                </div>
-
-                           
+                                </div>                           
                             </div>
                             <ValidationError
                                 :errors="validationErrors.hours"
@@ -846,30 +844,14 @@ const selectedEditorTools = getAllTools();
                             />
                         </div>
                         <div class="" v-else>
-                            <div class="flex items-center gap-1.5">
-                                <div class="">
-                                    <Input
-                                        v-model="generalTrip.duration_value_day"
-                                        class="max-w-[100px]"
-                                        type="text"
-                                        v-numericOnly
-                                    />
-                                </div>
-
-                                <div class="">
-                                    <SelectField
-                                        v-model="generalTrip.duration_type"
-                                        :lists="duration"
-                                        class="min-w-[100px] w-full"
-                                        nameKey="title"
-                                        valueKey="slug"
-                                        disabled="true"
-                                    />
-
-                                    <ValidationError
-                                        :errors="validationErrors.duration_type"
-                                    />
-                                </div>
+                            <div class="bg-base-20 rounded">
+                                <Input
+                                    v-model="generalTrip.duration_value_day"
+                                    class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                    type="text"
+                                    v-numericOnly
+                                />
+                                <label class="text-sm py-2.5 px-3.5" for="">Day(s)</label>
                             </div>
                             <ValidationError
                                 :errors="validationErrors.duration_value_day"
