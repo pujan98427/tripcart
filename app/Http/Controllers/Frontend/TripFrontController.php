@@ -153,6 +153,17 @@ class TripFrontController extends Controller
                         ->limit(3)
                         ->orderBy('created_at', 'desc')
                         ->get();
+                    $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
+                    foreach($relatedTripSlugs as $relatesSlug){
+                        $relates_to_trips_cache_name = "relates_to_{$relatesSlug}_trips_".clientDomainKey();
+                        $relates_to_trips = [];
+                        if (Cache::has($relates_to_trips_cache_name)){
+                            $relates_to_trips = Cache::get($relates_to_trips_cache_name);
+                        }
+                        array_push($relates_to_trips, $slug);
+                        $relates_to_trips=array_unique($relates_to_trips);
+                        Cache::put($relates_to_trips_cache_name, $relates_to_trips);
+                    }
                     Cache::put($related_trips_cache_name, $related_trips);
                 }
 
