@@ -7,6 +7,7 @@ use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\User;
 use App\Models\UserPageBlock;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +21,7 @@ use Stripe\Stripe;
  * @return string
  */
 if (!function_exists('throttleKey')) {
-    function throttleKey($key='')
+    function throttleKey($key = '')
     {
         return Str::lower(request()->ip()) . "|$key";
     }
@@ -62,7 +63,8 @@ if (!function_exists('decode')) {
 }
 
 if (!function_exists('generateMonthlyArray')) {
-    function generateMonthlyArray() {
+    function generateMonthlyArray()
+    {
         // Initialize the starting date and end date
         $startDate = new DateTime('first day of this month'); // 'first day of this month' gives the current month
         $endDate = new DateTime('first day of this month');
@@ -143,7 +145,7 @@ if (!function_exists('layoutSettings')) {
         $user_page_blocks_cache_name = "user_page_blocks_{$agencyID}";
         if (Cache::has($user_page_blocks_cache_name)) {
             $results = Cache::get($user_page_blocks_cache_name);
-        }else{
+        } else {
             $results = DB::table('user_page_blocks')
                 ->where('agency_id', $agencyID)
                 ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -156,7 +158,7 @@ if (!function_exists('layoutSettings')) {
                 })
                 ->first();
             Cache::put($user_page_blocks_cache_name, $results);
-        }   
+        }
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -352,23 +354,23 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         $gatewayMethod = [];
-        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_".clientDomainKey();
+        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_" . clientDomainKey();
         if (Cache::has($default_gateway_method_conset_cache_name)) {
             $methodSlugs = Cache::get($default_gateway_method_conset_cache_name);
-        }else{
+        } else {
             $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
-            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs??[]);
-        } 
+            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs ?? []);
+        }
         if ($methodSlugs) {
-            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_".implode('_', $methodSlugs);
+            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_" . implode('_', $methodSlugs);
             if (Cache::has($gateway_method_by_method_slug_cache_name)) {
                 $gatewayMethod = Cache::get($gateway_method_by_method_slug_cache_name);
-            }else{
+            } else {
                 $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
-                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod??[]);
+                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod ?? []);
             }
         }
-        return $gatewayMethod?$gatewayMethod:[];
+        return $gatewayMethod ? $gatewayMethod : [];
     }
 }
 
@@ -485,16 +487,40 @@ if (!function_exists('nextBill')) {
         if ($nextTime) {
             $billingDays = ++$billingDays;
         }
-        $plan      = $stripe->plans->retrieve($priceKey);
-        $billPrice = $plan->amount;
 
-        $dailyRate      = $billPrice / $totalBillingDays;
+        $plan = $stripe->plans->retrieve($priceKey);
+        $billPrice = $plan->amount;
+        $dailyRate = $billPrice / $totalBillingDays;
         $proratedAmount = round($dailyRate * $billingDays);
+        if (agencySubscriptionTime() < 3) {
+            $nextBillAmount = Cashier::formatAmount(100);
+        } else {
+            $nextBillAmount = Cashier::formatAmount($proratedAmount);
+        }
+
         return [
             'next_bill_date'            => $currentDate->format('j F, Y'),
             'next_bill_prorated_amount' => $proratedAmount,
-            'next_bill_amount'          => Cashier::formatAmount($proratedAmount),
+            'next_bill_amount'          => $nextBillAmount,
             'ends_at'                   => $ends_at
         ];
+    }
+}
+if (!function_exists('agencySubscriptionTime')) {
+    function checkSubscriptionTime()
+    {
+        $agency = userAgency();
+        $isWithinThreeMonths = $agency->created_at->greaterThanOrEqualTo(Carbon::now()->subMonths(4));
+        return $isWithinThreeMonths;
+    }
+}
+if (!function_exists('agencySubscriptionTime')) {
+    function agencySubscriptionTime()
+    {
+        $agency = userAgency() ?: agency();
+        $createdAt = $agency->created_at;
+        $currentDate = Carbon::now();
+        $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
+        return $subscriptionDurationInMonths;
     }
 }
