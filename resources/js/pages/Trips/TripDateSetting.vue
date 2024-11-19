@@ -199,7 +199,7 @@ const addTimeSlot = (index) => {
 }
 
 const removeTimeSlot = (index, timeIndex) => {
-    // dates.value[index].timeSlots.splice(timeIndex, 1);
+    dates.value[index].timeSlots.splice(timeIndex, 1);
 }
 
 const convertTo24HourFormat = (timeStr) => {
