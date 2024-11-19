@@ -13,6 +13,7 @@ import {
     storeFocusKeyword,
 } from "@/services/seo";
 import { useEventBus } from "@/eventBus";
+import ToolTip from "@/components/ToolTip.vue";
 const { onEvent, offEvent } = useEventBus();
 const expandFaq = ref(false);
 const seoTest = ref(true);
@@ -66,34 +67,38 @@ const errors = ref({
 const seoData = ref({
     title: "",
     description: "",
-    width:{
+    width: {
         titleWidth: 0,
         maxTitleWidth: 580,
         descriptionWidth: 0,
-        maxDescriptionWidth: 920
+        maxDescriptionWidth: 920,
     },
-    preview:{
+    preview: {
         title: "",
-        description: ""
-    }
+        description: "",
+    },
 });
 const tripDetails = ref({});
-
 
 const basicSEOValidator = ref([
     {
         title: "No Focus Keyword found in the SEO Title.",
-        warning:"Don't forget to place the Focus Keyword in the SEO Title.",
+        warning: "Don't forget to place the Focus Keyword in the SEO Title.",
         slug: "focus-keyword-to-seo-title",
         alt: "You’re using the Focus Keyword in your SEO Title. Excellent!",
         status: "fail",
+        tooltip:
+            "An SEO Title is the main headline that appears in search results. Including the keyword in your SEO title helps your content rank higher and draw more clicks. Place it early and keep the title short and clear for best results.",
     },
     {
         title: "Focus Keyword not found in the SEO Meta Description.",
-        warning:"Don't forget to include the Focus Keyword in the SEO Meta Description.",
+        warning:
+            "Don't forget to include the Focus Keyword in the SEO Meta Description.",
         slug: "focus-keyword-to-seo-meta-description",
         alt: "You've included the Focus Keyword in the Meta Description. Awesome!",
         status: "fail",
+        tooltip:
+            "SEO Meta Descriptions are short summaries that appear under the title in search engine results. Add your keyword in the SEO meta description to match user searches and grab attention. Keep it brief and informative to encourage clicks and improve your post's performance.",
     },
     {
         title: "Make sure to include the Focus Keyword in the SEO URL.",
@@ -101,24 +106,29 @@ const basicSEOValidator = ref([
         slug: "focus-keyword-in-url",
         alt: "Focus Keyword is used in the SEO URL. Fantastic!",
         status: "fail",
+        tooltip:
+            "An SEO URL is an optimized web address with keywords that help search engines understand the page’s content. Include the keyword in your SEO URL to make it clear and relevant for both users and search engines. A keyword-rich URL helps improve rankings and click-through rates.",
     },
     {
         title: "Focus Keyword should appear at the beginning of your content.",
-        warning: "Focus Keyword should appear at the beginning of your content.",
+        warning:
+            "Focus Keyword should appear at the beginning of your content.",
         slug: "focus-keyword-at-beginning-of-content",
         alt: "Focus Keyword shows up in the first 10% of the content.",
         status: "fail",
     },
     {
         title: "Focus Keyword isn’t used in the content. Try including it.",
-        warning:"Include the Focus Keyword consistently throughout your content.",
+        warning:
+            "Include the Focus Keyword consistently throughout your content.",
         slug: "focus-keyword-in-content",
         alt: "The Focus Keyword is present throughout the content.",
         status: "fail",
     },
     {
         title: "Word Count: {word_count}. Make sure your content is at least 600 words long.",
-        warning: "Content is {word_count} words long. Consider using at least 600 words.",
+        warning:
+            "Content is {word_count} words long. Consider using at least 600 words.",
         slug: "content-word-count",
         alt: "Word Count: {word_count}. Congrats, your content is at least 600 words!",
         status: "fail",
@@ -127,31 +137,42 @@ const basicSEOValidator = ref([
 const additionalSEOValidator = ref([
     {
         title: "You haven’t used the Focus Keyword in any of the subheadings.",
-        warning:"Make sure your subheadings (H2, H3, H4, etc.) include the Focus Keyword.",
+        warning:
+            "Make sure your subheadings (H2, H3, H4, etc.) include the Focus Keyword.",
         slug: "focus-keyword-in-subheadings",
         alt: "The Focus Keyword is present in the subheading/s.",
         status: "fail",
+        tooltip:
+            "Subheadings are smaller titles used to divide content into sections. They make reading easier and help show search engines what your content is about. Focus keywords in subheadings help search engines understand the content structure improving their relevance for searches.",
     },
     {
         title: "Make sure to include the Focus Keyword in the image alt text.",
-        warning: "Make sure to include the Focus Keyword in the image alt text.",
+        warning:
+            "Make sure to include the Focus Keyword in the image alt text.",
         slug: "focus-keyword-in-image-alt",
         alt: "Image alt text includes Focus Keyword. Good job!",
         status: "fail",
+        tooltip:
+            "Image alt text is a short description of an image on a webpage. It helps search engines understand the image and makes it more accessible for people who can’t see the image. Adding the focus keyword to your image alt text helps search engines understand your images and rank your content better.",
     },
     {
         title: "The Keyword Density is 0. Try to reach around 1%.",
-        warning:"The Keyword Density is 0. Try to reach around 1%.",
+        warning: "The Keyword Density is 0. Try to reach around 1%.",
         slug: "keyword-density",
         alt: "Keyword Density is {focus_keyword_density}. Perfect balance!",
         status: "fail",
+        tooltip:
+            "Keyword Density is the number of times the keyword appears in your content. Adjust your keyword usage to keep it balanced. Use the focus keyword enough to show relevance. But, don't overdo it. It can hurt readability and SEO.",
     },
     {
         title: "URL Length: {slug_character_count}. The URL is longer than recommended.",
-        warning:"URL Length: {slug_character_count}. A longer URL is recommended. Consider lengthening it.",
+        warning:
+            "URL Length: {slug_character_count}. A longer URL is recommended. Consider lengthening it.",
         slug: "url-character-count",
         alt: "URL Length: {slug_character_count}. The URL is {slug_character_count} characters long. Perfect!",
         status: "fail",
+        tooltip:
+            "URL length refers to how many characters are in a webpage's address (URL). Keep your URL length optimal. A well-balanced URL is easier for users and search engines to read, improving both user experience and SEO.",
     },
     {
         title: "Remember to add external links in the content.",
@@ -159,13 +180,17 @@ const additionalSEOValidator = ref([
         slug: "link-out-to-external-resources",
         alt: "The content contains at least 1 external link.",
         status: "fail",
+        tooltip:
+            "External links are hyperlinks in your content that lead to pages on other websites. Including external links to your content adds credibility and context. ",
     },
     {
         title: "Your content contains at least 1 external link, but it is marked as nofollow. Change it to Dofollow.",
-        warning:"Make sure to include DoFollow links to external resources.",
+        warning: "Make sure to include DoFollow links to external resources.",
         slug: "dofollow-links-to-external-resources",
         alt: "Your content contains at least 1 external link that is DoFollow.",
         status: "fail",
+        tooltip:
+            "DoFollow links let search engines follow and pass ranking power to the linked page, improving its SEO. NoFollow links don't pass ranking power, signaling search engines not to index them. ",
     },
     {
         title: "Remember to add internal links in the content.",
@@ -173,19 +198,24 @@ const additionalSEOValidator = ref([
         slug: "internal-links-in-content",
         alt: "You are linking to other resources on your website which is great.",
         status: "fail",
+        tooltip:
+            "Internal links are hyperlinks within your content that connect to other pages on the same website.  Add internal links to your content to connect related pages on your site—help search engines understand your site structure and improve user navigation. ",
     },
     {
         title: "Set a Focus Keyword for this content.",
-        warning:"Your content needs a Focus Keyword. Add one.",
+        warning: "Your content needs a Focus Keyword. Add one.",
         slug: "set-focus-keyword",
         alt: "You’ve never used this Focus Keyword before. Bravo!",
         status: "fail",
+        tooltip:
+            "Ensure your content includes a keyword to define its main topic. Using unique keywords helps diversify your content. Repeated use of keywords signals consistency to search engines.",
     },
 ]);
 const titleReadabilitySEOValidator = ref([
     {
         title: "The Focus Keyword does not appear at the beginning of the SEO Title.",
-        warning:"Ensure the Focus Keyword is positioned at the beginning of the SEO Title.",
+        warning:
+            "Ensure the Focus Keyword is positioned at the beginning of the SEO Title.",
         slug: "focus-keyword-near-beginning-of-seo-title",
         alt: "The Focus Keyword is appropriately placed at the beginning of your SEO Title.",
         status: "fail",
@@ -199,11 +229,14 @@ const titleReadabilitySEOValidator = ref([
     },
 ]);
 
-
 // Create deep copies of the original validators
 const basicSEO = ref(JSON.parse(JSON.stringify(basicSEOValidator.value)));
-const additionalSEO = ref(JSON.parse(JSON.stringify(additionalSEOValidator.value)));
-const titleReadabilitySEO = ref(JSON.parse(JSON.stringify(titleReadabilitySEOValidator.value)));
+const additionalSEO = ref(
+    JSON.parse(JSON.stringify(additionalSEOValidator.value)),
+);
+const titleReadabilitySEO = ref(
+    JSON.parse(JSON.stringify(titleReadabilitySEOValidator.value)),
+);
 
 const reservedFocusKeywords = ref([]);
 const selectedKeywords = ref(props.focusKeywords);
@@ -250,45 +283,59 @@ onUnmounted(() => {
     offEvent("seo-synchronizer");
 });
 // Function to measure text width with specified font properties
-const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
+const canvas = document.createElement("canvas");
+const context = canvas.getContext("2d");
 const getTextWidth = (text, fontStyle) => {
-  context.font = fontStyle;
-  return Math.ceil(context.measureText(text).width);
+    context.font = fontStyle;
+    return Math.ceil(context.measureText(text).width);
 };
 
 // Function to check text width
 const checkTextWidth = (title, description) => {
-    const titleFontStyle = 'normal 400 20px Arial, sans-serif';
-    const descriptionFontStyle = 'normal 400 14px Arial, sans-serif';
+    const titleFontStyle = "normal 400 20px Arial, sans-serif";
+    const descriptionFontStyle = "normal 400 14px Arial, sans-serif";
 
     seoData.value.width.titleWidth = getTextWidth(title, titleFontStyle);
-    seoData.value.width.descriptionWidth = getTextWidth(description, descriptionFontStyle);
+    seoData.value.width.descriptionWidth = getTextWidth(
+        description,
+        descriptionFontStyle,
+    );
 
     if (seoData.value.width.titleWidth > seoData.value.width.maxTitleWidth) {
-        seoData.value.preview.title = truncateTextToFit(title, seoData.value.width.maxTitleWidth, titleFontStyle);
-    }else{
+        seoData.value.preview.title = truncateTextToFit(
+            title,
+            seoData.value.width.maxTitleWidth,
+            titleFontStyle,
+        );
+    } else {
         seoData.value.preview.title = title;
     }
 
-    if (seoData.value.width.descriptionWidth > seoData.value.width.maxDescriptionWidth) {
-        seoData.value.preview.description = truncateTextToFit(description, seoData.value.width.maxDescriptionWidth, descriptionFontStyle);
-    }else{
+    if (
+        seoData.value.width.descriptionWidth >
+        seoData.value.width.maxDescriptionWidth
+    ) {
+        seoData.value.preview.description = truncateTextToFit(
+            description,
+            seoData.value.width.maxDescriptionWidth,
+            descriptionFontStyle,
+        );
+    } else {
         seoData.value.preview.description = description;
     }
 };
 
 // Function to truncate text to fit within the maximum width
 const truncateTextToFit = (text, maxWidth, fontStyle) => {
-  let truncatedText = text;
-  let width = getTextWidth(truncatedText, fontStyle);
+    let truncatedText = text;
+    let width = getTextWidth(truncatedText, fontStyle);
 
-  while (width > maxWidth && truncatedText.length > 0) {
-    truncatedText = truncatedText.slice(0, -1); // Remove last character
-    width = getTextWidth(truncatedText + " ...", fontStyle); // Measure with ellipsis
-  }
+    while (width > maxWidth && truncatedText.length > 0) {
+        truncatedText = truncatedText.slice(0, -1); // Remove last character
+        width = getTextWidth(truncatedText + " ...", fontStyle); // Measure with ellipsis
+    }
 
-  return truncatedText + (width > maxWidth ? "" : " ...");
+    return truncatedText + (width > maxWidth ? "" : " ...");
 };
 
 const fetchSeoSetting = async (): void => {
@@ -304,7 +351,8 @@ const fetchSeoSetting = async (): void => {
         } else {
             seoData.value.title = response.data.data.title;
             seoData.value.description = response.data.data.description;
-            reservedFocusKeywords.value = response?.data?.data?.reserved_focus_keywords??[]
+            reservedFocusKeywords.value =
+                response?.data?.data?.reserved_focus_keywords ?? [];
         }
         checkTextWidth(seoData.value.title, seoData.value.description);
     } catch (error) {
@@ -508,22 +556,33 @@ const pageContent = computed(() => {
 });
 
 function seoStatusCount(seoArray, status) {
-    return computed(() => seoArray.value.filter((el) => el.status === status).length);
+    return computed(
+        () => seoArray.value.filter((el) => el.status === status).length,
+    );
 }
 
 // Usage:
 const basicSeoWarningCount = seoStatusCount(basicSEO, "warning");
 const additionalSeoWarningCount = seoStatusCount(additionalSEO, "warning");
-const titleReadabilitySeoWarningCount = seoStatusCount(titleReadabilitySEO, "warning");
+const titleReadabilitySeoWarningCount = seoStatusCount(
+    titleReadabilitySEO,
+    "warning",
+);
 const basicSeoErrorCount = seoStatusCount(basicSEO, "fail");
 const additionalSeoErrorCount = seoStatusCount(additionalSEO, "fail");
-const titleReadabilitySeoErrorCount = seoStatusCount(titleReadabilitySEO, "fail");
+const titleReadabilitySeoErrorCount = seoStatusCount(
+    titleReadabilitySEO,
+    "fail",
+);
 
 const checkFocusKeyword = async (): void => {
-
     basicSEO.value = JSON.parse(JSON.stringify(basicSEOValidator.value));
-    additionalSEO.value = JSON.parse(JSON.stringify(additionalSEOValidator.value));
-    titleReadabilitySEO.value = JSON.parse(JSON.stringify(titleReadabilitySEOValidator.value));
+    additionalSEO.value = JSON.parse(
+        JSON.stringify(additionalSEOValidator.value),
+    );
+    titleReadabilitySEO.value = JSON.parse(
+        JSON.stringify(titleReadabilitySEOValidator.value),
+    );
 
     if (
         pageContent.value?.blocks &&
@@ -553,15 +612,14 @@ const checkFocusKeyword = async (): void => {
         (el) => el.slug === "focus-keyword-to-seo-title",
     );
 
-    if (focusKeywordsForOperation.length){
+    if (focusKeywordsForOperation.length) {
         if (focusKeywordToSeoTitleIndex !== -1) {
-            const isKeywordInTitle = focusKeywordsForOperation?.some((keyword) =>
-                seoTitle.includes(keyword),
+            const isKeywordInTitle = focusKeywordsForOperation?.some(
+                (keyword) => seoTitle.includes(keyword),
             );
             // Update the status based on whether the keyword is in the title
-            basicSEO.value[focusKeywordToSeoTitleIndex].status = isKeywordInTitle
-                ? "correct"
-                : "fail";
+            basicSEO.value[focusKeywordToSeoTitleIndex].status =
+                isKeywordInTitle ? "correct" : "fail";
         }
 
         // Find the index of the focus keyword to SEO title in basicSEO
@@ -584,15 +642,17 @@ const checkFocusKeyword = async (): void => {
         );
 
         if (focusKeywordInUrlIndex !== -1) {
-            const isKeywordInUrl = focusKeywordsForOperation?.some((keyword) => {
-                const partialSlug = keyword
-                    .trim()
-                    .toLowerCase()
-                    .replace(/\s+/g, "-")
-                    .replace(/[^a-z0-9-]/g, "")
-                    .replace(/-{2,}/g, "-");
-                return props.url.includes(partialSlug);
-            });
+            const isKeywordInUrl = focusKeywordsForOperation?.some(
+                (keyword) => {
+                    const partialSlug = keyword
+                        .trim()
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")
+                        .replace(/[^a-z0-9-]/g, "")
+                        .replace(/-{2,}/g, "-");
+                    return props.url.includes(partialSlug);
+                },
+            );
 
             // Update the status based on whether the keyword is in the URL
             basicSEO.value[focusKeywordInUrlIndex].status = isKeywordInUrl
@@ -621,7 +681,10 @@ const checkFocusKeyword = async (): void => {
             basicSEO.value[focusKeywordAtBeginningOfContentIndex].status =
                 isKeywordAtBeginning ? "correct" : "fail";
             const isStartWith = focusKeywordsForOperation?.some(
-                (keyword) => pageContentText?.toLowerCase().startsWith(keyword.toLowerCase()), // case-insensitive check
+                (keyword) =>
+                    pageContentText
+                        ?.toLowerCase()
+                        .startsWith(keyword.toLowerCase()), // case-insensitive check
             );
             // Set alt text if the focus keyword starts the content
             if (isStartWith) {
@@ -637,14 +700,13 @@ const checkFocusKeyword = async (): void => {
 
         if (focusKeywordInContentIndex !== -1) {
             // Check if any focus keywords are present in the page content
-            const isKeywordInContent = focusKeywordsForOperation?.some((keyword) =>
-                pageContentText?.includes(keyword),
+            const isKeywordInContent = focusKeywordsForOperation?.some(
+                (keyword) => pageContentText?.includes(keyword),
             );
 
             // Update the status based on whether the keyword is in the content
-            basicSEO.value[focusKeywordInContentIndex].status = isKeywordInContent
-                ? "correct"
-                : "fail";
+            basicSEO.value[focusKeywordInContentIndex].status =
+                isKeywordInContent ? "correct" : "fail";
         }
 
         // Find the index of the focus keyword in subheadings in additionalSEO
@@ -665,8 +727,8 @@ const checkFocusKeyword = async (): void => {
                 ?.toLowerCase();
 
             // Check if any focus keyword is in the header content
-            const isInHeaderContent = focusKeywordsForOperation?.some((keyword) =>
-                headerContext?.includes(keyword),
+            const isInHeaderContent = focusKeywordsForOperation?.some(
+                (keyword) => headerContext?.includes(keyword),
             );
 
             // Update the status based on the presence of focus keywords in headers
@@ -686,7 +748,9 @@ const checkFocusKeyword = async (): void => {
             if (images) {
                 // Extract alt texts from images, normalize them, and join into a single string
                 const altTexts = images
-                    .map((el) => el.data.alt?.replaceAll("-", " ").toLowerCase())
+                    .map((el) =>
+                        el.data.alt?.replaceAll("-", " ").toLowerCase(),
+                    )
                     .join(" ");
 
                 // Check if any focus keyword is in the image alt texts
@@ -706,10 +770,10 @@ const checkFocusKeyword = async (): void => {
         );
         if (keywordDensityIndex !== -1) {
             // Appearance of the focus keyword
-            const combinationAppears = focusKeywordsForOperation.length ?
-                pageContentText?.match(
-                    new RegExp(focusKeywordsForOperation.join("|"), "gi"),
-                )?.length || 0  // Default to 0 if null
+            const combinationAppears = focusKeywordsForOperation.length
+                ? pageContentText?.match(
+                      new RegExp(focusKeywordsForOperation.join("|"), "gi"),
+                  )?.length || 0 // Default to 0 if null
                 : 0;
             const wordCount = pageContentText?.split(/\s+/)?.length;
             const keywordDensity = focusKeywordsForOperation.length
@@ -717,19 +781,25 @@ const checkFocusKeyword = async (): void => {
                 : "0.00";
 
             if (combinationAppears) {
-                if(Number(keywordDensity) <= 0.5){
-                    additionalSEO.value[keywordDensityIndex].warning = `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
+                if (Number(keywordDensity) <= 0.5) {
+                    additionalSEO.value[keywordDensityIndex].warning =
+                        `Keyword Density is low at ${keywordDensity}; consider adding the Focus Keyword more frequently.`;
                     additionalSEO.value[keywordDensityIndex].status = "warning";
-                }else if(Number(keywordDensity) > 2.5) {
-                    additionalSEO.value[keywordDensityIndex].title = `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
+                } else if (Number(keywordDensity) > 2.5) {
+                    additionalSEO.value[keywordDensityIndex].title =
+                        `Your Keyword Density is too high at ${keywordDensity}; aim to bring it down to about 1%.`;
                     additionalSEO.value[keywordDensityIndex].status = "fail";
-                }else{
-                    additionalSEO.value[keywordDensityIndex].alt = `Keyword Density is ${keywordDensity}. Perfect balance!`;
+                } else {
+                    additionalSEO.value[keywordDensityIndex].alt =
+                        `Keyword Density is ${keywordDensity}. Perfect balance!`;
                     additionalSEO.value[keywordDensityIndex].status = "correct";
                 }
             } else {
-                additionalSEO.value[keywordDensityIndex].title = additionalSEO.value[keywordDensityIndex].warning = "The Keyword Density is 0. Try to reach around 1%.";
-                additionalSEO.value[keywordDensityIndex].alt = "Keyword Density is {focus_keyword_density}. Perfect balance!";
+                additionalSEO.value[keywordDensityIndex].title =
+                    additionalSEO.value[keywordDensityIndex].warning =
+                        "The Keyword Density is 0. Try to reach around 1%.";
+                additionalSEO.value[keywordDensityIndex].alt =
+                    "Keyword Density is {focus_keyword_density}. Perfect balance!";
                 additionalSEO.value[keywordDensityIndex].status = "fail";
             }
         }
@@ -740,7 +810,6 @@ const checkFocusKeyword = async (): void => {
         );
 
         if (setFocusKeywordIndex !== -1) {
-
             const isInContent = focusKeywordsForOperation?.some((keyword) =>
                 pageContentText?.includes(keyword),
             );
@@ -748,10 +817,11 @@ const checkFocusKeyword = async (): void => {
             const isInReserved = focusKeywordsForOperation?.some((keyword) =>
                 reservedFocusKeywords.value?.includes(keyword),
             );
-            if(isInReserved){
-                additionalSEO.value[setFocusKeywordIndex].status = 'fail';
-                additionalSEO.value[setFocusKeywordIndex].title = "You’ve already used this Focus Keyword in past content.";
-            }else{
+            if (isInReserved) {
+                additionalSEO.value[setFocusKeywordIndex].status = "fail";
+                additionalSEO.value[setFocusKeywordIndex].title =
+                    "You’ve already used this Focus Keyword in past content.";
+            } else {
                 additionalSEO.value[setFocusKeywordIndex].status = isInContent
                     ? "correct"
                     : "warning";
@@ -774,10 +844,9 @@ const checkFocusKeyword = async (): void => {
             // Set status based on the presence of focus keywords in the first half of the title
             titleReadabilitySEO.value[
                 focusKeywordNearBeginningOfSeoTitleIndex
-                ].status = isKeywordNearBeginning ? "correct" : "fail";
+            ].status = isKeywordNearBeginning ? "correct" : "fail";
         }
     }
-
 
     // Find the index of the content word count in basicSEO
     const contentWordCountIndex = basicSEO.value.findIndex(
@@ -788,12 +857,19 @@ const checkFocusKeyword = async (): void => {
         const wordCount = pageContentText?.split(/\s+/)?.length;
 
         // Replace placeholders with the word count
-        basicSEO.value[contentWordCountIndex].warning = basicSEO.value[contentWordCountIndex].warning.replaceAll("{word_count}", wordCount);
-        basicSEO.value[contentWordCountIndex].title = basicSEO.value[contentWordCountIndex].title.replaceAll("{word_count}", wordCount);
-        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[contentWordCountIndex].alt.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].warning = basicSEO.value[
+            contentWordCountIndex
+        ].warning.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].title = basicSEO.value[
+            contentWordCountIndex
+        ].title.replaceAll("{word_count}", wordCount);
+        basicSEO.value[contentWordCountIndex].alt = basicSEO.value[
+            contentWordCountIndex
+        ].alt.replaceAll("{word_count}", wordCount);
 
         // Update the status based on word count
-        basicSEO.value[contentWordCountIndex].status = wordCount >= 600 ? "correct" : "fail";
+        basicSEO.value[contentWordCountIndex].status =
+            wordCount >= 600 ? "correct" : "fail";
     }
 
     // Find the index of the URL character count in additionalSEO
@@ -804,17 +880,16 @@ const checkFocusKeyword = async (): void => {
     if (urlCharacterCountIndex !== -1) {
         const slugCharacterCount = props.url.length;
         // Replace placeholders in title and alt
-        additionalSEO.value[urlCharacterCountIndex].title = additionalSEO.value[urlCharacterCountIndex].title.replaceAll(
-            "{slug_character_count}",
-            slugCharacterCount,
-        );
-        additionalSEO.value[urlCharacterCountIndex].alt = additionalSEO.value[urlCharacterCountIndex].alt.replaceAll(
-            "{slug_character_count}",
-            slugCharacterCount,
-        );
+        additionalSEO.value[urlCharacterCountIndex].title = additionalSEO.value[
+            urlCharacterCountIndex
+        ].title.replaceAll("{slug_character_count}", slugCharacterCount);
+        additionalSEO.value[urlCharacterCountIndex].alt = additionalSEO.value[
+            urlCharacterCountIndex
+        ].alt.replaceAll("{slug_character_count}", slugCharacterCount);
 
         // Set status based on character count
-        additionalSEO.value[urlCharacterCountIndex].status = slugCharacterCount <= 75 ? "correct" : "fail";
+        additionalSEO.value[urlCharacterCountIndex].status =
+            slugCharacterCount <= 75 ? "correct" : "fail";
     }
 
     // Find the index of the DoFollow links to external resources in additionalSEO
@@ -913,13 +988,13 @@ watch(
 
 function getBadgeStatus(errorCount, warningCount) {
     if (errorCount === 0 && warningCount === 0) {
-        return { label: 'All Good', class: 'text-alert-green bg-green-100' };
+        return { label: "All Good", class: "text-alert-green bg-green-100" };
     } else if (errorCount > 0) {
-        const errorLabel = `${errorCount} ${errorCount === 1 ? 'Error' : 'Errors'}`;
-        return { label: errorLabel, class: 'text-white bg-red-300' };
+        const errorLabel = `${errorCount} ${errorCount === 1 ? "Error" : "Errors"}`;
+        return { label: errorLabel, class: "text-white bg-[#E84B4B]" };
     } else if (warningCount > 0) {
-        const warningLabel = `${warningCount} ${warningCount === 1 ? 'Warning' : 'Warnings'}`;
-        return { label: warningLabel, class: 'text-white bg-yellow-300' };
+        const warningLabel = `${warningCount} ${warningCount === 1 ? "Warning" : "Warnings"}`;
+        return { label: warningLabel, class: "text-white bg-alert-yellow" };
     }
     return null;
 }
@@ -938,10 +1013,10 @@ function getBadgeStatus(errorCount, warningCount) {
             class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[9999998]"
         >
             <div
-                class="w-[280px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
+                class="w-[360px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
             >
-                <div class="flex items-center justify-between  px-4 py-3">
-                    <strong class="font-medium text-sm">Seo Analytics</strong>
+                <div class="flex items-center justify-between px-4 py-3">
+                    <strong class="font-medium text-sm">SEO Analyzer </strong>
                     <span
                         class="w-4 h-4 inline-flex cursor-pointer text-base-100 hover:text-alert-red"
                         @click="closeSeoAnalyzer"
@@ -950,24 +1025,26 @@ function getBadgeStatus(errorCount, warningCount) {
                     </span>
                 </div>
                 <div class="border-b border-base-20 mb-4"></div>
-                <div class="px-4 ">
-                    <strong class="font-medium text-sm">
-                        Preview
-                    </strong>
+                <div class="px-4">
+                    <strong class="font-medium text-sm"> Preview </strong>
                     <a
+                        href=""
+                        class="text-[13px] truncate mt-3 block text-base-90 hover:text-primary-100"
+                        target="_blank"
+                    >
+                        {{ url }}
+                    </a>
+                    <h3 class="text-primary-100 text-base mt-1">
+                        {{ seoData?.preview?.title }}
+                    </h3>
+                    <p class="text-sm text-base-80 mt-1">
+                        {{ seoData?.preview?.description }}
+                    </p>
 
-                                    href=""
-                                    class="text-[13px] [word-break:break-word] mt-3 block text-base-90 hover:text-primary-100"
-                                    target="_blank"
-                                >
-                                {{url}}
-                                </a>
-                                <h3 class="text-primary-100 text-base mt-1">
-                                    {{seoData?.preview?.title}}
-                                </h3>
-                                <p class="text-sm text-base-80 mt-1">{{seoData?.preview?.description}}</p>
-
-                    <Button @click="handleSeoModal" class="mt-4 px-6 py-2 !text-sm">
+                    <Button
+                        @click="handleSeoModal"
+                        class="mt-4 px-6 py-2 !text-sm"
+                    >
                         Edit Snippet
                     </Button>
                 </div>
@@ -979,7 +1056,15 @@ function getBadgeStatus(errorCount, warningCount) {
                             <span
                                 class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
                             >
-                                <a> <HelpToolSvg /></a>
+                                <span
+                                    class="inline-block text-base-50 group relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        >Add the preferred version of a webpage
+                                        if you have double content.
+                                    </ToolTip>
+                                </span>
                             </span>
                         </label>
                         <v-select
@@ -1010,10 +1095,20 @@ function getBadgeStatus(errorCount, warningCount) {
                                 Basic SEO
 
                                 <span
-                                    v-if="getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount)"
-                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount).class}`"
+                                    v-if="
+                                        getBadgeStatus(
+                                            basicSeoErrorCount,
+                                            basicSeoWarningCount,
+                                        )
+                                    "
+                                    :class="`inline-block ml-1 text-xs align-text-bottom font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount).class}`"
                                 >
-                                  {{ getBadgeStatus(basicSeoErrorCount, basicSeoWarningCount).label }}
+                                    {{
+                                        getBadgeStatus(
+                                            basicSeoErrorCount,
+                                            basicSeoWarningCount,
+                                        ).label
+                                    }}
                                 </span>
                             </strong>
                         </template>
@@ -1030,10 +1125,9 @@ function getBadgeStatus(errorCount, warningCount) {
                                             seo.status == "fail"
                                                 ? seo.title
                                                 : seo.status == "warning"
-                                                ? seo.warning
-                                                : seo.alt
+                                                  ? seo.warning
+                                                  : seo.alt
                                         }}
-
                                     </span>
                                     <span
                                         class="ml-0.5 inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1052,10 +1146,20 @@ function getBadgeStatus(errorCount, warningCount) {
                             <strong class="font-medium text-sm">
                                 Additional
                                 <span
-                                    v-if="getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount)"
-                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount).class}`"
+                                    v-if="
+                                        getBadgeStatus(
+                                            additionalSeoErrorCount,
+                                            additionalSeoWarningCount,
+                                        )
+                                    "
+                                    :class="`inline-block ml-1 text-xs align-text-bottom  font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount).class}`"
                                 >
-                                  {{ getBadgeStatus(additionalSeoErrorCount, additionalSeoWarningCount).label }}
+                                    {{
+                                        getBadgeStatus(
+                                            additionalSeoErrorCount,
+                                            additionalSeoWarningCount,
+                                        ).label
+                                    }}
                                 </span>
                             </strong>
                         </template>
@@ -1074,10 +1178,9 @@ function getBadgeStatus(errorCount, warningCount) {
                                             seo.status == "fail"
                                                 ? seo.title
                                                 : seo.status == "warning"
-                                                ? seo.warning
-                                                : seo.alt
+                                                  ? seo.warning
+                                                  : seo.alt
                                         }}
-
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1096,10 +1199,20 @@ function getBadgeStatus(errorCount, warningCount) {
                             <strong class="font-medium text-sm">
                                 Title Readability
                                 <span
-                                    v-if="getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount)"
-                                    :class="`inline-block ml-1 text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).class}`"
+                                    v-if="
+                                        getBadgeStatus(
+                                            titleReadabilitySeoErrorCount,
+                                            titleReadabilitySeoWarningCount,
+                                        )
+                                    "
+                                    :class="`inline-block ml-1 text-xs align-text-bottom  font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).class}`"
                                 >
-                                  {{ getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).label }}
+                                    {{
+                                        getBadgeStatus(
+                                            titleReadabilitySeoErrorCount,
+                                            titleReadabilitySeoWarningCount,
+                                        ).label
+                                    }}
                                 </span>
                             </strong>
                         </template>
@@ -1118,10 +1231,9 @@ function getBadgeStatus(errorCount, warningCount) {
                                             seo.status == "fail"
                                                 ? seo.title
                                                 : seo.status == "warning"
-                                                ? seo.warning
-                                                : seo.alt
+                                                  ? seo.warning
+                                                  : seo.alt
                                         }}
-
                                     </span>
                                     <span
                                         class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1159,9 +1271,9 @@ function getBadgeStatus(errorCount, warningCount) {
 }
 
 :is(ol, ul) li.test-warning::before {
-   background-color: #F79009;
-   -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
-   mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
+    background-color: #f79009;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_6529_382)'%3E%3Cpath d='M10 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 10 1.66675ZM10 15.8334C9.53913 15.8334 9.16666 15.4609 9.16666 15.0001C9.16666 14.5392 9.53913 14.1667 10 14.1667C10.4609 14.1667 10.8333 14.5392 10.8333 15.0001C10.8333 15.4609 10.4609 15.8334 10 15.8334ZM10.8333 11.6667H9.16666V5.83341H10.8333V11.6667Z' fill='%23F79009'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 :is(ol, ul) :is(.test-fail, .test-correct, .test-warning)::before {

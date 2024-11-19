@@ -23,6 +23,7 @@ import {
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import RocketSvg from "@/svgs/RocketSvg.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 
 const accountStore = useAccountStore();
 const { emitEvent } = useEventBus();
@@ -574,7 +575,7 @@ const generalDescriptionPercentage = computed(() =>
                                 <a
                                     v-if="props.url"
                                     :href="props.url"
-                                    class="text-[13px] block text-base-90 hover:text-primary-100"
+                                    class="text-[13px] block truncate text-base-90 hover:text-primary-100"
                                     target="_blank"
                                 >
                                     {{ props.url }}
@@ -588,8 +589,9 @@ const generalDescriptionPercentage = computed(() =>
                                 >
                                     {{ generalSeoDetails.preview.description }}
                                 </p>
+                                <div class="border-t border-base-30 my-4"></div>
                                 <div
-                                    class="bg-primary-10 px-6 py-4 rounded-lg mt-3 border border-base-30"
+                                    class=" "
                                 >
                                     <div
                                         class="flex items-center justify-between"
@@ -597,7 +599,7 @@ const generalDescriptionPercentage = computed(() =>
                                         <label
                                             class="font-medium text-sm"
                                             for=""
-                                            >Title</label
+                                            >SEO Title</label
                                         >
                                         <div class="flex items-center">
                                             <span class="text-base-70 text-sm font-medium">
@@ -701,8 +703,9 @@ const generalDescriptionPercentage = computed(() =>
                                         search results.
                                     </p>
                                 </div>
+                                <div class="border-t border-base-30 my-6"></div>
                                 <div
-                                    class="bg-primary-10 px-6 py-4 rounded-lg mt-3 border border-base-30"
+                                    class="  "
                                 >
                                     <div
                                         class="flex items-center justify-between"
@@ -710,7 +713,7 @@ const generalDescriptionPercentage = computed(() =>
                                         <label
                                             class="font-medium text-sm"
                                             for=""
-                                            >Description</label
+                                            >SEO Meta Description</label
                                         >
                                         <div class="flex items-center">
                                             <span class="text-base-70 font-medium text-sm">
@@ -852,7 +855,7 @@ const generalDescriptionPercentage = computed(() =>
                         <!-- social -->
                         <div v-if="item.label === 'Social'" class="">
                             <div
-                                class="p-1 rounded-lg inline-block bg-base-10 space-x-1"
+                                class="p-1 rounded-lg inline-block bg-[#F9FAFB] space-x-1"
                             >
                                 <span class="inline-block">
                                     <input
@@ -909,85 +912,85 @@ const generalDescriptionPercentage = computed(() =>
                                         @submit.prevent="saveSocialSeoSetting"
                                     >
                                         <div
-                                            class="border border-base-30 rounded-lg mt-4"
+                                            class=" bg-primary-10 py-6 rounded-lg mt-2"
                                         >
-                                            <div
-                                                class="flex items-center gap-4 p-6"
-                                            >
-                                                <img
-                                                    class="rounded-full w-16 h-16 bg-base-20"
-                                                    src="/images/avatar.png"
-                                                    alt=""
-                                                />
-                                                <div>
-                                                    <h4
-                                                        class=" text-[#3C5997]"
-                                                    >
-                                                        Elena Santiago
-                                                    </h4>
-                                                    <span class="text-base-70 text-sm"
-                                                        >2 hrs</span
-                                                    >
-                                                </div>
-                                            </div>
-                                            <figure
-                                                class="max-h-[400px] overflow-hidden mb-6"
-                                                v-if="
-                                                    props.seoSelectedImage
-                                                        .facebook
-                                                "
-                                            >
-                                                <img
-                                                    class="object-center max-h-[400px] w-full object-cover"
-                                                    :src="
-                                                        props.seoSelectedImage
-                                                            .facebook.path
-                                                    "
-                                                    alt=""
-                                                />
-                                            </figure>
-                                            <div class="p-6 pt-0">
-                                                <a
-                                                    v-if="props.url"
-                                                    :href="props.url"
-                                                    class="text-[13px] block hover:text-primary-100"
-                                                    target="_blank"
-                                                >
-                                                    {{ props.url }}
-                                                </a>
-                                                <h4 class="mt-2">
-                                                    {{
-                                                        getPreviewSocialTitle(
-                                                            'facebook',
-                                                        )
-                                                    }}
-                                                </h4>
-                                                <p class="text-sm text-base-90 mt-1">
-                                                    <span class="line-clamp-2">
-                                                        {{
-                                                            socialFormData
-                                                                .facebook
-                                                                .description
-                                                        }}
-                                                    </span>
-                                                </p>
-                                            </div>
+                                        <div class="border rounded-lg bg-white pb-6 border-base-30 max-w-[685px] mx-auto">
+                                           <div class="flex items-center justify-between p-4 rounded-t-lg bg-white">
+                                               <div
+                                                   class="flex items-center  gap-4 "
+                                               >
+                                                   <img
+                                                       class="rounded-full w-12 h-12 bg-base-20"
+                                                       src="/images/avatar.png"
+                                                       alt=""
+                                                   />
+                                                   <div>
+                                                       <h4
+                                                           class=" text-[#3C5997]"
+                                                       >
+                                                           Elena Santiago
+                                                       </h4>
+                                                       <span class="text-base-70 text-sm"
+                                                           >November 18</span
+                                                       >
+                                                   </div>
+                                               </div>
+                                               <span class="text-base-50">
+                                                <HorizontalDotSvg />
+                                               </span>
+                                           </div>
+                                           <div class="flex items-center bg-primary-10">
+                                               <figure
+                                                   class="w-[180px]  h-[180px] overflow-hidden "
+                                                   v-if="
+                                                       props.seoSelectedImage
+                                                           .facebook
+                                                   "
+                                               >
+                                                   <img
+                                                       class="object-center  w-full object-cover"
+                                                       :src="
+                                                           props.seoSelectedImage
+                                                               .facebook.path
+                                                       "
+                                                       alt=""
+                                                   />
+                                               </figure>
+                                               <div class="p-4  overflow-hidden "
+                                               :class="{
+                                                   'max-w-[calc(100%_-_180px)]': props.seoSelectedImage.facebook,
+                                               }"
+                                               >
+                                                   <a
+                                                       v-if="props.url"
+                                                       :href="props.url"
+                                                       class="text-[13px] text-[#3C5997] opacity-50 block truncate  hover:text-primary-100"
+                                                       target="_blank"
+                                                   >
+                                                       {{ props.url }}
+                                                   </a>
+                                                   <h4 class="">
+                                                       {{
+                                                           getPreviewSocialTitle(
+                                                               'facebook',
+                                                           )
+                                                       }}
+                                                   </h4>
+                                                   <p class="text-sm text-base-90 mt-1">
+                                                       <span class="line-clamp-2">
+                                                           {{
+                                                               socialFormData
+                                                                   .facebook
+                                                                   .description
+                                                           }}
+                                                       </span>
+                                                   </p>
+                                               </div>
+
+                                           </div>
                                         </div>
-                                        <!--                    <div class="bg-[#FFF5EB] border border-[#E3B98E] font-medium py-3 px-4 rounded-md mt-2">-->
-                                        <!--                      <div class="space-y-1  text-[#F79009]">-->
-                                        <!--                        <label>-->
-                                        <!--                          Customize the title,-->
-                                        <!--                          description and images of-->
-                                        <!--                          your post used while sharing-->
-                                        <!--                          on Facebook and Twitter.-->
-                                        <!--                        </label>-->
-                                        <!--                        <router-link-->
-                                        <!--                          class=" underline-offset-4 hover:underline-offset-[6px]  underline"-->
-                                        <!--                          to="/"-->
-                                        <!--                        >Read More-->
-                                        <!--                        </router-link>-->
-                                        <!--                      </div>-->
-                                        <!--                    </div>-->
+                                        </div>
+                                        
                                         <div
                                             class="mt-3"
                                             v-if="
@@ -1054,7 +1057,7 @@ const generalDescriptionPercentage = computed(() =>
                                             </div>
                                         </div>
                                         <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-3 border border-base-30"
+                                            class="  mt-4 "
                                         >
                                             <label
                                                 class="font-medium text-sm"
@@ -1068,6 +1071,7 @@ const generalDescriptionPercentage = computed(() =>
                                                 "
                                                 placeholder="Title"
                                                 type="text"
+                                                class="mt-1.5"
                                             />
                                             <ValidationError
                                                 :errors="
@@ -1076,8 +1080,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 "
                                             />
                                         </div>
+                                        <div class=" my-4 border-t border-base-30"></div>
                                         <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-3 border border-base-30"
+                                            class=""
                                         >
                                             <label
                                                 class="font-medium text-sm"
@@ -1100,7 +1105,7 @@ const generalDescriptionPercentage = computed(() =>
                                             />
                                         </div>
                                         <Button
-                                            class="py-[11px] px-6 mt-4"
+                                            class="py-[11px] px-6 mt-3"
                                             type="submit"
                                         >
                                             Save
@@ -1121,28 +1126,36 @@ const generalDescriptionPercentage = computed(() =>
                                     <form
                                         @submit.prevent="saveSocialSeoSetting"
                                     >
+                                    <div class="bg-primary-10 py-6 rounded-lg mt-2">
                                         <div
-                                            class="border border-base-30 rounded-lg mt-6"
+                                            class="border rounded-lg bg-white p-4  border-base-30 max-w-[685px] mx-auto "
                                         >
-                                            <div
-                                                class="flex items-center gap-4 p-6"
-                                            >
-                                                <img
-                                                    class="rounded-full w-16 h-16 bg-base-20"
-                                                    src="/images/avatar.png"
-                                                    alt=""
-                                                />
-                                                <div>
-                                                    <h4 class="">
-                                                        Elena Santiago
-                                                    </h4>
-                                                    <span class="text-base-70 text-sm"
-                                                        >2 hrs</span
-                                                    >
-                                                </div>
-                                            </div>
+                                        <div class="flex items-center justify-between p-4 rounded-t-lg bg-white">
+                                               <div
+                                                   class="flex items-center  gap-4 "
+                                               >
+                                                   <img
+                                                       class="rounded-full w-12 h-12 bg-base-20"
+                                                       src="/images/avatar.png"
+                                                       alt=""
+                                                   />
+                                                   <div>
+                                                       <h4
+                                                           class=" text-[#3C5997]"
+                                                       >
+                                                           Elena Santiago
+                                                       </h4>
+                                                       <span class="text-base-70 text-sm"
+                                                           >November 18</span
+                                                       >
+                                                   </div>
+                                               </div>
+                                               <span class="text-base-50">
+                                                <HorizontalDotSvg />
+                                               </span>
+                                           </div>
                                             <figure
-                                                class="max-h-[400px] overflow-hidden mb-6"
+                                                class="max-h-[400px] overflow-hidden mb-4"
                                                 v-if="
                                                     props.seoSelectedImage
                                                         .twitter
@@ -1157,16 +1170,16 @@ const generalDescriptionPercentage = computed(() =>
                                                     alt=""
                                                 />
                                             </figure>
-                                            <div class="p-6 pt-0">
+                                            <div class="">
                                                 <a
                                                     v-if="props.url"
                                                     :href="props.url"
-                                                    class="text-[13px] block hover:text-primary-100"
+                                                    class="text-[13px] text-[#3C5997] opacity-50 block truncate hover:text-primary-100"
                                                     target="_blank"
                                                 >
                                                     {{ props.url }}
                                                 </a>
-                                                <h4 class="mt-2">
+                                                <h4 class="">
                                                     {{
                                                         getPreviewSocialTitle(
                                                             'twitter',
@@ -1184,6 +1197,8 @@ const generalDescriptionPercentage = computed(() =>
                                                 </p>
                                             </div>
                                         </div>
+
+                                    </div>
                                         <!-- <div
                                             class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-2"
                                         >
@@ -1269,7 +1284,7 @@ const generalDescriptionPercentage = computed(() =>
                                             </div>
                                         </div>
                                         <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-3 border border-base-30"
+                                            class="mt-4"
                                         >
                                             <label
                                                 class="font-medium text-sm"
@@ -1290,8 +1305,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 "
                                             />
                                         </div>
+                                        <div  class="my-4 border-t border-base-30"></div>
                                         <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-3 border border-base-30"
+                                            class=""
                                         >
                                             <label
                                                 class="font-medium text-sm"
@@ -1314,7 +1330,7 @@ const generalDescriptionPercentage = computed(() =>
                                             />
                                         </div>
                                         <Button
-                                            class="py-[11px] px-6 mt-4"
+                                            class="py-[11px] px-6 mt-3"
                                             type="submit"
                                         >
                                             Save
