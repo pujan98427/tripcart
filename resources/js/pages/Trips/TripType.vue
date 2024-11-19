@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import {  ref } from "vue";
+import { storeToRefs } from "pinia";
 import Button from "@/components/Button.vue";
 import Modal from "@/components/Modal.vue";
 import CalendarPageSvg from "@/svgs/CalendarPageSvg.vue";
 import CalendarSvg from "@/svgs/CalendarSvg.vue";
+import { useTripStore } from "@/store/useTripStore";
 import { useRouter } from "vue-router";
 const router = useRouter();
 const showTripType = ref(true);
+
+const tripStore = useTripStore();
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
+
 function closeModal() {
     router.push({ name: "tour-listing" });
 }
@@ -37,6 +43,8 @@ function createTrip() {
                             name="tour_type"
                             class="opacity-0 w-full cursor-pointer h-full z-10 peer absolute"
                             type="radio"
+                            value="single day"
+                            v-model="generalTrip.type"
                         />
                         <label
                             class="block  px-5 pt-7 pb-9 peer-checked:shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC]  text-center cursor-pointer peer-checked:border-primary-100 border border-base-30 rounded-lg"
@@ -64,6 +72,8 @@ function createTrip() {
                             name="tour_type"
                             class="opacity-0 w-full h-full z-10 cursor-pointer peer absolute"
                             type="radio"
+                            value="multi day"
+                            v-model="generalTrip.type"
                         />
                         <label
                             class="block  px-5 pt-7 pb-9 h-full text-center cursor-pointer peer-checked:shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] peer-checked:border-primary-100 border border-base-30 rounded-lg"
