@@ -48,7 +48,13 @@ const blockDates=ref([
         repeat_every_year: false,
     },
 ]);
-const timeSlots = ref(['']);
+const timeSlots = ref([
+    {
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    }
+]);
 const bufferTime = ref([
     // {
     //     title: "Select a time duration",
@@ -178,23 +184,72 @@ function createDate(date: string): void {
         repeatSpecific: [],
         repeatUntil: "",
         is_hours_enabled: false,
-        timeSlots: timeSlots.value
+        timeSlots: JSON.parse(JSON.stringify(timeSlots.value))
     });
 
     localDate.value = "";
 }
 
 const addTimeSlot = (index) => {
-    dates.value[index].timeSlots.push('');
+    dates.value[index].timeSlots.push({
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    });
 }
 
 const removeTimeSlot = (index, timeIndex) => {
-    dates.value[index].timeSlots.splice(timeIndex, 1);
+    // dates.value[index].timeSlots.splice(timeIndex, 1);
 }
+
+const convertTo24HourFormat = (timeStr) => {
+    // Split the input into time and period (AM/PM)
+    let [time, period] = timeStr.split(" ");
+    let [hours, minutes] = time.split(":").map(Number);
+
+    // Convert to 24-hour format
+    if (period === "PM" && hours !== 12) {
+        hours += 12;
+    } else if (period === "AM" && hours === 12) {
+        hours = 0;
+    }
+
+    // Format hours and minutes as two digits
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+
+     // Replace '00:00' with an empty string
+     return `${hours}:${minutes}`.replaceAll('00:00', '');
+}
+
+const convertTo12HourFormat = (timeStr) => {
+    let [hours, minutes] = timeStr.split(":").map(Number);
+    let period = "AM";
+
+    // Convert to 12-hour format
+    if (hours >= 12) {
+        period = "PM";
+        if (hours > 12) {
+            hours -= 12;
+        }
+    } else if (hours === 0) {
+        hours = 12;
+    }
+
+    // Format hours and minutes as two digits
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+    return {
+        hour : hours.toString().padStart(2, '0'),
+        minute : minutes.toString().padStart(2, '0'),
+        presenter : period
+    }
+};
 /**
  * Store date
  */
-async function saveDate(payload:any): void {
+async function saveDate(payload:any):void {
+    
     if(apiResource.hitStatus('tour-date-update')){
         return;
     }
@@ -210,15 +265,24 @@ async function saveDate(payload:any): void {
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     try{
+        const TripDates =  dates.value?.map(date=>{
+            const FinalTimeSlot = date?.timeSlots.map(timeSlot=>{
+                return convertTo24HourFormat(`${timeSlot.hour}:${timeSlot.minute} ${timeSlot.presenter}`);
+            })??[''];
+            return {
+                ...date,
+                timeSlots:FinalTimeSlot
+            }
+        });
         const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
-            dates: dates.value,
+            dates: TripDates,
             is_published:is_published
         });
         // Updating the data if the date is updated
-        if(dates.value != response.data.dates){
-            dates.value = response.data.dates;
+        if(dates.value != response.data.dates){            
+            dates.value = reformTripDates(response.data?.dates);
         }
         
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
@@ -237,6 +301,24 @@ async function saveDate(payload:any): void {
         }
         toast.error("Unable to save trip date");
     }
+}
+
+const reformTripDates = (dates='')=>{
+    return  dates?.map(date=>{
+            const FinalResponseTimeSlot = date?.timeSlots.map(timeSlot=>{
+                    return convertTo12HourFormat(timeSlot);
+                })??[''];
+                return {
+                    ...date,
+                    timeSlots:FinalResponseTimeSlot
+                }
+            })??[
+                    {
+                        hour:'',
+                        minute:'',
+                        presenter:'AM'
+                    }
+                ];
 }
 
 function formatSelectedDate(
@@ -330,12 +412,7 @@ function warningIfRepeatDateExceeds(
 async function fetchDates() {
     try{
         const response = await getTripDate(useTrip.getOldSlug);
-        dates.value = response.data.data.map(item => {
-            return {
-                ...item,
-                timeSlots: item.timeSlots.length === 0 ? timeSlots.value : item.timeSlots
-            };
-        });
+        dates.value = reformTripDates(response.data?.data);
     }catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -653,14 +730,13 @@ async function confirmDelete() {
 const dayNight = ref([
     {
         title: "AM",
-        slug: "am",
+        slug: "AM",
     },
     {
         title: "PM",
-        slug: "pm",
+        slug: "PM",
     },
 ]);
-const selectedDayNight = ref(dayNight.value[0].slug);
 
 </script>
 
@@ -1070,7 +1146,7 @@ const selectedDayNight = ref(dayNight.value[0].slug);
                                                             <input
                                                                 class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
                                                                 type="number"
-                                                                v-model="date.timeSlots[timeIndex]"
+                                                                v-model="timeSlot.hour"
                                                                 placeholder="--"
                                                                 />
                                                                 <span class="">:</span>
@@ -1078,7 +1154,7 @@ const selectedDayNight = ref(dayNight.value[0].slug);
                                                                 class="rounded-l-lg pl-2 pr-1 w-9 openInput placeholder-base-100 remove-spin-button"
                                                                 type="number"
                                                                 placeholder="--"
-                                                                v-model="date.timeSlots[timeIndex]"
+                                                                v-model="timeSlot.minute"
                                                                 />
 
                                                         </div>
@@ -1086,7 +1162,7 @@ const selectedDayNight = ref(dayNight.value[0].slug);
                                                                 :lists="
                                                                     dayNight
                                                                 "
-                                                                v-model="selectedDayNight"
+                                                                v-model="timeSlot.presenter"
                                                                 valueKey="slug"
                                                                 nameKey="title"
                                                                 :time="true"
