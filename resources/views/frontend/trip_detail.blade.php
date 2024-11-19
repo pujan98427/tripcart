@@ -424,7 +424,7 @@
             x-cloak
             :class="toggleDate ? '' : 'translate-x-full'"
         >
-            <div class="max-w-md w-screen pointer-events-auto">
+            <div class="max-w-[485px] w-screen pointer-events-auto">
                 <div
                     x-data="{
                         selectedDate: '',
@@ -442,7 +442,7 @@
                         <h2 class="text-tc_2xl filter-title">Booking</h2>
 
                         <button
-                            class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
+                            class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
                             x-on:click="toggleDate = !toggleDate"
                         >
                             <x-svgs.CrossSvg />
@@ -584,6 +584,7 @@
                     <div
                         class="border-b border-[rgb(var(--base-color-30))] my-6"
                     ></div>
+                    <template x-if="selectedPrice">
                     <div
                         class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                     >
@@ -593,6 +594,7 @@
                             class="font-semibold whitespace-nowrap"
                         ></strong>
                     </div>
+                </template>
                     <div class="px-8 mt-5">
                         <a
                             :href="booking ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` : 'javascript:void(0)'"
