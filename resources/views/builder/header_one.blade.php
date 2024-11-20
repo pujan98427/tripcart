@@ -8,6 +8,7 @@
                 --siteTitleFontSize:{{ $siteTitleFont }};
                 --siteTaglineFontSize:{{$siteTaglineFont}};
                 --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+                --siteNavigationSubMenuWidth:{{$siteNavigationSubMenuWidth}};
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};

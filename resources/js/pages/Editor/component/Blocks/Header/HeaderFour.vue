@@ -43,6 +43,7 @@ interface Styles {
     siteTitleFont: string;
     siteTaglineFont: string;
     siteNavigationMenuFont: string;
+    siteNavigationSubMenuWidth: string;
     siteTitleColor: string;
     siteTaglineColor: string;
     navigationMenuColor: string;
@@ -60,6 +61,7 @@ const styles = reactive<Styles>({
     siteTitleFont:props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_title_font'].value+'px':'26px',
     siteTaglineFont: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_tagline_font'].value+'px':'14px',
     siteNavigationMenuFont: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['navigation_menu_font'].value+'px':'16px',
+    siteNavigationSubMenuWidth: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['submenu_width'].value+'px':'344px',
     siteTitleColor:props.style_settings && props.style_settings[1] && props.style_settings[1].value?hexToRgb(props.style_settings[1].value):"0 ,0 ,0",
     siteTaglineColor: props.style_settings && props.style_settings[2] && props.style_settings[2].value?hexToRgb(props.style_settings[2].value):"0,0,0",
     navigationMenuColor: props.style_settings && props.style_settings[3] && props.style_settings[3].value?hexToRgb(props.style_settings[3].value):"0,0,0",
@@ -79,6 +81,7 @@ watch( props, () => {
         styles.siteTitleFont = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_title_font'].value+'px':'26px';
         styles.siteTaglineFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_tagline_font'].value+'px':'14px';
         styles.siteNavigationMenuFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['navigation_menu_font'].value+'px':'16px';
+        styles.siteNavigationSubMenuWidth= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['submenu_width'].value+'px':'344px';
         styles.siteTitleColor= props.style_settings && props.style_settings[1] && props.style_settings[1].value?hexToRgb(props.style_settings[1].value):hexToRgb(styles.siteTitleColor);
         styles.siteTaglineColor= props.style_settings && props.style_settings[2] && props.style_settings[2].value?hexToRgb(props.style_settings[2].value):hexToRgb(styles.siteTaglineColor);
         styles.navigationMenuColor= props.style_settings && props.style_settings[3] && props.style_settings[3].value?hexToRgb(props.style_settings[3].value):hexToRgb(styles.navigationMenuColor);
@@ -99,6 +102,7 @@ watch( props, () => {
             --siteTitleFontSize:{{ styles.siteTitleFont }};
             --siteTaglineFontSize:{{styles.siteTaglineFont}};
             --siteNavigationMenuFontSize:{{styles.siteNavigationMenuFont}};
+            --siteNavigationSubMenuWidth:{{styles.siteNavigationSubMenuWidth}};
             --siteTitleColor:{{ styles.siteTitleColor }};
             --siteTaglineColor:{{ styles.siteTaglineColor }};
             --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};

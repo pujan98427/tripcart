@@ -16,9 +16,9 @@ class AddSubmenuColorInHeader extends Seeder
     {
         $block = Block::where('identifier', 'header')
             ->first();
-        $decoded = (json_decode($block->style_settings));
-        //add a new variable after navigation_menu in the decoded array
-        $newArray = (object) array(
+        $decoded_style_settings = (json_decode($block->style_settings));
+
+        $navigationSubmenu = (object) array(
             'type'=>'color_picker',
             'name'=>'navigation_sub_menu',
             'value'=>'#000000',
@@ -26,8 +26,8 @@ class AddSubmenuColorInHeader extends Seeder
             'default'=>'#000000',
             'classes'=>'border-b my-4',
         );
-        array_splice($decoded, 4, 0, array($newArray));
-        $final_data = json_encode($decoded);
+        array_splice($decoded_style_settings, 4, 0, array($navigationSubmenu));
+        $final_data = json_encode($decoded_style_settings);
         $block->style_settings = $final_data;
         $block->save();
 
@@ -35,7 +35,7 @@ class AddSubmenuColorInHeader extends Seeder
         foreach($user_page_blocks as $user_page_block){
             $settings = json_decode($user_page_block->settings);
             $style_settings = $settings['1']->style_settings;
-            array_splice($style_settings, 4, 0, array($newArray));
+            array_splice($style_settings, 4, 0, array($navigationSubmenu));
             $settings['1']->style_settings = $style_settings;
             $user_page_block->settings = json_encode($settings);
             $user_page_block->save();

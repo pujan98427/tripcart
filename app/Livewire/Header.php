@@ -35,6 +35,7 @@ class Header extends Component
     public $siteTitleFont='26px';
     public $siteTaglineFont='14px';
     public $siteNavigationMenuFont='16px';
+    public $siteNavigationSubMenuWidth='344px';
 
     public $siteTitleColor='255, 255, 255';
     public $siteTaglineColor='255, 255, 255';
@@ -92,6 +93,7 @@ class Header extends Component
             $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';
             $this->siteTaglineFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_tagline_font->value.'px':'14px';
             $this->siteNavigationMenuFont=$style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->navigation_menu_font->value.'px':'16px';
+            $this->siteNavigationSubMenuWidth=$style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->submenu_width->value.'px':'344px';
             $this->siteTitleColor= $style_settings && $style_settings[1] && $style_settings[1]->value? $this->hexToRgb($style_settings[1]->value) :'0, 0, 0';
             $this->siteTaglineColor=$style_settings && $style_settings[2] && $style_settings[2]->value? $this->hexToRgb($style_settings[2]->value) :'0, 0, 0';
             $this->navigationMenuColor=$style_settings && $style_settings[3] && $style_settings[3]->value? $this->hexToRgb($style_settings[3]->value) :'0, 0, 0';
@@ -156,6 +158,7 @@ class Header extends Component
                     'siteTitleFont'=>$this->siteTitleFont,
                     'siteTaglineFont'=>$this->siteTaglineFont,
                     'siteNavigationMenuFont'=>$this->siteNavigationMenuFont,
+                    'siteNavigationSubMenuWidth'=>$this->siteNavigationSubMenuWidth,
                     'siteTitleColor'=>$this->siteTitleColor,
                     'siteTaglineColor'=>$this->siteTaglineColor,
                     'navigationMenuColor'=>$this->navigationMenuColor,

@@ -2074,6 +2074,8 @@ function checkAndUpdateContact(formValue, formField) {
                                             :tooltips="false"
                                             :name="block.name"
                                             class="flex-1"
+                                            :max="option.max ? Number(option.max) : 100"
+                                            :min="option.min ? Number(option.min) : 0"
                                         ></Slider>
 
                                         <div class="relative">
