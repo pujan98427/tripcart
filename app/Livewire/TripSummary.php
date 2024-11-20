@@ -244,7 +244,7 @@ class TripSummary extends Component
                             'initial_selling_price' => $temp['selling_price'],
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
-                           'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+                            'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
                             'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
                             // 'discount_amount'       => 0,
                             // 'discount_percentage'   => 0,

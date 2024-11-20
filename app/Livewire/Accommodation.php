@@ -9,8 +9,9 @@ use Livewire\Attributes\On;
 class Accommodation extends Component
 {
     public mixed $tripRooms = [];
-    public array $travellerQuantities = [];
+    public array $travellers = [];
     public array $tripRoomQuantities = [];
+    public array $tripTravellerQuantities = [];
     public $oldData = [];
     public string $currency = '';
     public int $travellerCount = 1;
@@ -30,9 +31,10 @@ class Accommodation extends Component
 
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
-            $tripRoom['quantity']         = 0;
-            $tripRoom['price']            = $tripRoom['price'] ?? 0;
-            $tripRoom['travellers_count'] = 0;
+            $tripRoom['quantity']            = 0;
+            $tripRoom['price']               = $tripRoom['price'] ?? 0;
+            $tripRoom['price_per_traveller'] = ($tripRoom['price'] / $tripRoom['no_of_guests']);
+            $tripRoom['travellers_count']    = 0;
             if (count($oldTripRooms)) {
                 $oldTripRoom                  = $oldTripRooms->where('global',$tripRoom->globalRoomSetting->slug)->first();
                 $tripRoom["quantity"]         = $oldTripRoom["quantity"] ?? 0;
@@ -47,7 +49,7 @@ class Accommodation extends Component
             $this->travellerCount = count($oldData['person']) ?? 1;
         }
 
-        $this->travellerQuantities = [
+        $this->travellers = [
             0 => '0 Traveller',
             1 => '1 Traveller',
         ];
@@ -89,7 +91,7 @@ class Accommodation extends Component
         }
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellerQuantities[$i] = $i . ' Travellers';
+            $this->travellers[$i] = $i . ' Travellers';
         }
 
         $this->nomadTraveller = $this->travellerCount;
@@ -125,6 +127,7 @@ class Accommodation extends Component
     {
         // Store the previous value of quantity
         $previousQuantity                    = $this->tripRoomQuantities[$index] ?? 0;
+        $previousTravelerCount               = $this->tripTravellerQuantities[$index] ?? 0;
         $roomCapacity = $this->tripRooms[$index]['no_of_guests'];
         if ($this->tripRooms[$index]["price"] == 0) {
             $roomCount                           = ceil($travellerCount / $roomCapacity);
@@ -136,6 +139,7 @@ class Accommodation extends Component
             }catch (\Exception $e){
                 $this->tripRooms[$index]['validation_error_message'] = 'This accommodation needs '.$roomCapacity.' travellers. Please add '.$roomCapacity.' travellers or choose another accommodation option.';
                 $this->tripRooms[$index]['quantity']                 = $previousQuantity; // revert to previous value
+                $this->tripRooms[$index]['travellers_count']         = $previousTravelerCount; // revert to previous value
                 return;
             }
         }
@@ -152,7 +156,8 @@ class Accommodation extends Component
         }, $this->tripRooms);
 
 
-        $this->tripRoomQuantities[$index] = $roomCount;
+        $this->tripRoomQuantities[$index]      = $roomCount;
+        $this->tripTravellerQuantities[$index] = $travellerCount;
         $this->dispatch('update-total-rooms', $this->tripRooms);
     }
 

@@ -1,4 +1,4 @@
-@extends("layouts.checkout-master")
+@extends("layouts.checkout-master",  ["class" => "trip-checkout-page"])
 @section("title")
     Checkout
 @endsection
@@ -86,7 +86,7 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Extra Services
+                                Add-ons
                             </h3>
 
                             <div

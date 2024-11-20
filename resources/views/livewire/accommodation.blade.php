@@ -31,7 +31,7 @@
                     </p>
                 </div>
                 <div class="max-sm:flex-1">
-                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">{{$currency.  $tripRoom["price"] }}</strong>
+                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">{{$currency.  $tripRoom["price_per_traveller"] }}</strong>
                     <p class="text-tc_sm">per traveller</p>
                 </div>
                 <div
@@ -43,13 +43,13 @@
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
                             class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
-                        @foreach($travellerQuantities as $quantity => $travellerQuantityLabel)
+                        @foreach($travellers as $quantity => $travellerLabel)
                             @if($quantity > $nomadTraveller && ( $quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
                                 <option value="{{ $quantity }}" disabled>
                             @else
                                 <option value="{{ $quantity }}">
                             @endif
-                            {{ $travellerQuantityLabel }}
+                            {{ $travellerLabel }}
                             </option>
                         @endforeach
                     </select>

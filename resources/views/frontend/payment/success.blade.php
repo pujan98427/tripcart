@@ -123,15 +123,15 @@
                                                     <span
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
-                                                        ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100)) }}%
-                                                        off
+                                                        ({{  number_format((float)(($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                                                        off)
                                                     </span>
                                                 @endif
                                             </span>
                                             <strong
                                                 class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
                                             >
-                                                {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomPrice }}
+                                                {{ $currency }}{{ ($keeping->base_price - $keeping->discount_amount) * $keeping->quantity }}
                                             </strong>
                                         </div>
                                     @endif
@@ -139,29 +139,30 @@
                             </p>
                         </div>
                         @if ($tripRoomPrice > 0)
-                            <div class="flex justify-between">
-                                <p
-                                    class="text-tc_sm text-[rgb(var(--base-color-100))]"
-                                >
-                                    Rooms
-                                    @foreach ($booking->bookkeepings as $keeping)
-                                        @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
-                                            <span
-                                                class="block mt-1 text-[rgb(var(--base-color-70))]"
-                                            >
-                                                {{ $keeping->quantity }}
-                                                {{ $keeping->accountable?->globalRoomSetting?->room_type }}
-                                                x
-                                                {{ $currency }}{{ $keeping->base_price }}
-                                            </span>
-                                        @endif
-                                    @endforeach
-                                </p>
-                                <strong
-                                    class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
-                                >
-                                    {{ $currency }}{{ $tripRoomPrice }}
-                                </strong>
+                            <div class="">
+                                Accommodation(s)
+                                @foreach ($booking->bookkeepings as $keeping)
+                                    @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
+                                    <p
+                                        class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
+                                    >
+                                        <span
+                                            class="block mt-1 text-[rgb(var(--base-color-70))]"
+                                        >
+                                            {{ $keeping->quantity }}
+                                            {{ $keeping->accountable?->globalRoomSetting?->room_type }}
+                                            x
+                                            {{ $currency }}{{ $keeping->base_price }}
+                                        </span>
+
+                                        <strong
+                                            class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                        >
+                                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                                        </strong>
+                                    </p>
+                                    @endif
+                                @endforeach
                             </div>
                         @endif
 
@@ -174,7 +175,7 @@
                                         <label
                                             class="text-tc_sm block font-semibold"
                                         >
-                                            Extra Services
+                                            Add-ons
                                         </label>
                                         @foreach ($booking->bookkeepings as $keeping)
                                             @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
@@ -291,10 +292,25 @@
                         >
                             Payment Status:
                         </label>
-                        {{-- if success color = text-alert-green if pending text-alert-red --}}
-                        <span class="text-alert-yellow font-semibold">
+                        @if($booking->status == "Completed")
+                            <span
+                                class="text-alert-green font-semibold"
+                            >
+                                Completed
+                            </span>
+                        @elseif($booking->status == "Pending")
+                            <span
+                                class="text-alert-red font-semibold"
+                            >
+                                Pending
+                            </span>
+                        @else
+                            <span
+                                class="text-alert-yellow font-semibold"
+                            >
                             Partial Paid
-                        </span>
+                            </span>
+                        @endif
                     </div>
                 </div>
                 <div

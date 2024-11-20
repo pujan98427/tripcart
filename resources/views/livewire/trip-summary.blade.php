@@ -96,7 +96,7 @@
             <div class="space-y-1">
                 <label class="text-tc_sm font-semibold block">Traveller(s):</label>
 
-               
+
                     <label class="max-w-[210px]  align-middle w-full leading-[1.5] space-y-1" for="">
                         @foreach ($initialPriceForReference as $price)
                             @if ($travellerDetail[$price["category"]] > 0)
@@ -107,7 +107,7 @@
                                 >
                                     <div class="{{$price["discount_percentage"] ? 'has-group-discount' : ''}}">
                                         <span>
-                                            {{$price["label"] }}: 
+                                            {{$price["label"] }}:
                                         </span>
                                         <span>
                                             {{ $travellerDetail[$price["category"]] }}
@@ -116,13 +116,13 @@
                                         {{-- @if (count($initialPriceForReference) > 1)
                                                 ({{ $price["label"] }})
                                         @endif --}}
-    
+
                                         x
                                         {{ $currency }}{{ $price["selling_price"] }}
-                                      
+
                                         @if ($price["discount_percentage"])
                                             <span class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
-                                                {{ $price["discount_percentage"] }}%
+                                                {{ number_format((float)$price["discount_percentage"], 2, '.', '') }}%
                                                 off
                                             </span>
                                         @endif
@@ -155,18 +155,19 @@
                                     @endif
                                 </div>
                                 <span class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]">
-                                    {{ $currency }}{{ $price["selling_price"] }}
+                                    {{ $currency }}{{ $price["subtotal"] }}
                                 </span>
                             </div>
                             @endif
                         @endforeach
                     </label>
-            
-                
-            </div>
-        
 
-            <div class="space-y-1">
+
+            </div>
+
+
+            @if(count($tripRoomsSummary))
+                <div class="space-y-1">
                 <label class="text-tc_sm font-semibold block">Accommodation</label>
                 <div class="space-y-1">
                 @foreach ($tripRoomsSummary as $tripRoom)
@@ -178,7 +179,7 @@
                                     {{ $tripRoom["quantity"] }}  x
                                     {{ $currency }}{{ $tripRoom["price"] }}
                                 </span>
-    
+
                                 <input
                                     type="hidden"
                                     name="trip_rooms[{{ $loop->index }}][global]"
@@ -206,13 +207,14 @@
                 @endforeach
                 </div>
             </div>
-            <div class="space-y-1">
-                
-                <label class="text-tc_sm font-semibold block"> Extra Services</label>
+            @endif
+
+            @if(count($initialServicesForReference))
+                <div class="space-y-1">
+                <label class="text-tc_sm font-semibold block">Add-ons</label>
                 <div class="space-y-1">
                     @foreach ($initialServicesForReference as $service)
                         @if ($service["quantity"] > 0)
-                     
                             <div class="flex justify-between gap-4 items-center ">
                                 <div class="max-w-[220px]">
                                     <div
@@ -256,6 +258,7 @@
                 </div>
 
             </div>
+            @endif
 
             <div class="discount justify-between gap-4 text-tc_sm hidden">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
