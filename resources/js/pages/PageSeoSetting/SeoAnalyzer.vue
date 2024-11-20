@@ -89,6 +89,8 @@ const basicSEOValidator = ref([
         status: "fail",
         tooltip:
             "An SEO Title is the main headline that appears in search results. Including the keyword in your SEO title helps your content rank higher and draw more clicks. Place it early and keep the title short and clear for best results.",
+        centerMode: true,
+
     },
     {
         title: "Focus Keyword not found in the SEO Meta Description.",
@@ -99,6 +101,7 @@ const basicSEOValidator = ref([
         status: "fail",
         tooltip:
             "SEO Meta Descriptions are short summaries that appear under the title in search engine results. Add your keyword in the SEO meta description to match user searches and grab attention. Keep it brief and informative to encourage clicks and improve your post's performance.",
+        rightMode: true,
     },
     {
         title: "Make sure to include the Focus Keyword in the SEO URL.",
@@ -108,6 +111,7 @@ const basicSEOValidator = ref([
         status: "fail",
         tooltip:
             "An SEO URL is an optimized web address with keywords that help search engines understand the page’s content. Include the keyword in your SEO URL to make it clear and relevant for both users and search engines. A keyword-rich URL helps improve rankings and click-through rates.",
+            centerMode: true,
     },
     {
         title: "Focus Keyword should appear at the beginning of your content.",
@@ -144,6 +148,7 @@ const additionalSEOValidator = ref([
         status: "fail",
         tooltip:
             "Subheadings are smaller titles used to divide content into sections. They make reading easier and help show search engines what your content is about. Focus keywords in subheadings help search engines understand the content structure improving their relevance for searches.",
+            rightMode: true,
     },
     {
         title: "Make sure to include the Focus Keyword in the image alt text.",
@@ -154,6 +159,7 @@ const additionalSEOValidator = ref([
         status: "fail",
         tooltip:
             "Image alt text is a short description of an image on a webpage. It helps search engines understand the image and makes it more accessible for people who can’t see the image. Adding the focus keyword to your image alt text helps search engines understand your images and rank your content better.",
+            centerMode: true,
     },
     {
         title: "The Keyword Density is 0. Try to reach around 1%.",
@@ -173,6 +179,8 @@ const additionalSEOValidator = ref([
         status: "fail",
         tooltip:
             "URL length refers to how many characters are in a webpage's address (URL). Keep your URL length optimal. A well-balanced URL is easier for users and search engines to read, improving both user experience and SEO.",
+            centerMode: true,
+
     },
     {
         title: "Remember to add external links in the content.",
@@ -191,6 +199,7 @@ const additionalSEOValidator = ref([
         status: "fail",
         tooltip:
             "DoFollow links let search engines follow and pass ranking power to the linked page, improving its SEO. NoFollow links don't pass ranking power, signaling search engines not to index them. ",
+            centerMode: true,
     },
     {
         title: "Remember to add internal links in the content.",
@@ -1061,8 +1070,13 @@ function getBadgeStatus(errorCount, warningCount) {
                                 >
                                     <HelpToolSvg />
                                     <ToolTip
-                                        >Add the preferred version of a webpage
-                                        if you have double content.
+                                        :centerMode="true"
+                                        class="!max-w-[240px]"
+                                        >A focus keyword is the main word or
+                                        phrase that helps search engines
+                                        understand what your page is about.
+                                        Using many focus keywords improves your
+                                        page's visibility in search results.
                                     </ToolTip>
                                 </span>
                             </span>
@@ -1130,9 +1144,29 @@ function getBadgeStatus(errorCount, warningCount) {
                                         }}
                                     </span>
                                     <span
-                                        class="ml-0.5 inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        v-if="seo.tooltip"
+                                        class="inline-block align-middle text-base-50 ml-1 group hover:text-primary-100 relative cursor-pointer"
                                     >
-                                        <a> <HelpToolSvg /></a>
+                                        <span
+                                            class="inline-block text-base-50 group relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip  v-if="seo.centerMode"
+                                                :centerMode="true"
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                            <ToolTip  v-if="seo.rightMode"
+                                                :rightMode="true"
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                            <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
+                                               
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip> 
+                                        </span>
                                     </span>
                                 </li>
                             </ul>
@@ -1180,12 +1214,32 @@ function getBadgeStatus(errorCount, warningCount) {
                                                 : seo.status == "warning"
                                                   ? seo.warning
                                                   : seo.alt
-                                        }}
+                                        }} 
                                     </span>
                                     <span
-                                        class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        v-if="seo.tooltip"
+                                        class="inline-block align-middle text-base-50 ml-1 group hover:text-primary-100 relative cursor-pointer"
                                     >
-                                        <a> <HelpToolSvg /></a>
+                                        <span
+                                            class="inline-block text-base-50 group relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip  v-if="seo.centerMode"
+                                                :centerMode="true"
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                            <ToolTip  v-if="seo.rightMode"
+                                                :rightMode="true"
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                            <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
+                                               
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip> 
+                                        </span>
                                     </span>
                                 </li>
                             </ul>
@@ -1236,9 +1290,19 @@ function getBadgeStatus(errorCount, warningCount) {
                                         }}
                                     </span>
                                     <span
-                                        class="inline-block align-middle text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        v-if="seo.tooltip"
+                                        class="inline-block align-middle text-base-50 ml-1 group hover:text-primary-100 relative cursor-pointer"
                                     >
-                                        <a> <HelpToolSvg /></a>
+                                        <span
+                                            class="inline-block text-base-50 group relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                :centerMode="true"
+                                                class="!max-w-[240px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                        </span>
                                     </span>
                                 </li>
                             </ul>

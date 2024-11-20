@@ -703,7 +703,7 @@ const generalDescriptionPercentage = computed(() =>
                                         search results.
                                     </p>
                                 </div>
-                                <div class="border-t border-base-30 my-6"></div>
+                                <div class="border-t border-base-30 my-4"></div>
                                 <div
                                     class="  "
                                 >
