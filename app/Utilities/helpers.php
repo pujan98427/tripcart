@@ -461,14 +461,14 @@ if (!function_exists('booleanValToNum')) {
         return $payload;
     }
 }
+
 if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
-        return $subscription ? AgencySubscriptionResource::make($subscription) : [];
+        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
     }
 }
-
 
 if (!function_exists('nextBill')) {
     function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)

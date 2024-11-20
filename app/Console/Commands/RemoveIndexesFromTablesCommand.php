@@ -150,7 +150,7 @@ class RemoveIndexesFromTablesCommand extends Command
                 'columns' => ['label', 'field_name', 'key_type']
             ], [
                 'table' => 'payment_plans',
-                'columns' => ['title', 'currency', 'monthly_stripe_string', 'monthly_charge', 'monthly_price_key', 'annual_stripe_string', 'annual_charge', 'annual_price_key', 'storage_space', 'email_size', 'plan_order']
+                'columns' => ['title', 'currency', 'monthly_stripe_string', 'monthly_charge', 'monthly_price_key', 'annual_stripe_string', 'annual_charge', 'annual_price_key', 'plan_order']
             ], [
                 'table' => 'payments',
                 'columns' => ['status', 'session_id']

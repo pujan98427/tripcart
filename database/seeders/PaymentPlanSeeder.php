@@ -81,6 +81,7 @@ class PaymentPlanSeeder extends Seeder
                         [
                             "title" => "Email Notifications",
                             "slug"=>"email-notifications",
+                            "size"=>1000,
                             "is_available" => true,
                             "order" => 8
                         ],
@@ -92,7 +93,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "10GB Files Storage",
-                            "slug"=>"files-storage-limit",
+                            "slug"=>"files-storage",
                             "size"=>10,
                             "is_available" => true,
                             "order" => 10
@@ -111,7 +112,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "3 Team Members",
-                            "slug"=>"team-members-limit",
+                            "slug"=>"team-members",
                             "size"=>3,
                             "is_available" => true,
                             "order" => 13
@@ -178,6 +179,7 @@ class PaymentPlanSeeder extends Seeder
                         [
                             "title" => "Email Notifications",
                             "slug"=>"email-notifications",
+                            "size"=>1000,
                             "is_available" => true,
                             "order" => 8
                         ],
@@ -189,7 +191,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "20GB Files Storage",
-                            "slug"=>"files-storage-limit",
+                            "slug"=>"files-storage",
                             "size"=>20,
                             "is_available" => true,
                             "order" => 10
@@ -208,7 +210,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "8 Team Members",
-                            "slug"=>"team-members-limit",
+                            "slug"=>"team-members",
                             "size"=>8,
                             "is_available" => true,
                             "order" => 13
@@ -275,6 +277,7 @@ class PaymentPlanSeeder extends Seeder
                         [
                             "title" => "Email Notifications",
                             "slug"=>"email-notifications",
+                            "size"=>1000,
                             "is_available" => true,
                             "order" => 8
                         ],
@@ -286,7 +289,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "25GB Files Storage",
-                            "slug"=>"files-storage-limit",
+                            "slug"=>"files-storage",
                             "size"=>25,
                             "is_available" => true,
                             "order" => 10
@@ -305,7 +308,7 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "25 Team Members",
-                            "slug"=>"team-members-limit",
+                            "slug"=>"team-members",
                             "size"=>25,
                             "is_available" => true,
                             "order" => 13
