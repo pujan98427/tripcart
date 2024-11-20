@@ -714,7 +714,7 @@ const selectedEditorTools = getAllTools();
                             }/${generalTrip.slug}/ `}}</span>
                              <PreviewLink :url="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
-                            }/${generalTrip.slug}/ `"  class="align-text-bottom"/>
+                            }/${generalTrip.slug}/`"  class="align-text-bottom"/>
                         </div>
                         <!-- <Input
                             :value="`${authStore.user.agency_domain}/${
