@@ -258,7 +258,7 @@
                                         src="{{ $post->featured_image }}"
                                         width="100%"
                                         class="rounded-t-2xl w-full h-full object-cover"
-                                        alt=""
+                                        alt="{{count($post->galleries) > 0 && $post->galleries[0] && $post->galleries[0]->alt_text ? $post->galleries[0]->alt_text : 'Related Posts Image'}}"
                                         srcset=""
                                     />
                                 @else
