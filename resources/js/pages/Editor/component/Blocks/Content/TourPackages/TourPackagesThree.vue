@@ -137,26 +137,6 @@ const styles = reactive<Style>({
             : "filled",
 });
 
-watch(props, () => {
-    styles.sectionBackgroundColor =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].value
-            ? props.style_settings[1].value
-            : "#f2f7fc";
-    styles.batchBackgroundColor =
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].value
-            ? props.style_settings[2].value
-            : "#FF754C";
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
-});
 
 watch(props, () => {
     showDummyData.value = false;
@@ -179,7 +159,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getTripsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (

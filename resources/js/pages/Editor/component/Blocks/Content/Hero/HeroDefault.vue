@@ -70,7 +70,7 @@ watch(props, () => {
         props.style_settings[1].options
             ? props.style_settings[1].options["description"].value + "px"
             : "16px";
-});
+}, { deep: true });
 // const getYouTubeVideoId = (url) => {
 //     const match = url.match(/(?:youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)|youtu\.be\/)([^"&?\/\s]{11})/);
 //     return match ? match[1] : null;

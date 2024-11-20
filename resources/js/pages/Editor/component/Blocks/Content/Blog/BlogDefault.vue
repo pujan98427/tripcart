@@ -113,7 +113,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getPostsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (

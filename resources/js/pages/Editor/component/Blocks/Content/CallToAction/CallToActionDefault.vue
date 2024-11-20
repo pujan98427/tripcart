@@ -51,7 +51,7 @@ watch(props, () => {
         props.style_settings && props.style_settings[1].options["description"]
             ? props.style_settings[1].options["description"].value + "px"
             : 18 + "px";
-});
+}, { deep: true });
 </script>
 <template>
     <component :is="'style'">

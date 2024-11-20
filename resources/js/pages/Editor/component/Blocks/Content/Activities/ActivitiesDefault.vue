@@ -112,7 +112,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getActivitiesData();
-});
+}, { deep: true });
 onMounted(() => {
     if (
         JSON.stringify(props.layout_settings) !==
