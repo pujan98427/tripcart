@@ -12,7 +12,7 @@
         >
             @if ($site_logo)
                 <a
-                    aria-label="link"
+                    aria-label="brand-logo"
                     class="inline-block max-w-[var(--logoMaxWidth)]"
                     href="{{ $location }}"
                 >
