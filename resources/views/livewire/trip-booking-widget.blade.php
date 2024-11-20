@@ -41,9 +41,10 @@
     "highlight" => "",
     "index" => "",
 ])
-<div>
-
-    <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 booking-widget">
+<div class="h-full " >
+{{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
+    <div   class=" rounded-[32px]  px-6 py-8 border bg-[rgb(var(--white-color))] transition-all duration-300 ease-in-out border-[rgb(var(--base-color-20))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : '' }}"
+      >
         @if ($pricing['discount_percentage']>0)
             <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
             before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
@@ -61,7 +62,7 @@
             </div>
         @endif
         @if ($rating_value && $review_count)
-            <div class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row">
+            <a href="#tripcart-review" class="flex gap-2  items-center flex-wrap flex-row mt-2">
                 <span class="relative">
                     <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                         @for ($i = 0; $i < 5 ; $i++)
@@ -81,10 +82,10 @@
                         @endfor
                     </span>
                 </span>
-                <span>
+                <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
                     ({{ $review_count }} review{{ $review_count > 1 ? "s" : "" }})
                 </span>
-            </div>
+            </a>
         @endif
             @if(!blank(data_get($highlight, 'blocks.0.data.items')))
                 <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
@@ -132,11 +133,11 @@
         @endif
     </div>
     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
+    <div class="space-y-8 booking-review-widget mt-10">
     @if ($tripadvisor_reviews)
-        <div class="space-y-6">
-            <div class="flex items-center gap-4">
+            <div class="flex items-center  gap-4">
                 <div
-                    class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
+                    class="w-16 h-16 flex items-center justify-center rounded-full text-[rgb(var(--base-color-100))] bg-[#34E0A1]"
                 >
                     <span class="text-tc_2xl font-semibold">
                         {{ $tripadvisor_reviews["average_rating"] }}
@@ -146,7 +147,7 @@
                     <strong
                         class="font-semibold block text-[rgb(var(--base-color-100))]"
                     >
-                        <x-svgs.TripadvisorTextSvg />
+                        <x-svgs.TripadvisorFullSvg />
                     </strong>
                     <div class="flex items-center gap-2">
                         <span class="relative">
@@ -173,7 +174,7 @@
                                 href="{{ $tripadvisor_reviews['review_link'] }}"
                                 target="_blank"
                                 rel="noopener noreferrer nofollow"
-                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                                class="border-b text-tc_sm leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
                                 {{ $tripadvisor_reviews["review_count"] }}
                                 review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
@@ -182,69 +183,69 @@
                     </div>
                 </div>
             </div>
-        </div>
+        
     @endif
     @if ($google_reviews)
-        <div class="space-y-6">
-            <div class="flex items-center gap-4">
-                <div
-                    class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
-                >
-                    <span
-                        class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold"
-                    >
-                        {{ $google_reviews["average_rating"] }}
+
+    <div class="flex items-center  gap-4">
+        <div
+            class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
+        >
+            <span
+                class="text-[rgba(var(--base-color-100))] text-tc_2xl font-semibold"
+            >
+                {{ $google_reviews["average_rating"] }}
+            </span>
+        </div>
+        <div class="">
+            <strong
+                class="font-semibold block text-[rgb(var(--base-color-100))]"
+            >
+                <x-svgs.GoogleFullLogoSvg />
+            </strong>
+            <div
+                class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
+            >
+                {{-- <span class="text-[rgb(var(--base-color-100))]">
+                    {{ $google_reviews["average_rating"] }} Stars
+                </span> --}}
+                <span class="relative">
+                    <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
+                        @for ($i = 0; $i < 5 ; $i++)
+                            <span class="inline-block align-middle">
+                                <x-svgs.StarSvg />
+                            </span>
+                        @endfor
                     </span>
-                </div>
-                <div class="">
-                    <strong
-                        class="font-semibold block text-[rgb(var(--base-color-100))]"
+                    <span
+                        class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
+                        style="width: {{ ($google_reviews['average_rating'] / 5) * 100 }}%;"
                     >
-                        <x-svgs.GoogleTextLogoSvg />
-                    </strong>
-                    <div
-                        class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
+                        @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
+                            <span class="inline-block align-middle">
+                                <x-svgs.StarSvg />
+                            </span>
+                        @endfor
+                    </span>
+                </span>
+                <span>
+                    <a
+                        href="{{ $google_reviews['review_link'] }}"
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        class="border-b text-tc_sm  leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                     >
-                        <span class="text-[rgb(var(--base-color-100))]">
-                            {{ $google_reviews["average_rating"] }} Stars
-                        </span>
-                        <span class="relative">
-                            <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
-                                @for ($i = 0; $i < 5 ; $i++)
-                                    <span class="inline-block align-middle">
-                                        <x-svgs.StarSvg />
-                                    </span>
-                                @endfor
-                            </span>
-                            <span
-                                class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
-                                style="width: {{ ($google_reviews['average_rating'] / 5) * 100 }}%;"
-                            >
-                                @for ($i = 0; $i < $google_reviews['average_rating'] ; $i++)
-                                    <span class="inline-block align-middle">
-                                        <x-svgs.StarSvg />
-                                    </span>
-                                @endfor
-                            </span>
-                        </span>
-                        <span>
-                            <a
-                                href="{{ $google_reviews['review_link'] }}"
-                                target="_blank"
-                                rel="noopener noreferrer nofollow"
-                                class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
-                            >
-                                {{ $google_reviews["review_count"] }}
-                                review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
-                            </a>
-                        </span>
-                    </div>
-                </div>
+                        {{ $google_reviews["review_count"] }}
+                        review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
+                    </a>
+                </span>
             </div>
         </div>
-    @endif
+    </div>
+
+@endif
     @if ($trustpilot_reviews)
-        <div class="space-y-6">
+        
             <div class="flex items-center gap-4">
                 <div
                     class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
@@ -257,13 +258,13 @@
                     <strong
                         class="font-semibold block text-[rgb(var(--base-color-100))]"
                     >
-                        <x-svgs.TrustPilotTextSvg />
+                        <x-svgs.TrustPilotFullSvg />
                     </strong>
                     <div class="flex items-center flex-wrap gap-2">
-                        <span class="text-[rgb(var(--base-color-100))]">
+                        {{-- <span class="text-[rgb(var(--base-color-100))]">
                             {{ $trustpilot_reviews["average_rating"] }}
                             Stars
-                        </span>
+                        </span> --}}
                         <span class="relative">
                             <span class="whitespace-nowrap text-base-30">
                                 @for ($i = 0; $i < 5; $i++)
@@ -287,7 +288,7 @@
                             href="{{ $trustpilot_reviews['review_link'] }}"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
+                            class="border-b text-tc_sm leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                         >
                             {{ $trustpilot_reviews["review_count"] }}
                             review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
@@ -295,8 +296,11 @@
                     </div>
                 </div>
             </div>
-        </div>
+       
     @endif
+
+<div class="max-lg:hidden sticky-point"></div>
+</div>
 @endif
 </div>
 @if(!blank($highlight))
@@ -309,5 +313,34 @@
             blocksId: "blocksBookingWidget{{$index}}"
         });
     </script>
+@endpush
+@endif
+@if($rating_value && $review_count)
+@push("scripts")
+    <script>
+
+    
+        document.addEventListener('DOMContentLoaded', () => {
+    const stickyPoint = document.querySelector('.Booking-widget-container .sticky-point');
+    const bookingWidgetContainer = document.querySelector('.Booking-widget-container');
+    // const widgetState = bookingWidgetContainer.querySelector('[x-data]');
+    if (stickyPoint && bookingWidgetContainer) {
+        window.addEventListener('scroll', () => {
+            const stickyPointPosition = stickyPoint.getBoundingClientRect().top + window.scrollY; 
+            const scrollY = window.scrollY;
+
+            // Access and update the Alpine.js state
+            if(scrollY > stickyPointPosition){
+                // widgetState.setAttribute('x-data', `{ widgetSticky: true }`);
+                 document.querySelector('.Booking-widget-container .booking-widget').classList.add('sticky', 'top-6');
+            }else{
+                // widgetState.setAttribute('x-data', `{ widgetSticky: false }`);
+                 document.querySelector('.Booking-widget-container .booking-widget').classList.remove('sticky', 'top-6');
+            }
+
+        });
+    } 
+});
+</script>
 @endpush
 @endif

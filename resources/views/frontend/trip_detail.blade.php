@@ -226,8 +226,8 @@
                     @endif
                 </div>
 
-                <div class="flex-[0_0_380px] hidden lg:block">
-                    <div class="sticky top-6">
+                <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
+                  
                         <livewire:trip-booking-widget
                             :tripType="$tripType"
                             :pricing="$pricing"
@@ -242,7 +242,7 @@
                             :review_count="$review_count"
                             :rating_value="$rating_value"
                         />
-                    </div>
+                   
                 </div>
             </div>
         </div>
