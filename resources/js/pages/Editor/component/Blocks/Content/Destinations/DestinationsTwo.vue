@@ -114,7 +114,7 @@ watch( props, () => {
     showDummyData.value = false;
     styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
     getDestinationsData();
-});
+},{deep:true});
 onMounted(() => {
     if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
         showDummyData.value = false;

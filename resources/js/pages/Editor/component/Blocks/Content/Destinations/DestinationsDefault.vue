@@ -123,7 +123,7 @@ watch( props, () => {
             ? props.style_settings[0].value
             : "filled";
     getDestinationsData();
-});
+}, { deep: true });
 onMounted(() => {
     if (
         JSON.stringify(props.layout_settings) !==

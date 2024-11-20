@@ -32,7 +32,7 @@ onMounted(() => {
 
 watch(props, () => {
     getNavigations();
-});
+}, { deep: true });
 </script>
 <template>
     <nav aria-label="Global" class="flex items-center justify-center">

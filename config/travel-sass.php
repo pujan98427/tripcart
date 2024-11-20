@@ -5,6 +5,7 @@ return [
      * Application name
      */
     'server_ip' => env('SERVER_IP', ''),
+    'zone_id' => env('ZONE_ID', ''),
     /**
      * Application security code or signature to encrypt the data
      */
@@ -93,5 +94,11 @@ return [
         'encryption'=>'tls',
         'username' => 'notifications@tripcart.site',
         'password' => 'd7f802322352c0e4eaa57b33',
+    ],
+    /**
+     *     Google Tag Manager
+     */
+    'gtm' => [
+        'id' => env('GTM_ID'),
     ],
 ];

@@ -350,8 +350,9 @@ const fetchSeo = async (): void => {
                                         >
                                             <span class="space-x-4">
                                                 <PreviewLink
-                                                    :url="`${authStore.user.agency_domain}/${post.slug}/`"
+                                                    :url="`${authStore.user.agency_domain}/${post.published ? '' : 'preview/'}${post.slug}/`"
                                                 />
+
                                                 <router-link
                                                     :to="{
                                                         name: 'update-post',

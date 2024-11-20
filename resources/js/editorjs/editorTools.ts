@@ -8,7 +8,7 @@ import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
-
+import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 export const editorTools = {
     header: {
         class: Header,
@@ -72,6 +72,7 @@ export const editorTools = {
             messagePlaceholder: 'Enter something',
         },
     },
+    iframe: Iframe,
 };
 
 export const getAllTools = () => {

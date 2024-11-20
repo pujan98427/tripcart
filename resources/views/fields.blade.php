@@ -5,7 +5,7 @@
     @php($url = route("page.form"))
 @endif
 <style>
-    .g-recaptcha + div:empty{
+    .g-recaptcha + div:empty {
         display: none;
     }
 </style>
@@ -47,7 +47,13 @@
                     @endif
 
                     @if ($field->type === "textarea")
-                        <textarea class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"  placeholder="{{ $field->placeholder }}" name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
+                        <textarea
+                            class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
+                            placeholder="{{ $field->placeholder }}"
+                            name="{{ $field->slug }}"
+                        >
+{{ old($field->slug) }}</textarea
+                        >
                     @endif
 
                     @if ($field->type == "radio")
@@ -132,19 +138,21 @@
                         class="g-recaptcha"
                         data-size="inline"
                         data-sitekey="{{ $siteKey }}"
+                        data-form-id="recaptcha{{ $formId }}"
                     ></div>
                 @endif
 
                 <button
-                    x-data="{spinner:false}"
+                    x-data="{ spinner: false }"
                     @if ($recaptchaVersion == "v3" || $recaptchaVersion == "v2-invisible")
                         data-sitekey="{{ $siteKey }}"
                         data-callback='onSubmit{{ $formId }}'
+                        data-form-id="recaptcha{{ $formId }}"
                     @endif
                     @click="spinner=true"
-                    class="{{$recaptchaVersion ? "g-recaptcha" : ""}} py-2.5 px-6 tour-btn inline-flex text-center group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                    class="{{ $recaptchaVersion ? "g-recaptcha" : "" }} py-2.5 px-6 tour-btn inline-flex items-center gap-3 text-center group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                 >
-                    {{ in_array(Route::currentRouteName(), ['trip.detail']) ? 'Send the Question' : 'Submit' }}
+                    {{ in_array(Route::currentRouteName(), ["trip.detail"]) ? "Send the Question" : "Submit" }}
                     <span x-show="spinner">
                         <x-svgs.SpinnerSvg />
                     </span>

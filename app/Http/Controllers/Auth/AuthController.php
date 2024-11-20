@@ -681,7 +681,10 @@ class AuthController extends Controller
             ->where('identifier', UserToggle::$onboarding)
             ->first();
 
-        if (!$modal) {
+        if ($modal) {
+            $modal->value = 'true';
+            $modal->save();
+        }else{
             UserToggle::create([
                 'user_id' => auth()->id(),
                 'identifier' => UserToggle::$onboarding,

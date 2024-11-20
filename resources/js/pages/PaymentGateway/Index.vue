@@ -63,6 +63,10 @@ const validationErrors = ref<ValidationErrorsInterface>({
     message: [],
 });
 
+const GatewayErrors = ref({});
+
+const paymentLabel = ref('');
+
 onMounted(() => {
     fetchPaymentGateways();
 });
@@ -140,6 +144,7 @@ const handleGatewayToggleChange = async (index, status) => {
 const handleGatewayConfiguration = (gatewayDetail) => {
     gatewayModal.value.isOpen = true;
     gateway.value = { ...gatewayDetail, input_type: "password" };
+    paymentLabel.value = gatewayDetail?.payment_label;
 };
 
 const closeGatewayModal = () => {
@@ -147,17 +152,29 @@ const closeGatewayModal = () => {
 };
 
 const saveGateway = async () => {
-    const payload = Object.fromEntries(
-        gateway.value.credential_fields.map((configuration) => [
-            configuration.field_name,
-            configuration.credential,
-        ]),
-    );
-    const response = await savePaymentConfiguration(gateway.value.type, {
-        ...payload,
-    });
-    toast.success(response.data?.message);
-    useGateway.gatewayReset();
+    try {
+        const payload = Object.fromEntries(
+            gateway.value.credential_fields.map((configuration) => [
+                configuration.field_name,
+                configuration.credential,
+            ]),
+        );
+        const response = await savePaymentConfiguration(gateway.value.type, {
+            ...payload,
+            paymentLabel: paymentLabel.value,
+        });
+        toast.success(response.data?.message);
+        fetchPaymentGateways();
+        useGateway.gatewayReset();
+    } catch (error) {
+        loadingPaymentRequest.value = false;
+        if (error.response?.status !== 422) {
+            toast.error(error.response.data.message);
+        }
+        if (error.response?.status === 422) {
+            GatewayErrors.value = error.response.data.errors;
+        }
+    }
 };
 
 const emits = defineEmits<{
@@ -226,7 +243,7 @@ function selectThisImage(image, socialType = null) {
                             :key="index"
                         >
                             <div class="flex items-center py-4">
-                                <div class="flex gap-4 flex-1">
+                                <div class="flex gap-4 items-center flex-1">
                                     <figure>
                                         <img
                                             :src="`/${paymentGateway.icon}`"
@@ -235,10 +252,10 @@ function selectThisImage(image, socialType = null) {
                                         />
                                     </figure>
                                     <div class="">
-                                        <h3 class="text-base-100 text-lg">
+                                        <h3 class="text-base-100 ">
                                             {{ paymentGateway.name }}
                                         </h3>
-                                        <p class="mt-0.5 text-sm">
+                                        <p class="mt-0.5 text-sm ">
                                             {{ paymentGateway.description }}
                                         </p>
                                     </div>
@@ -323,12 +340,12 @@ function selectThisImage(image, socialType = null) {
                 title="Request Payment Gateway Integration "
                 @closeModal="closeModal"
             >
-                <p
-                    class="mt-1 text-base-70 text-sm"
-                >
-                    Is your preferred payment gateway not available on our platform?
-                    No worries! Fill out this form to request the integration of your chosen payment gateway.
-                    Our team will review your request and work to incorporate the payment gateway.
+                <p class="mt-1 text-base-70 text-sm">
+                    Is your preferred payment gateway not available on our
+                    platform? No worries! Fill out this form to request the
+                    integration of your chosen payment gateway. Our team will
+                    review your request and work to incorporate the payment
+                    gateway.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6">
@@ -343,8 +360,7 @@ function selectThisImage(image, socialType = null) {
                             >
                                 Payment Gateway Name
                                 <span class="text-alert-red">*</span>
-                                </label
-                            >
+                            </label>
                         </div>
                         <div class="flex-1">
                             <Input
@@ -367,8 +383,7 @@ function selectThisImage(image, socialType = null) {
                             >
                                 Payment Gateway Website
                                 <span class="text-alert-red">*</span>
-                                </label
-                            >
+                            </label>
                         </div>
                         <div class="flex-1">
                             <Input
@@ -436,11 +451,46 @@ function selectThisImage(image, socialType = null) {
                 </p>
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
-                    <a :href="gateway.name=='Stripe'?'https://docs.tripcart.com/article/payment-gateways/':'https://docs.tripcart.com/article/payment-gateways/'" class="text-primary-100" target="_blank" rel="noopener noreferrer nofollow"> refer to this guide</a>
+                    <a
+                        :href="
+                            gateway.name == 'Stripe'
+                                ? 'https://docs.tripcart.com/article/payment-gateways/'
+                                : 'https://docs.tripcart.com/article/payment-gateways/'
+                        "
+                        class="text-primary-100"
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                    >
+                        refer to this guide</a
+                    >
                     to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                > Payment Label </label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <div class="relative">
+                                <Input
+                                    v-model="paymentLabel"
+                                    class="w-full flex-1 pr-10"
+                                    :placeholder="gateway.payment_label??gateway.name"
+                                    type="text"
+                                />
+                            </div>
+                            <ValidationError
+                                :errors="GatewayErrors?.paymentLabel"
+                            />
+                        </div>
+                    </div>
                     <!-- field -->
                     <template v-if="gateway.name == 'Bank Transfer'">
                         <!-- <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea> -->
@@ -489,27 +539,28 @@ function selectThisImage(image, socialType = null) {
                                     v-if="credential.input_type == 'text'"
                                     class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
                                 >
-                                    <EyeSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'password'
-                                        "
-                                    />
-                                </span>
+                                <EyeSvg
+                                    class="stroke-base-50 w-5"
+                                    @click.prevent="
+                                        credential.input_type = 'password'
+                                    "
+                                />
+                            </span>
                                 <span
                                     v-else
                                     class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
                                 >
-                                    <EyeOffSvg
-                                        class="stroke-base-50 w-5"
-                                        @click.prevent="
-                                            credential.input_type = 'text'
-                                        "
-                                    />
-                                </span>
+                                <EyeOffSvg
+                                    class="stroke-base-50 w-5"
+                                    @click.prevent="
+                                        credential.input_type = 'text'
+                                    "
+                                />
+                            </span>
+
                             </div>
                             <ValidationError
-                                :errors="validationErrors?.credential"
+                                :errors="GatewayErrors[credential.field_name]"
                             />
                         </div>
                     </div>

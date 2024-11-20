@@ -8,10 +8,13 @@ import Input from "./Input.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
 import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
+import { useOnBoardingStore } from "@/store/useOnBoarding";
+import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
+const useOnBoarding = useOnBoardingStore();
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -37,6 +40,13 @@ function copyToClipboard() {
     inputText.select();
     navigator.clipboard.writeText(inputText.value);
 }
+function nextWizard() {
+    useOnBoarding.completeOnboarding(); 
+}
+const skipWizard = () => {
+    useOnBoarding.isAsideMenuOnboarding = false;  // Skip asidemenu onboarding
+    localStorage.setItem("showOnboardingModal", String(false));
+};
 </script>
 
 <template>
@@ -83,6 +93,16 @@ function copyToClipboard() {
                 </div>
             </div>
         </button>
+        <OnboardingToolTip
+        v-if="useOnBoarding.isAuthorWebsiteOnboarding"
+        :dropdown="true"
+            :previous="false"
+            :next="useOnBoarding.showNext"
+            :title="'Visit Website'"
+            :description="'Take a peek at your live website and let others see it too with shareable passwords.'"
+            @nextClick="nextWizard"
+             @onboardingAsideChange="skipWizard"
+        />
         <!-- drop down -->
         <transition
             enter-active-class="transition ease-out duration-100"

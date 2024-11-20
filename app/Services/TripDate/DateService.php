@@ -135,11 +135,12 @@ class DateService extends RepeatDateService
         });
 
         // Remove dates that are before the buffer duration
-        if (static::$bufferDuration != 0) {
-            $expandedDates = $expandedDates->reject(function ($expandedDate) use ($startingDateAfterBuffer) {
-                return Carbon::parse($expandedDate['start']['start_at'])->lt($startingDateAfterBuffer);
-            });
-        }
+        $startingDateAfterBuffer = Carbon::parse($startingDateAfterBuffer)->startOfDay(); // Set time to start of day for accurate comparison
+        $expandedDates = $expandedDates->filter(function ($expandedDate) use ($startingDateAfterBuffer) {
+            return Carbon::parse($expandedDate['start']['start_at'])->startOfDay()->gte($startingDateAfterBuffer);
+        });
+
+
         $blockDateService = new BlockDateService();
         $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
         $expandedDates = $expandedDates->reject(null)

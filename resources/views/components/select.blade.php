@@ -20,7 +20,6 @@
         },
         close(focusAfter = null) {
             this.open = false
-            if (focusAfter) focusAfter.focus()
         },
         select(option, value, type) {
             this.selected = option
@@ -44,7 +43,7 @@
         </span>
     </button>
     <ul
-        class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+        class="dropdown-panel max-h-[275px] small-scroll overflow-y-auto absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
         x-show="open"
         x-transition.origin.top.left
         x-on:click.outside="close(document.querySelector('.dropdown-button'))"

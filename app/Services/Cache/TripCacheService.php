@@ -8,17 +8,25 @@ class TripCacheService
 {
     public static function clearCacheByTrip($trip)
     {
-        $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}_" . authUserDomainKey();
-        $related_trips_cache_name = "related_trips_{$trip->slug}_" . authUserDomainKey();
-        $user_trip_info_cache_name = "user_trip_info_{$trip->id}";
-        $agency_trip_durations_cache_name = "agency_trip_durations_".userAgency('id');
-        $trip_date_service_cache_name = "trip_date_service_{$trip->id}";
+        $trip_by_slug_cache_name             = "trip_by_slug_{$trip->slug}_".authUserDomainKey();
+        $related_trips_cache_name            = "related_trips_{$trip->slug}_".authUserDomainKey();
+        $user_trip_info_cache_name           = "user_trip_info_{$trip->id}";
+        $agency_trip_durations_cache_name    = "agency_trip_durations_".userAgency('id');
+        $trip_date_service_cache_name        = "trip_date_service_{$trip->id}";
+        $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$trip->agency_id}";
+        $agency_trip_activities_cache_name   = "agency_trip_activities_{$trip->agency_id}";
+        $agency_trip_destinations_cache_name = "agency_trip_destinations_{$trip->agency_id}";
+        $agency_trip_price_cache_name        = "agency_trip_price_{$trip->agency_id}";
 
         self::clearCacheByKey($trip_by_slug_cache_name);
         self::clearCacheByKey($related_trips_cache_name);
         self::clearCacheByKey($user_trip_info_cache_name);
         self::clearCacheByKey($agency_trip_durations_cache_name);
         self::clearCacheByKey($trip_date_service_cache_name);
+        self::clearCacheByKey($agency_difficulty_levels_cache_name);
+        self::clearCacheByKey($agency_trip_activities_cache_name);
+        self::clearCacheByKey($agency_trip_destinations_cache_name);
+        self::clearCacheByKey($agency_trip_price_cache_name);
     }
 
     public static function clearCacheByTripHighlight($tripHighlight)
@@ -36,6 +44,11 @@ class TripCacheService
     {
         $trip_inquiry_form_cache_name = "trip_inquiry_form_".authUserDomainKey();
         self::clearCacheByKey($trip_inquiry_form_cache_name);
+    }
+    public static function clearCacheBySoldOutForm($soldOutForm)
+    {
+        $trip_sold_out_form_cache_name = "trip_sold_out_form_".authUserDomainKey();
+        self::clearCacheByKey($trip_sold_out_form_cache_name);
     }
     public static function clearCacheByKey($key)
     {

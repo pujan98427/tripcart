@@ -68,6 +68,7 @@ class PageController extends Controller
 
     public function robots()
     {
+
         $lines = [
             'User-agent: *',
         ];
@@ -80,6 +81,7 @@ class PageController extends Controller
             $lines[] = 'Disallow: /password-notification/';
             $lines[] = 'Disallow: /verify-email/';
             $lines[] = 'Disallow: /agency-info/';
+            $lines[] = 'Disallow: /checkout/';
             $lines[] = 'Allow: /';
             $lines[] = 'Sitemap: '.secureURL("sitemap.xml");
         } else {
@@ -296,7 +298,7 @@ class PageController extends Controller
             ->where("custom_form_id", $request["custom_form_id"])
             ->pluck( "label", "slug");
         try {
-            if ($customFormSetting) {
+            if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
                 EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
             }

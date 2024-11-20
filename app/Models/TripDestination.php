@@ -58,6 +58,20 @@ class TripDestination extends Model
 
     }
 
+//    get dynamic url for destination when destination has parent destination
+//    public function getDynamicUrlAttribute()
+// if destination has parent destination then return route child_destination.index else return route destination.index
+    public function getUrlAttribute()
+    {
+        if ($this->parent_id) {
+            return route('child_destination.index', [
+                'destinationSlug' => $this->parentDestination->slug,
+                'destinationChildSlug' => $this->slug,
+            ]);
+        }
+        return route('destination.index', ['destinationSlug' => $this->slug]);
+    }
+
     public function trips(): BelongsToMany
     {
         return $this->belongsToMany(Trip::class, 'trip_destination_trip', 'trip_destination_id', 'trip_id');

@@ -5,6 +5,8 @@ declare(strict_types = 1);
 namespace App\Services\UserPaymentGatewayCredential;
 
 use App\Models\GatewayMethodConset;
+use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Repositories\AgencyRepository;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\UserPaymentGatewayCredentialRepository;
@@ -63,10 +65,20 @@ class UserPaymentGatewayCredentialService
                             $credentialField->id,
                             Crypt::encryptString($credentialFieldValue)
                         );
-                    }                    
+                    }
                 }
             }
         );
+    }
+
+    public function updatePaymentLabel(string $paymentGatewayType, string $paymentLabel): void
+    {
+        if($gateway = PaymentGateway::where(['type' => $paymentGatewayType])->first()){
+            PaymentLabel::updateOrCreate(
+                ['payment_gateway_id'=>$gateway->id,'agency_id'=>userAgency('id')],
+                ['payment_label'=>$paymentLabel]
+            );
+        }
     }
 
     public function deleteCredentials(string $paymentGatewayType): void
@@ -86,11 +98,11 @@ class UserPaymentGatewayCredentialService
         $agency = $this->agencyRepository->findByDomain();
         return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
     }
-    
+
     public function paymentGatewaysWithDefaultTop($payment_gateway_id): \Illuminate\Database\Eloquent\Collection
     {
         $agency = $this->agencyRepository->findByDomain();
-        return $this->paymentGatewayRepository->paymentGatewaysWithDefaultTop($agency->user_id,$payment_gateway_id);
+        return $this->paymentGatewayRepository->paymentGatewaysWithDefaultTop($agency->id,$payment_gateway_id);
     }
     public function defaultConsent()
     {

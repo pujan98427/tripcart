@@ -29,6 +29,13 @@ const route = useRoute();
 const activeSubmenus = ref({});
 const useOnBoarding = useOnBoardingStore();
 
+const onboardingAside = ref(
+    localStorage.getItem("showOnboardingModal") == "true" ? true : false
+);
+
+const handleOnboardingAsideChange = (value) => {
+    onboardingAside.value = value;
+};
 const allMenuItems = [
     {
         type: "LEVEL_1",
@@ -362,6 +369,9 @@ const setOnboardingSteps = () => {
 };
 const currentOnboardingItem = computed(() => {
     const onboardingSteps = [];
+    if (onboardingAside.value == false) {
+        return null;
+    }
     allMenuItems.forEach((item) => {
         if (item.onboarding) {
             onboardingSteps.push(item);
@@ -396,11 +406,6 @@ onBeforeMount(() => {
     setActiveSubmenus();
 });
 
-const onboardingAside = ref(true);
-
-const handleOnboardingAsideChange = (value) => {
-    onboardingAside.value = value;
-};
 </script>
 
 <template>
@@ -463,7 +468,7 @@ const handleOnboardingAsideChange = (value) => {
                             </span>
                         </router-link>
                         <OnboardingToolTip
-                            v-if="item === currentOnboardingItem"
+                            v-if="item === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
                             :previous="useOnBoarding.showPrevious"
                             :next="useOnBoarding.showNext"
                             :title="item.title"
@@ -539,7 +544,7 @@ const handleOnboardingAsideChange = (value) => {
                                         }}</span>
                                     </router-link>
                                     <OnboardingToolTip
-                                        v-if="submenu === currentOnboardingItem"
+                                        v-if="submenu === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
                                         :previous="previousWizard"
                                         :next="nextWizard"
                                         :title="submenu.title"

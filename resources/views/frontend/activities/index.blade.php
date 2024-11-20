@@ -166,7 +166,7 @@
                                     class="text-tc_xl text-[rgb(var(--white-color))] act-title"
                                 >
                                     <a
-                                        href="{{ $site_url . "/" . $activity["slug"] . "/" }}"
+                                        href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
                                         aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                     >
@@ -260,7 +260,7 @@
                             class="text-tc_lg text-[rgb(var(--white-color))] act-title"
                         >
                             <a
-                                href="{{ $site_url . "/" . $activity["slug"] . "/" }}"
+                                href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
                                 aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
@@ -286,7 +286,7 @@
                                     class="text-tc_lg text-[rgb(var(--white-color))] act-title"
                                 >
                                     <a
-                                        href="{{ $site_url . "/" . $activity["slug"] . "/" }}"
+                                        href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
                                         aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                     >

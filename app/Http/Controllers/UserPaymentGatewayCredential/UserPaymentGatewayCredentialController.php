@@ -33,6 +33,7 @@ class UserPaymentGatewayCredentialController extends Controller
     ): JsonResponse {
         $credentials = $request->validated();
         $this->userPaymentGatewayCredentialService->storeCredentials($paymentGatewayType, $credentials);
+        $this->userPaymentGatewayCredentialService->updatePaymentLabel($paymentGatewayType, $request->paymentLabel);
 
         return ApiResponse::created("Payment gateway configuration saved successfully", 200);
     }

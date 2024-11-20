@@ -11,6 +11,7 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -18,6 +19,7 @@ use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 use Illuminate\Support\Facades\Cache;
+
 class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
@@ -73,10 +75,10 @@ class Search extends Component
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
-        $user_agency_default_menu_cache_name = "user_agency_default_menu_".clientDomainKey();
+        $user_agency_default_menu_cache_name = "user_agency_default_menu_" . clientDomainKey();
         if (Cache::has($user_agency_default_menu_cache_name)) {
             $agency = Cache::get($user_agency_default_menu_cache_name);
-        }else{
+        } else {
             $agency = Agency::with([
                 'user.Seo',
                 'defaultOfManyMenu' => fn($q) => $q->with([
@@ -84,23 +86,23 @@ class Search extends Component
                 ])
             ])->filterByDomain()->first();
             Cache::put($user_agency_default_menu_cache_name, $agency);
-        }   
+        }
         $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
         if (Cache::has($agency_trip_price_cache_name)) {
             $prices = Cache::get($agency_trip_price_cache_name);
-        }else{ 
+        } else {
             $prices = TripPrice::whereHas(
-                    'Trip',
-                    function ($query) use ($agency) {
-                        $query->whereAgencyId($agency->id);
-                        $query->where('is_published', true);
-                    }
-                )
+                'Trip',
+                function ($query) use ($agency) {
+                    $query->whereAgencyId($agency->id);
+                    $query->where('is_published', true);
+                }
+            )
                 ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
                 ->where('is_default', true)
                 ->first();
             Cache::put($agency_trip_price_cache_name, $prices);
-        }   
+        }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
 
@@ -121,7 +123,9 @@ class Search extends Component
         }
 
         if (!blank(request('activity'))) {
-            $activity = TripActivity::whereSlug(request('activity'))->first();
+            $activity = TripActivity::whereSlug(request('activity'))
+                ->whereAgencyId($agency->id)
+                ->first();
             if ($activity) {
                 $this->filterActivities = [$activity->id];
             }
@@ -140,10 +144,11 @@ class Search extends Component
         $this->userId = $agency->user->id;
         $this->seoTripSlug = data_get($agency, 'seo.trip');
         $this->seoDestinationSlug = data_get($agency, 'seo.destination');
-        $this->seoActivitySlug = data_get($agency, 'seo.trip');
+        $this->seoActivitySlug = data_get($agency, 'seo.activity');
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
+            // dd('sdf');
             $destination = TripDestination::query()
                 ->with(["seoSetting", "seoSocialSetting.galleries"])
                 ->where(
@@ -210,7 +215,7 @@ class Search extends Component
         $agency_trip_destinations_cache_name = "agency_trip_destinations_{$agency->id}";
         if (Cache::has($agency_trip_destinations_cache_name)) {
             $this->destinations = Cache::get($agency_trip_destinations_cache_name);
-        }else{
+        } else {
             $this->destinations = TripDestination::query()
                 ->where('agency_id', $agency->id)
                 ->where('parent_id', null)
@@ -229,11 +234,11 @@ class Search extends Component
                 ->get()
                 ->sortByDesc('created_by');
             Cache::put($agency_trip_destinations_cache_name, $this->destinations);
-        }   
+        }
         $agency_trip_durations_cache_name = "agency_trip_durations_{$agency->id}";
         if (Cache::has($agency_trip_durations_cache_name)) {
             $this->durations = Cache::get($agency_trip_durations_cache_name);
-        }else{
+        } else {
             $this->durations = Trip::query()
                 ->where('agency_id', $agency->id)
                 ->where('duration_value_day', '<>', null)
@@ -244,28 +249,28 @@ class Search extends Component
                 ->get()
                 ->pluck('duration_value_day');
             Cache::put($agency_trip_durations_cache_name, $this->durations);
-        }   
+        }
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
         $agency_trip_activities_cache_name = "agency_trip_activities_{$agency->id}";
         if (Cache::has($agency_trip_activities_cache_name)) {
             $this->activities = Cache::get($agency_trip_activities_cache_name);
-        }else{
+        } else {
             $this->activities = TripActivity::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
             Cache::put($agency_trip_activities_cache_name, $this->activities);
-        }   
+        }
         $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$agency->id}";
         if (Cache::has($agency_difficulty_levels_cache_name)) {
             $this->difficultyLevels = Cache::get($agency_difficulty_levels_cache_name);
-        }else{
+        } else {
             $this->difficultyLevels = DifficultyLevel::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
             Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels);
-        }   
+        }
     }
 
     private function setDefaultTitle(): void
@@ -281,6 +286,7 @@ class Search extends Component
 
     private function applySearch()
     {
+        //        dd($this->filterDates);
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('agency_id', agency('id'))
@@ -312,18 +318,10 @@ class Search extends Component
             })->when(!empty($this->filterDates), function ($query) {
                 $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
-                $query->whereHas('dates', function ($q) use ($year, $month) {
-                    $q->where(function ($query) use ($year, $month) {
-                        $query->where(function ($subQuery) use ($year, $month) {
-                            $subQuery->whereYear('starting_at', '<=', $year)->whereYear('repeat_ends_at', '>=', $year)
-                                ->where(function ($innerQuery) use ($month) {
-                                    $innerQuery->whereMonth('starting_at', '<=', $month)
-                                        ->orWhere(function ($deepInnerQuery) use ($month) {
-                                            $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                        });
-                                });
-                        });
-                    });
+                $endOfMonth = Carbon::parse($year. '-'. $month . '-01')->endOfMonth()->format('Y-m-d');
+                $startOfMonth = Carbon::parse($year. '-'. $month . '-01')->startOfMonth()->format('Y-m-d');
+                $query->whereHas('dates', function ($q) use ($year, $month, $endOfMonth, $startOfMonth) {
+                    $this->applyDateFilter($q, $year, $month, $endOfMonth, $startOfMonth);
                 });
             })
             ->when(!empty($this->filterDurations), function ($query) {
@@ -338,34 +336,46 @@ class Search extends Component
             ->paginate(config('travel-sass.search_per_page'));
     }
 
+    private function applyDateFilter($query, $year, $month, $endOfMonth, $startOfMonth): void
+    {
+        $query->where(function ($query) use ($year, $month, $endOfMonth, $startOfMonth) {
+            $query->where(function ($subQuery) use ($year, $month) {
+                $subQuery->where('repeat_enabled', 0)
+                    ->whereYear('starting_at', $year)
+                    ->whereMonth('starting_at', $month);
+            })->orWhere(function ($subQuery) use ($endOfMonth, $startOfMonth) {
+                $subQuery->where('repeat_enabled', 1)
+                    ->whereDate('starting_at', '<=', $endOfMonth)
+                    ->where(function ($innerQuery) use ($startOfMonth) {
+                        $innerQuery->whereNull('repeat_ends_at')
+                            ->orWhereDate('repeat_ends_at', '>=', $startOfMonth);
+                    });
+            });
+        });
+    }
+
     private function getMonthlyTripCounts()
     {
         $monthlyDates = generateMonthlyArray();
         $result = [];
 
         foreach ($monthlyDates as $key => $date) {
+            $yearMonth = $date . '-01';
             list($year, $month) = explode('-', $date);
-
+            $endOfMonth = Carbon::parse($yearMonth . '-01')->endOfMonth()->format('Y-m-d');
+            $startOfMonth = Carbon::parse($yearMonth . '-01')->startOfMonth()->format('Y-m-d');
             $tripCount = Trip::query()
                 ->where('agency_id', agency('id'))
                 ->where('is_published', true)
                 ->where('initial_factory', false)
-                ->whereHas('dates', function ($query) use ($year, $month) {
-                    $query->where(function ($subQuery) use ($year, $month) {
-                        $subQuery->whereYear('starting_at', '<=', $year)
-                            ->whereYear('repeat_ends_at', '>=', $year)
-                            ->where(function ($innerQuery) use ($month) {
-                                $innerQuery->whereMonth('starting_at', '<=', $month)
-                                    ->orWhere(function ($deepInnerQuery) use ($month) {
-                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                    });
-                            });
-                    });
+                ->whereHas('dates', function ($q) use ($year, $month, $endOfMonth, $startOfMonth) {
+                    $this->applyDateFilter($q, $year, $month, $endOfMonth, $startOfMonth);
                 })
                 ->count();
 
             $result[$key] = ['date' => $date, 'count' => $tripCount];
         }
+
 
         return $result;
     }

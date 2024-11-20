@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 export const useGatewayStore = defineStore("useGatewayStore", () => {
     const gateway = ref({
         name: "",
+        payment_label: "",
         type: "",
         input_type: "password",
         description: "",
@@ -20,7 +21,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         show_booking_fee: false,
         booking_fee_label: "Booking Fee",
         booking_fee_percentage: 3,
-        booking_fee_tooltip: null,
+        booking_fee_tooltip: "Card Processing Fee : 3%",
     });
 
     const gatewayModal = ref({
@@ -30,6 +31,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
     function gatewayReset() {
         gateway.value = {
             name: "",
+            payment_label: "",
             type: "",
             input_type: "password",
             description: "",

@@ -22,6 +22,8 @@ interface DateInterface {
     repeatSpecific: string[];
     repeatUntil: string;
     pricing: Array<PricingInterface>;
+    is_hours_enabled: boolean;
+    timeSlots: string[];
 }
 
 export type { DateInterface };
