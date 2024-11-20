@@ -39,6 +39,7 @@ class Header extends Component
     public $siteTitleColor='255, 255, 255';
     public $siteTaglineColor='255, 255, 255';
     public $navigationMenuColor='255, 255, 255';
+    public $navigationSubMenuColor='255, 255, 255';
     public $topBackgroundColor='48, 55, 79';
     public $topTextColor='255, 255, 255';
     public $topIconColor = '42, 133, 255';
@@ -94,15 +95,16 @@ class Header extends Component
             $this->siteTitleColor= $style_settings && $style_settings[1] && $style_settings[1]->value? $this->hexToRgb($style_settings[1]->value) :'0, 0, 0';
             $this->siteTaglineColor=$style_settings && $style_settings[2] && $style_settings[2]->value? $this->hexToRgb($style_settings[2]->value) :'0, 0, 0';
             $this->navigationMenuColor=$style_settings && $style_settings[3] && $style_settings[3]->value? $this->hexToRgb($style_settings[3]->value) :'0, 0, 0';
-            $this->topBackgroundColor=$style_settings && $style_settings[4] && $style_settings[4]->value? $this->hexToRgb($style_settings[4]->value) : '48, 55, 79';
-            $this->topTextColor=$style_settings && $style_settings[5] && $style_settings[5]->value? $this->hexToRgb($style_settings[5]->value) :'255, 255, 255';
-            $this->topIconColor = $style_settings && $style_settings[6] && $style_settings[6]->value? $this->hexToRgb($style_settings[6]->value) :'42, 133, 255';
-            $this->topSocialColor = $style_settings && $style_settings[7] && $style_settings[7]->value? $this->hexToRgb($style_settings[7]->value) :'217, 217, 217';
-            $this->mainBackgroundColor = $style_settings && $style_settings[8] && $style_settings[8]->value? $this->hexToRgb($style_settings[8]->value) :'217, 217, 217';
-            $this->mainBackgroundTextColor = $style_settings && $style_settings[9] && $style_settings[9]->value? $this->hexToRgb($style_settings[9]->value) :'0, 0, 0';
-            $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
-            $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
-            $this->customcss = $style_settings && $style_settings[12] ? $style_settings[12] : null;
+            $this->navigationSubMenuColor=$style_settings && $style_settings[4] && $style_settings[4]->value? $this->hexToRgb($style_settings[4]->value) :'0, 0, 0';
+            $this->topBackgroundColor=$style_settings && $style_settings[5] && $style_settings[5]->value? $this->hexToRgb($style_settings[5]->value) : '48, 55, 79';
+            $this->topTextColor=$style_settings && $style_settings[6] && $style_settings[6]->value? $this->hexToRgb($style_settings[6]->value) :'255, 255, 255';
+            $this->topIconColor = $style_settings && $style_settings[7] && $style_settings[7]->value? $this->hexToRgb($style_settings[7]->value) :'42, 133, 255';
+            $this->topSocialColor = $style_settings && $style_settings[8] && $style_settings[8]->value? $this->hexToRgb($style_settings[8]->value) :'217, 217, 217';
+            $this->mainBackgroundColor = $style_settings && $style_settings[9] && $style_settings[9]->value? $this->hexToRgb($style_settings[9]->value) :'217, 217, 217';
+            $this->mainBackgroundTextColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'0, 0, 0';
+            $this->buttonBackgroundColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'42, 133, 255';
+            $this->buttonTextColor = $style_settings && $style_settings[12] && $style_settings[12]->value? $this->hexToRgb($style_settings[12]->value) :'255, 255, 255';
+            $this->customcss = $style_settings && $style_settings[13] ? $style_settings[13] : null;
         }
         $this->navigations = $navigations;
         if ($this->menu_id === 'default' || $this->menu_id===null) {
@@ -157,6 +159,7 @@ class Header extends Component
                     'siteTitleColor'=>$this->siteTitleColor,
                     'siteTaglineColor'=>$this->siteTaglineColor,
                     'navigationMenuColor'=>$this->navigationMenuColor,
+                    'navigationSubMenuColor'=>$this->navigationSubMenuColor,
                     'topBackgroundColor'=>$this->topBackgroundColor,
                     'topTextColor'=>$this->topTextColor,
                     'topIconColor'=>$this->topIconColor,

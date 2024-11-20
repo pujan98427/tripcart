@@ -11,6 +11,7 @@
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};
+                --navigationSubMenuColor:{{ $navigationSubMenuColor }};
                 --topHeaderBackgroundColor:{{ $topBackgroundColor }};
                 --headerIconTextColor: {{ $topTextColor}};
                 --headerIconColor: {{ $topIconColor}};
