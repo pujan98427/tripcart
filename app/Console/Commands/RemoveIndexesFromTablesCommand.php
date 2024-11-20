@@ -195,7 +195,7 @@ class RemoveIndexesFromTablesCommand extends Command
                 'columns' => ['title', 'slug', 'disabled']
             ], [
                 'table' => 'trips',
-                'columns' => ['name', 'duration_type', 'duration_value_day', 'starting_date_time', 'is_active', 'is_published', 'itinerary_title', 'initial_factory', 'faq_section_title']
+                'columns' => ['type','name', 'duration_type', 'duration_value_day','hours', 'minutes', 'starting_date_time', 'is_active', 'is_published', 'itinerary_title', 'initial_factory', 'faq_section_title']
             ], [
                 'table' => 'trip_activities',
                 'columns' => ['name', 'slug', 'is_active']

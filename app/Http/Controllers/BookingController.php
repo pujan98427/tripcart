@@ -24,7 +24,7 @@ class BookingController extends Controller
     public function show(string $slug)
     {
         $booking = Booking::with([
-            'trip', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
+            'trip', 'bookingDate', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
             ->where('agency_id', userAgency('id'))
             ->where('slug', $slug)

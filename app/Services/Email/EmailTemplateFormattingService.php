@@ -44,7 +44,7 @@ class EmailTemplateFormattingService
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
         $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
-        $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
+        $booking = $sequenceEntryInstance->resourceable_type::with('bookingDate')->find($sequenceEntryInstance->resourceable_id);
         $endsOn = $booking_details?$booking_details['ends_on']:null;
         $currency = $booking_details?$booking_details['currency']:null;
         $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;

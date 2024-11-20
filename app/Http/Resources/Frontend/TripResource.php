@@ -51,6 +51,8 @@ class TripResource extends JsonResource
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
             'type'              => $this->type,
+            'hours'              => $this->hours,
+            'minutes'              => $this->minutes,
             'title'              => $title,
             'description'        => $this->description,
             'itinerary_title'    => $this->itinerary_title,

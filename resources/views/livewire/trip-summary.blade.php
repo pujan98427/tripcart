@@ -33,7 +33,7 @@
         @if($trip['type']=="single day")
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
-                <span class="flex-1 font-semibold">1 Day</span>
+                <span class="flex-1 font-semibold">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}</span>
             </div>
 
             <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
@@ -44,9 +44,9 @@
             </div>
 
             <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
-                <label class="max-w-[130px] w-full" for="">Starts on:</label>
+                <label class="max-w-[130px] w-full" for="">Time:</label>
                 <span class="flex-1 font-semibold">
-                {{ Carbon\Carbon::parse($params['time'])->format('h:i A') }}
+                {{ isset($params['time']) && $params['time'] ? Carbon\Carbon::parse($params['time'])->format('h:i A') : '-' }}
                 </span>
             </div>
         @else

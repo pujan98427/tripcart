@@ -13,6 +13,7 @@ interface PropsInterface {
     valueKey: string;
     nameKey: string;
     modelValue: string | boolean | object;
+    time?:boolean;
 }
 const props = defineProps<PropsInterface>();
 
@@ -35,14 +36,16 @@ const selectedList = computed<string>(() => {
     >
         <div class="relative">
             <ListboxButton
-                class="relative w-full cursor-default rounded-lg bg-white py-2.5 font-normal px-4 pr-10 text-left shadow-1 h-11 text-base-100 border border-dark focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] sm:text-sm sm:leading-6"
+                class="relative w-full cursor-default rounded-lg  py-2.5 font-normal  text-left shadow-1 h-11   focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)]  sm:leading-6"
+                :class="time ? 'bg-primary-100 text-white rounded-l-[0] pl-2.5 pr-8 font-medium text-[15px]' : 'bg-white  border border-dark text-base-100 sm:text-sm pl-4 pr-10'"
             >
                 <span class="block truncate">{{ selectedList }}</span>
                 <span
                     class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2"
                 >
                     <ChevronUpDownIcon
-                        class="h-5 w-5 text-gray-400"
+                        class="h-5 w-5 "
+                        :class="time ? 'text-white' : 'text-gray-400'"
                         aria-hidden="true"
                     />
                 </span>
@@ -68,7 +71,8 @@ const selectedList = computed<string>(() => {
                                 active
                                     ? 'bg-primary-100 text-white'
                                     : 'text-base-100',
-                                'relative cursor-default select-none py-2 pl-8 pr-4',
+                                     time ? 'pl-6' : ' pl-8 pr-4',
+                                'relative cursor-default select-none py-2',
                             ]"
                         >
                             <span
@@ -83,6 +87,7 @@ const selectedList = computed<string>(() => {
                                 v-if="selected"
                                 :class="[
                                     active ? 'text-white' : 'text-primary-100',
+                                    time ? 'w-5' : ' ',
                                     'absolute inset-y-0 left-0 flex items-center pl-1.5',
                                 ]"
                             >

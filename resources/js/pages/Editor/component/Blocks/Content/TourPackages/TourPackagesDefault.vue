@@ -556,7 +556,7 @@ function showMoreDestinations(index) {
                                         </li>
                                         <li
                                             class="inline-flex items-center flex-nowrap"
-                                            v-if="trip.duration_value_day"
+                                            v-if="trip.duration_value_day || (trip.type=='single day' && (trip.hours || trip.minutes))"
                                         >
                                             <span
                                                 class="inline-flex items-center gap-2"
@@ -583,16 +583,22 @@ function showMoreDestinations(index) {
                                                     >
                                                         Duration
                                                     </span>
-                                                    {{
-                                                        trip.duration_value_day
-                                                    }}
-                                                    {{ trip.duration_type
-                                                    }}{{
-                                                        trip.duration_value_day >
-                                                        1
-                                                            ? "s"
-                                                            : ""
-                                                    }}
+                                                    <span v-if="trip.type=='single day'">
+                                                        {{ trip.hours?`${trip.hours} hrs`:'' }}
+                                                        {{ trip.minutes?`${trip.minutes} mins`:'' }}
+                                                    </span>
+                                                    <span v-else>
+                                                        {{
+                                                            trip.duration_value_day
+                                                        }}
+                                                        {{ trip.duration_type
+                                                        }}{{
+                                                            trip.duration_value_day >
+                                                            1
+                                                                ? "s"
+                                                                : ""
+                                                        }}
+                                                    </span>
                                                 </span>
                                             </span>
                                         </li>
