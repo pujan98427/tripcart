@@ -1011,7 +1011,8 @@ const generalDescriptionPercentage = computed(() =>
                                                         class="font-semibold text-primary-100"
                                                         >Open Image
                                                         Gallery</span
-                                                    >
+                                                    ><br/>
+                                                    <span class="text-xs font-medium text-base-50">PNG or JPG (max. 1200 x 630px)</span>
                                                 </p>
                                             </div>
                                         </div>
@@ -1239,6 +1240,8 @@ const generalDescriptionPercentage = computed(() =>
                                                         >Open Image
                                                         Gallery</span
                                                     >
+                                                    <br/>
+                                                    <span class="text-xs font-medium text-base-50">PNG or JPG (max. 1600 x 900px)</span>
                                                 </p>
                                             </div>
                                         </div>
