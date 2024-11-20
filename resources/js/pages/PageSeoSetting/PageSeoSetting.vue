@@ -948,7 +948,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    "
                                                >
                                                    <img
-                                                       class="object-center  w-full object-cover"
+                                                       class="w-full h-full object-cover"
                                                        :src="
                                                            props.seoSelectedImage
                                                                .facebook.path
