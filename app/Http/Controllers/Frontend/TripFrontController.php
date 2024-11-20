@@ -73,8 +73,8 @@ class TripFrontController extends Controller
 
             if ($trip) {
                 $seoMataHeaders = [];
-                $seoMataHeader  = $trip->seoSetting;
-                if ($seoMataHeader) {
+                $seoMataHeader  = $trip->seoSetting?: new \stdClass();
+                if ($trip->seoSocialSetting) {
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
