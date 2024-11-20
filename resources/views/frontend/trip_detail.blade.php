@@ -96,6 +96,11 @@
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                                :review_count="$review_count"
+                                :rating_value="$rating_value"
                             />
                         </div>
                     </div>
@@ -225,8 +230,8 @@
                     @endif
                 </div>
 
-                <div class="flex-[0_0_380px] hidden lg:block">
-                    <div class="sticky top-6">
+                <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
+                  
                         <livewire:trip-booking-widget
                             :tripType="$tripType"
                             :pricing="$pricing"
@@ -235,8 +240,13 @@
                             :inquiryFormInfo="$inquiryFormInfo"
                             :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                             :index="2"
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews"
+                            :review_count="$review_count"
+                            :rating_value="$rating_value"
                         />
-                    </div>
+                   
                 </div>
             </div>
         </div>
