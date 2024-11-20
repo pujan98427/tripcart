@@ -163,6 +163,7 @@
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
                                                 class="px-6 py-3.5 block text-tc_sm font-semibold hover:text-[rgb(var(--primary-color-100))] "
+                                                aria-label="link"
                                             >
                                                 {{ $secondLevel["name"] }}
                                             </a>
@@ -245,6 +246,7 @@
                                         @else
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
+                                                aria-label="link"
                                                 class="px-6 py-3.5 text-tc_sm font-semibold block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                             >
                                                 {{ $secondLevel["name"] }}

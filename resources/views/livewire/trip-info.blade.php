@@ -48,6 +48,7 @@
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none"
                                         href="{{ $tripInfo["link"][$index] }}"
+                                        aria-label="link"
                                     >
                                         {{ $item }}
                                     </a>
@@ -94,7 +95,7 @@
 
                             {{--
                                 @if($tripInfo['name']=='Destination')
-                                <a href="">
+                                <a href="" aria-label="link">
                                 {{$tripInfo['value']}}
                                 </a>
                                 @endif

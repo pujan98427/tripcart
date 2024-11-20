@@ -279,6 +279,7 @@
                         >
                             <a
                                 href="{{ $url }}"
+                                aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
                                 {{ $destination["name"] }}
@@ -304,6 +305,7 @@
                                 >
                                     <a
                                         href="{{ $url }}"
+                                        aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                     >
                                         {{ $destination["name"] }}

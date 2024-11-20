@@ -40,6 +40,7 @@
                                 @foreach ($images as $index => $image)
                                     <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
+                                            aria-label="link"
                                             onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img

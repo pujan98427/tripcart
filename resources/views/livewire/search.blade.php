@@ -952,6 +952,7 @@
                                                 <div class="md:max-w-[340px] flex-1">
                                                     <h3 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
+                                                            aria-label="link"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">
                                                             {{ $trip->name }}
                                                         </a>

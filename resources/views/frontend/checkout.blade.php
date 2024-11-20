@@ -329,6 +329,7 @@
                                                     href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                     class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                     target="_blank"
+                                                    aria-label="link"
                                                 >
                                                     {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
@@ -341,6 +342,7 @@
                                                         href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                         target="_blank"
+                                                        aria-label="link"
                                                     >
                                                         {{ optional($defaultConsent->privacyPolicyPage)->title }}
                                                     </a>

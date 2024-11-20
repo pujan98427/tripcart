@@ -12,6 +12,7 @@
         >
             @if ($site_logo)
                 <a
+                    aria-label="link"
                     class="inline-block max-w-[var(--logoMaxWidth)]"
                     href="{{ $location }}"
                 >
@@ -31,6 +32,7 @@
                     @if ($show_site_title && $site_title)
                         <a
                             class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
+                            aria-label="link"
                             href="{{ $location }}"
                         >
                             {{ $site_title }}

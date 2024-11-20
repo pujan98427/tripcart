@@ -43,6 +43,7 @@
                             <span>
                                 <a
                                     href="{{ $tripadvisor_reviews['review_link'] }}"
+                                    aria-label="link"
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
@@ -179,6 +180,7 @@
                             <span>
                                 <a
                                     href="{{ $google_reviews['review_link'] }}"
+                                    aria-label="link"
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
@@ -312,6 +314,7 @@
                             </span>
                             <a
                                 href="{{ $trustpilot_reviews['review_link'] }}"
+                                aria-label="link"
                                 target="_blank"
                                 rel="noopener noreferrer nofollow"
                                 class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
