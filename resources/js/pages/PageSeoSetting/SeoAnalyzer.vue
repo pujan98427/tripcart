@@ -101,7 +101,7 @@ const basicSEOValidator = ref([
         status: "fail",
         tooltip:
             "SEO Meta Descriptions are short summaries that appear under the title in search engine results. Add your keyword in the SEO meta description to match user searches and grab attention. Keep it brief and informative to encourage clicks and improve your post's performance.",
-        rightMode: true,
+            centerMode: true,
     },
     {
         title: "Make sure to include the Focus Keyword in the SEO URL.",
@@ -1071,7 +1071,7 @@ function getBadgeStatus(errorCount, warningCount) {
                                     <HelpToolSvg />
                                     <ToolTip
                                         :centerMode="true"
-                                        class="!max-w-[240px]"
+                                        class="!max-w-[200px]"
                                         >A focus keyword is the main word or
                                         phrase that helps search engines
                                         understand what your page is about.
@@ -1153,17 +1153,17 @@ function getBadgeStatus(errorCount, warningCount) {
                                             <HelpToolSvg />
                                             <ToolTip  v-if="seo.centerMode"
                                                 :centerMode="true"
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                             <ToolTip  v-if="seo.rightMode"
                                                 :rightMode="true"
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                             <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
                                                
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip> 
                                         </span>
@@ -1226,17 +1226,17 @@ function getBadgeStatus(errorCount, warningCount) {
                                             <HelpToolSvg />
                                             <ToolTip  v-if="seo.centerMode"
                                                 :centerMode="true"
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                             <ToolTip  v-if="seo.rightMode"
                                                 :rightMode="true"
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                             <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
                                                
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip> 
                                         </span>
@@ -1299,7 +1299,7 @@ function getBadgeStatus(errorCount, warningCount) {
                                             <HelpToolSvg />
                                             <ToolTip
                                                 :centerMode="true"
-                                                class="!max-w-[240px]"
+                                                class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                         </span>
