@@ -87,6 +87,7 @@ class AuthUserResource extends JsonResource
             'permissions' => $permissionsArray,
             'is_default_password' => $isDefaultPassword,
             'trial_remaining_days' => $trial_remaining_days,
+            'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
         ];
     }

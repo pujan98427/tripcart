@@ -528,7 +528,7 @@ const arrangeItemServices = async (event: any): void => {
                             class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                             @click="createExtraServiceModal"
                         >
-                            Add New add-ons
+                            Add New add-ons 
                         </button>
                     </div>
                 </template>
