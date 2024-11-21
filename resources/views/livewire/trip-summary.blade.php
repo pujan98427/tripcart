@@ -198,6 +198,13 @@
                                     form="checkout-form"
                                     value="{{ $tripRoom["quantity"] }}"
                                 />
+                                <input
+                                    type="hidden"
+                                    name="trip_rooms[{{ $loop->index }}][travellers_count]"
+                                    form="checkout-form"
+                                    value="{{ $tripRoom["travellers_count"] }}"
+                                />
+
                             </div>
                         </div>
                         <span class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
