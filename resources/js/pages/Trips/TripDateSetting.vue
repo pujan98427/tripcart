@@ -265,27 +265,32 @@ const convertTo24HourFormat = (timeStr) => {
      return `${hours}:${minutes}`.replaceAll('00:00', '');
 }
 
-const convertTo12HourFormat = (timeStr) => {
-    let [hours, minutes] = timeStr.split(":").map(Number);
-    let period = "AM";
+const convertTo12HourFormat = (timeStr='') => {
+    if(timeStr){
+        let [hours, minutes] = timeStr.split(":").map(Number);
+        let period = "AM";
 
-    // Convert to 12-hour format
-    if (hours >= 12) {
-        period = "PM";
-        if (hours > 12) {
-            hours -= 12;
+        // Convert to 12-hour format
+        if (hours >= 12) {
+            period = "PM";
+            if (hours > 12) {
+                hours -= 12;
+            }
+        } else if (hours === 0) {
+            hours = 12;
         }
-    } else if (hours === 0) {
-        hours = 12;
-    }
-
-    // Format hours and minutes as two digits
-    hours = hours.toString().padStart(2, '0');
-    minutes = minutes.toString().padStart(2, '0');
-    return {
-        hour : hours.toString().padStart(2, '0'),
-        minute : minutes.toString().padStart(2, '0'),
-        presenter : period
+        // Format hours and minutes as two digits
+        return {
+            hour : hours.toString().padStart(2, '0'),
+            minute : minutes.toString().padStart(2, '0'),
+            presenter : period
+        }
+    }else{
+        return {
+            hour : '',
+            minute : '',
+            presenter : 'AM'
+        }
     }
 };
 /**
