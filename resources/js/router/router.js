@@ -36,7 +36,7 @@ router.beforeEach(async (to, from, next) => {
             }
         }
     }
-    checkSubscription(to) ? next() : next({ name: "plans" });
+    await checkSubscription(to) ? next() : next({ name: "plans" });
 });
 
 async function checkSubscription(to) {

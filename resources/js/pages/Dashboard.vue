@@ -127,17 +127,14 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
-                    <!-- <div
+                    <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
-                        v-if="
-                            authStore.user?.trial_remaining_days &&
-                            authStore.user?.is_subscribed === false
-                        "
+                        v-if="authStore.user?.is_subscribed === false"
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">
                                 <span
-                                    class=" inline-block mr-4 align-text-bottom absolute left-0 top-0"
+                                    class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
                                 >
                                     <svg
                                         width="22"
@@ -153,7 +150,9 @@ async function handleDateFilter(date, type) {
                                     </svg>
                                 </span>
                                 Your free trial will expire in
-                                {{ authStore.user?.trial_remaining_days }} days. To continue using Tripcart, please   <router-link
+                                {{ authStore.user?.trial_remaining_days }} days.
+                                To continue using Tripcart, please
+                                <router-link
                                     :to="{ name: 'plans' }"
                                     class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
@@ -161,9 +160,8 @@ async function handleDateFilter(date, type) {
                                 </router-link>
                                 before the trial ends.
                             </p>
-
                         </div>
-                    </div> -->
+                    </div>
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"
@@ -570,7 +568,8 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        > ID
+                                                    >
+                                                        ID
                                                     </span>
                                                 </th>
                                                 <th
@@ -760,7 +759,8 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        > ID
+                                                    >
+                                                        ID
                                                     </span>
                                                 </th>
                                                 <th
@@ -932,4 +932,3 @@ async function handleDateFilter(date, type) {
         </main>
     </Layout>
 </template>
-

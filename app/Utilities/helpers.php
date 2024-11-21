@@ -566,6 +566,7 @@ if (!function_exists('nextBill')) {
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+
         if (str_ends_with($stripe_string, 'monthly')) {
             $ends_at          = $currentDate->copy()->endOfMonth();
             $totalBillingDays = $ends_at->day;
@@ -580,11 +581,10 @@ if (!function_exists('nextBill')) {
         }
 
         $plan = $stripe->plans->retrieve($priceKey);
-        $billPrice = $plan->amount;
-        $dailyRate = $billPrice / $totalBillingDays;
-        $proratedAmount = round($dailyRate * $billingDays);
+        $proratedAmount = getProratedAmount($plan, $totalBillingDays, $billingDays);
+
         if (agencySubscriptionTime() < 3) {
-            $nextBillAmount = Cashier::formatAmount(100);
+            $nextBillAmount = Cashier::formatAmount($proratedAmount);
         } else {
             $nextBillAmount = Cashier::formatAmount($proratedAmount);
         }
@@ -597,21 +597,45 @@ if (!function_exists('nextBill')) {
         ];
     }
 }
-if (!function_exists('agencySubscriptionTime')) {
-    function checkSubscriptionTime()
-    {
-        $agency = userAgency();
-        $isWithinThreeMonths = $agency->created_at->greaterThanOrEqualTo(Carbon::now()->subMonths(4));
-        return $isWithinThreeMonths;
+
+function getProratedAmount($plan, $totalBillingDays, $billingDays)
+{
+    if (agencySubscriptionTime() <= 3) {
+        $proratedAmount = 100;
+    } else {
+        $billPrice = $plan->amount;
+        $dailyRate = $billPrice / $totalBillingDays;
+        $proratedAmount = round($dailyRate * $billingDays);
     }
+
+    return $proratedAmount;
 }
+// if (!function_exists('agencySubscriptionTime')) {
+//     function checkSubscriptionTime()
+//     {
+//         $agency = userAgency();
+//         $isWithinThreeMonths = $agency->created_at->greaterThanOrEqualTo(Carbon::now()->subMonths(4));
+//         return $isWithinThreeMonths;
+//     }
+// }
 if (!function_exists('agencySubscriptionTime')) {
     function agencySubscriptionTime()
     {
+        // dd(isFirstSubscription());
         $agency = userAgency() ?: agency();
         $createdAt = $agency->created_at;
         $currentDate = Carbon::now();
         $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
         return $subscriptionDurationInMonths;
+    }
+}
+
+if (!function_exists('isFirstSubscription')) {
+    function isFirstSubscription()
+    {
+        $agency = userAgency() ?: agency();
+
+        $isFirstSubs = AgencySubscription::where('agency_id', $agency->id)->count();
+        return $isFirstSubs > 0 ? false : true;
     }
 }
