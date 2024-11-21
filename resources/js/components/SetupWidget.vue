@@ -2,14 +2,13 @@
 import { onMounted, ref, computed } from "vue";
 import { getTrips } from "@/services/trip";
 import { getDomainData } from "@/services/domain";
-import { isGlobalSettingSaved } from "@/services/global_setting/index.ts";
+import { isWebsiteBuilderSaved } from "@/services/global_setting/index.ts";
 import { isGatewayConfigured } from "@/services/payment";
 import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import { useEventBus } from "@/eventBus";
 import { useAuthStore } from "@/store/useAuthStore";
-import { log } from "grunt";
 
 const authStore = useAuthStore();
 const { emitEvent } = useEventBus();
@@ -135,10 +134,10 @@ const checkDomain = async () => {
 // Check landing page
 const checkLandingPage = async () => {
     try {
-        const response = await isGlobalSettingSaved();
+        const response = await isWebsiteBuilderSaved();
         
         setupWidget.value.landingPage =
-            response.data?.isGlobalSettingSaved ?? false;
+            response.data?.isWebsiteBuilderSaved ?? false;
     } catch (error) {
         setupWidget.value.landingPage = false;
     } finally {
@@ -157,9 +156,6 @@ const checkPayment = async () => {
         
     } finally {
         setupWidgetStatus();
-        console.log(setupWidget.value.paymentGateway);
-        console.log(steps.value);
-        
     }
 };
 

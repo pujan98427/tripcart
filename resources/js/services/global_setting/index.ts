@@ -9,7 +9,7 @@ export async function storeGlobalSettings(params)
     return await Api().post("/global-settings", {params});
 }
 
-export async function isGlobalSettingSaved()
+export async function isWebsiteBuilderSaved()
 {
     return await Api().get("/global-settings/is-saved");
 }

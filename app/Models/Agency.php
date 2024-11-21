@@ -36,6 +36,7 @@ class Agency extends Model
         'deposit_value',
         'accept_deposit_payment',
         'setup_widget_complete',
+        'website_configured',
     ];
 
     public function seo(): HasOne

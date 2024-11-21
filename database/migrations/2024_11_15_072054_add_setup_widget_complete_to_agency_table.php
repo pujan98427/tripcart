@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('agencies', function (Blueprint $table) {
             $table->boolean('setup_widget_complete')->default(false)->after('accept_deposit_payment');
+            $table->boolean('website_configured')->default(false)->after('setup_widget_complete');
         });
     }
 
@@ -23,6 +24,7 @@ return new class extends Migration
     {
         Schema::table('agencies', function (Blueprint $table) {
             $table->dropColumn('setup_widget_complete');
+            $table->dropColumn('website_configured');
         });
     }
 };
