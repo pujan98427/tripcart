@@ -31,6 +31,8 @@ class Trip extends Model
         'slug',
         'duration_type',
         'duration_value_day',
+        'hours',
+        'minutes',
         'starting_date_time',
         'age_range',
         'excerpt',
@@ -65,7 +67,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
             ->latest();
 
         return app(Pipeline::class)

@@ -36,4 +36,9 @@ class TripRoomSetting extends Model
             TripCacheService::clearCacheByTrip($model->trip);
         });
     }
+
+    public function bookKeepings()
+    {
+        return $this->morphMany(BookKeeping::class, 'accountable_type', 'accountable_id');
+    }
 }

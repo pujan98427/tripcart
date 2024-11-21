@@ -248,6 +248,7 @@ class CheckoutController extends Controller
             $request->payment_type,
             $request->booking_fee,
             $depositAmount,
+            $date->id
         );
 
         BookingService::bookingCount($trip, $date, $request);

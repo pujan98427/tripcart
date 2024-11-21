@@ -102,4 +102,3 @@
     </script>
 @endpush
 
-@vite("resources/js/editor.js")

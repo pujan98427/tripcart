@@ -75,8 +75,8 @@ class PageController extends Controller
                     $agency->user_id
                 ) : null;
                 $seoMataHeaders       = [];
-                $seoMataHeader        = $page->seoSetting;
-                if ($seoMataHeader) {
+                $seoMataHeader        = $page->seoSetting?: new \stdClass();
+                if ($page->seoSocialSetting) {
                     $seoMataHeader->socialSettings = $page->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -143,8 +143,8 @@ class PageController extends Controller
                     ];
 
                     $seoMataHeaders = [];
-                    $seoMataHeader  = $post->seoSetting;
-                    if ($seoMataHeader) {
+                    $seoMataHeader  = $post->seoSetting?: new \stdClass();
+                    if ($post->seoSocialSetting) {
                         $seoMataHeader->socialSettings = $post->seoSocialSetting;
                         $mapper                        = new SeoMapper();
                         $seoMataHeaders                = $mapper->toArray($seoMataHeader);

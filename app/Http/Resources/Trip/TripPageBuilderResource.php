@@ -13,6 +13,9 @@ class TripPageBuilderResource extends JsonResource
         return [
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
+            'type' => $this->type,
+            'hours' => $this->hours,
+            'minutes' => $this->minutes,
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,
             'default_image'=>$this->defaultImage?GalleryService::getFullImagePath($this->defaultImage->image->image):null,

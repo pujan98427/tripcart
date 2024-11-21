@@ -13,11 +13,6 @@ html {
     @apply scroll-smooth;
 }
 
-.codex-editor ::selection,
-::selection {
-    @apply bg-primary-100 text-white;
-}
-
 .openInput {
     &:focus,
     &:focus-visible {
@@ -318,7 +313,7 @@ button[disabled] {
 }
 
 option[disabled]:not([value="null"]) {
-    @apply text-base-100;
+    @apply text-base-50 ;
 }
 
 .color-picker--wrapper {

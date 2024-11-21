@@ -18,9 +18,19 @@ class BookingShowResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $bookingDate = [];
+        if($this->bookingDate){
+            $bookingDate = [
+                'date' => Carbon::parse($this->bookingDate->date)->format('d M, Y (D)'),
+                'time' => Carbon::parse($this->bookingDate->time)->format('h:i A'),
+            ];
+        }
         return [
             'trip'       => [
                 'name'            => $this->trip->name,
+                'type'            => $this->trip->type,
+                'hours'            => $this->trip->hours,
+                'minutes'            => $this->trip->minutes,
                 'slug'            => $this->trip->slug,
                 'duration'        => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
                 'group_discount'  => $this->trip->group_discount,
@@ -67,6 +77,7 @@ class BookingShowResource extends JsonResource
             'payment'    => $this->provisionPayment($this->completedPayment),
             'incompletepayment'    => $this->provisionPayment($this->incompletedPayment),
             'deposit_amount'    => $this->deposit_amount,
+            'bookingDate' => $bookingDate
         ];
     }
 

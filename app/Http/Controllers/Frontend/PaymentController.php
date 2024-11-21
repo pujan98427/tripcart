@@ -91,7 +91,7 @@ class PaymentController extends Controller
 
         $agency = agency();
 
-        $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
 
@@ -134,8 +134,7 @@ class PaymentController extends Controller
             }
         });
 
-        $trip = Trip::where('id', $booking->trip_id)
-            ->first(['duration_type', 'duration_value_day', 'name']);
+        $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
         $bookingFee = $agency->bookingfee;
         if ($bookingFee && $bookingFee->show_booking_fee == true) {
             $showBookingFee = true;

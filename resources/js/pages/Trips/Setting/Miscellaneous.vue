@@ -130,7 +130,7 @@ onBeforeMount(async () => {
                             <ArticleLoader :editor="true" v-if="loader" />
                             <div
                                 v-if="loadEditor"
-                                class="min-h-[230px]  rounded-lg border w-full border-base-30"
+                                class="mic-editor rounded-lg border w-full border-base-30"
                             >
                                 <Editor
                                     :tools="{
@@ -260,5 +260,8 @@ onBeforeMount(async () => {
 <style>
 .ce-toolbar__plus {
     display: none;
+}
+.mic-editor .codex-editor__redactor {
+    padding-bottom: 50px !important;
 }
 </style>

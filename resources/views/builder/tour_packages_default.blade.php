@@ -153,7 +153,7 @@
                                         </li>
                                     @endif
 
-                                    @if ($trip->duration_value_day)
+                                    @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                         <li
                                             class="inline-flex items-center flex-nowrap"
                                         >
@@ -182,8 +182,13 @@
                                                     >
                                                         Duration
                                                     </span>
-                                                    {{ $trip->duration_value_day }}
-                                                    {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                    @if($trip->type=='single day')
+                                                        {{ $trip->hours?"$trip->hours hrs":"" }}
+                                                        {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                                    @else
+                                                        {{ $trip->duration_value_day }}
+                                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                    @endif                                                    
                                                 </span>
                                             </span>
                                         </li>

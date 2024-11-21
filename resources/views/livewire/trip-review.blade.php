@@ -1,4 +1,4 @@
-<div class="review-wrapper">
+<div class="review-wrapper scroll-mt-16" id="tripcart-review">
     <h2 class="text-tc_4xl review-title">
         {{ $review_label ?: "Travellers' Reviews" }}
     </h2>
@@ -18,7 +18,7 @@
                         <strong
                             class="font-semibold block text-[rgb(var(--base-color-100))]"
                         >
-                            <x-svgs.TripadvisorTextSvg />
+                            <x-svgs.TripadvisorFullSvg />
                         </strong>
                         <div class="flex items-center gap-2">
                             <span class="relative">
@@ -150,7 +150,7 @@
                         <strong
                             class="font-semibold block text-[rgb(var(--base-color-100))]"
                         >
-                            <x-svgs.GoogleTextLogoSvg />
+                            <x-svgs.GoogleFullLogoSvg />
                         </strong>
                         <div
                             class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
@@ -286,7 +286,7 @@
                         <strong
                             class="font-semibold block text-[rgb(var(--base-color-100))]"
                         >
-                            <x-svgs.TrustPilotTextSvg />
+                            <x-svgs.TrustPilotFullSvg />
                         </strong>
                         <div class="flex items-center flex-wrap gap-2">
                             <span class="text-[rgb(var(--base-color-100))]">

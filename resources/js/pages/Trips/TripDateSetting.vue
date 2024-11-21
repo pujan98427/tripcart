@@ -48,7 +48,13 @@ const blockDates=ref([
         repeat_every_year: false,
     },
 ]);
-const timeSlots = ref(['']);
+const timeSlots = ref([
+    {
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    }
+]);
 const bufferTime = ref([
     // {
     //     title: "Select a time duration",
@@ -178,23 +184,120 @@ function createDate(date: string): void {
         repeatSpecific: [],
         repeatUntil: "",
         is_hours_enabled: false,
-        timeSlots: timeSlots.value
+        timeSlots: JSON.parse(JSON.stringify(timeSlots.value))
     });
 
     localDate.value = "";
 }
 
 const addTimeSlot = (index) => {
-    dates.value[index].timeSlots.push('');
+    dates.value[index].timeSlots.push({
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    });
 }
 
 const removeTimeSlot = (index, timeIndex) => {
     dates.value[index].timeSlots.splice(timeIndex, 1);
 }
+
+const validateTime = (index, timeIndex, flag = '') => {
+    const timeSlot = dates.value[index]?.timeSlots[timeIndex];
+    if (!timeSlot) return;
+
+    const counter = timeSlot[flag];
+    const normalizedFlag = flag.toLowerCase().trim();
+
+    switch (normalizedFlag) {
+        case 'hour': {
+            let hour, presenter;
+            if (counter < 1) {
+                hour = "01";
+                presenter = 'AM';
+            } else if (counter > 12 && counter <= 24) {
+                hour = (counter - 12).toString().padStart(2, '0');
+                presenter = 'PM';
+            } else {
+                hour = (Math.min(counter, 12)).toString().padStart(2, '0');
+                presenter = counter > 12 ? 'PM' : 'AM';
+            }
+            timeSlot.hour = hour;
+            timeSlot.presenter = presenter;
+            break;
+        }
+        case 'minute': {
+            let minute;
+            if (counter < 0) {
+                minute = "00";
+            } else if (counter > 59) {
+                minute = "59";
+            } else {
+                minute = counter.toString().padStart(2, '0');
+            }
+            timeSlot.minute = minute;
+            break;
+        }
+        default:
+            // No action for unsupported flags
+            break;
+    }
+};
+
+
+const convertTo24HourFormat = (timeStr) => {
+    // Split the input into time and period (AM/PM)
+    let [time, period] = timeStr.split(" ");
+    let [hours, minutes] = time.split(":").map(Number);
+
+    // Convert to 24-hour format
+    if (period === "PM" && hours !== 12) {
+        hours += 12;
+    } else if (period === "AM" && hours === 12) {
+        hours = 0;
+    }
+
+    // Format hours and minutes as two digits
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+
+     // Replace '00:00' with an empty string
+     return `${hours}:${minutes}`.replaceAll('00:00', '');
+}
+
+const convertTo12HourFormat = (timeStr='') => {
+    if(timeStr){
+        let [hours, minutes] = timeStr.split(":").map(Number);
+        let period = "AM";
+
+        // Convert to 12-hour format
+        if (hours >= 12) {
+            period = "PM";
+            if (hours > 12) {
+                hours -= 12;
+            }
+        } else if (hours === 0) {
+            hours = 12;
+        }
+        // Format hours and minutes as two digits
+        return {
+            hour : hours.toString().padStart(2, '0'),
+            minute : minutes.toString().padStart(2, '0'),
+            presenter : period
+        }
+    }else{
+        return {
+            hour : '',
+            minute : '',
+            presenter : 'AM'
+        }
+    }
+};
 /**
  * Store date
  */
-async function saveDate(payload:any): void {
+async function saveDate(payload:any):void {
+    
     if(apiResource.hitStatus('tour-date-update')){
         return;
     }
@@ -210,15 +313,24 @@ async function saveDate(payload:any): void {
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     try{
+        const TripDates =  dates.value?.map(date=>{
+            const FinalTimeSlot = date?.timeSlots.map(timeSlot=>{
+                return convertTo24HourFormat(`${timeSlot.hour}:${timeSlot.minute} ${timeSlot.presenter}`);
+            })??[''];
+            return {
+                ...date,
+                timeSlots:FinalTimeSlot
+            }
+        });
         const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
-            dates: dates.value,
+            dates: TripDates,
             is_published:is_published
         });
         // Updating the data if the date is updated
-        if(dates.value != response.data.dates){
-            dates.value = response.data.dates;
+        if(dates.value != response.data.dates){            
+            dates.value = reformTripDates(response.data?.dates);
         }
         
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
@@ -237,6 +349,24 @@ async function saveDate(payload:any): void {
         }
         toast.error("Unable to save trip date");
     }
+}
+
+const reformTripDates = (dates='')=>{
+    return  dates?.map(date=>{
+            const FinalResponseTimeSlot = date?.timeSlots.map(timeSlot=>{
+                    return convertTo12HourFormat(timeSlot);
+                })??[''];
+                return {
+                    ...date,
+                    timeSlots:FinalResponseTimeSlot
+                }
+            })??[
+                    {
+                        hour:'',
+                        minute:'',
+                        presenter:'AM'
+                    }
+                ];
 }
 
 function formatSelectedDate(
@@ -330,12 +460,7 @@ function warningIfRepeatDateExceeds(
 async function fetchDates() {
     try{
         const response = await getTripDate(useTrip.getOldSlug);
-        dates.value = response.data.data.map(item => {
-            return {
-                ...item,
-                timeSlots: item.timeSlots.length === 0 ? timeSlots.value : item.timeSlots
-            };
-        });
+        dates.value = reformTripDates(response.data?.data);
     }catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -650,6 +775,16 @@ async function confirmDelete() {
         isDataLoading.value = false;
     }
 }
+const dayNight = ref([
+    {
+        title: "AM",
+        slug: "AM",
+    },
+    {
+        title: "PM",
+        slug: "PM",
+    },
+]);
 
 </script>
 
@@ -669,7 +804,7 @@ async function confirmDelete() {
                         >
                     </div>
                     <div class="flex items-center gap-1.5 w-full max-w-[336px]">
-                        <Input
+                        <!-- <Input
                             type="number"
                             placeholder="2"
                             class="w-full"
@@ -684,7 +819,16 @@ async function confirmDelete() {
                             class="max-w-[205px] w-full"
                             disabled="true"
                             v-model="generalTrip.bufferTime.duration"
-                        />
+                        /> -->
+                        <div class="bg-base-20 rounded">
+                                    <Input
+                                    v-model="generalTrip.bufferTime.time"
+                                    v-numericOnly
+                                        class="max-w-[163px] !rounded  !rounded-r-[0]"
+                                        type="number"
+                                    />
+                                    <label class="text-sm py-2.5 px-4 " for="">Day(s)</label>
+                                </div>
                     </div>
                 </div>
                 <!-- field -->
@@ -1031,7 +1175,7 @@ async function confirmDelete() {
                                                     for="email_address"
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Enable Hours</label
+                                                Time</label
                                                 >
                                             </div>
                                             <div
@@ -1045,14 +1189,37 @@ async function confirmDelete() {
                                         </div>
                                         <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
                                             <div class="flex items-center flex-wrap gap-3.5">
-                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative">
-                                                    <Input
-                                                        class="input-time font-medium min-w-[136px]"
-                                                        type="time"
-                                                        v-model="date.timeSlots[timeIndex]"
-                                                        />
-                                                    <span class="absolute w-5 h-5 top-2.5 right-2.5 cursor-pointer text-alert-red hover:opacity-80">
-                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)"/>
+                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative flex ">
+                                                    <div class="flex items-center font-medium  border px-1 border-base-30 max-w-[84px] rounded-l-lg ">
+                                                            <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
+                                                                type="number"
+                                                                v-model="timeSlot.hour"
+                                                                placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'hour')"
+                                                                />
+                                                                <span class="">:</span>
+                                                                <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput placeholder-base-100 remove-spin-button"
+                                                                type="number"
+                                                                placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'minute')"
+                                                                v-model="timeSlot.minute"
+                                                                />
+
+                                                        </div>
+                                                        <SelectField
+                                                                :lists="
+                                                                    dayNight
+                                                                "
+                                                                v-model="timeSlot.presenter"
+                                                                valueKey="slug"
+                                                                nameKey="title"
+                                                                :time="true"
+                                                                class="max-w-[144px] w-full "
+                                                            />
+                                                    <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:bg-[#db2222]">
+                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)" class="w-3 h-3"/>
                                                     </span>
                                                 </span>   
                                                 <span class="text-primary-100 cursor-pointer hover:opacity-80">
@@ -1073,7 +1240,7 @@ async function confirmDelete() {
                                                     for="email_address"
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Enable Repeat</label
+                                                    Repeat</label
                                                 >
                                             </div>
                                             <div
@@ -1573,7 +1740,7 @@ async function confirmDelete() {
     </div>
 </template>
 <style scoped>
-input[type=time].input-time::-webkit-datetime-edit-hour-field {
+/* input[type=time].input-time::-webkit-datetime-edit-hour-field {
   padding: 19px 4px;
 }
 
@@ -1584,5 +1751,20 @@ input[type=time].input-time::-webkit-datetime-edit-minute-field {
 input[type="time"].input-time::-webkit-calendar-picker-indicator {
    display: none;
 }
+input[type="time"].input-time::-webkit-datetime-edit-ampm-field {
+   display: none;
+} */
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
 
 </style>

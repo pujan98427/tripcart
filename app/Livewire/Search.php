@@ -173,8 +173,8 @@ class Search extends Component
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
 
-            $seoMataHeader = $destination->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader = $destination->seoSetting?: new \stdClass();
+            if ($destination->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $destination->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
@@ -204,8 +204,8 @@ class Search extends Component
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
             }
-            $seoMataHeader = $activity->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader = $activity->seoSetting?: new \stdClass();
+            if ($activity->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $activity->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
