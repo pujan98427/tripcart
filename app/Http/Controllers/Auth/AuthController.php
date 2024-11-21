@@ -145,11 +145,6 @@ class AuthController extends Controller
             if ($authUser->email != $request->email) {
                 $authUser->email = $request->email;
                 $authUser->email_verified_at = null;
-                $isEmailExisting = User::where('email', $request->email)->first();
-                if ($isEmailExisting) {
-                    // Sending the error message in the format used in showing error in the vue
-                    return response()->json(['errors' => ['email' => ['The email address is already taken.']], 'message' => 'The email address is already taken.'], 422);
-                }
                 $isEmailChanged = true;
             }
             $authUser->slug = $request->username;
