@@ -21,9 +21,9 @@ class AddSubmenuColorInHeader extends Seeder
         $navigationSubmenu = (object) array(
             'type'=>'color_picker',
             'name'=>'navigation_sub_menu',
-            'value'=>'#000000',
+            'value'=>'#4A5578',
             'text'=>'Navigation Submenu',
-            'default'=>'#000000',
+            'default'=>'#4A5578',
             'classes'=>'border-b my-4',
         );
         array_splice($decoded_style_settings, 4, 0, array($navigationSubmenu));
