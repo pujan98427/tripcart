@@ -22,7 +22,7 @@
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
-    $title = str_replace("{site_name}",$agency->title,issetVal($seoMataHeaders["title"] ?? $section_title));
+    $title = str_replace("{site_name}",$agency->title,issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $section_title));
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
