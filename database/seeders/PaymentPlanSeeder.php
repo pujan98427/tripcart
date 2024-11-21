@@ -23,7 +23,7 @@ class PaymentPlanSeeder extends Seeder
             [
                 [
                     'title' => 'Growth',
-                    'description' => 'Perfect plan for Starters',
+                    'description' => 'Start with essentials settings to create a functional travel agency website.',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'basic_monthly',
                     'monthly_charge' => '49',
@@ -92,36 +92,44 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 9
                         ],
                         [
-                            "title" => "10GB Files Storage",
+                            "title" => "<strong>3</strong> Team Members",
+                            "slug" => "team-members",
+                            "size" => 3,
+                            "is_available" => true,
+                            "order" => 10
+                        ],
+                        [
+                            "title" => "<strong>10GB</strong>  Files Storage",
                             "slug" => "files-storage",
                             "size" => 10,
                             "is_available" => true,
-                            "order" => 10
+                            "order" => 11
+                        ],
+                        [
+                            "title" => "Deposit Payment",
+                            "slug" => "deposit-payment",
+                            "size" => 10,
+                            "is_available" => false,
+                            "order" => 12
                         ],
                         [
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => false,
-                            "order" => 11
+                            "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => false,
-                            "order" => 12
+                            "order" => 14
                         ],
-                        [
-                            "title" => "3 Team Members",
-                            "slug" => "team-members",
-                            "size" => 3,
-                            "is_available" => true,
-                            "order" => 13
-                        ],
+                      
                     ]
                 ],
                 [
-                    'title' => 'Grow',
-                    'description' => 'Perfect plan for Advanced Users',
+                    'title' => 'Accelerate',
+                    'description' => 'Grow your travel business with advanced features and increase your revenue.',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'plus_monthly',
                     'monthly_charge' => '69',
@@ -190,36 +198,43 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 9
                         ],
                         [
-                            "title" => "20GB Files Storage",
+                            "title" => "<strong>8</strong> Team Members",
+                            "slug" => "team-members",
+                            "size" => 8,
+                            "is_available" => true,
+                            "order" => 10
+                        ],
+                        [
+                            "title" => "<strong>20GB</strong>  Files Storage",
                             "slug" => "files-storage",
                             "size" => 20,
                             "is_available" => true,
-                            "order" => 10
+                            "order" => 11
+                        ],
+                        [
+                            "title" => "Deposit Payment",
+                            "slug" => "deposit-payment",
+                            "is_available" => true,
+                            "order" => 12
                         ],
                         [
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => true,
-                            "order" => 11
+                            "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => true,
-                            "order" => 12
+                            "order" => 14
                         ],
-                        [
-                            "title" => "8 Team Members",
-                            "slug" => "team-members",
-                            "size" => 8,
-                            "is_available" => true,
-                            "order" => 13
-                        ]
+                      
                     ]
                 ],
                 [
-                    'title' => 'Professional',
-                    'description' => 'Perfect plan for Travel Agencies',
+                    'title' => 'Scale',
+                    'description' => 'Scale your travel business with advanced features and functionalities.',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'pro_monthly',
                     'monthly_charge' => '99',
@@ -288,31 +303,38 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 9
                         ],
                         [
-                            "title" => "25GB Files Storage",
-                            "slug" => "files-storage",
+                            "title" => "<strong>25</strong> Team Members",
+                            "slug" => "team-members",
                             "size" => 25,
                             "is_available" => true,
                             "order" => 10
                         ],
                         [
+                            "title" => "<strong>40GB</strong> Files Storage",
+                            "slug" => "files-storage",
+                            "size" => 40,
+                            "is_available" => true,
+                            "order" => 11
+                        ],
+                        [
+                            "title" => "Deposit Payment",
+                            "slug" => "deposit-payment",
+                            "is_available" => true,
+                            "order" => 12
+                        ],
+                        [
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => true,
-                            "order" => 11
+                            "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => true,
-                            "order" => 12
+                            "order" => 14
                         ],
-                        [
-                            "title" => "25 Team Members",
-                            "slug" => "team-members",
-                            "size" => 25,
-                            "is_available" => true,
-                            "order" => 13
-                        ]
+                      
                     ]
                 ],
             ];
