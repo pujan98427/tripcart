@@ -140,7 +140,13 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-
+            // Handle change in email address
+            $isEmailChanged = false;
+            if($authUser->email != $request->email){
+                $authUser->email = $request->email;
+                $authUser->email_verified_at = null;
+                $isEmailChanged = true;
+            }
             $authUser->slug = $request->username;
             $authUser->first_name = $request->first_name;
             $authUser->last_name = $request->last_name;
@@ -154,7 +160,12 @@ class AuthController extends Controller
             $authUser->avatar = $request->avatar;
             $authUser->save();
 
-            return ApiResponse::success([], 'Profile uploaded successfully.', 200);
+            // Send the verification email if email is changed
+            if($isEmailChanged){
+                $authUser->sendEmailVerificationNotification();
+            }
+
+            return ApiResponse::success(['isEmailChanged' => $isEmailChanged], 'Profile uploaded successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);

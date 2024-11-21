@@ -201,6 +201,8 @@ const toggleImageModalCart = (args = null): void => {
 function selectThisImage(image, socialType = null) {
     editorImage.showImage(image);
 }
+console.log(paymentGateways);
+
 </script>
 
 <template>
@@ -237,6 +239,7 @@ function selectThisImage(image, socialType = null) {
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
+                   
                     <div v-if="currentIntegration.key == 'payment-gateways'">
                         <div
                             v-for="(paymentGateway, index) in paymentGateways"

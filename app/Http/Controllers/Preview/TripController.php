@@ -57,8 +57,8 @@ class TripController extends Controller
                 }
                 if (session()->has('agencyKey') && session('agencyKey') == sha1($trip->agency_id)) {
                     $seoMataHeaders = [];
-                    $seoMataHeader  = $trip->seoSetting;
-                    if ($seoMataHeader) {
+                    $seoMataHeader  = $trip->seoSetting?: new \stdClass();
+                    if ($trip->seoSocialSetting) {
                         $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                         $mapper                        = new SeoMapper();
                         $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -218,6 +218,8 @@ class TripController extends Controller
                         'faq_schemas'            => $faq_schemas,
                         'itineraries'            => $trip['itineraries'],
                         'tripType'              => $trip['type'],
+                        'hours'              => $trip['hours'],
+                        'minutes'              => $trip['minutes'],
                         'breadcrumbs'            => $breadcrumbs,
                         'breadcrumb_settings'    => $breadcrumb_settings,
                         'tripTitle'              => $trip['title'],

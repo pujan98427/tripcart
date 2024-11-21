@@ -174,6 +174,8 @@ interface ValidationErrorsInterface {
     slug?: Array<string>;
     duration_type?: Array<string>;
     duration_value_day?: Array<string>;
+    hours?: Array<string>;
+    minutes?: Array<string>;
     starting_date_time?: Array<string>;
     age_range?: Array<string>;
     description?: Array<string>;
@@ -283,6 +285,8 @@ const resetValidationErrors = () => {
         slug: [],
         duration_type: [],
         duration_value_day: [],
+        hours: [],
+        minutes: [],
         starting_date_time: [],
         age_range: [],
         description: [],
@@ -307,6 +311,8 @@ const updateTrip = async (payload: any): void => {
     form.append("slug", generalTrip.value.slug);
     form.append("duration_type", generalTrip.value.duration_type);
     form.append("duration_value_day", generalTrip.value.duration_value_day);
+    form.append("hours", generalTrip.value.hours);
+    form.append("minutes", generalTrip.value.minutes);
     form.append("description", JSON.stringify(generalTrip.value.description));
     form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
@@ -446,7 +452,22 @@ watch(
     },
     { deep: true },
 );
-
+watch(
+    () => generalTrip.value.hours,
+    (hours) => {
+        generalTrip.value.hours = hours>=0?hours:0;
+    },
+);
+watch(
+    () => generalTrip.value.minutes,
+    (minutes) => {
+        if(minutes<0){
+            generalTrip.value.minutes = 0;
+        }else if(minutes > 59){
+            generalTrip.value.minutes = 59;
+        }
+    },
+);
 /**
  * Trip image handling
  */
@@ -636,6 +657,8 @@ function updateAgeRange(count: string, index: number): void {
 }
 
 const selectedEditorTools = getAllTools();
+
+
 </script>
 
 <template>
@@ -691,7 +714,7 @@ const selectedEditorTools = getAllTools();
                             }/${generalTrip.slug}/ `}}</span>
                              <PreviewLink :url="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
-                            }/${generalTrip.slug}/ `"  class="align-text-bottom"/>
+                            }/${generalTrip.slug}/`"  class="align-text-bottom"/>
                         </div>
                         <!-- <Input
                             :value="`${authStore.user.agency_domain}/${
@@ -742,7 +765,7 @@ const selectedEditorTools = getAllTools();
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         id="tour_type_single"
@@ -754,9 +777,9 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_single"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
-                                        Single Day
+                                        Activity/Single-Day
                                     </label>
                                 </span>
                                 <span class="block flex-1">
@@ -770,7 +793,7 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_multi"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Multi Day
                                     </label>
@@ -780,7 +803,7 @@ const selectedEditorTools = getAllTools();
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="generalTrip.type!='single day'">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
@@ -790,31 +813,45 @@ const selectedEditorTools = getAllTools();
                                 >Duration</label
                             >
                         </div>
-                        <div class="">
-                            <div class="flex items-center gap-1.5">
-                                <div class="">
+                        <div class="" v-if="generalTrip.type=='single day'">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-base-20 rounded">
                                     <Input
-                                        v-model="generalTrip.duration_value_day"
-                                        class="max-w-[100px]"
-                                        type="text"
+                                        v-model="generalTrip.hours"
+                                        class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                        type="number"
                                         v-numericOnly
                                     />
+                                    <label class="text-sm py-2.5 px-3.5" for="">Hours</label>
                                 </div>
-
-                                <div class="">
-                                    <SelectField
-                                        v-model="generalTrip.duration_type"
-                                        :lists="duration"
-                                        class="min-w-[100px] w-full"
-                                        nameKey="title"
-                                        valueKey="slug"
-                                        disabled="true"
+                                <div class="bg-base-20 rounded">
+                                    <Input
+                                        v-model="generalTrip.minutes"
+                                        class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                        type="number"
+                                        v-numericOnly
                                     />
-
-                                    <ValidationError
-                                        :errors="validationErrors.duration_type"
-                                    />
-                                </div>
+                                    <label class="text-sm py-2.5 px-3.5" for="">Min(s)</label>
+                                </div>                           
+                            </div>
+                            <ValidationError
+                                :errors="validationErrors.hours"
+                                class="w-full"
+                            />
+                            <ValidationError
+                                :errors="validationErrors.minutes"
+                                class="w-full"
+                            />
+                        </div>
+                        <div class="" v-else>
+                            <div class="bg-base-20 rounded">
+                                <Input
+                                    v-model="generalTrip.duration_value_day"
+                                    class="max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
+                                    type="text"
+                                    v-numericOnly
+                                />
+                                <label class="text-sm py-2.5 px-3.5" for="">Day(s)</label>
                             </div>
                             <ValidationError
                                 :errors="validationErrors.duration_value_day"

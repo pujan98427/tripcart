@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\GlobalSettingRequest;
 use App\Http\Resources\GlobalSettingResource;
 use App\Models\GlobalSetting;
+use App\Models\UserPageBlock;
 use App\Response\ApiResponse;
 use App\Services\DownloadFontService;
 use Illuminate\Http\JsonResponse;
@@ -126,5 +127,16 @@ class GlobalSettingController extends Controller
             }
         }
         return $variants;
+    }
+
+    // Check if global setting is saved in the dashboard onboarding wizard
+    public function isWebsiteBuilderSaved()
+    {
+        $agency = userAgency();
+
+        if ($agency && $agency->website_configured){
+            return response()->json(['isWebsiteBuilderSaved' => true]);
+        }
+        return response()->json(['isWebsiteBuilderSaved' => false]);
     }
 }
