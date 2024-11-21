@@ -64,12 +64,21 @@ class CheckDomainStatus implements ShouldQueue
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0');
-        curl_exec($ch);
+        $response = curl_exec($ch);
 
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
         // A successful response is considered "live"
-        return $httpCode >= 200 && $httpCode < 400;
+        if ($httpCode >= 200 && $httpCode < 400) {
+            $tagToCheck = '<div id="main ">';
+            if (strpos($response, $tagToCheck) !== false) {
+                return true;
+            }else {
+                return false;
+            }
+        }else{
+            return false;
+        }
     }
 }
