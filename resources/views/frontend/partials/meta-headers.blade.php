@@ -342,7 +342,7 @@
                                 "name": "{{ $title }}"
                             }
                         },
-                        @if(isset($pricing) && isset($currency))
+                        @if(isset($pricing) && isset($currency_code))
                         {
                             "@type": "Product",
                             "name": "{{ $title }}",
@@ -355,7 +355,7 @@
                             "offers": {    
                                 "@type": "Offer",
                                 "url": "{{ secureURL($canonical_url) }}",
-                                "priceCurrency": "{{ $currency }}",
+                                "priceCurrency": "{{ $currency_code }}",
                                 "price": "{{ $pricing['starting_price'] }}",
                                 "priceValidUntil": "{{ $tripEndDate }}",
                                 "itemCondition": "http://schema.org/NewCondition",

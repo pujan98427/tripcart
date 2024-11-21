@@ -64,6 +64,21 @@ class TripFrontController extends Controller
 
         $seo      = $agency->seo;
         $currency = $agency->currency;
+        $currency_code = 'usd';
+        $currency_code_cache_name = "currency_to_{$currency}_trips_".clientDomainKey();
+        if (!($currency_code = Cache::get($currency_code_cache_name))) {
+            //access the currencies.json file and get the currency code from symbol
+            $currencies = json_decode(file_get_contents(base_path('public/js/currencies.json')), true);
+            foreach ($currencies as $currencyData) {
+                if ($currencyData['symbol'] === $currency) {
+                    $currency_code = $currencyData['code'];
+                    break;
+                }
+            }
+            Cache::put($currency_code_cache_name, $currency_code);
+        }else{
+            $currency_code = $currency_code;
+        }
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
@@ -403,6 +418,7 @@ class TripFrontController extends Controller
                     'cutOfDetail'            => $trip['cutOfDetail'],
                     'groupDiscounts'         => $trip['groupDiscounts'],
                     'currency'               => $currency,
+                    'currency_code'          => strtoupper($currency_code),
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,
