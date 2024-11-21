@@ -22,6 +22,10 @@ export const useAuthStore = defineStore("useAuthStore", {
         trialRemainingDays() {
             return JSON.parse(localStorage.getItem('trialRemainingDays'));
         },
+        plansAndUsages() {
+            const plansAndUsages = localStorage.getItem('plansAndUsages');
+            return plansAndUsages?JSON.parse(plansAndUsages):{};
+        },
         isSubscribed() {
             return JSON.parse(localStorage.getItem('isSubscribed'));
         },
@@ -62,6 +66,8 @@ export const useAuthStore = defineStore("useAuthStore", {
                     let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
                     let isSubscribed = response?.data?.data?.is_subscribed ?? false;
                     let showOnboardingModal = response.data.data && response.data.data.hide?!response.data.data.hide['onboarding'] : true;
+                    const plansAndUsages = response?.data?.data?.plansAndUsages??{}; 
+                    localStorage.setItem('plansAndUsages', JSON.stringify(plansAndUsages));
                     await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed, showOnboardingModal);
                     //@ts-ignore
                     window.Laravel.jsPermissions = response.data.data.permissions;
@@ -88,6 +94,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             localStorage.removeItem('isVerified');
             localStorage.removeItem('isAgencyConfigured');
             localStorage.removeItem('trialRemainingDays');
+            localStorage.removeItem('plansAndUsages');
             localStorage.removeItem('isSubscribed');
             localStorage.removeItem('showOnboardingModal');
             this.user = <Profile>{};
