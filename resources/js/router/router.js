@@ -29,7 +29,7 @@ router.beforeEach(async (to, from, next) => {
         if(plansAndUsages){
             switch (to.name.trim()) {
                 case 'team-management-create':
-                        plansAndUsages.team_used_percentage==100?next({ name: "team-management" }):next();
+                        plansAndUsages.team_used_percentage>=100?next({ name: "team-management" }):next();
                     break;
                 default:
                     break;
