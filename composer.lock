@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3fd4819016095caf9d22c2df0b19c79a",
+    "content-hash": "045d3f6923904ab59879929b07e892f7",
     "packages": [
         {
             "name": "ahmedsaoud31/laravel-permission-to-vuejs",
@@ -3357,6 +3357,53 @@
                 "source": "https://github.com/thephpleague/oauth1-client/tree/v1.10.1"
             },
             "time": "2022-04-15T14:02:14+00:00"
+        },
+        {
+            "name": "lexo/defer-vite",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/lexo-mpuzovic/defer-vite.git",
+                "reference": "bf5afccb3daa9ba1e7a029538acd51b43f546484"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/lexo-mpuzovic/defer-vite/zipball/bf5afccb3daa9ba1e7a029538acd51b43f546484",
+                "reference": "bf5afccb3daa9ba1e7a029538acd51b43f546484",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0.2"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "LEXO\\DeferVite\\Providers\\DeferViteServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "LEXO\\DeferVite\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Miljan Puzović",
+                    "email": "mpuzovic@lexo.ch"
+                }
+            ],
+            "description": "Simple Laravel package to add defer attribute to Vite script assets.",
+            "support": {
+                "issues": "https://github.com/lexo-mpuzovic/defer-vite/issues",
+                "source": "https://github.com/lexo-mpuzovic/defer-vite/tree/v1.0.0"
+            },
+            "time": "2022-07-15T09:09:51+00:00"
         },
         {
             "name": "livewire/livewire",
@@ -12392,10 +12439,10 @@
     "prefer-lowest": false,
     "platform": {
         "php": "^8.1",
-        "ext-gd": "*",
         "ext-curl": "*",
-        "ext-simplexml": "*",
-        "ext-openssl": "*"
+        "ext-gd": "*",
+        "ext-openssl": "*",
+        "ext-simplexml": "*"
     },
     "platform-dev": [],
     "plugin-api-version": "2.6.0"
