@@ -102,6 +102,14 @@ class Booking extends Model
         return $this->belongsTo(Trip::class);
     }
 
+    public function getStatusAttribute(): string
+    {
+        if ($this->completedPayment) {
+            return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
+        }
+        return 'Pending';
+    }
+
     protected static function booted()
     {
         static::saved(function ($model) {

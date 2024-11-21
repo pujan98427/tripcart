@@ -4,33 +4,33 @@
 <div class="hr mt-6 mb-8"></div>
 <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>
 <div class="space-y-4">
-    <div class="flex">
-        <p class="w-2/4">
-            Base Price
-            @foreach ($booking->bookkeepings as $keeping)
-                @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                    <span class="block [rgb(var(--base-color-80))] mt-1">
-                        {{ $keeping->quantity }} Travellers
-                        ({{ $keeping->accountable->label }}) x
-                        {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
-                        @if ($booking->discount > 0)
-                            <span class="text-alert-green block">
-                                ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100)) }}%
-                                off)
-                            </span>
-                        @endif
-                    </span>
-                @endif
-            @endforeach
-        </p>
-        <strong class="text-base-90 w-2/4 text-right">
-            {{ $currency }}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount - $tripRoomSum }}
-        </strong>
+    <div class="">
+        <strong>Base Price</strong>
+        @foreach ($booking->bookkeepings as $keeping)
+            @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
+            <p class="flex">
+                <span class="block [rgb(var(--base-color-80))] mt-1 w-2/4">
+                    {{ $keeping->quantity }} Travellers
+                    ({{ $keeping->accountable->label }}) x
+                    {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
+                    @if ($booking->discount > 0)
+                        <span class="text-alert-green block">
+                            ({{ number_format((($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                            off)
+                        </span>
+                    @endif
+                </span>
+                <strong class="text-base-90 w-2/4 text-right">
+                    {{ $currency }}{{ ($keeping->base_price - $keeping->discount_amount) * $keeping->quantity }}
+                </strong>
+            </p>
+            @endif
+        @endforeach
     </div>
     @if ($extraServiceSum > 0)
         <div class="flex justify-between">
             <p class="w-2/4">
-                Extra Services
+                <strong>Add-ons</strong>
                 @foreach ($booking->bookkeepings as $keeping)
                     @if ($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
                         <span class="block [rgb(var(--base-color-80))] mt-1">
@@ -47,22 +47,22 @@
         </div>
     @endif
     @if ($tripRoomSum > 0)
-        <div class="flex justify-between">
-            <p class="w-2/4">
-                Rooms
-                @foreach ($booking->bookkeepings as $keeping)
-                    @if ($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
-                        <span class="block [rgb(var(--base-color-80))] mt-1">
-                            {{ $keeping->quantity }}
-                            {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }} x
-                            {{ $currency }}{{ $keeping->base_price }}
-                        </span>
-                    @endif
-                @endforeach
-            </p>
-            <strong class="text-base-90 w-2/4 text-right">
-                {{ $currency }}{{ $tripRoomSum }}
-            </strong>
+        <div class="">
+            <strong>Accommodation(s)</strong>
+            @foreach ($booking->bookkeepings as $keeping)
+                @if ($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
+                <p class="flex justify-between">
+                    <span class="block [rgb(var(--base-color-80))] mt-1 w-2/4">
+                        {{ $keeping->quantity }}
+                        {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }} x
+                        {{ $currency }}{{ $keeping->base_price }}
+                    </span>
+                    <strong class="text-base-90 w-2/4 text-right">
+                        {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                    </strong>
+                </p>
+                @endif
+            @endforeach
         </div>
     @endif
     @if ($showBookingFee)

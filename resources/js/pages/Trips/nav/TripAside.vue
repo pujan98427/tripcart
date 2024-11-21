@@ -92,7 +92,7 @@ const asideMenus = [
     },
 
     {
-        name: 'Rooms',
+        name: 'Accomodation',
         icon: BedSvg,
         event: 'TripRoomSetting',
     },

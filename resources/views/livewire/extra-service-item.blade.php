@@ -51,7 +51,7 @@
             class="flex item-center justify-between gap-4 sm:block sm:flex-[0_1_128px]"
         >
             <strong
-                class="font-semibold self-center sm:block text-tc_lg sm:text-right"
+                class="font-semibold self-center sm:block text-tc_lg sm:text-right text-[rgb(var(--base-color-100))]"
             >
                 {{ $currency }}{{ $activeItem->price }}
             </strong>

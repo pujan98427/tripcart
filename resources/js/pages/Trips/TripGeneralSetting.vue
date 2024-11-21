@@ -1278,7 +1278,7 @@ const selectedEditorTools = getAllTools();
 
         <div
             v-if="showDescription"
-            class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]"
+            class="border-t border-b border-base-20 mt-4 p-6 relative z-[100]"
         >
             <Editor
                 :note="generalTrip.description"

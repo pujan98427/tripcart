@@ -173,7 +173,7 @@ const confirmDeleteSelected = () => {
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b text-center border-base-20 max-w-[200px]  text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b text-center border-base-20  text-base-70 font-medium text-sm"
                                     >
                                         Action
                                     </th>
@@ -189,7 +189,7 @@ const confirmDeleteSelected = () => {
                                         class="border-b border-base-20 last:border-b-0"
                                     >
                                     <td
-                                                class="px-6 py-4  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 w-[400px] md:w-full relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -254,9 +254,9 @@ const confirmDeleteSelected = () => {
                                                 </div>
                                             </td>
                                         <td
-                                            class="px-6 py-4 text-center w-[200px]"
+                                            class="px-6 py-4 text-center w-[200px] "
                                         >
-                                        <span class="inline-flex items-center  gap-4">
+                                        <span class="inline-flex items-center justify-center gap-4">
                                             <switch-toggle
                                                 v-model="service.status"
                                                 @update:model-value="
@@ -306,8 +306,8 @@ const confirmDeleteSelected = () => {
                                                         Delete
                                                     </span>
                                                 </span>
+                                        </span>                                   
 
-                                        </span>
                                         </td>
                                     </tr>
                                 </transition-group>

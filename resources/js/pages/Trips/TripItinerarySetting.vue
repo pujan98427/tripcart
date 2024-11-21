@@ -394,7 +394,7 @@ const editorTools = {
 
                             <div
                                 v-if="showdescription"
-                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
+                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg"
                             >
                                 <Editor
                                     class=""

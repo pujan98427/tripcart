@@ -244,9 +244,9 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
     Route::post('extra-services/multiple', [ExtraServiceController::class, 'deleteData']);
-    Route::get('global-room-settings', [GlobalRoomSettingController::class, 'index']);
-    Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
+    Route::apiResource('global-room-settings', GlobalRoomSettingController::class)->only(['index', 'store', 'destroy']);
     Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);
+    Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
     Route::get('trip-room-settings/{tripSlug}', [TripController::class, 'getTripRooms']);
     Route::put('trip-room-settings/{tripSlug}', [TripController::class, 'updateTripRooms']);
 
