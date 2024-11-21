@@ -177,6 +177,27 @@ if (!function_exists('layoutSettings')) {
     }
 }
 
+if (!function_exists('isExceeded')) {
+    function isExceeded($feature='')
+    {
+        if($feature){
+            $usages = agencyUsages();
+            if($usages["status"]=="success"){
+                $plansAndUsages = $usages['data'];
+                switch(strtolower(trim($feature))){
+                    case 'storage':
+                        if (isset($plansAndUsages['storage_used_percentage'])) {
+                            return $plansAndUsages['storage_used_percentage']>=100;
+                        }
+                        break;
+                    default:
+                        break;
+                }                
+            }
+        }
+        return true;
+    }
+}
 
 if (!function_exists('agencyUsages')) {
     function agencyUsages()
