@@ -1,16 +1,18 @@
 @extends("layouts.master")
 
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+@push("styles")
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
         }
-    }
-</style>
+
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
+        }
+    </style>
+@endpush
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => "Blogs"])
 @endsection

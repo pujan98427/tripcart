@@ -4,49 +4,49 @@
 @endsection
 @push("styles")
     @vite('resources/js/editor.js')
-@endpush
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
+        }
+
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
+        }
+
+        .ce-block__content {
+            position: relative;
+            max-width: none;
+            margin: 0 auto;
+            -webkit-transition: background-color .15s ease;
+            transition: background-color .15s ease;
+        }
+
+        .editorjs {
+            width: 60%;
+            margin-left: 20%;
+            border: 2px solid #f1f3f5;
+            box-sizing: border-box;
+        }
+        @supports (animation-timeline: view()){
+        .editor-content img{
+
+            animation:fade-in2 linear forwards;
+            animation-timeline:view();
+            animation-range:entry -100px;
         }
     }
+    @keyframes fade-in2{
+        from {
 
-    .ce-block__content {
-        position: relative;
-        max-width: none;
-        margin: 0 auto;
-        -webkit-transition: background-color .15s ease;
-        transition: background-color .15s ease;
+        opacity: 0;
+        scale: 0.95;
     }
-
-    .editorjs {
-        width: 60%;
-        margin-left: 20%;
-        border: 2px solid #f1f3f5;
-        box-sizing: border-box;
+        to{ opacity: 1;  scale:1;}
     }
-    @supports (animation-timeline: view()){
-    .editor-content img{
-
-        animation:fade-in2 linear forwards;
-        animation-timeline:view();
-        animation-range:entry -100px;
-    }
-}
-@keyframes fade-in2{
-    from {
-
-    opacity: 0;
-    scale: 0.95;
-  }
-    to{ opacity: 1;  scale:1;}
-}
-</style>
+    </style>
+@endpush
 @section('content')
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
