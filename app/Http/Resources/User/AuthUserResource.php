@@ -51,11 +51,6 @@ class AuthUserResource extends JsonResource
                 ]);
             }
         }
-        $usages = agencyUsages();
-        $plansAndUsages = [];
-        if($usages["status"]=="success"){
-            $plansAndUsages = $usages['data'];
-        }
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -92,7 +87,7 @@ class AuthUserResource extends JsonResource
             'is_default_password' => $isDefaultPassword,
             'trial_remaining_days' => $trial_remaining_days,
             'hide' => $this->toggleType(),
-            'plansAndUsages'=>$plansAndUsages
+            'plansAndUsages'=>agencyUsages()
         ];
     }
 

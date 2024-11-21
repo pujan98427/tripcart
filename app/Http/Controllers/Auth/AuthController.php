@@ -550,10 +550,10 @@ class AuthController extends Controller
     public function AgencyUsages(): JsonResponse
     {
         $usages = agencyUsages();
-        if($usages["status"]=="failed"){
-            return ApiResponse::error([], $usages["message"], 200);
+        if($usages){
+            return ApiResponse::success($usages, "Agency Usages", 200);
         }
-        return ApiResponse::success($usages["data"], $usages["message"], 200);
+        return ApiResponse::error([], "No Agency usages found.", 200);
     }
 
     public function forgetPassword(Request $request)
