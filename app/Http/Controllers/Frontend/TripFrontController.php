@@ -17,6 +17,7 @@ use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -230,7 +231,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user"]["name"] ? $reviewdata["user"]["name"] : $reviewdata["user"]["username"]
                                         ],
-                                        'datePublished'=> $reviewdata["published_date"],
+                                        'datePublished'=> Carbon::parse($reviewdata["published_date"])->format("Y-m-d"),
                                         "reviewBody"   => $reviewdata["text"],
                                         "name"         => $reviewdata["title"],
                                         'reviewRating' => [
@@ -297,7 +298,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_timestamp"],
+                                        'datePublished'=> Carbon::createFromTimestamp($reviewdata["review_timestamp"] / 1000000)->format("Y-m-d"),
                                         "reviewBody"   => "",
                                         "name"         => $reviewdata["review_text"],
                                         'reviewRating' => [
@@ -358,7 +359,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["consumer_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_time"],
+                                        'datePublished'=> Carbon::parse($reviewdata["review_time"])->format('Y-m-d'),
                                         "reviewBody"   => $reviewdata["review_text"],
                                         "name"         => $reviewdata["review_title"],
                                         'reviewRating' => [
