@@ -123,7 +123,7 @@
                                 </span>
                             </a>
                             <ul
-                                class="sub-menu opacity-0    divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[var(--siteNavigationSubMenuWidth,_344px)]"
+                                class="sub-menu opacity-0    divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[var(--siteNavigationSubMenuWidth,_344px)] text-[rgb(var(--navigationSubMenuColor,#4A5578))]"
                                 role="list"
                                 >
                                 @foreach ($navigation["links"] as $secondLevel)
@@ -144,7 +144,7 @@
                                                 </span>
                                             </a>
                                             <ul
-                                                class="sub-menu  divide-y divide-solid divided-base-30 opacity-0 font-semibold invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8 w-[var(--siteNavigationSubMenuWidth,_344px)]"
+                                                class="sub-menu  divide-y divide-solid divided-base-30 opacity-0 font-semibold invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8  w-[var(--siteNavigationSubMenuWidth,_344px)] "
                                             role="list"
                                                 >
                                                 @foreach ($secondLevel["links"] as $thirdLevel)
