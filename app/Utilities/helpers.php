@@ -5,6 +5,7 @@ use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
+use App\Models\SequenceEntry;
 use App\Models\User;
 use App\Models\UserPageBlock;
 use Carbon\Carbon;
@@ -177,8 +178,96 @@ if (!function_exists('layoutSettings')) {
 }
 
 
-if (!function_exists('userAgencyUsages')) {
-    function userAgencyUsages()
+if (!function_exists('agencyUsages')) {
+    function agencyUsages()
+    {
+        try{
+            $current_subscription = currentSubscription();
+            if (!$current_subscription) {
+                return [
+                    'status'=>'failed',
+                    'message'=>'No subscription plan found.'
+                ];
+            }
+            if ($current_subscription['is_expired']) {
+                return [
+                    'status'=>'failed',
+                    'message'=>'Subscription was expired'
+                ];
+            } else {
+                $space_usages = agencyStorageUsages();
+                if (blank($space_usages)) {
+                    return [
+                        'status'=>'failed',
+                        'message'=>'Agency Usages not available'
+                    ];
+                }
+
+                $email_size = $current_subscription['email_notifications_size']??1000;
+                $email_used = SequenceEntry::filterByAgency()->count();
+                $email_used_percentage = 0;
+                if ($email_size > 0 && $email_used) {
+                    $email_used_percentage = round(($email_used / $email_size) * 100, 2);
+                }
+                
+                $team_size = $current_subscription['team_members_size']??1;
+                $team_used = User::filterByAgency()->count();
+                $team_used_percentage = 0;
+                if ($team_size > 0 && $team_used) {
+                    $team_used_percentage = round(($team_used / $team_size) * 100, 2);
+                }
+                $storage_space = $current_subscription['files_storage_size']??1;
+                $storage_used = 0;
+                $storage_used_percentage = 0;
+                $storage_used_unit = '';
+                if ($space_usages['Gb'] > 0) {
+                    $storage_used = $space_usages['Gb'];
+                    $storage_used_unit = 'GB';
+                    $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
+                } else if ($space_usages['Mb'] > 0) {
+                    $storage_used = $space_usages['Mb'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
+                    $storage_used_unit = 'MB';
+                } else if ($space_usages['Kb'] > 0) {
+                    $storage_used = $space_usages['Kb'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
+                    $storage_used_unit = 'KB';
+                } else if ($space_usages['Bytes'] > 0) {
+                    $storage_used = $space_usages['Bytes'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
+                    $storage_used_unit = 'Bytes';
+                }
+
+                return [
+                        'status'=>'success',
+                        'message'=>'Agency Usages',
+                        'data'=>[
+                            'storage_space' => $storage_space,
+                            'storage_used' => $storage_used,
+                            'storage_used_unit' => $storage_used_unit,
+                            'storage_used_percentage' => $storage_used_percentage,
+                            'email_size' => $email_size,
+                            'email_used' => $email_used,
+                            'email_used_percentage' => $email_used_percentage,
+                            'team_size' => $team_size,
+                            'team_used' => $team_used,
+                            'team_used_percentage' => $team_used_percentage,
+                            'current_subscription' => $current_subscription,
+                        ]
+                    ];
+            }
+        }catch(\Exception $e){
+            return [
+                'status'=>'failed',
+                'message'=>$e->getMessage()
+            ];
+        }
+    }
+}
+
+
+if (!function_exists('agencyStorageUsages')) {
+    function agencyStorageUsages()
     {
         $storageOrigin = storageOrigin();
         $rootDirectory = "public/$storageOrigin";
@@ -196,6 +285,8 @@ if (!function_exists('userAgencyUsages')) {
         }
     }
 }
+
+
 if (!function_exists('directorySize')) {
     function directorySize($directory)
     {
