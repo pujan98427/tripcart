@@ -22,98 +22,98 @@ class PaymentPlanSeeder extends Seeder
         $plans =
             [
                 [
-                    'title' => 'Standard',
+                    'title' => 'Growth',
                     'description' => 'Perfect plan for Starters',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'basic_monthly',
                     'monthly_charge' => '49',
-                    'monthly_price_key' => 'price_1QMjVkKxjqwIuBDwF2s3rDyq',
-                    'min_price_key' => 'price_1QMjr5KxjqwIuBDw4iUByezB',
+                    'monthly_price_key' => 'price_1QN8Q8KxjqwIuBDwNmnnxYd8',
                     'annual_stripe_string' => 'basic_annual',
                     'annual_charge' => '39',
-                    'annual_price_key' => 'price_1QMjkZKxjqwIuBDwEKnYHoA9',
+                    'annual_price_key' => 'price_1QNTYGKxjqwIuBDwC7EOPk2w',
+                    'trial_price_key' => 'price_1QN90oKxjqwIuBDwXZWeMb4p',
                     'plan_order' => 1,
                     'features' =>
                     [
                         [
                             "title" => "Create Unlimited Tours",
-                            "slug"=>"create-tours",
-                            "size"=>-1,
+                            "slug" => "create-tours",
+                            "size" => -1,
                             "is_available" => true,
                             "order" => 1
                         ],
                         [
                             "title" => "Advanced SEO Analysis",
-                            "slug"=>"seo-analysis",
+                            "slug" => "seo-analysis",
                             "is_available" => true,
                             "order" => 2
                         ],
                         [
                             "title" => "Multi day Tours",
-                            "slug"=>"multi-day-tours",
+                            "slug" => "multi-day-tours",
                             "is_available" => true,
                             "order" => 3
                         ],
                         [
                             "title" => "Activity/Single Day Tour",
-                            "slug"=>"activity-single-day-tour",
+                            "slug" => "activity-single-day-tour",
                             "is_available" => true,
                             "order" => 4
                         ],
                         [
                             "title" => "Add-ons (Extra Services)",
-                            "slug"=>"extra-services",
+                            "slug" => "extra-services",
                             "is_available" => true,
                             "order" => 5
                         ],
                         [
                             "title" => "Payment Gateways",
-                            "slug"=>"payment-gateways",
+                            "slug" => "payment-gateways",
                             "is_available" => true,
                             "order" => 6
                         ],
                         [
                             "title" => "Custom Domain",
-                            "slug"=>"custom-domain",
+                            "slug" => "custom-domain",
                             "is_available" => true,
                             "order" => 7
                         ],
                         [
                             "title" => "Email Notifications",
-                            "slug"=>"email-notifications",
-                            "size"=>1000,
+                            "slug" => "email-notifications",
+                            "size" => 1000,
                             "is_available" => true,
                             "order" => 8
                         ],
                         [
                             "title" => "Embed Reviews",
-                            "slug"=>"embed-reviews",
+                            "slug" => "embed-reviews",
                             "is_available" => true,
                             "order" => 9
                         ],
                         [
                             "title" => "10GB Files Storage",
-                            "slug"=>"files-storage",
-                            "size"=>10,
+                            "slug" => "files-storage",
+                            "size" => 10,
                             "is_available" => true,
                             "order" => 10
                         ],
                         [
                             "title" => "Accommodation",
-                            "slug"=>"accommodation",
+                            "slug" => "accommodation",
                             "is_available" => false,
                             "order" => 11
                         ],
                         [
                             "title" => "Booking Fee",
-                            "slug"=>"booking-fee",
+                            "slug" => "booking-fee",
                             "is_available" => false,
                             "order" => 12
                         ],
                         [
                             "title" => "3 Team Members",
-                            "slug"=>"team-members",
-                            "size"=>3,
+                            "slug" => "team-members",
+                            "size" => 3,
                             "is_available" => true,
                             "order" => 13
                         ],
@@ -126,7 +126,7 @@ class PaymentPlanSeeder extends Seeder
                     'monthly_stripe_string' => 'plus_monthly',
                     'monthly_charge' => '69',
                     'monthly_price_key' => 'price_1QMjdSKxjqwIuBDwZEyFH3ol',
-                    'min_price_key' => 'price_1QMjr5KxjqwIuBDw4iUByezB',
+                    'trial_price_key' => 'price_1QMjr5KxjqwIuBDw4iUByezB',
                     'annual_stripe_string' => 'plus_annual',
                     'annual_charge' => '55',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
@@ -135,83 +135,83 @@ class PaymentPlanSeeder extends Seeder
                     [
                         [
                             "title" => "Create Unlimited Tours",
-                            "slug"=>"create-tours",
-                            "size"=>-1,
+                            "slug" => "create-tours",
+                            "size" => -1,
                             "is_available" => true,
                             "order" => 1
                         ],
                         [
                             "title" => "Advanced SEO Analysis",
-                            "slug"=>"seo-analysis",
+                            "slug" => "seo-analysis",
                             "is_available" => true,
                             "order" => 2
                         ],
                         [
                             "title" => "Multi day Tours",
-                            "slug"=>"multi-day-tours",
+                            "slug" => "multi-day-tours",
                             "is_available" => true,
                             "order" => 3
                         ],
                         [
                             "title" => "Activity/Single Day Tour",
-                            "slug"=>"activity-single-day-tour",
+                            "slug" => "activity-single-day-tour",
                             "is_available" => true,
                             "order" => 4
                         ],
                         [
                             "title" => "Add-ons (Extra Services)",
-                            "slug"=>"extra-services",
+                            "slug" => "extra-services",
                             "is_available" => true,
                             "order" => 5
                         ],
                         [
                             "title" => "Payment Gateways",
-                            "slug"=>"payment-gateways",
+                            "slug" => "payment-gateways",
                             "is_available" => true,
                             "order" => 6
                         ],
                         [
                             "title" => "Custom Domain",
-                            "slug"=>"custom-domain",
+                            "slug" => "custom-domain",
                             "is_available" => true,
                             "order" => 7
                         ],
                         [
                             "title" => "Email Notifications",
-                            "slug"=>"email-notifications",
-                            "size"=>1000,
+                            "slug" => "email-notifications",
+                            "size" => 1000,
                             "is_available" => true,
                             "order" => 8
                         ],
                         [
                             "title" => "Embed Reviews",
-                            "slug"=>"embed-reviews",
+                            "slug" => "embed-reviews",
                             "is_available" => true,
                             "order" => 9
                         ],
                         [
                             "title" => "20GB Files Storage",
-                            "slug"=>"files-storage",
-                            "size"=>20,
+                            "slug" => "files-storage",
+                            "size" => 20,
                             "is_available" => true,
                             "order" => 10
                         ],
                         [
                             "title" => "Accommodation",
-                            "slug"=>"accommodation",
+                            "slug" => "accommodation",
                             "is_available" => true,
                             "order" => 11
                         ],
                         [
                             "title" => "Booking Fee",
-                            "slug"=>"booking-fee",
+                            "slug" => "booking-fee",
                             "is_available" => true,
                             "order" => 12
                         ],
                         [
                             "title" => "8 Team Members",
-                            "slug"=>"team-members",
-                            "size"=>8,
+                            "slug" => "team-members",
+                            "size" => 8,
                             "is_available" => true,
                             "order" => 13
                         ]
@@ -224,7 +224,7 @@ class PaymentPlanSeeder extends Seeder
                     'monthly_stripe_string' => 'pro_monthly',
                     'monthly_charge' => '99',
                     'monthly_price_key' => 'price_1QMjhfKxjqwIuBDwSoUujOuo',
-                    'min_price_key' => 'price_1QMjr5KxjqwIuBDw4iUByezB',
+                    'trial_price_key' => 'price_1QMjr5KxjqwIuBDw4iUByezB',
                     'annual_stripe_string' => 'pro_annual',
                     'annual_charge' => '69',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
@@ -233,83 +233,83 @@ class PaymentPlanSeeder extends Seeder
                     [
                         [
                             "title" => "Create Unlimited Tours",
-                            "slug"=>"create-tours",
-                            "size"=>-1,
+                            "slug" => "create-tours",
+                            "size" => -1,
                             "is_available" => true,
                             "order" => 1
                         ],
                         [
                             "title" => "Advanced SEO Analysis",
-                            "slug"=>"seo-analysis",
+                            "slug" => "seo-analysis",
                             "is_available" => true,
                             "order" => 2
                         ],
                         [
                             "title" => "Multi day Tours",
-                            "slug"=>"multi-day-tours",
+                            "slug" => "multi-day-tours",
                             "is_available" => true,
                             "order" => 3
                         ],
                         [
                             "title" => "Activity/Single Day Tour",
-                            "slug"=>"activity-single-day-tour",
+                            "slug" => "activity-single-day-tour",
                             "is_available" => true,
                             "order" => 4
                         ],
                         [
                             "title" => "Add-ons (Extra Services)",
-                            "slug"=>"extra-services",
+                            "slug" => "extra-services",
                             "is_available" => true,
                             "order" => 5
                         ],
                         [
                             "title" => "Payment Gateways",
-                            "slug"=>"payment-gateways",
+                            "slug" => "payment-gateways",
                             "is_available" => true,
                             "order" => 6
                         ],
                         [
                             "title" => "Custom Domain",
-                            "slug"=>"custom-domain",
+                            "slug" => "custom-domain",
                             "is_available" => true,
                             "order" => 7
                         ],
                         [
                             "title" => "Email Notifications",
-                            "slug"=>"email-notifications",
-                            "size"=>1000,
+                            "slug" => "email-notifications",
+                            "size" => 1000,
                             "is_available" => true,
                             "order" => 8
                         ],
                         [
                             "title" => "Embed Reviews",
-                            "slug"=>"embed-reviews",
+                            "slug" => "embed-reviews",
                             "is_available" => true,
                             "order" => 9
                         ],
                         [
                             "title" => "25GB Files Storage",
-                            "slug"=>"files-storage",
-                            "size"=>25,
+                            "slug" => "files-storage",
+                            "size" => 25,
                             "is_available" => true,
                             "order" => 10
                         ],
                         [
                             "title" => "Accommodation",
-                            "slug"=>"accommodation",
+                            "slug" => "accommodation",
                             "is_available" => true,
                             "order" => 11
                         ],
                         [
                             "title" => "Booking Fee",
-                            "slug"=>"booking-fee",
+                            "slug" => "booking-fee",
                             "is_available" => true,
                             "order" => 12
                         ],
                         [
                             "title" => "25 Team Members",
-                            "slug"=>"team-members",
-                            "size"=>25,
+                            "slug" => "team-members",
+                            "size" => 25,
                             "is_available" => true,
                             "order" => 13
                         ]

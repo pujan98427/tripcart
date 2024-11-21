@@ -23,7 +23,7 @@ router.beforeEach(async (to, from, next) => {
      * If not subscribed, redirect to plans page
      * If subscribed, redirect to dashboard
      */
-    checkSubscription(to) ? next() : next({ name: "plans" });
+    await checkSubscription(to) ? next() : next({ name: "plans" });
 });
 
 async function checkSubscription(to) {

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('payment_plans', function (Blueprint $table) {
-            $table->string('min_price_key')->nullable();
+            $table->string('trial_price_key')->nullable();
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('payment_plans', function (Blueprint $table) {
-            $table->dropColumn('min_price_key');
+            $table->dropColumn('trial_price_key');
         });
     }
 };
