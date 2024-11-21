@@ -24,13 +24,13 @@
                     <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
                         <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
                     </h3>
-                    <p class="mt-2 text-tc_sm addon-description leading-[1.73]">
+                    <p class="mt-2 text-tc_xs addon-description leading-[1.73]">
                         {{ $tripRoom["global_room_setting"]["description"] }}
                     </p>
                 </div>
                 <div class="max-sm:flex-1">
                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">{{$currency.  $tripRoom["price_per_traveller"] }}</strong>
-                    <p class="text-tc_sm">per traveller</p>
+                    <p class="text-tc_xs">per traveller</p>
                 </div>
                 <div
                     class="flex item-center justify-between gap-4 sm:flex-[0_1_128px]"
@@ -125,9 +125,6 @@
                     </button>
                     <div class="max-w-[650px] mx-auto mt-6 editor-content">
                         <div id="editorjs"></div>
-                        <textarea type="hidden" id="blocks" name="blocks" hidden>
-                            {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["long_description"]) ?? "" }}
-                        </textarea>
                     </div>
 
                 </div>

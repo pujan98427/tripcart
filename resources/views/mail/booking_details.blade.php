@@ -15,8 +15,8 @@
                     {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
                     @if ($booking->discount > 0)
                         <span class="text-alert-green block">
-                            ({{ number_format((($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
-                            off)
+                            {{ number_format((($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                            off
                         </span>
                     @endif
                 </span>
@@ -141,7 +141,7 @@
             <strong class="mt-2 block">
                 @if($booking->bookingDate)
                     {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
-                @else 
+                @else
                     {{ $booking->starts_at->format('j M, Y (D)') }}
                 @endif
             </strong>

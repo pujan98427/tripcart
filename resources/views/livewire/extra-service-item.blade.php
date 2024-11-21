@@ -40,7 +40,7 @@
 
                 <div class="flex-1">
                     <h4 class="text-tc_lg">{{ $activeItem->title }}</h4>
-                    <p class="mt-2 text-tc_sm addon-description leading-[1.73]">
+                    <p class="mt-1 text-tc_xs addon-description leading-[1.73]">
                         {{ $activeItem->description }}
                         {{-- <x-tooltip>{{ $this->item->description }}</x-tooltip> --}}
                     </p>
