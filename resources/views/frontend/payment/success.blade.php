@@ -140,14 +140,16 @@
                         </div>
                         @if ($tripRoomPrice > 0)
                             <div class="">
-                                Accommodation(s)
+                                <label class="text-tc_sm block font-semibold">
+                                    Accommodation(s):
+                                </label>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
                                     <p
                                         class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
                                     >
                                         <span
-                                            class="block mt-1 text-[rgb(var(--base-color-70))]"
+                                            class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
                                         >
                                             {{ $keeping->quantity }}
                                             {{ $keeping->accountable?->globalRoomSetting?->room_type }}

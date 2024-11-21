@@ -50,7 +50,8 @@ const storeGlobalRoomSettings = async () => {
         }));
 
         await saveGlobalRoomSettings(clonedSettings);
-
+        const response = await getGlobalRoomSettings();
+        globalRoomSettings.value = response.data.data;
         toast.success("Saved !!!");
     } catch (error) {
         if (error.response.status === 422) {
@@ -78,6 +79,7 @@ const saveDescription = (description) => {
 const toggleModal = (globalRoomSetting = "") => {
     if (!AccommodationModal.value) {
         currentRoom.value = globalRoomSetting;
+        longDescription.value = globalRoomSetting.long_description;
     }else{
         currentRoom.value.long_description = longDescription.value;
         currentRoom.value = {};
@@ -93,7 +95,7 @@ const deleteGlobalRoomSetting = async (index, slug = null): void => {
             globalRoomSettings.value.splice(index, 1);
             toast.success("Deleted successfully");
         } catch (error) {
-            toast.error("Error while deleting Room Setting");
+            toast.error("Can not delete!!!");
         }
     }
 };
@@ -225,7 +227,6 @@ const cancelDelete = (): void => {
                                         <td
                                             class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
                                         >
-                                            {{}}
                                             <Input
                                                 class="text-base-90 font-normal min-w-[300px]"
                                                 v-model="
@@ -255,17 +256,18 @@ const cancelDelete = (): void => {
                                                 "
                                                 />
                                                 <span
-                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                    @click="toggleDeleteModal(index, globalRoomSetting.slug)"
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 "
+                                                    :class="globalRoomSetting.is_deletable ? 'cursor-pointer' :'cursor-default'"
+                                                    @click="globalRoomSetting.is_deletable && toggleDeleteModal(index, globalRoomSetting.slug)"
                                                 >
-                                                    <DeleteSvg />
+                                                    <DeleteSvg  :class="{ 'opacity-50': !globalRoomSetting.is_deletable }"/>
                                                     <span
                                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                     >
                                                         <span
                                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                         ></span>
-                                                        Delete
+                                                        {{ globalRoomSetting.is_deletable ? "Delete" : "Accommodation is linked to an existing trip or booking." }}
                                                     </span>
                                                 </span>
                                             </span>
@@ -291,7 +293,7 @@ const cancelDelete = (): void => {
                         </table>
                     </div>
                     <ButtonOutline class="py-[11px] px-6 mt-6"
-                        @button-clicked="globalRoomSettings.push({ room_type: '', no_of_guests: '', description: '', status: true })"
+                        @button-clicked="globalRoomSettings.push({ room_type: '', no_of_guests: '', description: '', status: true, is_deletable: true })"
                     >
                         <AddSvg />
                         Add More Options
@@ -301,9 +303,9 @@ const cancelDelete = (): void => {
                         <Button type="submit" class="py-2.5 px-6" @button-clicked="storeGlobalRoomSettings">
                             Save
                         </Button>
-                        <Button :outline="true" class="py-2.5 px-6">
-                            Cancel
-                        </Button>
+<!--                        <Button :outline="true" class="py-2.5 px-6">-->
+<!--                            Cancel-->
+<!--                        </Button>-->
                     </div>
                     <Modal
                         v-if="AccommodationModal"

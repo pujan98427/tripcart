@@ -12,4 +12,9 @@ class GlobalRoomSetting extends Model
     protected $fillable = [
         'agency_id', 'room_type', 'slug', 'no_of_guests', 'description', 'long_description', 'status'
     ];
+
+    public function tripRoomSettings()
+    {
+        return $this->hasMany(TripRoomSetting::class);
+    }
 }
