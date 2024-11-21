@@ -244,11 +244,13 @@ class TripFrontController extends Controller
                                 Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $tripadvisor_reviews['review_count'];
-                        $best_rating = $tripadvisor_reviews['best_rating'];
-                        $worst_rating = $tripadvisor_reviews['worst_rating'];
-                        $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
+                        if ($tripadvisor_reviews) {
+                            $review_count += $tripadvisor_reviews['review_count'];
+                            $best_rating = $tripadvisor_reviews['best_rating'];
+                            $worst_rating = $tripadvisor_reviews['worst_rating'];
+                            $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
+                        }
                     }
                     if ($review && $review->show_google_review) {
                         //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -301,11 +303,13 @@ class TripFrontController extends Controller
                                 Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $google_reviews['review_count'];
-                        $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
-                        $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
-                        $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
+                        if ($google_reviews) {
+                            $review_count += $google_reviews['review_count'];
+                            $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
+                            $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
+                            $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
+                        }
                     }
                     if ($review && $review->show_trustpilot_review) {
                         //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -362,11 +366,13 @@ class TripFrontController extends Controller
                                 Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $trustpilot_reviews['review_count'];
-                        $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
-                        $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
-                        $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                        if ($trustpilot_reviews) {
+                            $review_count += $trustpilot_reviews['review_count'];
+                            $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
+                            $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
+                            $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                        }
                     }
                 }
                 return view('frontend.trip_detail', [
