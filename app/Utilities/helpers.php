@@ -198,12 +198,12 @@ if (!function_exists('isExceeded')) {
 }
 
 if (!function_exists('agencyUsages')) {
-    function agencyUsages()
+    function agencyUsages($agencyID = null)
     {
         try{
-            $current_subscription = currentSubscription();
+            $current_subscription = currentSubscription($agencyID);
             if ($current_subscription) {
-                return planUsagesMapper($current_subscription)+[
+                return planUsagesMapper($current_subscription, $agencyID)+[
                     'plan'=>[
                         "title" => $current_subscription['title'],
                         "description" => $current_subscription['description'],
@@ -236,18 +236,27 @@ if (!function_exists('basicPlanUsages')) {
 
 
 if (!function_exists('planUsagesMapper')) {
-    function planUsagesMapper($features)
+    function planUsagesMapper($features, $agencyID = null)
     {
-        $space_usages = agencyStorageUsages()??0;
+        $space_usages = agencyStorageUsages($agencyID)??0;
         $email_size = $features['email_notifications_size']??1000;
-        $email_used = SequenceEntry::filterByAgency()->count();
+        if($agencyID){
+            $email_used = SequenceEntry::where('agency_id',$agencyID)->count();
+        }else{
+            $email_used = SequenceEntry::filterByAgency()->count();
+        }
         $email_used_percentage = 0;
         if ($email_size > 0 && $email_used) {
             $email_used_percentage = round(($email_used / $email_size) * 100, 2);
         }
         
         $team_size = $features['team_members_size']??1;
-        $team_used = User::filterByAgency()->count();
+        if($agencyID){
+            $team_used = User::where('agency_id',$agencyID)->count();
+        }else{
+            $team_used = User::filterByAgency()->count();
+        }
+        
         $team_used_percentage = 0;
         if ($team_size > 0 && $team_used) {
             $team_used_percentage = round(($team_used / $team_size) * 100, 2);
@@ -289,9 +298,9 @@ if (!function_exists('planUsagesMapper')) {
 }
 
 if (!function_exists('agencyStorageUsages')) {
-    function agencyStorageUsages()
+    function agencyStorageUsages($agencyID = null)
     {
-        $storageOrigin = storageOrigin();
+        $storageOrigin = $agencyID?encode("agency-$agencyID-gallery"):storageOrigin();
         $rootDirectory = "public/$storageOrigin";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
@@ -576,9 +585,10 @@ if (!function_exists('booleanValToNum')) {
 }
 
 if (!function_exists('currentSubscription')) {
-    function currentSubscription()
+    function currentSubscription($agencyID = null)
     {
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
+        $agencyID = $agencyID?$agencyID:userAgency('id');
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
     }
 }

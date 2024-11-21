@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Email;
 
+use App\Models\EmailIntegration;
 use App\Models\SequenceEntry;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
@@ -37,15 +38,25 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
             ->get();
 
         foreach ($entries as $entry) {
-            $carbonatedTime = Carbon::parse($entry->execute_at);
-            if ($carbonatedTime->lte(now())) {
-                ProcessExecuteEmailJob::dispatch($entry)->delay(now()->addMinutes(rand(2, 8)));
-            } else {
-                ProcessExecuteEmailJob::dispatch($entry)->delay($entry->execute_at);
+            $mailIntegration = EmailIntegration::select([
+                'integration_type', 'sender_name', 'sender_email'
+            ])->where('agency_id', $entry->agency_id)->first();
+            if ($mailIntegration && $mailIntegration->integration_type == 'other'){
+                $email_used_percentage=0;
+            }else{
+                $usages = agencyUsages($entry->agency_id);
+                $email_used_percentage = $usages['email_used_percentage'];
             }
-
-            $entry->is_pending = 1;
-            $entry->save();
+            if ($email_used_percentage < 100) {
+                $carbonatedTime = Carbon::parse($entry->execute_at);
+                if ($carbonatedTime->lte(now())) {
+                    ProcessExecuteEmailJob::dispatch($entry)->delay(now()->addMinutes(rand(2, 8)));
+                } else {
+                    ProcessExecuteEmailJob::dispatch($entry)->delay($entry->execute_at);
+                }
+                $entry->is_pending = 1;
+                $entry->save();
+            }
         }
     }
 }
