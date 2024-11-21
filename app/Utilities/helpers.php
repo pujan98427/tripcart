@@ -203,7 +203,13 @@ if (!function_exists('agencyUsages')) {
         try{
             $current_subscription = currentSubscription();
             if ($current_subscription) {
-                return planUsagesMapper($current_subscription);
+                return planUsagesMapper($current_subscription)+[
+                    'plan'=>[
+                        "title" => $current_subscription['title'],
+                        "description" => $current_subscription['description'],
+                        "subscription_string" => $current_subscription['subscription_string']
+                    ]
+                ];
             }
             return basicPlanUsages();
         }catch(\Exception $e){
