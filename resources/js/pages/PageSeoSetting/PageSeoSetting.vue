@@ -533,13 +533,14 @@ const generalDescriptionPercentage = computed(() =>
 <template>
     <Modal
         :max-height="'max-height-auto'"
+        :smallPadding="true"
         title="SEO Settings"
         class="z-[999999]"
         @close-modal="closeModal"
     >
         <div class="border-b border-base-30 my-4"></div>
         <!-- toogle button -->
-        <div class="border-b border-base-30 mb-4">
+        <div class="border-b border-base-30 ">
             <nav aria-label="Tabs" class="-mb-px flex space-x-5">
                 <button
                     v-for="(item, index) in navigation"
@@ -571,7 +572,7 @@ const generalDescriptionPercentage = computed(() =>
                     >
                         <!-- general -->
                         <div v-if="item.label === 'General'" class="">
-                            <form @submit.prevent="saveGeneralSeoSetting">
+                            <form class="mt-4" @submit.prevent="saveGeneralSeoSetting">
                                 <a
                                     v-if="props.url"
                                     :href="props.url"
@@ -580,7 +581,7 @@ const generalDescriptionPercentage = computed(() =>
                                 >
                                     {{ props.url }}
                                 </a>
-                                <h3 class="text-base mt-2">
+                                <h3 class="text-base ">
                                     {{ previewTitle }}
                                 </h3>
 
@@ -855,7 +856,7 @@ const generalDescriptionPercentage = computed(() =>
                         <!-- social -->
                         <div v-if="item.label === 'Social'" class="">
                             <div
-                                class="p-1 rounded-lg inline-block bg-[#F9FAFB] space-x-1"
+                                class="mt-2 p-1 rounded-lg inline-block bg-[#F9FAFB] space-x-1"
                             >
                                 <span class="inline-block">
                                     <input
@@ -868,7 +869,7 @@ const generalDescriptionPercentage = computed(() =>
                                         @change="handleOptionChange"
                                     />
                                     <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
+                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-100 peer-checked:shadow-8 hover:text-primary-100 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                         for="facebook_toggle"
                                     >
                                         <span>
@@ -888,7 +889,7 @@ const generalDescriptionPercentage = computed(() =>
                                         @change="handleOptionChange"
                                     />
                                     <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
+                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-100 peer-checked:shadow-8 hover:text-primary-100 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                         for="twitter_toggle"
                                     >
                                         <span>
@@ -926,7 +927,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    />
                                                    <div>
                                                        <h4
-                                                           class=" text-[#3C5997]"
+                                                           class=" text-base-100"
                                                        >
                                                            Elena Santiago
                                                        </h4>
@@ -964,7 +965,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    <a
                                                        v-if="props.url"
                                                        :href="props.url"
-                                                       class="text-[13px] text-[#3C5997] opacity-50 block truncate  hover:text-primary-100"
+                                                       class="text-[13px] text-base-100 opacity-50 block truncate  hover:text-primary-100"
                                                        target="_blank"
                                                    >
                                                        {{ props.url }}
@@ -1129,7 +1130,7 @@ const generalDescriptionPercentage = computed(() =>
                                     >
                                     <div class="bg-primary-10 py-6 rounded-lg mt-2">
                                         <div
-                                            class="border rounded-lg bg-white p-4  border-base-30 max-w-[685px] mx-auto "
+                                            class="border rounded-lg bg-white pt-0 p-4  border-base-30 max-w-[685px] mx-auto "
                                         >
                                         <div class="flex items-center justify-between p-4 rounded-t-lg bg-white">
                                                <div
@@ -1142,7 +1143,7 @@ const generalDescriptionPercentage = computed(() =>
                                                    />
                                                    <div>
                                                        <h4
-                                                           class=" text-[#3C5997]"
+                                                           class=" text-base-100"
                                                        >
                                                            Elena Santiago
                                                        </h4>
@@ -1175,7 +1176,7 @@ const generalDescriptionPercentage = computed(() =>
                                                 <a
                                                     v-if="props.url"
                                                     :href="props.url"
-                                                    class="text-[13px] text-[#3C5997] opacity-50 block truncate hover:text-primary-100"
+                                                    class="text-[13px] text-base-100 opacity-50 block truncate hover:text-primary-100"
                                                     target="_blank"
                                                 >
                                                     {{ props.url }}
@@ -1344,9 +1345,9 @@ const generalDescriptionPercentage = computed(() =>
                         </div>
                         <!-- advance -->
                         <div v-if="item.label === 'Advanced'" class="">
-                            <form @submit.prevent="saveAdvancedSeoSetting">
+                            <form class="mt-4" @submit.prevent="saveAdvancedSeoSetting">
                                 <h4 class=" font-semibold">
-                                    ROBOTS META
+                                    ROBOTS Meta
                                 </h4>
                                 <div class="grid grid-cols-3 gap-4 mt-3">
                                     <div class="flex items-center gap-1.5">
