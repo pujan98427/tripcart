@@ -48,7 +48,7 @@ class PageSocialSeoSettingService
         return (bool)$class::query()
             ->where([
                 'id' => $id,
-                'user_id' => auth()->id()
+                'agency_id' => auth()->user()->agency_id
             ])
             ->count();
     }

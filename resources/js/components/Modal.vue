@@ -30,6 +30,11 @@ const props = defineProps({
         default:"",
         required: false,
     },
+    smallPadding: {
+        type: Boolean,
+        default:false,
+        required: false,
+    },
     persistent:{
         type: Boolean,
         default:false,
@@ -57,8 +62,8 @@ const closeDialogOverly = () => {
                 @click.prevent="closeDialogOverly"></div>
             <div class=" w-full small-scroll"
             :class="[props.maxWidth == '' ? 'max-w-[824px]' : props.maxWidth, props.overflowTrue=='' ? 'overflow-y-auto' : props.maxWidth, props.parentMaxHeight=='' ? 'max-h-[calc(100vh_-_30px)] ': props.parentMaxHeight, props.fullHeight==true ? 'h-full':'']">
-                <div class="bg-white relative rounded-2xl p-8 "
-                    :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
+                <div class="bg-white relative rounded-2xl  "
+                    :class="[props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight, props.smallPadding ? 'px-8 py-4':'p-8']"
                     >
                     <h3 class="text-xl" v-if="props.title">
                         {{ props.title }}

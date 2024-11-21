@@ -88,7 +88,7 @@ watch( props, () => {
         styles.mainBackgroundTextColor= props.style_settings && props.style_settings[9] && props.style_settings[9].value?hexToRgb(props.style_settings[9].value):hexToRgb(styles.mainBackgroundTextColor);
         styles.buttonBackgroundColor= props.style_settings && props.style_settings[10] && props.style_settings[10].value?hexToRgb(props.style_settings[10].value):hexToRgb(styles.buttonBackgroundColor);
         styles.buttonTextColor= props.style_settings && props.style_settings[11] && props.style_settings[11].value?hexToRgb(props.style_settings[11].value):hexToRgb(styles.buttonTextColor);
-    });
+    },{deep:true});
 </script>
 <template>
     <component :is="'style'">

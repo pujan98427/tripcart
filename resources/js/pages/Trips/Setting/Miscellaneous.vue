@@ -5,11 +5,12 @@ import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
+import Subdued from "@/components/Subdued.vue";
 import Editor from "@/components/Editor.vue";
 import {
     getTourHighlight,
     saveTourHighlight,
-    getInquiryForm,
+    getFormData,
 } from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -26,6 +27,8 @@ const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
+const soldOutForm = ref({});
+const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
 
 async function getTripHighlight() {
@@ -42,26 +45,34 @@ async function getTripHighlight() {
 }
 async function fetchInquiryForm() {
     try {
-        const response = await getInquiryForm();
+        const response = await getFormData();
         if (response) {
             customForms.value = response.data.data?.customForms;
-            if (response.data.data?.inquiryForm) {
+            const inquiryData = response.data.data?.inquiryForm.form;
+            if (inquiryData) {
                 inquiryForm.value = {
-                    title: response.data.data?.inquiryForm.title,
-                    slug: response.data.data?.inquiryForm.slug,
+                    title: inquiryData.title,
+                    slug: inquiryData.slug 
                 };
-                buttonLabel.value =
-                    response.data.data?.inquiryForm.button_label;
-            }else{
-                const inquireForm = customForms.value.find((form) => form.slug == "inquiry-form");
-                if(inquireForm){
-                    inquiryForm.value = {...inquireForm};
-                }
+                buttonLabel.value = inquiryData.button_label;
+            } else {
+                inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
+            }
+
+            const soldOutData = response.data.data?.soldOutForm?.form;
+            if (soldOutData) {
+                soldOutForm.value = {
+                    title: soldOutData.title,
+                    slug: soldOutData.slug 
+                };
+                soldOutButtonLabel.value = soldOutData.button_label;
+            } else {
+                soldOutForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
             loadEditor.value = true;
         }
     } catch (e) {
-        toast.error("Error submitting form");
+        toast.error("Error fetching form data");
     }
 }
 
@@ -72,6 +83,8 @@ async function submitForm() {
             description: description.value,
             inquiryForm: inquiryForm.value,
             button_label: buttonLabel.value,
+            soldOutForm: soldOutForm.value,
+            sold_out_button_label: soldOutButtonLabel.value,
         });
         if (response) {
             toast.success(response.data.message);
@@ -137,6 +150,10 @@ onBeforeMount(async () => {
                             </div>
                         </div>
 
+                        <div class="border-t border-base-30"></div>
+                        <subdued>
+                            Inquiry Form description
+                        </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -178,6 +195,52 @@ onBeforeMount(async () => {
                                     type="text"
                                     placeholder="Enter Button Label"
                                     v-model="buttonLabel"
+                                />
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30"></div>
+                        <subdued>Sold Out Form description</subdued>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Sold Out  Form
+                                </label>
+                            </div>
+                            <div v-if="loadEditor" class="w-full">
+                                <v-select
+                                    v-model="soldOutForm"
+                                    :options="customForms"
+                                    label="title"
+                                    class="w-full text-sm"
+                                    placeholder="Select Filter"
+                                >
+                                    <template #no-options="{}">
+                                        This is the no options slot.
+                                    </template>
+                                </v-select>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Sold Out Label
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    v-model="soldOutButtonLabel"
+                                    type="text"
+                                    placeholder="Enter Button Label"
                                 />
                             </div>
                         </div>

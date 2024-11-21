@@ -124,8 +124,10 @@ class PageController extends Controller
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
-            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
+        $seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
             $mapper                        = new SeoMapper();
             $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }
@@ -179,8 +181,8 @@ class PageController extends Controller
                 \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id) : null;
             $seoMataHeaders       = [];
-            $seoMataHeader        = $page->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader        = $page->seoSetting?: new \stdClass();
+            if ($page->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $page->seoSocialSetting;
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -252,8 +254,8 @@ class PageController extends Controller
             ];
 
             $seoMataHeaders = [];
-            $seoMataHeader  = $post->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader  = $post->seoSetting?: new \stdClass();
+            if ($post->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $post->seoSocialSetting;
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -298,7 +300,7 @@ class PageController extends Controller
             ->where("custom_form_id", $request["custom_form_id"])
             ->pluck( "label", "slug");
         try {
-            if ($customFormSetting) {
+            if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
                 EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
             }

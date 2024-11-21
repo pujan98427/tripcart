@@ -72,6 +72,11 @@ class Booking extends Model
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
     }
 
+    public function bookingDate(): HasOne
+    {
+        return $this->hasOne(BookingDate::class, 'booking_id', 'id');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

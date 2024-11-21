@@ -306,8 +306,8 @@ const confirmDeleteSelected = () => {
                                                         Delete
                                                     </span>
                                                 </span>
-                                        </span>
-                                          
+                                        </span>                                   
+
                                         </td>
                                     </tr>
                                 </transition-group>

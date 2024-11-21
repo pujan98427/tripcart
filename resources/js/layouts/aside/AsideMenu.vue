@@ -468,7 +468,7 @@ onBeforeMount(() => {
                             </span>
                         </router-link>
                         <OnboardingToolTip
-                            v-if="item === currentOnboardingItem"
+                            v-if="item === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
                             :previous="useOnBoarding.showPrevious"
                             :next="useOnBoarding.showNext"
                             :title="item.title"
@@ -544,7 +544,7 @@ onBeforeMount(() => {
                                         }}</span>
                                     </router-link>
                                     <OnboardingToolTip
-                                        v-if="submenu === currentOnboardingItem"
+                                        v-if="submenu === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
                                         :previous="previousWizard"
                                         :next="nextWizard"
                                         :title="submenu.title"

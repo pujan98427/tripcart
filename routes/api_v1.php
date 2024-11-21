@@ -93,6 +93,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
+    Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
     /**
@@ -138,7 +139,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('block-dates/{tripSlug?}', [BlockDateController::class, 'index']);
     Route::post('block-dates', [BlockDateController::class, 'store']);
     Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
-    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
+    Route::get('get-form-data', [AgencyController::class, 'getFormData']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
@@ -301,6 +302,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('/booking-fee', [BookingFeeController::class, 'store']);
         });
     Route::prefix('user-payment-gateway-credentials')->group(function () {
+        Route::get('is-configured', [UserPaymentGatewayCredentialController::class, 'checkIfUserHasCredentials']);
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
@@ -391,6 +393,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::prefix('global-settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index']);
         Route::post('/', [GlobalSettingController::class, 'store']);
+        Route::get('is-saved', [GlobalSettingController::class, 'isWebsiteBuilderSaved']);
     });
 
     /**

@@ -10,6 +10,7 @@ import { deleteTrip } from "@/services/trip";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useEventBus } from '@/eventBus';
 import PreviewLink from "@/components/PreviewLink.vue";
+import TripType from "./TripType.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
@@ -158,6 +159,7 @@ onMounted(() => {
                 </div>
             </section>
         </main>
+        <TripType />
     </Layout>
 </template>
 <style scoped>

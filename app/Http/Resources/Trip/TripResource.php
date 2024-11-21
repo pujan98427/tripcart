@@ -26,10 +26,13 @@ class TripResource extends JsonResource
             'id' => $this->id,
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
+            'type' => $this->type,
             'image' => $path,
             'thumbnail' => ($thumbnail) ? $thumbnail : $path,
             'description' => json_decode($this->description, true),
             'duration_type' => $this->duration_type,
+            'hours' => $this->hours,
+            'minutes' => $this->minutes,
             'duration_value_day' => $this->duration_value_day,
             'status' => $this->is_published ? 'Published' : 'Draft',
             'created_at' => $this->created_at->format("d M, Y")

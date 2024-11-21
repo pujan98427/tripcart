@@ -413,6 +413,40 @@
                     <h3 class="text-tc_2xl leading-[1.5]">
                         {{ $trip->name }}
                     </h3>
+                    @if($trip['type']=="single day")
+                        <div class="flex items-center justify-between mt-6">
+                            <div class="max-w-[156px]">
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
+                                @if($booking->bookingDate)
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}</strong>
+                                @else
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+                                @endif
+                            </div>
+                            <div class="">
+                                <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.ArrowCircleRightSvg />
+                                </span>
+                            </div>
+                            <div class="max-w-[156px]">
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Duration:</span>
+                                <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
+                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                </strong>
+                            </div>
+                            @if($booking->bookingDate && $booking->bookingDate->time)
+                                <div class="">
+                                <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.ArrowCircleRightSvg />
+                                </span>
+                                </div>
+                                <div class="max-w-[156px]">
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Time:</span>
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}</strong>
+                                </div>
+                            @endif
+                        </div>
+                    @else
                     <div class="flex items-center justify-between mt-6">
                         <div class="max-w-[156px]">
                             <span
@@ -446,6 +480,7 @@
                             </strong>
                         </div>
                     </div>
+                  @endif
                 </div>
                 @foreach ($booking->travellers as $traveller)
                     <div class="max-w-[603px] mx-auto">

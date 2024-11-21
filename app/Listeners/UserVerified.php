@@ -24,7 +24,8 @@ class UserVerified
      */
     public function handle(object $event): void
     {
-        $user = User::where('email', $event->user->email)->first();
+        // Send the notification for the new users only
+        $user = User::where('email', $event->user->email)->whereNull('last_seen_at')->first();
         if (!blank($user)){
             $user->notify(new UserVerifiedNotification());
         }
