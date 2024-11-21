@@ -423,8 +423,9 @@
 
                 // Validate room capacity and number of travelers
                 const roomCapacityInputs = document.querySelectorAll(
-                    'input[data-room-capacity]',
+                    'select[data-room-capacity]',
                 );
+
                 if (roomCapacityInputs.length) {
                     const totalTravellers = parseInt(
                         document.getElementById('total-traveller').innerHTML,
@@ -443,7 +444,6 @@
                             totalGuests += roomCapacity * quantity;
                         }
                     });
-
                     let element = document.getElementById('accommodation_0');
                     if (totalGuests !== totalTravellers) {
                         hasErrors = true;

@@ -63,7 +63,9 @@ class StoreBookingRequest extends FormRequest
 
         $totalRoomCapacity = 0;
         $globalRoomSettings = GlobalRoomSetting::all();
-        if (request("trip_rooms") === null) {
+
+        if (is_null(request('trip_rooms'))) {
+            $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
             return;
         }
         foreach (request("trip_rooms") as $tripRoom) {
@@ -75,7 +77,7 @@ class StoreBookingRequest extends FormRequest
 
         $validator->after(function ($validator) use ($totalTravellers, $totalRoomCapacity) {
             if ($totalTravellers != $totalRoomCapacity) {
-                $validator->errors()->add('accommodation', 'The total number of travellers must be equal to the total room capacity.');
+                $validator->errors()->add('accommodation', 'The total number of travellers must be equal to the total accommodation capacity.');
             }
         });
     }

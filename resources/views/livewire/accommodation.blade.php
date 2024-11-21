@@ -7,7 +7,7 @@
         @if($nomadTraveller == 0)
             <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCicleBrokenSvg /></span>All travellers assigned!
         @else
-            Please choose a room for <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers</span>.
+            Please choose a room for<span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
         @endif
     </p>
     <div
@@ -39,6 +39,7 @@
                             id="accommodation_{{$index}}"
                             wire:model="tripRooms.{{ $index }}.travellers_count"
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
+                            data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
                             class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
                         @foreach($travellers as $quantity => $travellerLabel)
