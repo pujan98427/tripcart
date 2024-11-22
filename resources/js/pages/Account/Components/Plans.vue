@@ -17,6 +17,7 @@ const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
 const changePlan = ref("");
+const agencySubscriptionTime = ref("");
 const router = useRouter();
 onMounted(getPlans);
 
@@ -24,10 +25,10 @@ async function getPlans() {
     let response = await getPlan();
     plans.value = response.data.plans;
     activePlan.value = response.data.active_plan;
+    agencySubscriptionTime.value = response.data.agency_subscription_time;
 }
 
 const upgradablePlans = computed(() => {
-    // return isYearlyPlan.value==true ? "yearly" : "monthly";
     return plans.value.map((plan) => {
         return {
             name: plan.name,
@@ -58,9 +59,8 @@ const CheckoutTo = (url) => {
     <div class="">
         <h2 class="text-3xl">Plans</h2>
         <div
-            class="border-t border-base-30 mt-6  mx-[calc(50%_-_50vw)] w-screen"
+            class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-       
 
         <div class="grid gap-5 grid-cols-2 mt-8" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
@@ -153,7 +153,9 @@ const CheckoutTo = (url) => {
                 </p>
             </div>
         </div>
-        <h2 class="text-3xl text-center mt-12">Plans to Grow Your Travel Business</h2>
+        <h2 class="text-3xl text-center mt-12">
+            Plans to Grow Your Travel Business
+        </h2>
         <p class="text-sm mt-2 text-center text-base-80">
             All Plans starts with 30-Day Trail.
         </p>
@@ -171,14 +173,6 @@ const CheckoutTo = (url) => {
                             >Yearly</span
                         >
                     </div>
-
-                    <!-- <div
-                        class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="isYearlyPlan ? 'block' : ' hidden'">
-                        <img src="/images/arrow.png" alt="" />
-                        <p class="text-sm font-medium text-primary-100">
-                            Save up to 25%
-                        </p>
-                    </div> -->
                 </div>
             </div>
 
@@ -186,7 +180,7 @@ const CheckoutTo = (url) => {
                 <div
                     v-for="(plan, index) in plans"
                     :key="index"
-                    class="border border-base-30 pt-8 px-4 pb-4 rounded-lg" 
+                    class="border border-base-30 pt-8 px-4 pb-4 rounded-lg"
                     :class="
                         plans.length - 2 === index
                             ? 'text-white  bg-primary-100'
@@ -207,7 +201,11 @@ const CheckoutTo = (url) => {
                                 <PlaneSvg v-else-if="index === 1" />
                                 <PlaneUpSvg v-else-if="index === 2" />
                             </span>
-                            <span v-if="plans.length - 2 === index" class="text-sm font-semibold rounded-[30px] leading-[14px] px-2.5 py-2 bg-[rgba(255,_255,_255,_0.16)]">🔥 Most Popular</span>
+                            <span
+                                v-if="plans.length - 2 === index"
+                                class="text-sm font-semibold rounded-[30px] leading-[14px] px-2.5 py-2 bg-[rgba(255,_255,_255,_0.16)]"
+                                >🔥 Most Popular</span
+                            >
                         </div>
                         <h2
                             class="text-3xl font-semibold mt-4"
@@ -225,83 +223,106 @@ const CheckoutTo = (url) => {
                         >
                             {{ plan?.description }}
                         </p>
-                        <p v-if="! isYearlyPlan"
-                            class=" mt-4  text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px]  before:h-0.5 before:bg-alert-red"
+                        <p
+                            v-if="isYearlyPlan || agencySubscriptionTime <= 3"
+                            class="mt-4 text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px] before:h-0.5 before:bg-alert-red"
                             :class="
                                 plans.length - 2 === index ? '' : 'text-base-70'
                             "
                         >
-                        ${{
-                                isYearlyPlan
-                                    ? plan.annual_charge
-                                    : plan.monthly_charge
-                            }}
+                            <template v-if="agencySubscriptionTime <= 3">
+                                <template v-if="isYearlyPlan">
+                                    ${{ plan.annual_charge }}
+                                </template>
+                                <template v-else>
+                                    ${{ plan.monthly_charge }}
+                                </template>
+                            </template>
+                            <template
+                                v-if="
+                                    isYearlyPlan && agencySubscriptionTime >= 3
+                                "
+                            >
+                                ${{ plan.monthly_charge }}
+                            </template>
                         </p>
                         <div class="inline-flex items-stretch mt-4">
-                            
-                            <strong class="text-[64px] leading-[64px]">${{
-                                isYearlyPlan
-                                    ? plan.annual_charge
-                                    : plan.monthly_charge
-                            }}</strong>
+                            <strong class="text-[64px] leading-[64px]">
+                                <template v-if="agencySubscriptionTime <= 3">
+                                    $1
+                                </template>
+                                <template v-else>
+                                    ${{
+                                        isYearlyPlan
+                                            ? plan.annual_charge
+                                            : plan.monthly_charge
+                                    }}
+                                </template>
+                            </strong>
                             <span
-                                class="text-sm ml-2  self-end"
+                                class="text-sm ml-2 self-end"
                                 :class="
                                     plans.length - 2 === index
                                         ? ''
                                         : 'text-base-70'
                                 "
-                                >/
-                                month</span
+                                >/ month</span
                             >
                         </div>
-                        <p class=" mt-4  "
-                                :class="
-                                    plans.length - 2 === index
-                                        ? ''
-                                        : 'text-base-80'
-                                "
-                                >
-                                
+                        <p
+                            class="mt-4"
+                            :class="
+                                plans.length - 2 === index ? '' : 'text-base-80'
+                            "
+                        >
+                            <template v-if="agencySubscriptionTime <= 3">
                                 {{
                                     isYearlyPlan
                                         ? "For first 3 months, billed annually"
-                                        : "For first 3 Months"
-                                }}</p>
-                                <div class="mt-4">
-                                    <a
-                                     v-if="
-                                         useAuth.user.is_subscribed &&
-                                         [plan.monthly_string, plan.annual_string].includes(
-                                             activePlan.subscription_string,
-                                         )
-                                     "
-                                     @click="
-                                         CheckoutTo(
-                                             `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                                         )
-                                     "
-                                     class="rounded-lg block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold py-3 px-8 text-center pointer-events-none"
-                                     disabled="true"
-                                 >
-                                     Your Current Plan
-                                 </a>
-                                 <Button class="w-full"
-                                     @click="
-                                         CheckoutTo(
-                                             `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
-                                         )
-                                     "
-                                     v-else
-                                     :class="
-                                         plans.length - 2 === index
-                                             ? '  !bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white'
-                                             : ''
-                                     "
-                                     >Get Started</Button
-                                 >
-
-                                </div>
+                                        : "For first 3 months"
+                                }}
+                            </template>
+                            <!-- <template v-else>
+                                {{
+                                    isYearlyPlan ? "billed annually" : "/month"
+                                }}
+                            </template> -->
+                        </p>
+                        <div class="mt-4">
+                            <a
+                                v-if="
+                                    useAuth.user.is_subscribed &&
+                                    [
+                                        plan.monthly_string,
+                                        plan.annual_string,
+                                    ].includes(activePlan.subscription_string)
+                                "
+                                @click="
+                                    CheckoutTo(
+                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
+                                    )
+                                "
+                                class="rounded-lg block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold py-3 px-8 text-center pointer-events-none"
+                                disabled="true"
+                            >
+                                Your Current Plan
+                            </a>
+                            <Button
+                                class="w-full"
+                                @click="
+                                    CheckoutTo(
+                                        `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
+                                    )
+                                "
+                                v-else
+                                :class="
+                                    plans.length - 2 === index
+                                        ? '  !bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white'
+                                        : ''
+                                "
+                                >Get Started</Button
+                            >
+                        </div>
                         <div class="mt-6">
                             <p class="text-sm">Features Included:</p>
                             <ul class="text-sm space-y-4 mt-4">
@@ -327,8 +348,15 @@ const CheckoutTo = (url) => {
                                         "
                                         v-else
                                     />
-                                    <span v-if="feature.is_available" v-html="feature.title" />
-                                    <span class="" v-else v-html="feature.title"/>
+                                    <span
+                                        v-if="feature.is_available"
+                                        v-html="feature.title"
+                                    />
+                                    <span
+                                        class=""
+                                        v-else
+                                        v-html="feature.title"
+                                    />
                                 </li>
                             </ul>
                         </div>
@@ -350,7 +378,8 @@ const CheckoutTo = (url) => {
                     >
                         Your Current Plan
                     </a>
-                    <Button class="w-full"
+                    <Button
+                        class="w-full"
                         @click="
                             CheckoutTo(
                                 `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
@@ -404,11 +433,19 @@ const CheckoutTo = (url) => {
                 <img class="ml-2" src="/images/payment/dimstripe.png" alt="" />
             </div>
             <figure>
-                <img class="" src="/images/payment/payment-support.png" alt="" />
+                <img
+                    class=""
+                    src="/images/payment/payment-support.png"
+                    alt=""
+                />
             </figure>
         </div>
 
-        <p class="max-w-[742px] mx-auto mt-8 text-center text-base-70">All plans auto-renew, with the standard price taking effect after 3 months, based on your selected plan. You’re free to upgrade, downgrade, or cancel your subscription anytime.</p>
+        <p class="max-w-[742px] mx-auto mt-8 text-center text-base-70">
+            All plans auto-renew, with the standard price taking effect after 3
+            months, based on your selected plan. You’re free to upgrade,
+            downgrade, or cancel your subscription anytime.
+        </p>
         <h2
             class="text-center relative before:content-[''] mt-12 before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]"
         >

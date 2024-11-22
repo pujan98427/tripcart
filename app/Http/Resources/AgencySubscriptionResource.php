@@ -17,6 +17,7 @@ class AgencySubscriptionResource extends JsonResource
     {
         $expirationDate = $this->getExpirationDate();
         $currentDate = $this->getCurrentDate($expirationDate);
+        // dd($currentDate);
         $daysRemaining = $this->getDaysRemaining($expirationDate);
         $priceKey = $this->determinePriceKey();
         $bill = $this->calculateNextBill($currentDate, $priceKey);
@@ -26,7 +27,7 @@ class AgencySubscriptionResource extends JsonResource
         }
 
         $features = $this->extractFeatures();
-
+        // dd($bill);
         return array_merge([
             'title' => $this->plan->title ?? '',
             'description' => $this->plan->description ?? '',
@@ -115,7 +116,7 @@ class AgencySubscriptionResource extends JsonResource
         return collect($this->plan->features)
             ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications'])
             ->mapWithKeys(function ($feature) {
-                $key = str_replace('-', '_', $feature['slug'])."_size";
+                $key = str_replace('-', '_', $feature['slug']) . "_size";
                 return [$key => $feature['size']];
             })
             ->toArray();

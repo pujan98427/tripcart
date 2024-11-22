@@ -1,23 +1,19 @@
 import Api from "@/services/Api";
 
-export async function fetchInvoices()
-{
+export async function fetchInvoices() {
     return await Api().get("/billing/invoices");
 }
 
-export async function fetchInvoice(invoiceId)
-{
+export async function fetchInvoice(invoiceId) {
     return await Api().get(`/billing/invoices/${invoiceId}`);
 }
 
-export async function downloadInvoiceData(id)
-{
+export async function downloadInvoiceData(id) {
     return await Api().get(`/billing/invoices/${id}/download`, {
         responseType: "blob"
     });
 }
 
-export async function getPlan()
-{
+export async function getPlan() {
     return await Api().get("/billing");
 }

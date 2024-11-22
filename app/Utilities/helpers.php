@@ -669,21 +669,27 @@ if (!function_exists('nextBill')) {
             $ends_at          = $currentDate->copy()->endOfMonth();
             $totalBillingDays = $ends_at->day;
             $billingDays      = $totalBillingDays - $currentDate->day;
+            // dd($totalBillingDays, $currentDate->day);
         } else if (str_ends_with($stripe_string, 'annual')) {
-            // $ends_at          = $currentDate->copy()->endOfYear();
-            $ends_at          = $currentDate->addMonth();
+            $endDate = Carbon::now()->addYear();
+            $ends_at = $endDate->startOfMonth();
             $totalBillingDays = $ends_at->dayOfYear;
+            // dd($totalBillingDays);
             $billingDays      = $totalBillingDays - $currentDate->dayOfYear;
         }
         if ($nextTime) {
             $billingDays = ++$billingDays;
         }
-
+        dd($billingDays);
         $plan = $stripe->plans->retrieve($priceKey);
+        // dd($plan);
         // $proratedAmount = getProratedAmount($plan, $totalBillingDays, $billingDays);
+        // dd($totalBillingDays);
         $billPrice = $plan->amount;
+        // dd($billPrice);
         $dailyRate = $billPrice / $totalBillingDays;
-        $proratedAmount = round($dailyRate * $billingDays);
+        // dd($dailyRate, $billingDays);
+        $proratedAmount = round($dailyRate * $billingDays, 2);
         // dd($proratedAmount);
 
         // if (agencySubscriptionTime() < 3) {
