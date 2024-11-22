@@ -83,7 +83,7 @@
                 class="flex items-center gap-2.5 justify-center flex-wrap mb-3"
             >
                 <template x-for="(day, index) in DAYS" :key="index">
-                    <div class=" w-10 sm:w-[46px] h-10 flex items-center justify-center">
+                    <div class=" w-10 sm:w-[45px] h-10 flex items-center justify-center">
                         <div
                             x-text="day"
                             class="text-[rgb(var(--base-color-100))] font-semibold text-center text-tc_xs"
@@ -95,7 +95,7 @@
             <div class="flex flex-wrap gap-2.5 items-center">
                 <template x-for="blankday in blankdays">
                     <div
-                        class="text-[rgb(var(--base-color-100))] w-10 sm:w-[46px] font-semibold text-center text-tc_xs"
+                        class="text-[rgb(var(--base-color-100))] w-10 sm:w-[45px] font-semibold text-center text-tc_xs"
                     ></div>
                 </template>
                 <template
@@ -105,7 +105,7 @@
                     {{-- text-base-40 --}}
                     <div
                         @click="prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`]?getDateValue(date):null"
-                        class="w-10 sm:w-[46px] h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                        class="w-10 sm:w-[45px] h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
 
                         'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],
