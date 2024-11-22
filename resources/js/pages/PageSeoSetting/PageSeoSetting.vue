@@ -535,7 +535,7 @@ const generalDescriptionPercentage = computed(() =>
         :max-height="'max-height-auto'"
         :smallPadding="true"
         title="SEO Settings"
-        class="z-[999999]"
+        class="z-[9999999]"
         @close-modal="closeModal"
     >
         <div class="border-b border-base-30 my-4"></div>
