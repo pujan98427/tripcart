@@ -52,7 +52,7 @@ async function fetchInquiryForm() {
             if (inquiryData) {
                 inquiryForm.value = {
                     title: inquiryData.title,
-                    slug: inquiryData.slug 
+                    slug: inquiryData.slug
                 };
                 buttonLabel.value = inquiryData.button_label;
             } else {
@@ -63,7 +63,7 @@ async function fetchInquiryForm() {
             if (soldOutData) {
                 soldOutForm.value = {
                     title: soldOutData.title,
-                    slug: soldOutData.slug 
+                    slug: soldOutData.slug
                 };
                 soldOutButtonLabel.value = soldOutData.button_label;
             } else {

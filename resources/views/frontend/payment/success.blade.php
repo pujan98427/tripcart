@@ -149,7 +149,7 @@
                                         class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
                                     >
                                         <span
-                                            class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
+                                            class="block mt-1 text-tc_sm text-[rgb(var(--base-color-70))]"
                                         >
                                             {{ $keeping->quantity }}
                                             {{ $keeping->accountable?->globalRoomSetting?->room_type }}
@@ -158,7 +158,7 @@
                                         </span>
 
                                         <strong
-                                            class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                            class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
                                             {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
                                         </strong>
