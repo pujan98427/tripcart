@@ -30,7 +30,7 @@ class PaymentPlanSeeder extends Seeder
                     'monthly_price_key' => 'price_1QN8Q8KxjqwIuBDwNmnnxYd8',
                     'annual_stripe_string' => 'basic_annual',
                     'annual_charge' => '39',
-                    'annual_price_key' => 'price_1QNTYGKxjqwIuBDwC7EOPk2w',
+                    'annual_price_key' => 'price_1QN912KxjqwIuBDw9pqh6Ui6',
                     'trial_price_key' => 'price_1QN90oKxjqwIuBDwXZWeMb4p',
                     'plan_order' => 1,
                     'features' =>
@@ -124,7 +124,7 @@ class PaymentPlanSeeder extends Seeder
                             "is_available" => false,
                             "order" => 14
                         ],
-                      
+
                     ]
                 ],
                 [
@@ -229,7 +229,7 @@ class PaymentPlanSeeder extends Seeder
                             "is_available" => true,
                             "order" => 14
                         ],
-                      
+
                     ]
                 ],
                 [
@@ -334,7 +334,7 @@ class PaymentPlanSeeder extends Seeder
                             "is_available" => true,
                             "order" => 14
                         ],
-                      
+
                     ]
                 ],
             ];

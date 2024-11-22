@@ -26,6 +26,27 @@ class StripeCheckoutController extends Controller
         $this->stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
     }
 
+    private function createStripeCustomer($user, $planString, $planID, $coupon = null)
+    {
+        if (!$user->stripe_id) {
+            $customer = $this->stripe->customers->create([
+                'email' => $user->email,
+                'name' => $user->name,
+                'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+                // 'coupon' => $coupon ? $coupon->id : '',
+            ]);
+        } else {
+            $customer = $this->stripe->customers->retrieve($user->stripe_id);
+            $this->stripe->customers->update(
+                $user->stripe_id,
+                [
+                    'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+                ]
+            );
+        }
+        return $customer;
+    }
+
     /**
      * Create the strip payment entry for the agency.
      *
@@ -34,7 +55,6 @@ class StripeCheckoutController extends Controller
      */
     public function create(string $planString)
     {
-        // try {
         /**
          * Authenticated User
          */
@@ -51,12 +71,11 @@ class StripeCheckoutController extends Controller
             $subscribedPlan = $this->getPaymentPlan($subscribed->name);
             return view('stripe.subscribed', compact('subscribedPlan'));
         }
-        // dd($planString);
+
         /**
          * Initiating subscription
          * Setting required parameters for subscription
          */
-
         $planID = "";
         $planName = "";
         $priceKey = "";
@@ -81,30 +100,33 @@ class StripeCheckoutController extends Controller
         } else {
             abort(404);
         }
-        // dd($priceKey);
+
         /**
          * Get billing information with prorated amount
          */
         $bills = nextBill($currentDate, $planString, $priceKey);
-        // dd($bills);
+
         /**
          * Create a Stripe customer if not already created
          */
-        if (!$user->stripe_id) {
-            $customer = $this->stripe->customers->create([
-                'email' => $user->email,
-                'name' => $user->name,
-                'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
-            ]);
-        } else {
-            $customer = $this->stripe->customers->retrieve($user->stripe_id);
-            $this->stripe->customers->update(
-                $user->stripe_id,
-                [
-                    'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
-                ]
-            );
-        }
+        $discountAmount = (($bills['plan']->amount / 12) * 3);
+        $discountPercentage = ($discountAmount / $bills['plan']->amount) * 100;
+
+        $coupon = \Stripe\Coupon::create([
+            'name' => '$1 for 3 months',
+            'duration' => 'once',
+            'percent_off' => round($discountPercentage, 4),
+            'currency' => 'usd',
+        ]);
+
+        $customer = $this->createStripeCustomer($user, $planString, $planID, $coupon);
+
+        $invoiceItem = \Stripe\InvoiceItem::create([
+            'customer' => $customer->id,
+            'amount' => $discountAmount,
+            'currency' => 'usd',
+            'description' => 'Introductory discount',
+        ]);
 
         /**
          * Clear old invoice from stripe
@@ -112,76 +134,222 @@ class StripeCheckoutController extends Controller
         $this->clearOldInvoiceItems($customer->id);
 
         /**
-         * Create an invoice item for the prorated amount
-         */
-        // dd($bills['next_bill_prorated_amount']);
-        $invoiceItem = $this->stripe->invoiceItems->create([
-            'customer' => $customer->id,
-            'amount' => $bills['next_bill_prorated_amount'],
-            'currency' => 'usd',
-            'description' => 'Prorated amount for remaining days of the month',
-            'metadata' => ['stripe_string' => $planString, 'plan_id' => $planID]
-        ]);
-
-        /**
          * Create the Stripe Checkout Session
          * And redirect to stripe for payment
          */
-        // dd($bills); 
-        $session = Session::create([
+        $endDate = Carbon::now()->addYear();
+        $billingDate = $endDate->startOfMonth();
+
+        $session = \Stripe\Checkout\Session::create([
+            'discounts' => [['coupon' => $coupon->id]],
             'payment_method_types' => ['card'],
             'customer' => $customer->id,
             'line_items' => [
                 [
-                    'price' => $priceKey,
-                    'quantity' => 9,
+                    'price' => $priceKey, // Regular price
+                    'quantity' => 1,
                 ],
             ],
             'mode' => 'subscription',
             'subscription_data' => [
-                'billing_cycle_anchor' => $bills['ends_at']->timestamp,
+                'billing_cycle_anchor' => $billingDate->timestamp,
                 'proration_behavior' => 'create_prorations',
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName, 'bill_amount' => $bills['next_bill_prorated_amount']]))]),
+            'cancel_url' => route('stripe-checkout-error', [
+                "plan" => base64_encode(json_encode([
+                    'plan_id' => $planID,
+                    'plan_name' => $planName,
+                    'bill_amount' => $bills['next_bill_prorated_amount']
+                ]))
+            ]),
         ]);
-
-
-        // $sessionID = $session->id;
-        // $subscription = \Stripe\Subscription::retrieve($session->subscription);
-
-        SubscriptionSchedule::create([
-            'customer' => $customer->id,
-            'start_date' => time(), // Start immediately
-            'phases' => [
-                [
-                    'items' => [
-                        [
-                            'price' => $introPriceKey, // $1/month price ID
-                            'quantity' => 1,
-                        ],
-                    ],
-                    'iterations' => 3, // 3 months
-                ],
-                [
-                    'items' => [
-                        [
-                            'price' => $priceKey, // Yearly price ID
-                            'quantity' => 1,
-                        ],
-                    ],
-                    'iterations' => 1, // 1 iteration for a yearly subscription
-                ],
-            ],
-            'end_behavior' => 'release', // After the schedule ends, release the subscription.
-        ]);
-        // dd($session);
         return redirect($session->url);
-        // } catch (Exception $e) {
-        //     dd($e->getMessage(), $e->getLine());
-        //     return view('stripe.error');
-        // }
     }
+    // public function create(string $planString)
+    // {
+    //     // try {
+    //     /**
+    //      * Authenticated User
+    //      */
+    //     $user = Auth::user();
+    //     $agency = $user->agency;
+    //     $currentDate = Carbon::now();
+
+    //     /**
+    //      * Check active subscription
+    //      * Redirect user to 'Already Subscribed' page if subscription is available
+    //      */
+    //     $subscribed = $user->subscriptions()->where('agency_id', userAgency('id'))->active()->latest()->first();
+    //     if ($subscribed) {
+    //         $subscribedPlan = $this->getPaymentPlan($subscribed->name);
+    //         return view('stripe.subscribed', compact('subscribedPlan'));
+    //     }
+    //     // dd($planString);
+    //     /**
+    //      * Initiating subscription
+    //      * Setting required parameters for subscription
+    //      */
+
+    //     $planID = "";
+    //     $planName = "";
+    //     $priceKey = "";
+    //     if (agencySubscriptionTime() <= 4) {
+    //         $plan = PaymentPlan::whereMonthlyStripeString($planString)->orWhere('annual_stripe_string', $planString)->first();
+    //         $planID = $plan->id;
+    //         $planName = $plan->title;
+    //         $introPriceKey = $plan->trial_price_key;
+    //         $priceKey = $plan->trial_price_key;
+    //     } else if (str_ends_with($planString, 'monthly')) {
+    //         $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
+    //         $planID = $plan->id;
+    //         $planName = $plan->title;
+    //         $priceKey = $plan->monthly_price_key;
+    //         $introPriceKey = $plan->trial_price_key;
+    //     } else if (str_ends_with($planString, 'annual')) {
+    //         $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
+    //         $planID = $plan->id;
+    //         $planName = $plan->title;
+    //         $priceKey = $plan->annual_price_key;
+    //         $introPriceKey = $plan->trial_price_key;
+    //     } else {
+    //         abort(404);
+    //     }
+    //     // dd($priceKey);
+    //     /**
+    //      * Get billing information with prorated amount
+    //      */
+    //     $bills = nextBill($currentDate, $planString, $priceKey);
+    //     // dd($bills);
+    //     /**
+    //      * Create a Stripe customer if not already created
+    //      */
+    //     if (!$user->stripe_id) {
+    //         $customer = $this->stripe->customers->create([
+    //             'email' => $user->email,
+    //             'name' => $user->name,
+    //             'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+    //         ]);
+    //     } else {
+    //         $customer = $this->stripe->customers->retrieve($user->stripe_id);
+    //         $this->stripe->customers->update(
+    //             $user->stripe_id,
+    //             [
+    //                 'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+    //             ]
+    //         );
+    //     }
+
+    //     /**
+    //      * Clear old invoice from stripe
+    //      */
+    //     $this->clearOldInvoiceItems($customer->id);
+
+    //     /**
+    //      * Create an invoice item for the prorated amount
+    //      */
+    //     // dd($bills['next_bill_prorated_amount']);
+    //     // $this->stripe->invoiceItems->create([
+    //     //     'customer' => $customer->id,
+    //     //     'amount' => $bills['next_bill_prorated_amount'],
+    //     //     'currency' => 'usd',
+    //     //     'description' => 'Prorated amount for remaining days of the month',
+    //     //     'metadata' => ['stripe_string' => $planString, 'plan_id' => $planID]
+    //     // ]);
+
+    //     /**
+    //      * Create the Stripe Checkout Session
+    //      * And redirect to stripe for payment
+    //      */
+    //     // dd($bills); 
+    //     // $schedule = SubscriptionSchedule::create([
+    //     //     'customer' => $customer->id,
+    //     //     'start_date' => time(), // Start immediately
+    //     //     'phases' => [
+    //     //         [
+    //     //             'items' => [
+    //     //                 [
+    //     //                     'price' => $introPriceKey, // $1 for first 3 months
+    //     //                     'quantity' => 1, // Specify the quantity if needed
+    //     //                 ],
+    //     //             ],
+    //     //             'iterations' => 3, // 3 months at $1
+    //     //         ],
+    //     //         [
+    //     //             'items' => [
+    //     //                 [
+    //     //                     'price' => $priceKey, // Regular price after 3 months
+    //     //                     'quantity' => 1, // Same quantity for regular price phase
+    //     //                 ],
+    //     //             ],
+    //     //             'iterations' => 9, // 9 months at regular price
+    //     //         ],
+    //     //     ],
+    //     //     'end_behavior' => 'release', // End after 12 months
+    //     // ]);
+
+    //     $endDate = Carbon::now()->addYear();
+
+    //     $session = Session::create([
+    //         'payment_method_types' => ['card'],
+    //         'customer' => $customer->id,
+    //         'line_items' => [
+    //             [
+    //                 'price' => $priceKey,
+    //                 'quantity' => 1,
+    //             ],
+    //         ],
+    //         'mode' => 'subscription',
+    //         'subscription_data' => [
+    //             'items' => [
+    //                 [
+    //                     'price' => $priceKey, // The price of the plan
+    //                     'quantity' => 1,      // Quantity of the subscription
+    //                 ],
+    //             ],
+    //             'billing_cycle_anchor' => $bills['ends_at']->timestamp,
+    //             'proration_behavior' => 'create_prorations',
+    //         ],
+    //         'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+    //         'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName, 'bill_amount' => $bills['next_bill_prorated_amount']]))]),
+    //     ]);
+
+
+    //     // $sessionID = $session->id;
+    //     // $subscription = \Stripe\Subscription::retrieve($session->subscription);
+
+    //     SubscriptionSchedule::create([
+    //         'customer' => $customer->id,
+    //         'start_date' => time(), // Start immediately
+    //         'phases' => [
+    //             [
+    //                 'items' => [
+    //                     [
+    //                         'price' => $introPriceKey, // $1/month price ID
+    //                         'quantity' => 1,
+    //                     ],
+    //                 ],
+    //                 'iterations' => 3, // 3 months
+    //             ],
+    //             [
+    //                 'items' => [
+    //                     [
+    //                         'price' => $priceKey, // Yearly price ID
+    //                         'quantity' => 1,
+    //                     ],
+    //                 ],
+    //                 'iterations' => 1, // 1 iteration for a yearly subscription
+    //             ],
+    //         ],
+    //         'end_behavior' => 'release', // After the schedule ends, release the subscription.
+    //     ]);
+    //     // dd($session);
+    //     return redirect($session->url);
+    //     // } catch (Exception $e) {
+    //     //     dd($e->getMessage(), $e->getLine());
+    //     //     return view('stripe.error');
+    //     // }
+    // }
     // public function create(string $planString)
     // {
     //     // try {
