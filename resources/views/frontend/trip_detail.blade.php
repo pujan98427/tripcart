@@ -450,7 +450,7 @@
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
-                        class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                        class="flex items-center px-8 py-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
                         <h2 class="text-tc_2xl filter-title">Choose a Date</h2>
 
