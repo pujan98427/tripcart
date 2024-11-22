@@ -202,7 +202,7 @@ class NabilBank extends Payment
         file_put_contents($filePath, $formattedContent);
 
         if (DIRECTORY_SEPARATOR === '/') {
-            chmod($filePath, 0775);
+            chmod($filePath, 0777);
         }
 
         return $filePath;
