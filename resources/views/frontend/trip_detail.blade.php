@@ -452,7 +452,7 @@
                     <div
                         class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
-                        <h2 class="text-tc_2xl filter-title">Booking</h2>
+                        <h2 class="text-tc_2xl filter-title">Choose a Date</h2>
 
                         <button
                             class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
@@ -480,13 +480,8 @@
                     </div> -->
 
                     <div class="mt-6 px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Choose a Date
-                            <span class="text-alert-red">*</span>
-                        </label>
-                        <div class="mt-3">
+                       
+                        <div class="">
                             <x-date-picker
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
                                 :currency="$currency"
