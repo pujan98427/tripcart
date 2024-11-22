@@ -144,8 +144,20 @@ class ShowMaster extends Component
         $fontFamilyOnly = $fontFamilyComponents[0];
         $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
 
-        if ((File::exists(public_path('fonts/' . agency('domain')))) && (File::exists(public_path('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css")))) {
-            return \App::environment('local') ? asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css") : secure_asset('fonts/' . agency('domain') . "/{$fontType}-$fontFamilyLower.css");
+        $domain = agency('domain');
+        $cacheKey = $domain . '-' . $fontType . '-font';
+
+        // Getting filepath from cache if present 
+        if(Cache::has($cacheKey)){
+            $filePath = Cache::get($cacheKey);
+            return $this->getFormattedFilePath($filePath);
+        }
+
+        if ((File::exists(public_path('fonts/' . $domain))) && (File::exists(public_path('fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css")))) {
+            $filePath = 'fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css";
+            $formattedFilePath = $this->getFormattedFilePath($filePath);
+            Cache::put($cacheKey, $formattedFilePath);
+            return $formattedFilePath;
         } else {
             $fontFamilyVariants = "";
             if (count($fontFamilyComponents) > 2) {
@@ -156,17 +168,24 @@ class ShowMaster extends Component
         }
     }
 
+    private function getFormattedFilePath($link)
+    {
+        return \App::environment('local') ? asset($link) : secure_asset($link);
+    }
+
     /*
     * Get default values of scroll to top settings based on device type
     */
-    private function getDefaultRightOffset(){
+    private function getDefaultRightOffset()
+    {
         if(Agent::isMobile()){
             return '20px';
         }else{
             return '40px';
         }
     }
-    private function getDefaultBottomOffset(){
+    private function getDefaultBottomOffset()
+    {
         if(Agent::isMobile()){
             return '80px';
         }else{
