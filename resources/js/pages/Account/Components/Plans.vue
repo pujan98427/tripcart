@@ -58,48 +58,11 @@ const CheckoutTo = (url) => {
     <div class="">
         <h2 class="text-3xl">Plans</h2>
         <div
-            class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
+            class="border-t border-base-30 mt-6  mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-        <div
-            class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
-            v-if="useAuth.user?.is_subscribed === false"
-        >
-            <div class="space-y-1">
-                <p class="text-sm pl-9 relative text-base-100">
-                    <span
-                        class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
-                    >
-                        <svg
-                            width="22"
-                            height="19"
-                            viewBox="0 0 22 19"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
-                                fill="#F2983E"
-                            />
-                        </svg>
-                    </span>
-                    <span v-if="useAuth.user?.trial_remaining_days > 0">
-                        Your free trial will expire in
-                        {{ useAuth.user?.trial_remaining_days }} days.
-                    </span>
-                    <span v-else>Your free trial has expired</span>
-                    To continue using Tripcart, please
-                    <router-link
-                        :to="{ name: 'plans' }"
-                        class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
-                    >
-                        subscribe to a plan
-                    </router-link>
-                    before the trial ends.
-                </p>
-            </div>
-        </div>
+       
 
-        <div class="grid gap-5 grid-cols-2" v-if="activePlan?.title">
+        <div class="grid gap-5 grid-cols-2 mt-8" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
@@ -149,6 +112,45 @@ const CheckoutTo = (url) => {
                         >View Transaction History</router-link
                     >
                 </div>
+            </div>
+        </div>
+
+        <div
+            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-2xl mb-6"
+            v-if="useAuth.user?.is_subscribed === false"
+        >
+            <div class="space-y-1">
+                <p class="text-sm pl-9 relative text-base-100">
+                    <span
+                        class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
+                    >
+                        <svg
+                            width="22"
+                            height="19"
+                            viewBox="0 0 22 19"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
+                                fill="#F2983E"
+                            />
+                        </svg>
+                    </span>
+                    <span v-if="useAuth.user?.trial_remaining_days > 0">
+                        Your free trial will expire in
+                        {{ useAuth.user?.trial_remaining_days }} days.
+                    </span>
+                    <span v-else>Your free trial has expired</span>
+                    To continue using Tripcart, please
+                    <router-link
+                        :to="{ name: 'plans' }"
+                        class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                    >
+                        subscribe to a plan
+                    </router-link>
+                    before the trial ends.
+                </p>
             </div>
         </div>
         <h2 class="text-3xl text-center mt-12">Plans to Grow Your Travel Business</h2>
@@ -223,7 +225,7 @@ const CheckoutTo = (url) => {
                         >
                             {{ plan?.description }}
                         </p>
-                        <p
+                        <p v-if="! isYearlyPlan"
                             class=" mt-4  text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px]  before:h-0.5 before:bg-alert-red"
                             :class="
                                 plans.length - 2 === index ? '' : 'text-base-70'
