@@ -260,7 +260,7 @@
                                                             height="125"
                                                             class="max-h-125"
                                                             src="{{ asset("images/payment/payByCard.png") }}"
-                                                            alt=""
+                                                            alt="stripe image"
                                                         />
                                                     @endif
 
@@ -271,7 +271,7 @@
                                                             height="125"
                                                             class="max-h-125"
                                                             src="{{ asset("images/payment/visa&master&union.png") }}"
-                                                            alt=""
+                                                            alt="nabil bank image"
                                                         />
                                                     @endif
 
@@ -282,7 +282,7 @@
                                                             height="28"
                                                             class="max-h-[28px] object-contain"
                                                             src="{{ asset("images/payment/visa&master.png") }}"
-                                                            alt=""
+                                                            alt="cybersource image"
                                                         />
                                                     @endif
 
@@ -293,7 +293,7 @@
                                                             height="32"
                                                             class="max-h-32"
                                                             src="{{ asset($paymentGateway["icon"]) }}"
-                                                            alt=""
+                                                            alt="payment image"
                                                         />
                                                     @endif
                                                 </span>

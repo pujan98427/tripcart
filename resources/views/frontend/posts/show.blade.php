@@ -165,7 +165,7 @@
                 <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
                         <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"
-                            loading="lazy" src="{{ $post->author->avatar }}" alt="">
+                            loading="lazy" src="{{ $post->author->avatar }}" alt="author avatar">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
                     @endif

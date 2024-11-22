@@ -38,7 +38,7 @@
                             <img
                                 class="ml-auto"
                                 src="{{ asset('images/fav-icon.svg') }}"
-                                alt=""
+                                alt="favicon"
                             />
                         </figure>
                         <h2 class="text-tc_lg text-base-100 mt-8">Tripcart</h2>

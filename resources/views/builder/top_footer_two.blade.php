@@ -14,7 +14,7 @@
                 srcset="" 
             />
         @else
-            <img loading="lazy" src="{{ asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="" srcset="" />
+            <img loading="lazy" src="{{ asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="default footer image" srcset="" />
         @endif
     @endif
 </div>
