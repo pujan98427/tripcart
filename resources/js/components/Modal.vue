@@ -30,6 +30,11 @@ const props = defineProps({
         default:"",
         required: false,
     },
+    sticky: {
+        type: String,
+        default:"",
+        required: false,
+    },
     smallPadding: {
         type: Boolean,
         default:false,
@@ -65,13 +70,17 @@ const closeDialogOverly = () => {
                 <div class="bg-white relative rounded-2xl  "
                     :class="[props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight, props.smallPadding ? 'px-8 py-4':'p-8']"
                     >
-                    <h3 class="text-xl" v-if="props.title">
-                        {{ props.title }}
-                    </h3>
-                    <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" @click.prevent="closeDialog"
-                        >
-                        <CrossSvg />
-                    </button>
+                    <div class="flex items-center justify-between " :class="props.sticky ? 'sticky top-0 py-10 -mt-[10px] z-30  bg-white':''">
+                        <h3 class="text-xl" v-if="props.title">
+                            {{ props.title }}
+                        </h3>
+                        <button class="text-alert-red hover:opacity-70 " @click.prevent="closeDialog"
+                            >
+                            <CrossSvg />
+                        </button>
+
+                    </div>
+                    
                     <slot></slot>
                 </div>
             </div>

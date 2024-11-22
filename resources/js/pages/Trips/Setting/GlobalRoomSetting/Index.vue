@@ -8,8 +8,10 @@ import { createToaster } from "@/toast";
 import { onMounted, ref } from "vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import {
-    getGlobalRoomSettings, removeGlobalRoomSetting, saveGlobalRoomSettings,
-    updateGlobalRoomSettingStatus
+    getGlobalRoomSettings,
+    removeGlobalRoomSetting,
+    saveGlobalRoomSettings,
+    updateGlobalRoomSettingStatus,
 } from "@/services/trip";
 import Subdued from "@/components/Subdued.vue";
 import Input from "@/components/Input.vue";
@@ -44,9 +46,9 @@ const updateStatus = async (slug) => {
 const storeGlobalRoomSettings = async () => {
     try {
         // copying the object and converting the long_description to string
-        const clonedSettings = globalRoomSettings.value.map(setting => ({
+        const clonedSettings = globalRoomSettings.value.map((setting) => ({
             ...setting,
-            long_description: JSON.stringify(setting.long_description)
+            long_description: JSON.stringify(setting.long_description),
         }));
 
         await saveGlobalRoomSettings(clonedSettings);
@@ -80,13 +82,12 @@ const toggleModal = (globalRoomSetting = "") => {
     if (!AccommodationModal.value) {
         currentRoom.value = globalRoomSetting;
         longDescription.value = globalRoomSetting.long_description;
-    }else{
+    } else {
         currentRoom.value.long_description = longDescription.value;
         currentRoom.value = {};
     }
     AccommodationModal.value = !AccommodationModal.value;
 };
-
 
 const deleteGlobalRoomSetting = async (index, slug = null): void => {
     if (slug) {
@@ -109,7 +110,7 @@ const toggleDeleteModal = (index, slug: string): void => {
         show_delete_modal.value = !show_delete_modal.value;
         deleteSlug.value = slug;
         roomSettingIndex.value = index;
-    }else {
+    } else {
         globalRoomSettings.value.splice(index, 1);
     }
 };
@@ -133,7 +134,10 @@ const cancelDelete = (): void => {
                 <div class="">
                     <h2 class="text-3xl text-base-90">Accommodation</h2>
                     <Subdued>
-                        Effortlessly manage room types & bookings
+                        Provide flexible lodging options to suit every guest's
+                        preference. From budget to luxury, let customers upgrade
+                        their experience at checkout and increase your revenue
+                        with upsells.
                     </Subdued>
                 </div>
                 <div
@@ -244,30 +248,55 @@ const cancelDelete = (): void => {
                                                 <Button
                                                     class="whitespace-nowrap"
                                                     :outline="true"
-                                                    @button-clicked="toggleModal(globalRoomSetting)"
+                                                    @button-clicked="
+                                                        toggleModal(
+                                                            globalRoomSetting,
+                                                        )
+                                                    "
                                                     >Add Details</Button
                                                 >
                                                 <switch-toggle
-                                                    v-model="globalRoomSetting.status"
+                                                    v-model="
+                                                        globalRoomSetting.status
+                                                    "
                                                     @update:model-value="
-                                                    updateStatus(
-                                                        globalRoomSetting.slug,
-                                                    )
-                                                "
+                                                        updateStatus(
+                                                            globalRoomSetting.slug,
+                                                        )
+                                                    "
                                                 />
                                                 <span
-                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 "
-                                                    :class="globalRoomSetting.is_deletable ? 'cursor-pointer' :'cursor-default'"
-                                                    @click="globalRoomSetting.is_deletable && toggleDeleteModal(index, globalRoomSetting.slug)"
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90"
+                                                    :class="
+                                                        globalRoomSetting.is_deletable
+                                                            ? 'cursor-pointer'
+                                                            : 'cursor-default'
+                                                    "
+                                                    @click="
+                                                        globalRoomSetting.is_deletable &&
+                                                            toggleDeleteModal(
+                                                                index,
+                                                                globalRoomSetting.slug,
+                                                            )
+                                                    "
                                                 >
-                                                    <DeleteSvg  :class="{ 'opacity-50': !globalRoomSetting.is_deletable }"/>
+                                                    <DeleteSvg
+                                                        :class="{
+                                                            'opacity-50':
+                                                                !globalRoomSetting.is_deletable,
+                                                        }"
+                                                    />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] right-[-28px] w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                     >
                                                         <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-[10%]  border-transparent border-b-base-90"
                                                         ></span>
-                                                        {{ globalRoomSetting.is_deletable ? "Delete" : "Accommodation is linked to an existing trip or booking." }}
+                                                        {{
+                                                            globalRoomSetting.is_deletable
+                                                                ? "Delete"
+                                                                : "Accommodation is linked to an existing trip or booking."
+                                                        }}
                                                     </span>
                                                 </span>
                                             </span>
@@ -292,27 +321,42 @@ const cancelDelete = (): void => {
                             </transition>
                         </table>
                     </div>
-                    <ButtonOutline class="py-[11px] px-6 mt-6"
-                        @button-clicked="globalRoomSettings.push({ room_type: '', no_of_guests: '', description: '', status: true, is_deletable: true })"
+                    <ButtonOutline
+                        class="py-[11px] px-6 mt-6"
+                        @button-clicked="
+                            globalRoomSettings.push({
+                                room_type: '',
+                                no_of_guests: '',
+                                description: '',
+                                status: true,
+                                is_deletable: true,
+                            })
+                        "
                     >
                         <AddSvg />
                         Add More Options
                     </ButtonOutline>
                     <div class="border-t border-base-30 mt-6 mb-8"></div>
                     <div class="flex gap-4">
-                        <Button type="submit" class="py-2.5 px-6" @button-clicked="storeGlobalRoomSettings">
+                        <Button
+                            type="submit"
+                            class="py-2.5 px-6"
+                            @button-clicked="storeGlobalRoomSettings"
+                        >
                             Save
                         </Button>
-<!--                        <Button :outline="true" class="py-2.5 px-6">-->
-<!--                            Cancel-->
-<!--                        </Button>-->
+                        <!--                        <Button :outline="true" class="py-2.5 px-6">-->
+                        <!--                            Cancel-->
+                        <!--                        </Button>-->
                     </div>
                     <Modal
                         v-if="AccommodationModal"
+                        :sticky="true"
                         :title="currentRoom.room_type"
                         @close-modal="AccommodationModal = !AccommodationModal"
                     >
-                        <div class="mt-6 accommodation-editor">
+                    <div class="border-t border-base-30 mt-1.5 mb-4"></div>
+                        <div class=" accommodation-editor">
                             <Editor
                                 :gallery-image-tool="true"
                                 :autofocus="true"
@@ -320,7 +364,11 @@ const cancelDelete = (): void => {
                                 :note="currentRoom.long_description"
                                 @save-note="saveDescription"
                             />
-                            <Button type="submit" class="py-2.5 px-6 mt-10" @button-clicked="toggleModal()">
+                            <Button
+                                type="submit"
+                                class="py-2.5 px-6 mt-10"
+                                @button-clicked="toggleModal()"
+                            >
                                 Save & Continue
                             </Button>
                         </div>
@@ -333,5 +381,18 @@ const cancelDelete = (): void => {
 <style>
 .accommodation-editor .codex-editor__redactor {
     padding-bottom: 200px !important;
+}
+
+.accommodation-editor .ce-popover {
+    --popover-left: 34px;
+}
+.accommodation-editor .ce-toolbar__actions.ce-toolbar__actions--opened {
+    right: 97%;
+}
+.accommodation-editor .ce-block__content {
+    padding-left: 30px;
+}
+.ct.ct--bottom {
+    display: none;
 }
 </style>
