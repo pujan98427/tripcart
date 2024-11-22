@@ -4,7 +4,7 @@
     @foreach ($tripInfos as $tripInfo)
         @if ($tripInfo['value'])
             @if(($tripInfo['name'] == 'Duration' && $tripType == 'single day'))
-                <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
+                <div class="flex gap-3  tripInfo-item ">
                     <div class="text-[rgb(var(--base-color-60))]">
                         @if ($tripInfo["slug"] == "difficulty")
                             @switch($tripInfo["icon"])
@@ -34,7 +34,7 @@
                             @endif
                         @endif
                     </div>
-                    <div class="">
+                    <div class="inline-flex flex-col">
                         <strong
                             class="text-[rgb(var(--base-color-100))] text-tc_xs title"
                         >
@@ -79,7 +79,7 @@
                             @endif
                         @endif
                     </div>
-                    <div class="">
+                    <div class="inline-flex flex-col">
                         <strong
                             class="text-[rgb(var(--base-color-100))] text-tc_xs title"
                         >
