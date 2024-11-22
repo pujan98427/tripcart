@@ -166,7 +166,7 @@
                     </span>
                     <span>
                         <a href="#tripcart-tripadvisor-review"
-                            class="text-tc_sm text-[#00AA6C] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
+                            class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $tripadvisor_reviews["review_count"] }}
                             review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
                         </a>
@@ -207,7 +207,7 @@
                     </span>
                     <span>
                         <a href="#tripcart-google-review"
-                            class="text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
+                            class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $google_reviews["review_count"] }}
                             review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
                         </a>
@@ -247,7 +247,7 @@
                     </span>
                     </span>
                     <a href="#tripcart-trustpilot-review"
-                        class="text-[#29B062] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
+                        class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                         {{ $trustpilot_reviews["review_count"] }}
                         review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
                     </a>
