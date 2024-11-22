@@ -610,10 +610,16 @@
                 </template>
                     <div class="px-8 mt-5">
                         <a
-                            :href="booking ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` : 'javascript:void(0)'"
+                            :href="
+                                booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
+                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` 
+                                : 'javascript:void(0)'
+                            "
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !selectedDate}"
-                            :disabled="!selectedDate"
+                            :class="{
+                                'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length && bookingTime === 'Time')
+                            }"
+                            :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
                         >
                             Book Now
                         </a>
