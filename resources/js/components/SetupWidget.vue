@@ -183,7 +183,7 @@ const checkPayment = async () => {
                     <div
                         v-if="stepIdx !== steps.length - 1"
                         :class="{
-                            'absolute left-3 h-[calc(100%_-_36px)] top-[33px] -ml-px mt-0.5 w-0.5': true,
+                            'absolute left-3 h-[calc(100%_-_36px)] z-[1] top-[33px] -ml-px mt-0.5 w-0.5': true,
                             'bg-primary-100': step.status === 'complete',
                             'bg-base-30': step.status !== 'complete'
                         }"
