@@ -27,11 +27,11 @@ class PaymentPlanSeeder extends Seeder
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'basic_monthly',
                     'monthly_charge' => '69',
-                    'monthly_price_key' => 'price_1QNq2JKxjqwIuBDwQudDGIgT',
+                    'monthly_price_key' => 'price_1QNvTXKxjqwIuBDwuQUJDhLX',
                     'annual_stripe_string' => 'basic_annual',
                     'annual_charge' => '49',
-                    'annual_price_key' => 'price_1QNq2eKxjqwIuBDw9fVaMLrJ',
-                    'trial_price_key' => 'price_1QNq1PKxjqwIuBDwaA2d8oTS',
+                    'annual_price_key' => 'price_1QNvTrKxjqwIuBDwbInrfswH',
+                    'trial_price_key' => 'price_1QNvTHKxjqwIuBDwYum3ezea',
                     'plan_order' => 1,
                     'features' =>
                     [

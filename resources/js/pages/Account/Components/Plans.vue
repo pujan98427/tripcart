@@ -98,7 +98,7 @@ const CheckoutTo = (url) => {
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
                     <h3 class="mt-1 text-3xl">
-                        {{ activePlan.next_bill_amount }}
+                        {{ activePlan.plan.amount }}
                     </h3>
                     <p class="mt-1 text-base-60 text-sm">
                         on {{ activePlan.next_bill_date }}

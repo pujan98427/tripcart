@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
+use Stripe\Subscription;
 use Stripe\SubscriptionSchedule;
 
 class StripeCheckoutController extends Controller
@@ -78,6 +79,114 @@ class StripeCheckoutController extends Controller
         $planID = "";
         $planName = "";
         $priceKey = "";
+
+        if (str_ends_with($planString, 'monthly')) {
+            $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
+            $planID = $plan->id;
+            $planName = $plan->title;
+            $priceKey = $plan->monthly_price_key;
+        } else if (str_ends_with($planString, 'annual')) {
+            $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
+            $planID = $plan->id;
+            $planName = $plan->title;
+            $priceKey = $plan->annual_price_key;
+        } else {
+            abort(404);
+        }
+
+        // $k1 = "price_1QNvTHKxjqwIuBDwYum3ezea";
+        // $k2 = "price_1QNvTXKxjqwIuBDwuQUJDhLX";
+        // $k3 = "price_1QNvThKxjqwIuBDw1YA94cqc";
+        // $k4 = "price_1QNvTrKxjqwIuBDwbInrfswH";
+
+        /**
+         * Get billing information with prorated amount
+         */
+        $bills = nextBill($currentDate, $planString, $priceKey);
+        // dd($bills);
+        /**
+         * Create a Stripe customer if not already created
+         */
+        $customer = $this->createStripeCustomer($user, $planString, $planID);
+
+        /**
+         * Generate new Invoice Item for prorated amount
+         * And clear old invoice from stripe
+         */
+        $discount = [];
+        if (agencySubscriptionTime() <= 3) {
+            if (str_ends_with($planString, 'annual')) {
+                $planAmount = $bills['plan']->amount;
+                $discountAmount = (($planAmount / 12) * 3);
+                $discountPercentage = ($discountAmount / $planAmount) * 100;
+
+                $coupon = \Stripe\Coupon::create([
+                    'name' => '$1 for first 3 months',
+                    'duration' => 'once',
+                    'percent_off' => round($discountPercentage, 2),
+                    'currency' => 'usd',
+                ]);
+
+                $discount = ['discounts' => [['coupon' => $coupon->id]]];
+            } else if (str_ends_with($planString, 'monthly')) {
+                $priceKey = $plan->trial_price_key;
+            }
+        }
+
+        /**
+         * Create the Stripe Checkout Session
+         * And redirect to stripe for payment
+         */
+        $billing_cycle_anchor = $bills['ends_at']->timestamp;
+
+        $session = Session::create([
+            ...$discount,
+            'payment_method_types' => ['card'],
+            'customer' => $customer->id,
+            'line_items' => [
+                [
+                    'price' => $priceKey,
+                    'quantity' => 1,
+                ]
+            ],
+            'mode' => 'subscription',
+            'subscription_data' => [
+                'billing_cycle_anchor' => $billing_cycle_anchor,
+                'proration_behavior' => 'create_prorations',
+            ],
+            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName]))]),
+        ]);
+        return redirect($session->url);
+    }
+
+
+    public function createWorking(string $planString)
+    {
+        /**
+         * Authenticated User
+         */
+        $user = Auth::user();
+        $agency = $user->agency;
+        $currentDate = Carbon::now();
+
+        /**
+         * Check active subscription
+         * Redirect user to 'Already Subscribed' page if subscription is available
+         */
+        $subscribed = $user->subscriptions()->where('agency_id', userAgency('id'))->active()->latest()->first();
+        if ($subscribed) {
+            $subscribedPlan = $this->getPaymentPlan($subscribed->name);
+            return view('stripe.subscribed', compact('subscribedPlan'));
+        }
+
+        /**
+         * Initiating subscription
+         * Setting required parameters for subscription
+         */
+        $planID = "";
+        $planName = "";
+        $priceKey = "";
         // if (agencySubscriptionTime() <= 4) {
         //     $plan = PaymentPlan::whereMonthlyStripeString($planString)->orWhere('annual_stripe_string', $planString)->first();
         //     $planID = $plan->id;
@@ -116,7 +225,7 @@ class StripeCheckoutController extends Controller
         $discount = [];
 
         $customer = $this->createStripeCustomer($user, $planString, $planID, $coupon);
-        // dd($bills);
+
         if (agencySubscriptionTime() <= 3 and str_ends_with($planString, 'annual')) {
             $discountAmount = (($bills['plan']->amount / 12) * 3) + 3;
             $discountPercentage = ($discountAmount / $bills['plan']->amount) * 100;
@@ -142,6 +251,7 @@ class StripeCheckoutController extends Controller
             'description' => 'Prorated amount for remaining days of the month',
             'metadata' => ['stripe_string' => $planString, 'plan_id' => $planID]
         ]);
+
         $this->clearOldInvoiceItems($customer->id);
 
         /**
@@ -183,14 +293,20 @@ class StripeCheckoutController extends Controller
         $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
         $customerID = $checkoutSession->customer;
         $customer = $this->stripe->customers->retrieve($customerID);
+
         $session = [
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency)
         ];
-        $expires_at = Carbon::now()->endOfMonth();
-        if (str_ends_with(issetVal($customer->metadata->stripe_string), 'annual')) {
-            $expires_at = Carbon::now()->endOfYear();
-        }
+
+        $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);
+        $expires_at = Carbon::createFromTimestamp($subscription->billing_cycle_anchor);
+        // $expires_at = $date->subDay();
+
+        // $expires_at = Carbon::now()->endOfMonth();
+        // if (str_ends_with(issetVal($customer->metadata->stripe_string), 'annual')) {
+        //     $expires_at = Carbon::now()->endOfYear();
+        // }
         $subscriptionData = [
             'user_id' => auth()->user()->id,
             'plan_id' => issetVal($customer->metadata->plan_id),

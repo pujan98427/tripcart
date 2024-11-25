@@ -16,18 +16,21 @@ class AgencySubscriptionResource extends JsonResource
     public function toArray(Request $request): array
     {
         $expirationDate = $this->getExpirationDate();
-        $currentDate = $this->getCurrentDate($expirationDate);
-        // dd($currentDate);
-        $daysRemaining = $this->getDaysRemaining($expirationDate);
-        $priceKey = $this->determinePriceKey();
-        $bill = $this->calculateNextBill($currentDate, $priceKey);
 
-        if ($bill['next_bill_prorated_amount'] === 0) {
-            $bill = $this->calculateNextBill($bill['ends_at']->addDay(), $priceKey, true);
-        }
+        $currentDate = $this->getCurrentDate($expirationDate);
+
+        $daysRemaining = $this->getDaysRemaining($expirationDate);
+
+        $priceKey = $this->determinePriceKey();
+        // dd($priceKey);
+        $bill = nextBill($currentDate->addDay(), $this->stripe_string, $priceKey, true);
+        // dd($bill);
+        // if ($bill['next_bill_prorated_amount'] === 0) {
+        //     $bill = $this->calculateNextBill($bill['ends_at']->addDay(), $priceKey, true);
+        // }
 
         $features = $this->extractFeatures();
-        // dd($bill);
+
         return array_merge([
             'title' => $this->plan->title ?? '',
             'description' => $this->plan->description ?? '',
