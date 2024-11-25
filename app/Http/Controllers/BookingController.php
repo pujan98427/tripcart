@@ -140,9 +140,7 @@ class BookingController extends Controller
                 $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
                 $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
                 $booking->is_payment_settled = true;
-                if($booking->is_payment_settled){
-                    BookingService::bookingCount($booking);
-                }
+                BookingService::bookingCount($booking);
             } elseif ($booking->completedPayment) {
                 $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             }
