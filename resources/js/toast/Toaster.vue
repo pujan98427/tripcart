@@ -197,7 +197,7 @@ export default {
                 this.parentBottom = document.createElement("div");
                 this.parentBottom.className =
                     "min-w-[410px] fixed bottom-28 right-8  cpr-toast--bottom space-y-6";
-                this.parentBottom.style.zIndex = "999999";
+                this.parentBottom.style.zIndex = "99999999";
             }
         },
         setDefaultCss() {
