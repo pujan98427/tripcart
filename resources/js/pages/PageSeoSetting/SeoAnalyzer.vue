@@ -1241,7 +1241,7 @@ function getBadgeStatus(errorCount, warningCount) {
                     <Accordion class="relative" :is-active="expandFaq">
                         <template #AccodionTitle>
                             <strong class="font-medium text-sm">
-                                Advance SEO
+                                Advanced SEO
                                 <span
                                     v-if="
                                         getBadgeStatus(
