@@ -666,14 +666,14 @@ if (!function_exists('nextBill')) {
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $ends_at = null;
         if (str_ends_with($stripe_string, 'monthly')) {
             $ends_at = $currentDate->copy()->endOfMonth();
         } else if (str_ends_with($stripe_string, 'annual')) {
             /**
-             * Get the first of the month next year (next billing date)
+             * Get the last day of the previous month next year (subscription end date)
              */
-            $startOfNextYearMonth = $currentDate->copy()->addYear()->startOfMonth();
-            $ends_at = $startOfNextYearMonth;
+            $ends_at = $currentDate->copy()->addYear()->subMonth()->endOfMonth();
         }
 
         /**
