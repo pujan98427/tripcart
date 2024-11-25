@@ -182,7 +182,8 @@ class NabilBank extends Payment
 
     private function parseXmlResponse(string $responseBody): object
     {
-        return json_decode(json_encode((array) simplexml_load_string($responseBody)), false)->Response;
+        $parsedResponse = json_decode(json_encode((array) simplexml_load_string($responseBody)), false);
+        return $parsedResponse->Response ?? $parsedResponse;
     }
 
     private function getPaymentUrls($orderId): array
