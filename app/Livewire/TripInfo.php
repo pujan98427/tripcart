@@ -8,8 +8,10 @@ class TripInfo extends Component
 {
     public $tripInfos;
     public $tripType;
+    public $hours='';
+    public $minutes='';
 
-    public function mount($tripInfos, $tripType): void
+    public function mount($tripInfos, $tripType, $hours='', $minutes=''): void
     {
         if ($tripInfos->count() > 0) {
             $iconList = file_get_contents(public_path('icons/icons.json'));
@@ -37,6 +39,8 @@ class TripInfo extends Component
             $this->tripInfos = array_filter($this->tripInfos);
         }
         $this->tripType = $tripType;
+        $this->hours = $hours;
+        $this->minutes = $minutes;
     }
     public function render()
     {

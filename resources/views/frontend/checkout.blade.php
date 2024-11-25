@@ -1,8 +1,10 @@
-@extends("layouts.checkout-master")
+@extends("layouts.checkout-master",  ["class" => "trip-checkout-page"])
 @section("title")
     Checkout
 @endsection
-
+@push("styles")
+    @vite('resources/js/editor.js')
+@endpush
 @section("content")
     @php
         $path = public_path("js/nationalities.json");
@@ -48,8 +50,7 @@
                             @endforeach
                         </div>
                     </div>
-
-                    @if (count($tripRooms) > 0)
+                    @if (count($tripRooms) > 0 && $trip->type != "single day")
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
@@ -61,12 +62,8 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Rooms
+                                Accommodation
                             </h3>
-
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-4"
-                            ></div>
 
                             <livewire:accommodation
                                 :trip-rooms="$tripRooms"
@@ -88,7 +85,7 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Extra Services
+                                Add-ons
                             </h3>
 
                             <div
@@ -304,7 +301,7 @@
                                     </div>
                                 @endif
 
-                                @if ($defaultConsent)
+                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
                                     <div class="mt-6">
                                         <div class="inline-flex items-center">
                                             <span
@@ -425,8 +422,9 @@
 
                 // Validate room capacity and number of travelers
                 const roomCapacityInputs = document.querySelectorAll(
-                    'input[data-room-capacity]',
+                    'select[data-room-capacity]',
                 );
+
                 if (roomCapacityInputs.length) {
                     const totalTravellers = parseInt(
                         document.getElementById('total-traveller').innerHTML,
@@ -435,17 +433,17 @@
                     let totalGuests = 0;
 
                     roomCapacityInputs.forEach((input) => {
-                        const roomCapacity = parseInt(
-                            input.getAttribute('data-room-capacity'),
-                            10,
-                        );
-                        const quantity = parseInt(input.value, 10);
-
-                        if (!isNaN(quantity) && !isNaN(roomCapacity)) {
-                            totalGuests += roomCapacity * quantity;
-                        }
+                        // const roomCapacity = parseInt(
+                        //     input.getAttribute('data-room-capacity'),
+                        //     10,
+                        // );
+                        // const quantity = parseInt(input.value, 10);
+                        // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
+                        //     totalGuests += roomCapacity * quantity;
+                        // }
+                        const selectedGuests = parseInt(input.value, 10);
+                        totalGuests += selectedGuests;
                     });
-
                     let element = document.getElementById('accommodation_0');
                     if (totalGuests !== totalTravellers) {
                         hasErrors = true;

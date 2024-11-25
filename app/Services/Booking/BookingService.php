@@ -5,6 +5,7 @@ namespace App\Services\Booking;
 
 use App\Models\Agency;
 use App\Models\Booking;
+use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\TripPrice;
@@ -48,7 +49,7 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -67,10 +68,16 @@ class BookingService extends SetterService
             'ends_at'            => $endDate,
             'is_payment_settled' => 0
         ]);
+        static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
         static::travellers($booking);
 
         return $booking;
+    }
+
+    public static function bookingDate($booking, $dateId):void{
+        $time = request()->has('time') && request('time')?request('time'):null;
+        BookingDate::create(['booking_id'=>$booking->id,'trip_date_id'=>$dateId,'date'=>request('on'),'time'=>$time]);
     }
 
     public static function bookingCount($trip, $date, $request): void
@@ -148,10 +155,8 @@ class BookingService extends SetterService
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
-        $agency = Agency::where('user_id', $booking->user_id)->first();
-
+        $agency = Agency::where('id', $booking->agency_id)->first();
         $currencySymbol = $agency->currency ?? '$';
-
         $path = public_path('js/currencies.json');
         $currencies = \File::get($path);
         $currencyJson = json_decode($currencies, true);

@@ -76,8 +76,10 @@ class ActivityController extends Controller
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()) {
-            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
+        $seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()?: new \stdClass();
+        $socialSettings  = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
             $mapper = new SeoMapper();
             $seoMataHeaders = $mapper->toArray($seoMataHeader);
         }

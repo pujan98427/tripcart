@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
@@ -17,6 +18,7 @@ use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -64,6 +66,21 @@ class TripFrontController extends Controller
 
         $seo      = $agency->seo;
         $currency = $agency->currency;
+        $currency_code = 'usd';
+        $currency_code_cache_name = "currency_to_{$currency}_trips_".clientDomainKey();
+        if (!($currency_code = Cache::get($currency_code_cache_name))) {
+            //access the currencies.json file and get the currency code from symbol
+            $currencies = json_decode(file_get_contents(base_path('public/js/currencies.json')), true);
+            foreach ($currencies as $currencyData) {
+                if ($currencyData['symbol'] === $currency) {
+                    $currency_code = $currencyData['code'];
+                    break;
+                }
+            }
+            Cache::put($currency_code_cache_name, $currency_code);
+        }else{
+            $currency_code = $currency_code;
+        }
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
@@ -73,11 +90,14 @@ class TripFrontController extends Controller
 
             if ($trip) {
                 $seoMataHeaders = [];
-                $seoMataHeader  = $trip->seoSetting;
-                if ($seoMataHeader) {
+                $seoMataHeader  = $trip->seoSetting?: new \stdClass();
+                if ($trip->seoSocialSetting && count($trip->seoSocialSetting) > 0) {
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                }else{
+                    $mapper                        = new DefaultSeoMapper();
+                    $seoMataHeaders                = $mapper->toArray($trip);
                 }
 
                 $faq_schemas = [];
@@ -153,6 +173,17 @@ class TripFrontController extends Controller
                         ->limit(3)
                         ->orderBy('created_at', 'desc')
                         ->get();
+                    $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
+                    foreach($relatedTripSlugs as $relatesSlug){
+                        $relates_to_trips_cache_name = "relates_to_{$relatesSlug}_trips_".clientDomainKey();
+                        $relates_to_trips = [];
+                        if (Cache::has($relates_to_trips_cache_name)){
+                            $relates_to_trips = Cache::get($relates_to_trips_cache_name);
+                        }
+                        array_push($relates_to_trips, $slug);
+                        $relates_to_trips=array_unique($relates_to_trips);
+                        Cache::put($relates_to_trips_cache_name, $relates_to_trips);
+                    }
                     Cache::put($related_trips_cache_name, $related_trips);
                 }
 
@@ -204,7 +235,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user"]["name"] ? $reviewdata["user"]["name"] : $reviewdata["user"]["username"]
                                         ],
-                                        'datePublished'=> $reviewdata["published_date"],
+                                        'datePublished'=> Carbon::parse($reviewdata["published_date"])->format("Y-m-d"),
                                         "reviewBody"   => $reviewdata["text"],
                                         "name"         => $reviewdata["title"],
                                         'reviewRating' => [
@@ -233,11 +264,13 @@ class TripFrontController extends Controller
                                 Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $tripadvisor_reviews['review_count'];
-                        $best_rating = $tripadvisor_reviews['best_rating'];
-                        $worst_rating = $tripadvisor_reviews['worst_rating'];
-                        $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
+                        if ($tripadvisor_reviews) {
+                            $review_count += $tripadvisor_reviews['review_count'];
+                            $best_rating = $tripadvisor_reviews['best_rating'];
+                            $worst_rating = $tripadvisor_reviews['worst_rating'];
+                            $rating_value += ($tripadvisor_reviews['average_rating'] * $tripadvisor_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $tripadvisor_reviews['rating_schemas']);
+                        }
                     }
                     if ($review && $review->show_google_review) {
                         //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -269,7 +302,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_timestamp"],
+                                        'datePublished'=> Carbon::createFromTimestamp($reviewdata["review_timestamp"] / 1000000)->format("Y-m-d"),
                                         "reviewBody"   => "",
                                         "name"         => $reviewdata["review_text"],
                                         'reviewRating' => [
@@ -290,11 +323,13 @@ class TripFrontController extends Controller
                                 Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $google_reviews['review_count'];
-                        $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
-                        $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
-                        $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
+                        if ($google_reviews) {
+                            $review_count += $google_reviews['review_count'];
+                            $best_rating = $google_reviews['best_rating']>$best_rating? $google_reviews['best_rating']: $best_rating;
+                            $worst_rating = $google_reviews['worst_rating'] < $worst_rating? $google_reviews['worst_rating']: $worst_rating;
+                            $rating_value += ($google_reviews['average_rating'] * $google_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $google_reviews['rating_schemas']);
+                        }
                     }
                     if ($review && $review->show_trustpilot_review) {
                         //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
@@ -328,7 +363,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["consumer_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_time"],
+                                        'datePublished'=> Carbon::parse($reviewdata["review_time"])->format('Y-m-d'),
                                         "reviewBody"   => $reviewdata["review_text"],
                                         "name"         => $reviewdata["review_title"],
                                         'reviewRating' => [
@@ -351,11 +386,13 @@ class TripFrontController extends Controller
                                 Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
                             }
                         }
-                        $review_count += $trustpilot_reviews['review_count'];
-                        $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
-                        $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
-                        $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
-                        $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                        if ($trustpilot_reviews) {
+                            $review_count += $trustpilot_reviews['review_count'];
+                            $best_rating = $trustpilot_reviews['best_rating']>$best_rating? $trustpilot_reviews['best_rating']: $best_rating;
+                            $worst_rating = $trustpilot_reviews['worst_rating'] < $worst_rating? $trustpilot_reviews['worst_rating']: $worst_rating;
+                            $rating_value += ($trustpilot_reviews['average_rating'] * $trustpilot_reviews['review_count']);
+                            $rating_schemas = array_merge($rating_schemas, $trustpilot_reviews['rating_schemas']);
+                        }
                     }
                 }
                 return view('frontend.trip_detail', [
@@ -366,6 +403,8 @@ class TripFrontController extends Controller
                     'breadcrumbs'            => $breadcrumbs,
                     'breadcrumb_settings'    => $breadcrumb_settings,
                     'tripType'              => $trip['type'],
+                    'hours'              => $trip['hours'],
+                    'minutes'              => $trip['minutes'],
                     'tripTitle'              => $trip['title'],
                     'durationType'           => $trip['duration_type'],
                     'itinerary_title'        => $trip['itinerary_title'],
@@ -384,6 +423,7 @@ class TripFrontController extends Controller
                     'cutOfDetail'            => $trip['cutOfDetail'],
                     'groupDiscounts'         => $trip['groupDiscounts'],
                     'currency'               => $currency,
+                    'currency_code'          => strtoupper($currency_code),
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,

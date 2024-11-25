@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
 use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Http\Resources\SeoMapper;
@@ -148,7 +149,6 @@ class Search extends Component
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
-            // dd('sdf');
             $destination = TripDestination::query()
                 ->with(["seoSetting", "seoSocialSetting.galleries"])
                 ->where(
@@ -173,11 +173,14 @@ class Search extends Component
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
 
-            $seoMataHeader = $destination->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader = $destination->seoSetting?: new \stdClass();
+            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
                 $seoMataHeader->socialSettings = $destination->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }else{
+                $mapper                = new DefaultSeoMapper();
+                $this->seoMataHeaders  = $mapper->toArray($destination);
             }
         }
 
@@ -204,11 +207,14 @@ class Search extends Component
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
             }
-            $seoMataHeader = $activity->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader = $activity->seoSetting?: new \stdClass();
+            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
                 $seoMataHeader->socialSettings = $activity->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }else{
+                $mapper          = new DefaultSeoMapper();
+                $this->seoMataHeaders  = $mapper->toArray($activity);
             }
         }
 
@@ -286,7 +292,6 @@ class Search extends Component
 
     private function applySearch()
     {
-        //        dd($this->filterDates);
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('agency_id', agency('id'))

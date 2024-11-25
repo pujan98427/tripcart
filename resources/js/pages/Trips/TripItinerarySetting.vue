@@ -345,7 +345,7 @@ const editorTools = {
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
                                 >
-                                    {{ generalTrip.duration_type }}
+                                    {{ generalTrip.type=='single day' ? 'Time' : generalTrip.duration_type }}
                                 </label>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -394,7 +394,7 @@ const editorTools = {
 
                             <div
                                 v-if="showdescription"
-                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
+                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg"
                             >
                                 <Editor
                                     class=""
@@ -408,7 +408,7 @@ const editorTools = {
 
                             <div class="space-y-6 mt-6">
                                 <!-- field -->
-                                <div
+                                <div v-if="generalTrip.type!='single day'"
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
@@ -439,7 +439,7 @@ const editorTools = {
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div
+                                <div v-if="generalTrip.type!='single day'"
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div

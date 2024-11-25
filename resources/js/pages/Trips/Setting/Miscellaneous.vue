@@ -52,22 +52,22 @@ async function fetchInquiryForm() {
             if (inquiryData) {
                 inquiryForm.value = {
                     title: inquiryData.title,
-                    slug: inquiryData.slug 
+                    slug: inquiryData.slug
                 };
                 buttonLabel.value = inquiryData.button_label;
             } else {
-                inquiryForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
+                inquiryForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
 
             const soldOutData = response.data.data?.soldOutForm?.form;
             if (soldOutData) {
                 soldOutForm.value = {
                     title: soldOutData.title,
-                    slug: soldOutData.slug 
+                    slug: soldOutData.slug
                 };
                 soldOutButtonLabel.value = soldOutData.button_label;
             } else {
-                soldOutForm.value = customForms.value.find(form => form.slug === "inquiry-form") || {};
+                soldOutForm.value = customForms.value.find(form => (form.slug === "inquiry-form" || form.slug === "inquiry-form-2")) || {};
             }
             loadEditor.value = true;
         }
@@ -130,7 +130,7 @@ onBeforeMount(async () => {
                             <ArticleLoader :editor="true" v-if="loader" />
                             <div
                                 v-if="loadEditor"
-                                class="min-h-[230px]  rounded-lg border w-full border-base-30"
+                                class="mic-editor rounded-lg border w-full border-base-30"
                             >
                                 <Editor
                                     :tools="{
@@ -152,7 +152,7 @@ onBeforeMount(async () => {
 
                         <div class="border-t border-base-30"></div>
                         <subdued>
-                            Inquiry Form description
+                            Select the form you want to display for user inquiries on your website.
                         </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
@@ -199,7 +199,9 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
-                        <subdued>Sold Out Form description</subdued>
+                        <subdued>
+                            Select the form that will appear when a tour is marked as sold out. This form will inform users and provide them with options to take further action.
+                        </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -260,5 +262,8 @@ onBeforeMount(async () => {
 <style>
 .ce-toolbar__plus {
     display: none;
+}
+.mic-editor .codex-editor__redactor {
+    padding-bottom: 50px !important;
 }
 </style>

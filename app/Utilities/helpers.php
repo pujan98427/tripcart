@@ -562,6 +562,7 @@ if (!function_exists('agencyPaymentMethods')) {
     }
 }
 
+//for backend
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
@@ -697,6 +698,13 @@ if (!function_exists('nextBill')) {
             'plan' => $plan,
             'next_bill_amount' => $nextBillAmount,
         ];
+    }
+
+    if (!function_exists('roundOff')) {
+        function roundOff($field = 0): float
+        {
+            return (float)number_format((float)$field, 2, '.', '');
+        }
     }
 }
 

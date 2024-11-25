@@ -14,6 +14,8 @@ import EyeSvg from "@/svgs/EyeSvg.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Settings from "./Settings.vue";
 import BookingFee from "./BookingFee.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import {
     getPaymentGateways,
@@ -201,6 +203,8 @@ const toggleImageModalCart = (args = null): void => {
 function selectThisImage(image, socialType = null) {
     editorImage.showImage(image);
 }
+console.log(paymentGateways);
+
 </script>
 
 <template>
@@ -237,6 +241,7 @@ function selectThisImage(image, socialType = null) {
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
+                   
                     <div v-if="currentIntegration.key == 'payment-gateways'">
                         <div
                             v-for="(paymentGateway, index) in paymentGateways"
@@ -254,6 +259,17 @@ function selectThisImage(image, socialType = null) {
                                     <div class="">
                                         <h3 class="text-base-100 ">
                                             {{ paymentGateway.name }}
+                                            <span
+                                                v-if="paymentGateway.type == 'book_now_and_pay_later'"
+                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                    >Allow booking without advance payment. But, if another booking is made with advance payment for the same slot, the paid booking takes the slot, canceling the unpaid booking.
+                                                </ToolTip>
+                                            </span>
                                         </h3>
                                         <p class="mt-0.5 text-sm ">
                                             {{ paymentGateway.description }}

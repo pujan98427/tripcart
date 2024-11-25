@@ -36,7 +36,7 @@ watch(props, () => {
     styles.buttonType = props.style_settings && props.style_settings[1] ? props.style_settings[1].value : 'ghost';
     styles.titleFontSize = props.style_settings && props.style_settings[2].options['title'] ? props.style_settings[2].options['title'].value + 'px' : 40+ 'px';
     styles.descriptionFontSize = props.style_settings && props.style_settings[2].options['description'] ? props.style_settings[2].options['description'].value + 'px' : 18+ 'px';
-});
+}, {deep: true});
 
 </script>
 <template>

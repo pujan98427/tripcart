@@ -27,6 +27,14 @@ class TripCacheService
         self::clearCacheByKey($agency_trip_activities_cache_name);
         self::clearCacheByKey($agency_trip_destinations_cache_name);
         self::clearCacheByKey($agency_trip_price_cache_name);
+
+        $relates_to_trips_cache_name = "relates_to_{$trip->slug}_trips_".authUserDomainKey();
+        if (Cache::has($relates_to_trips_cache_name)){
+            $relates_to_trips = Cache::get($relates_to_trips_cache_name);
+            foreach($relates_to_trips as $relates_to_trip){
+                self::clearCacheByKey("related_trips_{$relates_to_trip}_".authUserDomainKey());
+            }
+        }
     }
 
     public static function clearCacheByTripHighlight($tripHighlight)

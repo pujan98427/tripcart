@@ -24,8 +24,8 @@ const styles = reactive<Styles>({
 })
 
 watch( props, () => {
-        styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
-    });
+    styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
+}, { deep: true });
 </script>
 <template>
     <component :is="'style'">

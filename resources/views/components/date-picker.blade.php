@@ -10,7 +10,7 @@
             x-ref="date"
             :value="datepickerValue"
         />
-        <input
+        {{-- <input
             type="text"
             x-on:click="showDatepicker = !showDatepicker"
             x-model="datepickerValue"
@@ -19,28 +19,12 @@
             :class="showDatepicker ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-[rgb(var(--base-color-30))]'"
             placeholder="Date"
             readonly
-        />
+        /> --}}
 
-        <div class="absolute top-1 left-0 px-3 py-2 z-50">
-            <svg
-                class="h-6 w-6 text-[rgb(var(--base-color-100))]"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-            >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-            </svg>
-        </div>
+     
 
         <div
-            class="bg-white mt-12 rounded-lg shadow-[0px_12px_16px_-4px_rgba(16,_24,_40,_0.08),_0px_4px_6px_-2px_rgba(16,_24,_40,_0.03)] p-4 w-full absolute top-[8px] left-0"
-            x-show.transition="showDatepicker"
-            @click.away="showDatepicker = false"
+            class="bg-white mt-4 rounded-lg  p-4 w-full border border-base-30 "
         >
             <div
                 class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto"
@@ -99,7 +83,7 @@
                 class="flex items-center gap-2.5 justify-center flex-wrap mb-3"
             >
                 <template x-for="(day, index) in DAYS" :key="index">
-                    <div class="w-10 h-10 flex items-center justify-center">
+                    <div class=" w-10 sm:w-[45px] h-10 flex items-center justify-center">
                         <div
                             x-text="day"
                             class="text-[rgb(var(--base-color-100))] font-semibold text-center text-tc_xs"
@@ -111,7 +95,7 @@
             <div class="flex flex-wrap gap-2.5 items-center">
                 <template x-for="blankday in blankdays">
                     <div
-                        class="text-[rgb(var(--base-color-100))] w-10 h-10 font-semibold text-center text-tc_xs"
+                        class="text-[rgb(var(--base-color-100))] w-10 sm:w-[45px] font-semibold text-center text-tc_xs"
                     ></div>
                 </template>
                 <template
@@ -121,7 +105,7 @@
                     {{-- text-base-40 --}}
                     <div
                         @click="prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`]?getDateValue(date):null"
-                        class="w-10 h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
+                        class="w-10 sm:w-[45px] h-10 flex items-center flex-col justify-center text-center text-sm font-semibold leading-none rounded transition ease-in-out duration-100"
                         :class="{
 
                         'text-[rgb(var(--base-color-100))] cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-white': isSelectedDate(date) == false && prices[`${year}-${('0' + (month + 1)).slice(-2)}-${('0' + date).slice(-2)}`],

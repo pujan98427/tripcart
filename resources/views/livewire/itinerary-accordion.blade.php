@@ -7,7 +7,11 @@
             <h3
                 class="relative !font-medium text-tc_lg transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
-                {{ $day ? $durationType . " " . $day . ": " : "" }}
+            @if($tripType=='single day')
+                {{ $day ? "$day: " : "" }}
+                @else
+                {{ $day ? "$durationType $day: " : "" }}
+            @endif
                 {{ $title }}
             </h3>
             <span
@@ -91,7 +95,7 @@
                             @endif
                         </div>
                     </div>
-                    @if ($meals->count() > 0 || $accommodation)
+                    @if ($tripType!='single day' && ($meals->count() > 0 || $accommodation))
                         <div
                                 class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl mt-6"
                         >

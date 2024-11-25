@@ -21,6 +21,9 @@ class UserPageBlockController extends Controller
 
     public function store(UserPageBlockRequest $request, Page $page): JsonResponse
     {
+        if (! userAgency('website_configured')) {
+            userAgency()->update(['website_configured' => true]);
+        }
         return ApiResponse::success(
             UserPageBlockResource::collection(
                 $this->userPageBlockService->savePageBlockLayouts($page, $request->validated())

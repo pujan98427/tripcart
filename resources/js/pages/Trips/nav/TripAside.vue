@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { storeToRefs } from "pinia";
 import SettingSvg from '@/svgs/SettingSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
 import MapSvg from '@/svgs/MapSvg.vue';
@@ -11,9 +12,10 @@ import ShieldPlusSvg from '@/svgs/ShieldPlusSvg.vue';
 import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
-import HomeSvg from "@/svgs/HomeSvg.vue";
+import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
-
+const tripStore = useTripStore();
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
     active: string;
 }
@@ -90,7 +92,7 @@ const asideMenus = [
     },
 
     {
-        name: 'Rooms',
+        name: 'Accomodation',
         icon: BedSvg,
         event: 'TripRoomSetting',
     },
@@ -99,11 +101,18 @@ const asideMenus = [
 const activeTab = computed(() => {
     return asideMenus.findIndex((m) => m.event === props.active);
 });
+
+const menus = computed(() => {
+    if (generalTrip.value?.type === 'single day') {
+        return asideMenus.filter(item => item.name !== 'Accomodation');
+    }
+    return asideMenus;
+});
 </script>
 
 <template>
         <ul >
-            <template v-for="(menu, index) in asideMenus" :key="index">
+            <template v-for="(menu, index) in menus" :key="index">
                 <TripAsideItems
                     :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-20' : ''"
                     @click="showProfileMenu(menu.event, index)">

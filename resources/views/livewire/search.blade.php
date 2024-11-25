@@ -1026,13 +1026,22 @@
                                                                     @endif
                                                                 </strong>
                                                                 <p class="mt-2 text-tc_xs">
-                                                                    {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? 's' : '' }}
+                                                                    @if($trip->type=="single day")
+                                                                        Duration
+                                                                    @else
+                                                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? 's' : '' }}
+                                                                    @endif
                                                                 </p>
                                                                 <strong class="font-semibold text-tc_sm">
-                                                                    {{ $trip->duration_value_day }}
+                                                                    @if($trip->type=="single day")
+                                                                        {{ $trip->hours ? "$trip->hours hrs":""}}
+                                                                        {{ $trip->minutes ? "$trip->minutes mins":""}}
+                                                                    @else
+                                                                        {{ $trip->duration_value_day }}
+                                                                    @endif
                                                                 </strong>
                                                             </div>
-                                                            <div class="md:max-w-[116px] md:w-full md:text-right">
+                                                            <div class="md:max-w-[85px] md:w-full md:text-right">
                                                                 <p class="text-tc_xs">
                                                                     From
                                                                     <del class="text-[#DE2D2D]">
@@ -1220,9 +1229,10 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                return Math.ceil(
-                    ((firstPrice - SecondPrice) / firstPrice) * 100,
-                );
+                // return Math.ceil(
+                //     ((firstPrice - SecondPrice) / firstPrice) * 100,
+                // );
+                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
             return 0;
         }
