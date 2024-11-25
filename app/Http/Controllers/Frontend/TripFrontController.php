@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
@@ -90,10 +91,13 @@ class TripFrontController extends Controller
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting?: new \stdClass();
-                if ($trip->seoSocialSetting) {
+                if ($trip->seoSocialSetting && count($trip->seoSocialSetting) > 0) {
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                }else{
+                    $mapper                        = new DefaultSeoMapper();
+                    $seoMataHeaders                = $mapper->toArray($trip);
                 }
 
                 $faq_schemas = [];

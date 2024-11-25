@@ -162,10 +162,8 @@ class BookingService extends SetterService
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
-        $agency = Agency::where('user_id', $booking->user_id)->first();
-
+        $agency = Agency::where('id', $booking->agency_id)->first();
         $currencySymbol = $agency->currency ?? '$';
-
         $path = public_path('js/currencies.json');
         $currencies = \File::get($path);
         $currencyJson = json_decode($currencies, true);

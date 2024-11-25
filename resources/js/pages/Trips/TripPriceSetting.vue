@@ -7,6 +7,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import sellingTypes from "@/config/sellingTypes.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import Subdued from "@/components/Subdued.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
@@ -437,8 +438,18 @@ function errorMessage(
                                             {{ t("selling_price") }}
                                             <span v-if="currency.length > 0"
                                                 >({{ currency }})</span
-                                            ></label
-                                        >
+                                            >
+                                            <span
+                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                    >Selling Price is the discounted amount charged at booking. It is shown alongside the Crossed Price to highlight the savings.</ToolTip
+                                                >
+                                            </span>
+                                        </label>
                                     </div>
                                     <div class="flex-1">
                                         <div class="flex items-center gap-1.5">
@@ -487,6 +498,16 @@ function errorMessage(
                                         <span v-if="currency.length > 0"
                                             >({{ currency }})</span
                                         >
+                                        <span
+                                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="max-w-[200px!important] !z-[99999]"
+                                                :centerMode="true"
+                                                >Crossed Price is the original price of tours. This price is visually crossed out to highlight the discounted price. Make sure that this is higher than the Selling Price.</ToolTip
+                                            >
+                                        </span>
                                     </label>
                                 </div>
                                 <div class="flex-1">
@@ -703,6 +724,7 @@ function errorMessage(
         <div class="border-b border-base-30 mt- my-6"></div>
         <div v-if="store.companyProfile.accept_deposit_payment">
             <h2>Deposit Amount</h2>
+            <Subdued>Changes made here will override global deposit payment settings.</Subdued>
             <div class="space-y-6 mt-6">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">

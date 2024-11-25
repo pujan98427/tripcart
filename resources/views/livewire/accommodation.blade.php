@@ -3,13 +3,13 @@
     @error('accommodation')
     <span class="text-red-500 mb-2">{{ $message }}</span>
     @enderror
-    <p class="mt-2 flex gap-2 items-center">
+    <span class="mt-4 inline-flex items-center space-x-2 py-1.5  text-tc_sm  rounded-full  {{$nomadTraveller == 0 ? 'text-[rgb(var(--primary-color-100))] bg-[rgba(var(--primary-color-100),0.1)] pl-2 pr-6 font-medium' : 'bg-base-20  px-6'}}">
         @if($nomadTraveller == 0)
-            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCicleBrokenSvg /></span>All travellers assigned!
+            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
         @else
-            Please choose a room for<span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
+        <span class="text-[rgb(var(--base-color-70))]"><x-svgs.AddAccommodationSvg /> </span class="text-[rgb(var(--base-color-100))]"> <span>Please choose a room(s) for</span><span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
         @endif
-    </p>
+    </span>
     <div
         class="border-b border-[rgb(var(--base-color-30))] my-4 md:my-6"
     ></div>
@@ -106,25 +106,28 @@
         >
             <div
                 class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 h-full"
-                x-on:click="modal = !modal"
+                 x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
             ></div>
 
             <div
-                class="w-full small-scroll max-w-[1200px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                class="w-full small-scroll max-w-[832px]  overflow-y-auto max-h-[calc(100vh_-_30px)]"
             >
                 <div
-                    class="bg-white relative rounded-2xl px-6 pt-10 pb-20 "
+                    class="bg-white relative rounded-2xl   pb-20 "
                 >
-                    <h3 class="text-tc_4xl text-center ">
+                <div class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0">
+                    <h3 class="text-tc_2xl text-center ">
                         {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["room_type"]) ?? "Room" }}
                     </h3>
                     <button
-                        class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                        class="text-alert-red hover:opacity-70 "
                         x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
                     >
                         <x-svgs.CrossSvg />
                     </button>
-                    <div class="max-w-[650px] mx-auto mt-6 editor-content">
+                   
+                </div>
+                    <div class="px-8 mt-6 editor-content">
                         <div id="editorjs"></div>
                     </div>
 

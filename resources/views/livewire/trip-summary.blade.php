@@ -94,10 +94,10 @@
         <div class="space-y-2">
             <h4 class="text-tc_base">Price Details</h4>
             <div class="space-y-1">
-                <label class="text-tc_sm font-semibold block">Traveller(s):</label>
+                <label class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Traveller(s):</label>
 
 
-                    <label class="max-w-[210px]  align-middle w-full leading-[1.5] space-y-1" for="">
+                    <label class=" block align-middle w-full leading-[1.5] space-y-1" for="">
                         @foreach ($initialPriceForReference as $price)
                             @if ($travellerDetail[$price["category"]] > 0)
                             <div class="flex  justify-between items-center gap-4 ">
@@ -168,7 +168,7 @@
 
             @if(count($tripRoomsSummary))
                 <div class="space-y-1">
-                <label class="text-tc_sm font-semibold block">Accommodation</label>
+                <label class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Accommodation</label>
                 <div class="space-y-1">
                 @foreach ($tripRoomsSummary as $tripRoom)
                     <div class="flex justify-between items-center gap-4 ">
