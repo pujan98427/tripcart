@@ -251,9 +251,8 @@ class CheckoutController extends Controller
             $date->id
         );
 
-        BookingService::bookingCount($trip, $date, $request);
-
         // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
+        // Shall the cache be updated and removed after payment success??
         $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
         $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
         Cache::forget($trip_date_service_cache_name);

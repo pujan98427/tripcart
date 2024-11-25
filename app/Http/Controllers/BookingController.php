@@ -9,6 +9,7 @@ use App\Http\Resources\BookingShowResource;
 use App\Models\Booking;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
+use App\Services\Booking\BookingService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -135,10 +136,13 @@ class BookingController extends Controller
             $booking->subtotal = $bookkeepings->sum("subtotal");
             $booking->discount = $bookkeepings->sum("discount");
             $booking->amount   = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            if (array_key_exists("mark_complete", $request["booking"])) {
+            if (array_key_exists("mark_complete", $request["booking"]) && $request["booking"]["mark_complete"]) {
                 $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
                 $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
                 $booking->is_payment_settled = true;
+                if($booking->is_payment_settled){
+                    BookingService::bookingCount($booking);
+                }
             } elseif ($booking->completedPayment) {
                 $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             }

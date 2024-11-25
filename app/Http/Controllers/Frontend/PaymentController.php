@@ -16,12 +16,14 @@ use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
+use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -160,6 +162,16 @@ class PaymentController extends Controller
 
         if ($paymentDetail) {
             ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+
+            // Updating the booked seats count of the trip for specific date
+            // check for partial paid as well
+            
+            if($booking->is_payment_settled){
+                $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
+                if(!$isSameTransaction){
+                    BookingService::bookingCount($booking);
+                }
+            }
             return view('frontend.payment.success', [
                 'payment'          => $paymentDetail,
                 'booking'          => $booking,
