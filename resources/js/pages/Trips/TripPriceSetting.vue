@@ -7,6 +7,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import sellingTypes from "@/config/sellingTypes.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import Subdued from "@/components/Subdued.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
@@ -703,6 +704,7 @@ function errorMessage(
         <div class="border-b border-base-30 mt- my-6"></div>
         <div v-if="store.companyProfile.accept_deposit_payment">
             <h2>Deposit Amount</h2>
+            <Subdued>Changes made here will override global deposit payment settings.</Subdued>
             <div class="space-y-6 mt-6">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">

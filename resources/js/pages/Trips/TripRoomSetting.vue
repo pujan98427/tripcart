@@ -15,6 +15,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
 import Input from "@/components/Input.vue";
+import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
 import Subdued from "@/components/Subdued.vue";
 
 const useAuth = useAuthStore();
@@ -144,13 +145,28 @@ async function update(is_toaster = true) {
 <template>
     <div>
         <div class="">
-                    <h2 class="text-3xl text-base-100">Accommodation</h2>
-                    <Subdued>
-                        Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from
-                        <router-link class="text-primary-100" :to="{ name: 'trip-global-room-setting' }" >global accommodation </router-link> setting.
-                    </Subdued>
-                </div>
-                
+            <h2 class="text-3xl text-base-100">Accommodation</h2>
+            <Subdued>
+                Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from
+                <router-link class="text-primary-100" :to="{ name: 'trip-global-room-setting' }" >global accommodation </router-link> setting.
+            </Subdued>
+        </div>
+        <div
+            class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6 mt-6"
+
+        >
+            <div class="space-y-1">
+                <p class="text-sm pl-9 relative text-base-100">
+                    <span
+                        class=" inline-block mr-4 align-text-bottom absolute text-primary-100 left-0 top-0"
+                    >
+                    <AlertCircleSvg />
+                    </span>
+                    The price you set here is for the entire room. However, on the website, the price is displayed per person. For example, if you set $200 for a twin room here, the website will display it as $100 per person.
+                </p>
+
+            </div>
+        </div>
         <div class="" v-if="loading">
             <TableLoader />
         </div>
