@@ -152,7 +152,7 @@ onBeforeMount(async () => {
 
                         <div class="border-t border-base-30"></div>
                         <subdued>
-                            Inquiry Form description
+                            Select the form you want to display for user inquiries on your website.
                         </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
@@ -199,7 +199,9 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
-                        <subdued>Sold Out Form description</subdued>
+                        <subdued>
+                            Select the form that will appear when a tour is marked as sold out. This form will inform users and provide them with options to take further action.
+                        </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
