@@ -1178,7 +1178,70 @@ function getBadgeStatus(errorCount, warningCount) {
                     <Accordion class="relative" :is-active="expandFaq">
                         <template #AccodionTitle>
                             <strong class="font-medium text-sm">
-                                Additional
+                                Title Readability
+                                <span
+                                    v-if="
+                                        getBadgeStatus(
+                                            titleReadabilitySeoErrorCount,
+                                            titleReadabilitySeoWarningCount,
+                                        )
+                                    "
+                                    :class="`inline-block ml-1 text-xs align-text-bottom  font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).class}`"
+                                >
+                                    {{
+                                        getBadgeStatus(
+                                            titleReadabilitySeoErrorCount,
+                                            titleReadabilitySeoWarningCount,
+                                        ).label
+                                    }}
+                                </span>
+                            </strong>
+                        </template>
+
+                        <div class="">
+                            <ul class="text-sm mt-2">
+                                <li
+                                    v-for="(
+                                        seo, titleReadabilityIndex
+                                    ) in titleReadabilitySEO"
+                                    :class="`test-${seo.status}`"
+                                    :key="titleReadabilityIndex"
+                                >
+                                    <span class="font-medium">
+                                        {{
+                                            seo.status == "fail"
+                                                ? seo.title
+                                                : seo.status == "warning"
+                                                  ? seo.warning
+                                                  : seo.alt
+                                        }}
+                                    </span>
+                                    <span
+                                        v-if="seo.tooltip"
+                                        class="inline-block align-middle text-base-50 ml-1 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <span
+                                            class="inline-block text-base-50 group relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                :centerMode="true"
+                                                class="!max-w-[200px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip>
+                                        </span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </Accordion>
+                </div>
+                <div class="border-b border-base-20 my-4"></div>
+                <div class="px-4">
+                    <Accordion class="relative" :is-active="expandFaq">
+                        <template #AccodionTitle>
+                            <strong class="font-medium text-sm">
+                                Advance SEO
                                 <span
                                     v-if="
                                         getBadgeStatus(
@@ -1239,69 +1302,6 @@ function getBadgeStatus(errorCount, warningCount) {
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip> 
-                                        </span>
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
-                    </Accordion>
-                </div>
-                <div class="border-b border-base-20 my-4"></div>
-                <div class="px-4">
-                    <Accordion class="relative" :is-active="expandFaq">
-                        <template #AccodionTitle>
-                            <strong class="font-medium text-sm">
-                                Title Readability
-                                <span
-                                    v-if="
-                                        getBadgeStatus(
-                                            titleReadabilitySeoErrorCount,
-                                            titleReadabilitySeoWarningCount,
-                                        )
-                                    "
-                                    :class="`inline-block ml-1 text-xs align-text-bottom  font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize ${getBadgeStatus(titleReadabilitySeoErrorCount, titleReadabilitySeoWarningCount).class}`"
-                                >
-                                    {{
-                                        getBadgeStatus(
-                                            titleReadabilitySeoErrorCount,
-                                            titleReadabilitySeoWarningCount,
-                                        ).label
-                                    }}
-                                </span>
-                            </strong>
-                        </template>
-
-                        <div class="">
-                            <ul class="text-sm mt-2">
-                                <li
-                                    v-for="(
-                                        seo, titleReadabilityIndex
-                                    ) in titleReadabilitySEO"
-                                    :class="`test-${seo.status}`"
-                                    :key="titleReadabilityIndex"
-                                >
-                                    <span class="font-medium">
-                                        {{
-                                            seo.status == "fail"
-                                                ? seo.title
-                                                : seo.status == "warning"
-                                                  ? seo.warning
-                                                  : seo.alt
-                                        }}
-                                    </span>
-                                    <span
-                                        v-if="seo.tooltip"
-                                        class="inline-block align-middle text-base-50 ml-1 group hover:text-primary-100 relative cursor-pointer"
-                                    >
-                                        <span
-                                            class="inline-block text-base-50 group relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                :centerMode="true"
-                                                class="!max-w-[200px]"
-                                                >{{ seo.tooltip }}
-                                            </ToolTip>
                                         </span>
                                     </span>
                                 </li>
