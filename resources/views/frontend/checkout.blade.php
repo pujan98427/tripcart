@@ -50,8 +50,7 @@
                             @endforeach
                         </div>
                     </div>
-
-                    @if (count($tripRooms) > 0)
+                    @if (count($tripRooms) > 0 && $trip->type != "single day")
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
