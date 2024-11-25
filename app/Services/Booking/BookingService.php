@@ -158,7 +158,7 @@ class BookingService extends SetterService
         $agency = Agency::where('user_id', $booking->user_id)->first();
 
         $currencySymbol = $agency->currency ?? '$';
-
+        logger($currencySymbol);
         $path = public_path('js/currencies.json');
         $currencies = \File::get($path);
         $currencyJson = json_decode($currencies, true);
