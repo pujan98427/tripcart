@@ -6,6 +6,8 @@ import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Accordion from "@/components/Accordion.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Warning from "@/components/Warning.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
@@ -800,8 +802,18 @@ const dayNight = ref([
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
                         >
-                            Buffer Time</label
-                        >
+                            Buffer Time
+                            <span
+                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class="max-w-[200px!important] !z-[99999]"
+                                    :centerMode="true"
+                                    >Buffer Time is the number of days before this trip that prevents it from being booked.</ToolTip
+                                >
+                            </span>
+                        </label>
                     </div>
                     <div class="flex items-center gap-1.5 w-full max-w-[336px]">
                         <!-- <Input
@@ -1582,8 +1594,18 @@ const dayNight = ref([
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
                             >
-                                Choose Dates</label
-                            >
+                                Choose Dates
+                                <span
+                                    class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class="max-w-[200px!important] !z-[99999]"
+                                        :centerMode="true"
+                                        >You can set multiple dates to specify when this tour is unavailable for booking.</ToolTip
+                                    >
+                                </span>
+                            </label>
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
                             <vue-date-picker
