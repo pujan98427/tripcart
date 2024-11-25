@@ -1,8 +1,8 @@
 {{--    Adult Type --}}
 <div class="flex items-center justify-between  gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
-    <span class="max-[575px]:order-1 text-tc_sm">No. of Travellers
+    <span class="max-[575px]:order-1 text-[rgb(var(--base-color-100))] text-tc_sm">No. of Travellers
         @if ($showCategory)
-            <span> ({{ $category->localization ?: $category->label }})</span>
+            <span class="text-base-50"> ({{ $category->localization ?: $category->label }})</span>
         @endif
     </span>
 

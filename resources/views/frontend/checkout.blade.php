@@ -302,7 +302,7 @@
                                     </div>
                                 @endif
 
-                                @if ($defaultConsent)
+                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
                                     <div class="mt-6">
                                         <div class="inline-flex items-center">
                                             <span

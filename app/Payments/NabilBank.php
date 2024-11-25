@@ -182,7 +182,8 @@ class NabilBank extends Payment
 
     private function parseXmlResponse(string $responseBody): object
     {
-        return json_decode(json_encode((array) simplexml_load_string($responseBody)), false)->Response;
+        $parsedResponse = json_decode(json_encode((array) simplexml_load_string($responseBody)), false);
+        return $parsedResponse->Response ?? $parsedResponse;
     }
 
     private function getPaymentUrls($orderId): array
@@ -202,7 +203,7 @@ class NabilBank extends Payment
         file_put_contents($filePath, $formattedContent);
 
         if (DIRECTORY_SEPARATOR === '/') {
-            chmod($filePath, 0600);
+            chmod($filePath, 0777);
         }
 
         return $filePath;
