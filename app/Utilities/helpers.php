@@ -657,59 +657,48 @@ if (!function_exists('currentSubscription')) {
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
-        // $planString = $subscription->stripe_string;
-        // if (str_ends_with($planString, 'monthly')) {
-        //     $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
-        // }
-        // $stripeSubscription = \Stripe\Subscription::retrieve($subscription->subscription_id);
-        // dd($stripeSubscription);
         return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
     }
 }
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)
+    function nextBill($currentDate, $stripe_string, $priceKey)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-
         if (str_ends_with($stripe_string, 'monthly')) {
-            $ends_at          = $currentDate->copy()->endOfMonth();
-            // $totalBillingDays = $ends_at->day;
-            // $billingDays      = $totalBillingDays - $currentDate->day;
+            $ends_at = $currentDate->copy()->endOfMonth();
         } else if (str_ends_with($stripe_string, 'annual')) {
-            // Get the first of the month next year (next billing date)
+            /**
+             * Get the first of the month next year (next billing date)
+             */
             $startOfNextYearMonth = $currentDate->copy()->addYear()->startOfMonth();
             $ends_at = $startOfNextYearMonth;
-
-            // Calculate the total number of days in the current year
-            // $totalBillingDays = $currentDate->daysInYear;
-
-            // Calculate the number of days from the current date to the next billing date (first of the next month)
-            // $billingDays = $startOfNextYearMonth->diffInDays($currentDate);
         }
 
+        /**
+         * Retrieve plan from stripe
+         */
         $plan = $stripe->plans->retrieve($priceKey);
+
+        /**
+         * if plan is monthly and subscription is within 3 months of subscription
+         * change next bill amount to $1
+         */
+        if (str_ends_with($stripe_string, 'monthly') and agencySubscriptionTime() <= 3) {
+            $nextBillAmount = Cashier::formatAmount(100);
+        } else {
+            $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
+        }
+
         return [
             'next_bill_date' => $currentDate->format('j F, Y'),
             'ends_at' => $ends_at,
             'plan' => $plan,
+            'next_bill_amount' => $nextBillAmount,
         ];
     }
 }
-// unused
-// function getNextBillingDate($plan, $totalBillingDays, $billingDays)
-// {
-//     if (agencySubscriptionTime() <= 3) {
-//         $proratedAmount = 100;
-//     } else {
-//         $billPrice = $plan->amount;
-//         $dailyRate = $billPrice / $totalBillingDays;
-//         $proratedAmount = round($dailyRate * $billingDays);
-//     }
-
-//     return $proratedAmount;
-// }
 
 if (!function_exists('agencySubscriptionTime')) {
     function agencySubscriptionTime()

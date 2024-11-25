@@ -22,12 +22,8 @@ class AgencySubscriptionResource extends JsonResource
         $daysRemaining = $this->getDaysRemaining($expirationDate);
 
         $priceKey = $this->determinePriceKey();
-        // dd($priceKey);
+
         $bill = nextBill($currentDate->addDay(), $this->stripe_string, $priceKey, true);
-        // dd($bill);
-        // if ($bill['next_bill_prorated_amount'] === 0) {
-        //     $bill = $this->calculateNextBill($bill['ends_at']->addDay(), $priceKey, true);
-        // }
 
         $features = $this->extractFeatures();
 

@@ -94,24 +94,20 @@ class StripeCheckoutController extends Controller
             abort(404);
         }
 
-        // $k1 = "price_1QNvTHKxjqwIuBDwYum3ezea";
-        // $k2 = "price_1QNvTXKxjqwIuBDwuQUJDhLX";
-        // $k3 = "price_1QNvThKxjqwIuBDw1YA94cqc";
-        // $k4 = "price_1QNvTrKxjqwIuBDwbInrfswH";
-
         /**
          * Get billing information with prorated amount
          */
         $bills = nextBill($currentDate, $planString, $priceKey);
-        // dd($bills);
+
         /**
          * Create a Stripe customer if not already created
          */
         $customer = $this->createStripeCustomer($user, $planString, $planID);
 
         /**
-         * Generate new Invoice Item for prorated amount
-         * And clear old invoice from stripe
+         * Calculating Discount ($1 for first three month)
+         * Generate discount coupon for annual subscription
+         * Set trial price key for monthly subscription
          */
         $discount = [];
         if (agencySubscriptionTime() <= 3) {
@@ -134,8 +130,7 @@ class StripeCheckoutController extends Controller
         }
 
         /**
-         * Create the Stripe Checkout Session
-         * And redirect to stripe for payment
+         * Create the Stripe Checkout Session and redirect
          */
         $billing_cycle_anchor = $bills['ends_at']->timestamp;
 
