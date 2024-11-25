@@ -450,9 +450,9 @@
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
-                        class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                        class="flex items-center px-8 py-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
-                        <h2 class="text-tc_2xl filter-title">Booking</h2>
+                        <h2 class="text-tc_2xl filter-title">Choose a Date</h2>
 
                         <button
                             class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
@@ -480,13 +480,8 @@
                     </div> -->
 
                     <div class="mt-6 px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Choose a Date
-                            <span class="text-alert-red">*</span>
-                        </label>
-                        <div class="mt-3">
+                       
+                        <div class="">
                             <x-date-picker
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
                                 :currency="$currency"
@@ -611,10 +606,16 @@
                     <div class="px-8 mt-5">
                         <a
                             aria-label="link"
-                            :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            :href="
+                                booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
+                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` 
+                                : 'javascript:void(0)'
+                            "
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !selectedDate}"
-                            :disabled="!selectedDate"
+                            :class="{
+                                'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length && bookingTime === 'Time')
+                            }"
+                            :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
                         >
                             Book Now
                         </a>

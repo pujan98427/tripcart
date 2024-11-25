@@ -95,7 +95,7 @@
                 <div
                     class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                 >
-                    <h3 class="text-tc_2xl mb-6">Payment Summary:</h3>
+                    <h3 class="text-tc_2xl mb-4">Payment Summary:</h3>
                     <div class="space-y-2">
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">
@@ -149,7 +149,7 @@
                                         class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
                                     >
                                         <span
-                                            class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
+                                            class="block mt-1 text-tc_sm text-[rgb(var(--base-color-70))]"
                                         >
                                             {{ $keeping->quantity }}
                                             {{ $keeping->accountable?->globalRoomSetting?->room_type }}
@@ -158,7 +158,7 @@
                                         </span>
 
                                         <strong
-                                            class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                            class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
                                             {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
                                         </strong>
@@ -287,7 +287,7 @@
                     {{-- <p class=" ">US$ 1,200</p> --}}
                     {{-- </div> --}}
                     <div
-                        class="flex mt-3 items-center gap-2 justify-between bg-white py-0.5 px-4 rounded-[30px]"
+                        class="flex mt-3 items-center gap-2 mx-[-24px] justify-between bg-white py-0.5 px-4 rounded-[30px]"
                     >
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
@@ -296,19 +296,19 @@
                         </label>
                         @if($booking->status == "Completed")
                             <span
-                                class="text-alert-green font-semibold"
+                                class="text-alert-green text-tc_sm font-semibold"
                             >
                                 Completed
                             </span>
                         @elseif($booking->status == "Pending")
                             <span
-                                class="text-alert-red font-semibold"
+                                class="text-alert-red text-tc_sm font-semibold"
                             >
                                 Pending
                             </span>
                         @else
                             <span
-                                class="text-alert-yellow font-semibold"
+                                class="text-alert-yellow text-tc_sm font-semibold"
                             >
                             Partial Paid
                             </span>
@@ -409,7 +409,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="max-w-[603px] mx-auto mt-6 ">
+                <div class="max-w-[603px] mx-auto px-6 mt-6 ">
                     <h3 class="text-tc_2xl leading-[1.5]">
                         {{ $trip->name }}
                     </h3>
@@ -483,7 +483,7 @@
                   @endif
                 </div>
                 @foreach ($booking->travellers as $traveller)
-                    <div class="max-w-[603px] mx-auto">
+                    <div class="max-w-[603px] px-6 mx-auto">
                         <div
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
                         ></div>
@@ -575,7 +575,7 @@
 
                 @if ($bankDetails)
                     <div
-                        class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
+                        class="max-w-[603px] mt-6 px-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                     >
                         <h3 class="text-tc_2xl mb-2">Bank Details:</h3>
                         <div class="custom-account">
@@ -593,7 +593,7 @@
                         </div>
                     </div>
                 @endif
-                    <div class="max-w-[603px] mx-auto mt-6">
+                    <div class="max-w-[603px] px-6 mx-auto mt-6">
                         <x-button type="submit" class="font-semibold px-6 py-2.5 w-full uppercase" value="Submit">
                             Go To Homepage
                         </x-button>

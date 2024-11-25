@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
@@ -17,6 +18,7 @@ use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -64,6 +66,21 @@ class TripFrontController extends Controller
 
         $seo      = $agency->seo;
         $currency = $agency->currency;
+        $currency_code = 'usd';
+        $currency_code_cache_name = "currency_to_{$currency}_trips_".clientDomainKey();
+        if (!($currency_code = Cache::get($currency_code_cache_name))) {
+            //access the currencies.json file and get the currency code from symbol
+            $currencies = json_decode(file_get_contents(base_path('public/js/currencies.json')), true);
+            foreach ($currencies as $currencyData) {
+                if ($currencyData['symbol'] === $currency) {
+                    $currency_code = $currencyData['code'];
+                    break;
+                }
+            }
+            Cache::put($currency_code_cache_name, $currency_code);
+        }else{
+            $currency_code = $currency_code;
+        }
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
@@ -74,10 +91,13 @@ class TripFrontController extends Controller
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting?: new \stdClass();
-                if ($trip->seoSocialSetting) {
+                if ($trip->seoSocialSetting && count($trip->seoSocialSetting) > 0) {
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                }else{
+                    $mapper                        = new DefaultSeoMapper();
+                    $seoMataHeaders                = $mapper->toArray($trip);
                 }
 
                 $faq_schemas = [];
@@ -215,7 +235,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user"]["name"] ? $reviewdata["user"]["name"] : $reviewdata["user"]["username"]
                                         ],
-                                        'datePublished'=> $reviewdata["published_date"],
+                                        'datePublished'=> Carbon::parse($reviewdata["published_date"])->format("Y-m-d"),
                                         "reviewBody"   => $reviewdata["text"],
                                         "name"         => $reviewdata["title"],
                                         'reviewRating' => [
@@ -282,7 +302,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["user_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_timestamp"],
+                                        'datePublished'=> Carbon::createFromTimestamp($reviewdata["review_timestamp"] / 1000000)->format("Y-m-d"),
                                         "reviewBody"   => "",
                                         "name"         => $reviewdata["review_text"],
                                         'reviewRating' => [
@@ -343,7 +363,7 @@ class TripFrontController extends Controller
                                             '@type'    => "Person",
                                             'name'     => $reviewdata["consumer_name"]
                                         ],
-                                        'datePublished'=> $reviewdata["review_time"],
+                                        'datePublished'=> Carbon::parse($reviewdata["review_time"])->format('Y-m-d'),
                                         "reviewBody"   => $reviewdata["review_text"],
                                         "name"         => $reviewdata["review_title"],
                                         'reviewRating' => [
@@ -403,6 +423,7 @@ class TripFrontController extends Controller
                     'cutOfDetail'            => $trip['cutOfDetail'],
                     'groupDiscounts'         => $trip['groupDiscounts'],
                     'currency'               => $currency,
+                    'currency_code'          => strtoupper($currency_code),
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,

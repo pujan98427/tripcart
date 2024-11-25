@@ -12,7 +12,7 @@
     <form class="mt-6 space-y-4 md:space-y-6">
         @if($errors)
             @foreach($errors as $error)
-                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'room'))
+                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'accommodation'))
                     <span class="text-red-500">{{ $error }}</span>
                 @endif
             @endforeach

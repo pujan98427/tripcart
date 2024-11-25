@@ -15,6 +15,8 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
 import Input from "@/components/Input.vue";
+import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
+import Subdued from "@/components/Subdued.vue";
 
 const useAuth = useAuthStore();
 
@@ -142,28 +144,51 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div>
+        <div class="">
+            <h2 class="text-3xl text-base-100">Accommodation</h2>
+            <Subdued>
+                Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from
+                <router-link class="text-primary-100" :to="{ name: 'trip-global-room-setting' }" >global accommodation </router-link> setting.
+            </Subdued>
+        </div>
+        <div
+            class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6 mt-6"
+
+        >
+            <div class="space-y-1">
+                <p class="text-sm pl-9 relative text-base-100">
+                    <span
+                        class=" inline-block mr-4 align-text-bottom absolute text-primary-100 left-0 top-0"
+                    >
+                    <AlertCircleSvg />
+                    </span>
+                    The price you set here is for the entire room. However, on the website, the price is displayed per person. For example, if you set $200 for a twin room here, the website will display it as $100 per person.
+                </p>
+
+            </div>
+        </div>
         <div class="" v-if="loading">
             <TableLoader />
         </div>
         <div
-            class="text-left bg-white  border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+            class="text-left mt-6 bg-white  border border-base-30 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
             v-else
         >
             <table class="w-full rounded-lg">
                 <thead class="w-full">
                     <tr class="rounded-t-2xl bg-base-10">
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b border-base-30 text-left text-base-70 font-medium text-sm"
                         >
                             <span
-                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                class="align-middle whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
                             >
                                 Room Type
                             </span>
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-center text-base-70 font-medium text-sm"
+                            class="px-6 py-3 whitespace-nowrap border-b border-base-30 text-center text-base-70 font-medium text-sm"
                         >
                             <span
                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -173,7 +198,7 @@ async function update(is_toaster = true) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-center text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b whitespace-nowrap border-base-30 text-center text-base-70 font-medium text-sm"
                         >
                             <span
                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -183,13 +208,11 @@ async function update(is_toaster = true) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b whitespace-nowrap  border-base-30 text-center text-base-70 font-medium text-sm"
                         >
-                            <span
-                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                            >
+                           
                                Action
-                            </span>
+                            
                         </th>
                     </tr>
                 </thead>
@@ -198,22 +221,22 @@ async function update(is_toaster = true) {
                         <tr
                             v-for="(tripRoom, index) in tripRooms"
                             :key="index"
-                            class="border-b border-base-20 last:border-b-0"
+                            class="border-b border-base-30 last:border-b-0"
                         >
                             <td
-                                class="px-6 py-4 font-medium w-[368px] text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px] text-sm text-base-100 text-left align-middle"
                             >
                                 {{ tripRoom.room_type }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium w-[240px] text-sm text-base-100 text-center align-middle"
                             >
                                 {{ tripRoom.no_of_guests }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium text-sm w-[240px] text-base-100 text-center align-middle"
                             >
                                 <Input
                                     type="number"
@@ -225,7 +248,7 @@ async function update(is_toaster = true) {
                             </td>
 
                             <td
-                                class="px-6 py-4 text-center inline-flex items-center gap-4"
+                                class="px-6 py-4 text-center w-[208px]  gap-4"
                             >
                                 <switch-toggle v-model="tripRoom.status" />
                             </td>

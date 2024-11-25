@@ -22,7 +22,7 @@
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
-    $title = str_replace("{site_name}",$agency->title,issetVal($seoMataHeaders["title"] ?? $section_title));
+    $title = str_replace("{site_name}",$agency->title,issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $section_title));
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
@@ -342,7 +342,7 @@
                                 "name": "{{ $title }}"
                             }
                         },
-                        @if(isset($pricing) && isset($currency))
+                        @if(isset($pricing) && isset($currency_code))
                         {
                             "@type": "Product",
                             "name": "{{ $title }}",
@@ -355,7 +355,7 @@
                             "offers": {    
                                 "@type": "Offer",
                                 "url": "{{ secureURL($canonical_url) }}",
-                                "priceCurrency": "{{ $currency }}",
+                                "priceCurrency": "{{ $currency_code }}",
                                 "price": "{{ $pricing['starting_price'] }}",
                                 "priceValidUntil": "{{ $tripEndDate }}",
                                 "itemCondition": "http://schema.org/NewCondition",

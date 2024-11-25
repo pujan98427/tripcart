@@ -47,7 +47,7 @@
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
     <div
-        class=" rounded-[32px]  px-6 py-8 border bg-[rgb(var(--white-color))] transition-all duration-300 ease-in-out border-[rgb(var(--base-color-20))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : '' }}">
+        class=" rounded-[32px]  px-6 py-8 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-20))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : '' }}">
         @if ($pricing['discount_percentage']>0)
         <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
             before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
@@ -65,7 +65,7 @@
         </div>
         @endif
         @if ($rating_value && $review_count)
-        <a href="#tripcart-review" class="flex gap-2  items-center flex-wrap flex-row mt-2">
+        <a href="#tripcart-review" class="flex gap-2  group items-center flex-wrap flex-row mt-2">
             <span class="relative">
                 <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                     @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
@@ -81,8 +81,8 @@
             @endfor
             </span>
             </span>
-            <span class="text-tc_sm text-[rgb(var(--base-color-100))]">
-                ({{ $review_count }} review{{ $review_count > 1 ? "s" : "" }})
+            <span class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
+                {{ $review_count }} review{{ $review_count > 1 ? "s" : "" }}
             </span>
         </a>
         @endif
@@ -165,9 +165,8 @@
                     </span>
                     </span>
                     <span>
-                        <a href="{{ $tripadvisor_reviews['review_link'] }}" target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            class="border-b text-tc_sm leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]">
+                        <a href="#tripcart-tripadvisor-review"
+                            class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $tripadvisor_reviews["review_count"] }}
                             review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
                         </a>
@@ -190,9 +189,6 @@
                     <x-svgs.GoogleFullLogoSvg />
                 </strong>
                 <div class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row">
-                    {{-- <span class="text-[rgb(var(--base-color-100))]">
-                        {{ $google_reviews["average_rating"] }} Stars
-                    </span> --}}
                     <span class="relative">
                         <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                             @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
@@ -210,9 +206,8 @@
                     </span>
                     </span>
                     <span>
-                        <a href="{{ $google_reviews['review_link'] }}" target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            class="border-b text-tc_sm  leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]">
+                        <a href="#tripcart-google-review"
+                            class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $google_reviews["review_count"] }}
                             review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
                         </a>
@@ -235,10 +230,6 @@
                     <x-svgs.TrustPilotFullSvg />
                 </strong>
                 <div class="flex items-center flex-wrap gap-2">
-                    {{-- <span class="text-[rgb(var(--base-color-100))]">
-                        {{ $trustpilot_reviews["average_rating"] }}
-                        Stars
-                    </span> --}}
                     <span class="relative">
                         <span class="whitespace-nowrap text-base-30">
                             @for ($i = 0; $i < 5; $i++) <span class="inline-block align-middle">
@@ -255,9 +246,8 @@
                     @endfor
                     </span>
                     </span>
-                    <a href="{{ $trustpilot_reviews['review_link'] }}" target="_blank"
-                        rel="noopener noreferrer nofollow"
-                        class="border-b text-tc_sm leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]">
+                    <a href="#tripcart-trustpilot-review"
+                        class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                         {{ $trustpilot_reviews["review_count"] }}
                         review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
                     </a>

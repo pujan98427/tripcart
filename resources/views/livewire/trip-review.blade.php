@@ -5,7 +5,7 @@
     <div class="space-y-10 mt-8 md:space-y-[76px]">
         {{-- trip advisor --}}
         @if ($tripadvisor_reviews)
-            <div class="space-y-6">
+            <div class="space-y-6 scroll-mt-16" id="tripcart-tripadvisor-review">
                 <div class="flex items-center gap-4">
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
@@ -135,7 +135,7 @@
 
         {{-- google review --}}
         @if ($google_reviews)
-            <div class="space-y-6">
+            <div class="space-y-6 scroll-mt-16" id="tripcart-google-review">
                 <div class="flex items-center gap-4">
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#FBBC05]"
@@ -273,7 +273,7 @@
 
         {{-- trust pilot --}}
         @if ($trustpilot_reviews)
-            <div class="space-y-6">
+            <div class="space-y-6 scroll-mt-16" id="tripcart-trustpilot-review">
                 <div class="flex items-center gap-4">
                     <div
                         class="w-16 h-16 flex items-center justify-center rounded-full bg-[#29B062]"
