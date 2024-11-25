@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\GlobalSettingRequest;
 use App\Http\Resources\GlobalSettingResource;
 use App\Models\GlobalSetting;
+use App\Models\UserPageBlock;
 use App\Response\ApiResponse;
 use App\Services\DownloadFontService;
 use Illuminate\Http\JsonResponse;
@@ -36,6 +37,12 @@ class GlobalSettingController extends Controller
             ], 404);
         }
         $data = $request->params;
+        if(empty($data) || empty($request) || (!file_exists(public_path('fonts/' . userAgency('domain'))))){
+            // Updating font family for base and heading font when global settings is not saved yet
+            $defaultFontFamily = "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic";
+            $this->generateFontLinkAndName($defaultFontFamily, 'base');
+            $this->generateFontLinkAndName($defaultFontFamily, 'heading');
+        }
         if(array_key_exists('color_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
                 'agency_id' => $agencyId,
@@ -120,5 +127,16 @@ class GlobalSettingController extends Controller
             }
         }
         return $variants;
+    }
+
+    // Check if global setting is saved in the dashboard onboarding wizard
+    public function isWebsiteBuilderSaved()
+    {
+        $agency = userAgency();
+
+        if ($agency && $agency->website_configured){
+            return response()->json(['isWebsiteBuilderSaved' => true]);
+        }
+        return response()->json(['isWebsiteBuilderSaved' => false]);
     }
 }

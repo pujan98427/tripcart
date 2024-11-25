@@ -40,7 +40,7 @@
 
                 <div class="flex-1">
                     <h4 class="text-tc_lg">{{ $activeItem->title }}</h4>
-                    <p class="mt-2 text-tc_sm addon-description leading-[1.73]">
+                    <p class="mt-1 text-tc_xs addon-description leading-[1.73]">
                         {{ $activeItem->description }}
                         {{-- <x-tooltip>{{ $this->item->description }}</x-tooltip> --}}
                     </p>
@@ -51,7 +51,7 @@
             class="flex item-center justify-between gap-4 sm:block sm:flex-[0_1_128px]"
         >
             <strong
-                class="font-semibold self-center sm:block text-tc_lg sm:text-right"
+                class="font-semibold self-center sm:block text-tc_lg sm:text-right text-[rgb(var(--base-color-100))]"
             >
                 {{ $currency }}{{ $activeItem->price }}
             </strong>

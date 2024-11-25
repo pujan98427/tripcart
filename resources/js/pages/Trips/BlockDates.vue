@@ -152,8 +152,8 @@ async function confirmDelete() {
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Block Dates</h2>
                 <Subdued>
-                    Here, you can block specific dates to make your tours
-                    unavailable for booking during those times.
+                    You can set multiple dates to specify when all your tours are unavailable for booking. 
+                    For e.g.: Add a block date for Dec 25 to not take any bookings during Christmas.
                 </Subdued>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"

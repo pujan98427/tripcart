@@ -27,6 +27,8 @@ class TripRequest extends FormRequest
                 ->ignore($this->trip,'slug')],
             'duration_type' => ['nullable', new Enum(DurationType::class)],
             'duration_value_day' => ['nullable', 'integer'],
+            'hours' => ['nullable', 'integer'],
+            'minutes' => ['nullable', 'integer'],
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
             'description' => ['nullable', 'string'],

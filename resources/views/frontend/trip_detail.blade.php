@@ -9,50 +9,52 @@
     )
 @endsection
 
-<style>
-    .trip-detail-page .sticky-menu {
-        display: none;
-    }
+@push("styles")
+    <style>
+        .trip-detail-page .sticky-menu {
+            display: none;
+        }
 
-    .booking-container .booking-item {
-        z-index: 2;
-        position: relative;
-    }
+        .booking-container .booking-item {
+            z-index: 2;
+            position: relative;
+        }
 
-    .booking-container .booking-item:hover ~ .booking-item,
-    .booking-container .booking-item:hover + .booking-item {
-        z-index: 1;
-    }
+        .booking-container .booking-item:hover ~ .booking-item,
+        .booking-container .booking-item:hover + .booking-item {
+            z-index: 1;
+        }
 
-    .editor-content h1 {
-        font-size: clamp(1.75em, 5vw, 2.66em);
-    }
+        .editor-content h1 {
+            font-size: clamp(1.75em, 5vw, 2.66em);
+        }
 
-    .editor-content h2 {
-        font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
-    }
+        .editor-content h2 {
+            font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+        }
 
-    .editor-content h3 {
-        font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
-    }
+        .editor-content h3 {
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+        }
 
-    .editor-content h4 {
-        font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
-    }
+        .editor-content h4 {
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+        }
 
-    .editor-content h5 {
-        font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
-    }
+        .editor-content h5 {
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+        }
 
-    .editor-content h6 {
-        font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
-    }
-    .trip--map__container > iframe,
-    .trip--map__container > img {
-        width: 100%;
-        border-radius: 1em;
-    }
-</style>
+        .editor-content h6 {
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+        }
+        .trip--map__container > iframe,
+        .trip--map__container > img {
+            width: 100%;
+            border-radius: 1em;
+        }
+    </style>
+@endpush
 @section("content")
     @livewire("header", ["navigations" => $navigations])
 
@@ -63,7 +65,7 @@
         :slide_galleries="$slide_galleries"
     />
 
-    <div x-data="{ modal: @json($errors->any()), toggleDate: false }">
+    <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -83,6 +85,8 @@
                         <livewire:trip-info
                             :tripInfos="$tripInfos"
                             :tripType="$tripType"
+                            :hours="$hours"
+                            :minutes="$minutes"
                         />
 
                         <div class="lg:hidden mt-6">
@@ -94,6 +98,11 @@
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                                :review_count="$review_count"
+                                :rating_value="$rating_value"
                             />
                         </div>
                     </div>
@@ -130,6 +139,7 @@
                         >
                             <x-overview
                                 :content="$tripDescription"
+                                title=""
                                 page="trip_description"
                             />
                         </section>
@@ -142,6 +152,7 @@
                         >
                             <livewire:trip-detail-itinerary
                                 :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'"
+                                :tripType="$tripType"
                                 :itineraries="$itineraries"
                                 :durationType="$durationType"
                                 :galleries="$galleries"
@@ -173,6 +184,7 @@
                                 :cutOfUnit="$cutOfDetail['cutoff_type']"
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
+                                :soldOutFormInfo="$soldOutFormInfo"
                             />
                         </section>
                     @endif
@@ -220,8 +232,8 @@
                     @endif
                 </div>
 
-                <div class="flex-[0_0_380px] hidden lg:block">
-                    <div class="sticky top-6">
+                <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
+                  
                         <livewire:trip-booking-widget
                             :tripType="$tripType"
                             :pricing="$pricing"
@@ -230,8 +242,13 @@
                             :inquiryFormInfo="$inquiryFormInfo"
                             :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                             :index="2"
+                            :tripadvisor_reviews="$tripadvisor_reviews"
+                            :google_reviews="$google_reviews"
+                            :trustpilot_reviews="$trustpilot_reviews"
+                            :review_count="$review_count"
+                            :rating_value="$rating_value"
                         />
-                    </div>
+                   
                 </div>
             </div>
         </div>
@@ -332,6 +349,53 @@
             </div>
         @endif
 
+        @if ($soldOutFormInfo)
+            <div
+                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                x-cloak
+                x-init="soldOutModal"
+                x-show="soldOutModal"
+            >
+                <div
+                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
+                >
+                    <div
+                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        x-on:click="soldOutModal = !soldOutModal"
+                    ></div>
+
+                    <div
+                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                    >
+                        <div
+                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
+                        >
+                            <h3 class="text-tc_lg">
+                                {{ $soldOutFormInfo["title"] }}
+                            </h3>
+                            <button
+                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                                x-on:click="soldOutModal = !soldOutModal"
+                            >
+                                <x-svgs.CrossSvg />
+                            </button>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-6"
+                            ></div>
+
+                            {!! $soldOutFormInfo["form"] !!}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         @if ($related_trips && count($related_trips) > 0)
             <div class="container-1320 mx-auto mt-8 lg:mt-14">
                 <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
@@ -373,7 +437,7 @@
             x-cloak
             :class="toggleDate ? '' : 'translate-x-full'"
         >
-            <div class="max-w-md w-screen pointer-events-auto">
+            <div class="max-w-[485px] w-screen pointer-events-auto">
                 <div
                     x-data="{
                         selectedDate: '',
@@ -386,12 +450,12 @@
                     class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
                 >
                     <div
-                        class="flex items-center px-8 pt-8 pb-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
+                        class="flex items-center px-8 py-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
-                        <h2 class="text-tc_2xl filter-title">Booking</h2>
+                        <h2 class="text-tc_2xl filter-title">Choose a Date</h2>
 
                         <button
-                            class="text-[rgb(var(--base-color-50))] hover:[rgb(var(--primary-color-100))]"
+                            class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
                             x-on:click="toggleDate = !toggleDate"
                         >
                             <x-svgs.CrossSvg />
@@ -416,13 +480,8 @@
                     </div> -->
 
                     <div class="mt-6 px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Choose a Date
-                            <span class="text-alert-red">*</span>
-                        </label>
-                        <div class="mt-3">
+                       
+                        <div class="">
                             <x-date-picker
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
                                 :currency="$currency"
@@ -430,7 +489,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 px-8">
+                    <div class="mt-6 px-8" x-show="timeSlots && timeSlots.length">
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
@@ -533,6 +592,7 @@
                     <div
                         class="border-b border-[rgb(var(--base-color-30))] my-6"
                     ></div>
+                    <template x-if="selectedPrice">
                     <div
                         class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                     >
@@ -542,12 +602,19 @@
                             class="font-semibold whitespace-nowrap"
                         ></strong>
                     </div>
+                </template>
                     <div class="px-8 mt-5">
                         <a
-                            :href="booking && bookingTime!='Time' ? `${booking}&time=${bookingTime}` : 'javascript:void(0)'"
+                            :href="
+                                booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
+                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` 
+                                : 'javascript:void(0)'
+                            "
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{'cursor-not-allowed opacity-50': !booking || bookingTime=='Time'}"
-                            :disabled="!booking || bookingTime=='Time'"
+                            :class="{
+                                'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length && bookingTime === 'Time')
+                            }"
+                            :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
                         >
                             Book Now
                         </a>
@@ -565,15 +632,41 @@
         function loadRecaptcha() {
             if (!recaptchaLoaded) {
                 let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js';
+                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
                 script.defer = true;
                 document.body.appendChild(script);
                 recaptchaLoaded = true; // Ensure the script is only loaded once
             }
         }
 
-        function onSubmit{{ $formId }}(token) {
+        // Callback function to render reCAPTCHA instances dynamically
+        function onRecaptchaLoadCallback() {
+            if (typeof grecaptcha !== 'undefined') {
+                // Find all elements with the .g-recaptcha class
+                document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                    const sitekey = element.getAttribute('data-sitekey');
+                    const formId = element.getAttribute('data-form-id');
+
+                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                    if (element && sitekey && !element.getAttribute('data-rendered')) {
+                        grecaptcha.render(element, {
+                            'sitekey': sitekey
+                        });
+
+                        // Mark the element as rendered to avoid duplicate renders
+                        element.setAttribute('data-rendered', 'true');
+                    }
+                });
+            } else {
+                console.log("grecaptcha is not defined");
+            }
+        }
+
+        function onSubmitCustomForm{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
         }
 
         function timeComponent() {
@@ -607,6 +700,6 @@
             };
         }
     </script>
+    @vite("resources/js/multi_editor.js")
 @endpush
 
-@vite("resources/js/multi_editor.js")

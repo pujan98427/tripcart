@@ -103,7 +103,7 @@ interface validationErrorsType {
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Deposit Payment</h2>
                 <Subdued>
-                    Configure deposit payments during checkout, allowing customers to pay an initial deposit based on your settings, with the remaining balance due before the tour.
+                    Configure deposit payments during checkout. Customers can pay part of the total upfront based on your settings, with the remaining balance due before the tour starts.
                 </Subdued>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
@@ -119,7 +119,7 @@ interface validationErrorsType {
                                 >
                                <AlertCircleSvg />
                                 </span>
-                                When you choose Percentage, the deposit is calculated based on the total value, while selecting Fixed Amount calculates the deposit per traveler. You can also override these deposit settings individually for each tour.
+                                Select <b>Percentage</b> to set and calculate the deposit as a portion of the total booking cost. Or, select <b>Fixed Amount</b> to apply a set deposit per traveler.
                             </p>
 
                         </div>

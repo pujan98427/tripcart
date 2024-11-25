@@ -34,7 +34,9 @@ class Agency extends Model
         'trial_ends_at',
         'deposit_type',
         'deposit_value',
-        'accept_deposit_payment'
+        'accept_deposit_payment',
+        'setup_widget_complete',
+        'website_configured',
     ];
 
     public function seo(): HasOne
@@ -271,6 +273,11 @@ class Agency extends Model
     public function review()
     {
         return $this->hasOne(Review::class, 'agency_id');
+    }
+
+    public function soldOutForm(): HasOne
+    {
+        return $this->hasOne(TripSoldOutForm::class);
     }
 
     protected static function booted()

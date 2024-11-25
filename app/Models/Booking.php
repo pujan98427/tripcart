@@ -72,6 +72,11 @@ class Booking extends Model
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
     }
 
+    public function bookingDate(): HasOne
+    {
+        return $this->hasOne(BookingDate::class, 'booking_id', 'id');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -95,6 +100,14 @@ class Booking extends Model
     public function trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function getStatusAttribute(): string
+    {
+        if ($this->completedPayment) {
+            return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
+        }
+        return 'Pending';
     }
 
     protected static function booted()

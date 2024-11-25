@@ -287,6 +287,14 @@ export async function getGlobalRoomSettings() {
     return await Api().get("/global-room-settings/");
 }
 
+export async function saveGlobalRoomSettings(formData) {
+    return await Api().post("/global-room-settings/", formData);
+}
+
+export async function removeGlobalRoomSetting(slug) {
+    return await Api().delete(`/global-room-settings/${slug}`);
+}
+
 export async function getSelectedGlobalRoomSettings() {
     return await Api().get("/selected-global-room-settings/");
 }
@@ -351,8 +359,8 @@ export async function deletePriceCategory(slug) {
 export async function getTourHighlight() {
     return await Api().get("get-trip-highlight");
 }
-export async function getInquiryForm() {
-    return await Api().get("get-inquiry-form");
+export async function getFormData() {
+    return await Api().get("get-form-data");
 }
 
 export async function saveTourHighlight(formData) {

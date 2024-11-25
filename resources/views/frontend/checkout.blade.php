@@ -1,8 +1,10 @@
-@extends("layouts.checkout-master")
+@extends("layouts.checkout-master",  ["class" => "trip-checkout-page"])
 @section("title")
     Checkout
 @endsection
-
+@push("styles")
+    @vite('resources/js/editor.js')
+@endpush
 @section("content")
     @php
         $path = public_path("js/nationalities.json");
@@ -61,12 +63,8 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Rooms
+                                Accommodation
                             </h3>
-
-                            <div
-                                class="border-b border-[rgb(var(--base-color-30))] my-4"
-                            ></div>
 
                             <livewire:accommodation
                                 :trip-rooms="$tripRooms"
@@ -88,7 +86,7 @@
                                 >
                                     {{ $order++ }}
                                 </span>
-                                Extra Services
+                                Add-ons
                             </h3>
 
                             <div
@@ -304,7 +302,7 @@
                                     </div>
                                 @endif
 
-                                @if ($defaultConsent)
+                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
                                     <div class="mt-6">
                                         <div class="inline-flex items-center">
                                             <span
@@ -425,8 +423,9 @@
 
                 // Validate room capacity and number of travelers
                 const roomCapacityInputs = document.querySelectorAll(
-                    'input[data-room-capacity]',
+                    'select[data-room-capacity]',
                 );
+
                 if (roomCapacityInputs.length) {
                     const totalTravellers = parseInt(
                         document.getElementById('total-traveller').innerHTML,
@@ -445,7 +444,6 @@
                             totalGuests += roomCapacity * quantity;
                         }
                     });
-
                     let element = document.getElementById('accommodation_0');
                     if (totalGuests !== totalTravellers) {
                         hasErrors = true;

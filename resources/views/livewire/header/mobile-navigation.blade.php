@@ -190,7 +190,7 @@
         return {
             activeNav: false,
             init() {
-                console.log('Navigation initialized');
+                // console.log('Navigation initialized');
             },
             toggleNav() {
                 this.activeNav = !this.activeNav;

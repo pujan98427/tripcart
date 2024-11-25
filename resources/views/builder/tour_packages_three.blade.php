@@ -45,7 +45,7 @@
                         <div class="relative overflow-hidden">
                             @if ($trip->defaultImage)
                                 <a
-                                    href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                    href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                     aria-label="link"
                                 >
                                     <img
@@ -100,7 +100,7 @@
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 aria-label="link"
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
                             </a>
@@ -109,7 +109,7 @@
                             <ul
                                 class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                             >
-                                @if ($trip->duration_value_day)
+                            @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
                                         class="inline-flex text-tc_sm items-center flex-nowrap"
                                     >
@@ -148,8 +148,13 @@
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ $trip->duration_value_day }}
-                                            {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                            @if($trip->type=='single day')
+                                                {{ $trip->hours?"$trip->hours hrs":"" }}
+                                                {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                            @else
+                                                {{ $trip->duration_value_day }}
+                                                {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                            @endif
                                         </span>
                                     </li>
                                 @endif
@@ -236,7 +241,7 @@
 
                             <x-button
                                 link="true"
-                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
                                 View Details

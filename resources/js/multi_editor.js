@@ -10,6 +10,9 @@ import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
 import List from "@editorjs/list";
+import Marker from "@editorjs/marker";
+import Alert from "editorjs-alert";
+import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
 function initializeEditor(editorId, blocksId) {
     const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
@@ -39,7 +42,13 @@ function initializeEditor(editorId, blocksId) {
                 },
             },
             unorderedList: {class: List,inlineToolbar: true},
-            embed: Embed
+            embed: Embed,
+            alert: Alert,
+            iframe: Iframe,
+            Marker: {
+                class: Marker,
+                shortcut: 'CMD+SHIFT+M',
+            },
         }
     });
 }

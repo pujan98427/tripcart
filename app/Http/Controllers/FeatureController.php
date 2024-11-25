@@ -17,7 +17,7 @@ class FeatureController extends Controller
     {
         $feature = Feature::where('agency_id', userAgency('id'))->with('redirections')->first();
         if(!$feature){
-            return ApiResponse::error([], 'Feature not found');
+            return response()->json(['error' => 'Feature not found'], 404);
         }
         return response()->json(new FeatureResource($feature));
     }

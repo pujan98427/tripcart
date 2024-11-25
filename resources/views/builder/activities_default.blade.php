@@ -26,7 +26,7 @@
             <div
                 class="text-center basis-[196px] shrink-0">
                 <figure class="pt-[139%] relative act-thumbnail">
-                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
+                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}" aria-label="link">
                         @if ($activity->defaultImage)
                             <img
                                 loading="lazy"
@@ -55,7 +55,7 @@
                     <h3 class="text-tc_xl act-title">
                         <a
                             class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
-                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
+                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>

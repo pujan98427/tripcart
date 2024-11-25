@@ -29,38 +29,38 @@
             <h3 class="flex-1 text-tc_sm">{{ $trip->name }}</h3>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-        <div class="space-y-4">
+        <div class="space-y-1.5">
         @if($trip['type']=="single day")
-            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+            <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
-                <span class="flex-1 font-semibold">1 Day</span>
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}</span>
             </div>
 
-            <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
+            <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Date:</label>
-                <span class="flex-1 font-semibold">
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                     {{ \Carbon\Carbon::parse($params['on'])->format('d M, Y (D)') }}
                 </span>
             </div>
 
-            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
-                <label class="max-w-[130px] w-full" for="">Starts on:</label>
-                <span class="flex-1 font-semibold">
-                {{ Carbon\Carbon::parse($params['time'])->format('h:i A') }}
+            <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">Time:</label>
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
+                {{ isset($params['time']) && $params['time'] ? Carbon\Carbon::parse($params['time'])->format('h:i A') : '-' }}
                 </span>
             </div>
         @else
-            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+            <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
                 @if (strtolower($trip->duration_type) === "day")
-                    <span class="flex-1 font-semibold">
+                    <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                         {{ $trip->duration_value_day }}
                         {{ str($trip->duration_type)->plural($trip->duration_value_day) }}
                     </span>
                 @endif
 
                 @if (strtolower($trip->duration_type) === "hour")
-                    <span class="flex-1 font-semibold">
+                    <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                         {{ $trip->duration_value_day }}
                         {{ str($trip->duration_type)->plural($trip->duration_value_day) }}
                     </span>
@@ -69,145 +69,114 @@
 
             <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Starts on:</label>
-                <span class="flex-1 font-semibold">
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                     {{ $tripDates["start"] }}
                 </span>
             </div>
 
-            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+            <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Ends on:</label>
-                <span class="flex-1 font-semibold">
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                     {{ $tripDates["end"] }}
                 </span>
-            </div>            
+            </div>
         @endif
-            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+            <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">
                     No. of Travellers:
                 </label>
-                <span class="flex-1 font-semibold" id="total-traveller">
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]" id="total-traveller">
                     {{ $this->totalTraveller }}
                 </span>
             </div>
         </div>
-        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-        <div class="space-y-4">
-            <h4 class="text-tc_lg">Price Details</h4>
-            <div class="flex r justify-between gap-4">
-                <label class="max-w-[210px] w-full leading-[1.5]" for="">
-                    <span class="text-tc_sm">Base Price</span>
-                    {{-- <span>{{ $this->totalTraveller }}</span> --}}
-                    @foreach ($initialPriceForReference as $price)
-                        @if ($travellerDetail[$price["category"]] > 0)
-                            <div
-                                class="text-tc_xs"
-                                wire:key="{{ strtolower($price["label"]) }}"
-                            >
-                                <div>
-                                    <span>
-                                        {{ $travellerDetail[$price["category"]] }}
-                                    </span>
-                                    Traveller{{ $travellerDetail[$price["category"]] > 1 ? "s" : "" }}
-                                    @if (count($initialPriceForReference) > 1)
-                                            ({{ $price["label"] }})
-                                    @endif
+        <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
+        <div class="space-y-2">
+            <h4 class="text-tc_base">Price Details</h4>
+            <div class="space-y-1">
+                <label class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Traveller(s):</label>
 
-                                    x
-                                    {{ $currency }}{{ $price["selling_price"] }}
-                                    @if ($price["discount_percentage"])
-                                        <span class="text-alert-green block">
-                                            ({{ $price["discount_percentage"] }}%
-                                            off)
-                                        </span>
-                                    @endif
-                                </div>
-                                @if ($travellerDetail[$price["category"]])
-                                    <input
-                                        type="hidden"
-                                        name="category[{{ $loop->index }}][category]"
-                                        form="checkout-form"
-                                        value="{{ $price["category"] }}"
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="category[{{ $loop->index }}][categoryDiscountAmount]"
-                                        form="checkout-form"
-                                        value="{{ $price["discount_amount"] }}"
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="category[{{ $loop->index }}][price]"
-                                        form="checkout-form"
-                                        value="{{ $price["initial_selling_price"] }}"
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="category[{{ $loop->index }}][quantity]"
-                                        form="checkout-form"
-                                        value="{{ $travellerDetail[$price["category"]] }}"
-                                    />
-                                @endif
-                            </div>
-                        @endif
-                    @endforeach
-                </label>
-                <span class="font-semibold whitespace-nowrap text-tc_sm">
-                    {{ $currency }}{{ $this->travellerSubTotalPrice }}
-                </span>
-            </div>
-            <div class="space-y-2">
-                @foreach ($initialServicesForReference as $service)
-                    @if ($service["quantity"] > 0)
-                        <div class="flex justify-between gap-4 mt-4">
-                            <div class="max-w-[220px]">
+
+                    <label class=" block align-middle w-full leading-[1.5] space-y-1" for="">
+                        @foreach ($initialPriceForReference as $price)
+                            @if ($travellerDetail[$price["category"]] > 0)
+                            <div class="flex  justify-between items-center gap-4 ">
                                 <div
-                                    class="[rgb(var(--base-color-80))] text-tc_xs"
+                                    class="text-tc_xs"
+                                    wire:key="{{ strtolower($price["label"]) }}"
                                 >
-                                    {{ $service["service_title"] }}
-                                    <span
-                                        class="[rgb(var(--base-color-80))] pt-1"
-                                    >
-                                        {{ $service["quantity"] }} x
-                                        {{ $currency }}{{ $service["price"] }}
-                                    </span>
-                                    <input
-                                        type="hidden"
-                                        name="extra[{{ $loop->index }}][extra]"
-                                        form="checkout-form"
-                                        value="{{ $service["service_item_slug"] }}"
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="extra[{{ $loop->index }}][price]"
-                                        form="checkout-form"
-                                        value="{{ $service["price"] }}"
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="extra[{{ $loop->index }}][quantity]"
-                                        form="checkout-form"
-                                        value="{{ $service["quantity"] }}"
-                                    />
+                                    <div class="{{$price["discount_percentage"] ? 'has-group-discount' : ''}}">
+                                        <span>
+                                            {{$price["label"] }}:
+                                        </span>
+                                        <span>
+                                            {{ $travellerDetail[$price["category"]] }}
+                                        </span>
+                                        {{-- Traveller{{ $travellerDetail[$price["category"]] > 1 ? "s" : "" }} --}}
+                                        {{-- @if (count($initialPriceForReference) > 1)
+                                                ({{ $price["label"] }})
+                                        @endif --}}
+
+                                        x
+                                        {{ $currency }}{{ $price["selling_price"] }}
+
+                                        @if ($price["discount_percentage"])
+                                            <span class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
+                                                {{ number_format((float)$price["discount_percentage"], 2, '.', '') }}%
+                                                off
+                                            </span>
+                                        @endif
+                                    </div>
+                                    @if ($travellerDetail[$price["category"]])
+                                        <input
+                                            type="hidden"
+                                            name="category[{{ $loop->index }}][category]"
+                                            form="checkout-form"
+                                            value="{{ $price["category"] }}"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="category[{{ $loop->index }}][categoryDiscountAmount]"
+                                            form="checkout-form"
+                                            value="{{ $price["discount_amount"] }}"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="category[{{ $loop->index }}][price]"
+                                            form="checkout-form"
+                                            value="{{ $price["initial_selling_price"] }}"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="category[{{ $loop->index }}][quantity]"
+                                            form="checkout-form"
+                                            value="{{ $travellerDetail[$price["category"]] }}"
+                                        />
+                                    @endif
                                 </div>
+                                <span class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]">
+                                    {{ $currency }}{{ $price["subtotal"] }}
+                                </span>
                             </div>
-                            <span
-                                class="font-semibold whitespace-nowrap text-tc_sm"
-                            >
-                                {{ $currency }}{{ $service["initialServicesForReference"] }}
-                            </span>
-                        </div>
-                    @endif
-                @endforeach
+                            @endif
+                        @endforeach
+                    </label>
+
+
             </div>
 
-            <div class="space-y-2">
+
+            @if(count($tripRoomsSummary))
+                <div class="space-y-1">
+                <label class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Accommodation</label>
+                <div class="space-y-1">
                 @foreach ($tripRoomsSummary as $tripRoom)
-                    <div class="flex justify-between gap-4 mt-4">
+                    <div class="flex justify-between items-center gap-4 ">
                         <div class="max-w-[220px]">
                             <div class="[rgb(var(--base-color-80))] text-tc_xs">
-                                {{ $tripRoom["room_type"] }}
-                                <span class="[rgb(var(--base-color-80))] pt-1">
-                                    {{ $tripRoom["quantity"] }} x
+                                {{ $tripRoom["room_type"] }}:
+                                <span class="[rgb(var(--base-color-70))] ">
+                                    {{ $tripRoom["quantity"] }}  x
                                     {{ $currency }}{{ $tripRoom["price"] }}
                                 </span>
 
@@ -229,20 +198,80 @@
                                     form="checkout-form"
                                     value="{{ $tripRoom["quantity"] }}"
                                 />
+                                <input
+                                    type="hidden"
+                                    name="trip_rooms[{{ $loop->index }}][travellers_count]"
+                                    form="checkout-form"
+                                    value="{{ $tripRoom["travellers_count"] }}"
+                                />
+
                             </div>
                         </div>
-                        <span class="font-semibold text-tc_sm">
+                        <span class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
                             {{ $currency }}{{ $tripRoom["quantity"] * $tripRoom["price"] }}
                         </span>
                     </div>
                 @endforeach
+                </div>
             </div>
+            @endif
+
+            @if(count($initialServicesForReference))
+                <div class="space-y-1">
+                <label class="text-tc_sm font-semibold block">Add-ons</label>
+                <div class="space-y-1">
+                    @foreach ($initialServicesForReference as $service)
+                        @if ($service["quantity"] > 0)
+                            <div class="flex justify-between gap-4 items-center ">
+                                <div class="max-w-[220px]">
+                                    <div
+                                        class="[rgb(var(--base-color-80))] text-tc_xs"
+                                    >
+                                        {{ $service["service_title"] }}:
+                                        <span
+                                            class="[rgb(var(--base-color-70))] "
+                                        >
+                                            {{ $service["quantity"] }} x
+                                            {{ $currency }}{{ $service["price"] }}
+                                        </span>
+                                        <input
+                                            type="hidden"
+                                            name="extra[{{ $loop->index }}][extra]"
+                                            form="checkout-form"
+                                            value="{{ $service["service_item_slug"] }}"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="extra[{{ $loop->index }}][price]"
+                                            form="checkout-form"
+                                            value="{{ $service["price"] }}"
+                                        />
+                                        <input
+                                            type="hidden"
+                                            name="extra[{{ $loop->index }}][quantity]"
+                                            form="checkout-form"
+                                            value="{{ $service["quantity"] }}"
+                                        />
+                                    </div>
+                                </div>
+                                <span
+                                    class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]"
+                                >
+                                    {{ $currency }}{{ $service["initialServicesForReference"] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+
+            </div>
+            @endif
 
             <div class="discount justify-between gap-4 text-tc_sm hidden">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
                     Discount
                 </label>
-                <span class="text-alert-green font-semibold">
+                <span class="text-alert-green font-semibold text-[rgb(var(--base-color-100))]">
                     {{ $currency }}{{ $travellerDiscount }}
                 </span>
                 <input
@@ -278,7 +307,7 @@
                             @endif
                         </span>
                     {{-- </div> --}}
-                    <span class="font-semibold whitespace-nowrap text-tc_sm">
+                    <span class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]">
                         {{ $currency }}{{ $this->travellerBookingFee }}
                     </span>
                     <input
@@ -297,10 +326,10 @@
                 />
             @endif
         </div>
-        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+        <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
         <div class="flex r justify-between gap-4">
-            <label class="font-semibold" for="">Total Price</label>
-            <span class="font-semibold text-tc_sm">
+            <label class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold" for="">Total </label>
+            <span class="font-semibold  text-[rgb(var(--base-color-100))] {{ !$partialPayment ? 'text-tc_xl' : 'text-tc_sm'}}">
                 {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
             <input
@@ -312,18 +341,16 @@
         </div>
 
         @if ($partialPayment)
-            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+            <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
             <div class="flex r justify-between gap-4">
-                <label class="font-semibold" for="">Deposit Today:</label>
-                <span class="font-semibold">
+                <label class="text-tc_xs " for="">Deposit Today:</label>
+                <span class="font-semibold text-tc_xl text-[rgb(var(--base-color-100))]">
                     {{ $currency }}{{ $depositAmount }}
                 </span>
             </div>
-
-            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-            <div class="flex r justify-between gap-4">
-                <label class="font-semibold" for="">Amount Due:</label>
-                <span class="font-semibold">
+            <div class="flex r justify-between gap-4 mt-1">
+                <label class="text-tc_xs" for="">Amount Due:</label>
+                <span class="font-semibold text-[rgb(var(--base-color-100))]">
                     {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
                 </span>
             </div>

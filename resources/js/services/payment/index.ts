@@ -17,6 +17,10 @@ export async function getUserPaymentGateways() {
     return await Api().get("/user-payment-gateways");
 }
 
+export async function isGatewayConfigured() {
+    return await Api().get("/user-payment-gateway-credentials/is-configured");
+}
+
 export async function savePaymentRequest(formData) {
     return await Api().post("/payment-gateways/send-request", formData);
 }

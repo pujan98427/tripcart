@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PageSeoSettingType;
 use App\Enums\PageSocialSeoSettingType;
+use App\Services\Cache\SeoCacheService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
@@ -49,5 +50,14 @@ class PageSocialSeoSetting extends Model
     public function scopeFilterByHome($query)
     {
         return $query->where('seoable_type', Home::class);
+    }
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            SeoCacheService::clearCache($model);
+        });
+        static::deleted(function ($model) {
+            SeoCacheService::clearCache($model);
+        });
     }
 }

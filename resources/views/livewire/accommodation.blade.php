@@ -1,8 +1,18 @@
-<div class="">
+<div class="" x-data="{ accommodationDetailToggle: false }">
     <x-validationError props="accommodation_0"/>
     @error('accommodation')
     <span class="text-red-500 mb-2">{{ $message }}</span>
     @enderror
+    <span class="mt-4 inline-flex items-center space-x-2 py-1.5  text-tc_sm  rounded-full  {{$nomadTraveller == 0 ? 'text-[rgb(var(--primary-color-100))] bg-[rgba(var(--primary-color-100),0.1)] pl-2 pr-6 font-medium' : 'bg-base-20  px-6'}}">
+        @if($nomadTraveller == 0)
+            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
+        @else
+        <span class="text-[rgb(var(--base-color-70))]"><x-svgs.AddAccommodationSvg /> </span class="text-[rgb(var(--base-color-100))]"> <span>Please choose a room(s) for</span><span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
+        @endif
+    </span>
+    <div
+        class="border-b border-[rgb(var(--base-color-30))] my-4 md:my-6"
+    ></div>
     @foreach ($tripRooms as $index => $tripRoom)
         <div class="">
             <div
@@ -11,29 +21,37 @@
                 <div
                     class="relative sm:max-w-[300px] lg:max-w-[200px] xl:max-w-[300px] max-sm:w-full"
                 >
-                    <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}</h3>
-                    <p class="mt-2 text-tc_sm addon-description leading-[1.73]">
+                    <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
+                        <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
+                    </h3>
+                    <p class="mt-2 text-tc_xs addon-description leading-[1.73]">
                         {{ $tripRoom["global_room_setting"]["description"] }}
                     </p>
                 </div>
                 <div class="max-sm:flex-1">
-                    <strong class="font-semibold text-tc_sm">{{$currency.  $tripRoom["price"] }}</strong>
-                    <p class="text-tc_sm">per room</p>
+                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">{{$currency.  $tripRoom["price_per_traveller"] }}</strong>
+                    <p class="text-tc_xs">per traveller</p>
                 </div>
                 <div
                     class="flex item-center justify-between gap-4 sm:flex-[0_1_128px]"
                 >
-                    <input
-                        id="accommodation_{{$index}}"
-                        wire:model="tripRooms.{{ $index }}.quantity"
-                        data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
-                        wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
-{{--                        {{!($tripRoom['enabled']) ? 'disabled' : ''}}--}}
-                        type="number"
-                        class="max-w-32 sm:max-w-none rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4"
-                        min="0"
-                        max="{{$travellerCount}}"
-                    />
+                    <select aria-label="traveller quantity"
+                            id="accommodation_{{$index}}"
+                            wire:model="tripRooms.{{ $index }}.travellers_count"
+                            wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
+                            data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
+                            {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
+                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
+                        @foreach($travellers as $quantity => $travellerLabel)
+                            @if($quantity > $nomadTraveller && ( $quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
+                                <option value="{{ $quantity }}" disabled>
+                            @else
+                                <option value="{{ $quantity }}">
+                            @endif
+                            {{ $travellerLabel }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
 
@@ -70,4 +88,64 @@
             ></div>
         @endif
     @endforeach
+
+
+    <div
+        class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak
+        x-show="accommodationDetailToggle"
+    >
+        <div
+            class="flex justify-center relative z-1 items-center h-full w-full p-4"
+        >
+            <div
+                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 h-full"
+                 x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
+            ></div>
+
+            <div
+                class="w-full small-scroll max-w-[832px]  overflow-y-auto max-h-[calc(100vh_-_30px)]"
+            >
+                <div
+                    class="bg-white relative rounded-2xl   pb-20 "
+                >
+                <div class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0">
+                    <h3 class="text-tc_2xl text-center ">
+                        {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["room_type"]) ?? "Room" }}
+                    </h3>
+                    <button
+                        class="text-alert-red hover:opacity-70 "
+                        x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
+                    >
+                        <x-svgs.CrossSvg />
+                    </button>
+                   
+                </div>
+                    <div class="px-8 mt-6 editor-content">
+                        <div id="editorjs"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
+@push('scripts')
+    @vite("resources/js/editor.js")
+
+    <script>
+        // Call the initializeEditor function
+        document.addEventListener('DOMContentLoaded', () => {
+            Livewire.on('accommodationDetailToggleEvent', (data) => {
+                reInitializeEditor(data[0]);
+            });
+        });
+    </script>
+@endpush

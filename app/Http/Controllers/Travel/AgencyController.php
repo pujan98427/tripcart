@@ -24,6 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripSoldOutForm;
 use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -199,7 +200,7 @@ class AgencyController extends Controller
         return ApiResponse::success([
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
-            'custom_domain' => $agency->custom_domain,
+            'custom_domain' => $agency->custom_domain?preg_replace('/^https?:\/\//', '', $agency->custom_domain):null,
             'nameserver_1' => $agency->cloudflare_nameserver_1,
             'nameserver_2' => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
@@ -213,6 +214,9 @@ class AgencyController extends Controller
         try {
             $agency = userAgency();
 
+            if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
+                $request->custom_domain = 'https://' . $request->custom_domain;
+            }
             $this->validate($request, [
                 'subdomain' => [
                     'required',
@@ -220,7 +224,6 @@ class AgencyController extends Controller
                 ],
                 'custom_domain' => [
                     'nullable',
-                    'url',
                     Rule::unique('agencies', 'custom_domain')->ignore($agency->id),
                     'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
                 ],
@@ -288,7 +291,7 @@ class AgencyController extends Controller
              */
             RateLimiter::hit(throttleKey('domain-update'), 60);
             return ApiResponse::created('Domain updated successfully');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -337,13 +340,23 @@ class AgencyController extends Controller
         $highlight = TripHighlight::where('agency_id', $agency->id)->first();
         return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
     }
-
-    public function getInquiryForm()
+    
+    /*
+    * Get form data for trip inquiry and sold out form
+    */
+    public function getFormData()
     {
-        $inquiryForm = TripInquiryForm::with("CustomForm")->where('agency_id', userAgency('id'))->first();
-        $inquiryForm = $inquiryForm ? InquiryFormResource::collection([$inquiryForm])->resolve()[0] : null;
+        $inquiryForm = $this->getForm(TripInquiryForm::class);
+        $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'customForms' => $customForms], 'Tour inquiry form fetched successfully');
+        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms], 'Form data fetched successfully');
+    }
+
+    private function getForm($formClass)
+    {
+        $form = $formClass::with("CustomForm")->where('agency_id', userAgency('id'))->first();
+        $form = $form ? InquiryFormResource::collection([$form])->resolve()[0] : null;
+        return ['form' => $form];
     }
 
     public function storeTripHighlight(Request $request): JsonResponse
@@ -357,29 +370,37 @@ class AgencyController extends Controller
             $highlight = TripHighlight::updateOrCreate(['agency_id'=> $agency->id],['description'=>$request->description]);
 
             $agency_slug = slug($agency->title);
-            if ($request->has('inquiryForm') && !empty($request->inquiryForm) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
-                $inquiryForm = TripInquiryForm::updateOrCreate(
-                    ['agency_id' => $agency->id],
-                    ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Ask a Question']
-                );
-                $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
-                if ($inquiryForm) {
-                    Cache::put($inquiry_form_cache_name, $inquiryForm);
-                } else {
-                    Cache::forget($inquiry_form_cache_name);
-                }
-            } else {
-                $inquiryForm = TripInquiryForm::where('agency_id', $agency->id)->first();
-                if ($inquiryForm) {
-                    $inquiryForm->delete();
-                    Cache::forget("trip_inquiry_form_$agency_slug");
-                }
-            }           
+
+            // Saving inquiry and sold out form
+            $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", 'inquiryForm', TripInquiryForm::class, 'button_label');
+            $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", 'soldOutForm', TripSoldOutForm::class, 'sold_out_button_label');
+            
             $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
             Cache::put($trip_highlight_cache_name, $highlight->refresh());
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function saveFormData($request, $agencyId, $formCacheName, $formType, $className, $btnLabel)
+    {
+        if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where(['agency_id' => $agencyId, 'slug' => $request->$formType['slug']])->first()) {
+            $form = $className::updateOrCreate(
+                ['agency_id' => $agencyId],
+                ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
+            );
+            if ($form) {
+                Cache::put($formCacheName, $form);
+            } else {
+                Cache::forget($formCacheName);
+            }
+        } else {
+            $form = $className::where('agency_id', $agencyId)->first();
+            if ($form) {
+                $form->delete();
+                Cache::forget($formCacheName);
+            }
         }
     }
 }

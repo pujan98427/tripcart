@@ -210,12 +210,12 @@ function paginationData(pagination_param, page_no) {
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
                                             <span
-                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                                                 :class="
                                                     booking.status ===
                                                     'Completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
-                                                        : 'text-[#F79009] bg-[#FFF6EB]'
+                                                        : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
                                                 "
                                             >
                                                 {{ booking.status }}

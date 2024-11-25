@@ -25,9 +25,17 @@ class CustomEditorJSEmbed extends Embed {
         return this.element;
     }
 }
-window.addEventListener("DOMContentLoaded", (event) => {
-    const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
 
+function initializeEditor(blocks = {}) {
+    if (Object.keys(blocks).length === 0) {
+        blocks = document.getElementById("blocks").value;
+    }
+    let dataBlock = {};
+    if (typeof blocks !== "object") {
+        dataBlock = JSON.parse(blocks.replace("&quot;", "") || "{}");
+    }else{
+        dataBlock = blocks;
+    }
     window.editor = new EditorJS({
         holder: "editorjs",
 
@@ -37,7 +45,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
         //     document.getElementById("blocks").value = JSON.stringify(data);
         // },
         readOnly: true,
-        data: data,
+        data: dataBlock,
         tools: {
             header: Header,
             delimiter: Delimiter,
@@ -66,16 +74,9 @@ window.addEventListener("DOMContentLoaded", (event) => {
             },
             alert: Alert,
             iframe: Iframe,
-
         },
-        // onReady: () => {
-        //     const forms = document.querySelectorAll(".custom_form");
-        //     forms.forEach((form) => {
-        //         const submitButton = document.createElement("button");
-        //         submitButton.type = "submit";
-        //         submitButton.innerText = "Submit";
-        //         form.appendChild(submitButton);
-        //     });
-        // }
     });
-});
+}
+
+// Make it accessible globally
+window.reInitializeEditor = initializeEditor;
