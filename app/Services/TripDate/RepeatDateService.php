@@ -74,7 +74,7 @@ class RepeatDateService
             switch (strtolower(trim($tripRepeat->in))) {
                 case "daily":
                     $isTimeSlotsEnabled = true;
-                    break; 
+                    break;
                 case "weekly":
                     if($tripRepeat->when && in_array($dayName, $tripRepeat->when)){
                         $isTimeSlotsEnabled = true;
@@ -98,7 +98,7 @@ class RepeatDateService
                             $isTimeSlotsEnabled = true;
                         }
                     }
-                    break;                
+                    break;
                 default:
                     $isTimeSlotsEnabled = false;
                     break;
@@ -281,7 +281,7 @@ class RepeatDateService
             'selling' => $sellingPrice,
             'crossed' => $crossedPrice,
             'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
-            'discount_percentage' => $crossedPrice !== 0 ? ceil((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
+            'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
         ];
 
         return new static;

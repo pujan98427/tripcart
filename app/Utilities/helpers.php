@@ -498,4 +498,11 @@ if (!function_exists('nextBill')) {
             'ends_at'                   => $ends_at
         ];
     }
+
+    if (!function_exists('roundOff')) {
+        function roundOff($field = 0): float
+        {
+            return (float)number_format((float)$field, 2, '.', '');
+        }
+    }
 }

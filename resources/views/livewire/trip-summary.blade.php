@@ -122,7 +122,7 @@
 
                                         @if ($price["discount_percentage"])
                                             <span class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
-                                                {{ number_format((float)$price["discount_percentage"], 2, '.', '') }}%
+                                                {{ roundOff($price["discount_percentage"]) }}%
                                                 off
                                             </span>
                                         @endif

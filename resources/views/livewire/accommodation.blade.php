@@ -7,7 +7,7 @@
         @if($nomadTraveller == 0)
             <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
         @else
-        <span class="text-[rgb(var(--base-color-70))]"><x-svgs.AddAccommodationSvg /> </span class="text-[rgb(var(--base-color-100))]"> <span>Please choose a room(s) for</span><span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
+            <span class="text-[rgb(var(--base-color-70))]"><x-svgs.AddAccommodationSvg /></span> <span class="text-[rgb(var(--base-color-100))]">Please choose a room(s) for</span><span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
         @endif
     </span>
     <div
@@ -43,13 +43,11 @@
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
                             class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
                         @foreach($travellers as $quantity => $travellerLabel)
-                            @if($quantity > $nomadTraveller && ( $quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
-                                <option value="{{ $quantity }}" disabled>
+                            @if($quantity > $nomadTraveller && ($quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
+                                <option value="{{ $quantity }}" disabled>{{ $travellerLabel }}</option>
                             @else
-                                <option value="{{ $quantity }}">
+                                <option value="{{ $quantity }}">{{ $travellerLabel }}</option>
                             @endif
-                            {{ $travellerLabel }}
-                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -89,7 +87,6 @@
         @endif
     @endforeach
 
-
     <div
         class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
         x-transition:enter="transition ease-out duration-200"
@@ -106,7 +103,7 @@
         >
             <div
                 class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 h-full"
-                 x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
+                x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
             ></div>
 
             <div
@@ -115,18 +112,18 @@
                 <div
                     class="bg-white relative rounded-2xl   pb-20 "
                 >
-                <div class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0">
-                    <h3 class="text-tc_2xl text-center ">
-                        {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["room_type"]) ?? "Room" }}
-                    </h3>
-                    <button
-                        class="text-alert-red hover:opacity-70 "
-                        x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
-                    >
-                        <x-svgs.CrossSvg />
-                    </button>
-                   
-                </div>
+                    <div class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0">
+                        <h3 class="text-tc_2xl text-center ">
+                            {{ ($tripRooms[$selectedRoomIndex]["global_room_setting"]["room_type"]) ?? "Room" }}
+                        </h3>
+                        <button
+                            class="text-alert-red hover:opacity-70 "
+                            x-on:click="accommodationDetailToggle=!accommodationDetailToggle"
+                        >
+                            <x-svgs.CrossSvg />
+                        </button>
+
+                    </div>
                     <div class="px-8 mt-6 editor-content">
                         <div id="editorjs"></div>
                     </div>
