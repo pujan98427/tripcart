@@ -84,12 +84,16 @@ class Accommodation extends Component
             return $tripRoom;
         }, $this->tripRooms);
 
+        $this->travellers = [
+            0 => '0 Traveller',
+            1 => '1 Traveller',
+        ];
+
         if ($type === 'add') {
             $this->travellerCount++;
         } else {
             $this->travellerCount--;
         }
-
         for ($i = 2; $i <= $this->travellerCount; $i++) {
             $this->travellers[$i] = $i . ' Travellers';
         }
