@@ -15,6 +15,7 @@ class Footer extends Component
     public $showPaymentGateways = true;
     public $style_settings = null;
     public $textColor = '74, 85, 120';
+    public $location;
 
     public function mount(): void
     {
@@ -43,6 +44,7 @@ class Footer extends Component
         $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:false;
         //convert background color from hex to rgb
         $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'74, 85, 120';
+        $this->location = agencyDomainURL();
     }
 
     public function render()
@@ -53,7 +55,8 @@ class Footer extends Component
                 'paymentGateways' => $this->paymentGateways,
                 'showPaymentGateways' => $this->showPaymentGateways,
                 'copyrightMessage'=>$this->copyrightMessage,
-                'style_settings'=>$this->style_settings
+                'style_settings'=>$this->style_settings,
+                'location'=>$this->location
             ]);
     }
 
