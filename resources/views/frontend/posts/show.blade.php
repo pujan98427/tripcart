@@ -250,7 +250,7 @@
             >
                 @foreach ($related_posts as $post)
                     <div class="md:max-w-[32.1%] w-full ">
-                        <figure class="aspect-[4/3] overflow-hidden post-thumbnail">
+                        <figure class="aspect-[4/3] post-thumbnail">
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 aria-label="link"
