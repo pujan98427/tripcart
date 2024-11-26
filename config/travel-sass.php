@@ -101,4 +101,9 @@ return [
     'gtm' => [
         'id' => env('GTM_ID'),
     ],
+
+    /**
+     * Cybersource Checkout URL
+     */
+    'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/silent/pay'),
 ];

@@ -105,6 +105,7 @@ class CyberSource extends Payment
         $params['card_expiry_date'] = $card_expiry_date;
 
         Session::put($payment->session_id, $params);
+        Log::info('CyberSource Payment Params: ', $params);
         return route('cybersource-pay', $payment->session_id);
     }
 
