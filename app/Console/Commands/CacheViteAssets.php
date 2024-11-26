@@ -45,7 +45,7 @@ class CacheViteAssets extends Command
 
                     // Create a unique cache key
                     $cacheKey = "vite:asset:{$file}";
-                    Cache::put($cacheKey, $content, now()->addDay()); // Cache content for 1 day
+                    Cache::put($cacheKey, $content);
                     $cachedKeys[] = $cacheKey; // Keep track of cache keys
 
                     $this->info("Cached: {$file}");

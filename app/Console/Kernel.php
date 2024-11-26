@@ -19,7 +19,6 @@ class Kernel extends ConsoleKernel
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
         $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
-        $schedule->command('cache:vite-assets')->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
     }
 
     /**
