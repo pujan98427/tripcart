@@ -2,7 +2,6 @@
     <div
         class="bg-[rgb(var(--bg-color))] border-t border-white/[0.08] text-center md:text-left py-6 footer-section px-4 text-[rgb(var(--footer-text-color))]"
         style="
-            --bg-color: {{ $backgroundColor }};
             --footer-text-color: {{ $textColor }};
         "
     >
@@ -32,9 +31,9 @@
             @endif
         </div>
     </div>
-    @if ($style_settings && $style_settings[2] && $style_settings[2]->value)
+    @if ($style_settings && $style_settings[1] && $style_settings[1]->value)
         <style>
-            {{ $style_settings[2]->value }}
+            {{ $style_settings[1]->value }}
         </style>
     @endif
 </div>
