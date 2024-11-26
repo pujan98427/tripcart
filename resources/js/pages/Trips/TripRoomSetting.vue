@@ -144,15 +144,9 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div>
-        <div class="">
-            <h2 class="text-3xl text-base-100">Accommodation</h2>
-            <Subdued>
-                Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from
-                <router-link class="text-primary-100" :to="{ name: 'trip-global-room-setting' }" >global accommodation </router-link> setting.
-            </Subdued>
-        </div>
+       
         <div
-            class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6 mt-6"
+            class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6 "
 
         >
             <div class="space-y-1">

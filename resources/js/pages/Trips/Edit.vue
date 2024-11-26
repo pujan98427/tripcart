@@ -43,20 +43,22 @@ const customizeField = computed(() => {
             return TripItinerarySetting;
         case "IncludesSetting":
             return TripIncludesSetting;
+            case "TripInfoSetting":
+            return TripInfoSetting;
         case "PriceSetting":
             return TripPriceSetting;
         case "DateSetting":
             return TripDateSetting;
-        case "ExtraService":
-            return ExtraServices;
-        case "TripInfoSetting":
-            return TripInfoSetting;
+  
+
         case "TripMapSetting":
             return TripMapSetting;
         case "TripFaqSetting":
             return TripFaqSetting;
         case "TripOthersSetting":
             return TripOthersSetting;
+            case "ExtraService":
+            return ExtraServices;
         case "TripRoomSetting":
             return TripRoomSetting;
         default:
