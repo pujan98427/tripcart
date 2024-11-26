@@ -9,26 +9,19 @@ import Embed from "@editorjs/embed";
 import Marker from "@editorjs/marker";
 import Alert from "editorjs-alert";
 import Iframe from "@hammaadhrasheedh/editorjs-iframe";
+
 export const editorTools = {
     header: {
         class: Header,
         inlineToolbar: ["link"]
     },
-    nestedList: NestedList,
-    // list: {
-    //     class: NestedList,
-    //     inlineToolbar: true,
-    //     config: {
-    //         defaultStyle: "unordered",
-    //     },
-    // },
-    // LinkTool: {
-    //     class: LinkTool,
-    //     inlineToolbar: true,
-    //     config: {
-    //         endpoint: null,
-    //     }
-    // },
+    nestedList: {
+        class: NestedList,
+        inlineToolbar: true,
+        config: {
+            defaultStyle: "unordered",
+        },
+    },
     RawTool: {
         class: RawTool,
         inlineToolbar: true

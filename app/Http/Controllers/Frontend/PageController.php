@@ -243,9 +243,6 @@ class PageController extends Controller
                     return $post;
                 });
 
-            if (!$post) {
-                abort(404);
-            }
 
             $breadcrumbs = [
                 ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],

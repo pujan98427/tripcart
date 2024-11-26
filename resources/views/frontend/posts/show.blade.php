@@ -107,8 +107,8 @@
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
-{{--                <textarea type="hidden" id="blocks" class="hidden" name="blocks"--}}
-{{--                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>--}}
+                <textarea type="hidden" id="blocks" class="hidden" name="blocks"
+                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
             </div>
         @endif
 
@@ -331,7 +331,7 @@
         @endforeach
         // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
-            reInitializeEditor(@json($post->description ?? ''));
+            reInitializeEditor();
         });
     </script>
 @endpush

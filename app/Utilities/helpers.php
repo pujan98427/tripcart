@@ -516,7 +516,6 @@ if (!function_exists('agency')) {
     {
         if (!app()->runningInConsole()) {
             $cache_key = clientDomainKey();
-            $agency = [];
             if (Cache::has("agency_" . $cache_key)) {
                 $agency = Cache::get("agency_" . $cache_key);
             } else {
