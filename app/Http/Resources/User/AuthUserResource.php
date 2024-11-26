@@ -51,7 +51,6 @@ class AuthUserResource extends JsonResource
                 ]);
             }
         }
-
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -89,6 +88,7 @@ class AuthUserResource extends JsonResource
             'trial_remaining_days' => $trial_remaining_days,
             'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
+            'plansAndUsages'=>agencyUsages()
         ];
     }
 

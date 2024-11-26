@@ -164,8 +164,10 @@ class Paypal extends Payment
 
     private function verifyAmount(array $response): bool
     {
+        $bookingAmount = $this->booking->deposit_amount ?: $this->booking->amount;
+
         if (!empty($amountDetail = $response['purchase_units'][0]['payments']['captures'][0])) {
-            if ((float)$amountDetail['amount']['value'] == (float)$this->booking->amount) {
+            if ((float)$amountDetail['amount']['value'] == (float)$bookingAmount) {
                 return true;
             }
         }

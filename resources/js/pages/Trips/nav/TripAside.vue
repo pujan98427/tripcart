@@ -104,7 +104,7 @@ const activeTab = computed(() => {
 
 const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
-        return asideMenus.filter(item => item.name !== 'Rooms');
+        return asideMenus.filter(item => item.name !== 'Accomodation');
     }
     return asideMenus;
 });

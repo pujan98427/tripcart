@@ -59,7 +59,7 @@ return [
     /**
      * Trip cart user expired days
      */
-    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS',30),
+    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),
 
     /*
     * URLs
@@ -71,27 +71,27 @@ return [
      * Cloudflare Credentials
      */
     'cloudflare' => [
-        "email" => env('CLOUDFLARE_EMAIL',''),
-        "account_id" => env('CLOUDFLARE_ACCOUNT_ID',''),
-        "auth_token" => env('CLOUDFLARE_AUTH_TOKEN',''),
-        "global_api_key" => env('CLOUDFLARE_GLOBAL_API_KEY',''),
+        "email" => env('CLOUDFLARE_EMAIL', ''),
+        "account_id" => env('CLOUDFLARE_ACCOUNT_ID', ''),
+        "auth_token" => env('CLOUDFLARE_AUTH_TOKEN', ''),
+        "global_api_key" => env('CLOUDFLARE_GLOBAL_API_KEY', ''),
     ],
     'default_password' => 'J3V1@gB&!Sf4h2hjMwzYK',
     /**
      * Encryption
      */
     'encryption' => [
-        'key' => env('ENCRYPTION_KEY','my_secret_key'),
-        'iv' => env('ENCRYPTION_IV','1234567890123456'),
+        'key' => env('ENCRYPTION_KEY', 'my_secret_key'),
+        'iv' => env('ENCRYPTION_IV', '1234567890123456'),
     ],
     /**
      *     Secondary Mail SMTP Config
      */
-    'secondary_smtp_config'=>[
+    'secondary_smtp_config' => [
         'transport' => 'smtp',
         'host' => 'smtp.maileroo.com',
         'port' => '587',
-        'encryption'=>'tls',
+        'encryption' => 'tls',
         'username' => 'notifications@tripcart.site',
         'password' => 'd7f802322352c0e4eaa57b33',
     ],
@@ -101,4 +101,9 @@ return [
     'gtm' => [
         'id' => env('GTM_ID'),
     ],
+
+    /**
+     * Cybersource Checkout URL
+     */
+    'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/silent/pay'),
 ];

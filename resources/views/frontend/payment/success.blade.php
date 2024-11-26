@@ -123,7 +123,7 @@
                                                     <span
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
-                                                        {{  number_format((float)(($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                                                        {{  roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}%
                                                         off
                                                     </span>
                                                 @endif

@@ -50,8 +50,7 @@
                             @endforeach
                         </div>
                     </div>
-
-                    @if (count($tripRooms) > 0)
+                    @if (count($tripRooms) > 0 && $trip->type != "single day")
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
@@ -436,15 +435,16 @@
                     let totalGuests = 0;
 
                     roomCapacityInputs.forEach((input) => {
-                        const roomCapacity = parseInt(
-                            input.getAttribute('data-room-capacity'),
-                            10,
-                        );
-                        const quantity = parseInt(input.value, 10);
-
-                        if (!isNaN(quantity) && !isNaN(roomCapacity)) {
-                            totalGuests += roomCapacity * quantity;
-                        }
+                        // const roomCapacity = parseInt(
+                        //     input.getAttribute('data-room-capacity'),
+                        //     10,
+                        // );
+                        // const quantity = parseInt(input.value, 10);
+                        // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
+                        //     totalGuests += roomCapacity * quantity;
+                        // }
+                        const selectedGuests = parseInt(input.value, 10);
+                        totalGuests += selectedGuests;
                     });
                     let element = document.getElementById('accommodation_0');
                     if (totalGuests !== totalTravellers) {
