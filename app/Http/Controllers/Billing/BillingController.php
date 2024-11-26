@@ -13,7 +13,8 @@ class BillingController extends Controller
     {
         return response()->json([
             'active_plan' => currentSubscription(),
-            'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get())
+            'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get()),
+            'agency_subscription_time' => agencySubscriptionTime(),
         ], 200);
     }
 }

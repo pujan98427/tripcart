@@ -20,8 +20,6 @@ class PaymentPlan extends Model
         'annual_charge',
         'annual_price_key',
         'features',
-        'storage_space',
-        'email_size',
         'plan_order'
     ];
 
