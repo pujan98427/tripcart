@@ -304,7 +304,7 @@ const CheckoutTo = (url) => {
                                         `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                                     )
                                 "
-                                class="rounded-lg block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold py-3 px-8 text-center pointer-events-none"
+                                class="rounded  block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
                             >
                                 Your Current Plan
@@ -375,7 +375,7 @@ const CheckoutTo = (url) => {
                                 `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                             )
                         "
-                        class="rounded-lg block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold py-3 px-8 text-center pointer-events-none"
+                        class="rounded  block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                         disabled="true"
                     >
                         Your Current Plan
