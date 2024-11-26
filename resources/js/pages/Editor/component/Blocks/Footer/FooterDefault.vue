@@ -63,21 +63,24 @@ onMounted(() => {
     <component :is="'style'">
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
+    <!-- removed text color from below line -->
     <footer class=" footer-credit  border-t  border-white/[0.08]"
     :style="`--footer-text-color:${props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(74, 85, 120)'}`"
     >
-        <div class="bg-white   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))] "
+        <div class="bg-white   text-center md:text-left py-6 px-4   "
        >
-            <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length)? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
-                <p class='footer-credit text-tc_sm copyright-msg' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
+       <!-- changed && to || in the below line -->
+            <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length)? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
+                <!-- added text color here -->
+                <p class='footer-credit text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
                 <div class="payment-support text-white flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length">
-                    <figure class="payment-thumbnail" v-for="(payment_gateway,index) in paymentGateways" :key="index">
-                        <img :alt="payment_gateway.name" :title="payment_gateway.name" :src="'/'+payment_gateway.icon">
+                    <figure class="payment-thumbnail " v-for="(payment_gateway,index) in paymentGateways" :key="index">
+                        <img class="h-7" :alt="payment_gateway.name" :title="payment_gateway.name" :src="'/'+payment_gateway.icon">
                     </figure>
                 </div>
                 <div>
-                    <a href="https://tripcart.com/?utm_source=powered_by_tripcart&utm_medium=footer&utm_campaign=footer_link&utm_term=everesttrips.com" target="_blank" rel="no-follow">
-                        <p>Powered by</p>
+                    <a href="javascript:void(0);" target="_blank" class="text-[15px] inline-flex gap-1" rel="no-follow">
+                        <p class="text-[#4A5578]">Powered by</p>
                         <svg width="83" height="24" viewBox="0 0 83 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0315 24.0001C18.6764 24.0001 24.0632 18.6275 24.0632 12C24.0632 5.3726 18.6764 0 12.0315 0C5.38654 0 -0.000244141 5.3726 -0.000244141 12C-0.000244141 18.6275 5.38654 24.0001 12.0315 24.0001ZM1.74581 12.1467C1.74513 12.0979 1.74478 12.049 1.74478 12C1.74478 6.33381 6.3503 1.74043 12.0315 1.74043C17.6705 1.74043 22.2498 6.26588 22.3174 11.8741L18.0117 7.94088L17.4807 7.45583L16.9388 7.92871L16.2681 8.51403L12.721 5.32566L12.1792 4.83864L11.6404 5.32899L8.15535 8.50072L7.53965 7.94004L7.00251 7.4509L6.46072 7.93488L1.74581 12.1467ZM1.9631 14.1127L6.99214 9.62026L7.61287 10.1855L8.15503 10.6792L8.69734 10.1857L12.1859 7.01075L15.7218 10.189L16.2524 10.6659L16.7899 10.1968L17.4562 9.61534L22.1428 13.8964C21.9338 15.0118 21.5439 16.0636 21.0045 17.0205L12.7182 9.64141L12.1841 9.16579L11.6486 9.63986L3.14387 17.1691C2.59616 16.2344 2.19246 15.2055 1.9631 14.1127ZM4.07166 18.4993C4.42639 18.9309 4.81573 19.3332 5.23545 19.7019L11.6504 14.0565L12.1865 13.5848L12.7191 14.0605L18.9316 19.6092C19.3532 19.2287 19.743 18.8138 20.0966 18.369L12.181 11.3201L4.07166 18.4993ZM17.6312 20.6077L12.1786 15.7377L6.55512 20.6865C7.01729 20.9769 7.50427 21.2317 8.01216 21.4469L11.6515 18.2556L12.184 17.7887L12.7152 18.257L16.2404 21.3643C16.7251 21.1473 17.1898 20.8939 17.6312 20.6077ZM14.4864 21.9657L12.1812 19.9337L9.80382 22.0184C10.5211 22.1764 11.2666 22.2596 12.0315 22.2596C12.8775 22.2596 13.6997 22.1578 14.4864 21.9657Z" fill="#111322"/>
                             <path d="M78.8915 14.1855V10.3884H77.5964V8.63125H78.8915V6.78479H80.8565V8.63125H82.1665V10.3884H80.8565V14.0813C80.8565 14.7663 80.9458 15.2874 81.4817 15.2874C81.8241 15.2874 82.3302 15.1981 82.6279 15.0492L83.0001 16.9552C82.6875 17.1041 81.7943 17.3126 81.2286 17.3126C79.8591 17.3126 78.8915 16.4489 78.8915 14.1855Z" fill="#111322"/>
