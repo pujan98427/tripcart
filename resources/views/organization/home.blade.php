@@ -40,7 +40,7 @@
                     <h2 class="text-6xl md:text-[4rem]  font-bold   text-[rgb(var(--white-color))] md:leading-[1.18]">Let’s Explore Next Great Adventure!</h2>
                     <p class="mt-6 text-[rgb(var(--white-color))]">Explore and book a great experience.</p>
                     <a href=""
-                        class="inline-block px-10 py-3.5 bg-[rgb(var(--white-color))]  mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                        class="inline-block px-10 py-3.5 bg-[rgb(var(--white-color))]  mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
                         Explore Now
                     </a>
                 </div>
@@ -158,10 +158,10 @@
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class="  inline-flex items-center">
-                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
-                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Solukhumbu</a>,
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Nepal</a>
                     </div>
-                    <h2 class="text-tc_2xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <h2 class="text-tc_2xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Everest Base Camp Trek Without Lukla Flight</a></h2>
                     <div class="mt-6">
                         <ul
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4">
@@ -221,6 +221,7 @@
                             <strong class="text-tc_4xl">$339</strong>
                         </span>
                         <a href=""
+                            aria-label="link"
                             class="group relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5">View
                             Details</a>
                     </div>
@@ -231,6 +232,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
+            aria-label="link"
             class=" inline-block group rounded-lg w-full text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">View
             All Packages</a>
     </div>
@@ -240,7 +242,7 @@
         <figure class="md:basis-[572px]">
             <img class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
                 src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
-                alt="">
+                alt="about us image">
         </figure>
         <div class="flex-1">
             <h2 class="text-6xl ">Unleashing the Power of Your Wanderlust </h2>
@@ -255,6 +257,7 @@
                 </p>
             </div>
             <a href=""
+                aria-label="link"
                 class=" inline-block group rounded-lg  mt-10 text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">More
                 About Us</a>
 
@@ -277,7 +280,7 @@
                 <div class="absolute bottom-0 text-center left-0 right-0  ">
                     <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                         <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                            <h3 class="text-tc_xl text-[rgb(var(--white-color))]"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a> </h3>
+                            <h3 class="text-tc_xl text-[rgb(var(--white-color))]"><a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Nepal</a> </h3>
                             
                             <p class=" text-[rgb(var(--white-color))] mt-2  ">
                                 1,238 tours
@@ -286,7 +289,7 @@
                         </div>
                         <div
                             class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                            <a href="" class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all   bg-gradient-custom">Explore All Tours</a>
+                            <a href="" aria-label="link" class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all   bg-gradient-custom">Explore All Tours</a>
                         </div>
                     </div>
                 </div>
@@ -296,7 +299,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-            class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Destinations</a>
+            class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 " aria-label="link">View All Destinations</a>
     </div>
 </div>
 
@@ -312,10 +315,10 @@
                 </figure>
                 <div class="px-6 pt-4 pb-8  ">
                     <div class="  inline-flex items-center">
-                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
-                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Solukhumbu</a>,
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Nepal</a>
                     </div>
-                    <h2 class="text-tc_lg mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <h2 class="text-tc_lg mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Everest Base Camp Trek Without Lukla Flight</a></h2>
                     <div class="border-t border-[rgb(var(--base-color-20))] my-4"></div>
                     <div class="">
                         <ul
@@ -381,6 +384,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
+        aria-label="link"
         class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Packages</a>
     </div>
 </div>
@@ -399,7 +403,7 @@
                 </figure>
                 <div class=" pt-6 ">
                     
-                    <h2 class="text-tc_xl  "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Adventure 
+                    <h2 class="text-tc_xl  "><a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Adventure 
                     </a></h2>
                     <p class="text-[rgb(var(--base-color-40))]   mt-1">72 tours</p>
                 </div>
@@ -409,6 +413,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
+        aria-label="link"
         class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Activities</a>
     </div>
 </div>
@@ -422,6 +427,7 @@
                 
             </div>
             <a href=""
+                aria-label="link"
                 class=" inline-block group rounded-lg  mt-8 text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Plan Your Trip</a>
         </div>
         <figure class="md:basis-[561px]">
@@ -439,7 +445,7 @@
             <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travellers</p>
         </div>
        
-            <a href="" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 md:px-20 ">View All Photos</a>
+            <a href="" aria-label="link" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 md:px-20 ">View All Photos</a>
         
     </div>
     
@@ -466,7 +472,7 @@
 
     </div>
     <div class="block md:hidden text-center mt-6 max-w-[326px] w-full mx-auto">
-        <a href="" class="inline-block group text-center relative w-full  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Photos</a>
+        <a href="" aria-label="link" class="inline-block group text-center relative w-full  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Photos</a>
     </div>
 </div>
 <div class="mt-10 md:mt-24 ">
@@ -491,15 +497,15 @@
                             </span> Travel_Engine
                         </span>
                         <span class="inline-flex items-center gap-2           ">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                            <a href="" aria-label="link" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                            <a href="" aria-label="link" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                         </span>
                     </div>
-                    <h2 class="text-tc_2xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
+                    <h2 class="text-tc_2xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
                     <p class="mt-2  ">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group" aria-label="link">
                         Read more  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
@@ -513,7 +519,7 @@
 
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <a href="" class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Articles</a>
+        <a href="" class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 " aria-label="link">View All Articles</a>
     </div>
 </div>
 <div class="mt-10 md:mt-24 container-1320 mx-auto">

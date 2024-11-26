@@ -607,6 +607,7 @@
                 </template>
                     <div class="px-8 mt-5">
                         <a
+                            aria-label="link"
                             :href="
                                 booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
                                 ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` 

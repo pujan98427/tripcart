@@ -9,7 +9,10 @@
   "license": "MIT",
   "require": {
     "php": "^8.1",
+    "ext-curl": "*",
     "ext-gd": "*",
+    "ext-openssl": "*",
+    "ext-simplexml": "*",
     "ahmedsaoud31/laravel-permission-to-vuejs": "dev-master",
     "alaminfirdows/laravel-editorjs": "^2.1",
     "cybersource/rest-client-php": "^0.0.55",
@@ -24,14 +27,12 @@
     "laravel/sanctum": "^3.3",
     "laravel/socialite": "^5.11",
     "laravel/tinker": "^2.8",
+    "lexo/defer-vite": "^1.0",
     "livewire/livewire": "^3.4",
     "spatie/eloquent-sortable": "^4.2",
     "spatie/laravel-permission": "^6.7",
     "spatie/laravel-sitemap": "^7.2",
-    "srmklive/paypal": "~3.0",
-      "ext-curl": "*",
-      "ext-simplexml": "*",
-      "ext-openssl": "*"
+    "srmklive/paypal": "~3.0"
   },
   "require-dev": {
     "barryvdh/laravel-debugbar": "^3.9",

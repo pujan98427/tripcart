@@ -4,49 +4,49 @@
 @endsection
 @push("styles")
     @vite('resources/js/editor.js')
-@endpush
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
         }
-    }
 
-    @supports (animation-timeline: view()) {
-        .editor-content img {
-            animation: fade-in2 linear forwards;
-            animation-timeline: view();
-            animation-range: entry -100px;
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
         }
-    }
-    @keyframes fade-in2 {
-        from {
-            opacity: 0;
-            scale: 0.95;
+
+        @supports (animation-timeline: view()) {
+            .editor-content img {
+                animation: fade-in2 linear forwards;
+                animation-timeline: view();
+                animation-range: entry -100px;
+            }
         }
-        to {
-            opacity: 1;
-            scale: 1;
+        @keyframes fade-in2 {
+            from {
+                opacity: 0;
+                scale: 0.95;
+            }
+            to {
+                opacity: 1;
+                scale: 1;
+            }
         }
-    }
-    .has-featured-image
-        :is(
-            .title,
-            .breadcrumb-icon,
-            .breadcrumb-icon,
-            .breadcrumb span a,
-            .breadcrumb span
-        ) {
-        color: rgb(var(--white-color));
-    }
-    .has-featured-image :is(.breadcrumb span a:hover) {
-        color: rgb(var(--primary-color-100));
-    }
-</style>
+        .has-featured-image
+            :is(
+                .title,
+                .breadcrumb-icon,
+                .breadcrumb-icon,
+                .breadcrumb span a,
+                .breadcrumb span
+            ) {
+            color: rgb(var(--white-color));
+        }
+        .has-featured-image :is(.breadcrumb span a:hover) {
+            color: rgb(var(--primary-color-100));
+        }
+    </style>
+@endpush
 {{-- @push("styles") --}}
 {{-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> --}}
 {{-- @endpush --}}

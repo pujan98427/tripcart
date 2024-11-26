@@ -6,6 +6,7 @@
             @foreach ($slide_galleries as $index => $gallery)
                 <a
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
+                    aria-label="link"
                     onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
                 @if($index > 0 && isset($gallery["thumbnail_image"]))

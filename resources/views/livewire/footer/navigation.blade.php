@@ -6,6 +6,7 @@
                 <li>
                     <a
                         href="{{ $navigation['link'] }}"
+                        aria-label="link"
                         class="hover:text-[rgb(var(--primary-color-100))]"
                         >{{ $navigation['name'] }}
                     </a>

@@ -4,49 +4,49 @@
 @endsection
 @push("styles")
     @vite('resources/js/editor.js')
-@endpush
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
+        }
+
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
+        }
+
+        .ce-block__content {
+            position: relative;
+            max-width: none;
+            margin: 0 auto;
+            -webkit-transition: background-color .15s ease;
+            transition: background-color .15s ease;
+        }
+
+        .editorjs {
+            width: 60%;
+            margin-left: 20%;
+            border: 2px solid #f1f3f5;
+            box-sizing: border-box;
+        }
+        @supports (animation-timeline: view()){
+        .editor-content img{
+
+            animation:fade-in2 linear forwards;
+            animation-timeline:view();
+            animation-range:entry -100px;
         }
     }
+    @keyframes fade-in2{
+        from {
 
-    .ce-block__content {
-        position: relative;
-        max-width: none;
-        margin: 0 auto;
-        -webkit-transition: background-color .15s ease;
-        transition: background-color .15s ease;
+        opacity: 0;
+        scale: 0.95;
     }
-
-    .editorjs {
-        width: 60%;
-        margin-left: 20%;
-        border: 2px solid #f1f3f5;
-        box-sizing: border-box;
+        to{ opacity: 1;  scale:1;}
     }
-    @supports (animation-timeline: view()){
-    .editor-content img{
-
-        animation:fade-in2 linear forwards;
-        animation-timeline:view();
-        animation-range:entry -100px;
-    }
-}
-@keyframes fade-in2{
-    from {
-
-    opacity: 0;
-    scale: 0.95;
-  }
-    to{ opacity: 1;  scale:1;}
-}
-</style>
+    </style>
+@endpush
 @section('content')
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
@@ -65,7 +65,8 @@
                 <a href="{{ $postCategory->parent_id ?
                     route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
                     route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
+                    aria-label="link"
+                    class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
@@ -78,6 +79,7 @@
                 @if ($post->author)
                     <span>
                 Written by: <a
+                            aria-label="link"
                             class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
                             href="{{ route("author.index", ["username" => $post->author->slug ??
                     $post->author->id]) }}/">{{ $post->author->full_name }}</a>
@@ -120,12 +122,13 @@
                     <div class=" flex-1 prev-post">
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                            aria-label="link"
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -135,7 +138,8 @@
                 @if($next_post)
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                            aria-label="link"
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
@@ -143,7 +147,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a aria-label="link" class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -161,7 +165,7 @@
                 <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
                         <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"
-                            loading="lazy" src="{{ $post->author->avatar }}" alt="">
+                            loading="lazy" src="{{ $post->author->avatar }}" alt="author avatar">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
                     @endif
@@ -179,6 +183,7 @@
                             <a
                                 href="{{$post->author->facebook_link}}"
                                 target="_blank"
+                                aria-label="link"
                                 class="    text-[#1877F2] social-icon"
                             >
                                 <x-svgs.FacebookBrandSvg />
@@ -189,6 +194,7 @@
                             <a
                                 href="{{$post->author->twitter_link}}"
                                 target="_blank"
+                                aria-label="link"
                                 class="  text-[#1877F2] social-icon"
                             >
                                 <x-svgs.TwitterBrandSvg />
@@ -199,6 +205,7 @@
                             <a
                                 href="{{$post->author->linkedin_link}}"
                                 target="_blank"
+                                aria-label="link"
                                 class=" text-[#1877F2] hover:opacity-90  social-icon"
                             >
                                 <x-svgs.LinkedInBrandSvg />
@@ -209,6 +216,7 @@
                             <a
                                 href="{{$post->author->youtube_link}}"
                                 target="_blank"
+                                aria-label="link"
                                 class=" text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
                                 <x-svgs.YoutubeBrandSvg />
@@ -219,6 +227,7 @@
                             <a
                                 href="{{$post->author->instagram_link}}"
                                 target="_blank"
+                                aria-label="link"
                                 class="   text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
                                 <x-svgs.InstagramBrandSvg />
@@ -241,9 +250,10 @@
             >
                 @foreach ($related_posts as $post)
                     <div class="md:max-w-[32.1%] w-full ">
-                        <figure class="aspect-[4/3] overflow-hidden post-thumbnail">
+                        <figure class="aspect-[4/3] post-thumbnail">
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                aria-label="link"
                             >
                                 @if ($post->featured_image)
                                     <img
@@ -251,7 +261,7 @@
                                         src="{{ $post->featured_image }}"
                                         width="100%"
                                         class="rounded-t-2xl w-full h-full object-cover"
-                                        alt=""
+                                        alt="{{count($post->galleries) > 0 && $post->galleries[0] && $post->galleries[0]->alt_text ? $post->galleries[0]->alt_text : 'Related Posts Image'}}"
                                         srcset=""
                                     />
                                 @else
@@ -273,13 +283,15 @@
                                     <a href="{{ $postCategory->parent_id ?
                                                 route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
                                                 route("category.index", ["slug" => $postCategory->slug]) }}/"
-                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                        aria-label="link"
+                                        class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>
                             <h3 class="text-tc_lg mt-4 break-words post-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
+                                    aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
@@ -288,6 +300,7 @@
 
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
                                 Read more

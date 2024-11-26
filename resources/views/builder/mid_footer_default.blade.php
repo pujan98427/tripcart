@@ -26,7 +26,7 @@
                         @if ($showLogo)
                             <div class="">
                                 <figure class="site-logo">
-                                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="/">
+                                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " aria-label="link" href="/">
                                         @if ($siteLogo)
                                             <img
                                                 loading="lazy"
@@ -57,7 +57,7 @@
                                                 </svg>
                                             @endif
                                         </span>
-                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
+                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" aria-label="link" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
                                     </div>
                                 @endforeach
                             </div>

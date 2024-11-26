@@ -1,16 +1,18 @@
 @extends("layouts.master")
 
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+@push("styles")
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
         }
-    }
-</style>
+
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
+        }
+    </style>
+@endpush
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => "Blogs"])
 @endsection
@@ -45,6 +47,7 @@
                             <figure class="aspect-[4/3] overflow-hidden">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    aria-label="link"
                                 >
                                     @if ($post->featured_image)
                                         @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
@@ -98,6 +101,7 @@
                                             <a
                                                 href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                                aria-label="link"
                                             >
                                                 {{ $postCategory->title }}
                                             </a>
@@ -105,6 +109,7 @@
                                             <a
                                                 href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                                aria-label="link"
                                             >
                                                 {{ $postCategory->title }}
                                             </a>
@@ -115,6 +120,7 @@
                                     <a
                                         href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
+                                        aria-label="link"
                                     >
                                         {{ $post->title }}
                                     </a>
@@ -128,6 +134,7 @@
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                     class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
+                                    aria-label="link"
                                 >
                                     Read more
                                     <span

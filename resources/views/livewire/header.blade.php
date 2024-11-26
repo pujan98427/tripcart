@@ -86,21 +86,24 @@
                 <div class="flex items-center gap-8">
                     <div class="flex items-center gap-8  ">
                         <a href=" "
+                            aria-label="link"
                             class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-tc_xs">
                             <x-svgs.FacebookSvg />
                         </a>
                         <a href=""
+                            aria-label="link"
                             class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-tc_xs">
                             <x-svgs.TwitterSvg />
                         </a>
                       
                         <a href=""
+                            aria-label="link"   
                             class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
                             <x-svgs.InstagramSvg />
                         </a>
     
                     </div>
-                    <a href="" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
+                    <a href="" aria-label="link" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
                         Departure Calendar  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -134,6 +137,7 @@
                             <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
                                 @if (count($navigation['links']) < 1)
                                     <a href="{{ $navigation['link'] }}"
+                                        aria-label="link"
                                         class="group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
                                 @else
                                     <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
@@ -149,6 +153,7 @@
                                                 class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
                                                 @if (count($secondLevel['links']) > 0)
                                                     <a href="{{ $secondLevel['link'] }}"
+                                                        aria-label="link"
                                                         class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]">
                                                         {{ $secondLevel['name'] }}
                                                         <span class="inline-block rotate-90 text-base-90">
@@ -160,12 +165,14 @@
                                                         @foreach ($secondLevel['links'] as $thirdLevel)
                                                             <li class="relative group">
                                                                 <a href="{{ $thirdLevel['link'] }}"
+                                                                    aria-label="link"
                                                                     class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
                                                             </li>
                                                         @endforeach
                                                     </ul>
                                                 @else
                                                     <a href="{{ $secondLevel['link'] }}"
+                                                        aria-label="link"
                                                         class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $secondLevel['name'] }}</a>
                                                 @endif
                                             </li>
@@ -179,6 +186,7 @@
                 </div>
                 <div class=" ">
                     <a href="#"
+                        aria-label="link"
                         class="group inline-flex items-center gap-2 text-[rgb(var(--white-color))] rounded-full bg-gradient-custom  font-medium transition-all     px-5 py-3">
                         Customized Tours
                         <x-svgs.ArrowLongRightSvg />
@@ -208,6 +216,7 @@
                                             @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
                                             @if (count($navigation['links']) < 1)
                                                 <a href="{{ $navigation['link'] }}"
+                                                    aria-label="link"
                                                     class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
                                             @else
                                                 <span
@@ -236,12 +245,14 @@
                                                                     @foreach ($secondLevel['links'] as $thirdLevel)
                                                                         <li class="relative group">
                                                                             <a href="{{ $thirdLevel['link'] }}"
+                                                                                aria-label="link"
                                                                                 class=" py-2 inline-block hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
                                                                         </li>
                                                                     @endforeach
                                                                 </ul>
                                                             @else
                                                                 <a href="{{ $secondLevel['link'] }}"
+                                                                    aria-label="link"
                                                                     class=" py-2 inline-block hover:text-[rgb(var(--primary-color-100))]">{{ $secondLevel['name'] }}</a>
                                                             @endif
                                                         </li>
@@ -254,6 +265,7 @@
                             </div>
                             <div class="py-6">
                                 <a href="#"
+                                    aria-label="link"
                                     class="group  inline-flex items-center gap-2 text-[rgb(var(--white-color))] rounded-full bg-gradient-custom    font-medium transition-all     px-5 py-3">
                                     Customized Tours
                                     <x-svgs.ArrowLongRightSvg />
