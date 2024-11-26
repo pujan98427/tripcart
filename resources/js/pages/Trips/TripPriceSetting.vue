@@ -440,7 +440,7 @@ function errorMessage(
                                                 >({{ currency }})</span
                                             >
                                             <span
-                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
@@ -499,7 +499,7 @@ function errorMessage(
                                             >({{ currency }})</span
                                         >
                                         <span
-                                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                         >
                                             <HelpToolSvg />
                                             <ToolTip
