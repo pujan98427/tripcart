@@ -569,9 +569,11 @@
                                                         }
                                                     "
                                                     :class="{
-                                                        'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time
+                                                        'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time,
+                                                        'bg-[rgba(var(--base-color-100),0.1)] cursor-auto': slot.status!=='Available',
+                                                        'hover:bg-[rgba(var(--primary-color-100),0.1)] cursor-pointer': slot.status=='Available'
                                                     }"
-                                                    class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] hover:bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--base-color-100))]"
+                                                    class=" px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  text-[rgb(var(--base-color-100))]"
                                                 >
                                                     <span
                                                         x-text="formatTimeWithMeridian(slot.time)"
