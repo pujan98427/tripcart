@@ -17,7 +17,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -127,7 +126,7 @@ class GenerateSitemap implements ShouldQueue
         $posts = Post::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($posts as $post) {
-            $url = $this->formatUrl($domain, "/blog/{$post->slug}");
+            $url = $this->formatUrl($domain, "/{$post->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)

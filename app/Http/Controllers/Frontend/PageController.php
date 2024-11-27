@@ -53,10 +53,7 @@ class PageController extends Controller
         // Define the path to the sitemap file inside the public folder
         $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
 
-        // Check if the file exists
-        if (!File::exists($path)) {
-            GenerateSitemap::dispatch($agency->domain);
-        }
+        GenerateSitemap::dispatch($agency->domain);
 
         // Get the sitemap file content
         $sitemapContent = File::get($path);
@@ -68,7 +65,6 @@ class PageController extends Controller
 
     public function robots()
     {
-
         $lines = [
             'User-agent: *',
         ];
@@ -209,7 +205,7 @@ class PageController extends Controller
                 ->wherePublished(!$isPreview)
                 ->first();
 
-            if (!$post) {
+            if (!$post || !is_null($parentSlug)) {
                 abort(404);
             }
 

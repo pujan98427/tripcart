@@ -261,11 +261,11 @@ console.log(paymentGateways);
                                             {{ paymentGateway.name }}
                                             <span
                                                 v-if="paymentGateway.type == 'book_now_and_pay_later'"
-                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    class=" !z-[99999]"
                                                     :centerMode="true"
                                                     >Allow booking without advance payment. But, if another booking is made with advance payment for the same slot, the paid booking takes the slot, canceling the unpaid booking.
                                                 </ToolTip>

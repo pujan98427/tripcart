@@ -431,6 +431,7 @@ const isAllChecked = computed(() => {
                                                                     ></span>
                                                                     Edit
                                                                 </span>
+                                                                
                                                             </router-link>
                                                             <span
                                                                 class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"

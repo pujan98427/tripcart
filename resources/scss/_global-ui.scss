@@ -338,8 +338,11 @@ option[disabled]:not([value="null"]) {
 }
 
 .embed-tool{
-    @apply pt-[56.25%];
+    @apply pt-[56.25%] my-2;
     .embed-tool__content{
         @apply absolute inset-0 h-full w-full;
     }
-} 
+}
+.cdx-alert{
+    margin: .4em 0;
+}
