@@ -3,11 +3,11 @@
     @error('accommodation')
     <span class="text-red-500 mb-2">{{ $message }}</span>
     @enderror
-    <span class="mt-4 inline-flex items-center space-x-2 py-1.5  text-tc_sm  rounded-full  {{$nomadTraveller == 0 ? 'text-[rgb(var(--primary-color-100))] bg-[rgba(var(--primary-color-100),0.1)] pl-2 pr-6 font-medium' : 'bg-base-20  px-6'}}">
+    <span class="mt-4 inline-flex  flex-wrap relative space-x-2 py-1.5  text-tc_sm  rounded-full  {{$nomadTraveller == 0 ? 'text-[rgb(var(--primary-color-100))] bg-[rgba(var(--primary-color-100),0.1)] pl-8 pr-6 font-medium' : 'bg-base-20 pl-12 pr-6'}}">
         @if($nomadTraveller == 0)
-            <span class="text-[rgb(var(--primary-color-100))]"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
+            <span class="text-[rgb(var(--primary-color-100))] absolute top-2 left-3"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
         @else
-            <span class="text-[rgb(var(--base-color-70))]"><x-svgs.AddAccommodationSvg /></span> <span class="text-[rgb(var(--base-color-100))]">Please choose a room(s) for</span><span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span>
+            <span class="text-[rgb(var(--base-color-70))]  absolute top-2 left-6 "><x-svgs.AddAccommodationSvg /></span> <span class="text-[rgb(var(--base-color-100))]">Please choose a room(s) for <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span></span>
         @endif
     </span>
     <div
@@ -41,7 +41,7 @@
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
                             data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
-                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
+                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl  max-w-[260px]">
                         @foreach($travellers as $quantity => $travellerLabel)
                             @if($quantity > $nomadTraveller && ($quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
                                 <option value="{{ $quantity }}" disabled>{{ $travellerLabel }}</option>
