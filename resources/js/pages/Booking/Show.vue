@@ -23,6 +23,8 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
+import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
+import Modal from "@/components/Modal.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -31,6 +33,7 @@ const router = useRouter();
 const toast = createToaster();
 
 const editable = ref(false);
+const paymentComplete = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
 const rooms = ref([]);
@@ -356,6 +359,11 @@ function handleDate(date, type): void {
 
 function goBack(): void {
     router.go(-1);
+}
+
+function closeCompletedModal() {
+    document.body.classList.remove("overflow-hidden");
+    paymentComplete.value = false;
 }
 </script>
 
@@ -974,12 +982,15 @@ function goBack(): void {
                                                     placeholder="$6000"
                                                     type="number"
                                                     class="min-h-[56px] rounded-r-[0]"
-                                                    v-model="booking.payment.total"
+                                                    v-model="
+                                                        booking.payment.total
+                                                    "
                                                     readonly
                                                 />
                                                 <span
                                                     class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                >{{ currency}}</span>
+                                                    >{{ currency }}</span
+                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -1074,7 +1085,10 @@ function goBack(): void {
                                     Booking Summary
                                 </h4>
                                 <div class="my-4 border-base-30 border-b"></div>
-                                <div class="space-y-3" v-if="booking.trip?.type=='single day'">
+                                <div
+                                    class="space-y-3"
+                                    v-if="booking.trip?.type == 'single day'"
+                                >
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
@@ -1082,36 +1096,50 @@ function goBack(): void {
                                             >Duration:</label
                                         >
                                         <strong class="flex-1">
-                                            {{ booking.trip.hours?`${booking.trip.hours} hrs`:'' }}
-                                            {{ booking.trip.minutes?`${booking.trip.minutes} mins`:'' }}
+                                            {{
+                                                booking.trip.hours
+                                                    ? `${booking.trip.hours} hrs`
+                                                    : ""
+                                            }}
+                                            {{
+                                                booking.trip.minutes
+                                                    ? `${booking.trip.minutes} mins`
+                                                    : ""
+                                            }}
                                         </strong>
                                     </div>
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
-                                            > Date: </label
-                                        >
+                                        <label class="basis-[135px]">
+                                            Date:
+                                        </label>
                                         <strong class="flex-1">
-                                            {{ booking?.bookingDate?.date??booking.date.start }}
+                                            {{
+                                                booking?.bookingDate?.date ??
+                                                booking.date.start
+                                            }}
                                         </strong>
                                     </div>
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
-                                            > Time: </label
-                                        >
+                                        <label class="basis-[135px]">
+                                            Time:
+                                        </label>
                                         <strong class="flex-1">
-                                            {{ booking?.bookingDate?.time??'-' }}
+                                            {{
+                                                booking?.bookingDate?.time ??
+                                                "-"
+                                            }}
                                         </strong>
                                     </div>
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
-                                            > No. of Travellers: </label
-                                        >
+                                        <label class="basis-[135px]">
+                                            No. of Travellers:
+                                        </label>
                                         <strong class="flex-1">
                                             {{
                                                 booking.travelers.total
@@ -1301,10 +1329,70 @@ function goBack(): void {
                                     </div>
                                 </div>
                             </div>
+                            <div class="mt-6 px-6">
+                                <button @click="paymentComplete = !paymentComplete"
+                                    class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
+                                >
+                                    <span
+                                        class="w-12 h-12 bg-white text-secondary-100 rounded-full flex items-center justify-center"
+                                    >
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
+                                                fill="currentcolor"
+                                            />
+                                        </svg>
+                                    </span>
+                                    Mark Payment Complete
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
+            <Modal v-if="paymentComplete"
+                class=""
+                :max-height="'max-height-auto'"
+                 :maxWidth="'max-w-[537px]'"
+                :overflow-true="'overflow-y-hidden'"
+                title=""
+                @closeModal="closeCompletedModal"
+            >
+                <div class="text-center">
+                    <span
+                        class="w-12 h-12 mx-auto text-white bg-secondary-100 rounded-full flex items-center justify-center"
+                    >
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
+                                fill="currentcolor"
+                            />
+                        </svg>
+                    </span>
+                    <h3 class="mt-4 text-xl">Mark This Payment Complete</h3>
+                    <p class="mt-3 text-base-70">
+                        By confirming, you acknowledge that this payment will be
+                        marked as complete and cannot be reversed. Please ensure
+                        all details are accurate before proceeding. Are you
+                        certain you want to finalize this action?
+                    </p>
+                    <div class="mt-6">
+                        <Button>Confirm!</Button>
+                    </div>
+                </div>
+            </Modal>
         </main>
     </Layout>
 </template>

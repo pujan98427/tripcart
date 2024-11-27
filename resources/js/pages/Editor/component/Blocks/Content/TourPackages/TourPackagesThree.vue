@@ -441,14 +441,20 @@ function showMoreDestinations(index) {
                             >
                                 <span
                                     >{{
-                                        Math.ceil(
-                                            ((trip.default_price.crossed_price -
+                                        // Math.ceil(
+                                        //     ((trip.default_price.crossed_price -
+                                        //         trip.default_price
+                                        //             .selling_price) *
+                                        //         100) /
+                                        //         trip.default_price
+                                        //             .crossed_price,
+                                        // )
+                                            parseFloat(Number(((trip.default_price.crossed_price -
+                                                        trip.default_price
+                                                            .selling_price) *
+                                                    100) /
                                                 trip.default_price
-                                                    .selling_price) *
-                                                100) /
-                                                trip.default_price
-                                                    .crossed_price,
-                                        )
+                                                    .crossed_price).toFixed(2))
                                     }} </span
                                 >% Off
                             </span>

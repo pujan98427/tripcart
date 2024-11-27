@@ -431,12 +431,10 @@ function showMoreDestinations(index) {
                             <span
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
-                                    Math.ceil(
-                                        ((trip.default_price.crossed_price -
-                                            trip.default_price.selling_price) *
-                                            100) /
-                                            trip.default_price.crossed_price,
-                                    )
+                                    parseFloat(Number(((trip.default_price.crossed_price -
+                                                    trip.default_price.selling_price) *
+                                                100) /
+                                            trip.default_price.crossed_price).toFixed(2))
                                 }}% Off</span
                             >
                         </div>
