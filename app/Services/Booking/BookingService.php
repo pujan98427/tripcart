@@ -10,6 +10,7 @@ use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -157,21 +158,37 @@ class BookingService extends SetterService
     {
         $agency = Agency::where('id', $booking->agency_id)->first();
         $currencySymbol = $agency->currency ?? '$';
+        $cacheKey = $agency->domain . '_currency_code';
+
+        $requiredFormattedCurrencyCode = 'usd';
+        if(Cache::has($cacheKey)){
+            $requiredFormattedCurrencyCode = Cache::get($cacheKey);
+        }else{
+            $requiredFormattedCurrencyCode = self::getCodeBasedOnSymbol($currencySymbol);
+        }
+        return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
+    }
+
+    public static function getCodeBasedOnSymbol($symbol)
+    {
         $path = public_path('js/currencies.json');
         $currencies = \File::get($path);
         $currencyJson = json_decode($currencies, true);
 
-        $requiredFormattedCurrencyCode = '';
+        $currencyCode = 'usd';
         foreach ($currencyJson as $currency) {
-            if ($currency['symbol'] == $currencySymbol) {
-                $requiredFormattedCurrencyCode = $currency['code'];
-                if ($isCodeInUpperCase) {
-                    $requiredFormattedCurrencyCode = strtoupper($currency['code']);
-                }
+            if ($currency['symbol'] === $symbol) {
+                $currencyCode = $currency['code'];
                 break;
             }
         }
-        return $requiredFormattedCurrencyCode;
+        $cacheKey = agency('domain') . '_currency_code';
+        // Updating cache data
+        if(Cache::has($cacheKey)){
+            Cache::forget($cacheKey);
+        }
+        Cache::put($cacheKey, $currencyCode);
+        return $currencyCode;
     }
 
     public static function getAvailableBookingCount($tripId, $tripDateId, $startAt): int

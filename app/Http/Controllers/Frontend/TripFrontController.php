@@ -15,6 +15,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
 use App\Models\UserTripInfo;
+use App\Services\Booking\BookingService;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
@@ -396,6 +397,13 @@ class TripFrontController extends Controller
                         }
                     }
                 }
+
+                $cacheKey = $agency->domain . '_currency_code';
+                if(Cache::has($cacheKey)){
+                    $currencyCode = Cache::get($cacheKey);
+                }else{
+                    $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+                }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -443,7 +451,8 @@ class TripFrontController extends Controller
                     "soldOutFormInfo"        => $soldOutFormInfo,
                     "soldOutFormId"          => $soldOutFormId,
                     "siteKey"                => $siteKey,
-                    "preview"               => $isPreview
+                    "preview"               => $isPreview,
+                    "currencyCOde"          => $currencyCode,
                 ]);
             } else {
                 abort(404);
