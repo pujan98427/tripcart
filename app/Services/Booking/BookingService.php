@@ -102,8 +102,7 @@ class BookingService extends SetterService
             $startsAt = Carbon::createFromFormat('Y-m-d H:i:s', "{$bookingDate->date} {$timeWithSeconds}")
                 ->format('Y-m-d H:i:s');
         } else {
-            $startsAt = Carbon::createFromFormat('Y-m-d', $bookingDate->date)
-                ->format('Y-m-d H:i:s');
+            $startsAt = "$bookingDate->date 00:00:00";
         }
 
         $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $booking->trip_id, 'trip_date_id' => $bookingDate->trip_date_id, 'starts_at'=> $startsAt])->first();
