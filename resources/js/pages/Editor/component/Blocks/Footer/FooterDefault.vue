@@ -69,9 +69,9 @@ onMounted(() => {
     >
         <div class="bg-white   text-center md:text-left py-4   "
        >
-            <div class=" flex container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length? ' flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'justify-center'">
+            <div class=" flex container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length? ' flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between gap-2':'justify-center'">
                  <div class="" :class="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length ? ' flex-1 ':''">
-                     <span class='footer-credit  text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</span>
+                     <span class='footer-credit max-sm:block  text-tc_sm copyright-msg text-[rgb(var(--footer-text-color))]' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</span>
                    
                     <a href="javascript:void(0);" class="text-[15px] text-base-100 hover:text-secondary-100 group !inline-flex whitespace-nowrap  gap-1   " :class="(props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value ? 'max-sm:mt-1 sm:pl-4 sm:ml-4 sm:border-l sm:border-base-30':''" rel="no-follow">
                         <p class="text-[#4A5578]">Powered by</p>

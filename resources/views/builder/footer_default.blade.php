@@ -6,7 +6,7 @@
         "
     >
         <div
-            class="flex container-1320 mx-auto md:items-center  flex-wrap {{ $showPaymentGateways ? "flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between gap-4" : "justify-center" }}"
+            class="flex container-1320 mx-auto md:items-center  flex-wrap {{ $showPaymentGateways ? "flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between gap-2" : "justify-center" }}"
         >
         <div class=" {{$showPaymentGateways ? ' flex-1 ':''}}">
             @if ($copyrightMessage)

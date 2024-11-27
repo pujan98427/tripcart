@@ -366,7 +366,7 @@ const CheckoutTo = (url) => {
                                                    
                                                     >The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain.
                                                 </ToolTip>
-                                       
+                                     
 
                                     </span>
                                 </li>
