@@ -236,13 +236,13 @@
                                         </div>
                                         <div>
                                             <template x-if="date.available == 0">
-                                                @if($soldOutFormInfo)
+                                                @if($soldOutFormInfo && isset($soldOutFormInfo))
                                                     <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
-                                                        {{$soldOutFormInfo['button_label']??'Ask a Question'}}
+                                                        {{isset($soldOutFormInfo['button_label'])? $soldOutFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
-                                                @elseif($inquiryFormInfo)
+                                                @elseif($inquiryFormInfo && isset($inquiryFormInfo))
                                                     <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
-                                                        {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                                                        {{isset($inquiryFormInfo['button_label'])? $inquiryFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
                                                 @else
                                                     <a
