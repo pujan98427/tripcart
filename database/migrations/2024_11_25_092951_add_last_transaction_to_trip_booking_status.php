@@ -11,9 +11,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Schema::table('trip_booking_status', function (Blueprint $table) {
-        //     $table->string('last_transaction')->nullable()->after('starts_at');
-        // });
         if (!Schema::hasColumn('trip_booking_status', 'last_transaction')) {
             Schema::table('trip_booking_status', function (Blueprint $table) {
                 $table->string('last_transaction')->nullable()->after('starts_at');
