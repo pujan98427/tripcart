@@ -78,7 +78,7 @@ class StoreBookingRequest extends FormRequest
             ->where('status', 1)
             ->get();
             
-        $type = $tripRoomSettings->first()->trip->type;
+        $type = $tripRoomSettings?->first()?->trip->type;
 
         if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0 && $type!="single day") {
             $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
