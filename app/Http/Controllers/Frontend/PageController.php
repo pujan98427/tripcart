@@ -144,12 +144,12 @@ class PageController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-
+        $isPreview = explode('/', $request->path())[0]=="preview";
         $page = BlogPage::query()
             ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
-            ->wherePublished(true)
+            ->wherePublished(!$isPreview)
             ->first();
 
         if ($page) {
@@ -205,7 +205,7 @@ class PageController extends Controller
                 ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,parent_id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
-                ->wherePublished(true)
+                ->wherePublished(!$isPreview)
                 ->first();
 
             if (!$post) {
