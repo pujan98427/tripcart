@@ -234,7 +234,7 @@
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
-                  
+
                         <livewire:trip-booking-widget
                             :tripType="$tripType"
                             :preview="$preview"
@@ -250,7 +250,7 @@
                             :review_count="$review_count"
                             :rating_value="$rating_value"
                         />
-                   
+
                 </div>
             </div>
         </div>
@@ -275,7 +275,7 @@
                             <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                 Choose your date
                             </x-button>
-                        @else 
+                        @else
                             <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                 Choose your date
                             </x-button>
@@ -488,7 +488,7 @@
                     </div> -->
 
                     <div class="mt-6 px-8">
-                       
+
                         <div class="">
                             <x-date-picker
                                 :dates="isset($dates['dates']) ? $dates['dates'] : []"
@@ -618,7 +618,7 @@
                             aria-label="link"
                             :href="
                                 booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
-                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}` 
+                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}`
                                 : 'javascript:void(0)'
                             "
                             class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
