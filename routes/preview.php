@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Frontend\TripFrontController;
-use App\Http\Controllers\Preview\PageController;
+use App\Http\Controllers\Frontend\PageController;
 use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
