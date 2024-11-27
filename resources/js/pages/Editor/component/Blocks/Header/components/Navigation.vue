@@ -21,9 +21,27 @@ const getNavigations = async () => {
     try {
         const response = await getSpecificNavigation(props.navigation_id);
         navigations.value = response.data;
+        // Getting the text with only name and removing the days and duration from the name
+        navigations.value.forEach((nav) => {
+            nav.label = getFormattedLabel(nav.label);
+            if (nav.links) {
+                nav.links.forEach((subNav) => {
+                    subNav.label = getFormattedLabel(subNav.label);
+                    if (subNav.links) {
+                        subNav.links.forEach((subSubNav) => {
+                            subSubNav.label = getFormattedLabel(subSubNav.label);
+                        });
+                    }
+                });
+            }
+        });
     } catch (error) {
         console.warn(error.message);
     }
+};
+
+const getFormattedLabel = (label: string) => {
+    return label.replace(/\s*\(.*?(day|days)\)/i, "");
 };
 
 onMounted(() => {
