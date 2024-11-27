@@ -11,6 +11,7 @@ class TripBookingWidget extends Component
     public $currency = '';
     public $highlight = '';
     public $tripType = '';
+    public $preview = false;
     public $index = 0;
     public $tripadvisor_reviews;
     public $google_reviews;
@@ -31,7 +32,7 @@ class TripBookingWidget extends Component
                         $google_reviews,
                         $trustpilot_reviews,
                         $review_count,
-                        $rating_value): void
+                        $rating_value, $preview = false): void
     {
         $this->isChooseDateButtonEnabled  = $isChooseDateButtonEnabled;
         $this->tripType                   = $tripType;
@@ -44,6 +45,7 @@ class TripBookingWidget extends Component
         $this->google_reviews             = $google_reviews;
         $this->trustpilot_reviews         = $trustpilot_reviews;
         $this->review_count               = $review_count;
+        $this->preview                   = $preview;
         $this->rating_value               = $rating_value?round($rating_value, 1):0;
     }
 

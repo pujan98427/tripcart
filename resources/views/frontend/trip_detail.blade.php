@@ -92,6 +92,7 @@
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
                                 :tripType="$tripType"
+                                :preview="$preview"
                                 :pricing="$pricing"
                                 :currency="$currency"
                                 :highlight="$highlight"
@@ -236,6 +237,7 @@
                   
                         <livewire:trip-booking-widget
                             :tripType="$tripType"
+                            :preview="$preview"
                             :pricing="$pricing"
                             :currency="$currency"
                             :highlight="$highlight"
@@ -269,9 +271,15 @@
                 </div>
                 <div class="">
                     @if($tripType == 'single day')
-                        <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                            Choose your date
-                        </x-button>
+                        @if($preview==true)
+                            <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                Choose your date
+                            </x-button>
+                        @else 
+                            <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                Choose your date
+                            </x-button>
+                        @endif
                     @else
                         <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                             Choose your date
