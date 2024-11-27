@@ -1,6 +1,6 @@
 @extends('layouts.master')
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => "Home"])
+    @include('frontend.partials.meta-headers', ['section_title' => $agencyTitle])
 @endsection
 @push("styles")
     <style>

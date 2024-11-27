@@ -117,8 +117,9 @@ class PageController extends Controller
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain                 = $agency->domain;
         $seoMataHeaders         = $this->seoMetaHeaders();
+        $agencyTitle            = $agency->title;
         return view('organization.home_builder',
-            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders'));
+            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders','agencyTitle'));
     }
 
     public function seoMetaHeaders()
