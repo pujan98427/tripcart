@@ -44,7 +44,7 @@
                                 class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value"
                             >
                                 {{ $hours?"$hours hrs":'' }}
-                                {{ $minutes?"$minutes mins":'' }}
+                                {{ $minutes?"$minutes min":'' }}
                             </p>
                     </div>
                 </div>

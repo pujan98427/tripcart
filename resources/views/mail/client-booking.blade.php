@@ -114,7 +114,7 @@
                 <div class="w-2/4 text-right">
                     <span>Duration:</span>
                     <strong class="mt-2 block">
-                        {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
+                        {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
                     </strong>
                 </div>
                 @if($booking->bookingDate && $booking->bookingDate->time)

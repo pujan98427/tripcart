@@ -66,9 +66,9 @@ const CheckoutTo = (url) => {
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
-                    <h3 class="mt-1 text-3xl">{{ activePlan.title }}</h3>
+                    <h3 class="mt-2.5 text-3xl">{{ activePlan.title }}</h3>
                     <p
-                        class="mt-1 text-base-60 text-sm"
+                        class="mt-2 text-base-60 text-sm"
                         v-if="activePlan.is_expired"
                     >
                         {{
@@ -77,7 +77,7 @@ const CheckoutTo = (url) => {
                                 : "Expired"
                         }}
                     </p>
-                    <p class="mt-1 text-base-60 text-sm" v-else>
+                    <p class="mt-2 text-base-60 text-sm" v-else>
                         {{ activePlan.days }} days left
                     </p>
                 </div>
@@ -97,19 +97,19 @@ const CheckoutTo = (url) => {
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
-                    <h3 class="mt-1 text-3xl">
+                    <h3 class="mt-2.5 text-3xl">
                         <span v-if="activePlan.next_bill_amount">{{
                             activePlan.next_bill_amount
                         }}</span>
                     </h3>
-                    <p class="mt-1 text-base-60 text-sm">
+                    <p class="mt-2 text-base-60 text-sm">
                         on {{ activePlan.next_bill_date }}
                     </p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <router-link
-                        class="group rounded block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
+                        class="group rounded-lg block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
                         :to="{ name: 'payment-history' }"
                         >View Transaction History</router-link
                     >
@@ -328,12 +328,12 @@ const CheckoutTo = (url) => {
                         <div class="mt-6">
                             <p class="text-sm">Features Included:</p>
                             <ul class="text-sm space-y-4 mt-4">
-                                <li
+                                <li 
                                     v-for="(feature, fIndex) in plan.features"
                                     :key="fIndex"
                                 >
                                     <CheckedCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4"
+                                        class="inline-flex  mr-4"
                                         :class="
                                             plans.length - 2 === index
                                                 ? 'text-white'
@@ -342,7 +342,7 @@ const CheckoutTo = (url) => {
                                         v-if="feature.is_available"
                                     />
                                     <CancelCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4"
+                                        class="inline-flex  mr-4"
                                         :class="
                                             plans.length - 2 === index
                                                 ? 'text-white'
@@ -350,15 +350,24 @@ const CheckoutTo = (url) => {
                                         "
                                         v-else
                                     />
-                                    <span
-                                        v-if="feature.is_available"
-                                        v-html="feature.title"
-                                    />
-                                    <span
-                                        class=""
-                                        v-else
-                                        v-html="feature.title"
-                                    />
+                                    <span class="group relative">
+                                        <span
+                                            v-if="feature.is_available"
+                                            v-html="feature.title"
+                                        />
+                                        <span
+                                            class=""
+                                            v-else
+                                            v-html="feature.title"
+                                        />
+                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-0  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] text-[12px] leading-[1.7] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%]  border-transparent border-t-base-90"></span>
+                                                <span>
+                                                    The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain.
+                                                </span>
+                                            </span>
+
+                                    </span>
                                 </li>
                             </ul>
                         </div>
