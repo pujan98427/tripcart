@@ -65,7 +65,7 @@
         </div>
         @endif
         @if ($rating_value && $review_count)
-        <a href="#tripcart-review" class="flex gap-2  group items-center flex-wrap flex-row mt-2">
+        <a href="#tripcart-review" class="flex gap-2  group items-center flex-wrap flex-row {{ $pricing['starting_price'] ? 'mt-2' : ''}} ">
             <span class="relative">
                 <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
                     @for ($i = 0; $i < 5 ; $i++) <span class="inline-block align-middle">
@@ -88,7 +88,7 @@
         @endif
         @if(!blank(data_get($highlight, 'blocks.0.data.items')))
         <div
-            class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
+            class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}">
             {{--
             <x-editor-description :content="json_encode($highlight)" />--}}
             <div id="editorJsBookingWidget{{$index}}"></div>
@@ -96,7 +96,7 @@
                 hidden>{{ json_encode($highlight) }}</textarea>
         </div>
         @else
-        <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
+        <ul class="list-none  price-highlight space-y-3 {{ $rating_value && $review_count  ? 'mt-4' : (!$rating_value && !$review_count && $pricing['starting_price'] ? 'mt-6' : '')  }}" >
             <li class="flex items-start gap-3 text-tc_xs font-medium">
                 <span class="text-[#58C27D]">
                     <x-svgs.CheckCicleBrokenSvg />
@@ -137,7 +137,7 @@
         @endif
         @if($inquiryFormInfo)
         <x-button type="button" id="ask-qstn-btn" x-on:click="loadRecaptcha(); modal = !modal" outline="true"
-            class="py-3 inquire-btn w-full px-4 mt-4  ">
+            class="py-3 inquire-btn w-full px-4  {{!$isChooseDateButtonEnabled ? 'mt-6' : 'mt-4'}} ">
             {{$inquiryFormInfo['button_label']??'Ask a Question'}}
         </x-button>
         @endif
