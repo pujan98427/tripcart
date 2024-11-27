@@ -594,10 +594,11 @@
                     </div>
                 @endif
                     <div class="max-w-[603px] px-6 mx-auto mt-6">
-                        <x-button type="submit" class="font-semibold px-6 py-2.5 w-full uppercase" value="Submit">
+                        <x-button  link="true"
+                        href="{{url('/')}}" class="font-semibold px-6 py-2.5 text-center block uppercase" >
                             Go To Homepage
                         </x-button>
-
+                    
                     </div>
             </div>
         </div>
