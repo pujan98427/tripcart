@@ -272,25 +272,28 @@ const CheckoutTo = (url) => {
                                 >/ month</span
                             >
                         </div>
-                        <p
-                            class="mt-4"
-                            :class="
-                                plans.length - 2 === index ? '' : 'text-base-80'
-                            "
-                        >
-                            <template v-if="agencySubscriptionTime <= 3">
+                        <template v-if="agencySubscriptionTime <= 3">
+                            <p
+                                class="mt-4 text-sm"
+                                :class="
+                                    plans.length - 2 === index
+                                        ? ''
+                                        : 'text-base-80'
+                                "
+                            >
                                 {{
                                     isYearlyPlan
-                                        ? "For first 3 months, billed annually"
-                                        : "For first 3 months"
+                                        ? `$1/month for the first 3 months in your first year, then $${plan.annual_charge}/month. Billed annually.`
+                                        : `$1/month for the first 3 months in your first year, then $${plan.monthly_charge}/month.`
                                 }}
-                            </template>
-                            <!-- <template v-else>
+
+                                <!-- <template v-else>
                                 {{
                                     isYearlyPlan ? "billed annually" : "/month"
                                 }}
                             </template> -->
-                        </p>
+                            </p>
+                        </template>
                         <div class="mt-4">
                             <a
                                 v-if="
@@ -305,7 +308,7 @@ const CheckoutTo = (url) => {
                                         `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                                     )
                                 "
-                                class="rounded  block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
+                                class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                                 disabled="true"
                             >
                                 Your Current Plan
@@ -329,12 +332,12 @@ const CheckoutTo = (url) => {
                         <div class="mt-6">
                             <p class="text-sm">Features Included:</p>
                             <ul class="text-sm space-y-4 mt-4">
-                                <li 
+                                <li
                                     v-for="(feature, fIndex) in plan.features"
                                     :key="fIndex"
                                 >
                                     <CheckedCircleSvg
-                                        class="inline-flex  mr-4"
+                                        class="inline-flex mr-4"
                                         :class="
                                             plans.length - 2 === index
                                                 ? 'text-white'
@@ -343,7 +346,7 @@ const CheckoutTo = (url) => {
                                         v-if="feature.is_available"
                                     />
                                     <CancelCircleSvg
-                                        class="inline-flex  mr-4"
+                                        class="inline-flex mr-4"
                                         :class="
                                             plans.length - 2 === index
                                                 ? 'text-white'
@@ -361,13 +364,13 @@ const CheckoutTo = (url) => {
                                             v-else
                                             v-html="feature.title"
                                         />
-                                        <ToolTip
-                                                    class=" !z-[99999]"
-                                                   
-                                                    >The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain.
-                                                </ToolTip>
-                                     
-
+                                        <ToolTip class="!z-[99999]"
+                                            >The tour is easy and suitable for
+                                            everyone, including children and
+                                            older people. It does not require
+                                            any skills in mountain climbing or
+                                            traversing difficult terrain.
+                                        </ToolTip>
                                     </span>
                                 </li>
                             </ul>
@@ -385,7 +388,7 @@ const CheckoutTo = (url) => {
                                 `/${isYearlyPlan ? plan.annual_string : plan.monthly_string}/stripe/checkout`,
                             )
                         "
-                        class="rounded  block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
+                        class="rounded block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold px-6 py-2.5 text-center pointer-events-none"
                         disabled="true"
                     >
                         Your Current Plan
