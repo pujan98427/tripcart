@@ -109,7 +109,7 @@ const CheckoutTo = (url) => {
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <router-link
-                        class="group rounded block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
+                        class="group rounded-lg block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
                         :to="{ name: 'payment-history' }"
                         >View Transaction History</router-link
                     >
