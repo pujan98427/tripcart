@@ -15,7 +15,7 @@
                     {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
                     @if ($booking->discount > 0)
                         <span class="text-alert-green block">
-                            {{ number_format((($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                            {{ roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}%
                             off
                         </span>
                     @endif
@@ -154,7 +154,7 @@
         <div class="w-2/4 text-right">
             <span>Duration:</span>
             <strong class="mt-2 block">
-                {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
+                {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
             </strong>
         </div>
         @if($booking->bookingDate && $booking->bookingDate->time)

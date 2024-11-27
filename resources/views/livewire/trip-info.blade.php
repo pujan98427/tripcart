@@ -44,7 +44,7 @@
                                 class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value"
                             >
                                 {{ $hours?"$hours hrs":'' }}
-                                {{ $minutes?"$minutes mins":'' }}
+                                {{ $minutes?"$minutes min":'' }}
                             </p>
                     </div>
                 </div>
@@ -93,6 +93,7 @@
                                     @if ($tripInfo["slug"] == "destination" || $tripInfo["slug"] == "activities")
                                         <a
                                             class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none"
+                                            aria-label="link"
                                             href="{{ $tripInfo["link"][$index] }}"
                                         >
                                             {{ $item }}

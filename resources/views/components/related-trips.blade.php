@@ -117,7 +117,7 @@
                                     </span>
                                     @if($trip->type=='single day')
                                         {{ $trip->hours?"$trip->hours hrs":"" }}
-                                        {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                        {{ $trip->minutes?"$trip->minutes min":"" }}
                                     @else
                                         {{ $trip->duration_value_day }}
                                         {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}

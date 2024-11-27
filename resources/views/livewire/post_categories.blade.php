@@ -67,6 +67,7 @@
                         <figure class="aspect-[4/3] overflow-hidden">
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                aria-label="link"
                             >
                                 @if ($post->featured_image)
                                     <img
@@ -102,6 +103,7 @@
                                         @if ($postCategory->parent_id)
                                             <a
                                                 href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/"
+                                                aria-label="link"
                                                 class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                             >
                                                 {{ $postCategory->title }}
@@ -109,6 +111,7 @@
                                         @else
                                             <a
                                                 href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
+                                                aria-label="link"
                                                 class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                             >
                                                 {{ $postCategory->title }}
@@ -120,6 +123,7 @@
                             <h3 class="text-tc_lg mt-4">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
@@ -132,6 +136,7 @@
                             </p>
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
                                 Read more

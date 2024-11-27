@@ -91,7 +91,7 @@
                         class="rounded-2xl  align-top w-full h-full object-cover"
                         loading="lazy"
                         src="{{ Storage::url( DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $image->image) }}"
-                        width="321" height="250" alt="">
+                        width="321" height="250" alt="gallery image">
                 @endforeach
             </div>
         @else
@@ -102,7 +102,7 @@
                     class="rounded-2xl"
                     src="https://placehold.co/321x250"
                     width="321" height="250"
-                    alt="">
+                    alt="gallery image">
             </div>
         @endif
 

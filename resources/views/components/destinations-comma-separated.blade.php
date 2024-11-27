@@ -25,7 +25,7 @@
     <div  id="destinations-show-more-{{$tripId}}" x-show='showMoreData'
     >
             @foreach ($destinations as $destination)
-            <a href='{{ $destination->url }}'   class=" hover:text-[rgb(var(--primary-color-100))]">
+            <a href='{{ $destination->url }}' aria-label="link"   class=" hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <span

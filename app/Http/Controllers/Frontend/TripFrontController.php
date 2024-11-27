@@ -33,10 +33,11 @@ class TripFrontController extends Controller
     }
     public function tripDetail(Request $request, $slug)
     {
+        $isPreview = explode('/', $request->path())[0]=="preview";
         if (session()->has('payment-success-trip')) {
             session()->forget('payment-success-trip');
         }
-        $trip_url = explode('/', $request->path())[0];
+        $trip_url = $isPreview?explode('/', $request->path())[1]:explode('/', $request->path())[0];
         $agency_default_menu_cache_name = "agency_default_menu_".clientDomainKey();
         if (Cache::has($agency_default_menu_cache_name)) {
             $agency = Cache::get($agency_default_menu_cache_name);
@@ -84,7 +85,7 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
-                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries', 'itineraries.galleries',  "map.galleries", "include_excludes", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+                $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries', 'itineraries.galleries',  "map.galleries", "include_excludes", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', !$isPreview)->first();
                 Cache::put($trip_by_slug_cache_name, $trip);
             }
 
@@ -442,6 +443,7 @@ class TripFrontController extends Controller
                     "soldOutFormInfo"        => $soldOutFormInfo,
                     "soldOutFormId"          => $soldOutFormId,
                     "siteKey"                => $siteKey,
+                    "preview"               => $isPreview
                 ]);
             } else {
                 abort(404);

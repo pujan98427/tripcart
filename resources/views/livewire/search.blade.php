@@ -952,6 +952,7 @@
                                                 <div class="md:max-w-[340px] flex-1">
                                                     <h3 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
+                                                            aria-label="link"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">
                                                             {{ $trip->name }}
                                                         </a>
@@ -1035,7 +1036,7 @@
                                                                 <strong class="font-semibold text-tc_sm">
                                                                     @if($trip->type=="single day")
                                                                         {{ $trip->hours ? "$trip->hours hrs":""}}
-                                                                        {{ $trip->minutes ? "$trip->minutes mins":""}}
+                                                                        {{ $trip->minutes ? "$trip->minutes min":""}}
                                                                     @else
                                                                         {{ $trip->duration_value_day }}
                                                                     @endif
@@ -1229,9 +1230,10 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                return Math.ceil(
-                    ((firstPrice - SecondPrice) / firstPrice) * 100,
-                );
+                // return Math.ceil(
+                //     ((firstPrice - SecondPrice) / firstPrice) * 100,
+                // );
+                return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
             return 0;
         }

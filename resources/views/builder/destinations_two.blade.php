@@ -127,6 +127,7 @@
         @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
             <x-button
                 link="true"
+                aria-label="link"
                 href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
                 outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
                 class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn"

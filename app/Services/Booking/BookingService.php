@@ -80,34 +80,41 @@ class BookingService extends SetterService
         BookingDate::create(['booking_id'=>$booking->id,'trip_date_id'=>$dateId,'date'=>request('on'),'time'=>$time]);
     }
 
-    public static function bookingCount($trip, $date, $request): void
+    public static function bookingCount($booking): void
     {
-
-        if($request->has('time')){
-            $startsAt = "$request->on $request->time:00";
-        }else{
-            $startsAt = "$request->on 00:00:00";
+        $bookingDate = BookingDate::where('booking_id', $booking->id)->first();
+        if(!$bookingDate){
+            return;
         }
-        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id, 'starts_at'=> $startsAt])->first();
+
+        if($bookingDate->time){
+            $startsAt = "$bookingDate->date $bookingDate->time:00";
+        }else{
+            $startsAt = "$bookingDate->date 00:00:00";
+        }
+
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $booking->trip_id, 'trip_date_id' => $bookingDate->trip_date_id, 'starts_at'=> $startsAt])->first();
 
         if ($bookingStatus) {
             // Increment the booking count if a record exists
             DB::table('trip_booking_status')
                 ->where([
-                    'trip_id' => $trip->id,
-                    'trip_date_id' => $date->id,
+                    'trip_id' => $booking->trip_id,
+                    'trip_date_id' => $bookingDate->trip_date_id,
                 ])
                 ->where('starts_at', $startsAt)
                 ->update([
-                    'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
+                    'booking_count' => (int)$bookingStatus->booking_count + $booking->travellers->count(),
+                    'last_transaction' => sha1($booking->slug), // Update the last transaction hash to avoid duplicate booking count
                 ]);
         } else {
             // Create a new booking status record if none exists
             DB::table('trip_booking_status')->insert([
-                'trip_id' => $trip->id,
-                'trip_date_id' => $date->id,
-                'booking_count' => count($request->person),
+                'trip_id' => $booking->trip_id,
+                'trip_date_id' => $bookingDate->trip_date_id,
+                'booking_count' => $booking->travellers->count(),
                 'starts_at' => $startsAt,
+                'last_transaction' => sha1($booking->slug),
             ]);
         }
     }

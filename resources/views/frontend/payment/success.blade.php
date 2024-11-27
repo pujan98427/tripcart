@@ -123,7 +123,7 @@
                                                     <span
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
-                                                        {{  number_format((float)(($keeping->discount_amount / $keeping->base_price) * 100), 2, '.', '') }}%
+                                                        {{  roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}%
                                                         off
                                                     </span>
                                                 @endif
@@ -431,7 +431,7 @@
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Duration:</span>
                                 <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
-                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
                                 </strong>
                             </div>
                             @if($booking->bookingDate && $booking->bookingDate->time)

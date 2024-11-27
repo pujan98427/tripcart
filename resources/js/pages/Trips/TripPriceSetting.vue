@@ -438,8 +438,18 @@ function errorMessage(
                                             {{ t("selling_price") }}
                                             <span v-if="currency.length > 0"
                                                 >({{ currency }})</span
-                                            ></label
-                                        >
+                                            >
+                                            <span
+                                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                    >Selling Price is the discounted amount charged at booking. It is shown alongside the Crossed Price to highlight the savings.</ToolTip
+                                                >
+                                            </span>
+                                        </label>
                                     </div>
                                     <div class="flex-1">
                                         <div class="flex items-center gap-1.5">
@@ -488,6 +498,16 @@ function errorMessage(
                                         <span v-if="currency.length > 0"
                                             >({{ currency }})</span
                                         >
+                                        <span
+                                            class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="max-w-[200px!important] !z-[99999]"
+                                                :centerMode="true"
+                                                >Crossed Price is the original price of tours. This price is visually crossed out to highlight the discounted price. Make sure that this is higher than the Selling Price.</ToolTip
+                                            >
+                                        </span>
                                     </label>
                                 </div>
                                 <div class="flex-1">

@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { storeToRefs } from "pinia";
-import SettingSvg from '@/svgs/SettingSvg.vue';
+import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
 import MapSvg from '@/svgs/MapSvg.vue';
-import MarkerPinSvg from '@/svgs/MarkerPinSvg.vue';
 import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
 import DollarSvg from '@/svgs/DollarSvg.vue';
-import DateSvg from '@/svgs/DateSvg.vue';
 import ShieldPlusSvg from '@/svgs/ShieldPlusSvg.vue';
 import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
+import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
@@ -35,68 +34,92 @@ function showProfileMenu(menu: string, index: number) {
 }
 
 const asideMenus = [
-    {
-        name: 'General',
-        icon: SettingSvg,
-        event: 'GeneralSetting',
-        TripId: 'trips_general',
-    },
-    {
-        name: 'Itinerary',
-        icon: MarkerPinSvg,
-        event: 'ItinerarySetting',
-        TripId: 'trips_itinerary',
-    },
+   {
+       name: 'General',
+       icon: DashboardSvg,
+       event: 'GeneralSetting',
+       TripId: 'trips_general',
+   },
+   {
+       name: 'Itinerary',
+       icon: TripSvg,
+       event: 'ItinerarySetting',
+       TripId: 'trips_itinerary',
+   },
 
-    {
-        name: 'Includes',
-        icon: AddInsideCircleSvg,
-        event: 'IncludesSetting',
 
-    },
-    {
-        name: 'Price',
-        icon: DollarSvg,
-        event: 'PriceSetting',
-    },
-    {
-        name: 'Date',
-        icon: DateSvg,
-        event: 'DateSetting',
-    },
-    {
-        name: 'Add-ons',
-        icon: ShieldPlusSvg,
-        event: 'ExtraService',
-    },
-    {
-        name: 'Tour Info',
-        icon: TripSvg,
-        event: 'TripInfoSetting',
-    },
-    {
-        name: 'Map',
-        icon: MapSvg,
-        event: 'TripMapSetting',
-    },
-    {
-        name: 'FAQs',
-        icon: FileCheckSvg,
-        event: 'TripFaqSetting',
+   {
+       name: 'Includes',
+       icon: AddInsideCircleSvg,
+       event: 'IncludesSetting',
 
-    },
-    {
-        name: 'Others',
-        icon: GridSvg,
-        event: 'TripOthersSetting',
-    },
 
-    {
-        name: 'Accomodation',
-        icon: BedSvg,
-        event: 'TripRoomSetting',
-    },
+   },
+ 
+   {
+       name: 'Tour Info',
+       icon: TripSvg,
+       event: 'TripInfoSetting',
+      
+   },
+ 
+   {
+       name: 'Price',
+       icon: DollarSvg,
+       event: 'PriceSetting',
+       type: 'menu',
+       divider: true,
+
+   },
+   {
+       name: 'Dates',
+       icon: CalenderPlusSvg,
+       event: 'DateSetting',
+       type: 'menu',
+
+   },
+
+   {
+       name: 'Map',
+       icon: MapSvg,
+       event: 'TripMapSetting',
+       type: 'menu',
+       divider: true,
+
+   },
+   {
+       name: "FAQ's",
+       icon: FileCheckSvg,
+       event: 'TripFaqSetting',
+       type: 'menu',
+
+
+   },
+   {
+       name: 'Others',
+       icon: GridSvg,
+       event: 'TripOthersSetting',
+       type: 'menu',
+     
+   },
+
+   
+   {
+       name: 'Add-ons',
+       icon: ShieldPlusSvg,
+       event: 'ExtraService',
+       type: 'menu',
+       divider: true,
+       heading: 'INCREASE REVENUE',
+   },
+   {
+       name: 'Accomodation',
+       icon: BedSvg,
+       event: 'TripRoomSetting',
+       type: 'menu',
+   },
 ];
+
 
 const activeTab = computed(() => {
     return asideMenus.findIndex((m) => m.event === props.active);
@@ -104,7 +127,7 @@ const activeTab = computed(() => {
 
 const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
-        return asideMenus.filter(item => item.name !== 'Rooms');
+        return asideMenus.filter(item => item.name !== 'Accomodation');
     }
     return asideMenus;
 });
@@ -113,11 +136,18 @@ const menus = computed(() => {
 <template>
         <ul >
             <template v-for="(menu, index) in menus" :key="index">
+                <li v-if="menu.divider" class="mt-3 mb-2 border-t mx-8 border-[#DCEAFC]"></li>
+
+            <li v-if="menu.heading" class="mx-8   font-semibold text-base-50 text-xs">
+            <span class="py-2 block">
+                {{ menu.heading }}
+            </span></li> 
                 <TripAsideItems
-                    :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-20' : ''"
+                    :label="menu.name" :heading="menu.heading" :divider="menu.divider" :type="menu.type" :class="activeTab == index ? ' text-primary-100 bg-primary-20 menu-active' : ''"
                     @click="showProfileMenu(menu.event, index)">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>
+               
             </template>
         </ul>
 </template>

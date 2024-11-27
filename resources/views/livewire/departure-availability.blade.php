@@ -236,18 +236,19 @@
                                         </div>
                                         <div>
                                             <template x-if="date.available == 0">
-                                                @if($soldOutFormInfo)
+                                                @if($soldOutFormInfo && isset($soldOutFormInfo))
                                                     <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
-                                                        {{$soldOutFormInfo['button_label']??'Ask a Question'}}
+                                                        {{isset($soldOutFormInfo['button_label'])? $soldOutFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
-                                                @elseif($inquiryFormInfo)
+                                                @elseif($inquiryFormInfo && isset($inquiryFormInfo))
                                                     <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
-                                                        {{$inquiryFormInfo['button_label']??'Ask a Question'}}
+                                                        {{isset($inquiryFormInfo['button_label'])? $inquiryFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
                                                 @else
                                                     <a
                                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
                                                         aria-disabled="true"
+                                                        aria-label="link"
                                                     >
                                                         Sold Out
                                                     </a>
@@ -257,13 +258,16 @@
                                                 @if ($isPreview)
                                                     <a
                                                     class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                    aria-label="link"
                                                     >
+                                                    
                                                         Book Now
                                                     </a>
                                                 @else
                                                     <a
                                                         :href="date.booking"
                                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                        aria-label="link"
                                                     >
                                                         Book Now
                                                     </a>

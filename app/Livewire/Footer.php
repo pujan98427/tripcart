@@ -14,8 +14,8 @@ class Footer extends Component
     public $paymentGateways = [];
     public $showPaymentGateways = true;
     public $style_settings = null;
-    public $backgroundColor = '16, 16, 17';
-    public $textColor = '255, 255, 255';
+    public $textColor = '74, 85, 120';
+    public $location;
 
     public function mount(): void
     {
@@ -43,20 +43,20 @@ class Footer extends Component
         $this->paymentGateways = agencyPaymentMethods();
         $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:false;
         //convert background color from hex to rgb
-        $this->backgroundColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
-        $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[1]->value):'255, 255, 255';
+        $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'74, 85, 120';
+        $this->location = agencyDomainURL();
     }
 
     public function render()
     {
         return Blade::render('builder.' . $this->pageToRender,
             [
-                'backgroundColor' => $this->backgroundColor,
                 'textColor' => $this->textColor,
                 'paymentGateways' => $this->paymentGateways,
                 'showPaymentGateways' => $this->showPaymentGateways,
                 'copyrightMessage'=>$this->copyrightMessage,
-                'style_settings'=>$this->style_settings
+                'style_settings'=>$this->style_settings,
+                'location'=>$this->location
             ]);
     }
 

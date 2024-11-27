@@ -33,7 +33,7 @@
         @if($trip['type']=="single day")
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">Duration:</label>
-                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}</span>
+                <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}</span>
             </div>
 
             <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
@@ -122,7 +122,7 @@
 
                                         @if ($price["discount_percentage"])
                                             <span class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
-                                                {{ number_format((float)$price["discount_percentage"], 2, '.', '') }}%
+                                                {{ roundOff($price["discount_percentage"]) }}%
                                                 off
                                             </span>
                                         @endif

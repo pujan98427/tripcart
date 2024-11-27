@@ -50,8 +50,7 @@
                             @endforeach
                         </div>
                     </div>
-
-                    @if (count($tripRooms) > 0)
+                    @if (count($tripRooms) > 0 && $trip->type != "single day")
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
@@ -260,7 +259,7 @@
                                                             height="125"
                                                             class="max-h-125"
                                                             src="{{ asset("images/payment/payByCard.png") }}"
-                                                            alt=""
+                                                            alt="stripe image"
                                                         />
                                                     @endif
 
@@ -271,7 +270,7 @@
                                                             height="125"
                                                             class="max-h-125"
                                                             src="{{ asset("images/payment/visa&master&union.png") }}"
-                                                            alt=""
+                                                            alt="nabil bank image"
                                                         />
                                                     @endif
 
@@ -282,7 +281,7 @@
                                                             height="28"
                                                             class="max-h-[28px] object-contain"
                                                             src="{{ asset("images/payment/visa&master.png") }}"
-                                                            alt=""
+                                                            alt="cybersource image"
                                                         />
                                                     @endif
 
@@ -293,7 +292,7 @@
                                                             height="32"
                                                             class="max-h-32"
                                                             src="{{ asset($paymentGateway["icon"]) }}"
-                                                            alt=""
+                                                            alt="payment image"
                                                         />
                                                     @endif
                                                 </span>
@@ -308,16 +307,19 @@
                                             <span
                                                 class="inline-flex items-center"
                                             >
+                                                <input type="hidden" name="consent" value="0">
                                                 <input
                                                     class="hidden simple-checkbox"
                                                     type="checkbox"
                                                     value="1"
-                                                    id="1-0-0"
+                                                    name="consent"
+                                                    id="consent"
                                                 />
                                                 <label
-                                                    for="1-0-0"
+                                                    for="consent"
                                                     class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
                                                 ></label>
+
                                             </span>
                                             <label
                                                 class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm"
@@ -327,6 +329,7 @@
                                                     href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                     class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                     target="_blank"
+                                                    aria-label="link"
                                                 >
                                                     {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
@@ -339,6 +342,7 @@
                                                         href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                         target="_blank"
+                                                        aria-label="link"
                                                     >
                                                         {{ optional($defaultConsent->privacyPolicyPage)->title }}
                                                     </a>
@@ -346,6 +350,10 @@
                                                 .
                                             </label>
                                         </div>
+                                        <x-validationError  props="consent"/>
+                                        @error('consent')
+                                        <div class="text-red-500 mb-2">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 @endif
 
@@ -434,15 +442,16 @@
                     let totalGuests = 0;
 
                     roomCapacityInputs.forEach((input) => {
-                        const roomCapacity = parseInt(
-                            input.getAttribute('data-room-capacity'),
-                            10,
-                        );
-                        const quantity = parseInt(input.value, 10);
-
-                        if (!isNaN(quantity) && !isNaN(roomCapacity)) {
-                            totalGuests += roomCapacity * quantity;
-                        }
+                        // const roomCapacity = parseInt(
+                        //     input.getAttribute('data-room-capacity'),
+                        //     10,
+                        // );
+                        // const quantity = parseInt(input.value, 10);
+                        // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
+                        //     totalGuests += roomCapacity * quantity;
+                        // }
+                        const selectedGuests = parseInt(input.value, 10);
+                        totalGuests += selectedGuests;
                     });
                     let element = document.getElementById('accommodation_0');
                     if (totalGuests !== totalTravellers) {
@@ -483,6 +492,15 @@
                         }
                     }
                 });
+
+                const consent = document.getElementById('consent');
+                if (consent && !consent.checked) {
+                    hasErrors = true;
+                    handleError(
+                        consent,
+                        'Please accept the terms and conditions and privacy policy.',
+                    );
+                }
 
                 // Scroll to and focus the first error element if any errors exist
                 if (hasErrors && firstErrorElement) {
