@@ -69,7 +69,7 @@ class StoreBookingRequest extends FormRequest
         }, request("category")));
 
         $tripRoomSettings = TripRoomSetting::query()
-            ->whereHas('trip', function($query) {
+            ->withWhereHas('trip', function($query) {
                 $query->where('slug', request()->query('trip'))
                     ->where('agency_id', agency()->id)
                     ->where('is_active', 1);
@@ -77,13 +77,15 @@ class StoreBookingRequest extends FormRequest
             ->with('globalRoomSetting')
             ->where('status', 1)
             ->get();
+            
+        $type = $tripRoomSettings?->first()?->trip->type;
 
-        if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0) {
+        if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0 && $type!="single day") {
             $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
             return;
         }
 
-        if (count($tripRoomSettings) > 0) {
+        if (count($tripRoomSettings) > 0  && $type!="single day") {
             $roomSelectedTraveller = 0;
             foreach (request("trip_rooms") as $tripRoom) {
                 $tripRoomSetting = $tripRoomSettings->where('globalRoomSetting.slug', $tripRoom['global'])->first();
