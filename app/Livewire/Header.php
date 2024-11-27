@@ -118,6 +118,18 @@ class Header extends Component
                 ->where('slug', $this->menu_id)
                 ->where('agency_id', $agency->id)
                 ->first(['title', 'id']);
+            
+            // Format the menu labels, removing the days and duration from the labels
+            $menu->menus->each(function ($singleMenu) {
+                $singleMenu->name = $this->getFormattedLabel($singleMenu->name);
+                $singleMenu->submenus->each(function ($subMenu) {
+                    $subMenu->name = $this->getFormattedLabel($subMenu->name);
+                    $subMenu->submenus->each(function ($subMenus) {
+                        $subMenus->name = $this->getFormattedLabel($subMenus->name);
+                    });
+                });
+            });
+            
             if ($menu) {
                 $showService = new NavigationShowService($menu->menus);
                 $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
@@ -177,6 +189,11 @@ class Header extends Component
                 ]
         );
         // return view('livewire.header');
+    }
+
+    private function getFormattedLabel($label)
+    {
+        return preg_replace('/\s*\(.*?(day|days)\)/i', '', $label);
     }
 
     private function hexToRgb($hex): string
