@@ -126,19 +126,6 @@ class Header extends Component
             }else{
                 $this->navigations = $navigations;
             }
-
-            // Format the menu labels, removing the days and duration from the labels
-            if($menu && count($menu->menus) > 0){
-                $menu->menus->each(function ($singleMenu) {
-                    $singleMenu->name = $this->getFormattedLabel($singleMenu->name);
-                    $singleMenu->submenus->each(function ($subMenu) {
-                        $subMenu->name = $this->getFormattedLabel($subMenu->name);
-                        $subMenu->submenus->each(function ($subMenus) {
-                            $subMenus->name = $this->getFormattedLabel($subMenus->name);
-                        });
-                    });
-                });
-            }
         }
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'104812')));
     }
