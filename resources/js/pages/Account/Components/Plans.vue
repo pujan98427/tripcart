@@ -13,6 +13,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
@@ -360,12 +361,12 @@ const CheckoutTo = (url) => {
                                             v-else
                                             v-html="feature.title"
                                         />
-                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-0  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] text-[12px] leading-[1.7] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%]  border-transparent border-t-base-90"></span>
-                                                <span>
-                                                    The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain.
-                                                </span>
-                                            </span>
+                                        <ToolTip
+                                                    class=" !z-[99999]"
+                                                   
+                                                    >The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain.
+                                                </ToolTip>
+                                       
 
                                     </span>
                                 </li>

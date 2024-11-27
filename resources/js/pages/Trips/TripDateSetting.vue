@@ -804,12 +804,13 @@ const dayNight = ref([
                         >
                             Buffer Time
                             <span
-                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                             >
                                 <HelpToolSvg />
                                 <ToolTip
-                                    class="max-w-[200px!important] !z-[99999]"
+                                    class=" !z-[99999]"
                                     :centerMode="true"
+                                    :bottomMode="true"
                                     >Buffer Time is the number of days before this trip that prevents it from being booked.</ToolTip
                                 >
                             </span>
@@ -1596,12 +1597,13 @@ const dayNight = ref([
                             >
                                 Choose Dates
                                 <span
-                                    class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                 >
                                     <HelpToolSvg />
                                     <ToolTip
-                                        class="max-w-[200px!important] !z-[99999]"
+                                        class=" !z-[99999]"
                                         :centerMode="true"
+                                        :bottomMode="true"
                                         >You can set multiple dates to specify when this tour is unavailable for booking.</ToolTip
                                     >
                                 </span>
