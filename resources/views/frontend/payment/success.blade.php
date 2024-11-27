@@ -431,7 +431,7 @@
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Duration:</span>
                                 <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">
-                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes mins":"" }}
+                                    {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
                                 </strong>
                             </div>
                             @if($booking->bookingDate && $booking->bookingDate->time)
