@@ -157,7 +157,7 @@
                     >
                         <img
                             src="{{ $thumbnail }}"
-                            alt="excurlo static hero banner image"
+                            alt="hero banner image"
                             class="object-cover w-full h-full mx-auto hero-banner-img"
                             srcset=""
                             width="1920"
@@ -177,7 +177,7 @@
                 @else
                     <img
                         src="{{ $thumbnail }}"
-                        alt="excurlo static hero banner image"
+                        alt="hero banner image"
                         class="object-cover w-full h-full mx-auto hero-banner-img"
                         width="1920"
                         height="802"
@@ -186,7 +186,7 @@
             @else
                 <img
                     src="{{ $thumbnail }}"
-                    alt="excurlo static hero banner image"
+                    alt="hero banner image"
                     class="object-cover w-full h-full mx-auto hero-banner-img"
                     srcset=""
                     width="1920"

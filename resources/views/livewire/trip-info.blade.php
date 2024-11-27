@@ -93,6 +93,7 @@
                                     @if ($tripInfo["slug"] == "destination" || $tripInfo["slug"] == "activities")
                                         <a
                                             class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none"
+                                            aria-label="link"
                                             href="{{ $tripInfo["link"][$index] }}"
                                         >
                                             {{ $item }}

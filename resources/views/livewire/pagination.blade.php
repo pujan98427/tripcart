@@ -3,6 +3,7 @@
         <div class="   text-[rgb(var(--base-color-100))] flex justify-between items-center flex-wrap gap-4">
             @if ($paginator->onFirstPage())
                 <a
+                    aria-label="link"
                     class="bg-base-20 rounded-lg text-tc_xs font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 opacity-50" disabled>
             <span class="inline-block mr-3 ">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -14,7 +15,8 @@
                 </a>
             @else
                 <a wire:click="previousPage"
-                   class="bg-base-20 rounded-lg text-tc_xs cursor-pointer font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
+                    aria-label="link"
+                    class="bg-base-20 rounded-lg text-tc_xs cursor-pointer font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
             <span class="inline-block mr-3 ">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10.6668 6.00001H1.3335M1.3335 6.00001L6.00016 10.6667M1.3335 6.00001L6.00016 1.33334"
@@ -44,7 +46,8 @@
                                     </span>
                             @else
                                 <a wire:click="gotoPage({{ $page }})"
-                                   class="cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] relative inline-flex items-center rounded-lg  px-4 py-2  text-tc_xs font-medium   leading-5 focus:z-10 focus:outline-none focus:ring     transition ease-in-out duration-150"
+                                    aria-label="link"
+                                    class="cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] relative inline-flex items-center rounded-lg  px-4 py-2  text-tc_xs font-medium   leading-5 focus:z-10 focus:outline-none focus:ring     transition ease-in-out duration-150"
                                    title="{{ __('Go to page :page', ['page' => $page]) }}">
                                     {{ $page }}
                                 </a>
@@ -57,6 +60,7 @@
 
             @if ($paginator->onLastPage())
                 <a
+                    aria-label="link"
                     class="bg-base-20 shadow-1 text-tc_xs font-semibold rounded-lg px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] opacity-50" disabled>
                     <span class="">Next</span>
 
@@ -71,7 +75,8 @@
                 </a>
             @else
                 <a wire:click="nextPage"
-                   class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded-lg px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
+                    aria-label="link"
+                    class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded-lg px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
                     <span class="">Next</span>
 
                     <span class="inline-block ml-3">

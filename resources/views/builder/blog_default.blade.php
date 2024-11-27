@@ -78,6 +78,7 @@
                         </div>
                         <h2 class="text-tc_lg mt-4 blog-title">
                             <a
+                                aria-label="link"
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >

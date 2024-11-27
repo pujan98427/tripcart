@@ -36,6 +36,7 @@
                         @if ($brand[0] && $brand[0]->value)
                             <figure class="thumbnail">
                                 <a
+                                    aria-label="link"
                                     href="{{ $brand[2]->value ?: "#" }}"
                                     target="_blank"
                                 >

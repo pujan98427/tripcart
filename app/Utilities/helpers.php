@@ -5,8 +5,11 @@ use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
+use App\Models\PaymentPlan;
+use App\Models\SequenceEntry;
 use App\Models\User;
 use App\Models\UserPageBlock;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +23,7 @@ use Stripe\Stripe;
  * @return string
  */
 if (!function_exists('throttleKey')) {
-    function throttleKey($key='')
+    function throttleKey($key = '')
     {
         return Str::lower(request()->ip()) . "|$key";
     }
@@ -62,7 +65,8 @@ if (!function_exists('decode')) {
 }
 
 if (!function_exists('generateMonthlyArray')) {
-    function generateMonthlyArray() {
+    function generateMonthlyArray()
+    {
         // Initialize the starting date and end date
         $startDate = new DateTime('first day of this month'); // 'first day of this month' gives the current month
         $endDate = new DateTime('first day of this month');
@@ -143,7 +147,7 @@ if (!function_exists('layoutSettings')) {
         $user_page_blocks_cache_name = "user_page_blocks_{$agencyID}";
         if (Cache::has($user_page_blocks_cache_name)) {
             $results = Cache::get($user_page_blocks_cache_name);
-        }else{
+        } else {
             $results = DB::table('user_page_blocks')
                 ->where('agency_id', $agencyID)
                 ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -174,11 +178,195 @@ if (!function_exists('layoutSettings')) {
     }
 }
 
-
-if (!function_exists('userAgencyUsages')) {
-    function userAgencyUsages()
+if (!function_exists('isExceeded')) {
+    function isExceeded($feature = '')
     {
-        $storageOrigin = storageOrigin();
+        if ($feature) {
+            $usages = agencyUsages();
+            switch (strtolower(trim($feature))) {
+                case 'storage':
+                    if (isset($usages['storage_used_percentage'])) {
+                        return $usages['storage_used_percentage'] >= 100;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return true;
+    }
+}
+
+if (!function_exists('agencyUsages')) {
+    function agencyUsages($agencyID = null)
+    {
+        try {
+            $current_subscription = currentSubscription();
+            if (!$current_subscription) {
+                return [
+                    'status' => 'failed',
+                    'message' => 'No subscription plan found.'
+                ];
+            }
+            if ($current_subscription['is_expired']) {
+                return [
+                    'status' => 'failed',
+                    'message' => 'Subscription was expired'
+                ];
+            } else {
+                $space_usages = agencyStorageUsages();
+                if (blank($space_usages)) {
+                    return [
+                        'status' => 'failed',
+                        'message' => 'Agency Usages not available'
+                    ];
+                }
+
+                $email_size = $current_subscription['email_notifications_size'] ?? 1000;
+                $email_used = SequenceEntry::filterByAgency()->count();
+                $email_used_percentage = 0;
+                if ($email_size > 0 && $email_used) {
+                    $email_used_percentage = round(($email_used / $email_size) * 100, 2);
+                }
+
+                $team_size = $current_subscription['team_members_size'] ?? 1;
+                $team_used = User::filterByAgency()->count();
+                $team_used_percentage = 0;
+                if ($team_size > 0 && $team_used) {
+                    $team_used_percentage = round(($team_used / $team_size) * 100, 2);
+                }
+                $storage_space = $current_subscription['files_storage_size'] ?? 1;
+                $storage_used = 0;
+                $storage_used_percentage = 0;
+                $storage_used_unit = '';
+                if ($space_usages['Gb'] > 0) {
+                    $storage_used = $space_usages['Gb'];
+                    $storage_used_unit = 'GB';
+                    $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
+                } else if ($space_usages['Mb'] > 0) {
+                    $storage_used = $space_usages['Mb'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
+                    $storage_used_unit = 'MB';
+                } else if ($space_usages['Kb'] > 0) {
+                    $storage_used = $space_usages['Kb'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
+                    $storage_used_unit = 'KB';
+                } else if ($space_usages['Bytes'] > 0) {
+                    $storage_used = $space_usages['Bytes'];
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
+                    $storage_used_unit = 'Bytes';
+                }
+
+                return [
+                    'status' => 'success',
+                    'message' => 'Agency Usages',
+                    'data' => [
+                        'storage_space' => $storage_space,
+                        'storage_used' => $storage_used,
+                        'storage_used_unit' => $storage_used_unit,
+                        'storage_used_percentage' => $storage_used_percentage,
+                        'email_size' => $email_size,
+                        'email_used' => $email_used,
+                        'email_used_percentage' => $email_used_percentage,
+                        'team_size' => $team_size,
+                        'team_used' => $team_used,
+                        'team_used_percentage' => $team_used_percentage,
+                        'current_subscription' => $current_subscription,
+                    ]
+                ];
+            }
+        } catch (\Exception $e) {
+            return [
+                'status' => 'failed',
+                'message' => $e->getMessage()
+            ];
+        }
+    }
+}
+
+
+if (!function_exists('basicPlanUsages')) {
+    function basicPlanUsages()
+    {
+        $plan = PaymentPlan::select('features')->first();
+        $features = collect($plan->features)
+            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications'])
+            ->mapWithKeys(function ($feature) {
+                $key = str_replace('-', '_', $feature['slug']) . "_size";
+                return [$key => $feature['size']];
+            })
+            ->toArray();
+        return planUsagesMapper($features);
+    }
+}
+
+
+if (!function_exists('planUsagesMapper')) {
+    function planUsagesMapper($features, $agencyID = null)
+    {
+        $space_usages = agencyStorageUsages($agencyID) ?? 0;
+        $email_size = $features['email_notifications_size'] ?? 1000;
+        if ($agencyID) {
+            $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
+        } else {
+            $email_used = SequenceEntry::filterByAgency()->count();
+        }
+        $email_used_percentage = 0;
+        if ($email_size > 0 && $email_used) {
+            $email_used_percentage = round(($email_used / $email_size) * 100, 2);
+        }
+
+        $team_size = $features['team_members_size'] ?? 1;
+        if ($agencyID) {
+            $team_used = User::where('agency_id', $agencyID)->count();
+        } else {
+            $team_used = User::filterByAgency()->count();
+        }
+
+        $team_used_percentage = 0;
+        if ($team_size > 0 && $team_used) {
+            $team_used_percentage = round(($team_used / $team_size) * 100, 2);
+        }
+        $storage_space = $features['files_storage_size'] ?? 1;
+        $storage_used = 0;
+        $storage_used_percentage = 0;
+        $storage_used_unit = '';
+        if ($space_usages['Gb'] > 0) {
+            $storage_used = $space_usages['Gb'];
+            $storage_used_unit = 'GB';
+            $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
+        } else if ($space_usages['Mb'] > 0) {
+            $storage_used = $space_usages['Mb'];
+            $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
+            $storage_used_unit = 'MB';
+        } else if ($space_usages['Kb'] > 0) {
+            $storage_used = $space_usages['Kb'];
+            $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
+            $storage_used_unit = 'KB';
+        } else if ($space_usages['Bytes'] > 0) {
+            $storage_used = $space_usages['Bytes'];
+            $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
+            $storage_used_unit = 'Bytes';
+        }
+        return [
+            'storage_space' => $storage_space,
+            'storage_used' => $storage_used,
+            'storage_used_unit' => $storage_used_unit,
+            'storage_used_percentage' => $storage_used_percentage,
+            'email_size' => $email_size,
+            'email_used' => $email_used,
+            'email_used_percentage' => $email_used_percentage,
+            'team_size' => $team_size,
+            'team_used' => $team_used,
+            'team_used_percentage' => $team_used_percentage
+        ];
+    }
+}
+
+if (!function_exists('agencyStorageUsages')) {
+    function agencyStorageUsages($agencyID = null)
+    {
+        $storageOrigin = $agencyID ? encode("agency-$agencyID-gallery") : storageOrigin();
         $rootDirectory = "public/$storageOrigin";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
@@ -194,6 +382,8 @@ if (!function_exists('userAgencyUsages')) {
         }
     }
 }
+
+
 if (!function_exists('directorySize')) {
     function directorySize($directory)
     {
@@ -326,7 +516,6 @@ if (!function_exists('agency')) {
     {
         if (!app()->runningInConsole()) {
             $cache_key = clientDomainKey();
-            $agency = [];
             if (Cache::has("agency_" . $cache_key)) {
                 $agency = Cache::get("agency_" . $cache_key);
             } else {
@@ -352,23 +541,23 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         $gatewayMethod = [];
-        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_".clientDomainKey();
+        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_" . clientDomainKey();
         if (Cache::has($default_gateway_method_conset_cache_name)) {
             $methodSlugs = Cache::get($default_gateway_method_conset_cache_name);
-        }else{
+        } else {
             $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
-            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs??[]);
+            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs ?? []);
         }
         if ($methodSlugs) {
-            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_".implode('_', $methodSlugs);
+            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_" . implode('_', $methodSlugs);
             if (Cache::has($gateway_method_by_method_slug_cache_name)) {
                 $gatewayMethod = Cache::get($gateway_method_by_method_slug_cache_name);
-            }else{
+            } else {
                 $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
-                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod??[]);
+                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod ?? []);
             }
         }
-        return $gatewayMethod?$gatewayMethod:[];
+        return $gatewayMethod ? $gatewayMethod : [];
     }
 }
 
@@ -460,42 +649,53 @@ if (!function_exists('booleanValToNum')) {
         return $payload;
     }
 }
+
 if (!function_exists('currentSubscription')) {
-    function currentSubscription()
+    function currentSubscription($agencyID = null)
     {
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
-        return $subscription ? AgencySubscriptionResource::make($subscription) : [];
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $agencyID = $agencyID ? $agencyID : userAgency('id');
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
+        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
     }
 }
 
-
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)
+    function nextBill($currentDate, $stripe_string, $priceKey)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $ends_at = null;
         if (str_ends_with($stripe_string, 'monthly')) {
-            $ends_at          = $currentDate->copy()->endOfMonth();
-            $totalBillingDays = $ends_at->day;
-            $billingDays      = $totalBillingDays - $currentDate->day;
+            $ends_at = $currentDate->copy()->endOfMonth();
         } else if (str_ends_with($stripe_string, 'annual')) {
-            $ends_at          = $currentDate->copy()->endOfYear();
-            $totalBillingDays = $ends_at->dayOfYear;
-            $billingDays      = $totalBillingDays - $currentDate->dayOfYear;
+            /**
+             * Get the last day of the previous month next year (subscription end date)
+             */
+            $ends_at = $currentDate->copy()->addYear()->subMonth()->endOfMonth();
         }
-        if ($nextTime) {
-            $billingDays = ++$billingDays;
-        }
-        $plan      = $stripe->plans->retrieve($priceKey);
-        $billPrice = $plan->amount;
 
-        $dailyRate      = $billPrice / $totalBillingDays;
-        $proratedAmount = round($dailyRate * $billingDays);
+        /**
+         * Retrieve plan from stripe
+         */
+        $plan = $stripe->plans->retrieve($priceKey);
+
+        /**
+         * if plan is monthly and subscription is within 3 months of subscription
+         * change next bill amount to $1
+         */
+        if (str_ends_with($stripe_string, 'monthly') and agencySubscriptionTime() <= 3) {
+            $nextBillAmount = Cashier::formatAmount(100);
+        } else {
+            $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
+        }
+
         return [
-            'next_bill_date'            => $currentDate->format('j F, Y'),
-            'next_bill_prorated_amount' => $proratedAmount,
-            'next_bill_amount'          => Cashier::formatAmount($proratedAmount),
-            'ends_at'                   => $ends_at
+            'next_bill_date' => $currentDate->format('j F, Y'),
+            'ends_at' => $ends_at,
+            'plan' => $plan,
+            'next_bill_amount' => $nextBillAmount,
         ];
     }
 
@@ -504,5 +704,26 @@ if (!function_exists('nextBill')) {
         {
             return (float)number_format((float)$field, 2, '.', '');
         }
+    }
+}
+
+if (!function_exists('agencySubscriptionTime')) {
+    function agencySubscriptionTime()
+    {
+        $agency = userAgency() ?: agency();
+        $createdAt = $agency->created_at;
+        $currentDate = Carbon::now();
+        $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
+        return $subscriptionDurationInMonths;
+    }
+}
+
+if (!function_exists('isFirstSubscription')) {
+    function isFirstSubscription()
+    {
+        $agency = userAgency() ?: agency();
+
+        $isFirstSubs = AgencySubscription::where('agency_id', $agency->id)->count();
+        return $isFirstSubs > 0 ? false : true;
     }
 }

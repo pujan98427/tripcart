@@ -336,3 +336,10 @@ option[disabled]:not([value="null"]) {
         @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-base-30 bg-white cursor-pointer text-base-100 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
     }
 }
+
+.embed-tool{
+    @apply pt-[56.25%];
+    .embed-tool__content{
+        @apply absolute inset-0 h-full w-full;
+    }
+} 

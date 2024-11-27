@@ -7,10 +7,9 @@
         <div class="text-center">
             <svg class="inline-block width="66" height="66" viewBox="0 0 66 66" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
-                <rect x="9" y="9" width="48" height="48" rx="24" fill="#D92D20"
-                    fill-opacity="0.2" />
-                <mask id="mask0_2165_8087" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="21" y="21"
-                    width="24" height="24">
+                <rect x="9" y="9" width="48" height="48" rx="24" fill="#D92D20" fill-opacity="0.2" />
+                <mask id="mask0_2165_8087" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="21" y="21" width="24"
+                    height="24">
                     <rect x="21" y="21" width="24" height="24" fill="#D92D20" />
                 </mask>
                 <g mask="url(#mask0_2165_8087)">
@@ -22,7 +21,7 @@
                     stroke-opacity="0.08" stroke-width="8.28571" />
             </svg>
         </div>
-        <span class='  block mt-6 font-medium text-center'>Payment Failed!</span>
+        <span class='block mt-6 font-medium text-center'>Payment Failed!</span>
     </div>
     <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-base-30 py-4 px-8 rounded-xl ">
         <div class="flex items-center justify-between">
@@ -34,11 +33,11 @@
                         stroke="#748494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <div class="">
-                    <h2 class="  font-medium">Your Payment Has Failed</h2>
+                    <h2 class="font-medium">Your Payment Has Failed</h2>
                     <p class="text-base-200 text-tc_xs font-medium">Try Again Now</p>
                 </div>
             </div>
-            <a href="{{ url('account/plans') }}" class="text-base-500 hover:text-primary-500">
+            <a href="{{ url('account/plans') }}" class="text-base-500 hover:text-primary-500" aria-label="link">
                 <svg width="12" height="22" viewBox="0 0 12 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1 21L11 11L1 1" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" />
@@ -48,6 +47,7 @@
     </div>
     <div class="max-w-[603px] w-full text-center mt-8 mx-auto">
         <a href="{{ url('dashboard') }}"
+            aria-label="link"
             class="rounded-lg border  shadow-1 inline-block max-w-[400px] align-middle border-primary-500 bg-primary-500 cursor-pointer text-white hover:bg-transparent hover:text-primary-500 w-full py-[15px] px-4 font-semibold">
             Return to Home
         </a>

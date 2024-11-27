@@ -227,4 +227,9 @@ class User extends Authenticatable implements MustVerifyEmail
             AgencyCacheService::clearCacheByCommonFeature($model);
         });
     }
+
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }
