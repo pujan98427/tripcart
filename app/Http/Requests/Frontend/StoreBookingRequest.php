@@ -48,6 +48,11 @@ class StoreBookingRequest extends FormRequest
             'person.*.dob_month'                => ['required', 'date_format:m'],
             'person.*.dob_year'                 => ['required', 'date_format:Y'],
             'person.*.nationality'              => ['required'],
+            'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
+                if ($value != 1) {
+                    $fail('You must agree to the terms and conditions.');
+                }
+            }],
         ];
     }
 
@@ -70,25 +75,29 @@ class StoreBookingRequest extends FormRequest
                     ->where('is_active', 1);
             })
             ->with('globalRoomSetting')
+            ->where('status', 1)
             ->get();
 
-        if (is_null(request('trip_rooms'))) {
-//            $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
+        if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0) {
+            $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
             return;
         }
-        $roomSelectedTraveller = 0;
-        foreach (request("trip_rooms") as $tripRoom) {
-            $tripRoomSetting = $tripRoomSettings->where('globalRoomSetting.slug', $tripRoom['global'])->first();
-            // Check if the room setting exists and either the number of travellers fits exactly into the room capacity or the room is free
-            if ($tripRoomSetting && ((($tripRoom["travellers_count"] % $tripRoomSetting->no_of_guests) == 0) || $tripRoomSetting->price == 0)) {
-                $roomSelectedTraveller += $tripRoom['travellers_count'];
-            }
-        }
 
-        $validator->after(function ($validator) use ($totalTravellers, $roomSelectedTraveller) {
-            if ($totalTravellers != $roomSelectedTraveller) {
-                $validator->errors()->add('accommodation', 'Please select room for all the travellers.');
+        if (count($tripRoomSettings) > 0) {
+            $roomSelectedTraveller = 0;
+            foreach (request("trip_rooms") as $tripRoom) {
+                $tripRoomSetting = $tripRoomSettings->where('globalRoomSetting.slug', $tripRoom['global'])->first();
+                // Check if the room setting exists and either the number of travellers fits exactly into the room capacity or the room is free
+                if ($tripRoomSetting && ((($tripRoom["travellers_count"] % $tripRoomSetting->no_of_guests) == 0) || $tripRoomSetting->price == 0)) {
+                    $roomSelectedTraveller += $tripRoom['travellers_count'];
+                }
             }
-        });
+
+            $validator->after(function ($validator) use ($totalTravellers, $roomSelectedTraveller) {
+                if ($totalTravellers != $roomSelectedTraveller) {
+                    $validator->errors()->add('accommodation', 'Please select room for all the travellers.');
+                }
+            });
+        }
     }
 }
