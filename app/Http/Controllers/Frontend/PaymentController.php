@@ -88,12 +88,13 @@ class PaymentController extends Controller
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
         $paymentId = $this->decodePaymentId($paymentId);
-        $payment = Payment::where('id', $paymentId)->firstOrFail();
-
+        $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         $agency = agency();
-
+        if(!$paymentDetail && isset($payment->booking->trip->slug)){
+            return redirect(route('trip.detail', $payment->booking->trip->slug));
+        }
         $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
