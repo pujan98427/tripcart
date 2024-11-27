@@ -15,6 +15,7 @@ export type Profile = {
     custom_domain: string | null;
     currency: string | null;
     agency_domain: string | null;
+    subdomain_url: string | null;
     bio: string | null;
     facebook_link: string | null;
     instagram_link: string | null;

@@ -169,7 +169,7 @@ const checkPayment = async () => {
             <h2 class="text-xl">Setup Guide</h2>
             <p class="text-base-70 text-sm">
                 Follow these quick steps to launch your site. You can visit your staging site at 
-                <a :href="authStore.user?.agency_domain" target="_blank" class="text-primary-100">{{ authStore.user?.agency_domain }}.</a>
+                <a :href="authStore.user?.subdomain_url" target="_blank" class="text-primary-100">{{ authStore.user?.subdomain_url }}.</a>
             </p>
         </div>
         <nav aria-label="Progress" class="px-6">
