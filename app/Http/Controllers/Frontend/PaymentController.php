@@ -124,6 +124,7 @@ class PaymentController extends Controller
         $bookingFeeAmount = 0;
         $showBookingFee = false;
         $bookingFeeLabel = null;
+        $bookingFeeTooltip = null;
         $tripRoomSumAmount = 0;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount, &$tripRoomSumAmount) {
             if ($b->accountable_type === TripPriceCategory::class) {
@@ -144,6 +145,7 @@ class PaymentController extends Controller
             $showBookingFee = true;
             $bookingFeeLabel = $bookingFee->booking_fee_label;
             $bookingFeeAmount = ceil((int)$booking->booking_fee);
+            $bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
         }
         $endsOn = Carbon::parse($booking->starts_at);
 
@@ -189,6 +191,7 @@ class PaymentController extends Controller
                 'showBookingFee'   => $showBookingFee,
                 'bookingFeeLabel'  => $bookingFeeLabel,
                 'bookingFeeAmount' => $bookingFeeAmount,
+                'bookingFeeTooltip' => $bookingFeeTooltip,
                 'tripRoomPrice'    => $tripRoomSumAmount,
                 'currency'         => $currency,
                 'navigations'      => $navigations,
