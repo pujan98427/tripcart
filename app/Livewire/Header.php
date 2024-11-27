@@ -180,11 +180,6 @@ class Header extends Component
         // return view('livewire.header');
     }
 
-    private function getFormattedLabel($label)
-    {
-        return preg_replace('/\s*\(.*?(day|days)\)/i', '', $label);
-    }
-
     private function hexToRgb($hex): string
     {
         list($r, $g, $b) = sscanf($hex, "#%02x%02x%02x");
