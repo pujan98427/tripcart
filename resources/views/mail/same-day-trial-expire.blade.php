@@ -1,5 +1,8 @@
 @extends('mail.partials.layout')
 @section('body')
+@php
+    $appName = config('app.name') ?? 'Tripcart';
+@endphp
     <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
         <!-- Body content -->
         <tr>
@@ -9,7 +12,7 @@
                         Dear {{ $notifiable->first_name??'' }},
                     </p>
                     <div class="mt-8">
-                        Your {{ config('app.name') ?? 'Tripcart' }} trial ends today. To prevent your site from being deleted, please consider upgrading your subscription within the next 30 days.
+                        Your {{ $appName }} trial ends today. To prevent your site from being deleted, please consider upgrading your subscription within the next 30 days.
                     </div>
                     <div class="mt-8">
                         <strong>
@@ -17,7 +20,7 @@
                         </strong>
                     </div>
                     <div class="mt-8">
-                        Upgrade to one of {{ config('app.name') ?? 'Tripcart' }}’s affordable paid plans to keep your site from deleting.
+                        Upgrade to one of {{ $appName }}’s affordable paid plans to keep your site from deleting.
                     </div>
                     <div class="mt-8" style="text-align: center;">
                         <a href="{{ env('HOSTING_DOMAIN').'/account/plans' }}">
@@ -31,7 +34,7 @@
                         Hope to see you soon,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'Tripcart' }} Team
+                            {{ $appName }} Team
                         </strong>
                     </div>
                 </div>

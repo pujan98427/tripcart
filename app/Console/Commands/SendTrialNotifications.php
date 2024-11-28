@@ -23,23 +23,22 @@ class SendTrialNotifications extends Command
         $today = Carbon::now();
 
         // Notify 1 week before trial ends
-        // $oneWeekBefore = Agency::with('user')->whereDate('trial_ends_at', $today->addDays(7))->get();
-        // foreach ($oneWeekBefore as $agency) {
-        //     $agency->user->notify(new TrialNotification($agency, '1_week'));
-        // }
+        $oneWeekBefore = Agency::with('user')->whereDate('trial_ends_at', $today->addDays(7))->get();
+        foreach ($oneWeekBefore as $agency) {
+            $agency->user->notify(new TrialNotification($agency, '1_week'));
+        }
 
         // Notify on the same day the trial ends
-        // $onTheDay = User::whereDate('trial_ends_at', $today)->get();
-        $onTheDay = Agency::with('user')->limit(1)->get();
+        $onTheDay = Agency::with('user')->whereDate('trial_ends_at', $today)->get();
         foreach ($onTheDay as $agency) {
             $agency->user->notify(new TrialNotification($agency, 'same_day'));
         }
 
         // // Notify the day after trial ends
-        // $oneDayAfter = User::whereDate('trial_ends_at', $today->subDays(1))->get();
-        // foreach ($oneDayAfter as $agency) {
-        //     $agency->user->notify(new TrialNotification($agency, 'expired'));
-        // }
+        $oneDayAfter = Agency::with('user')->whereDate('trial_ends_at', $today->subDays(1))->get();
+        foreach ($oneDayAfter as $agency) {
+            $agency->user->notify(new TrialNotification($agency, 'expired'));
+        }
 
         $this->info('Trial notifications sent successfully.');
     }

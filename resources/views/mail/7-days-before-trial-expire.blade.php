@@ -1,5 +1,8 @@
 @extends('mail.partials.layout')
 @section('body')
+@php
+    $appName = config('app.name') ?? 'Tripcart';
+@endphp
     <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
         <tr>
             <td class="content-cell">
@@ -11,7 +14,7 @@
                         Your free trial comes to an end in {{$trial_ends_at}} - that’s in 7 days!
                     </div>
                     <div class="mt-8">
-                        We hope you have gotten to know the potential benefits {{ config('app.name') ?? 'Tripcart' }} offers your business. To keep the website you created live, you will need to upgrade to a paid plan.
+                        We hope you have gotten to know the potential benefits {{ $appName }} offers your business. To keep the website you created live, you will need to upgrade to a paid plan.
                     </div>
                     <div class="mt-8" style="text-align: center;">
                         <a href="{{ env('HOSTING_DOMAIN').'/account/plans' }}">
@@ -30,7 +33,7 @@
                         Happy to help you stay connected,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'Tripcart' }} Team
+                            {{ $appName }} Team
                         </strong>
                     </div>
                 </div>

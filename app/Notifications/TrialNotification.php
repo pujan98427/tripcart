@@ -49,7 +49,7 @@ class TrialNotification extends Notification
         $mailView = match ($this->type) {
             '1_week' => 'mail.7-days-before-trial-expire',
             'same_day' => "mail.same-day-trial-expire",
-            'expired' => 'mail.7-days-before-trial-expire',
+            'expired' => 'mail.next-day-after-trial-expires',
             default => 'mail.7-days-before-trial-expire',
         };
         return (new MailMessage)
