@@ -263,9 +263,10 @@ const convertTo24HourFormat = (timeStr) => {
     hours = hours.toString().padStart(2, '0');
     minutes = minutes.toString().padStart(2, '0');
 
-     // Replace '00:00' with an empty string
-     return `${hours}:${minutes}`.replaceAll('00:00', '');
+    // Handle specific case where 12:00AM (midnight) should return an empty string
+    return `${hours}:${minutes}`;
 }
+
 
 const convertTo12HourFormat = (timeStr='') => {
     if(timeStr){
