@@ -123,8 +123,7 @@
                                                     <span
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
-                                                        {{  roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}%
-                                                        off
+                                                        {{  roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}% Off
                                                     </span>
                                                 @endif
                                             </span>
@@ -590,7 +589,7 @@
                         href="{{url('/')}}" class="font-semibold px-6 py-2.5 text-center block uppercase" >
                             Go To Homepage
                         </x-button>
-                    
+
                     </div>
             </div>
         </div>
