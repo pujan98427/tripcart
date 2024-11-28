@@ -188,68 +188,69 @@ const checkPayment = async () => {
                             'bg-base-30': step.status !== 'complete'
                         }"
                         aria-hidden="true"
-                    />
-                    <div class="flex items-center justify-between">
-                        <router-link
-                            :to="{ name: `${step.href}` }"
-                            class="group relative flex items-baseline"
-                            :class="{
-                                'bg-white': step.status !== 'complete',
-                                'items-baseline': true
-                            }"
-                            :aria-current="step.status === 'current' ? 'step' : false"
-                        >
-                            <span class="flex h-9 items-center" aria-hidden="true">
-                                <span
-                                    class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full"
-                                    :class="{
-                                        'bg-primary-100': step.status === 'complete',
-                                        'border border-primary-100 bg-white': step.status === 'current',
-                                        'border border-base-100 bg-white': step.status !== 'complete' && step.status !== 'current'
-                                    }"
-                                >
+                    >
+                        <div class="flex items-center justify-between">
+                            <router-link
+                                :to="{ name: `${step.href}` }"
+                                class="group relative flex items-baseline"
+                                :class="{
+                                    'bg-white': step.status !== 'complete',
+                                    'items-baseline': true
+                                }"
+                                :aria-current="step.status === 'current' ? 'step' : false"
+                            >
+                                <span class="flex h-9 items-center" aria-hidden="true">
                                     <span
-                                        v-if="step.status === 'complete'"
-                                        class="text-white"
-                                    >
-                                        <FencyCheckedSvg aria-hidden="true" />
-                                    </span>
-                                    <span
-                                        v-else
-                                        class="text-sm font-semibold"
+                                        class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full"
                                         :class="{
-                                            'text-primary-100': step.status === 'current',
-                                            'text-base-100': step.status !== 'complete' && step.status !== 'current'
+                                            'bg-primary-100': step.status === 'complete',
+                                            'border border-primary-100 bg-white': step.status === 'current',
+                                            'border border-base-100 bg-white': step.status !== 'complete' && step.status !== 'current'
                                         }"
                                     >
-                                        {{ stepIdx + 1 }}
+                                        <span
+                                            v-if="step.status === 'complete'"
+                                            class="text-white"
+                                        >
+                                            <FencyCheckedSvg aria-hidden="true" />
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="text-sm font-semibold"
+                                            :class="{
+                                                'text-primary-100': step.status === 'current',
+                                                'text-base-100': step.status !== 'complete' && step.status !== 'current'
+                                            }"
+                                        >
+                                            {{ stepIdx + 1 }}
+                                        </span>
                                     </span>
                                 </span>
-                            </span>
-                            <span class="ml-3 flex min-w-0 flex-col">
-                                <span class="text-sm font-medium">{{ step.name }}</span>
-                                <span class="text-sm text-base-70">{{ step.description }}</span>
-                            </span>
-                        </router-link>
-                        <!-- <span
-                            v-if="step.status === 'complete'"
-                            class="text-base-40 inline-flex items-center gap-2 font-medium"
-                        >
-                            Completed
-                            <CheckedSvg class="w-4 h-4" />
-                        </span> -->
-                        <router-link
-                         
-                            :to="{ name: `${step.href}` }"
-                            class=" inline-flex  items-center gap-2 font-medium"
-                            :class="{
-                                ' text-base-100 group-hover:text-primary-100': step.status !== 'complete',
-                                'text-base-40': step.status === 'complete' 
-                            }"
+                                <span class="ml-3 flex min-w-0 flex-col">
+                                    <span class="text-sm font-medium">{{ step.name }}</span>
+                                    <span class="text-sm text-base-70">{{ step.description }}</span>
+                                </span>
+                            </router-link>
+                            <!-- <span
+                                v-if="step.status === 'complete'"
+                                class="text-base-40 inline-flex items-center gap-2 font-medium"
                             >
-                            {{ step.cta }}
-                            <ChevronRightSvg class="w-4 h-4" />
-                        </router-link>
+                                Completed
+                                <CheckedSvg class="w-4 h-4" />
+                            </span> -->
+                            <router-link
+                            
+                                :to="{ name: `${step.href}` }"
+                                class=" inline-flex  items-center gap-2 font-medium"
+                                :class="{
+                                    ' text-base-100 group-hover:text-primary-100': step.status !== 'complete',
+                                    'text-base-40': step.status === 'complete' 
+                                }"
+                                >
+                                {{ step.cta }}
+                                <ChevronRightSvg class="w-4 h-4" />
+                            </router-link>
+                        </div>
                     </div>
                 </li>
             </ol>
