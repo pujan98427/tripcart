@@ -17,7 +17,7 @@
                         We hope you have gotten to know the potential benefits {{ $appName }} offers your business. To keep the website you created live, you will need to upgrade to a paid plan.
                     </div>
                     <div class="mt-8" style="text-align: center;">
-                        <a href="{{ env('HOSTING_DOMAIN').'/account/plans' }}">
+                        <a href="{{ env('APP_URL').'/account/plans' }}">
                             <strong>
                                 Explore our affordable plans
                             </strong>

@@ -23,7 +23,7 @@
                         Upgrade to one of {{ $appName }}’s affordable paid plans to keep your site from deleting.
                     </div>
                     <div class="mt-8" style="text-align: center;">
-                        <a href="{{ env('HOSTING_DOMAIN').'/account/plans' }}">
+                        <a href="{{ env('APP_URL').'/account/plans' }}">
                             <strong> Click here to upgrade to the paid version </strong>
                         </a>
                     </div>

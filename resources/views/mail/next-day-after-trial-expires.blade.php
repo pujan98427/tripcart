@@ -18,7 +18,7 @@
                         Consider one of our affordable plans to get your site back.
                     </div>
                     <div class="mt-8" style="text-align: center;">
-                        <a href="{{ env('HOSTING_DOMAIN').'/account/plans' }}">
+                        <a href="{{ env('APP_URL').'/account/plans' }}">
                             <strong> Click here for our Payment Plans  </strong>
                         </a>
                     </div>                 
