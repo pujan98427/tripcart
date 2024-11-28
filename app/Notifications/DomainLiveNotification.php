@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\HtmlString;
 
 class DomainLiveNotification extends Notification
 {
@@ -36,9 +37,13 @@ class DomainLiveNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                    ->subject('Domain is Live')
-                    ->line('The introduction to the notification.')
-                    ->action('Notification Action', url($this->domain))
-                    ->line('Thank you for using our application!');
+                    ->subject('Hurray!! Your website is now LIVE')
+                    ->greeting("Dear $notifiable->first_name,")
+                    ->line('Great news—your custom domain is now online! We’re thrilled to see your business take its first steps toward success.')
+                    ->line('Start exploring your live website today and share it with your customers to begin receiving bookings.')
+                    ->action('Click to view your website', url($this->domain))
+                    ->line('Don’t forget, you can refine your site, update tours, and add new features whenever you like.')
+                    ->line('If you have any questions or need help, feel free to contact our support team at support@tripcart.com ')
+                    ->salutation(new HtmlString('Wishing you great success,<br>Tripcart Team'));
     }
 }
