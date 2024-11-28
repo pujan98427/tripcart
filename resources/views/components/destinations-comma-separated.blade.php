@@ -6,7 +6,7 @@
     @endif
     <div    id="destinations-show-less-{{$tripId}}" x-show="!showMoreData" >
             @foreach ($destinations->slice(0,2) as $destination)
-            <a href='{{ $destination->url }}/' aria-label="link"  class=" hover:text-[rgb(var(--primary-color-100))]">
+            <a href='{{ trailSlash($destination->url) }}' aria-label="link"  class=" hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
@@ -25,7 +25,7 @@
     <div  id="destinations-show-more-{{$tripId}}" x-show='showMoreData'
     >
             @foreach ($destinations as $destination)
-            <a href='{{ $destination->url }}/' aria-label="link"   class=" hover:text-[rgb(var(--primary-color-100))]">
+            <a href='{{ trailSlash($destination->url) }}' aria-label="link"   class=" hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <span
