@@ -348,6 +348,12 @@ if (!function_exists('agencyStorageUsages')) {
                 'Gb'    => round($sizeInGb, 2)
             ];
         }
+        return [
+            'Bytes' => 0,
+            'Kb'    => 0,
+            'Mb'    => 0,
+            'Gb'    => 0
+        ];
     }
 }
 
