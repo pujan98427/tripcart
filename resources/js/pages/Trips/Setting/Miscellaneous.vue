@@ -151,8 +151,13 @@ onBeforeMount(async () => {
                         </div>
 
                         <div class="border-t border-base-30"></div>
+                        <label
+                            class="text-base font-semibold text-base-100 block"
+                        >
+                            Tour Inquiry Lead Form
+                        </label>
                         <subdued>
-                            Select the form you want to display for user inquiries on your website.
+                            Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
                         </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
@@ -199,8 +204,13 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
+                        <label
+                            class="text-base font-semibold text-base-100 block"
+                        >
+                            Sold Out Lead Form
+                        </label>
                         <subdued>
-                            Select the form that will appear when a tour is marked as sold out. This form will inform users and provide them with options to take further action.
+                            Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
                         </subdued>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
