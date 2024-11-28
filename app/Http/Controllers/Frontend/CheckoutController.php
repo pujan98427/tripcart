@@ -19,6 +19,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
@@ -127,6 +128,13 @@ class CheckoutController extends Controller
             ->where('trip_room_settings.status', 1)
             ->get();
         $params = $request->all();
+
+        // Adding the currency code to cache if not exists to fasten the payment process
+        $cacheKey = $agency->domain . '_currency_code';
+        if(!Cache::has($cacheKey)){
+            BookingService::getCodeBasedOnSymbol($request->currency);
+        }
+        
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 
