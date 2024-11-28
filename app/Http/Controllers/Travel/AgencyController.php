@@ -14,6 +14,7 @@ use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
+use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -176,6 +177,9 @@ class AgencyController extends Controller
 
         $agency->currency = $request->currency;
         $agency->save();
+
+        // Updating the currency code in cache
+        BookingService::getCodeBasedOnSymbol($request->currency);
 
         $cache_key = "agency_" . authUserDomainKey();
         if (Cache::has($cache_key)) {
