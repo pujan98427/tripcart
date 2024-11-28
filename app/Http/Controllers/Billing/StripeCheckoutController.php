@@ -104,19 +104,18 @@ class StripeCheckoutController extends Controller
         /**
          * Calculating Discount ($1 for first three month)
          * Generate discount coupon for annual subscription
-         * Set trial price key for monthly subscription
          */
         $discount = [];
         if (agencySubscriptionTime() <= 3) {
             if (str_ends_with($planString, 'annual')) {
                 $planAmount = $bills['plan']->amount;
-                $discountAmount = (($planAmount / 12) * 3);
-                $discountPercentage = ($discountAmount / $planAmount) * 100;
+                $discountAmount = ($planAmount / 12 * 3);
+                $discountAmount =  $discountAmount - 300;
 
                 $coupon = \Stripe\Coupon::create([
                     'name' => '$1 for first 3 months',
                     'duration' => 'once',
-                    'percent_off' => round($discountPercentage, 2),
+                    'amount_off' => round($discountAmount, 2),
                     'currency' => 'usd',
                 ]);
 
@@ -129,7 +128,7 @@ class StripeCheckoutController extends Controller
         /**
          * Create the Stripe Checkout Session and redirect
          */
-        $billing_cycle_anchor = $bills['ends_at']->timestamp;
+        // $billing_cycle_anchor = $bills['ends_at']->timestamp;
 
         $session = Session::create([
             ...$discount,
@@ -142,10 +141,6 @@ class StripeCheckoutController extends Controller
                 ]
             ],
             'mode' => 'subscription',
-            'subscription_data' => [
-                'billing_cycle_anchor' => $billing_cycle_anchor,
-                'proration_behavior' => 'create_prorations',
-            ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName]))]),
         ]);
