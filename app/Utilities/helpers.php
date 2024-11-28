@@ -22,6 +22,43 @@ use Stripe\Stripe;
  *
  * @return string
  */
+if (!function_exists('trailSlash')) {
+    /**
+     * Add a trailing slash to a given URL if not already present.
+     *
+     * @param string $url The input URL.
+     * @return string The URL with a trailing slash.
+     */
+    function trailSlash($url)
+    {
+        return rtrim($url, '/') . '/';
+    }
+}
+
+if (!function_exists('dataVal')) {
+    /**
+     * Retrieves a value from an array or object based on the given key.
+     *
+     * @param array|object $data The data source (array or object).
+     * @param string $key The key or property name to retrieve.
+     * @return mixed Returns the value if found, otherwise an empty string.
+     */
+    function dataVal($data = [], string $key = '')
+    {
+        if (!empty($data) && $key !== '') {
+            if (is_array($data) && array_key_exists($key, $data)) {
+                return $data[$key];
+            }
+            
+            if (is_object($data) && property_exists($data, $key)) {
+                return $data->$key;
+            }
+        }
+        return '';
+    }
+}
+
+
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')
     {
@@ -201,80 +238,11 @@ if (!function_exists('agencyUsages')) {
     function agencyUsages($agencyID = null)
     {
         try {
-            $current_subscription = currentSubscription();
-            if (!$current_subscription) {
-                return [
-                    'status' => 'failed',
-                    'message' => 'No subscription plan found.'
-                ];
+            $current_subscription = currentSubscription($agencyID);
+            if ($current_subscription) {
+                return planUsagesMapper($current_subscription);
             }
-            if ($current_subscription['is_expired']) {
-                return [
-                    'status' => 'failed',
-                    'message' => 'Subscription was expired'
-                ];
-            } else {
-                $space_usages = agencyStorageUsages();
-                if (blank($space_usages)) {
-                    return [
-                        'status' => 'failed',
-                        'message' => 'Agency Usages not available'
-                    ];
-                }
-
-                $email_size = $current_subscription['email_notifications_size'] ?? 1000;
-                $email_used = SequenceEntry::filterByAgency()->count();
-                $email_used_percentage = 0;
-                if ($email_size > 0 && $email_used) {
-                    $email_used_percentage = round(($email_used / $email_size) * 100, 2);
-                }
-
-                $team_size = $current_subscription['team_members_size'] ?? 1;
-                $team_used = User::filterByAgency()->count();
-                $team_used_percentage = 0;
-                if ($team_size > 0 && $team_used) {
-                    $team_used_percentage = round(($team_used / $team_size) * 100, 2);
-                }
-                $storage_space = $current_subscription['files_storage_size'] ?? 1;
-                $storage_used = 0;
-                $storage_used_percentage = 0;
-                $storage_used_unit = '';
-                if ($space_usages['Gb'] > 0) {
-                    $storage_used = $space_usages['Gb'];
-                    $storage_used_unit = 'GB';
-                    $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
-                } else if ($space_usages['Mb'] > 0) {
-                    $storage_used = $space_usages['Mb'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
-                    $storage_used_unit = 'MB';
-                } else if ($space_usages['Kb'] > 0) {
-                    $storage_used = $space_usages['Kb'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
-                    $storage_used_unit = 'KB';
-                } else if ($space_usages['Bytes'] > 0) {
-                    $storage_used = $space_usages['Bytes'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
-                    $storage_used_unit = 'Bytes';
-                }
-
-                return [
-                    'status' => 'success',
-                    'message' => 'Agency Usages',
-                    'data' => [
-                        'storage_space' => $storage_space,
-                        'storage_used' => $storage_used,
-                        'storage_used_unit' => $storage_used_unit,
-                        'storage_used_percentage' => $storage_used_percentage,
-                        'email_size' => $email_size,
-                        'email_used' => $email_used,
-                        'email_used_percentage' => $email_used_percentage,
-                        'team_size' => $team_size,
-                        'team_used' => $team_used,
-                        'team_used_percentage' => $team_used_percentage,
-                        'current_subscription' => $current_subscription,
-                    ]
-                ];
-            }
+            return basicPlanUsages();
         } catch (\Exception $e) {
             return [
                 'status' => 'failed',
@@ -380,6 +348,12 @@ if (!function_exists('agencyStorageUsages')) {
                 'Gb'    => round($sizeInGb, 2)
             ];
         }
+        return [
+            'Bytes' => 0,
+            'Kb'    => 0,
+            'Mb'    => 0,
+            'Gb'    => 0
+        ];
     }
 }
 
@@ -662,19 +636,10 @@ if (!function_exists('currentSubscription')) {
 }
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey)
+    function nextBill($stripe_string, $priceKey, $expiresAt)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-        $ends_at = null;
-        if (str_ends_with($stripe_string, 'monthly')) {
-            $ends_at = $currentDate->copy()->endOfMonth();
-        } else if (str_ends_with($stripe_string, 'annual')) {
-            /**
-             * Get the last day of the previous month next year (subscription end date)
-             */
-            $ends_at = $currentDate->copy()->addYear()->subMonth()->endOfMonth();
-        }
 
         /**
          * Retrieve plan from stripe
@@ -691,11 +656,15 @@ if (!function_exists('nextBill')) {
             $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
         }
 
+        if ($expiresAt) {
+            $date = Carbon::parse($expiresAt)->addDay();
+            $nextBillDate = $date->format('d M, Y');
+        }
+
         return [
-            'next_bill_date' => $currentDate->format('j F, Y'),
-            'ends_at' => $ends_at,
             'plan' => $plan,
             'next_bill_amount' => $nextBillAmount,
+            'next_bill_date' => $nextBillDate
         ];
     }
 

@@ -19,7 +19,7 @@
                 class="flex items-center max-sm:flex-wrap gap-y-4 gap-x-8 lg:max-xl:gap-x-10 md:gap-x-16 md-lg justify-between"
             >
                 <div
-                    class="relative sm:max-w-[300px] lg:max-w-[200px] xl:max-w-[300px] max-sm:w-full"
+                    class="relative sm:max-w-[300px] lg:max-w-[200px] xl:max-w-[300px] w-full"
                 >
                     <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
                         <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>

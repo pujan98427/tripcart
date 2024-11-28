@@ -169,7 +169,7 @@ const checkPayment = async () => {
             <h2 class="text-xl">Setup Guide</h2>
             <p class="text-base-70 text-sm">
                 Follow these quick steps to launch your site. You can visit your staging site at 
-                <a :href="authStore.user?.agency_domain" target="_blank" class="text-primary-100">{{ authStore.user?.agency_domain }}.</a>
+                <a :href="'https://'+authStore.user?.subdomain_url" target="_blank" class="text-primary-100">{{ authStore.user?.subdomain_url }}.</a>
             </p>
         </div>
         <nav aria-label="Progress" class="px-6">
@@ -188,7 +188,7 @@ const checkPayment = async () => {
                             'bg-base-30': step.status !== 'complete'
                         }"
                         aria-hidden="true"
-                    />
+                    ></div>
                     <div class="flex items-center justify-between">
                         <router-link
                             :to="{ name: `${step.href}` }"
@@ -239,7 +239,7 @@ const checkPayment = async () => {
                             <CheckedSvg class="w-4 h-4" />
                         </span> -->
                         <router-link
-                         
+                        
                             :to="{ name: `${step.href}` }"
                             class=" inline-flex  items-center gap-2 font-medium"
                             :class="{

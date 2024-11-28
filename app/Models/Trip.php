@@ -92,7 +92,7 @@ class Trip extends Model
 
     public function itineraries(): HasMany
     {
-        return $this->hasMany(TripItinerary::class);
+        return $this->hasMany(TripItinerary::class)->where("title", "!=", "");
     }
 
     public function include_excludes(): HasOne
@@ -144,7 +144,7 @@ class Trip extends Model
     {
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
-    
+
     public function defaultCategoryPrice(): HasOne
     {
         return $this->hasOne(TripPrice::class)

@@ -52,12 +52,12 @@ return [
     'brevo_api_key' => env('BREVO_API'),
 
     /**
-     * Trip cart user list id
+     * Tripcart user list id
      */
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 
     /**
-     * Trip cart user expired days
+     * Tripcart user expired days
      */
     'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),
 

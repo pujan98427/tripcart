@@ -6,14 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\PaymentPlan;
 use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
-use Stripe\Subscription;
-use Stripe\SubscriptionSchedule;
 
 class StripeCheckoutController extends Controller
 {
@@ -79,11 +76,14 @@ class StripeCheckoutController extends Controller
         $planID = "";
         $planName = "";
         $priceKey = "";
+        $trialPriceKey = "";
+        $discount = [];
 
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $planID = $plan->id;
             $planName = $plan->title;
+            $trialPriceKey = $plan->trial_price_key;
             $priceKey = $plan->monthly_price_key;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
@@ -95,9 +95,11 @@ class StripeCheckoutController extends Controller
         }
 
         /**
-         * Get billing information with prorated amount
+         * Retrieving plan from Stripe
          */
-        $bills = nextBill($currentDate, $planString, $priceKey);
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $stripePlan = $stripe->plans->retrieve($priceKey);
 
         /**
          * Create a Stripe customer if not already created
@@ -105,35 +107,31 @@ class StripeCheckoutController extends Controller
         $customer = $this->createStripeCustomer($user, $planString, $planID);
 
         /**
-         * Calculating Discount ($1 for first three month)
-         * Generate discount coupon for annual subscription
-         * Set trial price key for monthly subscription
+         * Calculating Discount Amount for first annual subscription($1 for first three month)
+         * Using trial price key ($1) for monthly subscription (First 3 months)
          */
-        $discount = [];
         if (agencySubscriptionTime() <= 3) {
             if (str_ends_with($planString, 'annual')) {
-                $planAmount = $bills['plan']->amount;
-                $discountAmount = (($planAmount / 12) * 3);
-                $discountPercentage = ($discountAmount / $planAmount) * 100;
+                $planAmount = $stripePlan->amount;
+                $discountAmount = ($planAmount / 12 * 3);
+                $discountAmount =  $discountAmount - 300;
 
                 $coupon = \Stripe\Coupon::create([
                     'name' => '$1 for first 3 months',
                     'duration' => 'once',
-                    'percent_off' => round($discountPercentage, 2),
+                    'amount_off' => round($discountAmount, 2),
                     'currency' => 'usd',
                 ]);
 
                 $discount = ['discounts' => [['coupon' => $coupon->id]]];
             } else if (str_ends_with($planString, 'monthly')) {
-                $priceKey = $plan->trial_price_key;
+                $priceKey = $trialPriceKey;
             }
         }
 
         /**
          * Create the Stripe Checkout Session and redirect
          */
-        $billing_cycle_anchor = $bills['ends_at']->timestamp;
-
         $session = Session::create([
             ...$discount,
             'payment_method_types' => ['card'],
@@ -145,16 +143,11 @@ class StripeCheckoutController extends Controller
                 ]
             ],
             'mode' => 'subscription',
-            'subscription_data' => [
-                'billing_cycle_anchor' => $billing_cycle_anchor,
-                'proration_behavior' => 'create_prorations',
-            ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName]))]),
         ]);
         return redirect($session->url);
     }
-
 
     public function createWorking(string $planString)
     {
@@ -295,7 +288,7 @@ class StripeCheckoutController extends Controller
         ];
 
         $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);
-        $expires_at = Carbon::createFromTimestamp($subscription->billing_cycle_anchor);
+        $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
         // $expires_at = $date->subDay();
 
         // $expires_at = Carbon::now()->endOfMonth();

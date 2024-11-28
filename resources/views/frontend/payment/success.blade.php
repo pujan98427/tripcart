@@ -210,31 +210,23 @@
                                         class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]"
                                     >
                                         {{ $bookingFeeLabel }}
-                                        <span
-                                            class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
-                                        >
-                                            <x-svgs.TooltipSvg />
+                                        @if ($bookingFeeTooltip)
                                             <span
-                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                             >
+                                                <x-svgs.TooltipSvg />
                                                 <span
-                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"
-                                                ></span>
-                                                <span>
-                                                    Lorem ipsum dolor sit amet
-                                                    consectetur adipisicing
-                                                    elit. Dolorem quidem
-                                                    provident laboriosam
-                                                    consequuntur? Neque
-                                                    voluptatibus error maiores
-                                                    consequuntur, tempora
-                                                    reiciendis facilis molestias
-                                                    quam exercitationem, earum
-                                                    sint dolorum mollitia
-                                                    excepturi aliquam.
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"
+                                                    ></span>
+                                                    <span>
+                                                        {{ $bookingFeeTooltip }}
+                                                    </span>
                                                 </span>
                                             </span>
-                                        </span>
+                                        @endif
                                     </span>
                                     <strong
                                         class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
