@@ -593,19 +593,10 @@ if (!function_exists('currentSubscription')) {
 }
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey)
+    function nextBill($stripe_string, $priceKey, $expiresAt)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
-        $ends_at = null;
-        if (str_ends_with($stripe_string, 'monthly')) {
-            $ends_at = $currentDate->copy()->endOfMonth();
-        } else if (str_ends_with($stripe_string, 'annual')) {
-            /**
-             * Get the last day of the previous month next year (subscription end date)
-             */
-            $ends_at = $currentDate->copy()->addYear()->subMonth()->endOfMonth();
-        }
 
         /**
          * Retrieve plan from stripe
@@ -622,11 +613,15 @@ if (!function_exists('nextBill')) {
             $nextBillAmount = $plan->amount ? Cashier::formatAmount($plan->amount) : '';
         }
 
+        if ($expiresAt) {
+            $date = Carbon::parse($expiresAt)->addDay();
+            $nextBillDate = $date->format('d M, Y');
+        }
+
         return [
-            'next_bill_date' => $currentDate->format('j F, Y'),
-            'ends_at' => $ends_at,
             'plan' => $plan,
             'next_bill_amount' => $nextBillAmount,
+            'next_bill_date' => $nextBillDate
         ];
     }
 

@@ -23,7 +23,7 @@ class AgencySubscriptionResource extends JsonResource
 
         $priceKey = $this->determinePriceKey();
 
-        $bill = nextBill($currentDate->addDay(), $this->stripe_string, $priceKey, true);
+        $bill = nextBill($this->stripe_string, $priceKey, $this->expires_at);
 
         $features = $this->extractFeatures();
 
@@ -96,10 +96,10 @@ class AgencySubscriptionResource extends JsonResource
      * @param bool $isRetry
      * @return array
      */
-    private function calculateNextBill(Carbon $currentDate, string $priceKey, bool $isRetry = false): array
-    {
-        return nextBill($currentDate, $this->stripe_string, $priceKey, $isRetry);
-    }
+    // private function calculateNextBill(Carbon $currentDate, string $priceKey, bool $isRetry = false): array
+    // {
+    //     return nextBill($currentDate, $this->stripe_string, $priceKey, $isRetry);
+    // }
 
     /**
      * Extract relevant features from the plan.

@@ -76,11 +76,14 @@ class StripeCheckoutController extends Controller
         $planID = "";
         $planName = "";
         $priceKey = "";
+        $trialPriceKey = "";
+        $discount = [];
 
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $planID = $plan->id;
             $planName = $plan->title;
+            $trialPriceKey = $plan->trial_price_key;
             $priceKey = $plan->monthly_price_key;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
@@ -92,9 +95,11 @@ class StripeCheckoutController extends Controller
         }
 
         /**
-         * Get billing information with prorated amount
+         * Retrieving plan from Stripe
          */
-        $bills = nextBill($currentDate, $planString, $priceKey);
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        $stripePlan = $stripe->plans->retrieve($priceKey);
 
         /**
          * Create a Stripe customer if not already created
@@ -102,13 +107,12 @@ class StripeCheckoutController extends Controller
         $customer = $this->createStripeCustomer($user, $planString, $planID);
 
         /**
-         * Calculating Discount ($1 for first three month)
-         * Generate discount coupon for annual subscription
+         * Calculating Discount Amount for first annual subscription($1 for first three month)
+         * Using trial price key ($1) for monthly subscription (First 3 months)
          */
-        $discount = [];
         if (agencySubscriptionTime() <= 3) {
             if (str_ends_with($planString, 'annual')) {
-                $planAmount = $bills['plan']->amount;
+                $planAmount = $stripePlan->amount;
                 $discountAmount = ($planAmount / 12 * 3);
                 $discountAmount =  $discountAmount - 300;
 
@@ -121,15 +125,13 @@ class StripeCheckoutController extends Controller
 
                 $discount = ['discounts' => [['coupon' => $coupon->id]]];
             } else if (str_ends_with($planString, 'monthly')) {
-                $priceKey = $plan->trial_price_key;
+                $priceKey = $trialPriceKey;
             }
         }
 
         /**
          * Create the Stripe Checkout Session and redirect
          */
-        // $billing_cycle_anchor = $bills['ends_at']->timestamp;
-
         $session = Session::create([
             ...$discount,
             'payment_method_types' => ['card'],
@@ -286,7 +288,7 @@ class StripeCheckoutController extends Controller
         ];
 
         $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);
-        $expires_at = Carbon::createFromTimestamp($subscription->billing_cycle_anchor);
+        $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
         // $expires_at = $date->subDay();
 
         // $expires_at = Carbon::now()->endOfMonth();
