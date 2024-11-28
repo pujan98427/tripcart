@@ -33,7 +33,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     <div class="trip_cart_Title site-branding gap-4" :class="props.centered ? 'text-center':'flex md:items-center flex-col md:flex-row'" v-if="props.site_logo || props.show_title || props.show_tagline" >
         <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="javascript:void(0)" v-if="props.site_logo" >
             <img
-                alt="Trip Cart Logo"
+                alt="Tripcart Logo"
                 class="mx-auto "
                 :class="props.stickyMenu ? 'max-h-[50px]':''"
                 :src="props.site_logo"

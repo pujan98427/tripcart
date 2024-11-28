@@ -108,7 +108,7 @@ function responsiveToggler(mode: string) {
             >
                 <ArrowLeftSvg />
             </button>
-            <h1 class="admin text-sm font-medium">Trip Cart</h1>
+            <h1 class="admin text-sm font-medium">Tripcart</h1>
             <!-- don't remove this ,  <span
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green before:rounded-full"
             >

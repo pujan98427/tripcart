@@ -68,7 +68,7 @@ class AuthUserResource extends JsonResource
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
-            'subdomain_url'=>$agency->getSubDomainAttribute(),
+            'subdomain_url'=>$agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,

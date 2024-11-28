@@ -1,8 +1,8 @@
 @php
     $agency = agency();
     $countryName = isset($agency->countryDetails)?$agency->countryDetails->name:'';
-    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Trip Cart");
-    $generator = env("APP_NAME", "Trip Cart");
+    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Tripcart");
+    $generator = env("APP_NAME", "Tripcart");
     // Determine robots meta tag
     $robots = "";
     if (isset($seoMataHeaders)) {
