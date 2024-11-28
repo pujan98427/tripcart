@@ -19,7 +19,7 @@ class BankTransfer extends Payment
 
     public function processPayment(): string
     {
-        try {            
+        try {
             $paymentGateway = $this->paymentGatewayRepository->firstOrFail(
                 PaymentGatewayType::BANK_TRANSFER->value
             );
@@ -33,7 +33,7 @@ class BankTransfer extends Payment
             $payment = $this->paymentRepository->create($paymentData);
             if (Route::current()->parameter('account')) {
                 return route('payments.success', ['paymentId' => encrypt($payment->id)]);
-            }else{
+            } else {
                 return route('payments.success', ['paymentId' => encrypt($payment->id)]);
             }
         } catch (Exception $exception) {
@@ -46,9 +46,7 @@ class BankTransfer extends Payment
         return $payment;
     }
 
-    public function setConfig(): void
-    {
-    }
+    public function setConfig(): void {}
 
     public function setBooking(Booking $booking): void
     {

@@ -6,6 +6,7 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Http\Resources\InquiryFormResource;
+use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
@@ -242,6 +243,7 @@ class AgencyController extends Controller
              * Notify admin if custom domain is requested
              */
             if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
+                CheckDomainStatus::dispatch($agency, $request->custom_domain)->delay(now()->addMinutes(30));
                 Notification::route('mail', config('mail.admin_email'))
                     ->notify(
                         new CustomDomainRequestMail(
