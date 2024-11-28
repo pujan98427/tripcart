@@ -8,4 +8,4 @@ apps:
       - queue:work
       - --tries=5
       - --sleep=1
-      - --timeout=180
+      - --timeout=250

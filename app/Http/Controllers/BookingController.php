@@ -50,11 +50,13 @@ class BookingController extends Controller
         foreach ($booking->bookkeepings as $bookkeeping) {
             if ($bookkeeping->accountable_type == "App\Models\TripPriceCategory") {
                 $price_details[$bookkeeping->accountable->slug] = [
-                    "label"    => $bookkeeping->accountable->label,
-                    "slug"     => $bookkeeping->accountable->slug,
-                    "quantity" => $bookkeeping->quantity,
-                    "price"    => $bookkeeping->base_price - $bookkeeping->discount_amount,
-                    "cost"     => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                    "label"      => $bookkeeping->accountable->label,
+                    "slug"       => $bookkeeping->accountable->slug,
+                    "quantity"   => $bookkeeping->quantity,
+                    "price"      => $bookkeeping->base_price - $bookkeeping->discount_amount,
+                    "cost"       => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                    'discount'   => $bookkeeping->discount_amount,
+                    'base_price' => $bookkeeping->base_price,
                 ];
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
@@ -83,12 +85,14 @@ class BookingController extends Controller
                 "show_booking_fee" => $bookingFeeData->show_booking_fee,
                 "amount" => $booking->booking_fee,
                 "label"    => $bookingFeeData->booking_fee_label,
+                'tooltip'  => $bookingFeeData->booking_fee_tooltip,
             ];
         }else{
             $booking_fee  = [
                 "show_booking_fee" => false,
                 "amount" => 0,
                 "label"    => null,
+                'tooltip'  => null,
             ];
         }
         return ApiResponse::success(data: [
@@ -172,6 +176,22 @@ class BookingController extends Controller
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), 500);
         }
+
+        return ApiResponse::success([], "Updated Successfully");
+    }
+
+    public function markAsComplete(Request $request, $slug)
+    {
+        $booking = Booking::where("slug", $slug)->first();
+        if (is_null($booking)) {
+            return ApiResponse::error([], "Booking not found", 404);
+        }
+
+        $booking->paid_amount = $booking->amount;
+        $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
+        $booking->is_payment_settled = true;
+        $booking->save();
+        BookingService::bookingCount($booking);
 
         return ApiResponse::success([], "Updated Successfully");
     }

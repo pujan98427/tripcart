@@ -33,7 +33,8 @@ const router = useRouter();
 const toast = createToaster();
 
 const editable = ref(false);
-const paymentComplete = ref(false);
+const paymentComplete = ref(true);
+const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
 const rooms = ref([]);
@@ -48,7 +49,7 @@ const booking = ref<Booking>({
         name: "",
         slug: "",
         duration: "",
-        group_discounts: {},
+        group_discounts: {}
     },
     note: "",
     status: "",
@@ -56,7 +57,7 @@ const booking = ref<Booking>({
     date: {
         start: "",
         end: "",
-        booked: "",
+        booked: ""
     },
     travelers: {
         leader: {
@@ -64,7 +65,7 @@ const booking = ref<Booking>({
             email: "",
             phone: "",
             nationality: "",
-            updated: "",
+            updated: ""
         },
         total: 0,
         list: [
@@ -81,12 +82,12 @@ const booking = ref<Booking>({
                 dob: {
                     day: 0,
                     month: 0,
-                    year: 0,
+                    year: 0
                 },
                 country: "",
-                is_newly_added: false,
-            },
-        ],
+                is_newly_added: false
+            }
+        ]
     },
     payment: {
         id: "",
@@ -95,7 +96,7 @@ const booking = ref<Booking>({
         total: 0,
         paid: 0,
         due_amount: 0,
-        updated: "",
+        updated: ""
     },
     incompletepayment: {
         id: "",
@@ -104,8 +105,8 @@ const booking = ref<Booking>({
         total: 0,
         paid: 0,
         due_amount: 0,
-        updated: "",
-    },
+        updated: ""
+    }
 });
 const loading = ref(false);
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -113,7 +114,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     "booking.date.start": [],
     "booking.date.end": [],
     "booking.date.booked": [],
-    "booking.travelers.total": [],
+    "booking.travelers.total": []
 });
 
 interface PriceDetails {
@@ -201,7 +202,7 @@ watch(
     () => booking.value.travelers.list.length,
     (newVal) => {
         booking.value.travelers.total = newVal;
-    },
+    }
 );
 
 async function fetchBooking(): void {
@@ -215,6 +216,7 @@ async function fetchBooking(): void {
         currency.value = response.data.data.currency;
         price_details.value = response.data.data.price_details;
         price_categories.value = response.data.data.price_categories;
+        paymentComplete.value = response.data.data.booking.is_payment_settled;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -234,10 +236,10 @@ const addTraveller = (): void => {
         dob: {
             day: 0,
             month: 0,
-            year: 0,
+            year: 0
         },
         country: "",
-        is_newly_added: true,
+        is_newly_added: true
     });
 
     //update total costs and no of traveller
@@ -252,7 +254,7 @@ const addTraveller = (): void => {
             if (category.slug == "adult" && key == "adult") {
                 price_details.value[category.slug].quantity =
                     booking.value.travelers.list.filter(
-                        (traveller) => traveller[key],
+                        (traveller) => traveller[key]
                     ).length;
 
                 // adjust group discounts if available
@@ -276,7 +278,7 @@ const addTraveller = (): void => {
             if (category.slug == "child" && key == "child") {
                 price_details.value[category.slug].quantity =
                     booking.value.travelers.list.filter(
-                        (traveller) => traveller[key],
+                        (traveller) => traveller[key]
                     ).length;
 
                 // adjust group discounts if available
@@ -310,7 +312,7 @@ const updateBooking = (): void => {
     loading.value = true;
     let payload = {
         booking: booking.value,
-        price_details: price_details.value,
+        price_details: price_details.value
     };
     Api()
         .put(`/bookings/${location.params.slug}`, payload)
@@ -322,7 +324,7 @@ const updateBooking = (): void => {
                 "booking.date.start": [],
                 "booking.date.end": [],
                 "booking.date.booked": [],
-                "booking.travelers.total": [],
+                "booking.travelers.total": []
             };
         })
         .catch((error: AxiosError) => {
@@ -348,7 +350,7 @@ function __formatLocalDate(selectedDate: string): string {
 
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
-        "0",
+        "0"
     )}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
@@ -363,8 +365,28 @@ function goBack(): void {
 
 function closeCompletedModal() {
     document.body.classList.remove("overflow-hidden");
-    paymentComplete.value = false;
+    showMarkAsCompleteModal.value = false;
 }
+
+// mark booking as complete
+const markAsComplete = (): void => {
+    loading.value = true;
+    Api()
+        .put(`/bookings/${location.params.slug}/mark-as-complete`)
+        .then((response: AxiosResponse) => {
+            fetchBooking();
+            toast.success("Booking marked as complete");
+            showMarkAsCompleteModal.value = false;
+            document.body.classList.remove("overflow-hidden");
+        })
+        .catch((error: AxiosError) => {
+            console.log(error);
+            toast.error(error.response.data.message);
+        })
+        .finally(() => {
+            loading.value = false;
+        });
+};
 </script>
 
 <template>
@@ -397,16 +419,20 @@ function closeCompletedModal() {
                             <Button
                                 :outline="true"
                                 @click="editable = !editable"
-                                >{{ editable ? "Cancel" : "Edit" }}</Button
+                            >{{ editable ? "Cancel" : "Edit" }}
+                            </Button
                             >
                             <Button
                                 @click="updateBooking"
                                 v-show="editable"
                                 class="inline-flex"
-                                ><spinner-svg1
+                            >
+                                <spinner-svg1
                                     v-if="loading"
                                     class="mr-1 mt-0.5"
-                                />Save</Button
+                                />
+                                Save
+                            </Button
                             >
                         </div>
                     </div>
@@ -441,7 +467,7 @@ function closeCompletedModal() {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >Booked Date</label
+                                        >Booked Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select booking dates"
@@ -467,7 +493,7 @@ function closeCompletedModal() {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >Start Date</label
+                                        >Start Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select start dates"
@@ -493,7 +519,7 @@ function closeCompletedModal() {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >End Date</label
+                                        >End Date</label
                                         >
                                         <vue-date-picker
                                             placeholder="select end dates"
@@ -518,7 +544,7 @@ function closeCompletedModal() {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                            >No. of Travellers</label
+                                        >No. of Travellers</label
                                         >
                                         <div class="relative mt-1.5">
                                             <Input
@@ -532,7 +558,7 @@ function closeCompletedModal() {
                                             />
                                             <span
                                                 class="text-base-30 absolute left-3.5 top-3"
-                                                ><UserSvg
+                                            ><UserSvg
                                             /></span>
                                         </div>
                                     </div>
@@ -559,17 +585,17 @@ function closeCompletedModal() {
                                                     index == 0
                                                         ? "Lead Traveller"
                                                         : traveller.child
-                                                          ? "Child"
-                                                          : "Adult"
+                                                            ? "Child"
+                                                            : "Adult"
                                                 }})
                                             </template>
                                         </h4>
                                         <div class="">
                                             <label class="font-semibold">
                                                 Full Name<span
-                                                    class="text-alert-red"
-                                                    >*</span
-                                                >
+                                                class="text-alert-red"
+                                            >*</span
+                                            >
                                             </label>
                                             <div
                                                 class="flex gap-4 items-center mt-3"
@@ -590,7 +616,7 @@ function closeCompletedModal() {
                                                     >
                                                         <template #no-options>
                                                             <span
-                                                                >Select
+                                                            >Select
                                                                 Title</span
                                                             >
                                                         </template>
@@ -648,9 +674,9 @@ function closeCompletedModal() {
                                         >
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Email Address
+                                                >Email Address
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <Input
@@ -670,9 +696,9 @@ function closeCompletedModal() {
                                             </div>
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Phone Number
+                                                >Phone Number
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <Input
@@ -696,9 +722,9 @@ function closeCompletedModal() {
                                         >
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Date of Birth
+                                                >Date of Birth
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
                                                 <div
@@ -759,9 +785,9 @@ function closeCompletedModal() {
 
                                             <div class="space-y-3 flex-1">
                                                 <label class="font-semibold"
-                                                    >Nationality
+                                                >Nationality
                                                     <span class="text-alert-red"
-                                                        >*</span
+                                                    >*</span
                                                     ></label
                                                 >
 
@@ -774,7 +800,7 @@ function closeCompletedModal() {
                                                 >
                                                     <template #no-options>
                                                         <span
-                                                            >Select
+                                                        >Select
                                                             Nationality</span
                                                         >
                                                     </template>
@@ -812,65 +838,65 @@ function closeCompletedModal() {
                                 >
                                     <table class="w-full rounded-lg">
                                         <thead class="w-full">
-                                            <tr
-                                                class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                             >
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
-                                                >
-                                                    S.N
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Add-on
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Qty
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
-                                                >
-                                                    Cost
-                                                </th>
-                                            </tr>
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Add-on
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+                                        </tr>
                                         </thead>
                                         <tbody class="w-full">
-                                            <template
-                                                v-for="(
+                                        <template
+                                            v-for="(
                                                     add_on, index
                                                 ) in add_ons"
+                                        >
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
-                                                <tr
-                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
                                                 >
-                                                    <td
-                                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
-                                                    >
-                                                        {{ index + 1 }}.
-                                                    </td>
+                                                    {{ index + 1 }}.
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ add_on.title }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.title }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ add_on.quantity }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ add_on.quantity }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm text-center text-base-70"
-                                                    >
-                                                        {{ add_on.cost }}
-                                                    </td>
-                                                </tr>
-                                            </template>
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70"
+                                                >
+                                                    {{ add_on.cost }}
+                                                </td>
+                                            </tr>
+                                        </template>
                                         </tbody>
                                     </table>
                                 </div>
@@ -885,63 +911,63 @@ function closeCompletedModal() {
                                 >
                                     <table class="w-full rounded-lg">
                                         <thead class="w-full">
-                                            <tr
-                                                class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        <tr
+                                            class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                        >
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                             >
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-center"
-                                                >
-                                                    S.N
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Room
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm text-left"
-                                                >
-                                                    Qty
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
-                                                >
-                                                    Cost
-                                                </th>
-                                            </tr>
+                                                S.N
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Room
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                                            >
+                                                Qty
+                                            </th>
+                                            <th
+                                                class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
+                                            >
+                                                Cost
+                                            </th>
+                                        </tr>
                                         </thead>
                                         <tbody class="w-full">
-                                            <template
-                                                v-for="(room, index) in rooms"
+                                        <template
+                                            v-for="(room, index) in rooms"
+                                        >
+                                            <tr
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
-                                                <tr
-                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                <td
+                                                    class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
                                                 >
-                                                    <td
-                                                        class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
-                                                    >
-                                                        {{ index + 1 }}.
-                                                    </td>
+                                                    {{ index + 1 }}.
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ room.title }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.title }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm min-w-[200px] text-base-100"
-                                                    >
-                                                        {{ room.quantity }}
-                                                    </td>
+                                                <td
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                                                >
+                                                    {{ room.quantity }}
+                                                </td>
 
-                                                    <td
-                                                        class="px-6 py-4 text-sm text-center text-base-70"
-                                                    >
-                                                        {{ room.cost }}
-                                                    </td>
-                                                </tr>
-                                            </template>
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center text-base-70"
+                                                >
+                                                    {{ room.cost }}
+                                                </td>
+                                            </tr>
+                                        </template>
                                         </tbody>
                                     </table>
                                 </div>
@@ -963,7 +989,7 @@ function closeCompletedModal() {
                                     >
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Payment Gateway
+                                            >Payment Gateway
                                             </label>
                                             <Input
                                                 placeholder="Stripe"
@@ -975,7 +1001,7 @@ function closeCompletedModal() {
                                         </div>
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Total Amount
+                                            >Total Amount
                                             </label>
                                             <div class="flex">
                                                 <Input
@@ -989,7 +1015,7 @@ function closeCompletedModal() {
                                                 />
                                                 <span
                                                     class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                    >{{ currency }}</span
+                                                >{{ currency }}</span
                                                 >
                                             </div>
                                         </div>
@@ -1003,7 +1029,7 @@ function closeCompletedModal() {
                                     >
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Payment Gateway
+                                            >Payment Gateway
                                             </label>
                                             <Input
                                                 placeholder="Stripe"
@@ -1018,7 +1044,7 @@ function closeCompletedModal() {
                                         </div>
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                                >Total Amount
+                                            >Total Amount
                                             </label>
                                             <Input
                                                 placeholder="$6000"
@@ -1058,7 +1084,7 @@ function closeCompletedModal() {
                                     </div>
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
-                                            >Notes
+                                        >Notes
                                         </label>
                                         <textarea
                                             v-autoResize
@@ -1093,7 +1119,7 @@ function closeCompletedModal() {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Duration:</label
+                                        >Duration:</label
                                         >
                                         <strong class="flex-1">
                                             {{
@@ -1152,7 +1178,7 @@ function closeCompletedModal() {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Duration:</label
+                                        >Duration:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.trip.duration }}</strong
@@ -1162,7 +1188,7 @@ function closeCompletedModal() {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Starts on:</label
+                                        >Starts on:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.date.start }}
@@ -1172,7 +1198,7 @@ function closeCompletedModal() {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >Ends on:</label
+                                        >Ends on:</label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.date.end }}
@@ -1182,7 +1208,7 @@ function closeCompletedModal() {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px]"
-                                            >No. of Travellers:</label
+                                        >No. of Travellers:</label
                                         >
                                         <strong class="flex-1">
                                             {{
@@ -1196,142 +1222,111 @@ function closeCompletedModal() {
                                     Price Details
                                 </h4>
 
-                                <div class="space-y-4 mt-4">
-                                    <div
-                                        v-for="detail in price_details"
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <div class="basis-[190px]">
-                                            <label class="block">{{
-                                                detail.slug == "adult"
-                                                    ? "Base Price"
-                                                    : "Single Supplement"
-                                            }}</label>
-                                            <span class="text-base-70"
-                                                >{{
-                                                    detail.quantity
-                                                }}
-                                                Travellers ({{ detail.label }})
-                                                x {{ currency
-                                                }}{{ detail.price }}
+                                <div class="space-y-2">
+                                    <!-- Traveller(s) Section -->
+                                    <div>
+                                        <p class="text-[rgb(var(--base-color-100))]">
+                                            <label class="text-tc_sm block font-semibold">
+                                                Traveller(s):
+                                            </label>
+                                            <div v-for="(price_detail, index) in price_details" :key="index"
+                                                 class="flex justify-between items-center gap-4">
+                                                <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                                {{ price_detail.label }}: {{ price_detail.quantity }} x
+                                                {{ currency }}
+                                                {{ price_detail.price}}
+                                                <span
+                                                    v-if="price_detail.discount > 0"
+                                                    class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                                >
+                                                  {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                </span>
+                                                </span>
+                                                <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                    {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
+                                                </strong>
+                                            </div>
+                                        </p>
+                                    </div>
+
+                                    <!-- Accommodation(s) Section -->
+                                    <div v-if="rooms.length">
+                                        <label class="text-tc_sm block font-semibold">
+                                            Accommodation(s):
+                                        </label>
+                                        <p v-for="(room, index) in rooms" :key="index"
+                                           class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]">
+                                            <span class="block mt-1 text-tc_sm text-[rgb(var(--base-color-70))]">
+                                              {{ room.quantity }}
+                                              {{ room.title }} x
+                                              {{ currency }}{{ room.base_price }}
                                             </span>
-                                        </div>
-                                        <strong class="flex-1 text-right">
-                                            {{ currency
-                                            }}{{ detail.cost }}</strong
-                                        >
+                                            <strong class="font-semibold text-[rgb(var(--base-color-100))]">
+                                                {{ currency }}{{ room.base_price * room.quantity }}
+                                            </strong>
+                                        </p>
                                     </div>
 
-                                    <div
-                                        v-for="add_on in add_ons"
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <div class="basis-[190px]">
-                                            <label class="block">{{
-                                                add_on.title
-                                            }}</label>
-                                            <span class="text-base-70"
-                                                >{{ add_on.quantity }} x
-                                                {{ currency
-                                                }}{{ add_on.base_price }}
-                                            </span>
+                                    <!-- Add-ons Section -->
+                                    <div class="space-y-1">
+                                        <div v-if="add_ons.length">
+                                            <p class="text-[rgb(var(--base-color-100))]">
+                                                <label class="text-tc_sm block font-semibold">
+                                                    Add-ons
+                                                </label>
+                                                <div v-for="(add_on, index) in add_ons" :key="index"
+                                                     class="flex justify-between items-center gap-4">
+                                                    <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                                      {{ add_on.title }}: {{ add_on.quantity }} x
+                                                      {{ currency }}{{ add_on.base_price }}
+                                                    </span>
+                                                    <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                        {{ currency }}{{ add_on.quantity * add_on.base_price }}
+                                                    </strong>
+                                                </div>
+                                            </p>
                                         </div>
-                                        <strong class="flex-1 text-right">
-                                            {{ currency
-                                            }}{{ add_on.cost }}</strong
-                                        >
-                                    </div>
 
-                                    <div
-                                        v-for="room in rooms"
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <div class="basis-[190px]">
-                                            <label class="block">{{
-                                                room.title
-                                            }}</label>
-                                            <span class="text-base-70"
-                                                >{{ room.quantity }} x
-                                                {{ currency
-                                                }}{{ room.base_price }}
-                                            </span>
+                                        <!-- Booking Fee Section -->
+                                        <div v-if="booking_fee" class="flex items-center justify-between">
+                                            <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                              {{ booking_fee.label }}
+                                              <span
+                                                  v-if="booking_fee.tooltip"
+                                                  class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
+                                              >
+                                                <!-- Tooltip SVG (Replace with actual SVG component) -->
+<!--                                                <TooltipSvg />-->
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                  <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                <span>
+                                                    {{ booking_fee.tooltip }}
+                                                  </span>
+                                                </span>
+                                                </span>
+                                                </span>
+                                                <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                    {{ currency }}{{ booking_fee.amount }}
+                                                </strong>
                                         </div>
-                                        <strong class="flex-1 text-right">
-                                            {{ currency
-                                            }}{{ room.cost }}</strong
-                                        >
-                                    </div>
-
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                        v-if="
-                                            booking_fee &&
-                                            booking_fee.show_booking_fee
-                                        "
-                                    >
-                                        <div class="basis-[190px]">
-                                            <label class="block">{{
-                                                booking_fee.label
-                                            }}</label>
-                                        </div>
-                                        <strong class="flex-1 text-right"
-                                            >{{ currency
-                                            }}{{ booking_fee.amount }}</strong
-                                        >
-                                    </div>
-                                    <!--                  <div-->
-                                    <!--                    class="flex text-sm justify-between gap-3"-->
-                                    <!--                  >-->
-                                    <!--                    <div class="basis-[190px]">-->
-                                    <!--                      <label class="block "-->
-                                    <!--                      >Single Supplement</label-->
-                                    <!--                      >-->
-                                    <!--                      <span class="text-base-70 ">2 Travellers (Child) x $2,500 </span>-->
-
-                                    <!--                    </div>-->
-                                    <!--                    <strong class="flex-1 text-right">-->
-                                    <!--                      $2,240</strong-->
-                                    <!--                    >-->
-                                    <!--                  </div>-->
-                                    <div
-                                        class="border-b border-base-30 mt-6 mb-4"
-                                    ></div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <strong
-                                            class="basis-[135px] text-lg font-semibold"
-                                            >Total Price</strong
-                                        >
-                                        <strong
-                                            class="flex-1 text-xl text-right"
-                                        >
-                                            {{ currency
-                                            }}{{
-                                                booking.payment.total
-                                                    ? booking.payment.total
-                                                    : booking.incompletepayment
-                                                          .total
-                                            }}</strong
-                                        >
-                                    </div>
-                                    <div
-                                        class="border-b border-base-30 my-6"
-                                    ></div>
-                                    <div class="flex justify-between gap-3">
-                                        <strong class="basis-[135px] text-lg"
-                                            >Deposit Today:</strong
-                                        >
-                                        <strong class="flex-1 text-right">
-                                            {{ currency }}
-                                            {{ booking.deposit_amount }}</strong
-                                        >
                                     </div>
                                 </div>
+
+                                <div
+                                    class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2"
+                                >
+                                    <p class="text-tc_sm">Total Price</p>
+                                    <p class="text-tc_lg">
+                                        {{ currency }}{{ booking.amount }}
+                                    </p>
+                                </div>
                             </div>
-                            <div class="mt-6 px-6">
-                                <button @click="paymentComplete = !paymentComplete"
-                                    class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
+
+                            <div v-if="!paymentComplete" class="mt-6 px-6">
+                                <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
+                                        class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
                                 >
                                     <span
                                         class="w-12 h-12 bg-white text-secondary-100 rounded-full flex items-center justify-center"
@@ -1356,13 +1351,13 @@ function closeCompletedModal() {
                     </div>
                 </div>
             </section>
-            <Modal v-if="paymentComplete"
-                class=""
-                :max-height="'max-height-auto'"
-                 :maxWidth="'max-w-[537px]'"
-                :overflow-true="'overflow-y-hidden'"
-                title=""
-                @closeModal="closeCompletedModal"
+            <Modal v-if="showMarkAsCompleteModal"
+                   class=""
+                   :max-height="'max-height-auto'"
+                   :maxWidth="'max-w-[537px]'"
+                   :overflow-true="'overflow-y-hidden'"
+                   title=""
+                   @closeModal="closeCompletedModal"
             >
                 <div class="text-center">
                     <span
@@ -1389,7 +1384,7 @@ function closeCompletedModal() {
                         certain you want to finalize this action?
                     </p>
                     <div class="mt-6">
-                        <Button>Confirm!</Button>
+                        <Button @button-clicked="markAsComplete">Confirm!</Button>
                     </div>
                 </div>
             </Modal>
