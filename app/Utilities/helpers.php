@@ -22,6 +22,19 @@ use Stripe\Stripe;
  *
  * @return string
  */
+if (!function_exists('trailSlash')) {
+    /**
+     * Add a trailing slash to a given URL if not already present.
+     *
+     * @param string $url The input URL.
+     * @return string The URL with a trailing slash.
+     */
+    function trailSlash($url)
+    {
+        return rtrim($url, '/') . '/';
+    }
+}
+
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')
     {
