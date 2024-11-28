@@ -69,19 +69,11 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         $currency_code = 'usd';
-        $currency_code_cache_name = "currency_to_{$currency}_trips_".clientDomainKey();
-        if (!($currency_code = Cache::get($currency_code_cache_name))) {
-            //access the currencies.json file and get the currency code from symbol
-            $currencies = json_decode(file_get_contents(base_path('public/js/currencies.json')), true);
-            foreach ($currencies as $currencyData) {
-                if ($currencyData['symbol'] === $currency) {
-                    $currency_code = $currencyData['code'];
-                    break;
-                }
-            }
-            Cache::put($currency_code_cache_name, $currency_code);
+        $cacheKey = $agency->domain . '_currency_code';
+        if(Cache::has($cacheKey)){
+            $currency_code = Cache::get($cacheKey);
         }else{
-            $currency_code = $currency_code;
+            $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
         }
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
@@ -398,12 +390,6 @@ class TripFrontController extends Controller
                     }
                 }
 
-                $cacheKey = $agency->domain . '_currency_code';
-                if(Cache::has($cacheKey)){
-                    $currencyCode = Cache::get($cacheKey);
-                }else{
-                    $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
-                }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -452,7 +438,6 @@ class TripFrontController extends Controller
                     "soldOutFormId"          => $soldOutFormId,
                     "siteKey"                => $siteKey,
                     "preview"               => $isPreview,
-                    "currencyCOde"          => $currencyCode,
                 ]);
             } else {
                 abort(404);
