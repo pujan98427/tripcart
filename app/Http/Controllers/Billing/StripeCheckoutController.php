@@ -6,14 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\PaymentPlan;
 use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
-use Stripe\Subscription;
-use Stripe\SubscriptionSchedule;
 
 class StripeCheckoutController extends Controller
 {
@@ -154,7 +151,6 @@ class StripeCheckoutController extends Controller
         ]);
         return redirect($session->url);
     }
-
 
     public function createWorking(string $planString)
     {
