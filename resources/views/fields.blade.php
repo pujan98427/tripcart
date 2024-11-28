@@ -64,15 +64,15 @@
                                         type="radio"
                                         name="{{ $field->slug }}"
                                         id="{{ $field->slug }}"
-                                        value="{{ $option['label'] }}"
-                                        {{ old($field->slug) == $option['label'] ? "checked" : "" }}
+                                        value="{{ dataVal($option,'label') }}"
+                                        {{ old($field->slug) == dataVal($option,'label') ? "checked" : "" }}
                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                     />
                                     <label
                                         for="{{ $field->slug }}"
                                         class="inline-block cursor-pointer text-tc_xs font-medium text-base-100"
                                     >
-                                        {{ $option['label'] }}
+                                        {{ dataVal($option,'label') }}
                                     </label>
                                 </span>
                             @endforeach
@@ -88,20 +88,20 @@
                                             class="hidden simple-checkbox"
                                             type="checkbox"
                                             name="{{ $field->slug }}[]"
-                                            value="{{ $option['label'] }}"
-                                            id="{{ $option['label'] }}"
-                                            {{ old($field->slug) == $option['label'] ? "checked" : "" }}
+                                            value="{{ dataVal($option,'label') }}"
+                                            id="{{ dataVal($option,'label') }}"
+                                            {{ old($field->slug) == dataVal($option,'label') ? "checked" : "" }}
                                         />
                                         <label
-                                            for="{{ $option['label'] }}"
+                                            for="{{ dataVal($option,'label') }}"
                                             class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                         ></label>
                                     </span>
                                     <label
-                                        for="{{ $option['label'] }}"
+                                        for="{{ dataVal($option,'label') }}"
                                         class="text-base-100 ml-3 font-medium text-tc_xs cursor-pointer"
                                     >
-                                        {{ $option['label'] }}
+                                        {{ dataVal($option,'label') }}
                                     </label>
                                 </div>
                             @endforeach
@@ -118,10 +118,10 @@
                             </option>
                             @foreach ($field->options as $option)
                                 <option
-                                    value="{{ $option['label'] }}"
-                                    {{ old($field->slug) == $option['label'] ? "selected" : "" }}
+                                    value="{{ dataVal($option,'label') }}"
+                                    {{ old($field->slug) == dataVal($option,'label') ? "selected" : "" }}
                                 >
-                                    {{ $option['label'] }}
+                                    {{ dataVal($option,'label') }}
                                 </option>
                             @endforeach
                         </select>

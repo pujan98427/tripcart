@@ -35,6 +35,30 @@ if (!function_exists('trailSlash')) {
     }
 }
 
+if (!function_exists('dataVal')) {
+    /**
+     * Retrieves a value from an array or object based on the given key.
+     *
+     * @param array|object $data The data source (array or object).
+     * @param string $key The key or property name to retrieve.
+     * @return mixed Returns the value if found, otherwise an empty string.
+     */
+    function dataVal($data = [], string $key = '')
+    {
+        if (!empty($data) && $key !== '') {
+            if (is_array($data) && array_key_exists($key, $data)) {
+                return $data[$key];
+            }
+            
+            if (is_object($data) && property_exists($data, $key)) {
+                return $data->$key;
+            }
+        }
+        return '';
+    }
+}
+
+
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')
     {
