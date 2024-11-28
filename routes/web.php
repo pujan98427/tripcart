@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\GalleryController;
 use Illuminate\Http\Request;
@@ -26,7 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
-
+/**
+ * Cron Jobs
+ */
+Route::get('/cron', [BillingController::class, 'sendTrialEndingNotification']);
 
 
 require base_path('routes/dynamic.php');
