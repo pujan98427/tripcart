@@ -237,7 +237,6 @@ class AgencyController extends Controller
              * Notify admin if custom domain is requested
              */
             if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
-                \Log::info('running');
                 CheckDomainStatus::dispatch($agency, $request->custom_domain)->delay(now()->addMinutes(30));
                 Notification::route('mail', config('mail.admin_email'))
                     ->notify(
