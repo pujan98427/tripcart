@@ -455,8 +455,7 @@ function showMoreDestinations(index) {
                                                     100) /
                                                 trip.default_price
                                                     .crossed_price).toFixed(2))
-                                    }} </span
-                                >% Off
+                                    }}</span>% Off
                             </span>
                         </figure>
                         <div

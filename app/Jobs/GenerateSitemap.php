@@ -84,7 +84,7 @@ class GenerateSitemap implements ShouldQueue
         $excludedKeywords = [
             '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire',
             'sanctum', 'sitemap', '_ignition', '_debugbar', 'get-laravel-permission-to-vuejs', 'robots',
-            'generate-thumbnail'
+            'generate-thumbnail', 'cron'
         ];
 
         if (!in_array('GET', $methods)) {

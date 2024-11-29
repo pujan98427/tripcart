@@ -315,6 +315,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('bookings', [BookingController::class, 'index']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
+    Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
 
     /**
      * Page Builder APIs
