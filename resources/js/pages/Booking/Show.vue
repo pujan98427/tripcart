@@ -11,7 +11,6 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
 import Button from "@/components/Button.vue";
 import Api from "@/services/Api.ts";
 import VSelect from "vue-select";
@@ -23,8 +22,9 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
-import FencyCheckedSvg from "@/svgs/FencyCheckedSvg.vue";
 import Modal from "@/components/Modal.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -43,6 +43,7 @@ const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
+
 const booking = ref<Booking>({
     booking_id: 0,
     trip: {
@@ -108,6 +109,7 @@ const booking = ref<Booking>({
         updated: ""
     }
 });
+const payment = ref({});
 const loading = ref(false);
 const validationErrors = ref<ValidationErrorsInterface>({
     "booking.note": [],
@@ -217,6 +219,7 @@ async function fetchBooking(): void {
         price_details.value = response.data.data.price_details;
         price_categories.value = response.data.data.price_categories;
         paymentComplete.value = response.data.data.booking.is_payment_settled;
+        payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -1082,6 +1085,11 @@ const markAsComplete = (): void => {
                                             />
                                         </div>
                                     </div>
+
+                                    <AlertBox v-if="booking.manually_completed" class="mt-4">
+                                        This Booking has been marked as completed by {{ booking.manually_completed_by_user}}
+                                    </AlertBox>
+
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
                                         >Notes
@@ -1287,6 +1295,8 @@ const markAsComplete = (): void => {
                                             </p>
                                         </div>
 
+                                        <div class="my-6 border-base-30 border-b"></div>
+
                                         <!-- Booking Fee Section -->
                                         <div v-if="booking_fee" class="flex items-center justify-between">
                                             <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
@@ -1295,8 +1305,7 @@ const markAsComplete = (): void => {
                                                   v-if="booking_fee.tooltip"
                                                   class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                               >
-                                                <!-- Tooltip SVG (Replace with actual SVG component) -->
-<!--                                                <TooltipSvg />-->
+                                                  <HelpToolSvg />
                                                 <span
                                                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                 >
@@ -1317,10 +1326,30 @@ const markAsComplete = (): void => {
                                 <div
                                     class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2"
                                 >
-                                    <p class="text-tc_sm">Total Price</p>
+                                    <p class="text-tc_md">Total:</p>
                                     <p class="text-tc_lg">
                                         {{ currency }}{{ booking.amount }}
                                     </p>
+                                </div>
+
+                                <div v-if="paymentComplete">
+                                    <div class="my-6 border-base-30 border-b"></div>
+                                    <div
+                                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2"
+                                    >
+                                        <p class="text-tc_sm">Paid Amount</p>
+                                        <p class="text-tc_lg font-semibold ">
+                                            {{ currency }}{{ payment.paid }}
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2"
+                                    >
+                                        <p class="text-tc_sm">Amount Due</p>
+                                        <p class="text-tc_lg font-semibold ">
+                                            {{ currency }}{{ payment.due_amount }}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
 

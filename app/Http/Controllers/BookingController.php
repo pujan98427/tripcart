@@ -188,6 +188,8 @@ class BookingController extends Controller
         }
 
         $booking->paid_amount = $booking->amount;
+        $booking->manually_completed = true;
+        $booking->manually_completed_by = auth()->user()->id;
         $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
         $booking->is_payment_settled = true;
         $booking->save();

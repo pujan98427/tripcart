@@ -82,6 +82,8 @@ class BookingShowResource extends JsonResource
             'bookingDate'        => $bookingDate,
             'is_payment_settled' => $this->is_payment_settled,
             'amount'             => $this->amount,
+            'manually_completed' => $this->manually_completed,
+            'manually_completed_by_user' => $this->manuallyCompletedByUser ? $this->manuallyCompletedByUser->full_name : null,
         ];
     }
 
