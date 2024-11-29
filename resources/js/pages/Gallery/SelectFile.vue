@@ -138,7 +138,7 @@ function checkSelected(id: number) {
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
             :full-height="fullHeight"
-            style="z-index: 999999999"
+            style="z-index: 9999999999 !important"
             @close-modal="closeModal"
         >
             <div class="flex mt-6">
