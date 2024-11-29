@@ -1583,7 +1583,7 @@ const dayNight = ref([
                 </template>
             </div>
 
-            <div class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
+            <div class="border-t border-base-30 mt-6 "></div>
             <!-- Block Dates -->
             <div class="space-y-6 mt-6">
                 <h2>Block Dates</h2>
