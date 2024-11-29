@@ -132,6 +132,10 @@ class StripeCheckoutController extends Controller
         /**
          * Create the Stripe Checkout Session and redirect
          */
+        $plan = base64_encode(json_encode([
+            'plan_id' => $planID,
+            'plan_name' => $planName,
+        ]));
         $session = Session::create([
             ...$discount,
             'payment_method_types' => ['card'],
@@ -144,7 +148,7 @@ class StripeCheckoutController extends Controller
             ],
             'mode' => 'subscription',
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error', ["plan" => base64_encode(json_encode(['plan_id' => $planID, 'plan_name' => $planName]))]),
+            'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
         return redirect($session->url);
     }
@@ -246,6 +250,10 @@ class StripeCheckoutController extends Controller
          * Create the Stripe Checkout Session
          * And redirect to stripe for payment
          */
+        $plan = base64_encode(json_encode([
+            'plan_id' => $planID,
+            'plan_name' => $planName,
+        ]));
         $session = \Stripe\Checkout\Session::create([
             ...$discount,
             'payment_method_types' => ['card'],
@@ -262,13 +270,7 @@ class StripeCheckoutController extends Controller
                 'proration_behavior' => 'create_prorations',
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error', [
-                "plan" => base64_encode(json_encode([
-                    'plan_id' => $planID,
-                    'plan_name' => $planName,
-                    'bill_amount' => $bills['next_bill_prorated_amount']
-                ]))
-            ]),
+            'cancel_url' => route('stripe-checkout-error', $plan) . '?session_id={CHECKOUT_SESSION_ID}',
         ]);
         return redirect($session->url);
     }
@@ -328,9 +330,13 @@ class StripeCheckoutController extends Controller
         return view('stripe.success', compact('session'));
     }
 
-    public function error()
+    public function error($plan=null)
     {
-        $this->paymentMailService->subscriptionFailedNotification();
+        if(request()->has('session_id')){
+            $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve(request('session_id'));
+            $amount = Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency);
+            $this->paymentMailService->subscriptionFailedNotification($plan, $amount);
+        }
         return view('stripe.error');
     }
 
