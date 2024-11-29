@@ -46,13 +46,13 @@ class UsageNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $subject = match ($this->usageType) {
-            'email' => 'Your email will be full soon!',
-            'storage' => "Your website storage is almost at its limit!",
+            'email_usages' => 'Your email will be full soon!',
+            'storage_usages' => "Your website storage is almost at its limit!",
             default => 'Usages notification',
         };
         $mailView = match ($this->usageType) {
-            'email' => 'mail.email-is-about-to-be-full',
-            'storage' => 'mail.storage-is-about-to-be-full',
+            'email_usages' => 'mail.email-is-about-to-be-full',
+            'storage_usages' => 'mail.storage-is-about-to-be-full',
             default => '',
         };
         return (new MailMessage)

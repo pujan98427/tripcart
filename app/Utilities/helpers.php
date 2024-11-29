@@ -240,7 +240,7 @@ if (!function_exists('agencyUsages')) {
         try {
             $current_subscription = currentSubscription($agencyID);
             if ($current_subscription) {
-                return planUsagesMapper($current_subscription);
+                return planUsagesMapper($current_subscription, $agencyID);
             }
             return basicPlanUsages();
         } catch (\Exception $e) {
@@ -272,7 +272,7 @@ if (!function_exists('basicPlanUsages')) {
 if (!function_exists('planUsagesMapper')) {
     function planUsagesMapper($features, $agencyID = null)
     {
-        $space_usages = agencyStorageUsages($agencyID) ?? 0;
+        $space_usages = agencyStorageUsages($agencyID);
         $email_size = $features['email_notifications_size'] ?? 1000;
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();

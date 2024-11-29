@@ -59,9 +59,9 @@ return [
     /**
      * Tripcart usages notification percentage
      */
-    'notify_on_email_usages_percentage' => env('NOTIFY_ON_EMAIL_USAGES_PERCENTAGE', 0.01),
-    'notify_on_storage_usages_percentage' => env('NOTIFY_ON_STORAGE_USAGES_PERCENTAGE', 0.01),
-    'notify_on_team_usages_percentage' => env('NOTIFY_ON_TEAM_USAGES_PERCENTAGE', 0.01),
+    'notify_on_email_usages_percentage' => env('NOTIFY_ON_EMAIL_USAGES_PERCENTAGE', 95),
+    'notify_on_storage_usages_percentage' => env('NOTIFY_ON_STORAGE_USAGES_PERCENTAGE', 95),
+    'notify_on_team_usages_percentage' => env('NOTIFY_ON_TEAM_USAGES_PERCENTAGE', 95),
     /**
      * Tripcart user expired days
      */

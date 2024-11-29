@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Models\Agency;
+use App\Models\EmailNotifierStatus;
 use App\Notifications\UsageNotification;
 
 class SendUsagesNotifications extends Command
@@ -23,12 +24,12 @@ class SendUsagesNotifications extends Command
         $teamThreshold = config('travel-sass.notify_on_team_usages_percentage');
 
         // Get all agencies
-        $agencies = Agency::with('user')->get();
+        $agencies = Agency::with(['user', 'mailStatus'])->limit(1)->get();
         foreach ($agencies as $agency) {
             $usages = agencyUsages($agency->id);
             // Check usage conditions and notify accordingly
-            $this->checkAndSendNotification($agency, $usages, $emailThreshold, 'email', $usages['email_used_percentage']);
-            $this->checkAndSendNotification($agency, $usages, $storageThreshold, 'storage', $usages['storage_used_percentage']);
+            $this->checkAndSendNotification($agency, $usages, $emailThreshold, 'email_usages', $usages['email_used_percentage']);
+            $this->checkAndSendNotification($agency, $usages, $storageThreshold, 'storage_usages', $usages['storage_used_percentage']);
             // $this->checkAndSendNotification($agency, $usages, $teamThreshold, 'team', $usages['team_used_percentage']);
         }
 
@@ -46,10 +47,20 @@ class SendUsagesNotifications extends Command
      */
     protected function checkAndSendNotification($agency, $usages, $threshold, $usageType, $currentUsage)
     {
-        if ($currentUsage >= $threshold) {
+        $mailSendingStatus = true;
+        if ($agency->mailStatus && $agency->mailStatus->isNotEmpty()) {
+            $flags = collect($agency->mailStatus)->pluck('flag')->toArray();
+            $mailSendingStatus = !in_array($usageType, $flags);
+        }
+        if ($mailSendingStatus && $currentUsage >= $threshold) {
             $agency->user->notify(
                 new UsageNotification($agency, $usageType, $usages, $threshold, $currentUsage)
             );
+            EmailNotifierStatus::create([
+                'agency_id'=>$agency->id,
+                'flag'=>$usageType,
+                'count'=>1
+            ]);
         }
     }
 }

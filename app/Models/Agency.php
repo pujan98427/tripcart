@@ -284,6 +284,11 @@ class Agency extends Model
     {
         return $this->hasOne(TripSoldOutForm::class);
     }
+    
+    public function mailStatus(): HasMany
+    {
+        return $this->hasMany(EmailNotifierStatus::class);
+    }
 
     protected static function booted()
     {
