@@ -444,8 +444,9 @@ function errorMessage(
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                    class="max-w-[200px!important] !z-[99999]"
-                                                    :centerMode="true"
+                                                 :centerMode="true"
+                                                    class=" !z-[99999]"
+                                                    :bottomMode="true"
                                                     >Selling Price is the discounted amount charged at booking. It is shown alongside the Crossed Price to highlight the savings.</ToolTip
                                                 >
                                             </span>
@@ -503,8 +504,9 @@ function errorMessage(
                                         >
                                             <HelpToolSvg />
                                             <ToolTip
-                                                class="max-w-[200px!important] !z-[99999]"
+                                                class=" "
                                                 :centerMode="true"
+                                                :bottomMode="true"
                                                 >Crossed Price is the original price of tours. This price is visually crossed out to highlight the discounted price. Make sure that this is higher than the Selling Price.</ToolTip
                                             >
                                         </span>
