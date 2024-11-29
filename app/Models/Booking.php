@@ -32,13 +32,15 @@ class Booking extends Model
         'deposit_amount',
         'manually_completed',
         'manually_completed_by',
+        'manually_completed_at'
     ];
 
     protected $casts = [
-        'starts_at' => 'datetime',
-        'ends_at'   => 'datetime',
-        'paid_amount' => 'float',
-        'deposit_amount' => 'float',
+        'starts_at'             => 'datetime',
+        'ends_at'               => 'datetime',
+        'manually_completed_at' => 'datetime',
+        'paid_amount'           => 'float',
+        'deposit_amount'        => 'float',
     ];
 
 

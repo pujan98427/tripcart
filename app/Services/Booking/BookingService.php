@@ -201,7 +201,8 @@ class BookingService extends SetterService
                 break;
             }
         }
-        $cacheKey = agency('domain') . '_currency_code';
+        $domain = auth()->check() ? userAgency('domain') : agency('domain');
+        $cacheKey = $domain . '_currency_code';
         // Updating cache data
         if(Cache::has($cacheKey)){
             Cache::forget($cacheKey);

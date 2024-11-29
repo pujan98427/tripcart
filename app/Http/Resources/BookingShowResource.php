@@ -26,7 +26,7 @@ class BookingShowResource extends JsonResource
             ];
         }
         return [
-            'trip'               => [
+            'trip'                       => [
                 'name'            => $this->trip->name,
                 'type'            => $this->trip->type,
                 'hours'           => $this->trip->hours,
@@ -44,13 +44,13 @@ class BookingShowResource extends JsonResource
                     ];
                 })->groupBy('trip_price_category_id'),
             ],
-            'date'               => [
+            'date'                       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
                 'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day,
                     $this->trip->duration_type),
             ],
-            'travelers'          => [
+            'travelers'                  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
@@ -73,17 +73,18 @@ class BookingShowResource extends JsonResource
                     ];
                 }),
             ],
-            "booking_id"         => $this->booking_id ?? $this->slug,
-            'note'               => $this->note,
-            'status'             => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : ($this->incompletedPayment ? ucfirst($this->incompletedPayment->status->value) : null),
-            'payment'            => $this->provisionPayment($this->completedPayment),
-            'incompletepayment'  => $this->provisionPayment($this->incompletedPayment),
-            'deposit_amount'     => $this->deposit_amount,
-            'bookingDate'        => $bookingDate,
-            'is_payment_settled' => $this->is_payment_settled,
-            'amount'             => $this->amount,
-            'manually_completed' => $this->manually_completed,
+            "booking_id"                 => $this->booking_id ?? $this->slug,
+            'note'                       => $this->note,
+            'status'                     => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : ($this->incompletedPayment ? ucfirst($this->incompletedPayment->status->value) : null),
+            'payment'                    => $this->provisionPayment($this->completedPayment),
+            'incompletepayment'          => $this->provisionPayment($this->incompletedPayment),
+            'deposit_amount'             => $this->deposit_amount,
+            'bookingDate'                => $bookingDate,
+            'is_payment_settled'         => $this->is_payment_settled,
+            'amount'                     => $this->amount,
+            'manually_completed'         => $this->manually_completed,
             'manually_completed_by_user' => $this->manuallyCompletedByUser ? $this->manuallyCompletedByUser->full_name : null,
+            'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('d M, Y') : null,
         ];
     }
 
