@@ -15,6 +15,7 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
 use App\Models\UserTripInfo;
+use App\Services\Booking\BookingService;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
@@ -68,19 +69,11 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         $currency_code = 'usd';
-        $currency_code_cache_name = "currency_to_{$currency}_trips_".clientDomainKey();
-        if (!($currency_code = Cache::get($currency_code_cache_name))) {
-            //access the currencies.json file and get the currency code from symbol
-            $currencies = json_decode(file_get_contents(base_path('public/js/currencies.json')), true);
-            foreach ($currencies as $currencyData) {
-                if ($currencyData['symbol'] === $currency) {
-                    $currency_code = $currencyData['code'];
-                    break;
-                }
-            }
-            Cache::put($currency_code_cache_name, $currency_code);
+        $cacheKey = $agency->domain . '_currency_code';
+        if(Cache::has($cacheKey)){
+            $currency_code = Cache::get($cacheKey);
         }else{
-            $currency_code = $currency_code;
+            $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
         }
         if ($trip_url === $seo->trip) {
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
@@ -396,6 +389,7 @@ class TripFrontController extends Controller
                         }
                     }
                 }
+
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -443,7 +437,7 @@ class TripFrontController extends Controller
                     "soldOutFormInfo"        => $soldOutFormInfo,
                     "soldOutFormId"          => $soldOutFormId,
                     "siteKey"                => $siteKey,
-                    "preview"               => $isPreview
+                    "preview"               => $isPreview,
                 ]);
             } else {
                 abort(404);

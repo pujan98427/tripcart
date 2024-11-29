@@ -62,7 +62,7 @@
                                         loading="lazy"
                                         src="/images/blocks/blog/blog-1.jpg"
                                         alt="tour fallback image"
-                                        class="rounded-t-lg w-full h-full fallback-image"
+                                        class="rounded-t-lg w-full aspect-[4/3] h-full fallback-image"
                                         width="389"
                                         height="292"
                                     />
@@ -75,8 +75,7 @@
                                     <span
                                         class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                     >
-                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}%
-                                        Off
+                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% Off
                                     </span>
                                 </div>
                             @endif

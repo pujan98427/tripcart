@@ -108,26 +108,26 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDurationAvailable = false;
-                            if (isset($params)) {
-                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
-                            }
+                            $isDurationAvailable = true;
+//                            if (isset($params)) {
+//                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
+//                            }
                         @endphp
 
                         <div class="filter-item" x-data="{
-                            activeDuration: {{ $isDurationAvailable ? 'false' : 'true' }},
+                            activeDuration: {{ $isDurationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Duration</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activeDuration ? 'rotate-180' : 'rotate-0'">
+                                    :class="activeDuration ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDuration ? 'hide' : ''">
+                                :class="activeDuration ? '' : 'hide'">
                                 <div class="mt-4">
                                     <div class="">
                                         <div class="pr-[18px] pl-[7px]">
@@ -150,24 +150,24 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDateAvailable = false;
-                            if (isset($params)) {
-                                $isDateAvailable = in_array('date', array_keys($params));
-                            }
+                            $isDateAvailable = true;
+//                            if (isset($params)) {
+//                                $isDateAvailable = in_array('date', array_keys($params));
+//                            }
                         @endphp
 
-                        <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable ? 'false' : 'true' }} }" x-cloak>
+                        <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Dates</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activeDate ? 'rotate-180' : 'rotate-0'">
+                                    :class="activeDate ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDate ? 'hide' : ''">
+                                :class="activeDate ? '' : 'hide'">
                                 <ul class="mt-4 space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
@@ -194,24 +194,24 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isPriceAvailable = false;
-                            if (isset($params)) {
-                                $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
-                            }
+                            $isPriceAvailable = true;
+//                            if (isset($params)) {
+//                                $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
+//                            }
                         @endphp
 
-                        <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }" x-cloak>
+                        <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Price</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activePrice ? 'rotate-180' : 'rotate-0'">
+                                    :class="activePrice ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                                :class="activePrice ? 'hide' : ''">
+                                :class="activePrice ? '' : 'hide'">
                                 <div class="mt-4">
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
@@ -234,26 +234,26 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDestinationAvailable = 'false';
-                            if (isset($params)) {
-                                $isDestinationAvailable =
-                                in_array('destination', array_keys($params)) ? 'true' : 'false';
-                            }
+                            $isDestinationAvailable = true;
+//                            if (isset($params)) {
+//                                $isDestinationAvailable =
+//                                in_array('destination', array_keys($params)) ? 'true' : 'false';
+//                            }
                         @endphp
                         <div class="filter-item" x-data="{
-                            activeDestination: {{ $isDestinationAvailable ? 'false' : 'true' }},
+                            activeDestination: {{ $isDestinationAvailable }},
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Destination</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activeDestination ? 'rotate-180' : 'rotate-0'">
+                                    :class="activeDestination ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDestination ? 'hide' : ''">
+                                :class="activeDestination ? '' : 'hide'">
                                 <div class="mt-4 space-y-6">
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
@@ -308,27 +308,27 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isActivityAvailable = false;
-                            if (isset($params)) {
-                                $isActivityAvailable =
-                                in_array('activity', array_keys($params)) ? 'true' : 'false';
-                            }
+                            $isActivityAvailable = true;
+//                            if (isset($params)) {
+//                                $isActivityAvailable =
+//                                in_array('activity', array_keys($params)) ? 'true' : 'false';
+//                            }
                         @endphp
 
                         <div class="filter-item" x-data="{
-                            activeActivities: {{ $isActivityAvailable ? 'false' : 'true' }},
+                            activeActivities: {{ $isActivityAvailable }},
                         }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">Activities</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activeActivities ? 'rotate-180' : 'rotate-0'">
+                                    :class="activeActivities ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeActivities ? 'hide' : ''">
+                                :class="activeActivities ? '' : 'hide'">
                                 <div class="mt-4 space-y-6">
                                     @php
                                         $activityLimit = 0;
@@ -405,12 +405,12 @@
                                 </strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                    :class="activeDifficulty ? 'rotate-180' : 'rotate-0'">
+                                    :class="activeDifficulty ? 'rotate-0' : 'rotate-180'">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDifficulty ? 'hide' : ''">
+                                :class="activeDifficulty ? '' : 'hide'">
                                 <div class="mt-4 space-y-6">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
@@ -495,17 +495,17 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDurationAvailable = false;
-                                                if (isset($params)) {
-                                                    $isDurationAvailable = in_array(
-                                                        'startDuration',
-                                                        array_keys($params),
-                                                    );
-                                                }
+                                                $isDurationAvailable = true;
+//                                                if (isset($params)) {
+//                                                    $isDurationAvailable = in_array(
+//                                                        'startDuration',
+//                                                        array_keys($params),
+//                                                    );
+//                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
-                                                activeDuration: {{ $isDurationAvailable ? 'false' : 'true' }},
+                                                activeDuration: {{ $isDurationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
@@ -514,12 +514,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activeDuration ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activeDuration ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDuration ? 'hide' : ''">
+                                                    :class="activeDuration ? '' : 'hide'">
                                                     <div class="mt-4">
                                                         <div class="">
                                                             <div class="pr-[18px] pl-[7px]">
@@ -542,13 +542,13 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isPriceAvailable = false;
-                                                if (isset($params)) {
-                                                    $isPriceAvailable = in_array('minPrice', array_keys($params));
-                                                }
+                                                $isPriceAvailable = true;
+//                                                if (isset($params)) {
+//                                                    $isPriceAvailable = in_array('minPrice', array_keys($params));
+//                                                }
                                             @endphp
 
-                                            <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }">
+                                            <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activePrice = !activePrice">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -556,12 +556,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activePrice ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activePrice ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
-                                                    :class="activePrice ? 'hide' : ''">
+                                                    :class="activePrice ? '' : 'hide'">
                                                     <div class="mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
@@ -582,17 +582,17 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDestinationAvailable = false;
-                                                if (isset($params)) {
-                                                    $isDestinationAvailable = in_array(
-                                                        'destination',
-                                                        array_keys($params),
-                                                    );
-                                                }
+                                                $isDestinationAvailable = true;
+//                                                if (isset($params)) {
+//                                                    $isDestinationAvailable = in_array(
+//                                                        'destination',
+//                                                        array_keys($params),
+//                                                    );
+//                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
-                                                activeDestination: {{ $isDestinationAvailable ? 'false' : 'true' }},
+                                                activeDestination: {{ $isDestinationAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDestination = !activeDestination">
@@ -601,12 +601,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activeDestination ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activeDestination ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDestination ? 'hide' : ''">
+                                                    :class="activeDestination ? '' : 'hide'">
                                                     <div class="mt-4 space-y-6">
                                                         @if (count($destinations))
                                                             @foreach ($destinations as $destination)
@@ -671,14 +671,14 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isActivityAvailable = false;
-                                                if (isset($params)) {
-                                                    $isActivityAvailable = in_array('activity', array_keys($params));
-                                                }
+                                                $isActivityAvailable = true;
+//                                                if (isset($params)) {
+//                                                    $isActivityAvailable = in_array('activity', array_keys($params));
+//                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
-                                                activeActivities: {{ $isActivityAvailable ? 'false' : 'true' }},
+                                                activeActivities: {{ $isActivityAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between cursor-pointer"
                                                     x-on:click="activeActivities = !activeActivities">
@@ -687,12 +687,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activeActivities ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activeActivities ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeActivities ? 'hide' : ''">
+                                                    :class="activeActivities ? '' : 'hide'">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
@@ -722,14 +722,14 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDepartureDateAvailable = false;
-                                                if (isset($params)) {
-                                                    $isDepartureDateAvailable = in_array('date', array_keys($params));
-                                                }
+                                                $isDepartureDateAvailable = true;
+//                                                if (isset($params)) {
+//                                                    $isDepartureDateAvailable = in_array('date', array_keys($params));
+//                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
-                                                activeDate: {{ $isDepartureDateAvailable ? 'false' : 'true' }},
+                                                activeDate: {{ $isDepartureDateAvailable }},
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDate = !activeDate">
@@ -738,12 +738,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activeDate ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activeDate ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDate ? 'hide' : ''">
+                                                    :class="activeDate ? '' : 'hide'">
                                                     <ul class="mt-4 space-y-6">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
@@ -770,12 +770,12 @@
                                                     </strong>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
-                                                        :class="activeDifficulty ? 'rotate-180' : 'rotate-0'">
+                                                        :class="activeDifficulty ? 'rotate-0' : 'rotate-180'">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDifficulty ? 'hide' : ''">
+                                                    :class="activeDifficulty ? '' : 'hide'">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -942,8 +942,7 @@
                                                                             {{ $trip->defaultPrice->crossed_price }},
                                                                             {{ $trip->defaultPrice->selling_price }},
                                                                         )
-                                                                    "></span>
-                                                                % Off
+                                                                    "></span>% Off
                                                             </span>
                                                         </span>
                                                     @endif

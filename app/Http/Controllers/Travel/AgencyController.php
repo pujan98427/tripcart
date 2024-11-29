@@ -14,6 +14,7 @@ use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
+use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -177,6 +178,9 @@ class AgencyController extends Controller
         $agency->currency = $request->currency;
         $agency->save();
 
+        // Updating the currency code in cache
+        BookingService::getCodeBasedOnSymbol($request->currency);
+
         $cache_key = "agency_" . authUserDomainKey();
         if (Cache::has($cache_key)) {
             Cache::forget($cache_key);
@@ -229,16 +233,6 @@ class AgencyController extends Controller
                     'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
                 ],
             ]);
-
-            /**
-             * Update domain
-             */
-            $agency->update([
-                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
-                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
-                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
-            ]);
-
             /**
              * Notify admin if custom domain is requested
              */
@@ -251,7 +245,14 @@ class AgencyController extends Controller
                         )
                     );
             }
-
+            /**
+             * Update domain
+             */
+            $agency->update([
+                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
+                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
+                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
+            ]);
             /**
              * Add DNS record to Cloudflare
              */

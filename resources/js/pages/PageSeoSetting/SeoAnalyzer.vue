@@ -82,7 +82,7 @@ const tripDetails = ref({});
 
 const basicSEOValidator = ref([
     {
-        title: "No Focus Keyword found in the SEO Title.",
+        title: "Focus Keyword not found in the SEO Title.",
         warning: "Don't forget to place the Focus Keyword in the SEO Title.",
         slug: "focus-keyword-to-seo-title",
         alt: "You’re using the Focus Keyword in your SEO Title. Excellent!",
@@ -1019,10 +1019,10 @@ function getBadgeStatus(errorCount, warningCount) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <section
-            class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[9999998]"
+            class="fixed top-[76px] bottom-0 right-0 left-auto w-auto z-[99999]"
         >
             <div
-                class="w-[360px] overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
+                class="w-[357px] box-border overflow-y-auto small-scroll bg-white ml-auto h-full border-l border-base-20 pb-8"
             >
                 <div class="flex items-center justify-between px-4 py-3">
                     <strong class="font-medium text-sm">SEO Analyzer </strong>
@@ -1151,7 +1151,7 @@ function getBadgeStatus(errorCount, warningCount) {
                                             class="inline-block text-base-50 group relative cursor-pointer"
                                         >
                                             <HelpToolSvg />
-                                            <ToolTip  v-if="seo.centerMode"
+                                            <ToolTip  v-if="seo.centerMode && !(seoIndex == 0  && seo.status == 'fail')"
                                                 :centerMode="true"
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
@@ -1163,6 +1163,11 @@ function getBadgeStatus(errorCount, warningCount) {
                                             </ToolTip>
                                             <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
                                                
+                                                class="!max-w-[200px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip> 
+                                            <ToolTip  v-if="seoIndex == 0  && seo.status == 'fail'"
+                                              
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip> 
@@ -1292,13 +1297,17 @@ function getBadgeStatus(errorCount, warningCount) {
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
-                                            <ToolTip  v-if="seo.rightMode"
+                                            <ToolTip  v-if="seo.rightMode && !(seo.status == 'correct' && additionalIndex == 0)"
                                                 :rightMode="true"
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip>
                                             <ToolTip  v-if="!seo.rightMode && !seo.centerMode"
-                                               
+                                                class="!max-w-[200px]"
+                                                >{{ seo.tooltip }}
+                                            </ToolTip> 
+                                            <ToolTip  v-if="seo.status == 'correct' && additionalIndex == 0"
+                                            :centerMode="true"
                                                 class="!max-w-[200px]"
                                                 >{{ seo.tooltip }}
                                             </ToolTip> 

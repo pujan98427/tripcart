@@ -19,7 +19,7 @@
                             <span class="block [rgb(var(--base-color-80))] mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
                                 @if($booking->discount > 0)
                                     <span class="text-alert-green block">
-                                                ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100))}}% off)
+                                                ({{ roundOff(($keeping->discount_amount / $keeping->base_price) * 100)}}% off)
                                             </span>
                                 @endif
                             </span>
@@ -30,7 +30,7 @@
             </div>
             <div class="flex  justify-between">
                 <p class="w-2/4">
-                    Extra Services 
+                    Extra Services
 
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
@@ -101,7 +101,7 @@
                     <strong class="mt-2 block">
                         @if($booking->bookingDate)
                             {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
-                        @else 
+                        @else
                             {{ $booking->starts_at->format('j M, Y (D)') }}
                         @endif
                     </strong>

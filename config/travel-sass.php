@@ -88,12 +88,12 @@ return [
      *     Secondary Mail SMTP Config
      */
     'secondary_smtp_config' => [
-        'transport' => 'smtp',
-        'host' => 'smtp.maileroo.com',
-        'port' => '587',
-        'encryption' => 'tls',
-        'username' => 'notifications@tripcart.site',
-        'password' => 'd7f802322352c0e4eaa57b33',
+        'transport' => env('SECONDARY_MAIL_MAILER','smtp'),
+        'host' => env('SECONDARY_MAIL_HOST','smtp.maileroo.com'),
+        'port' => env('SECONDARY_MAIL_PORT','587'),
+        'encryption' => env('SECONDARY_MAIL_ENCRYPTION','tls'),
+        'username' => env('SECONDARY_MAIL_USERNAME','notifications@tripcart.site'),
+        'password' => env('SECONDARY_MAIL_PASSWORD','d7f802322352c0e4eaa57b33'),
     ],
     /**
      *     Google Tag Manager
@@ -105,5 +105,5 @@ return [
     /**
      * Cybersource Checkout URL
      */
-    'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/silent/pay'),
+    'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/pay'),
 ];

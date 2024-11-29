@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
@@ -29,13 +30,17 @@ class Booking extends Model
         'note',
         'booking_fee',
         'deposit_amount',
+        'manually_completed',
+        'manually_completed_by',
+        'manually_completed_at'
     ];
 
     protected $casts = [
-        'starts_at' => 'datetime',
-        'ends_at'   => 'datetime',
-        'paid_amount' => 'float',
-        'deposit_amount' => 'float',
+        'starts_at'             => 'datetime',
+        'ends_at'               => 'datetime',
+        'manually_completed_at' => 'datetime',
+        'paid_amount'           => 'float',
+        'deposit_amount'        => 'float',
     ];
 
 
@@ -118,5 +123,10 @@ class Booking extends Model
         static::deleted(function ($model) {
             TripCacheService::clearCacheByTrip($model->trip);
         });
+    }
+
+    public function manuallyCompletedByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'manually_completed_by');
     }
 }
