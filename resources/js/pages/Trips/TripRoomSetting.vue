@@ -15,7 +15,6 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
 import Input from "@/components/Input.vue";
-import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
 
 const useAuth = useAuthStore();
@@ -42,13 +41,13 @@ const tripRooms = ref([
     },
 ]);
 
-onMounted(() => {
-    fetchGlobalRoomSettings();
-    getCurrencies();
+onMounted(async () => {
+    loading.value = true;
+    await fetchGlobalRoomSettings();
+    await getCurrencies();
     if (tripCheckerStack.value.slug) {
-        fetchTripRooms(tripCheckerStack.value.slug);
+        await fetchTripRooms(tripCheckerStack.value.slug);
     }
-    loading.value = false;
 
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripRoomSetting") {
@@ -76,6 +75,7 @@ const getCurrencies = async () => {
                 }
             });
         }
+
     } catch (error) {
         // console.log(error);
     }
@@ -100,6 +100,8 @@ const fetchTripRooms = async (tripSlug) => {
         }
     } catch (error) {
         console.log(error.message);
+    }finally {
+        loading.value = false;
     }
 };
 
@@ -123,6 +125,7 @@ const fetchGlobalRoomSettings = async () => {
 };
 
 async function update(is_toaster = true) {
+    if (loading.value) return;
     try {
         const response = await updateTripRoomSetting(
             tripCheckerStack.value.slug,

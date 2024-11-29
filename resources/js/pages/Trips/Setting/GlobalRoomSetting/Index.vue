@@ -221,6 +221,7 @@ const cancelDelete = (): void => {
                                             class="px-6 py-4 w-[140px] font-medium text-sm text-base-100 text-center align-middle"
                                         >
                                             <Input
+                                                type="number"
                                                 v-model="
                                                     globalRoomSetting.no_of_guests
                                                 "
@@ -316,7 +317,6 @@ const cancelDelete = (): void => {
                                     v-if="show_delete_modal"
                                     @confirmDelete="confirmDelete"
                                     @cancelDelete="cancelDelete"
-                                    submitting
                                 />
                             </transition>
                         </table>
