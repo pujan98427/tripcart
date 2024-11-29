@@ -47,7 +47,9 @@ class GalleryService
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
         if($scaleHeigtht){
-            $thumbnailImage->cover($scaleWidth, $scaleHeigtht);
+            $thumbnailImage->resize($scaleWidth, $scaleHeigtht, function ($constraint) {
+                $constraint->aspectRatio();
+            });
         }else{
             $thumbnailImage->scale(width: $scaleWidth);
         }
@@ -116,7 +118,7 @@ class GalleryService
                 /**
                  * Create mobile thumbnail
                  */
-                $mobileThumbnailPath = self::makeThumbnail($imageName, 'storage/mobile-thumbnails/', 800, 1000);
+                $mobileThumbnailPath = self::makeThumbnail($imageName, 'storage/mobile-thumbnails/', 500, 340);
 
                 $image = Gallery::create([
                     'image' => $imageName,
