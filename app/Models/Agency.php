@@ -58,6 +58,11 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
+    
+    public function Subscriptions(): HasMany
+    {
+        return $this->hasMany(AgencySubscription::class);
+    }
 
     public function defaultOfManyMenu(): HasOne
     {
