@@ -187,9 +187,10 @@ class BookingController extends Controller
             return ApiResponse::error([], "Booking not found", 404);
         }
 
-        $booking->paid_amount = $booking->amount;
-        $booking->manually_completed = true;
+        $booking->paid_amount           = $booking->amount;
+        $booking->manually_completed    = true;
         $booking->manually_completed_by = auth()->user()->id;
+        $booking->manually_completed_at = now();
         $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
         $booking->is_payment_settled = true;
         $booking->save();

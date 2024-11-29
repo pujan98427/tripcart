@@ -1087,7 +1087,7 @@ const markAsComplete = (): void => {
                                     </div>
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                        This Booking has been marked as completed by {{ booking.manually_completed_by_user}}
+                                        This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}
                                     </AlertBox>
 
                                     <div class="space-y-4 mt-12">

@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
+            $table->timestamp('manually_completed_at')->nullable()->after('note');
             $table->boolean('manually_completed')->default(false)->after('note');
             $table->foreignId('manually_completed_by')->nullable()->after('note')->constrained('users');
         });
@@ -23,6 +24,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
+            $table->dropColumn('manually_completed_at');
             $table->dropColumn('manually_completed');
             $table->dropConstrainedForeignId('manually_completed_by');
         });
