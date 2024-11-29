@@ -10,6 +10,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useGatewayStore } from "@/store/paymentGateway";
 import ValidationError from "@/components/ValidationError.vue";
 import { bookingFeeData,saveBookingFee} from "@/services/payment";
+import AlertBox from "@/components/AlertBox.vue";
 
 const useGateway = useGatewayStore();
 const { bookingFee } = storeToRefs(useGateway);
@@ -72,22 +73,10 @@ const saveBookingFeeData = async (): void => {
         <TableLoader />
     </div>
     <div class="mt-8 space-y-6" v-else>
-        <div
-            class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6"
+        <AlertBox class="mb-6">
+            The booking fee is added during checkout and will appear as an additional charge on top of the total amount at the time of payment.
+                </AlertBox>
 
-        >
-            <div class="space-y-1">
-                <p class="text-sm pl-9 relative text-base-100">
-                    <span
-                        class=" inline-block mr-4 align-text-bottom absolute text-primary-100 left-0 top-0"
-                    >
-                        <AlertCircleSvg />
-                    </span>
-                    The booking fee is added during checkout and will appear as an additional charge on top of the total amount at the time of payment.
-                </p>
-
-            </div>
-        </div>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[248px] gap-1.5">
                 <label class="text-sm font-semibold text-base-100">

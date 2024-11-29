@@ -11,6 +11,7 @@ import { createToaster } from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
 import Subdued from "@/components/Subdued.vue";
 import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -98,18 +99,10 @@ const fetchReviewData = async () => {
                     Configure review information on the trip detail page, allowing customers to view reviews from various platforms.
                 </Subdued>
                 <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"></div>
-                <div class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6">
-                    <div class="space-y-1">
-                        <p class="text-sm pl-9 relative text-base-100">
-                            <span
-                                class=" inline-block mr-4 text-primary-100 align-text-bottom absolute left-0 top-0"
-                            >
-                            <AlertCircleSvg />
-                            </span>
-                            Get your RapidAPI key <a class="text-primary-100" href="https://docs.rapidapi.com/docs/keys-and-key-rotation#creating-or-rotating-a-rapid-api-key" target="_blank" rel="noopener noreferrer nofollow">here</a>. Use the links under each platform to configure review integration.
-                        </p>
-                    </div>
-                </div> 
+                <AlertBox class="mb-6">
+                    Get your RapidAPI key <a class="text-primary-100" href="https://docs.rapidapi.com/docs/keys-and-key-rotation#creating-or-rotating-a-rapid-api-key" target="_blank" rel="noopener noreferrer nofollow">here</a>. Use the links under each platform to configure review integration.
+                </AlertBox>
+               
                 <template v-if="loading">
                     <TableLoader />
                 </template>

@@ -12,6 +12,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
+import AlertBox from "@/components/AlertBox.vue";
 
 const toast = createToaster();
 const depositType = ref("percentage");
@@ -31,7 +32,11 @@ const storeDepositPayment = async () => {
         const response = await saveDepositPayment(formData);
         if (response.status === 200) {
             toast.success(response.data.message);
-            setOldDepositData(acceptDepositPayment.value ,depositType.value, depositValue.value);
+            setOldDepositData(
+                acceptDepositPayment.value,
+                depositType.value,
+                depositValue.value,
+            );
         }
         validationErrors.value = {} as validationErrorsType;
     } catch (error) {
@@ -53,7 +58,8 @@ onMounted(async () => {
         store.companyProfile.deposit_type &&
         store.companyProfile.deposit_value
     ) {
-        acceptDepositPayment.value = store.companyProfile.accept_deposit_payment;
+        acceptDepositPayment.value =
+            store.companyProfile.accept_deposit_payment;
         depositType.value = store.companyProfile.deposit_type;
         depositValue.value = store.companyProfile.deposit_value;
         setOldDepositData(
@@ -65,7 +71,7 @@ onMounted(async () => {
     currency.value = store.companyProfile.currency;
 });
 
-const setOldDepositData = (acceptDepositPayment ,type, value) => {
+const setOldDepositData = (acceptDepositPayment, type, value) => {
     oldDepositData.value = {
         acceptDepositPayment: acceptDepositPayment,
         type: type,
@@ -103,27 +109,19 @@ interface validationErrorsType {
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <h2 class="text-3xl text-base-90">Deposit Payment</h2>
                 <Subdued>
-                    Configure deposit payments during checkout. Customers can pay part of the total upfront based on your settings, with the remaining balance due before the tour starts.
+                    Configure deposit payments during checkout. Customers can
+                    pay part of the total upfront based on your settings, with
+                    the remaining balance due before the tour starts.
                 </Subdued>
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
                 ></div>
-                 <div
-                        class="bg-blue-50 border border-blue-500 px-6 py-4 rounded-2xl mb-6"
 
-                    >
-                        <div class="space-y-1">
-                            <p class="text-sm pl-9 relative text-base-100">
-                                <span
-                                    class=" inline-block mr-4 align-text-bottom absolute text-primary-100 left-0 top-0"
-                                >
-                               <AlertCircleSvg />
-                                </span>
-                                Select <b>Percentage</b> to set and calculate the deposit as a portion of the total booking cost. Or, select <b>Fixed Amount</b> to apply a set deposit per traveler.
-                            </p>
-
-                        </div>
-                    </div>
+                <AlertBox class="mb-6">
+                    Select <b>Percentage</b> to set and calculate the deposit as
+                    a portion of the total booking cost. Or, select
+                    <b>Fixed Amount</b> to apply a set deposit per traveler.
+                </AlertBox>
 
                 <form class="space-y-6" @submit.prevent="storeDepositPayment">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -138,13 +136,14 @@ interface validationErrorsType {
                             </label>
                         </div>
                         <div class="w-full space-x-4">
-                            <switch-toggle
-                                v-model="acceptDepositPayment"
-                            />
+                            <switch-toggle v-model="acceptDepositPayment" />
                         </div>
                     </div>
 
-                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap-4"
+                        v-if="acceptDepositPayment"
+                    >
                         <div
                             class="basis-[250px] inline-flex items-center gap-1.5"
                         >
@@ -175,7 +174,10 @@ interface validationErrorsType {
                         </div>
                     </div>
 
-                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap-4"
+                        v-if="acceptDepositPayment"
+                    >
                         <div
                             class="basis-[250px] inline-flex items-center gap-1.5"
                         >
