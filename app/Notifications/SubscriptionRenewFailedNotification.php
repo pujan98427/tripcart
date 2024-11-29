@@ -44,7 +44,7 @@ class SubscriptionRenewFailedNotification extends Notification
         return (new MailMessage)
             ->subject("Your purchase of $appName has failed!")
             ->markdown("mail.subscription-purchase-failed", [
-                'notifiable' =>$notifiable,
+                'notifiable' => $notifiable,
                 'planName' => $this->planName,
                 'billAmount' => $this->billAmount,
             ]);
