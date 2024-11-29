@@ -45,7 +45,7 @@
                             <img
                                 loading="lazy"
                                 src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
-                                class="rounded-t-2xl w-full h-full object-cover"
+                                class="rounded-t-2xl w-full aspect-[4/3] h-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
                                 width="{{ $trip->defaultImage->image->width }}"
                                 height="{{ $trip->defaultImage->image->height }}"

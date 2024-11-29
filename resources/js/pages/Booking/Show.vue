@@ -397,8 +397,8 @@ const markAsComplete = (): void => {
         <Header />
         <main>
             <AsideMenu />
-            <section class="overflow-hidden pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+            <section class=" pl-[282px]">
+                <div class="max-w-[1200px] pt-6 px-8 bg-white mx-auto">
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
                             <router-link
@@ -443,7 +443,7 @@ const markAsComplete = (): void => {
                     <div
                         class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"
                     ></div>
-                    <div class="flex gap-8">
+                    <div class="flex  gap-8">
                         <div class="flex-1">
                             <h3 class="text-xl mb-6">
                                 {{ booking.trip.name }} -
@@ -475,7 +475,7 @@ const markAsComplete = (): void => {
                                         <vue-date-picker
                                             placeholder="select booking dates"
                                             :enable-time-picker="false"
-                                            class="w-full mt-1.5"
+                                            class="w-full mt-1.5 "
                                             format="yyyy-MM-dd"
                                             :readonly="!editable"
                                             v-model="booking.date.booked"
@@ -873,7 +873,7 @@ const markAsComplete = (): void => {
                                                 ) in add_ons"
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                class="even:bg-base-10  odd:rounded-lg rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
@@ -1111,22 +1111,22 @@ const markAsComplete = (): void => {
                                 </div>
                             </div>
                         </div>
-                        <div class="">
+                        <div class=" max-w-[352px] w-full">
                             <div
-                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
+                                class=" sticky top-20  bg-primary-10  rounded-lg p-6"
                             >
                                 <h4 class="text-xl text-base-90">
                                     Booking Summary
                                 </h4>
                                 <div class="my-4 border-base-30 border-b"></div>
                                 <div
-                                    class="space-y-3"
+                                    class="space-y-1.5"
                                     v-if="booking.trip?.type == 'single day'"
                                 >
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
+                                        <label class="basis-[135px] text-base-70 "
                                         >Duration:</label
                                         >
                                         <strong class="flex-1">
@@ -1145,7 +1145,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]">
+                                        <label class="basis-[135px] text-base-70">
                                             Date:
                                         </label>
                                         <strong class="flex-1">
@@ -1158,7 +1158,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]">
+                                        <label class="basis-[135px] text-base-70">
                                             Time:
                                         </label>
                                         <strong class="flex-1">
@@ -1171,7 +1171,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]">
+                                        <label class="basis-[135px] text-base-70">
                                             No. of Travellers:
                                         </label>
                                         <strong class="flex-1">
@@ -1181,12 +1181,12 @@ const markAsComplete = (): void => {
                                         >
                                     </div>
                                 </div>
-                                <div v-else class="space-y-3">
+                                <div v-else class="space-y-1.5">
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
-                                        >Duration:</label
+                                        <label class="basis-[135px] text-base-70 "
+                                        >Duration: </label 
                                         >
                                         <strong class="flex-1">
                                             {{ booking.trip.duration }}</strong
@@ -1195,7 +1195,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
+                                        <label class="basis-[135px] text-base-70"
                                         >Starts on:</label
                                         >
                                         <strong class="flex-1">
@@ -1205,7 +1205,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
+                                        <label class="basis-[135px] text-base-70"
                                         >Ends on:</label
                                         >
                                         <strong class="flex-1">
@@ -1215,7 +1215,7 @@ const markAsComplete = (): void => {
                                     <div
                                         class="flex text-sm justify-between gap-3"
                                     >
-                                        <label class="basis-[135px]"
+                                        <label class="basis-[135px] text-base-70"
                                         >No. of Travellers:</label
                                         >
                                         <strong class="flex-1">
@@ -1225,21 +1225,21 @@ const markAsComplete = (): void => {
                                         >
                                     </div>
                                 </div>
-                                <div class="my-6 border-base-30 border-b"></div>
+                                <div class="my-3 border-base-30 border-b"></div>
                                 <h4 class="text-lg text-base-90">
                                     Price Details
                                 </h4>
 
-                                <div class="space-y-2">
+                                <div class="space-y-2 mt-2">
                                     <!-- Traveller(s) Section -->
                                     <div>
-                                        <p class="text-[rgb(var(--base-color-100))]">
-                                            <label class="text-tc_sm block font-semibold">
+                                        <p class="text-base-100">
+                                            <label class="text-sm block font-semibold">
                                                 Traveller(s):
                                             </label>
                                             <div v-for="(price_detail, index) in price_details" :key="index"
                                                  class="flex justify-between items-center gap-4">
-                                                <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                                <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
                                                 {{ price_detail.label }}: {{ price_detail.quantity }} x
                                                 {{ currency }}
                                                 {{ price_detail.price}}
@@ -1250,7 +1250,7 @@ const markAsComplete = (): void => {
                                                   {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
                                                 </span>
                                                 </span>
-                                                <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                <strong class="font-semibold text-base-100 text-sm">
                                                     {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
                                                 </strong>
                                             </div>
@@ -1258,48 +1258,48 @@ const markAsComplete = (): void => {
                                     </div>
 
                                     <!-- Accommodation(s) Section -->
-                                    <div v-if="rooms.length">
-                                        <label class="text-tc_sm block font-semibold">
+                                    <div  v-if="rooms.length">
+                                        <label class="text-sm block font-semibold">
                                             Accommodation(s):
                                         </label>
                                         <p v-for="(room, index) in rooms" :key="index"
-                                           class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]">
-                                            <span class="block mt-1 text-tc_sm text-[rgb(var(--base-color-70))]">
+                                           class="flex justify-between  text-base-100">
+                                            <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
                                               {{ room.quantity }}
                                               {{ room.title }} x
                                               {{ currency }}{{ room.base_price }}
                                             </span>
-                                            <strong class="font-semibold text-[rgb(var(--base-color-100))]">
+                                            <strong class="font-semibold text-base-100">
                                                 {{ currency }}{{ room.base_price * room.quantity }}
                                             </strong>
                                         </p>
                                     </div>
 
                                     <!-- Add-ons Section -->
-                                    <div class="space-y-1">
+                                    <div class=" space-y-1">
                                         <div v-if="add_ons.length">
-                                            <p class="text-[rgb(var(--base-color-100))]">
-                                                <label class="text-tc_sm block font-semibold">
+                                            <p class="text-base-100">
+                                                <label class="text-sm block font-semibold">
                                                     Add-ons
                                                 </label>
                                                 <div v-for="(add_on, index) in add_ons" :key="index"
                                                      class="flex justify-between items-center gap-4">
-                                                    <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
                                                       {{ add_on.title }}: {{ add_on.quantity }} x
                                                       {{ currency }}{{ add_on.base_price }}
                                                     </span>
-                                                    <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                    <strong class="font-semibold text-base-100 text-sm">
                                                         {{ currency }}{{ add_on.quantity * add_on.base_price }}
                                                     </strong>
                                                 </div>
                                             </p>
                                         </div>
 
-                                        <div class="my-6 border-base-30 border-b"></div>
+                                      
 
                                         <!-- Booking Fee Section -->
                                         <div v-if="booking_fee" class="flex items-center justify-between">
-                                            <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                            <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                               {{ booking_fee.label }}
                                               <span
                                                   v-if="booking_fee.tooltip"
@@ -1316,37 +1316,37 @@ const markAsComplete = (): void => {
                                                 </span>
                                                 </span>
                                                 </span>
-                                                <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                                <strong class="font-semibold text-base-100 text-sm">
                                                     {{ currency }}{{ booking_fee.amount }}
                                                 </strong>
                                         </div>
                                     </div>
                                 </div>
-
+                                <div class="my-3 border-base-30 border-b"></div>
                                 <div
-                                    class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2"
+                                    class="flex items-center text-base-100 font-semibold justify-between mt-2"
                                 >
-                                    <p class="text-tc_md">Total:</p>
-                                    <p class="text-tc_lg">
+                                    <p class="">Total:</p>
+                                    <p class="text-xl">
                                         {{ currency }}{{ booking.amount }}
                                     </p>
                                 </div>
 
-                                <div v-if="paymentComplete">
-                                    <div class="my-6 border-base-30 border-b"></div>
+                                <div >
+                                    <div class="my-3 border-base-30 border-b"></div>
                                     <div
-                                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2"
+                                        class="flex items-center text-base-100 justify-between mt-2"
                                     >
-                                        <p class="text-tc_sm">Paid Amount</p>
-                                        <p class="text-tc_lg font-semibold ">
+                                        <p class="text-sm text-base-70">Paid Amount</p>
+                                        <p class=" font-semibold ">
                                             {{ currency }}{{ payment.paid }}
                                         </p>
                                     </div>
                                     <div
-                                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2"
+                                        class="flex items-center text-base-100 justify-between mt-2"
                                     >
-                                        <p class="text-tc_sm">Amount Due</p>
-                                        <p class="text-tc_lg font-semibold ">
+                                        <p class="text-sm text-base-70">Amount Due</p>
+                                        <p class=" font-semibold ">
                                             {{ currency }}{{ payment.due_amount }}
                                         </p>
                                     </div>
