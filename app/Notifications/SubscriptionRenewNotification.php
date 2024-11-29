@@ -37,7 +37,7 @@ class SubscriptionRenewNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Payment for ".config('app.name', 'Tripcart')." invoice ".$this->subscription->invoice." successful")
+            ->subject("Congratulations! Your subscription has been renewed!")
             ->markdown("mail.subscription-renew-email", [
                 'subscription' =>$this->subscription,
             ]);

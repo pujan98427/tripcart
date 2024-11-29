@@ -24,13 +24,15 @@ class SendUsagesNotifications extends Command
         $teamThreshold = config('travel-sass.notify_on_team_usages_percentage');
 
         // Get all agencies
-        $agencies = Agency::with(['user', 'mailStatus'])->limit(1)->get();
+        $agencies = Agency::with(['user', 'mailStatus'=>function($query){
+            $query->whereIn('flag',['email_usages', 'storage_usages', 'team_usages']);
+        }])->get();
         foreach ($agencies as $agency) {
             $usages = agencyUsages($agency->id);
             // Check usage conditions and notify accordingly
             $this->checkAndSendNotification($agency, $usages, $emailThreshold, 'email_usages', $usages['email_used_percentage']);
             $this->checkAndSendNotification($agency, $usages, $storageThreshold, 'storage_usages', $usages['storage_used_percentage']);
-            // $this->checkAndSendNotification($agency, $usages, $teamThreshold, 'team', $usages['team_used_percentage']);
+            // $this->checkAndSendNotification($agency, $usages, $teamThreshold, 'team_usages', $usages['team_used_percentage']);
         }
 
         $this->info('Usages notifications sent successfully.');
