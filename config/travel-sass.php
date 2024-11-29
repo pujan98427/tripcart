@@ -57,6 +57,12 @@ return [
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 
     /**
+     * Tripcart usages notification percentage
+     */
+    'notify_on_email_usages_percentage' => env('NOTIFY_ON_EMAIL_USAGES_PERCENTAGE', 0.01),
+    'notify_on_storage_usages_percentage' => env('NOTIFY_ON_STORAGE_USAGES_PERCENTAGE', 0.01),
+    'notify_on_team_usages_percentage' => env('NOTIFY_ON_TEAM_USAGES_PERCENTAGE', 0.01),
+    /**
      * Tripcart user expired days
      */
     'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),
