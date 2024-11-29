@@ -233,20 +233,11 @@ class AgencyController extends Controller
                     'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
                 ],
             ]);
-
-            /**
-             * Update domain
-             */
-            $agency->update([
-                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
-                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
-                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
-            ]);
-
             /**
              * Notify admin if custom domain is requested
              */
             if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
+                \Log::info('running');
                 CheckDomainStatus::dispatch($agency, $request->custom_domain)->delay(now()->addMinutes(30));
                 Notification::route('mail', config('mail.admin_email'))
                     ->notify(
@@ -255,7 +246,14 @@ class AgencyController extends Controller
                         )
                     );
             }
-
+            /**
+             * Update domain
+             */
+            $agency->update([
+                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
+                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
+                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
+            ]);
             /**
              * Add DNS record to Cloudflare
              */
