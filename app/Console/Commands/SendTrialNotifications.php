@@ -39,6 +39,19 @@ class SendTrialNotifications extends Command
             'expired'
         );
 
+        $deletionDaysAfterTrial = config('travel-sass.website_deletion_days_after_trial_expired');
+        // Notify a day before website deletion
+        $this->sendNotificationsForWebsiteDeletion(
+            $today->copy()->addDays($deletionDaysAfterTrial - 1), // A day before deletion
+            'deletion_warning'
+        );
+
+        // Notify 7 day before website deletion
+        $this->sendNotificationsForWebsiteDeletion(
+            $today->copy()->addDays($deletionDaysAfterTrial - 7), // 7 day before deletion
+            '7_day_deletion_warning'
+        );
+
         $this->info('Trial notifications sent successfully.');
     }
 
@@ -60,6 +73,21 @@ class SendTrialNotifications extends Command
     }
 
     /**
+     * Send notifications for websites scheduled for deletion
+     *
+     * @param Carbon $date
+     * @param string $notificationType
+     */
+    protected function sendNotificationsForWebsiteDeletion(Carbon $date, string $notificationType)
+    {
+        $agencies = $this->getAgenciesScheduledForDeletion($date);
+
+        foreach ($agencies as $agency) {
+            $agency->user->notify(new TrialNotification($agency, $notificationType));
+        }
+    }
+
+    /**
      * Retrieve agencies by trial end date
      *
      * @param Carbon $date
@@ -73,6 +101,19 @@ class SendTrialNotifications extends Command
                 $query->latest('expires_at');
             }
         ])->whereDate('trial_ends_at', $date->copy())->get();
+    }
+
+    /**
+     * Retrieve agencies scheduled for deletion
+     *
+     * @param Carbon $date
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    protected function getAgenciesScheduledForDeletion(Carbon $date)
+    {
+        return Agency::with('user')
+            ->whereDate('trial_ends_at', $date->copy())
+            ->get();
     }
 
     /**

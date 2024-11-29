@@ -60,6 +60,7 @@ return [
      * Tripcart user expired days
      */
     'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),
+    'website_deletion_days_after_trial_expired' => env('WEBSITE_DELETION_DAYS_AFTER_TRIAL_EXPIRED', 30),
 
     /*
     * URLs

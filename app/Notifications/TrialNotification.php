@@ -44,12 +44,16 @@ class TrialNotification extends Notification
             '1_week' => 'Your trial ends in 7 days!',
             'same_day' => "Your $appName access expires today!",
             'expired' => 'Your website will be deleted in 29 days!',
+            'deletion_warning' => 'Your website is set to be deleted tomorrow!',
+            '7_day_deletion_warning' => 'Only a week before your website gets deleted!',
             default => 'Trial notification',
         };
         $mailView = match ($this->type) {
             '1_week' => 'mail.7-days-before-trial-expire',
             'same_day' => "mail.same-day-trial-expire",
             'expired' => 'mail.next-day-after-trial-expires',
+            'deletion_warning' => 'mail.day-before-website-deletion',
+            '7_day_deletion_warning' => 'mail.7-day-before-website-deletion',
             default => 'mail.7-days-before-trial-expire',
         };
         return (new MailMessage)
