@@ -53,7 +53,11 @@
                                     loading="lazy"
                                     width="{{ $trip->defaultImage->image->width }}"
                                     height="{{ $trip->defaultImage->image->height }}"
-                                    src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
+                                    @if($trip->defaultImage->thumbnail_path)
+                                        src="{{$trip->defaultImage->thumbnail_path}}"
+                                    @else
+                                        src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                    @endif
                                     class="rounded-2xl aspect-video object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                                     alt="{{ $trip->defaultImage->image->alt_text }}"
                                 />

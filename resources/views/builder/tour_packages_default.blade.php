@@ -42,7 +42,7 @@
                     <div
                         class="bg-[rgba(var(--white-color),1)] sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                     >
-                        <figure class="relative aspect-[4/3] tour-thumbnail">
+                        <figure class="relative  tour-thumbnail">
                             <a
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="block"
@@ -51,8 +51,12 @@
                                 @if ($trip->defaultImage)
                                     <img
                                         loading="lazy"
-                                        src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        @if($trip->defaultImage->thumbnail_path)
+                                            src="{{$trip->defaultImage->thumbnail_path}}"
+                                        @else
+                                            src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                        @endif
+                                        class="rounded-t-2xl w-full aspect-[4/3] h-full object-cover"
                                         alt="{{ $trip->defaultImage->image->alt_text }}"
                                         width="{{ $trip->defaultImage->image->width }}"
                                         height="{{ $trip->defaultImage->image->height }}"
