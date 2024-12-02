@@ -14,8 +14,8 @@
 
         $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
-        $accommodation = $agencyUsages['accommodation'];
-        $depositPayment = $agencyUsages['deposit_payment'];
+        $accommodation = data_get($agencyUsages, 'accommodation');
+        $depositPayment = data_get($agencyUsages, 'deposit_payment');
     @endphp
 
     <div class="bg-base-20 min-h-full">
