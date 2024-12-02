@@ -228,6 +228,7 @@ const CheckoutTo = (url) => {
                         >
                             {{ plan?.description }}
                         </p>
+
                         <p
                             v-if="isYearlyPlan || agencySubscriptionTime <= 3"
                             class="mt-4 text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px] before:h-0.5 before:bg-alert-red"
@@ -243,12 +244,10 @@ const CheckoutTo = (url) => {
                                     ${{ plan.monthly_charge }}
                                 </template>
                             </template>
-                            <template
-                                v-if="
-                                    isYearlyPlan && agencySubscriptionTime >= 3
-                                "
-                            >
-                                ${{ plan.monthly_charge }}
+                            <template v-else>
+                                <template v-if="isYearlyPlan">
+                                    ${{ plan.monthly_charge }}
+                                </template>
                             </template>
                         </p>
                         <div class="inline-flex items-stretch mt-4">
@@ -274,6 +273,7 @@ const CheckoutTo = (url) => {
                                 >/ month</span
                             >
                         </div>
+
                         <template v-if="agencySubscriptionTime <= 3">
                             <p
                                 class="mt-4 text-sm"
