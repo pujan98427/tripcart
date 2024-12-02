@@ -108,7 +108,7 @@ class PaymentPlanSeeder extends Seeder
                         [
                             "title" => "Deposit Payment",
                             "slug" => "deposit-payment",
-                            "size" => 10,
+                            "size" => 0,
                             "is_available" => false,
                             "order" => 12
                         ],
@@ -116,12 +116,14 @@ class PaymentPlanSeeder extends Seeder
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => false,
+                            "size" => 0,
                             "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => false,
+                            "size" => 0,
                             "order" => 14
                         ],
 
@@ -215,18 +217,21 @@ class PaymentPlanSeeder extends Seeder
                             "title" => "Deposit Payment",
                             "slug" => "deposit-payment",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 12
                         ],
                         [
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 14
                         ],
 
@@ -320,18 +325,21 @@ class PaymentPlanSeeder extends Seeder
                             "title" => "Deposit Payment",
                             "slug" => "deposit-payment",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 12
                         ],
                         [
                             "title" => "Accommodation",
                             "slug" => "accommodation",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 13
                         ],
                         [
                             "title" => "Booking Fee",
                             "slug" => "booking-fee",
                             "is_available" => true,
+                            "size" => 1,
                             "order" => 14
                         ],
 

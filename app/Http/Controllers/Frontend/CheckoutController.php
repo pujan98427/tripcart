@@ -110,9 +110,13 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
+        $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $hasBookingFeeFeature = $agencyUsages['booking_fee'];
+
         $tripDates            = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations          = agency()->navigationMenuProvider();
-        $bookingFee           = $agency->bookingfee ?: null;
+        $bookingFee           = ($hasBookingFeeFeature and $agency->bookingfee) ? $agency->bookingfee : null;
         $acceptDepositPayment = $agency->accept_deposit_payment;
 
         /**
@@ -131,10 +135,10 @@ class CheckoutController extends Controller
 
         // Adding the currency code to cache if not exists to fasten the payment process
         $cacheKey = $agency->domain . '_currency_code';
-        if(!Cache::has($cacheKey)){
+        if (!Cache::has($cacheKey)) {
             BookingService::getCodeBasedOnSymbol($request->currency);
         }
-        
+
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 

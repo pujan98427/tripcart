@@ -49,7 +49,7 @@ if (!function_exists('dataVal')) {
             if (is_array($data) && array_key_exists($key, $data)) {
                 return $data[$key];
             }
-            
+
             if (is_object($data) && property_exists($data, $key)) {
                 return $data->$key;
             }
@@ -258,7 +258,7 @@ if (!function_exists('basicPlanUsages')) {
     {
         $plan = PaymentPlan::select('features')->first();
         $features = collect($plan->features)
-            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications'])
+            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
                 return [$key => $feature['size']];
@@ -316,6 +316,11 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
+
+        $depositPayment = $features['deposit_payment_size'] ?? 0;
+        $accommodation = $features['accommodation_size'] ?? 0;
+        $bookingFee = $features['booking_fee_size'] ?? 0;
+
         return [
             'storage_space' => $storage_space,
             'storage_used' => $storage_used,
@@ -326,7 +331,10 @@ if (!function_exists('planUsagesMapper')) {
             'email_used_percentage' => $email_used_percentage,
             'team_size' => $team_size,
             'team_used' => $team_used,
-            'team_used_percentage' => $team_used_percentage
+            'team_used_percentage' => $team_used_percentage,
+            'deposit_payment' => $depositPayment,
+            'accommodation' => $accommodation,
+            'booking_fee' => $bookingFee
         ];
     }
 }
