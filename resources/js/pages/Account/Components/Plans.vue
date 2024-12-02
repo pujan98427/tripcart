@@ -90,7 +90,17 @@ const CheckoutTo = (url) => {
                         Your free trial will expire in
                         {{ useAuth.user?.trial_remaining_days }} days.
                     </span>
-                    <span v-else>Your free trial has expired</span>
+                    <span v-else
+                        >Your
+                        <span
+                            v-text="
+                                useAuth.user?.has_subscription
+                                    ? 'subscription'
+                                    : 'free trial'
+                            "
+                        ></span>
+                        has expired</span
+                    >
                     To continue using Tripcart, please
                     <router-link
                         :to="{ name: 'plans' }"
