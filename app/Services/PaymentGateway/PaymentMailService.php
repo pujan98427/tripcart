@@ -30,20 +30,20 @@ class PaymentMailService
             return false;
         }
     }
-    public function subscriptionFailedNotification(): bool
+    public function subscriptionFailedNotification($plan=null, $amount=0): bool
     {
         try {
-            if(request()->has('plan')){
-                $plan = json_decode(base64_decode(request('plan')));
+            if($plan){
+                $plan = json_decode(base64_decode($plan));
                 $user = Auth::user();
-                if(isset($plan->plan_id) && isset($plan->bill_amount)){
+                if(isset($plan->plan_id) && $amount){
                     $operation = '';
                     if(AgencySubscription::where(["agency_id" => userAgency('id'),"plan_id" => $plan->plan_id])->count() == 0) {
                         $operation = 'purchase';
                     }else{
                         $operation = 'renewal';
                     }
-                    $user->notify(new SubscriptionRenewFailedNotification($operation, $plan->plan_id,$plan->bill_amount));
+                    $user->notify(new SubscriptionRenewFailedNotification($operation, $plan->plan_id, $amount));
                 }
             }
             return true;
