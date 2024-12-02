@@ -273,6 +273,7 @@ if (!function_exists('planUsagesMapper')) {
     function planUsagesMapper($features, $agencyID = null)
     {
         $space_usages = agencyStorageUsages($agencyID);
+        $agency = userAgency();
         $email_size = $features['email_notifications_size'] ?? 1000;
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
@@ -286,9 +287,9 @@ if (!function_exists('planUsagesMapper')) {
 
         $team_size = $features['team_members_size'] ?? 1;
         if ($agencyID) {
-            $team_used = User::where('agency_id', $agencyID)->count();
+            $team_used = User::whereNot('id', $agency->user_id)->where('agency_id', $agencyID)->count();
         } else {
-            $team_used = User::filterByAgency()->count();
+            $team_used = User::whereNot('id', $agency->user_id)->filterByAgency()->count();
         }
 
         $team_used_percentage = 0;

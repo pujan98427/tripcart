@@ -306,6 +306,16 @@ class AuthController extends Controller
         }
     }
 
+    private function canAddUser()
+    {
+        $agency = userAgency();
+        $agencyUsages = agencyUsages($agency->id);
+        if ($agencyUsages['team_used'] >= $agencyUsages['team_size']) {
+            return false;
+        }
+        return true;
+    }
+
     public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
         DB::beginTransaction();
@@ -324,6 +334,13 @@ class AuthController extends Controller
                 $user = User::findOrFail($request->id);
                 $returnMessage = 'User updated successfully.';
             } else {
+                /**
+                 * While creating new user
+                 * Return with error message if number of user exceeds subscribed plan.
+                 */
+                if (!$this->canAddUser()) {
+                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+                }
                 $user = new User();
                 $user->password = Hash::make(Str::random(15));
             }
@@ -561,7 +578,7 @@ class AuthController extends Controller
     public function AgencyUsages(): JsonResponse
     {
         $usages = agencyUsages();
-        if($usages){
+        if ($usages) {
             return ApiResponse::success($usages, "Agency Usages", 200);
         }
         return ApiResponse::error([], "No Agency usages found.", 200);
@@ -645,7 +662,7 @@ class AuthController extends Controller
         if ($modal) {
             $modal->value = 'true';
             $modal->save();
-        }else{
+        } else {
             UserToggle::create([
                 'user_id' => auth()->id(),
                 'identifier' => UserToggle::$onboarding,
