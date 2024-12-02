@@ -42,7 +42,11 @@
                             @if ($post->featured_image)
                                 <img
                                     loading="lazy"
-                                    src="{{ $post->featured_image }}"
+                                    @if(count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail)
+                                        src="{{ $post->galleries->first()->mobile_thumbnail }}"
+                                    @else
+                                        src="{{ $post->featured_image }}"
+                                    @endif
                                     class="rounded-t-2xl object-cover w-full h-full"
                                     alt="{{ $post->defaultImage->image->alt_text }}"
                                     width="{{ $post->defaultImage->image->width }}"

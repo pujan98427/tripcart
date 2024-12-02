@@ -44,7 +44,11 @@
                         @if ($trip->defaultImage)
                             <img
                                 loading="lazy"
-                                src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
+                                @if($trip->defaultImage->thumbnail_path)
+                                    src="{{$trip->defaultImage->thumbnail_path}}"
+                                @else
+                                    src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                @endif
                                 class="rounded-t-2xl w-full aspect-[4/3] h-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
                                 width="{{ $trip->defaultImage->image->width }}"

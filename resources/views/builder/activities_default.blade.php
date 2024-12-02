@@ -30,7 +30,11 @@
                         @if ($activity->defaultImage)
                             <img
                                 loading="lazy"
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                @if($activity->defaultImage->image->mobile_thumbnail)
+                                    src="{{$activity->defaultImage->image->mobile_thumbnail}}"
+                                @else
+                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                @endif
                                 alt="{{ $activity->defaultImage->image->alt_text }}"
                                 width="{{ $activity->defaultImage->image->width }}"
                                 height="{{ $activity->defaultImage->image->height }}"
