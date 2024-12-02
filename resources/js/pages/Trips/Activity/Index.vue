@@ -683,7 +683,7 @@ const saveNote = (note) => {
                         >Activity</label
                     >
                     <div
-                        class="border border-base-30 rounded-lg px-4 py-2 mt-1.5"
+                        class="border activities-editor border-base-30 rounded-lg px-4 py-2 mt-1.5"
                     >
                         <Editor
                             class="w-full mt-4 pt-6 min-h-[220"
@@ -712,5 +712,8 @@ const saveNote = (note) => {
 .activity-setting .ce-toolbar__settings-btn,
 .activity-setting .ce-toolbar__plus {
     display: none;
+}
+.activities-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
 }
 </style>
