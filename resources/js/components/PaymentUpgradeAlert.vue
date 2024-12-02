@@ -1,15 +1,16 @@
 <script setup lang="ts">
-const props = defineProps<{
+const props = defineProps({
     padding: {
-        type: Boolean;
-        default: false;
-        required: false;
-    };
+        type: Boolean,
+        default: false,
+        required: false,
+    },
     margin: {
-        type: String;
-        default: "";
-    };
-}>();
+        type: String,
+        default:"",
+        required: false,
+    },
+});
 </script>
 
 <template>
@@ -18,7 +19,7 @@ const props = defineProps<{
             class="max-w-[1139px] mx-auto"
             :class="[
                 props.padding ? '' : 'px-8',
-                props.margin === '' ? 'mt-[144px]' : props.margin,
+                props.margin == '' ? 'mt-[144px]' : props.margin,
             ]"
         >
             <div

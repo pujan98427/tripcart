@@ -155,7 +155,7 @@ async function update(is_toaster = true) {
             person.
         </AlertBox>
 
-        <PaymentUpgradeAlert v-if="!useAuth.user.plansAndUsages.accommodation"
+        <PaymentUpgradeAlert  if="!useAuth.user.plansAndUsages.accommodation"
             >Accommodation feature is not available in your current plan.
             Upgrade your plan to use this feature.</PaymentUpgradeAlert
         >
