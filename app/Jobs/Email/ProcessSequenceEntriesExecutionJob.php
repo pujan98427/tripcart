@@ -100,6 +100,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
         return SequenceEntry::where('is_pending', 0)
             ->where('id', '>=', $lastProcessedSequenceEntryId)
             ->where('is_executed', 0)
+            ->orderBy('execute_at','ASC')
             ->limit(30)
             ->get();
     }
