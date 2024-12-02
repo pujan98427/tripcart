@@ -14,6 +14,7 @@ import { getPlan } from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
@@ -355,7 +356,7 @@ const CheckoutTo = (url) => {
                                         "
                                         v-else
                                     />
-                                    <span class="group relative">
+                                    <span class="">
                                         <span
                                             v-if="feature.is_available"
                                             v-html="feature.title"
@@ -365,13 +366,23 @@ const CheckoutTo = (url) => {
                                             v-else
                                             v-html="feature.title"
                                         />
-                                        <ToolTip class="!z-[99999]"
-                                            >The tour is easy and suitable for
-                                            everyone, including children and
-                                            older people. It does not require
-                                            any skills in mountain climbing or
-                                            traversing difficult terrain.
-                                        </ToolTip>
+                                        <span
+                                            class="group relative inline-block align-text-bottom"
+                                        >
+                                            <HelpToolSvg
+                                                class="ml-1 cursor-pointer"
+                                                :class="
+                                                    plans.length - 2 === index
+                                                        ? ''
+                                                        : 'text-base-50'
+                                                "
+                                            />
+                                            <ToolTip
+                                                v-if="feature.tooltip"
+                                                class="!z-[99999]"
+                                                >{{ feature.tooltip }}
+                                            </ToolTip>
+                                        </span>
                                     </span>
                                 </li>
                             </ul>
