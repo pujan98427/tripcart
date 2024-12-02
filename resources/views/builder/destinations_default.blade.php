@@ -50,11 +50,7 @@
                         <a href="{{ $url }}" aria-label="link">
                             <img
                                 loading="lazy"
-                                @if($destination->defaultImage->image->mobile_thumbnail)
-                                    src="{{$destination->defaultImage->image->mobile_thumbnail}}"
-                                @else
-                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
-                                @endif
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
                                 width="{{ $destination->defaultImage->image->width }}"
                                 height="{{ $destination->defaultImage->image->height }}"
