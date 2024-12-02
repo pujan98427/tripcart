@@ -30,27 +30,103 @@ class GenerateSitemap implements ShouldQueue
 
     public function handle()
     {
-        $ID = 0;
-        $maxID = Agency::max('id');
-        if ($consoleEvent = ConsoleEventStatus::select('event_max_id')->where(['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')])->first()) {
-            $ID = $consoleEvent->event_max_id;
-            $ID = $maxID == $ID ? 0 : $ID;
+        // Initialize the starting point for the ID of the agencies to process.
+        $lastProcessedAgencyId = $this->getLastProcessedAgencyId();
+
+        // Fetch the agencies in batches (4 at a time) from the last processed ID.
+        $agencies = $this->getAgenciesToProcess($lastProcessedAgencyId);
+
+        // If no agencies are found, exit early.
+        if ($agencies->isEmpty()) {
+            return;
         }
-        $agencies = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')->where('id', '>=', $ID)->limit(5)->get();
+
+        // Process each agency to generate its sitemap.
         foreach ($agencies as $agency) {
-            $domain = $this->getDomain($agency);
-            $this->createSitemapDirectory($agency->domain);
-
-            $sitemap = Sitemap::create();
-            $routes  = Route::getRoutes();
-
-            $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
-            $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
-
-            $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
+            $this->processAgencySitemap($agency);
         }
-        ConsoleEventStatus::updateOrCreate(['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')], ['event_max_id' => $agencies->max('id')]);
+
+        // Update the ConsoleEventStatus with the ID of the last processed agency.
+        $this->updateConsoleEventStatus($agencies->max('id'));
     }
+
+    /**
+     * Get the ID of the last processed agency.
+     *
+     * @return int
+     */
+    private function getLastProcessedAgencyId(): int
+    {
+        // Get the maximum agency ID recorded in the ConsoleEventStatus for today's event.
+        $eventStatus = ConsoleEventStatus::where([
+            'event_flag' => 'generate_sitemap',
+            'event_date' => Carbon::now()->format('Y-m-d')
+        ])->first();
+
+        // If event exists, check if the ID should be reset.
+        if ($eventStatus) {
+            return $eventStatus->event_max_id === Agency::max('id') ? 0 : $eventStatus->event_max_id;
+        }
+
+        return 0; // Default to the beginning if no event record is found.
+    }
+
+    /**
+     * Get agencies to process, based on the last processed agency ID.
+     *
+     * @param int $lastProcessedAgencyId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    private function getAgenciesToProcess(int $lastProcessedAgencyId)
+    {
+        // Fetch agencies starting from the last processed ID, in batches of 5.
+        return Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')
+            ->where('id', '>=', $lastProcessedAgencyId)
+            ->limit(4)
+            ->get();
+    }
+
+    /**
+     * Process each agency to generate its sitemap.
+     *
+     * @param \App\Models\Agency $agency
+     * @return void
+     */
+    private function processAgencySitemap(Agency $agency)
+    {
+        $domain = $this->getDomain($agency);
+
+        // Create the directory structure for the sitemap.
+        $this->createSitemapDirectory($agency->domain);
+
+        // Create a new instance of the sitemap.
+        $sitemap = Sitemap::create();
+
+        // Retrieve all routes for the sitemap.
+        $routes = Route::getRoutes();
+
+        // Add dynamic and static routes to the sitemap.
+        $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
+        $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
+
+        // Write the sitemap to a file in the appropriate directory.
+        $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
+    }
+
+    /**
+     * Update the ConsoleEventStatus with the maximum agency ID processed.
+     *
+     * @param int $maxAgencyId
+     * @return void
+     */
+    private function updateConsoleEventStatus(int $maxAgencyId)
+    {
+        ConsoleEventStatus::updateOrCreate(
+            ['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')],
+            ['event_max_id' => $maxAgencyId]
+        );
+    }
+
 
     private function getDomain(Agency $agency): string
     {
