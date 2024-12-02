@@ -173,7 +173,7 @@ onMounted(async () => {
                                   ? 'text-white bg-[#F79009]'
                                   : 'bg-[#DCDFEA]'
                         "
-                        >.tripcart.site</span
+                        >.ontripcart.com</span
                     >
                 </div>
 

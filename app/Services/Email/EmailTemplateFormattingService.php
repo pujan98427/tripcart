@@ -150,7 +150,7 @@ class EmailTemplateFormattingService
                 'user_name' => 'Tripcart',
                 'to_email' => $user?->email,
                 'from_email' => 'support@tripcart.com',
-                'sender_address'=>'notifications@tripcart.site',
+                'sender_address'=>'notifications@ontripcart.com',
             ];
             $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
             $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
@@ -159,7 +159,7 @@ class EmailTemplateFormattingService
                 'user_name' => $user_name,
                 'to_email' => $client?->email,
                 'from_email' => $user?->email,
-                'sender_address'=>'notifications@tripcart.site',
+                'sender_address'=>'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             if ($headerImage===null) {
