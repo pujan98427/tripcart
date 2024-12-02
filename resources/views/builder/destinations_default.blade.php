@@ -46,7 +46,6 @@
                     class="rounded-lg overflow-hidden flex items-center justify-center dest-thumbnail"
                 >
                     @if ($destination->defaultImage)
-                    {{-- {{dd($destination->defaultImage, $destination->defaultImage->image)}} --}}
                         <a href="{{ $url }}" aria-label="link">
                             <img
                                 loading="lazy"
