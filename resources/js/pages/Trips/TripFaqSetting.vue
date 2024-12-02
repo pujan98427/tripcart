@@ -322,21 +322,24 @@ watch(
                                                             {{ t("answer") }}
                                                         </label>
                                                     </div>
-                                                    <div class="flex-1">
-                                                        <Editor
-                                                            :note="
-                                                                element.description
-                                                            "
-                                                            placeholder="Provide an answer"
-                                                            @saveNote="
-                                                                (data) =>
-                                                                    saveDescription(
-                                                                        index,
-                                                                        data,
-                                                                    )
-                                                            "
-                                                            :tools="selectedEditorTools"
-                                                        />
+                                                    <div class="flex-1 ">
+                                                        <div class="faq-editor">
+                                                            <Editor
+                                                                :note="
+                                                                    element.description
+                                                                "
+                                                                placeholder="Provide an answer"
+                                                                @saveNote="
+                                                                    (data) =>
+                                                                        saveDescription(
+                                                                            index,
+                                                                            data,
+                                                                        )
+                                                                "
+                                                                :tools="selectedEditorTools"
+                                                            />
+
+                                                        </div>
                                                         <ValidationError
                                                             :errors="
                                                                 errorMessage(
@@ -405,6 +408,9 @@ watch(
 .faqEmpty:empty:before {
     content: "Ask your question here...";
     color: #dcdfea;
+}
+.faq-editor .codex-editor__redactor{
+    padding-bottom: 100px !important;
 }
 </style>
 <style scoped>
