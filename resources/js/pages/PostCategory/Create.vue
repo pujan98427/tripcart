@@ -307,7 +307,7 @@ const requireSeo = ref(false);
                                                 Description
                                             </label>
                                         </div>
-                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <div class="border-t category-editor border-base-20 mt-4 pt-6 min-h-[220]">
                                           <Editor
                                             :note="formData.description"
                                             @save-note="saveNote"
@@ -458,5 +458,10 @@ const requireSeo = ref(false);
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
+}
+</style>
+<style>
+.category-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
 }
 </style>

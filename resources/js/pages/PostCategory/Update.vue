@@ -427,7 +427,7 @@ const previewUrl = computed(() => {
                                             </label>
                                         </div>
                                         <div
-                                            class="border-t border-base-20 mt-4 pt-6"
+                                            class="border-t category-editor border-base-20 mt-4 pt-6"
                                         >
                                             <Editor
                                                 :note="formData.description"
@@ -620,5 +620,10 @@ const previewUrl = computed(() => {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
+}
+</style>
+<style>
+.category-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
 }
 </style>
