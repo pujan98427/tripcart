@@ -34,6 +34,23 @@ export type Profile = {
     permissions?: object | null;
     is_default_password: boolean | null;
     session_id: string | null;
+    plansAndUsages: PlansAndUsages;
+};
+
+export type PlansAndUsages = {
+    accommodation: boolean;
+    booking_fee: boolean;
+    deposit_payment: boolean;
+    email_size: number;
+    email_used: number;
+    email_used_percentage: number;
+    storage_space: number;
+    storage_used: number;
+    storage_used_percentage: number;
+    storage_used_unit: string;
+    team_size: number;
+    team_used: number;
+    team_used_percentage: number;
 };
 
 export type PublicProfile = {

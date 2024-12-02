@@ -68,7 +68,7 @@ class AuthUserResource extends JsonResource
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
-            'subdomain_url'=>$agency?->getSubDomainAttribute(),
+            'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
@@ -89,7 +89,7 @@ class AuthUserResource extends JsonResource
             'trial_remaining_days' => $trial_remaining_days,
             'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
-            'plansAndUsages'=>agencyUsages()
+            'plansAndUsages' => agencyUsages()
         ];
     }
 

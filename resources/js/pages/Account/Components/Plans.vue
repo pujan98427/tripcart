@@ -14,6 +14,7 @@ import { getPlan } from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
@@ -227,6 +228,7 @@ const CheckoutTo = (url) => {
                         >
                             {{ plan?.description }}
                         </p>
+
                         <p
                             v-if="isYearlyPlan || agencySubscriptionTime <= 3"
                             class="mt-4 text-lg relative font-semibold before:content-[''] before:absolute before:left-0 before:right-0 before:w-11 before:top-[12px] before:-translate-x-[3px] before:h-0.5 before:bg-alert-red"
@@ -242,12 +244,10 @@ const CheckoutTo = (url) => {
                                     ${{ plan.monthly_charge }}
                                 </template>
                             </template>
-                            <template
-                                v-if="
-                                    isYearlyPlan && agencySubscriptionTime >= 3
-                                "
-                            >
-                                ${{ plan.monthly_charge }}
+                            <template v-else>
+                                <template v-if="isYearlyPlan">
+                                    ${{ plan.monthly_charge }}
+                                </template>
                             </template>
                         </p>
                         <div class="inline-flex items-stretch mt-4">
@@ -273,6 +273,7 @@ const CheckoutTo = (url) => {
                                 >/ month</span
                             >
                         </div>
+
                         <template v-if="agencySubscriptionTime <= 3">
                             <p
                                 class="mt-4 text-sm"
@@ -355,7 +356,7 @@ const CheckoutTo = (url) => {
                                         "
                                         v-else
                                     />
-                                    <span class="group relative">
+                                    <span class="">
                                         <span
                                             v-if="feature.is_available"
                                             v-html="feature.title"
@@ -365,13 +366,23 @@ const CheckoutTo = (url) => {
                                             v-else
                                             v-html="feature.title"
                                         />
-                                        <ToolTip class="!z-[99999]"
-                                            >The tour is easy and suitable for
-                                            everyone, including children and
-                                            older people. It does not require
-                                            any skills in mountain climbing or
-                                            traversing difficult terrain.
-                                        </ToolTip>
+                                        <span
+                                            class="group relative inline-block align-text-bottom"
+                                        >
+                                            <HelpToolSvg
+                                                class="ml-1 cursor-pointer"
+                                                :class="
+                                                    plans.length - 2 === index
+                                                        ? ''
+                                                        : 'text-base-50'
+                                                "
+                                            />
+                                            <ToolTip
+                                                v-if="feature.tooltip"
+                                                class="!z-[99999]"
+                                                >{{ feature.tooltip }}
+                                            </ToolTip>
+                                        </span>
                                     </span>
                                 </li>
                             </ul>
