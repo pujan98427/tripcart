@@ -274,6 +274,10 @@ if (!function_exists('planUsagesMapper')) {
     {
         $agency = userAgency();
         $space_usages = agencyStorageUsages($agencyID);
+<<<<<<< HEAD
+=======
+        $agency = userAgency();
+>>>>>>> ba096ca7c (conflict merged)
 
         $email_size = $features['email_notifications_size'] ?? 1000;
         if ($agencyID) {
