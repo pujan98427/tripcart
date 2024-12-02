@@ -127,7 +127,7 @@
                             'includeExclude' => $hasIncludeExcludes ? true : false,
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
                             'faq' => $faqs && count($faqs) ? true : false,
-                            'map' => $map ? true : false,
+                            'map' => ($map && ($map['iframe'] || $map['map_image'])) ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]"
@@ -190,7 +190,7 @@
                         </section>
                     @endif
 
-                    @if ($map)
+                    @if ($map && ($map["map_image"] || $map["iframe"]))
                         <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
                             <livewire:trip-map :map="$map" lazy />
                         </section>
