@@ -28,6 +28,7 @@ export type Profile = {
     updated_at: string | null;
     user_type: string | null;
     is_subscribed: boolean | null;
+    has_subscription: boolean | null;
     is_active: boolean | null;
     agency: Agency | null;
     timezone: Timezone | null;

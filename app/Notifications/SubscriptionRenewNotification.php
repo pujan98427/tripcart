@@ -40,7 +40,7 @@ class SubscriptionRenewNotification extends Notification
             ->subject("Congratulations! Your subscription has been renewed!")
             ->markdown("mail.subscription-renew-email", [
                 'notifiable' => $notifiable,
-                'subscription' =>$this->subscription,
+                'subscription' => $this->subscription,
             ]);
     }
 

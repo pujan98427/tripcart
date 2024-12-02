@@ -338,7 +338,7 @@ const cancelDelete = (): void => {
                             "
                         >
                             <AddSvg />
-                            Add More Options
+                            Add Room Type
                         </ButtonOutline>
                         <div class="border-t border-base-30 mt-6 mb-8"></div>
                         <div class="flex gap-4">

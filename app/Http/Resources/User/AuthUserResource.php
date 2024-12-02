@@ -51,6 +51,7 @@ class AuthUserResource extends JsonResource
                 ]);
             }
         }
+        $hasSubscription = $this->agencySubscriptions()->count() > 0;
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -81,6 +82,7 @@ class AuthUserResource extends JsonResource
             'updated_at' => $this->updated_at,
             'user_type' => $this->user_type,
             'is_subscribed' => $this->is_subscribed,
+            'has_subscription' => $hasSubscription,
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
