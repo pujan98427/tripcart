@@ -931,7 +931,7 @@
 
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[14px] inline-block rounded-bl-[8px]">
+                                                            class="z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]">
                                                             <span
                                                                 class="-top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
                                                             <span

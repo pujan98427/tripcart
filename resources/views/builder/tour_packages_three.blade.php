@@ -64,7 +64,7 @@
                                     alt="tour fallback-image"
                                     width="389"
                                     height="292"
-                                    class="rounded-t-2xl aspect-[4/3] object-cover"
+                                    class="rounded-t-2xl aspect-[4/3] object-cover w-fit"
                                 />
                             @endif
                             <div

@@ -64,42 +64,50 @@ class StoreBookingRequest extends FormRequest
      */
     public function withValidator(Validator $validator)
     {
-        $totalTravellers = array_sum(array_map(function ($category) {
-            return $category['quantity'];
-        }, request("category")));
+        /**
+         * Check if agency's subscription has accommodation feature enabled
+         */
+        $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $accommodation = $agencyUsages['accommodation'];
 
-        $tripRoomSettings = TripRoomSetting::query()
-            ->withWhereHas('trip', function($query) {
-                $query->where('slug', request()->query('trip'))
-                    ->where('agency_id', agency()->id)
-                    ->where('is_active', 1);
-            })
-            ->with('globalRoomSetting')
-            ->where('status', 1)
-            ->get();
-            
-        $type = $tripRoomSettings?->first()?->trip->type;
+        if ($accommodation) {
+            $totalTravellers = array_sum(array_map(function ($category) {
+                return $category['quantity'];
+            }, request("category")));
 
-        if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0 && $type!="single day") {
-            $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
-            return;
-        }
+            $tripRoomSettings = TripRoomSetting::query()
+                ->withWhereHas('trip', function ($query) {
+                    $query->where('slug', request()->query('trip'))
+                        ->where('agency_id', agency()->id)
+                        ->where('is_active', 1);
+                })
+                ->with('globalRoomSetting')
+                ->where('status', 1)
+                ->get();
 
-        if (count($tripRoomSettings) > 0  && $type!="single day") {
-            $roomSelectedTraveller = 0;
-            foreach (request("trip_rooms") as $tripRoom) {
-                $tripRoomSetting = $tripRoomSettings->where('globalRoomSetting.slug', $tripRoom['global'])->first();
-                // Check if the room setting exists and either the number of travellers fits exactly into the room capacity or the room is free
-                if ($tripRoomSetting && ((($tripRoom["travellers_count"] % $tripRoomSetting->no_of_guests) == 0) || $tripRoomSetting->price == 0)) {
-                    $roomSelectedTraveller += $tripRoom['travellers_count'];
-                }
+            $type = $tripRoomSettings?->first()?->trip->type;
+            if (is_null(request('trip_rooms')) && count($tripRoomSettings) > 0 && $type != "single day") {
+                $validator->after(fn($validator) => $validator->errors()->add('accommodation', 'Please select accommodations for all the travellers.'));
+                return;
             }
 
-            $validator->after(function ($validator) use ($totalTravellers, $roomSelectedTraveller) {
-                if ($totalTravellers != $roomSelectedTraveller) {
-                    $validator->errors()->add('accommodation', 'Please select room for all the travellers.');
+            if (count($tripRoomSettings) > 0  && $type != "single day") {
+                $roomSelectedTraveller = 0;
+                foreach (request("trip_rooms") as $tripRoom) {
+                    $tripRoomSetting = $tripRoomSettings->where('globalRoomSetting.slug', $tripRoom['global'])->first();
+                    // Check if the room setting exists and either the number of travellers fits exactly into the room capacity or the room is free
+                    if ($tripRoomSetting && ((($tripRoom["travellers_count"] % $tripRoomSetting->no_of_guests) == 0) || $tripRoomSetting->price == 0)) {
+                        $roomSelectedTraveller += $tripRoom['travellers_count'];
+                    }
                 }
-            });
+
+                $validator->after(function ($validator) use ($totalTravellers, $roomSelectedTraveller) {
+                    if ($totalTravellers != $roomSelectedTraveller) {
+                        $validator->errors()->add('accommodation', 'Please select room for all the travellers.');
+                    }
+                });
+            }
         }
     }
 }

@@ -424,7 +424,7 @@ function showMoreDestinations(index) {
                                     v-else
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-2xl aspect-[4/3]"
+                                    class="rounded-t-2xl aspect-[4/3] w-fit"
                                 />
                                 <div
                                     class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff] fallback-img"
