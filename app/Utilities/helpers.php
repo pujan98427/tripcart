@@ -272,8 +272,9 @@ if (!function_exists('basicPlanUsages')) {
 if (!function_exists('planUsagesMapper')) {
     function planUsagesMapper($features, $agencyID = null)
     {
-        $space_usages = agencyStorageUsages($agencyID);
         $agency = userAgency();
+        $space_usages = agencyStorageUsages($agencyID);
+
         $email_size = $features['email_notifications_size'] ?? 1000;
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
