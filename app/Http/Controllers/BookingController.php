@@ -137,17 +137,9 @@ class BookingController extends Controller
                 return $bookkeeping;
             });
 
-            $booking->subtotal = $bookkeepings->sum("subtotal");
-            $booking->discount = $bookkeepings->sum("discount");
-            $booking->amount   = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            if (array_key_exists("mark_complete", $request["booking"]) && $request["booking"]["mark_complete"]) {
-                $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-                $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
-                $booking->is_payment_settled = true;
-                BookingService::bookingCount($booking);
-            } elseif ($booking->completedPayment) {
-                $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            }
+            $booking->subtotal   = $bookkeepings->sum("subtotal");
+            $booking->discount   = $bookkeepings->sum("discount");
+            $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
             $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
             $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
@@ -194,8 +186,11 @@ class BookingController extends Controller
         $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
         $booking->is_payment_settled = true;
         $booking->save();
-        BookingService::bookingCount($booking);
 
+//        if not partial paid booking
+        if(!$booking->paid_amount || !$booking->deposit_amount) {
+            BookingService::bookingCount($booking);
+        }
         return ApiResponse::success([], "Updated Successfully");
     }
 }
