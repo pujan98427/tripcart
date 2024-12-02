@@ -76,7 +76,6 @@ const getCurrencies = async () => {
                 }
             });
         }
-
     } catch (error) {
         // console.log(error);
     }
@@ -101,7 +100,7 @@ const fetchTripRooms = async (tripSlug) => {
         }
     } catch (error) {
         console.log(error.message);
-    }finally {
+    } finally {
         loading.value = false;
     }
 };
@@ -155,7 +154,9 @@ async function update(is_toaster = true) {
             person.
         </AlertBox>
 
-        <PaymentUpgradeAlert :padding="true" if="!useAuth.user.plansAndUsages.accommodation"
+        <PaymentUpgradeAlert
+            :padding="true"
+            v-if="!useAuth.user.plansAndUsages.accommodation"
             >Accommodation feature is not available in your current plan.
             Upgrade your plan to use this feature.</PaymentUpgradeAlert
         >
