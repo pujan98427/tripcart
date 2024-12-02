@@ -300,7 +300,7 @@ const convertTo12HourFormat = (timeStr='') => {
  * Store date
  */
 async function saveDate(payload:any):void {
-    
+
     if(apiResource.hitStatus('tour-date-update')){
         return;
     }
@@ -332,10 +332,10 @@ async function saveDate(payload:any):void {
             is_published:is_published
         });
         // Updating the data if the date is updated
-        if(dates.value != response.data.dates){            
+        if(dates.value != response.data.dates){
             dates.value = reformTripDates(response.data?.dates);
         }
-        
+
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(!is_updated){
@@ -471,13 +471,13 @@ async function fetchDates() {
 
 let categoryToObject = {};
 
-onMounted(() => {
+onMounted(async() => {
     useTrip.fetchCategories();
-    getCurrencies();
+    await getCurrencies();
     if (location.name === "trips-edit") {
-        fetchDates();
-        fetchPriceCategory();
-        fetchBlockDates();
+        await fetchDates();
+        await fetchPriceCategory();
+        await fetchBlockDates();
     }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
@@ -1235,10 +1235,10 @@ const dayNight = ref([
                                                     <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:bg-[#db2222]">
                                                         <CrossSvg @click="removeTimeSlot(index, timeIndex)" class="w-3 h-3"/>
                                                     </span>
-                                                </span>   
+                                                </span>
                                                 <span class="text-primary-100 cursor-pointer hover:opacity-80">
                                                     <AddInsideCircleSvg @click="addTimeSlot(index)"/>
-                                                </span>                                                        
+                                                </span>
                                             </div>
                                         </div>
                                         <div

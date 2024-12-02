@@ -111,15 +111,15 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
     description: [],
 });
 
-onMounted(() => {
-    fetchExtraService();
-    getCurrencies();
+onMounted(async() => {
+    await fetchExtraService();
+    await getCurrencies();
     routeSlug.value = route.params.slug;
     if (typeof routeSlug.value != "undefined") {
-        fetchTripExtraService();
+        await fetchTripExtraService();
     }
     if (selectExtraServices.value.length > 0) {
-        fetchExtraServiceWithItems(
+        await fetchExtraServiceWithItems(
             selectExtraServices.value.map((data) => data.slug),
         );
     }
@@ -528,7 +528,7 @@ const arrangeItemServices = async (event: any): void => {
                             class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                             @click="createExtraServiceModal"
                         >
-                            Add New add-ons 
+                            Add New add-ons
                         </button>
                     </div>
                 </template>

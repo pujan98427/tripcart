@@ -38,8 +38,8 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-onMounted(() => {
-    fetchTripMap();
+onMounted(async () => {
+    await fetchTripMap();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripMapSetting'){
             createMapSetting({...data,is_toster:true});
@@ -110,7 +110,7 @@ const createMapSetting = async (payload:any): void => {
     }
 };
 
-const fetchTripMap = async (): void => {
+const fetchTripMap = async () => {
     try{
         const response = await getTripMap(tripSlug);
         const res = response.data.data.map;
@@ -158,7 +158,7 @@ function selectThisImage(image) {
 }
 watch(
     map,
-    () => {        
+    () => {
         emitEvent("trip-detail-event-handler",{type:"map-gallery", images: map.value.selectedImage?[map.value?.selectedImage]:[]});
     },
     { deep: true },
@@ -194,7 +194,7 @@ watch(
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                      
+
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -224,7 +224,7 @@ watch(
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                       
+
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"

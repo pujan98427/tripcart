@@ -225,7 +225,7 @@ const store = useAccountStore();
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
-    getCurrencies();
+    await getCurrencies();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
             savePricing({ ...data, is_toster: true });

@@ -117,9 +117,9 @@ const fetchMeals = async () => {
     }
 };
 
-onMounted(() => {
-    fetchMeals();
-    fetchTripItineraries();
+onMounted(async () => {
+    await fetchMeals();
+    await fetchTripItineraries();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
     onEvent("tripChangeEventHandler", (data) => {
@@ -138,7 +138,6 @@ onUnmounted(() => {
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
-    const newDay = itinerariesListLength + 1;
     itinerariesList.value.push({
         key: newKey,
         index: itinerariesListLength,

@@ -5,7 +5,6 @@ import Editor from "@/components/Editor.vue";
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import SelectField from "@/components/SelectField.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
@@ -126,20 +125,20 @@ onMounted(async () => {
         }
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
-        fetchTripData();
+        await fetchTripData();
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
     } else {
         if (generalTrip.value.slug.length > 0) {
-            checkIfTripExists(generalTrip.value.slug);
+            await checkIfTripExists(generalTrip.value.slug);
         }
         createInitialTrip();
     }
-    getDurations();
-    getActivities();
-    getDifficultyLevels();
-    getParentAndChildDestinations();
-    fetchParentDestinations();
+    await getDurations();
+    await getActivities();
+    await getDifficultyLevels();
+    await getParentAndChildDestinations();
+    await fetchParentDestinations();
     fetchSeo();
     tripStore.fetchCategories(true);
     window.addEventListener("click", emitAfterClickOutside, false);
@@ -239,7 +238,7 @@ const saveDifficulty = (difficulty) => {
     difficultyLevelsData.value.push(difficulty);
     generalTrip.value.difficulty_level = difficulty;
 };
-const getParentAndChildDestinations = async (): void => {
+const getParentAndChildDestinations = async () => {
     try {
         const response = await getParentChildDestination();
         savedDestinations.value = response.data;
@@ -700,7 +699,7 @@ const selectedEditorTools = getAllTools();
                 </div>
                 <div class="flex-1">
                     <div class="">
-                       
+
                         <Input
                             :value="`${generalTrip.slug}`"
                             class=" flex-1 "
@@ -832,7 +831,7 @@ const selectedEditorTools = getAllTools();
                                         v-numericOnly
                                     />
                                     <label class="text-sm py-2.5 px-3.5" for="">Min(s)</label>
-                                </div>                           
+                                </div>
                             </div>
                             <ValidationError
                                 :errors="validationErrors.hours"

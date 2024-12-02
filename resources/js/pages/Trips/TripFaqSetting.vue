@@ -15,8 +15,6 @@ import { ref, onMounted,onUnmounted, watch } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
-import Header from "@editorjs/header";
-import List from "@editorjs/list";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
@@ -90,7 +88,7 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 function save(payload:any): void {
-    if(apiResource.hitStatus('tour-faq-update')){        
+    if(apiResource.hitStatus('tour-faq-update')){
         return;
     }
     apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
@@ -127,8 +125,8 @@ function save(payload:any): void {
             if (showToast) {
                 if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
-                }  
-                if (canEmit) {                                      
+                }
+                if (canEmit) {
                     // toast.success(response.data.message);
                     emitEvent('tripSavedEventHandler');
                 } else {

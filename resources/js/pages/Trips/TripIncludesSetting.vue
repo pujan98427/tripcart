@@ -93,7 +93,7 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-const getIncludesExcludes = async (): void => {
+const getIncludesExcludes = async () => {
     try {
         const response = await getTripIncludesExcludes(tripSlug);
         showdescription.value = true;
@@ -104,8 +104,8 @@ const getIncludesExcludes = async (): void => {
     } catch (error) {}
 };
 
-onMounted(() => {
-    getIncludesExcludes();
+onMounted(async () => {
+    await getIncludesExcludes();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripIncludesSetting'){
             createIncludeExcludes({...data,is_toster:true});
