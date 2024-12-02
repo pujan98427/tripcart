@@ -20,14 +20,30 @@ class GlobalRoomSettingController extends Controller
         );
     }
 
+    private function canAddAccommodation()
+    {
+        $agency = userAgency();
+        $agencyUsages = agencyUsages($agency->id);
+        if ($agencyUsages['accommodation'] == 0) {
+            return false;
+        }
+        return true;
+    }
+
     public function store(GlobalRoomSettingRequest $globalRoomSettingRequest): JsonResponse
     {
+        /**
+         * Return with error message if accommodation feature is not on subscribed plan.
+         */
+        if (!$this->canAddAccommodation()) {
+            return ApiResponse::error([], "Your plan does not have accommodation feature enabled.", 422);
+        }
         foreach ($globalRoomSettingRequest->validated() as $value) {
             if (!isset($value['id'])) {
                 $value['slug'] = strtolower(str_replace(' ', '-', $value['room_type']));
                 $value['agency_id'] = userAgency()->id;
                 GlobalRoomSetting::query()->create($value);
-            }else{
+            } else {
                 GlobalRoomSetting::query()
                     ->where('id', $value['id'])
                     ->update($value);

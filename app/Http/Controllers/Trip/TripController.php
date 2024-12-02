@@ -469,8 +469,24 @@ class TripController extends Controller
         }
     }
 
+    private function canAddDepositPayment()
+    {
+        $agency = userAgency();
+        $agencyUsages = agencyUsages($agency->id);
+        if ($agencyUsages['deposit_payment'] == 0) {
+            return false;
+        }
+        return true;
+    }
+
     public function saveDepositPayment(Request $request)
     {
+        /**
+         * Return with error message if deposit payment feature is not on subscribed plan.
+         */
+        if (!$this->canAddDepositPayment()) {
+            return ApiResponse::error([], "Your plan does not have deposit payment feature enabled.", 422);
+        }
         $request->validate([
             'depositType' => ['required', Rule::enum(DepositType::class)],
             'depositValue' => [
