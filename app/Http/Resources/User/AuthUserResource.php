@@ -51,6 +51,7 @@ class AuthUserResource extends JsonResource
                 ]);
             }
         }
+        $hasSubscription = $this->agencySubscriptions()->count() > 0;
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -68,7 +69,7 @@ class AuthUserResource extends JsonResource
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
-            'subdomain_url'=>$agency?->getSubDomainAttribute(),
+            'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
@@ -81,6 +82,7 @@ class AuthUserResource extends JsonResource
             'updated_at' => $this->updated_at,
             'user_type' => $this->user_type,
             'is_subscribed' => $this->is_subscribed,
+            'has_subscription' => $hasSubscription,
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
@@ -89,7 +91,7 @@ class AuthUserResource extends JsonResource
             'trial_remaining_days' => $trial_remaining_days,
             'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
-            'plansAndUsages'=>agencyUsages()
+            'plansAndUsages' => agencyUsages()
         ];
     }
 

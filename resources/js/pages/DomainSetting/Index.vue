@@ -444,7 +444,7 @@ async function SaveCustomDomain() {
                                             >Value</span
                                         >
                                         <p class="mt-3 text-base-80">
-                                            cname.tripcart.site
+                                            cname.ontripcart.com
                                         </p>
                                     </div>
                                 </div>

@@ -58,6 +58,11 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
+    
+    public function Subscriptions(): HasMany
+    {
+        return $this->hasMany(AgencySubscription::class);
+    }
 
     public function defaultOfManyMenu(): HasOne
     {
@@ -278,6 +283,11 @@ class Agency extends Model
     public function soldOutForm(): HasOne
     {
         return $this->hasOne(TripSoldOutForm::class);
+    }
+    
+    public function mailStatus(): HasMany
+    {
+        return $this->hasMany(EmailNotifierStatus::class);
     }
 
     protected static function booted()

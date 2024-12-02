@@ -675,7 +675,13 @@ const checkFocusKeyword = async (): void => {
         );
 
         if (focusKeywordAtBeginningOfContentIndex !== -1) {
-            const tenPercentLength = Math.floor(pageContentText?.length * 0.1); // 10% of the content length
+            const maxLength = focusKeywordsForOperation.length?Math.max(...focusKeywordsForOperation.map(item => item.split(' ').length)):0;
+            const contentLength = pageContentText?.split(/\s+/)?.length??0;
+            let percentLengthOperand = 0.1;
+            if((maxLength*10) > contentLength ){
+                percentLengthOperand = 100;
+            }
+            const tenPercentLength = Math.floor(pageContentText?.length * percentLengthOperand); // percentLengthOperand% of the content length
             const firstTenPercentContent = pageContentText?.slice(
                 0,
                 tenPercentLength,

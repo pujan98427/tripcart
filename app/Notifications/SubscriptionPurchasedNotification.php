@@ -36,8 +36,9 @@ class SubscriptionPurchasedNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
+        $appName = config('app.name', 'Tripcart');
         return (new MailMessage)
-            ->subject("Welcome to " . config('app.name', 'Tripcart') . ' ' . ucfirst(optional($this->subscription->plan)->title) . " – Your Subscription is Active!")
+            ->subject("Your purchase of $appName was successful!")
             ->markdown("mail.subscription-purchased-email", [
                 'notifiable' => $notifiable,
                 'subscription' => $this->subscription

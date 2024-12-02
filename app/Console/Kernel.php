@@ -17,8 +17,9 @@ class Kernel extends ConsoleKernel
     {
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
         $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyMinute()->withoutOverlapping();
-        $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
+        $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyTwoMinutes()->withoutOverlapping();
         $schedule->command('send:trial-notifications')->dailyAt('01:00');
+        $schedule->command('send:usages-notifications')->dailyAt('01:30');
     }
 
     /**

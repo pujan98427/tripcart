@@ -120,7 +120,7 @@ class EmailContentFormattingService
             'to_email'       => $mailData['email'],
             'from_email'     => $mailSettings['reply_to'],
             'user_name'      => $mailSettings['from_name'],
-            'sender_address' => 'notifications@tripcart.site',
+            'sender_address' => 'notifications@ontripcart.com',
 
         ];
 

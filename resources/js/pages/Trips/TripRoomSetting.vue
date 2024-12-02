@@ -15,8 +15,8 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
 import Input from "@/components/Input.vue";
-import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const useAuth = useAuthStore();
 
@@ -42,13 +42,13 @@ const tripRooms = ref([
     },
 ]);
 
-onMounted(() => {
-    fetchGlobalRoomSettings();
-    getCurrencies();
+onMounted(async () => {
+    loading.value = true;
+    await fetchGlobalRoomSettings();
+    await getCurrencies();
     if (tripCheckerStack.value.slug) {
-        fetchTripRooms(tripCheckerStack.value.slug);
+        await fetchTripRooms(tripCheckerStack.value.slug);
     }
-    loading.value = false;
 
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripRoomSetting") {
@@ -76,6 +76,7 @@ const getCurrencies = async () => {
                 }
             });
         }
+
     } catch (error) {
         // console.log(error);
     }
@@ -100,6 +101,8 @@ const fetchTripRooms = async (tripSlug) => {
         }
     } catch (error) {
         console.log(error.message);
+    }finally {
+        loading.value = false;
     }
 };
 
@@ -123,6 +126,7 @@ const fetchGlobalRoomSettings = async () => {
 };
 
 async function update(is_toaster = true) {
+    if (loading.value) return;
     try {
         const response = await updateTripRoomSetting(
             tripCheckerStack.value.slug,
@@ -143,16 +147,24 @@ async function update(is_toaster = true) {
 }
 </script>
 <template>
-    <div>
+    <div class="relative">
         <AlertBox>
-            The price you set here is for the entire room. However, on the website, the price is displayed per person. For example, if you set $200 for a twin room here, the website will display it as $100 per person.
+            The price you set here is for the entire room. However, on the
+            website, the price is displayed per person. For example, if you set
+            $200 for a twin room here, the website will display it as $100 per
+            person.
         </AlertBox>
+
+        <PaymentUpgradeAlert :padding="true" if="!useAuth.user.plansAndUsages.accommodation"
+            >Accommodation feature is not available in your current plan.
+            Upgrade your plan to use this feature.</PaymentUpgradeAlert
+        >
 
         <div class="" v-if="loading">
             <TableLoader />
         </div>
         <div
-            class="text-left mt-6 bg-white  border border-base-30 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+            class="text-left mt-6 bg-white border border-base-30 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
             v-else
         >
             <table class="w-full rounded-lg">
@@ -189,11 +201,9 @@ async function update(is_toaster = true) {
                         </th>
 
                         <th
-                            class="px-6 py-3 border-b whitespace-nowrap  border-base-30 text-center text-base-70 font-medium text-sm"
+                            class="px-6 py-3 border-b whitespace-nowrap border-base-30 text-center text-base-70 font-medium text-sm"
                         >
-
-                               Action
-
+                            Action
                         </th>
                     </tr>
                 </thead>
@@ -228,9 +238,7 @@ async function update(is_toaster = true) {
                                 />
                             </td>
 
-                            <td
-                                class="px-6 py-4 text-center w-[208px]  gap-4"
-                            >
+                            <td class="px-6 py-4 text-center w-[208px] gap-4">
                                 <switch-toggle v-model="tripRoom.status" />
                             </td>
                         </tr>

@@ -397,7 +397,7 @@ const markAsComplete = (): void => {
         <Header />
         <main>
             <AsideMenu />
-            <section class=" pl-[282px]">
+            <section class=" pl-[282px] overflow-x-hidden">
                 <div class="max-w-[1200px] pt-6 px-8 bg-white mx-auto">
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
@@ -443,7 +443,7 @@ const markAsComplete = (): void => {
                     <div
                         class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"
                     ></div>
-                    <div class="flex  gap-8">
+                    <div class="flex flex-wrap  gap-8">
                         <div class="flex-1">
                             <h3 class="text-xl mb-6">
                                 {{ booking.trip.name }} -
@@ -1113,7 +1113,11 @@ const markAsComplete = (): void => {
                         </div>
                         <div class=" max-w-[352px] w-full">
                             <div
-                                class=" sticky top-20  bg-primary-10  rounded-lg p-6"
+                                class="   bg-primary-10  rounded-lg p-6"
+                                :class
+                                ="
+                                    paymentComplete ? 'sticky top-20' : ''
+                                "
                             >
                                 <h4 class="text-xl text-base-90">
                                     Booking Summary
@@ -1186,7 +1190,7 @@ const markAsComplete = (): void => {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[135px] text-base-70 "
-                                        >Duration: </label 
+                                        >Duration: </label
                                         >
                                         <strong class="flex-1">
                                             {{ booking.trip.duration }}</strong
@@ -1295,7 +1299,7 @@ const markAsComplete = (): void => {
                                             </p>
                                         </div>
 
-                                      
+
 
                                         <!-- Booking Fee Section -->
                                         <div v-if="booking_fee" class="flex items-center justify-between">
@@ -1353,7 +1357,7 @@ const markAsComplete = (): void => {
                                 </div>
                             </div>
 
-                            <div v-if="!paymentComplete" class="mt-6 px-6">
+                            <div v-if="!paymentComplete" class="mt-6 px-4">
                                 <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
                                         class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
                                 >

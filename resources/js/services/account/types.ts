@@ -28,12 +28,30 @@ export type Profile = {
     updated_at: string | null;
     user_type: string | null;
     is_subscribed: boolean | null;
+    has_subscription: boolean | null;
     is_active: boolean | null;
     agency: Agency | null;
     timezone: Timezone | null;
     permissions?: object | null;
     is_default_password: boolean | null;
     session_id: string | null;
+    plansAndUsages: PlansAndUsages;
+};
+
+export type PlansAndUsages = {
+    accommodation: boolean;
+    booking_fee: boolean;
+    deposit_payment: boolean;
+    email_size: number;
+    email_used: number;
+    email_used_percentage: number;
+    storage_space: number;
+    storage_used: number;
+    storage_used_percentage: number;
+    storage_used_unit: string;
+    team_size: number;
+    team_used: number;
+    team_used_percentage: number;
 };
 
 export type PublicProfile = {

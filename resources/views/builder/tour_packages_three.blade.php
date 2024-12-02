@@ -50,7 +50,11 @@
                                 >
                                     <img
                                         loading="lazy"
-                                        src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" . $trip->defaultImage->image->image) }}"
+                                        @if($trip->defaultImage->thumbnail_path)
+                                            src="{{$trip->defaultImage->thumbnail_path}}"
+                                        @else
+                                            src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                        @endif
                                         class="rounded-t-2xl aspect-[4/3] object-cover"
                                         alt="{{ $trip->defaultImage->image->alt_text }}"
                                         width="{{ $trip->defaultImage->image->width }}"
@@ -64,7 +68,7 @@
                                     alt="tour fallback-image"
                                     width="389"
                                     height="292"
-                                    class="rounded-t-2xl aspect-[4/3] object-cover"
+                                    class="rounded-t-2xl aspect-[4/3] object-cover w-fit"
                                 />
                             @endif
                             <div
@@ -73,7 +77,7 @@
                         </div>
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <span
-                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
+                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[81px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
                                 <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% Off
                             </span>

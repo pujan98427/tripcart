@@ -93,7 +93,7 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-const getIncludesExcludes = async (): void => {
+const getIncludesExcludes = async () => {
     try {
         const response = await getTripIncludesExcludes(tripSlug);
         showdescription.value = true;
@@ -104,8 +104,8 @@ const getIncludesExcludes = async (): void => {
     } catch (error) {}
 };
 
-onMounted(() => {
-    getIncludesExcludes();
+onMounted(async () => {
+    await getIncludesExcludes();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripIncludesSetting'){
             createIncludeExcludes({...data,is_toster:true});
@@ -170,7 +170,7 @@ watch(
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]" v-if="showdescription">
+                            <div class="" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -230,7 +230,7 @@ watch(
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]" v-if="showdescription">
+                            <div class="" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -264,4 +264,9 @@ watch(
 .include-exclude .ce-toolbar__plus{
     display: none;
 }
+
+.include-exclude .codex-editor__redactor{
+    padding-bottom: 100px !important;
+}
+
 </style>

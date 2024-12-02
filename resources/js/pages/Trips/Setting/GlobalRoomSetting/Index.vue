@@ -23,6 +23,9 @@ import Editor from "@/components/Editor.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+
 const globalRoomSettings = ref([]);
 const toast = createToaster();
 const loading = ref(true);
@@ -30,6 +33,7 @@ const AccommodationModal = ref(false);
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const currentRoom = ref({});
 const longDescription = ref("");
+const authStore = useAuthStore();
 
 onMounted(() => {
     fetchGlobalRoomSettings();
@@ -130,250 +134,255 @@ const cancelDelete = (): void => {
         <heading />
         <aside-menu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="">
-                    <h2 class="text-3xl text-base-90">Accommodation</h2>
-                    <Subdued>
-                        Provide flexible lodging options to suit every guest's
-                        preference. From budget to luxury, let customers upgrade
-                        their experience at checkout and increase your revenue
-                        with upsells.
-                    </Subdued>
-                </div>
-                <div
-                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-                ></div>
-                <div v-if="loading" class="">
-                    <TableLoader />
-                </div>
-                <template v-else>
-                    <EmptyCase
-                        v-if="globalRoomSettings.length < 1"
-                        title="No Global Room Settings"
-                    >
-                    </EmptyCase>
-
+            <section class="relative">
+                <div class="max-w-[1139px] w-full mx-auto p-8">
+                    <div class="">
+                        <h2 class="text-3xl text-base-90">Accommodation</h2>
+                        <Subdued>
+                            Provide flexible lodging options to suit every
+                            guest's preference. From budget to luxury, let
+                            customers upgrade their experience at checkout and
+                            increase your revenue with upsells.
+                        </Subdued>
+                    </div>
                     <div
-                        v-if="globalRoomSettings.length > 0"
-                        class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                    >
-                        <table class="w-full rounded-lg">
-                            <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-base-10">
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                        >
-                                            Room Type
-                                        </span>
-                                    </th>
-
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                        >
-                                            No of Guests
-                                        </span>
-                                    </th>
-
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                        >
-                                            Description
-                                        </span>
-                                    </th>
-
-                                    <th
-                                        class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-sm"
-                                    >
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="w-full">
-                                <transition-group name="slide-up" appear>
-                                    <tr
-                                        v-for="(
-                                            globalRoomSetting, index
-                                        ) in globalRoomSettings"
-                                        :key="index"
-                                        class="border-b border-base-20 last:border-b-0"
-                                    >
-                                        <td
-                                            class="px-6 py-4 w-[232px] font-medium text-sm text-base-100 text-left align-middle"
-                                        >
-                                            <Input
-                                                class="min-w-[200px]"
-                                                v-model="
-                                                    globalRoomSetting.room_type
-                                                "
-                                            />
-                                        </td>
-
-                                        <td
-                                            class="px-6 py-4 w-[140px] font-medium text-sm text-base-100 text-center align-middle"
-                                        >
-                                            <Input
-                                                v-model="
-                                                    globalRoomSetting.no_of_guests
-                                                "
-                                                class="!w-16"
-                                            />
-                                        </td>
-
-                                        <td
-                                            class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
-                                        >
-                                            <Input
-                                                class="text-base-90 font-normal min-w-[300px]"
-                                                v-model="
-                                                    globalRoomSetting.description
-                                                "
-                                            />
-                                        </td>
-
-                                        <td
-                                            class="px-6 py-4 w-[200px] text-center"
+                        class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                    ></div>
+                    <div v-if="loading" class="">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                        <EmptyCase
+                            v-if="globalRoomSettings.length < 1"
+                            title="No Global Room Settings"
+                        >
+                        </EmptyCase>
+                        <PaymentUpgradeAlert
+                            v-if="!authStore.user.plansAndUsages.accommodation"
+                            >Accommodation feature is not available in your
+                            current plan. Upgrade your plan to use this
+                            feature.</PaymentUpgradeAlert
+                        >
+                        <div
+                            v-if="globalRoomSettings.length > 0"
+                            class="text-left border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        >
+                            <table class="w-full rounded-lg">
+                                <thead class="w-full">
+                                    <tr class="rounded-t-2xl bg-base-10">
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                                         >
                                             <span
-                                                class="space-x-4 inline-flex items-center"
+                                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
                                             >
-                                                <Button
-                                                    class="whitespace-nowrap"
-                                                    :outline="true"
-                                                    @button-clicked="
-                                                        toggleModal(
-                                                            globalRoomSetting,
-                                                        )
-                                                    "
-                                                    >Add Details</Button
-                                                >
-                                                <switch-toggle
+                                                Room Type
+                                            </span>
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                                        >
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                            >
+                                                No of Guests
+                                            </span>
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
+                                        >
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                            >
+                                                Description
+                                            </span>
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-sm"
+                                        >
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="w-full">
+                                    <transition-group name="slide-up" appear>
+                                        <tr
+                                            v-for="(
+                                                globalRoomSetting, index
+                                            ) in globalRoomSettings"
+                                            :key="index"
+                                            class="border-b border-base-20 last:border-b-0"
+                                        >
+                                            <td
+                                                class="px-6 py-4 w-[232px] font-medium text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <Input
+                                                    class="min-w-[200px]"
                                                     v-model="
-                                                        globalRoomSetting.status
-                                                    "
-                                                    @update:model-value="
-                                                        updateStatus(
-                                                            globalRoomSetting.slug,
-                                                        )
+                                                        globalRoomSetting.room_type
                                                     "
                                                 />
-                                                <span
-                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90"
-                                                    :class="
-                                                        globalRoomSetting.is_deletable
-                                                            ? 'cursor-pointer'
-                                                            : 'cursor-default'
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 w-[140px] font-medium text-sm text-base-100 text-center align-middle"
+                                            >
+                                                <Input
+                                                    type="number"
+                                                    v-model="
+                                                        globalRoomSetting.no_of_guests
                                                     "
-                                                    @click="
-                                                        globalRoomSetting.is_deletable &&
-                                                            toggleDeleteModal(
-                                                                index,
+                                                    class="!w-16"
+                                                />
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <Input
+                                                    class="text-base-90 font-normal min-w-[300px]"
+                                                    v-model="
+                                                        globalRoomSetting.description
+                                                    "
+                                                />
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 w-[200px] text-center"
+                                            >
+                                                <span
+                                                    class="space-x-4 inline-flex items-center"
+                                                >
+                                                    <Button
+                                                        class="whitespace-nowrap"
+                                                        :outline="true"
+                                                        @button-clicked="
+                                                            toggleModal(
+                                                                globalRoomSetting,
+                                                            )
+                                                        "
+                                                        >Add Details</Button
+                                                    >
+                                                    <switch-toggle
+                                                        v-model="
+                                                            globalRoomSetting.status
+                                                        "
+                                                        @update:model-value="
+                                                            updateStatus(
                                                                 globalRoomSetting.slug,
                                                             )
-                                                    "
-                                                >
-                                                    <DeleteSvg
-                                                        :class="{
-                                                            'opacity-50':
-                                                                !globalRoomSetting.is_deletable,
-                                                        }"
+                                                        "
                                                     />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] right-[-28px] w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                    >
-                                                        <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-[10%]  border-transparent border-b-base-90"
-                                                        ></span>
-                                                        {{
+                                                        class="inline-block relative group text-alert-red hover:text-alert-red/90"
+                                                        :class="
                                                             globalRoomSetting.is_deletable
-                                                                ? "Delete"
-                                                                : "Accommodation is linked to an existing trip or booking."
-                                                        }}
+                                                                ? 'cursor-pointer'
+                                                                : 'cursor-default'
+                                                        "
+                                                        @click="
+                                                            globalRoomSetting.is_deletable &&
+                                                                toggleDeleteModal(
+                                                                    index,
+                                                                    globalRoomSetting.slug,
+                                                                )
+                                                        "
+                                                    >
+                                                        <DeleteSvg
+                                                            :class="{
+                                                                'opacity-50':
+                                                                    !globalRoomSetting.is_deletable,
+                                                            }"
+                                                        />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] right-[-28px] w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-[10%] border-transparent border-b-base-90"
+                                                            ></span>
+                                                            {{
+                                                                globalRoomSetting.is_deletable
+                                                                    ? "Delete"
+                                                                    : "Accommodation is linked to an existing trip or booking."
+                                                            }}
+                                                        </span>
                                                     </span>
                                                 </span>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                </transition-group>
-                            </tbody>
-                            <transition
-                                enter-active-class="transition ease-out duration-100"
-                                enter-from-class="transform opacity-0 scale-95"
-                                enter-to-class="transform opacity-100 scale-100"
-                                leave-active-class="transition ease-in duration-75"
-                                leave-from-class="transform opacity-100 scale-100"
-                                leave-to-class="transform opacity-0 scale-95"
-                            >
-                                <DeleteModal
-                                    v-if="show_delete_modal"
-                                    @confirmDelete="confirmDelete"
-                                    @cancelDelete="cancelDelete"
-                                    submitting
-                                />
-                            </transition>
-                        </table>
-                    </div>
-                    <ButtonOutline
-                        class="py-[11px] px-6 mt-6"
-                        @button-clicked="
-                            globalRoomSettings.push({
-                                room_type: '',
-                                no_of_guests: '',
-                                description: '',
-                                status: true,
-                                is_deletable: true,
-                            })
-                        "
-                    >
-                        <AddSvg />
-                        Add More Options
-                    </ButtonOutline>
-                    <div class="border-t border-base-30 mt-6 mb-8"></div>
-                    <div class="flex gap-4">
-                        <Button
-                            type="submit"
-                            class="py-2.5 px-6"
-                            @button-clicked="storeGlobalRoomSettings"
+                                            </td>
+                                        </tr>
+                                    </transition-group>
+                                </tbody>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <DeleteModal
+                                        v-if="show_delete_modal"
+                                        @confirmDelete="confirmDelete"
+                                        @cancelDelete="cancelDelete"
+                                    />
+                                </transition>
+                            </table>
+                        </div>
+                        <ButtonOutline
+                            class="py-[11px] px-6 mt-6"
+                            @button-clicked="
+                                globalRoomSettings.push({
+                                    room_type: '',
+                                    no_of_guests: '',
+                                    description: '',
+                                    status: true,
+                                    is_deletable: true,
+                                })
+                            "
                         >
-                            Save
-                        </Button>
-                        <!--                        <Button :outline="true" class="py-2.5 px-6">-->
-                        <!--                            Cancel-->
-                        <!--                        </Button>-->
-                    </div>
-                    <Modal
-                        v-if="AccommodationModal"
-                        :sticky="true"
-                        :title="currentRoom.room_type"
-                        @close-modal="AccommodationModal = !AccommodationModal"
-                    >
-                    <div class="border-t border-base-30 mt-1.5 mb-4"></div>
-                        <div class=" accommodation-editor">
-                            <Editor
-                                :gallery-image-tool="true"
-                                :autofocus="true"
-                                :tools="selectedEditorTools"
-                                :note="currentRoom.long_description"
-                                @save-note="saveDescription"
-                            />
+                            <AddSvg />
+                            Add Room Type
+                        </ButtonOutline>
+                        <div class="border-t border-base-30 mt-6 mb-8"></div>
+                        <div class="flex gap-4">
                             <Button
                                 type="submit"
-                                class="py-2.5 px-6 mt-10"
-                                @button-clicked="toggleModal()"
+                                class="py-2.5 px-6"
+                                @button-clicked="storeGlobalRoomSettings"
                             >
-                                Save & Continue
+                                Save
                             </Button>
+                            <!--                        <Button :outline="true" class="py-2.5 px-6">-->
+                            <!--                            Cancel-->
+                            <!--                        </Button>-->
                         </div>
-                    </Modal>
-                </template>
+                        <Modal
+                            v-if="AccommodationModal"
+                            :sticky="true"
+                            :title="currentRoom.room_type"
+                            @close-modal="
+                                AccommodationModal = !AccommodationModal
+                            "
+                        >
+                            <div
+                                class="border-t border-base-30 mt-1.5 mb-4"
+                            ></div>
+                            <div class="accommodation-editor">
+                                <Editor
+                                    :gallery-image-tool="true"
+                                    :autofocus="true"
+                                    :tools="selectedEditorTools"
+                                    :note="currentRoom.long_description"
+                                    @save-note="saveDescription"
+                                />
+                                <Button
+                                    type="submit"
+                                    class="py-2.5 px-6 mt-10"
+                                    @button-clicked="toggleModal()"
+                                >
+                                    Save & Continue
+                                </Button>
+                            </div>
+                        </Modal>
+                    </template>
+                </div>
             </section>
         </main>
     </Layout>

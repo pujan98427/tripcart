@@ -131,7 +131,7 @@ class TestEmailFormatService
             'user_name' => $user_name,
             'to_email' => $user?->email,
             'from_email' => $user?->email,
-            'sender_address' => 'notifications@tripcart.site',
+            'sender_address' => 'notifications@ontripcart.com',
         ];
         $email_header_footer_setting = [
             'header_image' => $headerImage,

@@ -110,9 +110,13 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
+        $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $hasBookingFeeFeature = data_get($agencyUsages, 'booking_fee');
+
         $tripDates            = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations          = agency()->navigationMenuProvider();
-        $bookingFee           = $agency->bookingfee ?: null;
+        $bookingFee           = ($hasBookingFeeFeature and $agency->bookingfee) ? $agency->bookingfee : null;
         $acceptDepositPayment = $agency->accept_deposit_payment;
 
         /**
@@ -131,10 +135,10 @@ class CheckoutController extends Controller
 
         // Adding the currency code to cache if not exists to fasten the payment process
         $cacheKey = $agency->domain . '_currency_code';
-        if(!Cache::has($cacheKey)){
+        if (!Cache::has($cacheKey)) {
             BookingService::getCodeBasedOnSymbol($request->currency);
         }
-        
+
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 
@@ -246,15 +250,15 @@ class CheckoutController extends Controller
         // Validate that the requested currency code is accepted by the payment gateway 
         $currencyCode = 'usd';
         $cacheKey = $agency->domain . '_currency_code';
-        if(Cache::has($cacheKey)){
+        if (Cache::has($cacheKey)) {
             $currencyCode = Cache::get($cacheKey);
-        }else{
+        } else {
             $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
         }
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
 
-        if(!$checkCurrencyValidation){
+        if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
                 'error' => 'Currency is not accepted by the payment gateway.',
                 'checkout' => $checkoutRoute,
@@ -286,17 +290,38 @@ class CheckoutController extends Controller
     */
     private function isCurrencyAccepted($currencyCode, $paymentType)
     {
-        if($paymentType === 'stripe') {
+        if ($paymentType === 'stripe') {
             $stripeAcceptingPaymentCodes = ['usd', 'aed', 'afn', 'all', 'amd', 'ang', 'aoa', 'ars', 'aud', 'awg', 'azn', 'bam', 'bbd', 'bdt', 'bgn', 'bhd', 'bif', 'bmd', 'bnd', 'bob', 'brl', 'bsd', 'bwp', 'byn', 'bzd', 'cad', 'cdf', 'chf', 'clp', 'cny', 'cop', 'crc', 'cve', 'czk', 'djf', 'dkk', 'dop', 'dzd', 'egp', 'etb', 'eur', 'fjd', 'fkp', 'gbp', 'gel', 'gip', 'gmd', 'gnf', 'gtq', 'gyd', 'hkd', 'hnl', 'hrk', 'htg', 'huf', 'idr', 'ils', 'inr', 'isk', 'jmd', 'jod', 'jpy', 'kes', 'kgs', 'khr', 'kmf', 'krw', 'kwd', 'kyd', 'kzt', 'lak', 'lbp', 'lkr', 'lrd', 'lsl', 'mad', 'mdl', 'mga', 'mkd', 'mmk', 'mnt', 'mop', 'mur', 'mvr', 'mwk', 'mxn', 'myr', 'mzn', 'nad', 'ngn', 'nio', 'nok', 'npr', 'nzd', 'omr', 'pab', 'pen', 'pgk', 'php', 'pkr', 'pln', 'pyg', 'qar', 'ron', 'rsd', 'rub', 'rwf', 'sar', 'sbd', 'scr', 'sek', 'sgd', 'shp', 'sle', 'sos', 'srd', 'std', 'szl', 'thb', 'tjs', 'tnd', 'top', 'try', 'ttd', 'twd', 'tzs', 'uah', 'ugx', 'uyu', 'uzs', 'vnd', 'vuv', 'wst', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw', 'usdc', 'btn', 'ghs', 'eek', 'lvl', 'svc', 'vef', 'ltl', 'sll', 'mro'];
             return in_array($currencyCode, $stripeAcceptingPaymentCodes);
-        } elseif($paymentType === 'paypal') {
+        } elseif ($paymentType === 'paypal') {
             $paypalAcceptingPaymentCodes = [
-                'aud', 'brl', 'cad', 'cny', 'czk', 'dkk', 'eur', 'hkd', 'huf', 'ils', 'jpy', 
-                'myr', 'mxn', 'twd', 'nzd', 'nok', 'php', 'pln', 'gbp', 'sgd', 'sek', 'chf', 
-                'thb', 'usd'
+                'aud',
+                'brl',
+                'cad',
+                'cny',
+                'czk',
+                'dkk',
+                'eur',
+                'hkd',
+                'huf',
+                'ils',
+                'jpy',
+                'myr',
+                'mxn',
+                'twd',
+                'nzd',
+                'nok',
+                'php',
+                'pln',
+                'gbp',
+                'sgd',
+                'sek',
+                'chf',
+                'thb',
+                'usd'
             ];
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
-        } else{
+        } else {
             return true;
         }
     }

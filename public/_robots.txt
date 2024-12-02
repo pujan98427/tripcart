@@ -25,4 +25,4 @@ Allow: /public/js/
 Allow: /public/images/
 Allow: /public/fonts/
 
-Sitemap: https://app.tripcart.site/sitemap.xml
+Sitemap: https://app.ontripcart.com/sitemap.xml

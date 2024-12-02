@@ -29,7 +29,7 @@ class TripMapSingleResource extends JsonResource
                 'width' => $firstGallery->width,
                 'height' => $firstGallery->height,
                 'thumbnail' => $firstGallery->thumbnail ? asset($firstGallery->thumbnail) : GalleryService::getFullImagePath($firstGallery->image),
-            ] : [],
+            ] : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }

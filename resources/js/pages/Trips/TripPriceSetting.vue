@@ -28,6 +28,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 import RadioToggle from "@/components/RadioToggle.vue";
 import { useAccountStore } from "@/store/account.store";
 import { getDepositAmount } from "@/services/trip";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const apiResource = apiResourceStatus();
 const toast = createToaster();
@@ -225,7 +226,7 @@ const store = useAccountStore();
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
-    getCurrencies();
+    await getCurrencies();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
             savePricing({ ...data, is_toster: true });
@@ -440,14 +441,19 @@ function errorMessage(
                                                 >({{ currency }})</span
                                             >
                                             <span
-                                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                 :centerMode="true"
-                                                    class=" !z-[99999]"
+                                                    :centerMode="true"
+                                                    class="!z-[99999]"
                                                     :bottomMode="true"
-                                                    >Selling Price is the discounted amount charged at booking. It is shown alongside the Crossed Price to highlight the savings.</ToolTip
+                                                    >Selling Price is the
+                                                    discounted amount charged at
+                                                    booking. It is shown
+                                                    alongside the Crossed Price
+                                                    to highlight the
+                                                    savings.</ToolTip
                                                 >
                                             </span>
                                         </label>
@@ -500,14 +506,19 @@ function errorMessage(
                                             >({{ currency }})</span
                                         >
                                         <span
-                                            class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                         >
                                             <HelpToolSvg />
                                             <ToolTip
                                                 class=" "
                                                 :centerMode="true"
                                                 :bottomMode="true"
-                                                >Crossed Price is the original price of tours. This price is visually crossed out to highlight the discounted price. Make sure that this is higher than the Selling Price.</ToolTip
+                                                >Crossed Price is the original
+                                                price of tours. This price is
+                                                visually crossed out to
+                                                highlight the discounted price.
+                                                Make sure that this is higher
+                                                than the Selling Price.</ToolTip
                                             >
                                         </span>
                                     </label>
@@ -723,10 +734,24 @@ function errorMessage(
         </div>
 
         <!-- // Deposit Payment -->
+
         <div class="border-b border-base-30 mt- my-6"></div>
-        <div v-if="store.companyProfile.accept_deposit_payment">
+        <div
+            class="relative"
+            v-if="store.companyProfile.accept_deposit_payment"
+        >
             <h2>Deposit Amount</h2>
-            <Subdued>Changes made here will override global deposit payment settings.</Subdued>
+            <Subdued
+                >Changes made here will override global deposit payment
+                settings.</Subdued
+            >
+            <PaymentUpgradeAlert
+                :padding="true"
+                :margin="'mt-[66px]'"
+                v-if="!useAuth.user.plansAndUsages.deposit_payment"
+                >Accommodation feature is not available in your current plan.
+                Upgrade your plan to use this feature.</PaymentUpgradeAlert
+            >
             <div class="space-y-6 mt-6">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
@@ -764,38 +789,38 @@ function errorMessage(
                             Deposit
                             <span
                                 v-text="
-                                depositType === 'percentage'
-                                    ? 'Percentage'
-                                    : 'Fixed Amount'
-                            "
+                                    depositType === 'percentage'
+                                        ? 'Percentage'
+                                        : 'Fixed Amount'
+                                "
                             ></span>
                         </label>
                     </div>
                     <div class="w-full">
                         <div class="flex">
-                        <span
-                            class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
-                            v-if="depositType !== 'percentage'"
-                        >
-                            <span v-if="currency.length > 0">{{
+                            <span
+                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                                v-if="depositType !== 'percentage'"
+                            >
+                                <span v-if="currency.length > 0">{{
                                     currency
                                 }}</span>
-                        </span>
+                            </span>
                             <Input
                                 v-model="depositValue"
                                 class="max-w-[256px] remove-spin-button"
                                 type="number"
                                 :placeholder="globalDepositValue"
                                 :class="
-                                depositType === 'percentage'
-                                    ? 'rounded-r-[0]'
-                                    : 'rounded-l-[0]'
-                            "
+                                    depositType === 'percentage'
+                                        ? 'rounded-r-[0]'
+                                        : 'rounded-l-[0]'
+                                "
                             />
                             <span
                                 class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
                                 v-if="depositType === 'percentage'"
-                            >%</span
+                                >%</span
                             >
                         </div>
                         <ValidationError :errors="priceError.deposit_value" />

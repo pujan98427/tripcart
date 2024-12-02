@@ -2,7 +2,7 @@
 import SearchField from "@/components/SearchField.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import { useRouter } from 'vue-router';
+import { useRouter } from "vue-router";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import { useAccountStore } from "@/store/account.store.js";
@@ -41,6 +41,7 @@ async function getUsers(page = 1) {
 async function init() {
     loading.value = true;
     await store.dispatchGetAgencyUsers(meta.value);
+    await authStore.fetchUser();
     loading.value = false;
 }
 
@@ -91,22 +92,23 @@ const cancelDeleteSelected = () => {
     isAllSelected.value = false;
 };
 
-
 const handleAddUserClick = () => {
     if (!authStore || !authStore.user) {
-        toast.error("Authentication store is undefined or user data is missing.");
+        toast.error(
+            "Authentication store is undefined or user data is missing.",
+        );
         return;
     }
-    const teamUsedPercentage = authStore?.user?.plansAndUsages?.team_used_percentage ?? 0;
+    const teamUsedPercentage =
+        authStore?.user?.plansAndUsages?.team_used_percentage ?? 0;
 
     if (teamUsedPercentage >= 100) {
         toast.error("You have exceeded the user limit.");
         return;
     }
 
-    router.push({ name: 'team-management-create' });
+    router.push({ name: "team-management-create" });
 };
-
 
 const debounceFn = useDebounceFn(() => {
     init();

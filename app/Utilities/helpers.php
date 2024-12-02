@@ -49,7 +49,7 @@ if (!function_exists('dataVal')) {
             if (is_array($data) && array_key_exists($key, $data)) {
                 return $data[$key];
             }
-            
+
             if (is_object($data) && property_exists($data, $key)) {
                 return $data->$key;
             }
@@ -240,7 +240,7 @@ if (!function_exists('agencyUsages')) {
         try {
             $current_subscription = currentSubscription($agencyID);
             if ($current_subscription) {
-                return planUsagesMapper($current_subscription);
+                return planUsagesMapper($current_subscription, $agencyID);
             }
             return basicPlanUsages();
         } catch (\Exception $e) {
@@ -258,7 +258,7 @@ if (!function_exists('basicPlanUsages')) {
     {
         $plan = PaymentPlan::select('features')->first();
         $features = collect($plan->features)
-            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications'])
+            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
                 return [$key => $feature['size']];
@@ -272,7 +272,8 @@ if (!function_exists('basicPlanUsages')) {
 if (!function_exists('planUsagesMapper')) {
     function planUsagesMapper($features, $agencyID = null)
     {
-        $space_usages = agencyStorageUsages($agencyID) ?? 0;
+        $agency = userAgency() ?: agency();
+        $space_usages = agencyStorageUsages($agencyID);
         $email_size = $features['email_notifications_size'] ?? 1000;
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
@@ -286,9 +287,9 @@ if (!function_exists('planUsagesMapper')) {
 
         $team_size = $features['team_members_size'] ?? 1;
         if ($agencyID) {
-            $team_used = User::where('agency_id', $agencyID)->count();
+            $team_used = User::whereNot('id', $agency->user_id)->where('agency_id', $agencyID)->count();
         } else {
-            $team_used = User::filterByAgency()->count();
+            $team_used = User::whereNot('id', $agency->user_id)->filterByAgency()->count();
         }
 
         $team_used_percentage = 0;
@@ -316,6 +317,11 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
+
+        $depositPayment = $features['deposit_payment_size'] ?? 0;
+        $accommodation = $features['accommodation_size'] ?? 0;
+        $bookingFee = $features['booking_fee_size'] ?? 0;
+
         return [
             'storage_space' => $storage_space,
             'storage_used' => $storage_used,
@@ -326,7 +332,10 @@ if (!function_exists('planUsagesMapper')) {
             'email_used_percentage' => $email_used_percentage,
             'team_size' => $team_size,
             'team_used' => $team_used,
-            'team_used_percentage' => $team_used_percentage
+            'team_used_percentage' => $team_used_percentage,
+            'deposit_payment' => $depositPayment,
+            'accommodation' => $accommodation,
+            'booking_fee' => $bookingFee
         ];
     }
 }

@@ -25,11 +25,13 @@ class MapController extends Controller
 
         if ($request->has('gallery_id')) {
             GalleryService::removeAllGalleryAssociations($map->id, TripMap::class);
-            GalleryService::updateOrCreateGalleryAssociations([
-                'gallery_id' => $request->gallery_id,
-                'galleryable_id' => $map->id,
-                'galleryable_type' => TripMap::class
-            ]);
+            if ($request->gallery_id !== null) {
+                GalleryService::updateOrCreateGalleryAssociations([
+                    'gallery_id' => $request->gallery_id,
+                    'galleryable_id' => $map->id,
+                    'galleryable_type' => TripMap::class
+                ]);
+            }
         }
         $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
         return ApiResponse::created('Created successfully');

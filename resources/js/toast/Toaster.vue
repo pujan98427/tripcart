@@ -30,7 +30,7 @@
 
                 
             </span>
-            <span
+            <!-- <span
                 class="inline-block align-middle cursor-pointer transition-all duration-300 ease-in-out scale-100 hover:scale-110"
                 @click="click"
             >
@@ -49,7 +49,7 @@
                         stroke-width="2"
                     />
                 </svg>
-            </span>
+            </span> -->
         </div>
     </transition>
 </template>
@@ -196,7 +196,7 @@ export default {
             if (!this.parentBottom) {
                 this.parentBottom = document.createElement("div");
                 this.parentBottom.className =
-                    "min-w-[410px] fixed bottom-28 right-8  cpr-toast--bottom space-y-6";
+                    " fixed bottom-28 right-8  cpr-toast--bottom space-y-6";
                 this.parentBottom.style.zIndex = "99999999";
             }
         },
@@ -240,13 +240,13 @@ export default {
                     ? new Timer(this.close, this.duration)
                     : null;
         },
-        click() {
-            this.onClick.apply(null, arguments);
+        // click() {
+        //     this.onClick.apply(null, arguments);
 
-            if (this.dismissible) {
-                this.close();
-            }
-        },
+        //     if (this.dismissible) {
+        //         this.close();
+        //     }
+        // },
         toggleTimer(newVal) {
             if (this.timer && this.pauseOnHover) {
                 newVal ? this.timer.pause() : this.timer.resume();

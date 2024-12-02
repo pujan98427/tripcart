@@ -117,9 +117,9 @@ const fetchMeals = async () => {
     }
 };
 
-onMounted(() => {
-    fetchMeals();
-    fetchTripItineraries();
+onMounted(async () => {
+    await fetchMeals();
+    await fetchTripItineraries();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
     onEvent("tripChangeEventHandler", (data) => {
@@ -138,7 +138,6 @@ onUnmounted(() => {
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
-    const newDay = itinerariesListLength + 1;
     itinerariesList.value.push({
         key: newKey,
         index: itinerariesListLength,
@@ -394,7 +393,7 @@ const editorTools = {
 
                             <div
                                 v-if="showdescription"
-                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg"
+                                class="border-t border-b py-6 border-base-20 mt-4 itinerary-editor rounded-lg"
                             >
                                 <Editor
                                     class=""
@@ -643,6 +642,7 @@ const editorTools = {
     -webkit-animation: pulse-shadow-primary 1.5s infinite;
 }
 
+
 @keyframes pulse-shadow-primary {
     0% {
         -moz-transform: scale(0.9);
@@ -695,5 +695,10 @@ const editorTools = {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
+}
+</style>
+<style>
+.itinerary-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
 }
 </style>
