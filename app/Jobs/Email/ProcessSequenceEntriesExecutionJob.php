@@ -40,7 +40,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
         if ($entries->isEmpty()) {
             return;
         }
-
+        $maxEntryID=$entries->max('id');
         foreach ($entries as $entry) {
             $mailIntegration = EmailIntegration::select([
                 'integration_type',
@@ -56,6 +56,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
             if ($email_used_percentage < 100) {
                 $carbonatedTime = Carbon::parse($entry->execute_at);
                 if ($carbonatedTime->lte(now())) {
+                    $maxEntryID = $entry->id;
                     ProcessExecuteEmailJob::dispatch($entry)->delay(now()->addMinutes(rand(2, 8)));
                 } else {
                     ProcessExecuteEmailJob::dispatch($entry)->delay($entry->execute_at);
@@ -64,7 +65,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
                 $entry->save();
             }
         }
-        $this->updateConsoleEventStatus($entries->max('id'));
+        $this->updateConsoleEventStatus($maxEntryID??0);
     }
 
     /**
