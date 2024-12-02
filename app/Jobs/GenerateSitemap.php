@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\ConsoleEventStatus;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Seo;
@@ -11,12 +12,14 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -27,8 +30,13 @@ class GenerateSitemap implements ShouldQueue
 
     public function handle()
     {
-        $agencies = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')->get();
-
+        $ID = 0;
+        $maxID = Agency::max('id');
+        if ($consoleEvent = ConsoleEventStatus::select('event_max_id')->where(['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')])->first()) {
+            $ID = $consoleEvent->event_max_id;
+            $ID = $maxID == $ID ? 0 : $ID;
+        }
+        $agencies = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')->where('id', '>=', $ID)->limit(5)->get();
         foreach ($agencies as $agency) {
             $domain = $this->getDomain($agency);
             $this->createSitemapDirectory($agency->domain);
@@ -41,6 +49,7 @@ class GenerateSitemap implements ShouldQueue
 
             $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
         }
+        ConsoleEventStatus::updateOrCreate(['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')], ['event_max_id' => $agencies->max('id')]);
     }
 
     private function getDomain(Agency $agency): string
@@ -49,7 +58,7 @@ class GenerateSitemap implements ShouldQueue
             $customDomain = preg_replace("/^http(s)?:\/\//", "", $agency->custom_domain);
             return "https://{$customDomain}";
         }
-        return "https://{$agency->domain}.".env('HOSTING_DOMAIN_URL');
+        return "https://{$agency->domain}." . env('HOSTING_DOMAIN_URL');
     }
 
 
@@ -82,9 +91,22 @@ class GenerateSitemap implements ShouldQueue
     private function shouldAddRouteToSitemap(string $uri, array $methods): bool
     {
         $excludedKeywords = [
-            '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire',
-            'sanctum', 'sitemap', '_ignition', '_debugbar', 'get-laravel-permission-to-vuejs', 'robots',
-            'generate-thumbnail', 'cron'
+            '{',
+            'admin',
+            'api',
+            'user',
+            'checkout',
+            'payments',
+            'password',
+            'livewire',
+            'sanctum',
+            'sitemap',
+            '_ignition',
+            '_debugbar',
+            'get-laravel-permission-to-vuejs',
+            'robots',
+            'generate-thumbnail',
+            'cron'
         ];
 
         if (!in_array('GET', $methods)) {
@@ -110,8 +132,15 @@ class GenerateSitemap implements ShouldQueue
         $seoCategory    = data_get($seo, 'post_category');
         $seoPost        = data_get($seo, 'post');
 
-        $this->addSeoRoutesToSitemap($sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost,
-            $domain);
+        $this->addSeoRoutesToSitemap(
+            $sitemap,
+            $seoTrip,
+            $seoDestination,
+            $seoActivity,
+            $seoCategory,
+            $seoPost,
+            $domain
+        );
         $this->addTripsToSitemap($sitemap, $agency, $seoTrip, $domain);
         $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
         $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
@@ -197,8 +226,10 @@ class GenerateSitemap implements ShouldQueue
 
         foreach ($destinations as $destination) {
             if ($destination->parentDestination) {
-                $url = $this->formatUrl($domain,
-                    "/{$seoDestination}/{$destination->parentDestination->slug}/{$destination->slug}");
+                $url = $this->formatUrl(
+                    $domain,
+                    "/{$seoDestination}/{$destination->parentDestination->slug}/{$destination->slug}"
+                );
             } else {
                 $url = $this->formatUrl($domain, "/{$seoDestination}/{$destination->slug}");
             }
@@ -221,8 +252,10 @@ class GenerateSitemap implements ShouldQueue
 
         foreach ($postCategories as $postCategory) {
             if ($postCategory->parentPostCategory) {
-                $url = $this->formatUrl($domain,
-                    "/{$seoCategory}/{$postCategory->parentPostCategory->slug}/{$postCategory->slug}");
+                $url = $this->formatUrl(
+                    $domain,
+                    "/{$seoCategory}/{$postCategory->parentPostCategory->slug}/{$postCategory->slug}"
+                );
             } else {
                 $url = $this->formatUrl($domain, "/{$seoCategory}/{$postCategory->slug}");
             }
@@ -272,6 +305,6 @@ class GenerateSitemap implements ShouldQueue
 
     private function formatUrl(string $domain, string $path): string
     {
-        return rtrim($domain.'/'.ltrim($path, '/'), '/').'/';
+        return rtrim($domain . '/' . ltrim($path, '/'), '/') . '/';
     }
 }
