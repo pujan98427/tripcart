@@ -5,14 +5,21 @@ const props = defineProps<{
         default: false;
         required: false;
     };
+    margin: {
+        type: String;
+        default: "";
+    };
 }>();
 </script>
 
 <template>
     <div class="absolute inset-0 bg-white/60 z-[9997]">
         <div
-            class="max-w-[1139px] mx-auto mt-[144px]"
-            :class="props.padding ? '' : 'px-8'"
+            class="max-w-[1139px] mx-auto"
+            :class="[
+                props.padding ? '' : 'px-8',
+                props.margin === '' ? 'mt-[144px]' : props.margin,
+            ]"
         >
             <div
                 class="flex items-center gap-4 p-4 border bg-[#FFF8F0] border-alert-yellow rounded-2xl [box-shadow:_0px_12px_24px_0px_#00000014]"

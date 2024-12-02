@@ -312,7 +312,7 @@
                 );
 
                 // Disable the room capacity validation if accommodation is not available
-                if (roomCapacityInputs.length AND accommodation) {
+                if (roomCapacityInputs.length && accommodation) {
                     const totalTravellers = parseInt(
                         document.getElementById('total-traveller').innerHTML,
                         10,
