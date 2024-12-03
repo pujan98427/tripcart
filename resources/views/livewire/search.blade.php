@@ -108,7 +108,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDurationAvailable = false;
+                            $isDurationAvailable = 'false';
                             if (isset($params)) {
                                 $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
                             }
@@ -150,7 +150,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDateAvailable = true;
+                            $isDateAvailable = 'false';
                             if (isset($params)) {
                                 $isDateAvailable = in_array('date', array_keys($params)) ? 'true' : 'false';
                             }
@@ -194,7 +194,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isPriceAvailable = false;
+                            $isPriceAvailable = 'false';
                             if (isset($params)) {
                                 $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
                             }
@@ -234,7 +234,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDestinationAvailable = false;
+                            $isDestinationAvailable = 'false';
                             if (isset($params)) {
                                 $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
                             }
@@ -307,7 +307,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isActivityAvailable = true;
+                            $isActivityAvailable = 'false';
                             if (isset($params)) {
                                 $isActivityAvailable =
                                 in_array('activity', array_keys($params)) ? 'true' : 'false';
@@ -397,6 +397,7 @@
 
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
+                            $isDifficultyAvailable = 'false';
                             if (isset($params)) {
                                 $isDifficultyAvailable = in_array('difficulty', array_keys($params)) ? 'true' : 'false';
                             }
@@ -499,7 +500,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDurationAvailable = false;
+                                                $isDurationAvailable = 'false';
                                                 if (isset($params)) {
                                                     $isDurationAvailable = in_array('startDuration',array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -543,7 +544,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isPriceAvailable = false;
+                                                $isPriceAvailable = 'false';
                                                 if (isset($params)) {
                                                     $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -583,7 +584,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDestinationAvailable = false;
+                                                $isDestinationAvailable = 'false';
                                                 if (isset($params)) {
                                                     $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -669,7 +670,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isActivityAvailable = false;
+                                                $isActivityAvailable = 'false';
                                                 if (isset($params)) {
                                                     $isActivityAvailable = in_array('activity', array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -720,7 +721,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDepartureDateAvailable = false;
+                                                $isDepartureDateAvailable = 'false';
                                                 if (isset($params)) {
                                                     $isDepartureDateAvailable = in_array('date', array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -761,6 +762,7 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
+                                                $isDifficultyAvailable='false';
                                                 if (isset($params)) {
                                                     $isDifficultyAvailable = in_array('difficulty', array_keys($params)) ? 'true' : 'false';
                                                 }
@@ -938,7 +940,7 @@
                                                             <span
                                                                 class="-top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[83px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[81px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                         calculateSavingPercentage(
