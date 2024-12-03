@@ -31,13 +31,11 @@ class BookingService extends SetterService
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
         if ((int)$discount !== $generatedDiscount) {
-            dd($discount, $generatedDiscount);
             return false;
         }
 
         $formSubtotal = (int)$total - (int)$booking_fee;
         if ($formSubtotal !== $generatedSubtotal) {
-            dd($formSubtotal, $generatedSubtotal);
             return false;
         }
 
