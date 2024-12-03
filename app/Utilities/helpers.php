@@ -287,9 +287,9 @@ if (!function_exists('planUsagesMapper')) {
 
         $team_size = $features['team_members_size'] ?? 1;
         if ($agencyID) {
-            $team_used = User::whereNot('id', $agency->user_id)->where('agency_id', $agencyID)->count();
+            $team_used = User::where('agency_id', $agencyID)->count();
         } else {
-            $team_used = User::whereNot('id', $agency->user_id)->filterByAgency()->count();
+            $team_used = User::filterByAgency()->count();
         }
 
         $team_used_percentage = 0;
