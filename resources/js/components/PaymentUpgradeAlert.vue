@@ -23,7 +23,7 @@ const props = defineProps({
             ]"
         >
             <div
-                class="flex items-center gap-4 p-4 border bg-[#FFF8F0] border-alert-yellow rounded-2xl [box-shadow:_0px_12px_24px_0px_#00000014]"
+                class="flex items-center gap-4 p-4 border bg-[#FFF8F0] border-alert-yellow rounded-lg [box-shadow:_0px_12px_24px_0px_#00000014]"
             >
                 <div class="flex-1 relative">
                     <span class="absolute top-0 left-0">
