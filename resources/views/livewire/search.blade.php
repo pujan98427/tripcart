@@ -108,10 +108,10 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDurationAvailable = true;
-//                            if (isset($params)) {
-//                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
-//                            }
+                            $isDurationAvailable = false;
+                            if (isset($params)) {
+                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
+                            }
                         @endphp
 
                         <div class="filter-item" x-data="{
@@ -151,9 +151,9 @@
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
                             $isDateAvailable = true;
-//                            if (isset($params)) {
-//                                $isDateAvailable = in_array('date', array_keys($params));
-//                            }
+                            if (isset($params)) {
+                                $isDateAvailable = in_array('date', array_keys($params)) ? 'true' : 'false';
+                            }
                         @endphp
 
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable }} }" x-cloak>
@@ -194,10 +194,10 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isPriceAvailable = true;
-//                            if (isset($params)) {
-//                                $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
-//                            }
+                            $isPriceAvailable = false;
+                            if (isset($params)) {
+                                $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
+                            }
                         @endphp
 
                         <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }" x-cloak>
@@ -234,11 +234,10 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDestinationAvailable = true;
-//                            if (isset($params)) {
-//                                $isDestinationAvailable =
-//                                in_array('destination', array_keys($params)) ? 'true' : 'false';
-//                            }
+                            $isDestinationAvailable = false;
+                            if (isset($params)) {
+                                $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
+                            }
                         @endphp
                         <div class="filter-item" x-data="{
                             activeDestination: {{ $isDestinationAvailable }},
@@ -309,10 +308,10 @@
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
                             $isActivityAvailable = true;
-//                            if (isset($params)) {
-//                                $isActivityAvailable =
-//                                in_array('activity', array_keys($params)) ? 'true' : 'false';
-//                            }
+                            if (isset($params)) {
+                                $isActivityAvailable =
+                                in_array('activity', array_keys($params)) ? 'true' : 'false';
+                            }
                         @endphp
 
                         <div class="filter-item" x-data="{
@@ -397,7 +396,12 @@
                         </div>
 
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div class="filter-item" x-data="{ activeDifficulty: true }" x-cloak>
+                        @php
+                            if (isset($params)) {
+                                $isDifficultyAvailable = in_array('difficulty', array_keys($params)) ? 'true' : 'false';
+                            }
+                        @endphp
+                        <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty">
                                 <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -495,13 +499,10 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDurationAvailable = true;
-//                                                if (isset($params)) {
-//                                                    $isDurationAvailable = in_array(
-//                                                        'startDuration',
-//                                                        array_keys($params),
-//                                                    );
-//                                                }
+                                                $isDurationAvailable = false;
+                                                if (isset($params)) {
+                                                    $isDurationAvailable = in_array('startDuration',array_keys($params)) ? 'true' : 'false';
+                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
@@ -542,10 +543,10 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isPriceAvailable = true;
-//                                                if (isset($params)) {
-//                                                    $isPriceAvailable = in_array('minPrice', array_keys($params));
-//                                                }
+                                                $isPriceAvailable = false;
+                                                if (isset($params)) {
+                                                    $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
+                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }">
@@ -582,13 +583,10 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDestinationAvailable = true;
-//                                                if (isset($params)) {
-//                                                    $isDestinationAvailable = in_array(
-//                                                        'destination',
-//                                                        array_keys($params),
-//                                                    );
-//                                                }
+                                                $isDestinationAvailable = false;
+                                                if (isset($params)) {
+                                                    $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
+                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
@@ -671,10 +669,10 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isActivityAvailable = true;
-//                                                if (isset($params)) {
-//                                                    $isActivityAvailable = in_array('activity', array_keys($params));
-//                                                }
+                                                $isActivityAvailable = false;
+                                                if (isset($params)) {
+                                                    $isActivityAvailable = in_array('activity', array_keys($params)) ? 'true' : 'false';
+                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
@@ -722,10 +720,10 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDepartureDateAvailable = true;
-//                                                if (isset($params)) {
-//                                                    $isDepartureDateAvailable = in_array('date', array_keys($params));
-//                                                }
+                                                $isDepartureDateAvailable = false;
+                                                if (isset($params)) {
+                                                    $isDepartureDateAvailable = in_array('date', array_keys($params)) ? 'true' : 'false';
+                                                }
                                             @endphp
 
                                             <div class="filter-item" x-data="{
@@ -762,7 +760,12 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div class="filter-item" x-data="{ activeDifficulty: true }">
+                                            @php
+                                                if (isset($params)) {
+                                                    $isDifficultyAvailable = in_array('difficulty', array_keys($params)) ? 'true' : 'false';
+                                                }
+                                            @endphp
+                                            <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDifficulty = !activeDifficulty">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">

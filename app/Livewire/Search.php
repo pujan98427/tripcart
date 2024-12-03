@@ -113,6 +113,9 @@ class Search extends Component
         if (!blank(request('destination'))) {
             $this->destinationSlug = request('destination');
         }
+        if (!blank(request('difficulty'))) {
+            $this->filterDifficultyLevels = [request('difficulty')];
+        }
         if (!blank(request('minPrice')) and !blank(request('maxPrice'))) {
             $minPrice = (int) request('minPrice');
             $maxPrice = (int) request('maxPrice');
