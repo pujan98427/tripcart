@@ -242,7 +242,7 @@ if (!function_exists('agencyUsages')) {
             if ($current_subscription) {
                 return planUsagesMapper($current_subscription, $agencyID);
             }
-            return basicPlanUsages();
+            return basicPlanUsages($agencyID);
         } catch (\Exception $e) {
             return [
                 'status' => 'failed',
@@ -254,7 +254,7 @@ if (!function_exists('agencyUsages')) {
 
 
 if (!function_exists('basicPlanUsages')) {
-    function basicPlanUsages()
+    function basicPlanUsages($agencyID = null)
     {
         $plan = PaymentPlan::select('features')->first();
         $features = collect($plan->features)
@@ -264,17 +264,33 @@ if (!function_exists('basicPlanUsages')) {
                 return [$key => $feature['size']];
             })
             ->toArray();
-        return planUsagesMapper($features);
+        return planUsagesMapper($features, $agencyID, true);
     }
 }
 
 
 if (!function_exists('planUsagesMapper')) {
-    function planUsagesMapper($features, $agencyID = null)
+    function planUsagesMapper($features, $agencyID = null, $isBasicPlanUsages = false)
     {
-        $agency = userAgency() ?: agency();
+        $isBasicPlanToTrialAccess = config('travel-sass.allow_basic_plan_to_trial_access');
+        if($isBasicPlanUsages && !$isBasicPlanToTrialAccess){
+            $email_size = config('travel-sass.allowed_email_notifications_size_to_trial_access');
+            $team_size = config('travel-sass.allowed_team_members_size_to_trial_access');
+            $storage_space = config('travel-sass.allowed_files_storage_size_to_trial_access');
+            $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
+            $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
+        }else{
+            $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
+            $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
+            $storage_space = $features['files_storage_size'] ?? config('travel-sass.allowed_files_storage_size_to_trial_access');
+            $depositPayment = $features['deposit_payment_size'] ?? config('travel-sass.allowed_deposit_payment_size_to_trial_access');
+            $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
+        }
+        
         $space_usages = agencyStorageUsages($agencyID);
-        $email_size = $features['email_notifications_size'] ?? 1000;
+        
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
         } else {
@@ -285,7 +301,7 @@ if (!function_exists('planUsagesMapper')) {
             $email_used_percentage = round(($email_used / $email_size) * 100, 2);
         }
 
-        $team_size = $features['team_members_size'] ?? 1;
+        
         if ($agencyID) {
             $team_used = User::where('agency_id', $agencyID)->count();
         } else {
@@ -296,7 +312,7 @@ if (!function_exists('planUsagesMapper')) {
         if ($team_size > 0 && $team_used) {
             $team_used_percentage = round(($team_used / $team_size) * 100, 2);
         }
-        $storage_space = $features['files_storage_size'] ?? 1;
+        
         $storage_used = 0;
         $storage_used_percentage = 0;
         $storage_used_unit = '';
@@ -317,10 +333,6 @@ if (!function_exists('planUsagesMapper')) {
             $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
             $storage_used_unit = 'Bytes';
         }
-
-        $depositPayment = $features['deposit_payment_size'] ?? 0;
-        $accommodation = $features['accommodation_size'] ?? 0;
-        $bookingFee = $features['booking_fee_size'] ?? 0;
 
         return [
             'storage_space' => $storage_space,
