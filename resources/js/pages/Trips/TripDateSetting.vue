@@ -1688,6 +1688,7 @@ const dayNight = ref([
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
+           
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div class="max-w-[527px] flex gap-5">

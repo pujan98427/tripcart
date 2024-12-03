@@ -749,7 +749,7 @@ function errorMessage(
                 :padding="true"
                 :margin="'mt-[66px]'"
                 v-if="!useAuth.user.plansAndUsages.deposit_payment"
-                >Accommodation feature is not available in your current plan.
+                >Deposit Payment feature is not available in your current plan.
                 Upgrade your plan to use this feature.</PaymentUpgradeAlert
             >
             <div class="space-y-6 mt-6">

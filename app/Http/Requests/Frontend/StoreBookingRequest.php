@@ -2,12 +2,10 @@
 
 namespace App\Http\Requests\Frontend;
 
-use App\Models\GlobalRoomSetting;
-use App\Models\Trip;
 use App\Models\TripRoomSetting;
-use Illuminate\Foundation\Http\FormRequest;
-
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\MobileNumber;
 
 class StoreBookingRequest extends FormRequest
 {
@@ -39,14 +37,34 @@ class StoreBookingRequest extends FormRequest
             'extra.*.price'                     => ['required', 'numeric', 'min:0'],
             'extra.*.quantity'                  => ['required', 'integer', 'min:1'],
             'person'                            => ['required', 'array', 'min:1'],
-            'person.*.honorific'                => ['required'],
-            'person.*.firstName'                => ['required'],
-            'person.*.lastName'                 => ['required'],
-            'person.*.email'                    => ['nullable'],
-            'person.*.phone'                    => ['nullable'],
-            'person.*.dob_day'                  => ['required', 'date_format:d'],
-            'person.*.dob_month'                => ['required', 'date_format:m'],
-            'person.*.dob_year'                 => ['required', 'date_format:Y'],
+            'person.*.honorific'                => ['required', 'string', 'min:2'],
+            'person.*.firstName'                => ['required', 'string', 'min:2'],
+            'person.*.lastName'                 => ['required', 'string', 'min:2'],
+            'person.*.email'                    => ['nullable', 'email'],
+            'person.*.phone'                    => ['nullable',  new MobileNumber],
+            'person.*.dob_day'                  => ['required', 'integer', 'date_format:d'],
+            'person.*.dob_month'                => ['required', 'integer', 'date_format:m'],
+            'person.*.dob_year' => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $request = request();
+                    // Extract the current index
+                    $index = explode('.', $attribute)[1];
+
+                    // Get the day, month, and year for this index
+                    $day = $request->input("person.$index.dob_day");
+                    $month = $request->input("person.$index.dob_month");
+                    $year = $value;
+
+                    // Combine into a date
+                    $dob = sprintf('%04d-%02d-%02d', $year, $month, $day);
+
+                    // Validate the date
+                    if (!strtotime($dob) || now()->lt($dob)) {
+                        $fail("The person.$index.dob_date must be a valid date of birth.");
+                    }
+                }],
             'person.*.nationality'              => ['required'],
             'consent'                           => ['sometimes', 'required', function ($attribute, $value, $fail) {
                 if ($value != 1) {

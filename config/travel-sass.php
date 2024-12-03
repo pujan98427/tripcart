@@ -63,6 +63,16 @@ return [
     'notify_on_storage_usages_percentage' => env('NOTIFY_ON_STORAGE_USAGES_PERCENTAGE', 95),
     'notify_on_team_usages_percentage' => env('NOTIFY_ON_TEAM_USAGES_PERCENTAGE', 95),
     /**
+     * Tripcart access controlling
+     */
+    'allow_basic_plan_to_trial_access' => env('ALLOW_BASIC_PLAN_TO_TRIAL_ACCESS', false),
+    'allowed_email_notifications_size_to_trial_access' => env('ALLOWED_EMAIL_NOTIFICATIONS_SIZE_TO_TRIAL_ACCESS', 1000),
+    'allowed_team_members_size_to_trial_access' => env('ALLOWED_TEAM_MEMBERS_SIZE_TO_TRIAL_ACCESS', 3),
+    'allowed_files_storage_size_to_trial_access' => env('ALLOWED_FILES_STORAGE_SIZE_TO_TRIAL_ACCESS', 10),
+    'allowed_deposit_payment_size_to_trial_access' => env('ALLOWED_DEPOSIT_PAYMENT_SIZE_TO_TRIAL_ACCESS', 1),
+    'allowed_accommodation_size_to_trial_access' => env('ALLOWED_ACCOMMODATION_SIZE_TO_TRIAL_ACCESS', 1),
+    'allowed_booking_fee_size_to_trial_access' => env('ALLOWED_BOOKING_FEE_SIZE_TO_TRIAL_ACCESS', 1),
+    /**
      * Tripcart user expired days
      */
     'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),

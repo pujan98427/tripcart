@@ -34,110 +34,116 @@ class DateController extends Controller
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
+        try{
+            DB::beginTransaction();
+            $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
-        if (!$trip) {
-            return ApiResponse::error([], 'Trip not found');
-        }
-
-        // Update trip publication status and buffer time
-        $trip->fill(['is_published' => booleanValToNum($request->is_published)]);
-        $trip->buffer_time = json_encode([
-            'time' => $request->bufferTime,
-            'duration' => $request->bufferDuration
-        ]);
-        $trip->save();
-
-        // Get price categories for quick access
-        $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))
-            ->get(['id', 'slug'])
-            ->mapWithKeys(function ($category) {
-                return [$category->slug => $category->id];
-            })
-            ->all();
-
-        // Process each date in the request
-        foreach ($request->dates as $keyDate => $date) {
-            $tripDate = TripDate::updateOrCreate(
-                [
-                    'trip_id' => $trip->id,
-                    'slug' =>  array_key_exists('slug', $date) ? $date['slug'] : Str::random(),
-                ],
-                [
-                    'starting_at' => $date['startingDate'],
-                    'total_pax' => $date['totalPax'],
-                    'cutoff_time' => $request->bufferTime,
-                    'cutoff_type' => $request->bufferDuration,
-                    'repeat_enabled' => $date['enableRepeat'],
-                    'repeats' => json_encode([
-                        'in' => $date['repeatIn'],
-                        'when' => $date['repeatSpecific']
-                    ]),
-                    'repeat_ends_at' => $date['repeatUntil'],
-                ]
-            );
-
-            // Process each pricing entry
-            foreach ($date['pricing'] as $keyPrice => $price) {
-                if (!array_key_exists($price['for'], $categoryArray)) {
-                    continue;
-                }
-
-                if ($price['crossedPrice'] <= $price['sellingPrice']) {
-                    return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price"]]], 422);
-                }
-
-                $tripDatePrice = TripDatePrice::updateOrCreate(
+            if (!$trip) {
+                return ApiResponse::error([], 'Trip not found');
+            }
+    
+            // Update trip publication status and buffer time
+            $trip->fill(['is_published' => booleanValToNum($request->is_published)]);
+            $trip->buffer_time = json_encode([
+                'time' => $request->bufferTime,
+                'duration' => $request->bufferDuration
+            ]);
+            $trip->save();
+    
+            // Get price categories for quick access
+            $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))
+                ->get(['id', 'slug'])
+                ->mapWithKeys(function ($category) {
+                    return [$category->slug => $category->id];
+                })
+                ->all();
+    
+            // Process each date in the request
+            foreach ($request->dates as $keyDate => $date) {
+                $tripDate = TripDate::updateOrCreate(
                     [
-                        'trip_date_id' => $tripDate->id,
-                        'trip_price_category_id' => $categoryArray[$price['for']],
+                        'trip_id' => $trip->id,
+                        'slug' =>  array_key_exists('slug', $date) ? $date['slug'] : Str::random(),
                     ],
                     [
-                        'selling_price' => $price['sellingPrice'],
-                        'selling_type' => $price['sellingType'],
-                        'crossed_price' => $price['crossedPrice'],
-                        'has_group_discount' => $price['isSellingPriceChanged'],
+                        'starting_at' => $date['startingDate'],
+                        'total_pax' => $date['totalPax'],
+                        'cutoff_time' => $request->bufferTime,
+                        'cutoff_type' => $request->bufferDuration,
+                        'repeat_enabled' => $date['enableRepeat'],
+                        'repeats' => json_encode([
+                            'in' => $date['repeatIn'],
+                            'when' => $date['repeatSpecific']
+                        ]),
+                        'repeat_ends_at' => $date['repeatUntil'],
                     ]
                 );
-
-                if ($price['isSellingPriceChanged']) {
-                    // remove the existing group discounts and add new ones
-                    TripGroupDiscount::where('discountable_type', TripDatePrice::class)
-                        ->where('discountable_id', $tripDatePrice->id)
-                        ->delete();
-                    foreach ($price['discounts'] as $discount) {
-                        TripGroupDiscount::create(
-                            [
-                                'discountable_type' => TripDatePrice::class,
-                                'discountable_id' => $tripDatePrice->id,
-                                'min_person' => $discount['min'],
-                                'max_person' => $discount['max'],
-                                'price' => $discount['amount'],
-                            ]
-                        );
+    
+                // Process each pricing entry
+                foreach ($date['pricing'] as $keyPrice => $price) {
+                    if (!array_key_exists($price['for'], $categoryArray)) {
+                        continue;
+                    }
+    
+                    if ($price['crossedPrice'] <= $price['sellingPrice']) {
+                        return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price"]]], 422);
+                    }
+    
+                    $tripDatePrice = TripDatePrice::updateOrCreate(
+                        [
+                            'trip_date_id' => $tripDate->id,
+                            'trip_price_category_id' => $categoryArray[$price['for']],
+                        ],
+                        [
+                            'selling_price' => $price['sellingPrice'],
+                            'selling_type' => $price['sellingType'],
+                            'crossed_price' => $price['crossedPrice'],
+                            'has_group_discount' => $price['isSellingPriceChanged'],
+                        ]
+                    );
+    
+                    if ($price['isSellingPriceChanged']) {
+                        // remove the existing group discounts and add new ones
+                        TripGroupDiscount::where('discountable_type', TripDatePrice::class)
+                            ->where('discountable_id', $tripDatePrice->id)
+                            ->delete();
+                        foreach ($price['discounts'] as $discount) {
+                            TripGroupDiscount::create(
+                                [
+                                    'discountable_type' => TripDatePrice::class,
+                                    'discountable_id' => $tripDatePrice->id,
+                                    'min_person' => $discount['min'],
+                                    'max_person' => $discount['max'],
+                                    'price' => $discount['amount'],
+                                ]
+                            );
+                        }
                     }
                 }
+    
+                // Update or create time slots
+                TripTimeSlot::updateOrCreate(
+                    [
+                        'trip_id' => $trip->id,
+                        'trip_date_id' => $tripDate->id,
+                    ],
+                    [
+                        'time_slots' => $date['timeSlots'],
+                        'is_hours_enabled' => $date['is_hours_enabled'],
+                    ]
+                );
             }
-
-            // Update or create time slots
-            TripTimeSlot::updateOrCreate(
-                [
-                    'trip_id' => $trip->id,
-                    'trip_date_id' => $tripDate->id,
-                ],
-                [
-                    'time_slots' => $date['timeSlots'],
-                    'is_hours_enabled' => $date['is_hours_enabled'],
-                ]
-            );
+    
+            // Removed the cache of trip dates and next departure
+            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
+            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
+            Cache::forget($trip_date_service_cache_name);
+            Cache::forget($trip_next_departure_service_cache_name);
+            DB::commit();
+            return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
+        }catch(\Exception $e){
+            DB::rollBack();
         }
-
-        // Removed the cache of trip dates and next departure
-        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        Cache::forget($trip_date_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
-        return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
     }
 
     /**

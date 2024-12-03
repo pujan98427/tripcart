@@ -30,6 +30,7 @@ function emitCloseModel(): void {
                             leave-to-class="transform opacity-0 scale-95">
     <modal
         v-if="props.toggle"
+         :maxHeight="'h-auto'"
         :title="`${props.priceCategoryTitle} - Group Discount`"
         @close-modal="emitCloseModel"
     >

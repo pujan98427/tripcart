@@ -136,7 +136,7 @@ async function handleDateFilter(date, type) {
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-xl mb-6"
                         v-if="authStore.user?.is_subscribed === false"
                     >
                         <div class="space-y-1">

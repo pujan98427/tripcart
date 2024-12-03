@@ -13,7 +13,7 @@
         @if($errors)
             @foreach($errors as $error)
                 @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'accommodation') && ! str_contains($error, 'terms'))
-                    <span class="text-red-500">{{ $error }}</span>
+                    <span class="text-red-500 block">{{ $error }}</span>
                 @endif
             @endforeach
         @endif
@@ -106,7 +106,7 @@
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.phone"))
-                                        <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</p>
+                                        <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</p>
                                     @endif
                                 @endforeach
                             @endif
@@ -151,6 +151,8 @@
                                     <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</p>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_year"))
                                     <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</p>
+                                @elseif (str_contains($error, "person.$traveller_index.dob_date"))
+                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</p>
                                 @endif
                             @endforeach
                         @endif
