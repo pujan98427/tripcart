@@ -8,7 +8,6 @@ use App\Models\GatewayMethod;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\User;
-use App\Models\UserPageBlock;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -273,14 +272,14 @@ if (!function_exists('planUsagesMapper')) {
     function planUsagesMapper($features, $agencyID = null, $isBasicPlanUsages = false)
     {
         $isBasicPlanToTrialAccess = config('travel-sass.allow_basic_plan_to_trial_access');
-        if($isBasicPlanUsages && !$isBasicPlanToTrialAccess){
+        if ($isBasicPlanUsages && !$isBasicPlanToTrialAccess) {
             $email_size = config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = config('travel-sass.allowed_team_members_size_to_trial_access');
             $storage_space = config('travel-sass.allowed_files_storage_size_to_trial_access');
             $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
-        }else{
+        } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
             $storage_space = $features['files_storage_size'] ?? config('travel-sass.allowed_files_storage_size_to_trial_access');
@@ -288,9 +287,9 @@ if (!function_exists('planUsagesMapper')) {
             $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
         }
-        
+
         $space_usages = agencyStorageUsages($agencyID);
-        
+
         if ($agencyID) {
             $email_used = SequenceEntry::where('agency_id', $agencyID)->count();
         } else {
@@ -301,7 +300,7 @@ if (!function_exists('planUsagesMapper')) {
             $email_used_percentage = round(($email_used / $email_size) * 100, 2);
         }
 
-        
+
         if ($agencyID) {
             $team_used = User::where('agency_id', $agencyID)->count();
         } else {
@@ -312,7 +311,7 @@ if (!function_exists('planUsagesMapper')) {
         if ($team_size > 0 && $team_used) {
             $team_used_percentage = round(($team_used / $team_size) * 100, 2);
         }
-        
+
         $storage_used = 0;
         $storage_used_percentage = 0;
         $storage_used_unit = '';
@@ -705,15 +704,5 @@ if (!function_exists('agencySubscriptionTime')) {
         $currentDate = Carbon::now();
         $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
         return $subscriptionDurationInMonths;
-    }
-}
-
-if (!function_exists('isFirstSubscription')) {
-    function isFirstSubscription()
-    {
-        $agency = userAgency() ?: agency();
-
-        $isFirstSubs = AgencySubscription::where('agency_id', $agency->id)->count();
-        return $isFirstSubs > 0 ? false : true;
     }
 }

@@ -97,8 +97,8 @@ class BookingService extends SetterService
 
         if (!empty($bookingDate->time)) {
             // Ensure the time includes seconds by appending ":00" if necessary
-            $timeWithSeconds = preg_match('/^\d{2}:\d{2}$/', $bookingDate->time) 
-                ? "{$bookingDate->time}:00" 
+            $timeWithSeconds = preg_match('/^\d{2}:\d{2}$/', $bookingDate->time)
+                ? "{$bookingDate->time}:00"
                 : $bookingDate->time;
             $startsAt = Carbon::createFromFormat('Y-m-d H:i:s', "{$bookingDate->date} {$timeWithSeconds}")
                 ->format('Y-m-d H:i:s');

@@ -43,7 +43,7 @@
                 class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
             >
                 <figure
-                    class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px] thumbnail"
+                    class="md:group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px] thumbnail"
                 >
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">
@@ -92,7 +92,7 @@
                             </p>
                         </div>
                         <div
-                            class="absolute group:relative mt-4 w-full md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                            class="md:absolute group:relative mt-4 w-full md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                                 <x-button
@@ -110,8 +110,8 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
                 href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
@@ -120,6 +120,6 @@
             >
                 {{ $layout_settings[5]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>
