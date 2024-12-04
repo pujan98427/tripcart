@@ -36,7 +36,8 @@ trait CheckoutTraits
     /**
      * Apply group discount based on different conditions
      *
-     * @param int $categoryId
+     * @param  int  $categoryId
+     * @param $discountSources
      */
     private function applyGroupDiscount(int $categoryId, $discountSources): void
     {
@@ -118,18 +119,6 @@ trait CheckoutTraits
                 $this->trip->prices->where('trip_price_category_id', $id)
             );
         }
-    }
-
-    /**
-     * Calculate decreasing group discount for a specific category
-     *
-     * @param int $id
-     */
-    public function calculateDecreasingGroupDiscount(int $id): void
-    {
-        // Logic similar to calculateGroupDiscount,
-        // but can be specialized if needed
-        $this->calculateGroupDiscount($id);
     }
 
     public function isTripPriceGroupDiscountApplicable($datePrice, $tripPrice): bool
