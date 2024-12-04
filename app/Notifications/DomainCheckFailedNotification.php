@@ -48,6 +48,7 @@ class DomainCheckFailedNotification extends Notification
                     <li><b>Domain Verification</b>: Confirm that your domain is verified and active.</li>
                     </ul>'))
                     ->line('If you’re unsure or are still having issues, our support team is here to help at support@tripcart.com.')
-                    ->salutation(new HtmlString('We’re here to help make sure your website goes live smoothly!<br>-Tripcart Team'));
+                    ->line('We’re here to help make sure your website goes live smoothly!')
+                    ->salutation('-Tripcart Team');
     }
 }
