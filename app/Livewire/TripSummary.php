@@ -122,7 +122,7 @@ class TripSummary extends Component
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            $this->calculateDecreasingGroupDiscount($id);
+            $this->calculateGroupDiscount($id);
             $this->generateSubtotalAndDiscount();
         }
     }
@@ -346,4 +346,6 @@ class TripSummary extends Component
             $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
     }
+
+
 }
