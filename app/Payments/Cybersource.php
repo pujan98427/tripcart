@@ -4,14 +4,10 @@ declare(strict_types=1);
 
 namespace App\Payments;
 
-use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 class CyberSource extends Payment
@@ -105,7 +101,6 @@ class CyberSource extends Payment
         $params['card_expiry_date'] = $card_expiry_date;
 
         Session::put($payment->session_id, $params);
-        Log::info('CyberSource Payment Params: ', $params);
         return route('cybersource-pay', $payment->session_id);
     }
 
