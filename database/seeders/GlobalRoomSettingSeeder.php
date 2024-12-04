@@ -45,7 +45,7 @@ class GlobalRoomSettingSeeder extends Seeder
         ];
 
         foreach (Agency::query()->get() as $agency) {
-            if (GlobalRoomSetting::count() === 0) {
+            if (GlobalRoomSetting::query()->where("agency_id", $agency->id)->count() === 0) {
                 array_walk($settings, function ($setting) use ($agency) {
                     $setting['agency_id'] = $agency->id;
                     GlobalRoomSetting::create($setting);
