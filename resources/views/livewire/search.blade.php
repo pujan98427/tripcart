@@ -443,7 +443,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full mb-8 md:mb-12 overflow-x-hidden">
+                <div class="w-full mb-8 md:mb-12 ">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h2 class="text-tc_4xl page-title">
@@ -992,9 +992,9 @@
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                                                             <x-svgs.TooltipSvg />
                                                                             <span
-                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] max-md:right-[-20px] md:left-1/2 md:-translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                                                 <span
-                                                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                                                    class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute max-md:right-[8%] md:left-1/2 md:-translate-x-1/2 border-transparent border-t-base-90"></span>
                                                                                 <span>
                                                                                     {{ $trip->difficultyLevel->description }}
                                                                                 </span>
