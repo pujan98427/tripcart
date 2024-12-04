@@ -79,7 +79,7 @@ class NextDepartureRepeatDateService
      * @param TripDate $date
      * @return array
      */
-    public static function repeatedDate(TripDate $date): array
+    public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
@@ -112,16 +112,13 @@ class NextDepartureRepeatDateService
         }
 
         $repeatingDates = $recurrence->getOccurrences();
+
         $producedDates = [];
+
         foreach ($repeatingDates as $da) {
-            if ($da >= now()) {
-                $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax);
-            }
+            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax, $hasGroupDiscount);
         }
-        // Filter the dates that are not available
-        $producedDates = array_filter($producedDates, function ($date) {
-            return $date['available'] !== 0;
-        });
+
         return $producedDates;
     }
 
