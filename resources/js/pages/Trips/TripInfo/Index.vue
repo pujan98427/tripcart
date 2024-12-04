@@ -129,7 +129,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <transition name="slide-up" appear>
                     <div class="mt-8" v-if="tripinfos.length > 0 && !loading">
                         <div
-                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-md:overflow-x-auto max-md:overflow-y-hidden"
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full rounded-lg">
