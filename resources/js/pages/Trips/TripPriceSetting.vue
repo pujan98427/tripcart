@@ -248,7 +248,10 @@ const emits = defineEmits<{
 }>();
 
 function savePricing(payload: any): void {
-    if (apiResource.hitStatus("tour-price-update")) {
+    if (
+        apiResource.hitStatus("tour-price-update") ||
+        location.name === "plans"
+    ) {
         return;
     }
     apiResource.keepHit("tour-price-update", { timeout: 0, state: true });
