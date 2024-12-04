@@ -13,6 +13,7 @@ class TripCacheService
         $user_trip_info_cache_name           = "user_trip_info_{$trip->id}";
         $agency_trip_durations_cache_name    = "agency_trip_durations_".userAgency('id');
         $trip_date_service_cache_name        = "trip_date_service_{$trip->id}";
+        $trip_next_departure_service_cache_name        = "trip_next_departure_service_{$trip->id}";
         $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$trip->agency_id}";
         $agency_trip_activities_cache_name   = "agency_trip_activities_{$trip->agency_id}";
         $agency_trip_destinations_cache_name = "agency_trip_destinations_{$trip->agency_id}";
@@ -23,6 +24,7 @@ class TripCacheService
         self::clearCacheByKey($user_trip_info_cache_name);
         self::clearCacheByKey($agency_trip_durations_cache_name);
         self::clearCacheByKey($trip_date_service_cache_name);
+        self::clearCacheByKey($trip_next_departure_service_cache_name);
         self::clearCacheByKey($agency_difficulty_levels_cache_name);
         self::clearCacheByKey($agency_trip_activities_cache_name);
         self::clearCacheByKey($agency_trip_destinations_cache_name);

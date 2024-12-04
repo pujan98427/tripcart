@@ -47,12 +47,17 @@ class Accommodation extends Component
 
         if (count($oldData)) {
             $this->travellerCount = count($oldData['person']) ?? 1;
+            $this->nomadTraveller = 0;
         }
 
         $this->travellers = [
             0 => '0 Traveller',
             1 => '1 Traveller',
         ];
+
+        for ($i = 2; $i <= $this->travellerCount; $i++) {
+            $this->travellers[$i] = $i . ' Travellers';
+        }
 
         $this->currency = $currency;
         $this->oldData  = $oldData;
@@ -94,6 +99,7 @@ class Accommodation extends Component
         } else {
             $this->travellerCount--;
         }
+
         for ($i = 2; $i <= $this->travellerCount; $i++) {
             $this->travellers[$i] = $i . ' Travellers';
         }
