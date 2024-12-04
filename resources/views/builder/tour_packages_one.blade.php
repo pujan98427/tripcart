@@ -16,14 +16,14 @@
     class="m-[var(--section-spacing)] relative tour-package-section"
 >
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
+        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto px-4">
             {{ $layout_settings[0]->value }}
         </h2>
     @endif
 
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
         <p
-            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto px-4"
         >
             {{ $layout_settings[1]->value }}
         </p>
@@ -251,8 +251,8 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
                 href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
@@ -261,6 +261,6 @@
             >
                 {{ $layout_settings[4]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>

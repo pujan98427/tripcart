@@ -21,7 +21,7 @@
         <div class=" ">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
                 <h2
-                    class="text-center section-title text-tc_5xl max-w-[870px] mx-auto"
+                    class="text-center section-title text-tc_5xl max-w-[870px] mx-auto px-4"
                 >
                     {{ $layout_settings[0]->value }}
                 </h2>
@@ -29,7 +29,7 @@
 
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <p
-                    class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center font-medium max-w-[870px] mx-auto"
+                    class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center font-medium max-w-[870px] mx-auto px-4"
                 >
                     {{ $layout_settings[1]->value }}
                 </p>

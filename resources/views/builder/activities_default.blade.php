@@ -70,12 +70,12 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
                 {{ $layout_settings[4]->value }}
             </x-button>
+            
+        </div>
         @endif
-
-    </div>
 </div>

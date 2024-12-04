@@ -275,7 +275,7 @@ const getDestinationsData = async () => {
                                 </p>
                             </div>
                             <div
-                                class="absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                                class="md:absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
                                     v-if="
