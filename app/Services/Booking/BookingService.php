@@ -213,8 +213,7 @@ class BookingService extends SetterService
 
     public static function getAvailableBookingCount($tripId, $tripDateId, $startAt): int
     {
-
-
+        $startAt = count(explode(" ",$startAt))==2?$startAt:"$startAt 00:00:00";
         return DB::table('trip_booking_status')
             ->where([
                 'trip_id' => $tripId,
