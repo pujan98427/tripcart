@@ -258,7 +258,11 @@
                                 @if ($post->featured_image)
                                     <img
                                         loading="lazy"
-                                        src="{{ $post->featured_image }}"
+                                        @if(count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail)
+                                            src="{{ $post->galleries->first()->mobile_thumbnail }}"
+                                        @else
+                                            src="{{ $post->featured_image }}"
+                                        @endif
                                         width="100%"
                                         class="rounded-t-2xl w-full h-full object-cover"
                                         alt="{{count($post->galleries) > 0 && $post->galleries[0] && $post->galleries[0]->alt_text ? $post->galleries[0]->alt_text : 'Related Posts Image'}}"

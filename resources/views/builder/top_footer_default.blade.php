@@ -12,7 +12,7 @@
         @if ($footerImage)
             <img
                 loading="lazy"
-                src="{{ $footerImage->path }}"
+                src="{{ \Agent::isMobile() && $footerImage->mobile_thumbnail ? $footerImage->mobile_thumbnail : $footerImage->path }}"
                 class="w-full object-cover"
                 alt="{{ $footerImage->alt_text }}"
                 width="{{ $footerImage->width }}"
@@ -21,7 +21,7 @@
         @else
             <img
                 loading="lazy"
-                src="{{ asset("images/footer/TopFooterDefault.png") }}"
+                src="{{ \Agent::isMobile() ? asset("images/footer/TopFooterDefaultMobile.png") : asset("images/footer/TopFooterDefault.png") }}"
                 class="w-full object-cover"
                 alt="Travel Image"
                 width="1920"
