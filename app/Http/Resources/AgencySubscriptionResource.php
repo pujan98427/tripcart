@@ -17,8 +17,6 @@ class AgencySubscriptionResource extends JsonResource
     {
         $expirationDate = $this->getExpirationDate();
 
-        $currentDate = $this->getCurrentDate($expirationDate);
-
         $daysRemaining = $this->getDaysRemaining($expirationDate);
 
         $priceKey = $this->determinePriceKey();
@@ -89,19 +87,6 @@ class AgencySubscriptionResource extends JsonResource
     }
 
     /**
-     * Calculate the next billing details.
-     *
-     * @param Carbon $currentDate
-     * @param string $priceKey
-     * @param bool $isRetry
-     * @return array
-     */
-    // private function calculateNextBill(Carbon $currentDate, string $priceKey, bool $isRetry = false): array
-    // {
-    //     return nextBill($currentDate, $this->stripe_string, $priceKey, $isRetry);
-    // }
-
-    /**
      * Extract relevant features from the plan.
      *
      * @return array<string, int>
@@ -114,9 +99,9 @@ class AgencySubscriptionResource extends JsonResource
         return collect($this->plan->features)
             ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
             ->mapWithKeys(function ($feature) {
-                $key = str_replace('-', '_', $feature['slug']) . "_size";
+                $key = str_replace('-', '_', data_get($feature, 'slug')) . "_size";
                 return [
-                    $key => $feature['size']
+                    $key => data_get($feature, 'size')
                 ];
             })
             ->toArray();

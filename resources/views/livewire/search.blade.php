@@ -746,13 +746,13 @@
                                                     <ul class="mt-4 space-y-6">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
-                                                                <input type="radio" name="payment_type"
-                                                                    id="{{ $month['date'] }}"
+                                                                <input type="radio" wire:model.live="filterDates" name="payment_type"
+                                                                    id="{{ $month['date'] }}-mobile"
                                                                     value="{{ $month['date'] }}"
                                                                     class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
 
                                                                 <label class="cursor-pointer"
-                                                                    for="{{ $month['date'] }}">
+                                                                    for="{{ $month['date'] }}-mobile">
                                                                     {{ $key }}
                                                                 </label>
                                                             </li>
