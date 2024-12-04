@@ -7,6 +7,7 @@ use Livewire\Component;
 class DepartureAvailability extends Component
 {
     public $dates = [];
+    public $pricing = [];
     public $groupDiscounts = [];
     public $cutOfTime = 0;
     public $cutOfUnit = 'day';
@@ -20,8 +21,9 @@ class DepartureAvailability extends Component
     public $inquiryFormInfo = [];
     public $soldOutFormInfo = [];
 
-    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo)
+    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo)
     {
+        $this->pricing = $pricing;
         $this->dates = $dates;
         $this->currency = $currency;
         $this->groupDiscounts = $groupDiscounts;
