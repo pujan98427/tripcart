@@ -145,7 +145,7 @@ class AuthController extends Controller
             $authUser = auth()->user();
             // Handle change in email address
             $isEmailChanged = false;
-            if ($authUser->email != $request->email) {
+            if ($authUser->email != $request->email && $request->email != $authUser->new_user_email) {
                 $authUser->new_user_email = $request->email;
                 $authUser->new_user_email_verified_at = null;
                 $isEmailChanged = true;
