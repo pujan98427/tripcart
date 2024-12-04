@@ -7,6 +7,8 @@ export type Profile = {
     last_name: string | null;
     email: string | null;
     email_verified: boolean | null;
+    new_user_email: string | null;
+    new_user_email_verified: boolean | null;
     avatar: string | null;
     agency_configured: boolean | null;
     signature: string | null;

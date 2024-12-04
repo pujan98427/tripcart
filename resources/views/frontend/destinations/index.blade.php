@@ -121,7 +121,7 @@
                 <div
                     class="relative aspect-[5/6] rounded-lg group overflow-hidden"
                 >
-                    <figure class="rounded-lg dest-thumbnail">
+                    <figure class="rounded-lg dest-thumbnail h-full">
                         @if ($destination["image"])
                             @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
                                 <img
