@@ -81,7 +81,8 @@ Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']); //tested
 Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback'); //tested
-
+Route::get('/verify-new-email/{id}', [AuthController::class, 'verifyNewEmail'])
+    ->name('verify.new.email');
 
 /*
 |--------------------------------------------------------------------------
