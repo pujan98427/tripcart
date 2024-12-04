@@ -99,7 +99,7 @@ const CheckoutTo = (url) => {
                                     : 'free trial'
                             "
                         ></span>
-                        has expired</span
+                        has been expired.</span
                     >
                     To continue using Tripcart, please
                     <router-link
@@ -107,8 +107,7 @@ const CheckoutTo = (url) => {
                         class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                     >
                         subscribe to a plan
-                    </router-link>
-                    before the trial ends.
+                    </router-link>.
                 </p>
             </div>
         </div>
