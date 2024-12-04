@@ -321,7 +321,16 @@ class CheckoutController extends Controller
                 'usd'
             ];
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
-        } else {
+        } else if($paymentType === 'cybersource') {
+            $cyberSourceAcceptingPaymentCodes = [
+                "ars", "aud", "cad", "clp", "cny", "cop", "eur", 
+                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd", 
+                "pen", "eur", "qar", "sar", "sgd", "zar", "eur", 
+                "uah", "aed", "gbp", "usd"
+            ];
+            
+            return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        }else {
             return true;
         }
     }
