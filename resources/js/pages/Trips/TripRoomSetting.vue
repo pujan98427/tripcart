@@ -31,6 +31,8 @@ const emits = defineEmits<{
 const globalRoomSettings = ref([]);
 const currency = ref("");
 const loading = ref(true);
+const tripSlug = tripStore.getOldSlug;
+
 const tripRooms = ref([
     {
         global_room_setting_id: 0,
@@ -47,7 +49,7 @@ onMounted(async () => {
     await fetchGlobalRoomSettings();
     await getCurrencies();
     if (tripCheckerStack.value.slug) {
-        await fetchTripRooms(tripCheckerStack.value.slug);
+        await fetchTripRooms(tripSlug);
     }
 
     onEvent("tripChangeEventHandler", (data) => {
@@ -128,7 +130,7 @@ async function update(is_toaster = true) {
     if (loading.value) return;
     try {
         const response = await updateTripRoomSetting(
-            tripCheckerStack.value.slug,
+            tripSlug,
             tripRooms.value,
         );
         if (is_toaster) {
