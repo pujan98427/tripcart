@@ -16,6 +16,7 @@ class GlobalRoomSettingController extends Controller
     {
         return GlobalRoomSettingResource::collection(
             GlobalRoomSetting::query()
+                ->where('agency_id', userAgency()->id)
                 ->get()
         );
     }
@@ -57,6 +58,7 @@ class GlobalRoomSettingController extends Controller
     {
         return GlobalRoomSettingResource::collection(
             GlobalRoomSetting::query()
+                ->where('agency_id', userAgency()->id)
                 ->where("status", true)
                 ->get()
         );

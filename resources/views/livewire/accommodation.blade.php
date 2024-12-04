@@ -22,7 +22,9 @@
                     class="relative sm:max-w-[300px] lg:max-w-[200px] xl:max-w-[300px] w-full"
                 >
                     <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
-                        <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
+                        @if(!empty($tripRoom["global_room_setting"]["long_description"]))
+                            <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
+                        @endif
                     </h3>
                     <p class="mt-2 text-tc_xs addon-description leading-[1.73]">
                         {{ $tripRoom["global_room_setting"]["description"] }}
