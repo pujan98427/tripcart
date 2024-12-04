@@ -7,6 +7,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Models\User;
+use Illuminate\Mail\Mailables\Content;
 use Illuminate\Support\Facades\URL;
 
 class NewUserEmailVerification extends Mailable
@@ -20,19 +21,21 @@ class NewUserEmailVerification extends Mailable
         $this->user = $user;
     }
 
-    public function build()
+    public function content()
     {
         $url = URL::temporarySignedRoute(
             'verify.new.email',
             now()->addMinutes(60),
             ['id' => $this->user->id]
         );
-
-        return $this->view('mail.new_user_email_verification')
-                    ->with([
-                        'name' => $this->user->first_name,
-                        'verificationUrl' => $url,
-                    ]);
+        $this->subject('Action Required: Please verify your new email');
+        return new Content(
+            markdown: 'mail.new_user_email_verification',
+            with: [
+                'name' => $this->user->first_name,
+                'verificationUrl' => $url,
+            ],
+        );
     }
 }
 
