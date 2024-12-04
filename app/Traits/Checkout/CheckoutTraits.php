@@ -75,7 +75,6 @@ trait CheckoutTraits
                 break;
             }
         }
-
         return $applicableDiscount;
     }
 
@@ -110,9 +109,10 @@ trait CheckoutTraits
             $id,
             $this->dateWithPrice->prices->where('trip_price_category_id', $id)
         );
-
         // Fallback to trip-level discounts if no date-specific discounts
-        if ($this->dateWithPrice->prices->where('trip_price_category_id', $id)->isEmpty()) {
+        if ($this->isTripPriceGroupDiscountApplicable(
+            $this->dateWithPrice->prices->where('trip_price_category_id', $id)->first(),
+            $this->trip->prices->where('trip_price_category_id', $id)->first())) {
             $this->applyGroupDiscount(
                 $id,
                 $this->trip->prices->where('trip_price_category_id', $id)
@@ -130,5 +130,13 @@ trait CheckoutTraits
         // Logic similar to calculateGroupDiscount,
         // but can be specialized if needed
         $this->calculateGroupDiscount($id);
+    }
+
+    public function isTripPriceGroupDiscountApplicable($datePrice, $tripPrice): bool
+    {
+        if (($datePrice->groupDiscounts->count() == 0) && ($datePrice->selling_price == $tripPrice->selling_price)) {
+            return true;
+        }
+        return false;
     }
 }
