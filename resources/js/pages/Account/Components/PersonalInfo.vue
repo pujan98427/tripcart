@@ -83,10 +83,11 @@ async function updateProfile() {
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
         await authStore.fetchUser();
-        if(response.data.data.isEmailChanged){
-            toast.success(response.data.message);
-            router.push({ name: 'verify-email' });
-        }
+        console.log(authStore.user);
+        profile.value.email = authStore.user.email;
+        profile.value.new_user_email = authStore.user.new_user_email;
+        profile.value.new_user_email_verified = authStore.user.new_user_email_verified;
+        toast.success(response.data.message);
     } catch (error) {
         validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
@@ -370,6 +371,8 @@ watch(
                         type="email"
                         placeholder="Enter email address"
                     />
+                    <!-- Add alert box as in dashboard -->
+                    <p class="text-xs text-base-70 mt-1" v-if="profile.new_user_email && !profile.new_user_email_verified">A verification email has been sent to <span  class="text-primary-100">{{ profile.new_user_email }}</span>. Please check your inbox and click the verification link to verify your new email address.</p>
                     <ValidationError
                         v-if="validationErrors.email"
                         :errors="validationErrors.email"

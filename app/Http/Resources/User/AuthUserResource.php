@@ -61,6 +61,8 @@ class AuthUserResource extends JsonResource
             'last_name' => $this->last_name,
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
+            'new_user_email' => $this->new_user_email,
+            'new_user_email_verified' => (bool) $this->new_user_email_verified_at,
             'avatar' => $this->avatarable($this->avatar),
             'agency_configured' => ($agency) ? $agency->is_configured : false,
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),

@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
 use App\Models\GatewayMethodConset;
@@ -41,7 +42,9 @@ use App\Models\Post;
 use App\Models\SequenceEntry;
 use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -143,8 +146,8 @@ class AuthController extends Controller
             // Handle change in email address
             $isEmailChanged = false;
             if ($authUser->email != $request->email) {
-                $authUser->email = $request->email;
-                $authUser->email_verified_at = null;
+                $authUser->new_user_email = $request->email;
+                $authUser->new_user_email_verified_at = null;
                 $isEmailChanged = true;
             }
             $authUser->slug = $request->username;
@@ -160,12 +163,11 @@ class AuthController extends Controller
             $authUser->avatar = $request->avatar;
             $authUser->save();
 
-            // Send the verification email if email is changed
+            // Send the verification email if email address is changed
             if ($isEmailChanged) {
-                $authUser->sendEmailVerificationNotification();
+                Mail::to($authUser->new_user_email)->send(new NewUserEmailVerification($authUser));
             }
-
-            return ApiResponse::success(['isEmailChanged' => $isEmailChanged], 'Profile uploaded successfully.', 200);
+            return ApiResponse::success([], 'Profile uploaded successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
@@ -672,5 +674,22 @@ class AuthController extends Controller
         }
 
         return response()->json([], 204);
+    }
+
+    public function verifyNewEmail(Request $request, $id)
+    {
+        if (! $request->hasValidSignature()) {
+            abort(403, 'Invalid or expired link.');
+        }
+
+        $user = User::findOrFail($id);
+
+        // Update the verification timestamp
+        $user->email = $user->new_user_email;
+        $user->new_user_email = null;
+        $user->new_user_email_verified_at = Carbon::now();
+        $user->save();
+
+        return redirect('/')->with('success', 'New email address verified successfully!');
     }
 }
