@@ -178,6 +178,7 @@
                             class="lg:mb-16 mb-8 scroll-mt-16 trip-availability"
                         >
                             <livewire:departure-availability
+                                :pricing="$pricing"
                                 :dates="$dates"
                                 :currency="$currency"
                                 :groupDiscounts="$groupDiscounts"

@@ -58,7 +58,7 @@
                                     class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
                                 >
                                     <template
-                                        x-if="(date.datePriceDiscount.length > 0 || groupDiscounts.length > 0) && date.available != 0"
+                                        x-if="(date.datePriceDiscount.length > 0 || (groupDiscounts.length > 0 && (pricing.discount_price == date.price.selling))) && date.available != 0"
                                     >
                                         <div
                                             class="absolute inline-block -top-2 z-50 group-discount"
@@ -260,7 +260,7 @@
                                                     class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                     aria-label="link"
                                                     >
-                                                    
+
                                                         Book Now
                                                     </a>
                                                 @else
@@ -288,6 +288,7 @@
 <script>
     function bookingComponent() {
         return {
+            pricing: @json($pricing),
             dates: @json($dates),
             groupDiscounts: @json($groupDiscounts),
             currency: @json($currency),
