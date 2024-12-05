@@ -7,6 +7,8 @@ export type Profile = {
     last_name: string | null;
     email: string | null;
     email_verified: boolean | null;
+    new_user_email: string | null;
+    new_user_email_verified: boolean | null;
     avatar: string | null;
     agency_configured: boolean | null;
     signature: string | null;
@@ -15,6 +17,7 @@ export type Profile = {
     custom_domain: string | null;
     currency: string | null;
     agency_domain: string | null;
+    subdomain_url: string | null;
     bio: string | null;
     facebook_link: string | null;
     instagram_link: string | null;
@@ -27,12 +30,30 @@ export type Profile = {
     updated_at: string | null;
     user_type: string | null;
     is_subscribed: boolean | null;
+    has_subscription: boolean | null;
     is_active: boolean | null;
     agency: Agency | null;
     timezone: Timezone | null;
     permissions?: object | null;
     is_default_password: boolean | null;
     session_id: string | null;
+    plansAndUsages: PlansAndUsages;
+};
+
+export type PlansAndUsages = {
+    accommodation: boolean;
+    booking_fee: boolean;
+    deposit_payment: boolean;
+    email_size: number;
+    email_used: number;
+    email_used_percentage: number;
+    storage_space: number;
+    storage_used: number;
+    storage_used_percentage: number;
+    storage_used_unit: string;
+    team_size: number;
+    team_used: number;
+    team_used_percentage: number;
 };
 
 export type PublicProfile = {
@@ -84,6 +105,9 @@ export type Agency = {
     country?: Country | null;
     website_info?: WebsiteInfo | null;
     site_password?: string | null;
+    accept_deposit_payment?: boolean | null;
+    deposit_type?: string | null;
+    deposit_value?: string | null;
 };
 
 export type WebsiteInfo = {

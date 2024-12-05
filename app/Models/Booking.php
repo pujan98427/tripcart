@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusType;
+use App\Services\Cache\TripCacheService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
@@ -26,11 +28,19 @@ class Booking extends Model
         'ends_at',
         'is_payment_settled',
         'note',
+        'booking_fee',
+        'deposit_amount',
+        'manually_completed',
+        'manually_completed_by',
+        'manually_completed_at'
     ];
 
     protected $casts = [
-        'starts_at' => 'datetime',
-        'ends_at'   => 'datetime'
+        'starts_at'             => 'datetime',
+        'ends_at'               => 'datetime',
+        'manually_completed_at' => 'datetime',
+        'paid_amount'           => 'float',
+        'deposit_amount'        => 'float',
     ];
 
 
@@ -49,7 +59,11 @@ class Booking extends Model
     public function getAllBookings()
     {
         return Booking::with([
-            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip', 'incompletedPayment'
+            'completedPayment',
+            'leadTraveller',
+            'bookkeepings',
+            'trip',
+            'incompletedPayment'
         ]);
     }
 
@@ -61,6 +75,11 @@ class Booking extends Model
     public function incompletedPayment(): HasOne
     {
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
+    }
+
+    public function bookingDate(): HasOne
+    {
+        return $this->hasOne(BookingDate::class, 'booking_id', 'id');
     }
 
     public function user(): BelongsTo
@@ -86,5 +105,28 @@ class Booking extends Model
     public function trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function getStatusAttribute(): string
+    {
+        if ($this->completedPayment) {
+            return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
+        }
+        return 'Pending';
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model->trip);
+        });
+    }
+
+    public function manuallyCompletedByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'manually_completed_by');
     }
 }

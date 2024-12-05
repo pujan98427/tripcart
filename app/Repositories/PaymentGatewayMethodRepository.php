@@ -23,8 +23,10 @@ class PaymentGatewayMethodRepository
     public function activePaymentGateways(): Collection
     {
         return PaymentGateway::query()
-            ->with(['consent.termsConditionPage','consent.privacyPolicyPage'])
-            ->where('is_active', true)
+            ->with(['consent.termsConditionPage','consent.privacyPolicyPage','label'])
+            ->whereHas('label', function ($query) {
+                $query->where('is_active', true);
+            })
             ->get();
     }
     public function pages(): Collection

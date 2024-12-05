@@ -16,6 +16,7 @@ class ExtraServiceItem extends Model
         'slug',
         'description',
         'price',
+        'order',
     ];
 
     public function user() : BelongsTo

@@ -18,6 +18,7 @@ use App\Models\Feature;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
@@ -52,10 +53,7 @@ class PageController extends Controller
         // Define the path to the sitemap file inside the public folder
         $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
 
-        // Check if the file exists
-        if (!File::exists($path)) {
-            GenerateSitemap::dispatch($agency->domain);
-        }
+        GenerateSitemap::dispatch($agency->domain);
 
         // Get the sitemap file content
         $sitemapContent = File::get($path);
@@ -115,15 +113,18 @@ class PageController extends Controller
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain                 = $agency->domain;
         $seoMataHeaders         = $this->seoMetaHeaders();
+        $agencyTitle            = $agency->title;
         return view('organization.home_builder',
-            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders'));
+            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders','agencyTitle'));
     }
 
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
-            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
+        $seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
             $mapper                        = new SeoMapper();
             $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }
@@ -140,12 +141,12 @@ class PageController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-
+        $isPreview = explode('/', $request->path())[0]=="preview";
         $page = BlogPage::query()
             ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
-            ->wherePublished(true)
+            ->wherePublished(!$isPreview)
             ->first();
 
         if ($page) {
@@ -175,11 +176,10 @@ class PageController extends Controller
 
             $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
                 \agency("id"), true));
-            $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image,
-                $agency->user_id) : null;
+            $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id) : null;
             $seoMataHeaders       = [];
-            $seoMataHeader        = $page->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader        = $page->seoSetting?: new \stdClass();
+            if ($page->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $page->seoSocialSetting;
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -202,10 +202,10 @@ class PageController extends Controller
                 ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,parent_id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
-                ->wherePublished(true)
+                ->wherePublished(!$isPreview)
                 ->first();
 
-            if (!$post) {
+            if (!$post || !is_null($parentSlug)) {
                 abort(404);
             }
 
@@ -240,9 +240,6 @@ class PageController extends Controller
                     return $post;
                 });
 
-            if (!$post) {
-                abort(404);
-            }
 
             $breadcrumbs = [
                 ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -251,8 +248,8 @@ class PageController extends Controller
             ];
 
             $seoMataHeaders = [];
-            $seoMataHeader  = $post->seoSetting;
-            if ($seoMataHeader) {
+            $seoMataHeader  = $post->seoSetting?: new \stdClass();
+            if ($post->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $post->seoSocialSetting;
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
@@ -267,8 +264,7 @@ class PageController extends Controller
                 });
                 $customFormIds = $formIds->toArray();
             }
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image,
-                $agency->user_id) : null;
+            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id) : null;
 
             return view(
                 'frontend.posts.show',
@@ -298,12 +294,11 @@ class PageController extends Controller
             ->where("custom_form_id", $request["custom_form_id"])
             ->pluck( "label", "slug");
         try {
-            if ($customFormSetting) {
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
+            if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
                 EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
-
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");

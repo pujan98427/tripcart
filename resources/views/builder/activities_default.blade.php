@@ -26,22 +26,32 @@
             <div
                 class="text-center basis-[196px] shrink-0">
                 <figure class="pt-[139%] relative act-thumbnail">
-                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
+                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}" aria-label="link">
                         @if ($activity->defaultImage)
                             <img
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
-                                alt=""
+                                loading="lazy"
+                                @if($activity->defaultImage->image->mobile_thumbnail)
+                                    src="{{$activity->defaultImage->image->mobile_thumbnail}}"
+                                @else
+                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                @endif
+                                alt="{{ $activity->defaultImage->image->alt_text }}"
+                                width="{{ $activity->defaultImage->image->width }}"
+                                height="{{ $activity->defaultImage->image->height }}"
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                                srcset=""
+                                
                             />
 
                         </a>
                     @else
                     
                     <img
-                    src="{{'/images/blocks/activities/activities-4.jpg'}}"
-                    alt="activity fallback image"
-                    class="absolute top-0 left-0 rounded-[150px]"
+                        loading="lazy"
+                        src="{{'/images/blocks/activities/activities-4.jpg'}}"
+                        alt="activity fallback image"
+                        width="196"
+                        height="273"
+                        class="absolute top-0 left-0 rounded-[150px]"
                 />
                     @endif
                 </figure>
@@ -49,7 +59,7 @@
                     <h3 class="text-tc_xl act-title">
                         <a
                             class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
-                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
+                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug . '/' }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>
@@ -60,12 +70,12 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
                 {{ $layout_settings[4]->value }}
             </x-button>
+            
+        </div>
         @endif
-
-    </div>
 </div>

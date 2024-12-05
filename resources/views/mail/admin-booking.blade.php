@@ -19,7 +19,7 @@
                             <span class="block [rgb(var(--base-color-80))] mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
                                 @if($booking->discount > 0)
                                     <span class="text-alert-green block">
-                                                ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100))}}% off)
+                                                ({{ roundOff(($keeping->discount_amount / $keeping->base_price) * 100)}}% off)
                                             </span>
                                 @endif
                             </span>
@@ -30,7 +30,7 @@
             </div>
             <div class="flex  justify-between">
                 <p class="w-2/4">
-                    Extra Services 
+                    Extra Services
 
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
@@ -94,21 +94,64 @@
         <strong class="text-tc_lg  leading-[1.5]">
             {{ $trip->name }}
         </strong>
-        <div class="flex  mt-6">
-            <div class="w-2/4 ">
-                <span class="[rgb(var(--base-color-80))] ">Starts on:</span>
-                <strong class="mt-2  block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+        @if($trip->type=='single day')
+            <div class="flex mt-6">
+                <div class="w-2/4">
+                    <span class="[rgb(var(--base-color-80))]">Start Date:</span>
+                    <strong class="mt-2 block">
+                        @if($booking->bookingDate)
+                            {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
+                        @else
+                            {{ $booking->starts_at->format('j M, Y (D)') }}
+                        @endif
+                    </strong>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                        <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
+                    </span>
+                </div>
+                <div class="w-2/4 text-right">
+                    <span>Duration:</span>
+                    <strong class="mt-2 block">
+                        {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
+                    </strong>
+                </div>
+                @if($booking->bookingDate && $booking->bookingDate->time)
+                <div class="text-right">
+                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                        <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
+                    </span>
+                </div>
+                <div class="w-2/4 text-right">
+                    <span>Time:</span>
+                    <strong class="mt-2 block">
+                        {{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}
+                    </strong>
+                </div>
+                @endif
             </div>
-            <div class="text-right">
-                <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                    <x-svgs.ArrowCircleRightSvg />
-                </span>
+        @else
+            <div class="flex mt-6">
+                <div class="w-2/4">
+                    <span class="[rgb(var(--base-color-80))]">Starts on:</span>
+                    <strong class="mt-2 block">
+                        {{ $booking->starts_at->format('j M, Y (D)') }}
+                    </strong>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                        <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
+                    </span>
+                </div>
+                <div class="w-2/4 text-right">
+                    <span>Ends on:</span>
+                    <strong class="mt-2 block">
+                        {{ \Carbon\Carbon::parse($endsOn)->format('j M, Y (D)') }}
+                    </strong>
+                </div>
             </div>
-            <div class="w-2/4 text-right">
-                <span>Ends on:</span>
-                <strong class=" mt-2 block">{{ $endsOn->format('j M, Y (D)') }}</strong>
-            </div>
-        </div>
+        @endif
         <div class=" ">
             <hr class=" my-8 "></hr>
             @foreach($booking->travellers as $traveller)

@@ -2,8 +2,9 @@
 import ErrorSvg from '../svgs/EmailErrorSvg.vue';
 
 interface PropsInterface {
-    errors: Array<string>;
-    field?: string;
+    error?:string,
+    errors: Array<string>,
+    field?: string,
 }
 
 const props = defineProps<PropsInterface>();
@@ -20,5 +21,14 @@ const props = defineProps<PropsInterface>();
             <ErrorSvg />
         </span>
         {{ props.field ? `The ${props.field} field is required`:  error }}
+    </span>
+    <span
+        class="text-alert-red text-sm flex items-start my-2"
+        v-if="props.error"
+    >
+        <span class="inline-block mr-2 align-middle">
+            <ErrorSvg />
+        </span>
+        {{ error }}
     </span>
 </template>

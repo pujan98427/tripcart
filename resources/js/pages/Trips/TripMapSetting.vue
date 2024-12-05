@@ -7,7 +7,7 @@ import { useTripStore } from "@/store/useTripStore";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { onMounted,onUnmounted, ref, reactive } from "vue";
+import { onMounted,onUnmounted, ref, reactive, watch } from "vue";
 import {useRouter} from "vue-router";
 import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
@@ -38,8 +38,8 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-onMounted(() => {
-    fetchTripMap();
+onMounted(async () => {
+    await fetchTripMap();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripMapSetting'){
             createMapSetting({...data,is_toster:true});
@@ -76,7 +76,7 @@ const createMapSetting = async (payload:any): void => {
         apiResource.keepHit('tour-map-update',{timeout:0,state:true})
         const form = new FormData();
         form.append("_method", "PUT");
-        form.append("title", map.value.title);
+        form.append("title", map.value?.title?? "");
         form.append("iframe", map.value.iframe ?? "");
         form.append("map_type", map.value.map_type);
         form.append("gallery_id", map.value.selectedImage?.id ?? "");
@@ -110,7 +110,7 @@ const createMapSetting = async (payload:any): void => {
     }
 };
 
-const fetchTripMap = async (): void => {
+const fetchTripMap = async () => {
     try{
         const response = await getTripMap(tripSlug);
         const res = response.data.data.map;
@@ -119,9 +119,8 @@ const fetchTripMap = async (): void => {
 
             if (response.data.data.map.image_id) {
                 const imageId = response.data.data.map.image_id;
-
                 map.value.selectedImage = {
-                    id: imageId,
+                    ...response.data.data.map.selectedImage,
                     path: response.data.data.map.image,
                 };
                 map.value.originalImageId = imageId;
@@ -157,6 +156,13 @@ const removeImageFromGallery = async (id) => {
 function selectThisImage(image) {
     map.value.selectedImage = image;
 }
+watch(
+    map,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"map-gallery", images: map.value.selectedImage?[map.value?.selectedImage]:[]});
+    },
+    { deep: true },
+);
 </script>
 <template>
     <div class="">
@@ -188,7 +194,7 @@ function selectThisImage(image) {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                      
+
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -218,7 +224,7 @@ function selectThisImage(image) {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                       
+
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"

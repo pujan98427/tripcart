@@ -19,6 +19,7 @@ class TripRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'type' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', Rule::unique("trips")
                 ->where("agency_id", userAgency("id"))
@@ -26,6 +27,8 @@ class TripRequest extends FormRequest
                 ->ignore($this->trip,'slug')],
             'duration_type' => ['nullable', new Enum(DurationType::class)],
             'duration_value_day' => ['nullable', 'integer'],
+            'hours' => ['nullable', 'integer'],
+            'minutes' => ['nullable', 'integer'],
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
             'description' => ['nullable', 'string'],

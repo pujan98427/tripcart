@@ -44,7 +44,7 @@ class DestinationFrontController extends Controller
             ['url' => '#', 'label' => 'Destinations'],
         ];
         $destination_cache_name = "destinations_list_" . clientDomainKey();
-        if (Cache::get($destination_cache_name)) {
+        if (Cache::has($destination_cache_name)) {
             $destinations = Cache::get($destination_cache_name);
 
             return view('frontend.destinations.index', [
@@ -81,9 +81,11 @@ class DestinationFrontController extends Controller
                     DB::raw('COUNT(swe_trips.id) as trips_count'),
                     'galleries.image as image',
                     'galleries.title as image_title',
-                    'galleries.caption as image_caption'
+                    'galleries.caption as image_caption',
+                    'galleries.width as image_width',
+                    'galleries.height as image_height'
                 )
-                ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption')
+                ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption', 'galleries.width', 'galleries.height')
                 ->get();
             $formatted_destinations = new DestinationIndexCollection($destinations);
             Cache::put($destination_cache_name, $formatted_destinations->resolve());
@@ -105,8 +107,10 @@ class DestinationFrontController extends Controller
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
-            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
+        $seoMataHeader = PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
             $mapper                        = new SeoMapper();
             $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }

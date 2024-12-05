@@ -18,7 +18,7 @@
 @endif
 
 <div class="m-[var(--section-spacing)] relative destination-section">
-    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value || $layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+    @if (($layout_settings && $layout_settings[1] && $layout_settings[1]->value) || ($layout_settings && $layout_settings[2] && $layout_settings[2]->value))
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <h2
@@ -61,16 +61,22 @@
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">
                             <img
+                                loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
-                                alt=""
+                                alt="{{ $destination->defaultImage->image->alt_text }}"
+                                width="{{ $destination->defaultImage->image->width }}"
+                                height="{{ $destination->defaultImage->image->height }}"
                                 class="rounded-lg w-full h-full object-cover"
                             />
                         </a>
                     @else
                         <img
+                            loading="lazy"
                             src="{{ "/images/blocks/destination-2/destination-" . strval($index % 4) . ".jpg" }}"
                             alt="destination fallback image"
-                            class="rounded-lg w-full h-full object-cover" 
+                            width="{{ $destination->defaultImage ? "403" : "828" }}"
+                            height="450"
+                            class="rounded-lg w-full h-full object-cover"
                         />
                     @endif
                 </figure>
@@ -117,16 +123,17 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
+                aria-label="link"
                 href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
                 outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
                 class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn"
             >
                 {{ $layout_settings[5]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>

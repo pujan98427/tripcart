@@ -6,7 +6,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
-import { onMounted,onUnmounted, ref } from "vue";
+import { onMounted,onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import Editor from "@/components/Editor.vue";
 import { useEventBus } from '@/eventBus';
@@ -93,7 +93,7 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-const getIncludesExcludes = async (): void => {
+const getIncludesExcludes = async () => {
     try {
         const response = await getTripIncludesExcludes(tripSlug);
         showdescription.value = true;
@@ -104,8 +104,8 @@ const getIncludesExcludes = async (): void => {
     } catch (error) {}
 };
 
-onMounted(() => {
-    getIncludesExcludes();
+onMounted(async () => {
+    await getIncludesExcludes();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripIncludesSetting'){
             createIncludeExcludes({...data,is_toster:true});
@@ -118,6 +118,14 @@ onUnmounted(() => {
         createIncludeExcludes({is_toster:false});
     }
 });
+watch(
+    includesExcludes,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"includes_list", blocks: includesExcludes.value?.includes_list?.blocks});
+        emitEvent("trip-detail-event-handler",{type:"excludes_list", blocks: includesExcludes.value.excludes_list?.blocks});
+    },
+    { deep: true },
+);
 </script>
 <template>
     <div class="">
@@ -162,7 +170,7 @@ onUnmounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]" v-if="showdescription">
+                            <div class="" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.includes_list"
                                     @saveNote="
@@ -174,7 +182,7 @@ onUnmounted(() => {
                                     default-block="unorderedList"
                                     :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
-                                
+
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
@@ -222,7 +230,7 @@ onUnmounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]" v-if="showdescription">
+                            <div class="" v-if="showdescription">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
@@ -256,4 +264,9 @@ onUnmounted(() => {
 .include-exclude .ce-toolbar__plus{
     display: none;
 }
+
+.include-exclude .codex-editor__redactor{
+    padding-bottom: 100px !important;
+}
+
 </style>

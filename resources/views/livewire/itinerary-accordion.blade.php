@@ -7,7 +7,11 @@
             <h3
                 class="relative !font-medium text-tc_lg transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
-                {{ $day ? $durationType . " " . $day . " : " : "" }}
+            @if($tripType=='single day')
+                {{ $day ? "$day: " : "" }}
+                @else
+                {{ $day ? "$durationType $day: " : "" }}
+            @endif
                 {{ $title }}
             </h3>
             <span
@@ -40,9 +44,11 @@
                                 @foreach ($images as $index => $image)
                                     <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
-                                            onclick="openGallery('{{ json_encode($images->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
+                                            aria-label="link"
+                                            onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img
+                                                loading="lazy"
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
                                                 srcset="
                                                     {{ $image["image"] }} 480w,
@@ -53,6 +59,8 @@
                                                 src="{{ $image["image"] }}"
                                                 alt="{{ $image["image_title"] }}"
                                                 title="{{ $image["image_caption"] }}"
+                                                width="{{ $image["image_width"] }}"
+                                                height="{{ $image["image_height"] }}"
                                         />
                                         <span
                                                 class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-[64px] h-[64px] rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -88,7 +96,7 @@
                             @endif
                         </div>
                     </div>
-                    @if ($meals->count() > 0 || $accommodation)
+                    @if ($tripType!='single day' && ($meals->count() > 0 || $accommodation))
                         <div
                                 class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl mt-6"
                         >
@@ -134,17 +142,16 @@
                                                 />
                                             </svg>
                                         </span>
-                                    <span>
-                                            Includes standard meals (
-                                            @foreach ($meals as $meal)
-                                            {{ $meal }}
-                                            @if (! $loop->last)
-                                                ,
+                                    <span class="flex flex-wrap">
+                                        Includes standard meals (
+                                        @foreach ($meals as $meal)
+                                            <span class="whitespace-normal">{{ $meal }}</span>
+                                            @if (!$loop->last)
+                                                <span class="inline-block">,&nbsp;</span>
                                             @endif
                                         @endforeach
-
-                                        )
-                                        </span>
+                                    )
+                                    </span>
                                 </div>
                             @endif
                         </div>

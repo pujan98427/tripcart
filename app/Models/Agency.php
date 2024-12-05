@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\DepositType;
 use App\Services\AgencyNavigationLinksService;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Cache\AgencyCacheService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +32,11 @@ class Agency extends Model
         'currency',
         'custom_domain',
         'trial_ends_at',
+        'deposit_type',
+        'deposit_value',
+        'accept_deposit_payment',
+        'setup_widget_complete',
+        'website_configured',
     ];
 
     public function seo(): HasOne
@@ -51,6 +58,11 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
+    
+    public function Subscriptions(): HasMany
+    {
+        return $this->hasMany(AgencySubscription::class);
+    }
 
     public function defaultOfManyMenu(): HasOne
     {
@@ -68,11 +80,11 @@ class Agency extends Model
         $linkService = new AgencyNavigationLinksService();
 
         // if ($this->defaultOfManyMenu) {
-            /**
-             * * Cache will be cleared
-             * ? 1. SEO settings updated => [SeoController::class, 'update']:43
-             * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
-             */
+        /**
+         * * Cache will be cleared
+         * ? 1. SEO settings updated => [SeoController::class, 'update']:43
+         * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
+         */
         //     return Cache::remember($this->domain . '__default_of_many_menu', config('travel-sass.cache_timing'), function () use ($linkService) {
         //         $slugService = new NavigationShowService($this->defaultOfManyMenu->menus);
 
@@ -82,8 +94,14 @@ class Agency extends Model
         //             ->menuForFrontend($linkService, $this->useAgencyHomePage($this));
         //     });
         // }
-
-        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))->first();
+        $agencyID = auth()->check() ? userAgency('id') : agency('id');
+        $agency_seo_cache_name = "agency_seo_{$agencyID}";
+        if (Cache::has($agency_seo_cache_name)) {
+            $seo = Cache::get($agency_seo_cache_name);
+        }else{
+            $seo = Seo::where('agency_id', $agencyID)->first();
+            Cache::put($agency_seo_cache_name, $seo);
+        }
 
         /**
          * * Cache will be cleared
@@ -96,20 +114,23 @@ class Agency extends Model
                     'name' => 'Home',
                     'link' => '/',
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Tours',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->trip),
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Destinations',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->destination),
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Activities',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
                     'links' => []
-                ]
-                , [
+                ],
+                [
                     'name' => 'Blog',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
                     'links' => []
@@ -126,7 +147,7 @@ class Agency extends Model
     // Define the scope to handle both cases
     public function scopeFilterByDomain($query)
     {
-        if(!isDevEnv()){
+        if (!isDevEnv()) {
             $domain = domainName();
             return $query->when(isDomain(), function ($query) use ($domain) {
                 return $query->whenDomainPresent($domain);
@@ -161,7 +182,7 @@ class Agency extends Model
 
     public function defaultGatewayMethodConset(): HasOne
     {
-        return $this->hasOne(GatewayMethodConset::class, 'agency_id','id')->where('is_default', true);
+        return $this->hasOne(GatewayMethodConset::class, 'agency_id', 'id')->where('is_default', true);
     }
 
     public function emailIntegration(): HasMany
@@ -234,7 +255,7 @@ class Agency extends Model
         return $this->hasOne(EmailSequenceGlobal::class);
     }
 
-    public function countryDetails():BelongsTo
+    public function countryDetails(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
@@ -246,6 +267,36 @@ class Agency extends Model
 
     public function getSubDomainAttribute()
     {
-        return $this->domain. '.' . env('HOSTING_DOMAIN_URL');
+        return $this->domain . '.' . env('HOSTING_DOMAIN_URL');
+    }
+
+    public function bookingfee()
+    {
+        return $this->hasOne(BookingFee::class, 'agency_id');
+    }
+
+    public function review()
+    {
+        return $this->hasOne(Review::class, 'agency_id');
+    }
+
+    public function soldOutForm(): HasOne
+    {
+        return $this->hasOne(TripSoldOutForm::class);
+    }
+    
+    public function mailStatus(): HasMany
+    {
+        return $this->hasMany(EmailNotifierStatus::class);
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByAgency($model);
+        });
     }
 }

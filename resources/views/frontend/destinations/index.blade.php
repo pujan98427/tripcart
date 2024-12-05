@@ -1,84 +1,82 @@
-
 @extends("layouts.master")
 @section("meta")
- @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
-
+    @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
 @endsection
 
-<style>
-    .loader {
-        width: 64px;
-        --b: 8px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        padding: 1px;
-        background: conic-gradient(#0000 10%, #018bff) content-box;
-        -webkit-mask: repeating-conic-gradient(
-                #0000 0deg,
-                #000 1deg 20deg,
-                #0000 21deg 36deg
-            ),
-            radial-gradient(
-                farthest-side,
-                #0000 calc(100% - var(--b) - 1px),
-                #000 calc(100% - var(--b))
-            );
-        -webkit-mask-composite: destination-in;
-        mask-composite: intersect;
-        animation: l5 1s infinite steps(10);
-    }
-
-    @keyframes l5 {
-        to {
-            transform: rotate(1turn);
+@push("styles")
+    <style>
+        .loader {
+            width: 64px;
+            --b: 8px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            padding: 1px;
+            background: conic-gradient(#0000 10%, #018bff) content-box;
+            -webkit-mask: repeating-conic-gradient(
+                    #0000 0deg,
+                    #000 1deg 20deg,
+                    #0000 21deg 36deg
+                ),
+                radial-gradient(
+                    farthest-side,
+                    #0000 calc(100% - var(--b) - 1px),
+                    #000 calc(100% - var(--b))
+                );
+            -webkit-mask-composite: destination-in;
+            mask-composite: intersect;
+            animation: l5 1s infinite steps(10);
         }
-    }
 
-    .loader-text {
-        width: fit-content;
-        font-weight: 500;
-        font-family: monospace;
-        font-size: 20px;
-        clip-path: inset(0 3ch 0 0);
-        animation: l4 1s steps(4) infinite;
-    }
-
-    .loader-text:before {
-        content: 'Loading...';
-    }
-
-    @keyframes l4 {
-        to {
-            clip-path: inset(0 -1ch 0 0);
+        @keyframes l5 {
+            to {
+                transform: rotate(1turn);
+            }
         }
-    }
 
+        .loader-text {
+            width: fit-content;
+            font-weight: 500;
+            font-family: monospace;
+            font-size: 20px;
+            clip-path: inset(0 3ch 0 0);
+            animation: l4 1s steps(4) infinite;
+        }
 
-    .m-destination-item figure {
-        animation: heightFullToZero 300ms ease-in-out forwards;
-    }
-    .m-destination-item:hover figure {
-        animation: heightZeroToFull 300ms ease-in-out forwards;
-    }
-    @keyframes heightFullToZero {
-        from {
-            padding-top: 100%;
+        .loader-text:before {
+            content: 'Loading...';
         }
-        to {
-            padding-top: 36%;
-        }
-    }
 
-    @keyframes heightZeroToFull {
-        from {
-            padding-top: 36%;
+        @keyframes l4 {
+            to {
+                clip-path: inset(0 -1ch 0 0);
+            }
         }
-        to {
-            padding-top: 100%;
-        }
-    }
-</style>
 
+        .m-destination-item figure {
+            animation: heightFullToZero 300ms ease-in-out forwards;
+        }
+        .m-destination-item:hover figure {
+            animation: heightZeroToFull 300ms ease-in-out forwards;
+        }
+        @keyframes heightFullToZero {
+            from {
+                padding-top: 100%;
+            }
+            to {
+                padding-top: 36%;
+            }
+        }
+
+        @keyframes heightZeroToFull {
+            from {
+                padding-top: 36%;
+            }
+            to {
+                padding-top: 100%;
+            }
+        }
+    </style>
+@endpush
 @section("content")
     <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
@@ -102,14 +100,14 @@
                 <div
                     class="text-center max-w-[864px] mx-auto mt-4 page-description"
                 >
-                    <x-editor-description :content="$page_description"/>
+                    <x-editor-description :content="$page_description" />
                 </div>
             @endif
         </div>
     </div>
     <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class="grid-cols-3 gap-5 hidden md:grid">
-            @foreach ($destinations as $destination)
+            @foreach ($destinations as $index => $destination)
                 @php
                     $parent_destination_slug = $destination["parent_destination_slug"];
                     $destination_slug = $destination["slug"];
@@ -120,25 +118,54 @@
                     $url .= "/$destination_slug/";
                 @endphp
 
-                <div class="relative aspect-[5/6] rounded-lg group overflow-hidden">
-                    <figure
-                        class=" rounded-lg   dest-thumbnail"
-                    >
+                <div
+                    class="relative aspect-[5/6] rounded-lg group overflow-hidden"
+                >
+                    <figure class="rounded-lg dest-thumbnail h-full">
                         @if ($destination["image"])
-                            <img
-                                class="rounded-lg w-full object-cover h-full"
-                                srcset="{{ $destination["image"] }} 428w"
-                                sizes="(max-width: 767px) 428px,
-                    427px"
-                                src="{{ $destination["image"] }}"
-                                alt="{{ $destination["image_title"] }}"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $destination["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    class="rounded-lg w-full object-cover h-full"
+                                    srcset="{{ $destination["image"] }} 428w"
+                                    sizes="(max-width: 767px) 428px,
+                                            427px"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @else
-                            <img
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                class="rounded-lg"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    class="rounded-lg"
+                                    width="427"
+                                    height="512"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div
@@ -163,7 +190,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>
@@ -188,7 +215,7 @@
         <div
             class="block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out"
         >
-            @foreach ($destinations as $destination)
+            @foreach ($destinations as $index => $destination)
                 @php
                     $parent_destination_slug = $destination["parent_destination_slug"];
                     $destination_slug = $destination["slug"];
@@ -206,17 +233,43 @@
                         class="pt-[38%] group-hover:pt-[100%] relative rounded-lg dest-thumbnail"
                     >
                         @if ($destination["image"])
-                            <img
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
-                                src="{{ $destination["image"] }}"
-                                alt="{{ $destination["image_title"] }}"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="{{ $destination["image_width"] }}"
+                                    height="{{ $destination["image_height"] }}"
+                                />
+                            @else
+                                <img
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                    src="{{ $destination["image"] }}"
+                                    alt="{{ $destination["image_title"] }}"
+                                    width="{{ $destination["image_width"] }}"
+                                    height="{{ $destination["image_height"] }}"
+                                />
+                            @endif
                         @else
-                            <img
-                                src="/images/blocks/destination/destination-0.jpg"
-                                alt="destination fallback image"
-                                class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
-                            />
+                            @if((\Agent::isMobile() && $index > 4) || (\Agent::isDesktop() && $index > 2))
+                                <img
+                                    loading="lazy"
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                />
+                            @else
+                                <img
+                                    src="/images/blocks/destination/destination-0.jpg"
+                                    alt="destination fallback image"
+                                    width="427"
+                                    height="512"
+                                    class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover"
+                                />
+                            @endif
                         @endif
                     </figure>
                     <div
@@ -227,6 +280,7 @@
                         >
                             <a
                                 href="{{ $url }}"
+                                aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
                                 {{ $destination["name"] }}
@@ -234,7 +288,7 @@
                         </h2>
                         @if ($destination["trips_count"] > 0)
                             <p
-                                class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                             >
                                 {{ $destination["trips_count"] }} tours
                             </p>
@@ -252,6 +306,7 @@
                                 >
                                     <a
                                         href="{{ $url }}"
+                                        aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                     >
                                         {{ $destination["name"] }}
@@ -259,7 +314,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>

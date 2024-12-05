@@ -5,6 +5,9 @@ namespace App\Livewire;
 use App\Models\Agency;
 use App\Models\GlobalSetting;
 use Livewire\Component;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
+use Jenssegers\Agent\Facades\Agent;
 
 class ShowMaster extends Component
 {
@@ -46,15 +49,21 @@ class ShowMaster extends Component
     public $isScrollToTopEnabled = 'true';
     public $scrollToTopBgColor = '42, 133, 255';
     public $scrollToTopSize = '1.3em';
-    public $scrollToTopRightOffset = '2.5em';
-    public $scrollToTopBottomOffset = '2.5em';
+    public $scrollToTopRightOffset = '1.11em';
+    public $scrollToTopBottomOffset = '4.44em';
 
     public $bodyFontLink;
     public $headingFontLink;
 
     public function mount(){
         $agency = agency();
-        $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
+        $agency_global_setting_cache_name = "agency_global_setting_{$agency->id}";
+        if (Cache::has($agency_global_setting_cache_name)) {
+            $globalSetting = Cache::get($agency_global_setting_cache_name);
+        }else{
+            $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
+            Cache::put($agency_global_setting_cache_name, $globalSetting);
+        }   
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
@@ -85,19 +94,26 @@ class ShowMaster extends Component
         $this->isScrollToTopEnabled = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->enable_scroll_to_top ? ($scrollToTopSetting->enable_scroll_to_top ? 'true' : 'false') : 'false';
         $this->scrollToTopBgColor = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bg_color ? $this->hexToRgb($scrollToTopSetting->bg_color->color) : '42, 133, 255';
         $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '20px';
-        $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '40px';
-        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '40px';
+        $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : $this->getDefaultRightOffset();
+        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : $this->getDefaultBottomOffset();
         
-        // Google font link
+        // For body font
         if ($this->bodyFontFamily) {
-            $bodyFontFamilyOnly = explode(',', $this->bodyFontFamily)[0];
-            $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css2?family={$bodyFontFamilyOnly}&display=swap";
+            $bodyFontComponents = explode(',', $this->bodyFontFamily);
+            $this->bodyFontFamily = $bodyFontComponents[0];
+            $this->bodyFontLink = $this->getFontLink($bodyFontComponents, 'base');
         }
-        if($this->headingFontFamily){
-            $headingFontFamilyOnly = explode(',',$this->headingFontFamily)[0];
-            $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
-            $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}&display=swap";
+
+        // For heading font
+        if ($this->headingFontFamily) {
+            $headingFontComponents = explode(',', $this->headingFontFamily);
+            $this->headingFontFamily = $headingFontComponents[0];
+            // ommiting the redundant request for font link if the heading font is same as body font
+            if($this->headingFontFamily !== $this->bodyFontFamily){
+                $this->headingFontLink = $this->getFontLink($headingFontComponents, 'heading');
+            } else{
+                $this->headingFontLink = $this->bodyFontLink;
+            }
         }
     }
     public function render()
@@ -109,5 +125,71 @@ class ShowMaster extends Component
     {
         list($r, $g, $b) = sscanf($hex, "#%02x%02x%02x");
         return "$r, $g, $b";
+    }
+
+    private function getFontFamilyVariants($components) : string
+    {
+        $variants = "";
+        for($i = 2; $i < count($components); $i++){
+            $variants .= trim($components[$i], ' ');
+            if ($i < count($components) - 1) {
+                $variants .= ',';
+            }
+        }
+        return $variants;
+    }
+
+    private function getFontLink($fontFamilyComponents, $fontType)
+    {
+        $fontFamilyOnly = $fontFamilyComponents[0];
+        $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
+
+        $domain = agency('domain');
+        $cacheKey = $domain . '-' . $fontType . '-font';
+
+        // Getting filepath from cache if present 
+        if(Cache::has($cacheKey)){
+            $filePath = Cache::get($cacheKey);
+            return $this->getFormattedFilePath($filePath);
+        }
+
+        if ((File::exists(public_path('fonts/' . $domain))) && (File::exists(public_path('fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css")))) {
+            $filePath = 'fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css";
+            $formattedFilePath = $this->getFormattedFilePath($filePath);
+            Cache::put($cacheKey, $formattedFilePath);
+            return $formattedFilePath;
+        } else {
+            $fontFamilyVariants = "";
+            if (count($fontFamilyComponents) > 2) {
+                $fontFamilyVariants = $this->getFontFamilyVariants($fontFamilyComponents);
+            }
+            $fontFamilyOnlyEncoded = str_replace(' ', '+', $fontFamilyOnly);
+            return "https://fonts.googleapis.com/css?family={$fontFamilyOnlyEncoded}" . ($fontFamilyVariants ? ":" . str_replace(' ', '+', $fontFamilyVariants) : '') . "&display=swap";
+        }
+    }
+
+    private function getFormattedFilePath($link)
+    {
+        return \App::environment('local') ? asset($link) : secure_asset($link);
+    }
+
+    /*
+    * Get default values of scroll to top settings based on device type
+    */
+    private function getDefaultRightOffset()
+    {
+        if(Agent::isMobile()){
+            return '20px';
+        }else{
+            return '40px';
+        }
+    }
+    private function getDefaultBottomOffset()
+    {
+        if(Agent::isMobile()){
+            return '80px';
+        }else{
+            return '40px';
+        }
     }
 }

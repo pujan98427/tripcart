@@ -352,8 +352,9 @@ async function fetchPages() {
                                         >
                                             <span class="space-x-4">
                                                 <PreviewLink
-                                                    :url="`${authStore.user.agency_domain}/${page.parent_slug ? page.parent_slug + '/' : ''}${page.slug}/`"
+                                                    :url="`${authStore.user.agency_domain}/${page.published ? '' : 'preview/'}${page.parent_slug ? `${page.parent_slug}/` : ''}${page.slug}/`"
                                                 />
+
 
                                                 <router-link
                                                     :to="{

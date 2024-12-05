@@ -22,6 +22,14 @@ class TripMapSingleResource extends JsonResource
             'iframe' => $this->iframe ?? null,
             'map_type' => $this->map_type ?? 'iframe',
             'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'selectedImage' => $firstGallery ? [
+                'id' => $firstGallery->id,
+                'alt_text' => $firstGallery->alt_text,
+                'caption' => $firstGallery->caption,
+                'width' => $firstGallery->width,
+                'height' => $firstGallery->height,
+                'thumbnail' => $firstGallery->thumbnail ? asset($firstGallery->thumbnail) : GalleryService::getFullImagePath($firstGallery->image),
+            ] : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }

@@ -141,19 +141,17 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 return userBlockLayout;
             });
 
-            if(this.openGlobalSettingTab){
-                const globalSettingsFormData = {
-                    "params" : this.agencyGlobalSettings
-                };
-                
-                Api()
-                .post("/global-settings", {...globalSettingsFormData})
-                .then((response) => {
-                })
-                .catch((error) => {
-                    toast.error(error.response.data.message);
-                });
-            }
+            const globalSettingsFormData = {
+                "params" : this.agencyGlobalSettings
+            };
+            
+            Api()
+            .post("/global-settings", {...globalSettingsFormData})
+            .then((response) => {
+            })
+            .catch((error) => {
+                toast.error(error.response.data.message);
+            });
 
             const formData = {
                 "user_block_layouts": this.userBlockLayouts
@@ -185,7 +183,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 userBlockLayoutsSlot = this.userBlockLayoutIndex + 1;
             }
 
-            const userBlockLayout = {
+            let userBlockLayout = {
                 block_layout_id: blockLayout.id,
                 block_layout_count: blockLayoutBlock.layouts.length,
                 block_id: blockLayoutBlock.id,
@@ -200,6 +198,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 layout_settings:blockLayoutBlock.layout_settings,
                 style_settings:blockLayoutBlock.style_settings
             };
+
+            userBlockLayout = JSON.parse(JSON.stringify(userBlockLayout));
 
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
             this.userBlockLayoutIndex = null;

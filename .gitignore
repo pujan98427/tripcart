@@ -2,8 +2,11 @@
 /node_modules
 /public/build
 /public/hot
+/public/fonts/*/
+!/public/fonts/*
 /public/storage
 /public/sitemap/*
+/public/fonts
 /storage/*.key
 /vendor
 .env

@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Resources\ReviewResource;
+use App\Models\Review;
+use Illuminate\Http\Request;
+use App\Response\ApiResponse;
+use App\Services\ReviewRetrivalService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
+
+class ReviewController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        try {
+            $reviewData = null;
+            $review = Review::where("agency_id", userAgency('id'))->first();
+            if ($review) {
+                $reviewData = new ReviewResource($review);
+            }
+            return response()->json($reviewData);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), 500);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'review_label' => 'nullable | string | max:255',
+            'rapid_api_key' => 'required',
+        ]);
+        $validator = Validator::make([], []);
+        $review = Review::where("agency_id", userAgency('id'))->first();
+        //Check whether the tripadvisor review is enabled and if yes check if url is valid
+        if ($request->show_tripadvisor_review) {
+            if (!$review || ($review && $review->tripadvisor_business_url != $request->tripadvisor_business_url)) {
+                try {
+                    ReviewRetrivalService::fetchTripadvisorReviews($request->tripadvisor_business_url, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('tripadvisor_business_url', "We can't find tripadvisor account.");
+                }
+            }
+        }
+        //Check whether the google review is enabled and if yes check if place id is valid
+        if ($request->show_google_review) {
+            if (!$review || ($review && $review->google_place_id != $request->google_place_id)) {
+                try {
+                    ReviewRetrivalService::fetchGoogleReviews($request->google_place_id, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('google_place_id', "We can't find google place.");
+                }
+            }
+        }
+        //Check whether the trustpilot review is enabled and if yes check if url is valid
+        if ($request->show_trustpilot_review) {
+            if (!$review || ($review && $review->trustpilot_business_url != $request->trustpilot_business_url)) {
+                try {
+                    ReviewRetrivalService::fetchTrustPilotReviews($request->trustpilot_business_url, $request->rapid_api_key);
+                } catch (\Throwable $th) {
+                    $validator->errors()->add('trustpilot_business_url', "We can't find trustpilot business account.");
+                }
+            }
+        }
+        // If there are any validation errors, throw a ValidationException
+        if ($validator->errors()->isNotEmpty()) {
+            throw new ValidationException($validator);
+        }
+
+        $review = Review::updateOrCreate([
+            'agency_id' => userAgency('id'),
+        ], [
+            'user_id' => auth()->id(),
+            'review_label' => $request->review_label,
+            'rapid_api_key' => $request->rapid_api_key,
+            'show_tripadvisor_review' => $request->show_tripadvisor_review??false,
+            'tripadvisor_business_url' => $request->tripadvisor_business_url,
+            'show_google_review' => $request->show_google_review??false,
+            'google_place_id' => $request->google_place_id,
+            'show_trustpilot_review' => $request->show_trustpilot_review??false,
+            'trustpilot_business_url' => $request->trustpilot_business_url,
+        ]);
+        return response()->json([
+            'message' => "Saved successfully"
+        ], 200);
+    }
+}

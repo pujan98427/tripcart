@@ -25,6 +25,7 @@
 @else
     <button
         type="{{ $type }}"
+        id="{{ $id }}"
         {{ $attributes->merge(["class" => $class . " " . $baseClasses . " " . $finalClasses]) }}
     >
         {{ $slot }}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -7,6 +7,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import sellingTypes from "@/config/sellingTypes.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
+import Subdued from "@/components/Subdued.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
@@ -17,13 +18,22 @@ import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripPriceCategory } from "@/services/trip";
-import { useEventBus } from '@/eventBus';
+import {
+    checkTripExists,
+    getCurrency,
+    getTripPriceCategory,
+} from "@/services/trip";
+import { useEventBus } from "@/eventBus";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import RadioToggle from "@/components/RadioToggle.vue";
+import { useAccountStore } from "@/store/account.store";
+import { getDepositAmount } from "@/services/trip";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+
 const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
-const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
+const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -65,6 +75,7 @@ interface PriceErrorInterface {
         max?: Array<string>;
         amount?: Array<string>;
     }>;
+    deposit_value?: Array<string>;
 }
 
 const priceError = ref<PriceErrorInterface>({});
@@ -72,9 +83,12 @@ const priceError = ref<PriceErrorInterface>({});
 const {
     pricing,
     dates,
+    depositType,
+    depositValue,
 }: {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
+const globalDepositValue = ref("");
 
 const getCurrencies = async () => {
     try {
@@ -94,7 +108,7 @@ const getCurrencies = async () => {
     }
 };
 const checkIfTripExists = async (slug = "") => {
-    try{
+    try {
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
@@ -104,7 +118,7 @@ const checkIfTripExists = async (slug = "") => {
                 },
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -174,58 +188,113 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-onMounted(() => {
-    fetchPriceCategoryAndCheckIfItIsEditPage();
-    getCurrencies();
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripPriceSetting'){
-            savePricing({...data,is_toster:true});
+const fetchDepositAmount = async () => {
+    try {
+        const response = await getDepositAmount(generalTrip.value.slug);
+        depositType.value = response.data.data.deposit_type;
+        depositValue.value = response.data.data.deposit_value;
+        globalDepositValue.value = response.data.data.global_deposit_value;
+        setOldDepositData(depositType.value, depositValue.value);
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+const oldDepositData = {
+    type: "",
+    value: "",
+};
+const setOldDepositData = (type, value) => {
+    oldDepositData.value = {
+        type: type,
+        value: value,
+    };
+};
+watch(
+    () => depositType.value,
+    (newValue) => {
+        if (newValue === oldDepositData.value.type) {
+            depositValue.value = oldDepositData.value.value;
+        } else {
+            depositValue.value = "";
         }
-      });
+    },
+);
+
+const store = useAccountStore();
+// const currency = ref("");
+onMounted(async () => {
+    await store.dispatchGetAgencyProfile();
+    fetchPriceCategoryAndCheckIfItIsEditPage();
+    await getCurrencies();
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripPriceSetting") {
+            savePricing({ ...data, is_toster: true });
+        }
+    });
+
+    await fetchDepositAmount();
 });
+
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        savePricing({is_toster:false});
+        savePricing({ is_toster: false });
     }
 });
+
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function savePricing(payload:any): void {
-    if(apiResource.hitStatus('tour-price-update')){        
+function savePricing(payload: any): void {
+    if (
+        apiResource.hitStatus("tour-price-update") ||
+        location.name === "plans"
+    ) {
         return;
     }
-    apiResource.keepHit('tour-price-update',{timeout:0,state:true})
+    apiResource.keepHit("tour-price-update", { timeout: 0, state: true });
 
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
-    if(typeof payload=='object'){
+    if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
-        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        is_published = objectKeys.includes("is_published")
+            ? payload.is_published
+            : is_published;
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
-
-    priceError.value = [];
 
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
-            apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
-            if(!is_updated){
+            apiResource.keepHit("tour-price-update", {
+                timeout: 1000,
+                state: false,
+            });
+            if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }
-            if (showToast) {                
-                // toast.success(response.data.message);
-                emitEvent('tripSavedEventHandler');
+            if (showToast) {
+                emitEvent("tripSavedEventHandler");
             }
+            priceError.value = [] as PriceErrorInterface;
+            oldDepositData.value = {
+                type: depositType.value,
+                value: depositValue.value,
+            };
         })
         .catch((error: AxiosError) => {
-            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
-            priceError.value = error.response.data.errors;
+            apiResource.keepHit("tour-price-update", {
+                timeout: 0,
+                state: false,
+            });
+            priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
         });
 }
@@ -244,12 +313,6 @@ function updateDiscounts(
     const currentMaxValue = Number(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
-
-    // if (currentMaxValue <= 0) {
-    //    pricing.value[pricingIndex].discounts.length = discountIndex
-    //        ? discountIndex
-    //        : 1;
-    // }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -305,15 +368,19 @@ function validateGroupDiscount(
     pricingIndex: number | string,
     discountIndex: string | number,
 ): void {
-    const priceElement= {...pricing.value[pricingIndex]};
+    const priceElement = { ...pricing.value[pricingIndex] };
     const discountElement = priceElement.discounts[discountIndex];
     const sellingPrice = parseFloat(priceElement.sellingPrice);
-    if((discountElement.max=='' || discountElement.max==null) && (discountElement.amount=='' || discountElement.amount==null)){
+    if (
+        (discountElement.max == "" || discountElement.max == null) &&
+        (discountElement.amount == "" || discountElement.amount == null)
+    ) {
         pricing.value[pricingIndex].discounts.splice(discountIndex, 1);
         return;
     }
-    if(parseFloat(discountElement.amount)>sellingPrice){
-        pricing.value[pricingIndex].discounts[discountIndex].amount = sellingPrice;
+    if (parseFloat(discountElement.amount) > sellingPrice) {
+        pricing.value[pricingIndex].discounts[discountIndex].amount =
+            sellingPrice;
     }
 }
 
@@ -356,7 +423,7 @@ function errorMessage(
                 >
                     <div class="flex-1">
                         <div
-                            class="border-b border-base-20 my-4"
+                            class="border-b border-base-30 my-4"
                             v-if="index !== 0"
                         ></div>
                         <h2>{{ price.name }}</h2>
@@ -375,8 +442,24 @@ function errorMessage(
                                             {{ t("selling_price") }}
                                             <span v-if="currency.length > 0"
                                                 >({{ currency }})</span
-                                            ></label
-                                        >
+                                            >
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    :centerMode="true"
+                                                    class="!z-[99999]"
+                                                    :bottomMode="true"
+                                                    >Selling Price is the
+                                                    discounted amount charged at
+                                                    booking. It is shown
+                                                    alongside the Crossed Price
+                                                    to highlight the
+                                                    savings.</ToolTip
+                                                >
+                                            </span>
+                                        </label>
                                     </div>
                                     <div class="flex-1">
                                         <div class="flex items-center gap-1.5">
@@ -425,6 +508,22 @@ function errorMessage(
                                         <span v-if="currency.length > 0"
                                             >({{ currency }})</span
                                         >
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class=" "
+                                                :centerMode="true"
+                                                :bottomMode="true"
+                                                >Crossed Price is the original
+                                                price of tours. This price is
+                                                visually crossed out to
+                                                highlight the discounted price.
+                                                Make sure that this is higher
+                                                than the Selling Price.</ToolTip
+                                            >
+                                        </span>
                                     </label>
                                 </div>
                                 <div class="flex-1">
@@ -474,10 +573,7 @@ function errorMessage(
                                         />
                                         <ValidationError
                                             :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'minPax',
-                                                )
+                                                errorMessage(index, 'minPax')
                                             "
                                         />
                                     </div>
@@ -515,7 +611,9 @@ function errorMessage(
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
-                                        <label class="text-sm font-semibold text-base-100" >
+                                        <label
+                                            class="text-sm font-semibold text-base-100"
+                                        >
                                             {{ t("group_discount") }}</label
                                         >
                                         <span
@@ -540,7 +638,7 @@ function errorMessage(
                                 </div>
                             </div>
                             <div v-if="price.groupDiscountEnabled">
-                                <div class="border-b border-base-20 my-4"></div>
+                                <div class="border-b border-base-30 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
                                     Group discount for selling price -
                                     {{ price.sellingPrice ?? 0 }}
@@ -637,9 +735,113 @@ function errorMessage(
                 </div>
             </template>
         </div>
-        <div class="border-b border-base-20 mt-6"></div>
-        <!-- <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
-            {{ t("save") }}
-        </Button> -->
+
+        <!-- // Deposit Payment -->
+
+        <div class="border-b border-base-30 mt- my-6"></div>
+        <div
+            class="relative"
+            v-if="store.companyProfile.accept_deposit_payment"
+        >
+            <h2>Deposit Amount</h2>
+            <Subdued
+                >Changes made here will override global deposit payment
+                settings.</Subdued
+            >
+            <PaymentUpgradeAlert
+                :padding="true"
+                :margin="'mt-[66px]'"
+                v-if="!useAuth.user.plansAndUsages.deposit_payment"
+                >Deposit Payment feature is not available in your current plan.
+                Upgrade your plan to use this feature.</PaymentUpgradeAlert
+            >
+            <div class="space-y-6 mt-6">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="currency"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Select Deposit Type
+                        </label>
+                    </div>
+                    <div class="w-full space-x-4">
+                        <RadioToggle
+                            v-model="depositType"
+                            name="customForm"
+                            label="Percentage"
+                            value="percentage"
+                            @change.prevent="globalDepositValue = ''"
+                        ></RadioToggle>
+                        <RadioToggle
+                            v-model="depositType"
+                            name="customForm"
+                            label="Fixed Amount"
+                            value="fixed_amount"
+                            @change.prevent="globalDepositValue = ''"
+                        ></RadioToggle>
+                    </div>
+                </div>
+
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="currency"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Deposit
+                            <span
+                                v-text="
+                                    depositType === 'percentage'
+                                        ? 'Percentage'
+                                        : 'Fixed Amount'
+                                "
+                            ></span>
+                        </label>
+                    </div>
+                    <div class="w-full">
+                        <div class="flex">
+                            <span
+                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
+                                v-if="depositType !== 'percentage'"
+                            >
+                                <span v-if="currency.length > 0">{{
+                                    currency
+                                }}</span>
+                            </span>
+                            <Input
+                                v-model="depositValue"
+                                class="max-w-[256px] remove-spin-button"
+                                type="number"
+                                :placeholder="globalDepositValue"
+                                :class="
+                                    depositType === 'percentage'
+                                        ? 'rounded-r-[0]'
+                                        : 'rounded-l-[0]'
+                                "
+                            />
+                            <span
+                                class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                v-if="depositType === 'percentage'"
+                                >%</span
+                            >
+                        </div>
+                        <ValidationError :errors="priceError.deposit_value" />
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-base-30 mt-6 mb-8"></div>
+        </div>
     </div>
 </template>
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

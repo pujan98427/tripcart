@@ -99,7 +99,7 @@ function responsiveToggler(mode: string) {
 
 <template>
     <header
-        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[99999]"
+        class="bg-white px-6 py-4 border-b border-base-30 flex fixed top-0 left-0 right-0 items-center justify-between z-[99999]"
     >
         <div class="flex items-center gap-4">
             <button
@@ -108,7 +108,7 @@ function responsiveToggler(mode: string) {
             >
                 <ArrowLeftSvg />
             </button>
-            <h1 class="admin text-sm font-medium">Trip Cart</h1>
+            <h1 class="admin text-sm font-medium">Tripcart</h1>
             <!-- don't remove this ,  <span
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green before:rounded-full"
             >
@@ -165,7 +165,7 @@ function responsiveToggler(mode: string) {
                     <MobileSvg />
                 </span>
             </div>
-            <PreviewLink :url="getPreviewUrl()" />
+            <PreviewLink :url="getPreviewUrl()"  :darkColor="true"/>
 
             <Button
                 class="admin py-[11px] px-6 group rounded-lg text-white border font-medium transition-all"

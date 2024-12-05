@@ -20,7 +20,7 @@
     >
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
             <h2
-                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto px-4"
             >
                 {{ $layout_settings[0]->value }}
             </h2>
@@ -28,7 +28,7 @@
 
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
             <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto px-4"
             >
                 {{ $layout_settings[1]->value }}
             </p>
@@ -39,27 +39,36 @@
         >
             @foreach ($trips as $trip)
                 <div
-                    class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+                    class="rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                     <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                         <div class="relative overflow-hidden">
                             @if ($trip->defaultImage)
                                 <a
-                                    href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                    href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                     aria-label="link"
                                 >
                                     <img
-                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                        loading="lazy"
+                                        @if($trip->defaultImage->thumbnail_path)
+                                            src="{{$trip->defaultImage->thumbnail_path}}"
+                                        @else
+                                            src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                        @endif
                                         class="rounded-t-2xl aspect-[4/3] object-cover"
-                                        alt=""
-                                        srcset=""
+                                        alt="{{ $trip->defaultImage->image->alt_text }}"
+                                        width="{{ $trip->defaultImage->image->width }}"
+                                        height="{{ $trip->defaultImage->image->height }}"
                                     />
                                 </a>
                             @else
                                 <img
+                                    loading="lazy"
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-2xl"
+                                    width="389"
+                                    height="292"
+                                    class="rounded-t-2xl aspect-[4/3] object-cover w-fit"
                                 />
                             @endif
                             <div
@@ -68,12 +77,9 @@
                         </div>
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <span
-                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
+                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
-                                <span>
-                                    {{ ceil((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}
-                                </span>
-                                % Off
+                                <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% Off
                             </span>
                         @endif
                     </figure>
@@ -95,7 +101,7 @@
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 aria-label="link"
-                                href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
                             </a>
@@ -104,7 +110,7 @@
                             <ul
                                 class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                             >
-                                @if ($trip->duration_value_day)
+                            @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
                                         class="inline-flex text-tc_sm items-center flex-nowrap"
                                     >
@@ -143,8 +149,13 @@
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ $trip->duration_value_day }}
-                                            {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                            @if($trip->type=='single day')
+                                                {{ $trip->hours?"$trip->hours hrs":"" }}
+                                                {{ $trip->minutes?"$trip->minutes min":"" }}
+                                            @else
+                                                {{ $trip->duration_value_day }}
+                                                {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                            @endif
                                         </span>
                                     </li>
                                 @endif
@@ -210,9 +221,11 @@
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center flex-wrap justify-between gap-4">
                             @if ($trip->defaultPrice !== null)
-                                <span class="inline-flex items-start gap-2">
+                                <span
+                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
+                                >
                                     @if ($trip->defaultPrice->crossed_price !== null)
                                         <del
                                             class="text-tc_sm text-alert-red crossed-price"
@@ -229,8 +242,8 @@
 
                             <x-button
                                 link="true"
-                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
-                                class="inline-block px-6 py-3.5 text-center tour-btn"
+                                href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
+                                class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
                                 View Details
                             </x-button>

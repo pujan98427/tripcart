@@ -8,8 +8,7 @@ const iframeRef = ref<HTMLIFrameElement>();
 const hasLoad = ref(false);
 const iframeBody = ref();
 const { height: bodyHeight } = useElementSize(iframeBody);
-
-const onLoad = () => {
+onMounted(() => {
     nextTick(() => {
         cloneParentHead();
         props.styles?.forEach((el) => {
@@ -26,8 +25,8 @@ const onLoad = () => {
             iframeBody.value = iframeRef.value?.contentWindow?.document.body;
         });
     });
-    
-};
+});
+
 
 
 const cloneParentHead = () => {
@@ -78,15 +77,9 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
 </script>
 
 <template>
-    <div class="tripcart-iframe mx-auto transition-all duration-300 ease-in-out ">
-        <div
-           
-            v-show="$slots.default"
-            class="min-h-[calc(100%_-_79px)] h-full"
-        >
             <iframe
                 ref="iframeRef"
-                class="tripcart-iframe__body"
+                class="tripcart-iframe__body mx-auto transition duration-300 ease-in-out"
                
                 :onload="onLoad"
                 sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
@@ -105,8 +98,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
                 <slot />
             </Teleport>
             </iframe>
-        </div>
-    </div>
+     
 </template>
 <style lang="scss" scoped>
 .tripcart-iframe {
@@ -114,8 +106,8 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
         display: block;
         width: 100%;
         border: 0;
-        height: 100vh;
-        padding-bottom: 79px;
+        height: 100%;
+        // padding-bottom: 79px;
     }
 }
 

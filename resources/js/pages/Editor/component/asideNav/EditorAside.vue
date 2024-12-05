@@ -94,12 +94,12 @@ const handleToggle = (blockType) => {
 const expandDropdown = ref();
 
 const selectedOption = ref("layout");
-const tripsData = ref({});
-const postsData = ref({});
+const tripsData = ref([]);
+const postsData = ref([]);
 const clickedImage = ref(null);
-const destinationsData = ref({});
-const activitiesData = ref({});
-const navigationData = ref({});
+const destinationsData = ref([]);
+const activitiesData = ref([]);
+const navigationData = ref([]);
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
@@ -140,6 +140,14 @@ const getTrips = async (): void => {
         const response = await getAllTrips();
         if (response) {
             tripsData.value = response.data.data.trips;
+            tripsData.value.forEach((trip) => {
+                if(trip.duration_value_day){
+                    const pluralizedDuration = trip.duration_value_day > 1 ? 's' : '';
+                    trip.formattedLabel = `${trip.label} (${trip.duration_value_day} ${trip.duration_type}${pluralizedDuration})`;
+                } else{
+                    trip.formattedLabel = trip.label;
+                }
+            });
         }
     } catch (error) {
         console.log(error);
@@ -876,12 +884,18 @@ function checkAndUpdateContact(formValue, formField) {
                                         v-model="block.trips_id"
                                         :options="tripsData"
                                         class="w-full text-sm"
+                                        label="formattedLabel"
                                         clearable
                                         multiple
                                         v-if="block.value == 'choose_tours'"
                                         placeholder="Select tours"
                                         selectOnTab
                                     >
+                                        <template #selected-option="option">
+                                            <span>{{
+                                                option.label
+                                            }}</span>
+                                        </template>
                                         <template v-slot:no-options>
                                             <span></span>
                                         </template>
@@ -2060,6 +2074,8 @@ function checkAndUpdateContact(formValue, formField) {
                                             :tooltips="false"
                                             :name="block.name"
                                             class="flex-1"
+                                            :max="option.max ? Number(option.max) : 100"
+                                            :min="option.min ? Number(option.min) : 0"
                                         ></Slider>
 
                                         <div class="relative">

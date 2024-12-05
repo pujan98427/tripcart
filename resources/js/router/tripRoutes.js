@@ -169,6 +169,14 @@ export default [
             title: "Currency",
         },
     },
+    {
+        path: "/tours/settings/block-dates",
+        name: "block-dates",
+        component: importFromTrips("BlockDates"),
+        meta: {
+            title: "Block Dates",
+        },
+    },
 
     {
         path: "/tours/settings/price-categories",
@@ -207,11 +215,28 @@ export default [
         },
     },
     {
+        path: "/tours/global-room-setting",
+        name: "trip-global-room-setting",
+        component: importFromTripsSettingDir("GlobalRoomSetting", "Index"),
+        meta: {
+            title: "Global Room Setting",
+            auth: true,
+        },
+    },
+    {
         path: "/media-listing",
         name: "media",
         component: () => import("../pages/Gallery/Index.vue"),
         meta: {
             title: "Media",
+        },
+    },
+    {
+        path: "/deposit-payment",
+        name: "deposit-payment",
+        component: importFromTripsDir("Setting", "DepositPayment"),
+        meta: {
+            title: "Deposit Payment",
         },
     },
 ];

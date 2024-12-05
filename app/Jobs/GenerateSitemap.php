@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\ConsoleEventStatus;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Seo;
@@ -11,12 +12,14 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -27,21 +30,103 @@ class GenerateSitemap implements ShouldQueue
 
     public function handle()
     {
-        $agencies = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')->get();
+        // Initialize the starting point for the ID of the agencies to process.
+        $lastProcessedAgencyId = $this->getLastProcessedAgencyId();
 
-        foreach ($agencies as $agency) {
-            $domain = $this->getDomain($agency);
-            $this->createSitemapDirectory($agency->domain);
+        // Fetch the agencies in batches (4 at a time) from the last processed ID.
+        $agencies = $this->getAgenciesToProcess($lastProcessedAgencyId);
 
-            $sitemap = Sitemap::create();
-            $routes = Route::getRoutes();
-
-            $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
-            $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
-
-            $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
+        // If no agencies are found, exit early.
+        if ($agencies->isEmpty()) {
+            return;
         }
+
+        // Process each agency to generate its sitemap.
+        foreach ($agencies as $agency) {
+            $this->processAgencySitemap($agency);
+        }
+
+        // Update the ConsoleEventStatus with the ID of the last processed agency.
+        $this->updateConsoleEventStatus($agencies->max('id'));
     }
+
+    /**
+     * Get the ID of the last processed agency.
+     *
+     * @return int
+     */
+    private function getLastProcessedAgencyId(): int
+    {
+        // Get the maximum agency ID recorded in the ConsoleEventStatus for today's event.
+        $eventStatus = ConsoleEventStatus::where([
+            'event_flag' => 'generate_sitemap',
+            'event_date' => Carbon::now()->format('Y-m-d')
+        ])->first();
+
+        // If event exists, check if the ID should be reset.
+        if ($eventStatus) {
+            return $eventStatus->event_max_id === Agency::max('id') ? 0 : $eventStatus->event_max_id;
+        }
+
+        return 0; // Default to the beginning if no event record is found.
+    }
+
+    /**
+     * Get agencies to process, based on the last processed agency ID.
+     *
+     * @param int $lastProcessedAgencyId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    private function getAgenciesToProcess(int $lastProcessedAgencyId)
+    {
+        // Fetch agencies starting from the last processed ID, in batches of 5.
+        return Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')
+            ->where('id', '>=', $lastProcessedAgencyId)
+            ->limit(4)
+            ->get();
+    }
+
+    /**
+     * Process each agency to generate its sitemap.
+     *
+     * @param \App\Models\Agency $agency
+     * @return void
+     */
+    private function processAgencySitemap(Agency $agency)
+    {
+        $domain = $this->getDomain($agency);
+
+        // Create the directory structure for the sitemap.
+        $this->createSitemapDirectory($agency->domain);
+
+        // Create a new instance of the sitemap.
+        $sitemap = Sitemap::create();
+
+        // Retrieve all routes for the sitemap.
+        $routes = Route::getRoutes();
+
+        // Add dynamic and static routes to the sitemap.
+        $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
+        $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
+
+        // Write the sitemap to a file in the appropriate directory.
+        $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
+    }
+
+    /**
+     * Update the ConsoleEventStatus with the maximum agency ID processed.
+     *
+     * @param int $maxAgencyId
+     * @return void
+     */
+    private function updateConsoleEventStatus(int $maxAgencyId)
+    {
+        ConsoleEventStatus::updateOrCreate(
+            ['event_flag' => 'generate_sitemap', 'event_date' => Carbon::now()->format('Y-m-d')],
+            ['event_max_id' => $maxAgencyId]
+        );
+    }
+
 
     private function getDomain(Agency $agency): string
     {
@@ -65,7 +150,7 @@ class GenerateSitemap implements ShouldQueue
     private function addStaticRoutesToSitemap(Sitemap $sitemap, $routes, string $domain): void
     {
         foreach ($routes as $route) {
-            $uri = $route->uri();
+            $uri     = $route->uri();
             $methods = $route->methods();
 
             if ($this->shouldAddRouteToSitemap($uri, $methods)) {
@@ -82,8 +167,22 @@ class GenerateSitemap implements ShouldQueue
     private function shouldAddRouteToSitemap(string $uri, array $methods): bool
     {
         $excludedKeywords = [
-            '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire',
-            'sanctum', 'sitemap', '_ignition', '_debugbar'
+            '{',
+            'admin',
+            'api',
+            'user',
+            'checkout',
+            'payments',
+            'password',
+            'livewire',
+            'sanctum',
+            'sitemap',
+            '_ignition',
+            '_debugbar',
+            'get-laravel-permission-to-vuejs',
+            'robots',
+            'generate-thumbnail',
+            'cron'
         ];
 
         if (!in_array('GET', $methods)) {
@@ -103,18 +202,26 @@ class GenerateSitemap implements ShouldQueue
     {
         $seo = Seo::where('agency_id', $agency->id)->first();
 
-        $seoTrip = data_get($seo, 'trip');
+        $seoTrip        = data_get($seo, 'trip');
         $seoDestination = data_get($seo, 'destination');
-        $seoActivity = data_get($seo, 'activity');
-        $seoCategory = data_get($seo, 'post_category');
-        $seoPost = data_get($seo, 'post');
+        $seoActivity    = data_get($seo, 'activity');
+        $seoCategory    = data_get($seo, 'post_category');
+        $seoPost        = data_get($seo, 'post');
 
-        $this->addSeoRoutesToSitemap($sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost, $domain);
+        $this->addSeoRoutesToSitemap(
+            $sitemap,
+            $seoTrip,
+            $seoDestination,
+            $seoActivity,
+            $seoCategory,
+            $seoPost,
+            $domain
+        );
         $this->addTripsToSitemap($sitemap, $agency, $seoTrip, $domain);
         $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
         $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
         $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
-        $this->addPostsToSitemap($sitemap, $agency, $domain);   
+        $this->addPostsToSitemap($sitemap, $agency, $domain);
         $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
         $this->addUsersToSitemap($sitemap, $agency, $domain);
     }
@@ -124,7 +231,7 @@ class GenerateSitemap implements ShouldQueue
         $posts = Post::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($posts as $post) {
-            $url = $this->formatUrl($domain, "/blog/{$post->slug}");
+            $url = $this->formatUrl($domain, "/{$post->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -147,8 +254,15 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addSeoRoutesToSitemap(Sitemap $sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost, string $domain): void
-    {
+    private function addSeoRoutesToSitemap(
+        Sitemap $sitemap,
+        $seoTrip,
+        $seoDestination,
+        $seoActivity,
+        $seoCategory,
+        $seoPost,
+        string $domain
+    ): void {
         $tripUrl = $this->formatUrl($domain, "/{$seoTrip}");
         $sitemap->add(
             Url::create($tripUrl)
@@ -180,10 +294,22 @@ class GenerateSitemap implements ShouldQueue
 
     private function addDestinationsToSitemap(Sitemap $sitemap, Agency $agency, $seoDestination, string $domain): void
     {
-        $destinations = TripDestination::where('agency_id', $agency->id)->get(['slug']);
+        $destinations = TripDestination::query()
+            ->with("parentDestination")
+            ->select("id", "slug", "parent_id")
+            ->where('agency_id', $agency->id)
+            ->get();
 
         foreach ($destinations as $destination) {
-            $url = $this->formatUrl($domain, "/{$seoDestination}/{$destination->slug}");
+            if ($destination->parentDestination) {
+                $url = $this->formatUrl(
+                    $domain,
+                    "/{$seoDestination}/{$destination->parentDestination->slug}/{$destination->slug}"
+                );
+            } else {
+                $url = $this->formatUrl($domain, "/{$seoDestination}/{$destination->slug}");
+            }
+
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -194,19 +320,23 @@ class GenerateSitemap implements ShouldQueue
 
     private function addPostCategoriesToSitemap(Sitemap $sitemap, Agency $agency, $seoCategory, string $domain): void
     {
-        $postCategories = PostCategory::where('agency_id', $agency->id)->get(['slug']);
+        $postCategories = PostCategory::query()
+            ->with("parentPostCategory")
+            ->select("id", "slug", "parent_id")
+            ->where('agency_id', $agency->id)
+            ->get();
 
         foreach ($postCategories as $postCategory) {
-            $categoryUrl = $this->formatUrl($domain, "/category/{$postCategory->slug}");
+            if ($postCategory->parentPostCategory) {
+                $url = $this->formatUrl(
+                    $domain,
+                    "/{$seoCategory}/{$postCategory->parentPostCategory->slug}/{$postCategory->slug}"
+                );
+            } else {
+                $url = $this->formatUrl($domain, "/{$seoCategory}/{$postCategory->slug}");
+            }
             $sitemap->add(
-                Url::create($categoryUrl)
-                    ->setPriority(0.8)
-                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
-            );
-
-            $seoCategoryUrl = $this->formatUrl($domain, "/{$seoCategory}/{$postCategory->slug}");
-            $sitemap->add(
-                Url::create($seoCategoryUrl)
+                Url::create($url)
                     ->setPriority(0.8)
                     ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
             );
@@ -215,10 +345,18 @@ class GenerateSitemap implements ShouldQueue
 
     private function addBlogPagesToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
-        $pages = BlogPage::where('agency_id', $agency->id)->get(['slug']);
+        $pages = BlogPage::query()
+            ->with(['parent'])
+            ->select("id", "slug", "parent_id")
+            ->where('agency_id', $agency->id)
+            ->get();
 
         foreach ($pages as $page) {
-            $url = $this->formatUrl($domain, "/{$page->slug}");
+            if ($page->parent) {
+                $url = $this->formatUrl($domain, "/{$page->parent->slug}/{$page->slug}");
+            } else {
+                $url = $this->formatUrl($domain, "/{$page->slug}");
+            }
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)

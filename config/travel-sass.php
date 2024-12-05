@@ -52,14 +52,31 @@ return [
     'brevo_api_key' => env('BREVO_API'),
 
     /**
-     * Trip cart user list id
+     * Tripcart user list id
      */
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 
     /**
-     * Trip cart user expired days
+     * Tripcart usages notification percentage
      */
-    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS',30),
+    'notify_on_email_usages_percentage' => env('NOTIFY_ON_EMAIL_USAGES_PERCENTAGE', 95),
+    'notify_on_storage_usages_percentage' => env('NOTIFY_ON_STORAGE_USAGES_PERCENTAGE', 95),
+    'notify_on_team_usages_percentage' => env('NOTIFY_ON_TEAM_USAGES_PERCENTAGE', 95),
+    /**
+     * Tripcart access controlling
+     */
+    'allow_basic_plan_to_trial_access' => env('ALLOW_BASIC_PLAN_TO_TRIAL_ACCESS', false),
+    'allowed_email_notifications_size_to_trial_access' => env('ALLOWED_EMAIL_NOTIFICATIONS_SIZE_TO_TRIAL_ACCESS', 1000),
+    'allowed_team_members_size_to_trial_access' => env('ALLOWED_TEAM_MEMBERS_SIZE_TO_TRIAL_ACCESS', 3),
+    'allowed_files_storage_size_to_trial_access' => env('ALLOWED_FILES_STORAGE_SIZE_TO_TRIAL_ACCESS', 10),
+    'allowed_deposit_payment_size_to_trial_access' => env('ALLOWED_DEPOSIT_PAYMENT_SIZE_TO_TRIAL_ACCESS', 1),
+    'allowed_accommodation_size_to_trial_access' => env('ALLOWED_ACCOMMODATION_SIZE_TO_TRIAL_ACCESS', 1),
+    'allowed_booking_fee_size_to_trial_access' => env('ALLOWED_BOOKING_FEE_SIZE_TO_TRIAL_ACCESS', 1),
+    /**
+     * Tripcart user expired days
+     */
+    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS', 30),
+    'website_deletion_days_after_trial_expired' => env('WEBSITE_DELETION_DAYS_AFTER_TRIAL_EXPIRED', 30),
 
     /*
     * URLs
@@ -71,29 +88,29 @@ return [
      * Cloudflare Credentials
      */
     'cloudflare' => [
-        "email" => env('CLOUDFLARE_EMAIL',''),
-        "account_id" => env('CLOUDFLARE_ACCOUNT_ID',''),
-        "auth_token" => env('CLOUDFLARE_AUTH_TOKEN',''),
-        "global_api_key" => env('CLOUDFLARE_GLOBAL_API_KEY',''),
+        "email" => env('CLOUDFLARE_EMAIL', ''),
+        "account_id" => env('CLOUDFLARE_ACCOUNT_ID', ''),
+        "auth_token" => env('CLOUDFLARE_AUTH_TOKEN', ''),
+        "global_api_key" => env('CLOUDFLARE_GLOBAL_API_KEY', ''),
     ],
     'default_password' => 'J3V1@gB&!Sf4h2hjMwzYK',
     /**
      * Encryption
      */
     'encryption' => [
-        'key' => env('ENCRYPTION_KEY','my_secret_key'),
-        'iv' => env('ENCRYPTION_IV','1234567890123456'),
+        'key' => env('ENCRYPTION_KEY', 'my_secret_key'),
+        'iv' => env('ENCRYPTION_IV', '1234567890123456'),
     ],
     /**
      *     Secondary Mail SMTP Config
      */
-    'secondary_smtp_config'=>[
-        'transport' => 'smtp',
-        'host' => 'smtp.maileroo.com',
-        'port' => '587',
-        'encryption'=>'tls',
-        'username' => 'notifications@tripcart.site',
-        'password' => 'd7f802322352c0e4eaa57b33',
+    'secondary_smtp_config' => [
+        'transport' => env('SECONDARY_MAIL_MAILER','smtp'),
+        'host' => env('SECONDARY_MAIL_HOST','smtp.maileroo.com'),
+        'port' => env('SECONDARY_MAIL_PORT','587'),
+        'encryption' => env('SECONDARY_MAIL_ENCRYPTION','tls'),
+        'username' => env('SECONDARY_MAIL_USERNAME','notifications@tripcart.site'),
+        'password' => env('SECONDARY_MAIL_PASSWORD','d7f802322352c0e4eaa57b33'),
     ],
     /**
      *     Google Tag Manager
@@ -101,4 +118,9 @@ return [
     'gtm' => [
         'id' => env('GTM_ID'),
     ],
+
+    /**
+     * Cybersource Checkout URL
+     */
+    'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/pay'),
 ];

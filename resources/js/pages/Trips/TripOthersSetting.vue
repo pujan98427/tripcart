@@ -6,7 +6,7 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import { getAllTools } from "@/editorjs/editorTools.ts";
@@ -87,7 +87,13 @@ const updateOtherInfo = async (payload:any) => {
         toast.error("Unable to save other info");
     }
 };
-
+watch(
+    generalTrip,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"others", blocks: generalTrip.value?.other_info?.blocks });
+    },
+    { deep: true },
+);
 const selectedEditorTools = getAllTools();
 </script>
 <template>

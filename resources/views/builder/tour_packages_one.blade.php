@@ -16,14 +16,14 @@
     class="m-[var(--section-spacing)] relative tour-package-section"
 >
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
+        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto px-4">
             {{ $layout_settings[0]->value }}
         </h2>
     @endif
 
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
         <p
-            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto px-4"
         >
             {{ $layout_settings[1]->value }}
         </p>
@@ -38,21 +38,30 @@
             >
                 <figure class="relative aspect-[4/3] tour-thumbnail">
                     <a
-                        href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                         aria-label="link"
                     >
                         @if ($trip->defaultImage)
                             <img
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                                class="rounded-t-2xl w-full h-full object-cover"
-                                alt=""
-                                srcset=""
+                                loading="lazy"
+                                @if($trip->defaultImage->thumbnail_path)
+                                    src="{{$trip->defaultImage->thumbnail_path}}"
+                                @else
+                                    src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                @endif
+                                class="rounded-t-2xl w-full aspect-[4/3] h-full object-cover"
+                                alt="{{ $trip->defaultImage->image->alt_text }}"
+                                width="{{ $trip->defaultImage->image->width }}"
+                                height="{{ $trip->defaultImage->image->height }}"
                             />
                         @else
                             <img
+                                loading="lazy"
                                 src="/images/blocks/blog/blog-2.jpg"
                                 alt="tour fallback image"
                                 class="rounded-t-lg w-full h-full object-cover"
+                                width="403"
+                                height="302"
                             />
                         @endif
                     </a>
@@ -63,8 +72,7 @@
                             <span
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                             >
-                                {{ ceil((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}%
-                                Off
+                                {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% Off
                             </span>
                         </div>
                     @endif
@@ -87,7 +95,7 @@
                         <a
                             class="hover:text-[rgba(var(--primary-color-100),1)]"
                             aria-label="link"
-                            href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                         >
                             {{ $trip->name }}
                         </a>
@@ -96,7 +104,7 @@
                         <ul
                             class="flex items-center gap-3 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                         >
-                            @if ($trip->duration_value_day)
+                            @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                 <li
                                     class="inline-flex text-tc_sm items-center flex-nowrap"
                                 >
@@ -135,8 +143,13 @@
                                                 </defs>
                                             </svg>
                                         </span>
-                                        {{ $trip->duration_value_day }}
-                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                        @if($trip->type=='single day')
+                                            {{ $trip->hours?"$trip->hours hrs":"" }}
+                                            {{ $trip->minutes?"$trip->minutes min":"" }}
+                                        @else
+                                            {{ $trip->duration_value_day }}
+                                            {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                        @endif
                                     </span>
                                 </li>
                             @endif
@@ -227,7 +240,7 @@
 
                         <x-button
                             link="true"
-                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             outline="true"
                             class="px-6 py-3.5 inline-block group md:whitespace-nowrap relative text-center overflow-hidden rounded-lg font-medium transition-all tour-btn"
                         >
@@ -238,8 +251,8 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
                 href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
@@ -248,6 +261,6 @@
             >
                 {{ $layout_settings[4]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>

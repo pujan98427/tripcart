@@ -9,6 +9,7 @@ use App\Http\Resources\BookingShowResource;
 use App\Models\Booking;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
+use App\Services\Booking\BookingService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,7 @@ class BookingController extends Controller
     public function show(string $slug)
     {
         $booking = Booking::with([
-            'trip', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
+            'trip', 'bookingDate', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
             ->where('agency_id', userAgency('id'))
             ->where('slug', $slug)
@@ -41,6 +42,7 @@ class BookingController extends Controller
 
         $price_details    = [];
         $extra_services   = [];
+        $rooms   = [];
         $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
             userAgency('id'))->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
@@ -48,11 +50,13 @@ class BookingController extends Controller
         foreach ($booking->bookkeepings as $bookkeeping) {
             if ($bookkeeping->accountable_type == "App\Models\TripPriceCategory") {
                 $price_details[$bookkeeping->accountable->slug] = [
-                    "label"    => $bookkeeping->accountable->label,
-                    "slug"     => $bookkeeping->accountable->slug,
-                    "quantity" => $bookkeeping->quantity,
-                    "price"    => $bookkeeping->base_price - $bookkeeping->discount_amount,
-                    "cost"     => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                    "label"      => $bookkeeping->accountable->label,
+                    "slug"       => $bookkeeping->accountable->slug,
+                    "quantity"   => $bookkeeping->quantity,
+                    "price"      => $bookkeeping->base_price - $bookkeeping->discount_amount,
+                    "cost"       => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                    'discount'   => $bookkeeping->discount_amount,
+                    'base_price' => $bookkeeping->base_price,
                 ];
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
@@ -63,15 +67,44 @@ class BookingController extends Controller
                     "base_price" => $bookkeeping->base_price,
                 ];
             }
+
+            if ($bookkeeping->accountable_type == "App\Models\TripRoomSetting") {
+                $rooms[] = [
+                    "title"      => $bookkeeping->accountable->globalRoomSetting->room_type ?? "Deleted Room",
+                    "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
+                    "quantity"   => $bookkeeping->quantity,
+                    "base_price" => $bookkeeping->base_price,
+                ];
+            }
         }
 
+        $currency     = userAgency('currency');
+        $bookingFeeData = userAgency()->bookingfee;
+        if ($bookingFeeData) {
+            $booking_fee  = [
+                "show_booking_fee" => $bookingFeeData->show_booking_fee,
+                "amount" => $booking->booking_fee,
+                "label"    => $bookingFeeData->booking_fee_label,
+                'tooltip'  => $bookingFeeData->booking_fee_tooltip,
+            ];
+        }else{
+            $booking_fee  = [
+                "show_booking_fee" => false,
+                "amount" => 0,
+                "label"    => null,
+                'tooltip'  => null,
+            ];
+        }
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
+            "currency"         => $currency,
             "nationalities"    => $nationalities,
             "extra_services"   => $extra_services,
+            'rooms'            => $rooms,
             "price_details"    => $price_details,
             "price_categories" => $price_categories,
             "trip_prices"      => $trip_prices,
+            "booking_fee"      => $booking_fee,
         ]);
     }
 
@@ -104,15 +137,9 @@ class BookingController extends Controller
                 return $bookkeeping;
             });
 
-            $booking->subtotal = $bookkeepings->sum("subtotal");
-            $booking->discount = $bookkeepings->sum("discount");
-            $booking->amount   = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            if (array_key_exists("mark_complete", $request["booking"])) {
-                $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-                $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
-            } elseif ($booking->completedPayment) {
-                $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            }
+            $booking->subtotal   = $bookkeepings->sum("subtotal");
+            $booking->discount   = $bookkeepings->sum("discount");
+            $booking->amount     = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
             $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
             $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
@@ -142,6 +169,28 @@ class BookingController extends Controller
             return ApiResponse::error([], $e->getMessage(), 500);
         }
 
+        return ApiResponse::success([], "Updated Successfully");
+    }
+
+    public function markAsComplete(Request $request, $slug)
+    {
+        $booking = Booking::where("slug", $slug)->first();
+        if (is_null($booking)) {
+            return ApiResponse::error([], "Booking not found", 404);
+        }
+
+        $booking->paid_amount           = $booking->amount;
+        $booking->manually_completed    = true;
+        $booking->manually_completed_by = auth()->user()->id;
+        $booking->manually_completed_at = now();
+        $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
+        $booking->is_payment_settled = true;
+        $booking->save();
+
+//        if not partial paid booking
+        if(!$booking->paid_amount || !$booking->deposit_amount) {
+            BookingService::bookingCount($booking);
+        }
         return ApiResponse::success([], "Updated Successfully");
     }
 }

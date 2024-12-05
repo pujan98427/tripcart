@@ -25,7 +25,7 @@ export type globalSetting = {
             font_family: {
                 type: "select",
                 text: "Font Family",
-                value: "Inter, sans-serif",
+                value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
             },
             font_size: {
                 type: "slider",
@@ -42,7 +42,7 @@ export type globalSetting = {
             font_family: {
                 type: "select",
                 text: "Font Family",
-                value: "Inter, sans-serif",
+                value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
             },
             font: {
                 type: "text",
@@ -158,7 +158,7 @@ export type globalSetting = {
         bottom_offset: {
             type: "slider",
             text: "Bottom Offset",
-            value: 20,
+            value: 70,
             unit: "px",
         },
     };

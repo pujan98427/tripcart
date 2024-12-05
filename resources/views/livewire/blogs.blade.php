@@ -1,16 +1,18 @@
 @extends("layouts.master")
 
-<style>
-    :root {
-        --section-spacing: 40px 0 0 0;
-    }
-
-    @media screen and (min-width: 767px) {
+@push("styles")
+    <style>
         :root {
-            --section-spacing: 96px 0 0 0;
+            --section-spacing: 40px 0 0 0;
         }
-    }
-</style>
+
+        @media screen and (min-width: 767px) {
+            :root {
+                --section-spacing: 96px 0 0 0;
+            }
+        }
+    </style>
+@endpush
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => "Blogs"])
 @endsection
@@ -40,26 +42,53 @@
                 <div
                     class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
                 >
-                    @foreach ($posts as $post)
+                    @foreach ($posts as $index => $post)
                         <div>
                             <figure class="aspect-[4/3] overflow-hidden">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    aria-label="link"
                                 >
                                     @if ($post->featured_image)
-                                        <img
-                                            src="{{ $post->featured_image }}"
-                                            width="100%"
-                                            class="rounded-t-2xl w-full h-full object-cover"
-                                            alt=""
-                                            srcset=""
-                                        />
+                                        @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
+                                            <img
+                                                loading="lazy"
+                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? $post->galleries->first()->mobile_thumbnail : $post->featured_image }}"
+                                                width="100%"
+                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @else
+                                            <img
+                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? $post->galleries->first()->mobile_thumbnail : $post->featured_image }}"
+                                                width="100%"
+                                                class="rounded-t-2xl w-full h-full object-cover"
+                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @endif
                                     @else
-                                        <img
-                                            src="/images/blocks/blog/blog-2.jpg"
-                                            alt="blog fallback image"
-                                            class="rounded-t-2xl w-full h-full fallback-img"
-                                        />
+                                        @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
+                                            <img
+                                                loading="lazy"
+                                                src="/images/blocks/blog/blog-2.jpg"
+                                                alt="blog fallback image"
+                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @else
+                                            <img
+                                                src="/images/blocks/blog/blog-2.jpg"
+                                                alt="blog fallback image"
+                                                class="rounded-t-2xl w-full h-full fallback-img"
+                                                width="425"
+                                                height="319"
+                                            />
+                                        @endif
                                     @endif
                                 </a>
                             </figure>
@@ -72,6 +101,7 @@
                                             <a
                                                 href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                                aria-label="link"
                                             >
                                                 {{ $postCategory->title }}
                                             </a>
@@ -79,6 +109,7 @@
                                             <a
                                                 href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                                aria-label="link"
                                             >
                                                 {{ $postCategory->title }}
                                             </a>
@@ -89,6 +120,7 @@
                                     <a
                                         href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
+                                        aria-label="link"
                                     >
                                         {{ $post->title }}
                                     </a>
@@ -102,6 +134,7 @@
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                     class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
+                                    aria-label="link"
                                 >
                                     Read more
                                     <span

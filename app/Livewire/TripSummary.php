@@ -2,74 +2,102 @@
 
 namespace App\Livewire;
 
+use App\Enums\DepositType;
+use App\Models\BookingFee;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Support\Facades\Session;
 
 class TripSummary extends Component
 {
     use CheckoutTraits;
 
     public $type = 'desktop';
-
     public $trip = [];
-
+    public $params = [];
     public $tripDates = [];
-
     public array $categoryId = [];
-
     public $priceCategories = [];
-
     public $dateWithPrice = [];
-
     public $maxPax = 0;
-
     public array $travellerDetail = [];
-
     public array $initialPriceForReference = [];
     public array $initialServicesForReference = [];
-
     public int $travellerSubtotal = 0;
-
+    public int $bookingFeePrice = 0;
     public int $travellerDiscount = 0;
     public $extraServices = [];
+    public array $tripRoomsSummary = [];
+    public int $tripRoomPriceTotal = 0;
     public int $extraServiceSubtotal = 0;
     public $currency = '';
     public $oldData = [];
+    public $bookingFee = [];
+    public $partialPayment = false;
+    public $depositAmount = 0;
+    public $paymentOption = 'full';
+    public $depositType;
+    public $depositValue;
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
-    {
-        $this->trip = $trip;
-        $this->tripDates = $tripDates;
+    public function mount(
+        Trip $trip,
+        $params,
+        Collection $tripDates,
+        Collection $categories,
+        TripDate $date,
+        $extraServices,
+        string $type,
+        $currency,
+        $oldData,
+        $bookingFee,
+        $tripRooms
+    ): void {
+        $this->trip          = $trip;
+        $this->params          = $params;
+        $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
         $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
         $this->priceCategories = $categories;
-        $this->extraServices = $extraServices;
-        $this->type = $type;
-        $formattedStartDate = DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
-        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $this->dateWithPrice->id, $formattedStartDate);
-        $this->maxPax = $this->dateWithPrice->total_pax ? $this->dateWithPrice->total_pax - $bookingsCount : null;
-        $this->currency = $currency;
+        $this->extraServices   = $extraServices;
+        $this->type            = $type;
+        $formattedStartDate    = isset($params['on'])?$params['on']:DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        if($trip->type=="single day" && isset($params['time'])){
+            $formattedStartDate = "$formattedStartDate ".$params['time'].":00";
+        }else{
+            $formattedStartDate = "$formattedStartDate 00:00:00";
+        }
+        $bookingsCount         = BookingService::getAvailableBookingCount(
+            $trip->id,
+            $this->dateWithPrice->id,
+            $formattedStartDate
+        );
+        $this->maxPax          = $this->dateWithPrice->total_pax ? $this->dateWithPrice->total_pax - $bookingsCount : null;
+        $this->currency        = $currency;
+        $this->bookingFee      = $bookingFee;
         $this->generateInitialPrice();
         if ($oldData && $oldData['category']) {
             foreach ($oldData['category'] as $category) {
-                for ($i=0; $i < $category['quantity']; $i++) {
+                for ($i = 0; $i < $category['quantity']; $i++) {
                     $this->updateTravelerCount($category['category']);
                 }
             }
-        }else{
+        } else {
             $this->updateTravelerCount($categories[0]['id']);
         }
-        if ($oldData && $oldData['extra']) {
+        if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
                 foreach ($this->extraServices as $key => $service) {
-                    foreach ($service->extra_service_items  as $service_item) {
+                    foreach ($service->extra_service_items as $service_item) {
                         if ($extraservice['extra'] == $service_item->slug) {
                             $this->updateExtraServicePrice($service_item->toArray(), $extraservice['quantity']);
                         }
@@ -77,32 +105,29 @@ class TripSummary extends Component
                 }
             }
         }
+        if (isset($oldData["trip_rooms"])) {
+            $this->updateTripRoomPrice($tripRooms->toArray());
+        }
     }
 
-    #[On('update-traveller-count')]
-    public function updateTravelerCount(int $id, string $type = 'add'): void
+    #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
+        $this->dispatch('update-deposit-amount');
+
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-
             $this->calculateGroupDiscount($id);
-
             $this->generateSubtotalAndDiscount();
-
             return;
         }
-
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-
-            $this->calculateDecreasingGroupDiscount($id);
-
+            $this->calculateGroupDiscount($id);
             $this->generateSubtotalAndDiscount();
         }
     }
 
-    #[On('update-extra-service')]
-    public function updateExtraServicePrice(array $service_item, int $quantity): void
+    #[On('update-extra-service')] public function updateExtraServicePrice(array $service_item, int $quantity): void
     {
         if (count($this->initialServicesForReference) < 1) {
             $this->generateServicePrice();
@@ -110,104 +135,145 @@ class TripSummary extends Component
         $this->extraServiceSubtotal = 0;
         foreach ($this->initialServicesForReference as $index => $service_reference) {
             if ($service_reference['id'] == $service_item['extra_service_id']) {
-                $service_reference['service_title'] = $service_item['title'];
-                $service_reference['price'] = $service_item['price'];
-                $service_reference['quantity'] = $quantity;
-                $service_reference['service_id'] = $service_item['extra_service_id'];
-                $service_reference['service_item_slug'] = $service_item['slug'];
+                $service_reference['service_title']               = $service_item['title'];
+                $service_reference['price']                       = $service_item['price'];
+                $service_reference['quantity']                    = $quantity;
+                $service_reference['service_id']                  = $service_item['extra_service_id'];
+                $service_reference['service_item_slug']           = $service_item['slug'];
                 $service_reference['initialServicesForReference'] = intval($service_reference['price']) * intval($service_reference['quantity']);
-                $this->initialServicesForReference[$index] = $service_reference;
-                $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
+                $this->initialServicesForReference[$index]        = $service_reference;
+                $this->extraServiceSubtotal                       += intval($service_reference['price']) * intval($service_reference['quantity']);
             } else {
                 $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             }
         }
+        $this->dispatch('update-deposit-amount');
     }
 
-    #[Computed]
-    public function totalTraveller(): int
+    #[On('update-total-rooms')] public function updateTripRoomPrice(array $trip_rooms): void
+    {
+        $this->tripRoomsSummary   = [];
+        $this->tripRoomPriceTotal = 0;
+        foreach ($trip_rooms as $trip_room) {
+            if ($trip_room['quantity'] > 0) {
+                $room["room_type"]                = $trip_room['global_room_setting']['room_type'];
+                $room["global_room_setting_slug"] = $trip_room['global_room_setting']['slug'];
+                $room["price"]                    = $trip_room['price'];
+                $room["quantity"]                 = $trip_room['quantity'];
+                $room["travellers_count"]         = $trip_room['travellers_count'];
+                $this->tripRoomsSummary[]         = $room;
+                $this->tripRoomPriceTotal         += intval($trip_room['price']) * $trip_room['quantity'];
+            }
+        }
+        $this->dispatch('update-deposit-amount');
+    }
+
+    #[Computed] public function totalTraveller(): int
     {
         $total = 0;
-
         foreach ($this->travellerDetail as $count) {
             $total += $count;
         }
-
-        if($this->maxPax){
-            if($total == $this->maxPax){
+        if ($this->maxPax) {
+            if ($total == $this->maxPax) {
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
-            }else if($total < $this->maxPax){
-                $this->dispatch('update-is-allowed', true, 'add');
-                $this->dispatch('update-is-allowed', true, 'sub');
+                $this->dispatch('update-limit-status', true);
+            } else {
+                if ($total < $this->maxPax) {
+                    $this->dispatch('update-is-allowed', true, 'add');
+                    $this->dispatch('update-is-allowed', true, 'sub');
+                    $this->dispatch('update-limit-status', false);
+                }
             }
-        } else{
+        } else {
             $this->dispatch('update-is-allowed', true, 'add');
             $this->dispatch('update-is-allowed', true, 'sub');
+            $this->dispatch('update-limit-status', false);
         }
-
+        $this->dispatch('update-is-disabled', 'add', false);
+        $this->dispatch('update-is-disabled', 'sub', false);
         return $total;
     }
 
     #[Computed]
     public function travellerTotalPrice(): int
     {
-        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal;
+        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal;
+    }
+
+    #[Computed]
+    public function travellerSubTotalPrice(): int
+    {
+        return $this->travellerSubtotal - $this->travellerDiscount;
+    }
+
+    #[Computed]
+    public function travellerBookingFee(): int
+    {
+        if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
+            return 0;
+        }
+        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal) * $this->bookingFee->booking_fee_percentage / 100;
+    }
+
+    #[Computed] public function travellerTotalGrandPrice(): int
+    {
+        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->travellerBookingFee + $this->tripRoomPriceTotal;
     }
 
     public function generateInitialPrice(): void
     {
         $tempPrice = [];
-
         if ($this->dateWithPrice->prices->count() > 0) {
-
             foreach ($this->dateWithPrice->prices as $price) {
                 $tempPrice[] = [
-                    'category_id' => $price->trip_price_category_id,
+                    'category_id'   => $price->trip_price_category_id,
                     'selling_price' => $price->selling_price,
                     'crossed_price' => $price->crossed_price
                 ];
             }
-
             foreach ($tempPrice as $temp) {
                 foreach ($this->priceCategories as $category) {
-
                     if ($category->id === $temp['category_id']) {
-                        $discount_condition_check = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+                       $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                         $this->initialPriceForReference[] = [
-                            'label' => $category->localized ?? $category->label,
-                            'category' => $category->id,
-                            'selling_price' => $temp['selling_price'],
-                            'crossed_price' => $temp['crossed_price'],
-                            'discount_amount' => $temp['crossed_price'] - $temp['selling_price'],
-                            'discount_percentage' => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                            'label'                 => $category->localized ?? $category->label,
+                            'category'              => $category->id,
+                            'initial_selling_price' => $temp['selling_price'],
+                            'selling_price'         => $temp['selling_price'],
+                            'crossed_price'         => $temp['crossed_price'],
+                            'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+                            'discount_percentage'   => $discount_condition_check ? roundOff((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                            // 'discount_amount'       => 0,
+                            // 'discount_percentage'   => 0,
                         ];
                     }
                 }
             }
-
             return;
         }
-
         foreach ($this->trip->prices as $price) {
             $tempPrice[] = [
-                'category_id' => $price->trip_price_category_id,
+                'category_id'   => $price->trip_price_category_id,
                 'selling_price' => $price->selling_price,
                 'crossed_price' => $price->crossed_price
             ];
         }
-
         foreach ($tempPrice as $temp) {
             foreach ($this->priceCategories as $category) {
                 if ($category->id === $temp['category_id']) {
-                    $discount_condition_check = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+//                    $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                     $this->initialPriceForReference[] = [
-                        'label' => $category->localized ?? $category->label,
-                        'category' => $category->id,
-                        'selling_price' => $temp['selling_price'],
-                        'crossed_price' => $temp['crossed_price'],
-                        'discount_amount' => $temp['crossed_price'] - $temp['selling_price'],
-                        'discount_percentage' => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                        'label'                 => $category->localized ?? $category->label,
+                        'category'              => $category->id,
+                        'initial_selling_price' => $temp['selling_price'],
+                        'selling_price'         => $temp['selling_price'],
+                        'crossed_price'         => $temp['crossed_price'],
+//                        'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+//                        'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                        'discount_amount'       => 0,
+                        'discount_percentage'   => 0,
                     ];
                 }
             }
@@ -217,16 +283,69 @@ class TripSummary extends Component
     public function generateServicePrice()
     {
         foreach ($this->extraServices as $service) {
-            $item = $service->extra_service_items->first();
-            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0,'service_item_slug'=>$item->slug]);
+            $item                                = $service->extra_service_items->first();
+            $this->initialServicesForReference[] = [
+                'id'                => $service->id,
+                'title'             => $service->title,
+                'service_title'     => $item->title,
+                'price'             => $item->price,
+                'quantity'          => 0,
+                'service_item_slug' => $item->slug
+            ];
         }
         foreach ($this->initialServicesForReference as $service) {
             $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
         }
     }
 
-    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+
+    public function render(): View|\Illuminate\Foundation\Application|Factory|Application
+
     {
         return view('livewire.trip-summary');
     }
+
+    #[On('update-deposit-amount')]
+    public function updateTotalPayment($type = null)
+    {
+        $this->togglePaymentOption($type);
+        $this->setDepositData();
+
+        if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
+            $this->depositAmount = $this->totalTraveller * $this->depositValue;
+        } else {
+            $this->depositAmount = ($this->depositValue / 100) * $this->travellerTotalGrandPrice;
+        }
+
+        $this->dispatch('update-deposit', $this->depositAmount);
+    }
+
+    public function togglePaymentOption()
+    {
+        $type = Session::get('paymentOption');
+        if ($type == 'partial') {
+            $this->partialPayment = true;
+        } else {
+            $this->partialPayment = false;
+        }
+    }
+
+    public function setDepositData()
+    {
+        if ($this->trip->deposit_value) {
+            $this->depositType  = $this->trip->deposit_type;
+            $this->depositValue = $this->trip->deposit_value;
+        } else {
+            $this->depositType  = agency()->deposit_type;
+            $this->depositValue = agency()->deposit_value;
+        }
+
+        if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
+            $this->depositAmount = $this->depositValue;
+        } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
+            $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
+        }
+    }
+
+
 }

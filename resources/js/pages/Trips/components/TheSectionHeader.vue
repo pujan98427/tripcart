@@ -18,6 +18,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useAccountStore } from "@/store/account.store";
 import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -26,6 +27,7 @@ const accountStore = useAccountStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const router = useRouter();
 const tripSeo = ref(false);
+const seoSnippets = ref(false);
 const toggleTitleContenteditable = ref(false);
 const { emitEvent } = useEventBus();
 const props = defineProps({
@@ -87,6 +89,7 @@ const cancelDelete = (): void => {
 async function savedAsPublished() {
     try {
         tripCheckerStack.value.is_published = true;
+        emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
             is_published: true,
@@ -100,6 +103,7 @@ async function savedAsPublished() {
 async function savedAsDraft() {
     try {
         tripCheckerStack.value.is_published = false;
+        emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
             is_published: false,
@@ -113,10 +117,15 @@ async function savedAsDraft() {
 function toggleSeoModal() {
     tripSeo.value = !tripSeo.value;
 }
-
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
+    tripSeo.value = !tripSeo.value;
+}
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    tripSeo.value = false;
+    seoSnippets.value = false;
 }
 
 const emits = defineEmits(["toggleImageModalGeneral", "updateSelectedImages"]);
@@ -196,7 +205,7 @@ function toggleContentEditable() {
         </div>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink :url="tripUrl" />
+            <PreviewLink :url="tripUrl" :darkColor="true" />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
@@ -277,7 +286,7 @@ function toggleContentEditable() {
         />
     </transition>
     <PageSeoSetting
-        v-if="tripSeo && props.pageId"
+        v-if="seoSnippets && props.pageId"
         :description="useTrip.generalTrip.description"
         :page-id="props.pageId"
         :agency-id="accountStore.companyProfile.id"
@@ -289,6 +298,19 @@ function toggleContentEditable() {
         @closeModal="closeSeoModal"
         @openSeoGallery="toggleImageModalGeneral"
         @selectSeoImage="selectSeoImage"
+    />
+    <SeoAnalyzer
+        v-if="props.pageId"
+        :mode="tripSeo"
+        :page-id="props.pageId"
+        :agency-id="accountStore.companyProfile.id"
+        page-type="trip"
+        :url="tripUrl"
+        :title="useTrip.generalTrip?.name"
+        :content="{}"                    
+        :focus-keywords="useTrip.generalTrip?.focus_keywords??[]" 
+        @handleSeoModal="handleSeoModal"
+        @closeSeoAnalyzer="closeSeoAnalyzer"
     />
 </template>
 <style>

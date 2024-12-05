@@ -31,7 +31,7 @@ class ActivityController extends Controller
             ['url' => '#', 'label' => 'Activities'],
         ];
         $activity_cache_name = "activities_list_" . clientDomainKey();
-        if (Cache::get($activity_cache_name)) {
+        if (Cache::has($activity_cache_name)) {
             $activities = Cache::get($activity_cache_name);
             return view(
                 'frontend.activities.index',
@@ -76,8 +76,10 @@ class ActivityController extends Controller
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()) {
-            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
+        $seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()?: new \stdClass();
+        $socialSettings  = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
             $mapper = new SeoMapper();
             $seoMataHeaders = $mapper->toArray($seoMataHeader);
         }

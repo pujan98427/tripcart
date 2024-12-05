@@ -41,15 +41,25 @@
                         >
                             @if ($post->featured_image)
                                 <img
-                                    src="{{ $post->featured_image }}"
+                                    loading="lazy"
+                                    @if(count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail)
+                                        src="{{ $post->galleries->first()->mobile_thumbnail }}"
+                                    @else
+                                        src="{{ $post->featured_image }}"
+                                    @endif
                                     class="rounded-t-2xl object-cover w-full h-full"
-                                    alt="{{ $post->title }}"
+                                    alt="{{ $post->defaultImage->image->alt_text }}"
+                                    width="{{ $post->defaultImage->image->width }}"
+                                    height="{{ $post->defaultImage->image->height }}"
                                 />
                             @else
                                 <img
+                                    loading="lazy"
                                     src="{{ "/images/blocks/blog/blog-" . strval($index) . ".jpg" }}"
                                     alt="blog fallback image"
                                     class="rounded-t-lg fallback-img w-full h-full"
+                                    width="402"
+                                    height="301"
                                 />
                             @endif
                         </a>
@@ -72,6 +82,7 @@
                         </div>
                         <h2 class="text-tc_lg mt-4 blog-title">
                             <a
+                                aria-label="link"
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
@@ -100,8 +111,8 @@
             @endforeach
         </div>
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
                 href='{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"/$seoPostSlug/" }}'
@@ -110,6 +121,6 @@
             >
                 {{ $layout_settings[4]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>

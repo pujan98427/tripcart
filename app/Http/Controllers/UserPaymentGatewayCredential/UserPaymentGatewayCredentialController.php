@@ -7,6 +7,7 @@ namespace App\Http\Controllers\UserPaymentGatewayCredential;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserPaymentGatewayCredential\UserPaymentGatewayCredentialRequest;
 use App\Http\Resources\UserPaymentGatewayCredential\UserPaymentGatewayCredentialResource;
+use App\Models\UserPaymentGatewayCredential;
 use App\Response\ApiResponse;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Http\JsonResponse;
@@ -33,6 +34,7 @@ class UserPaymentGatewayCredentialController extends Controller
     ): JsonResponse {
         $credentials = $request->validated();
         $this->userPaymentGatewayCredentialService->storeCredentials($paymentGatewayType, $credentials);
+        $this->userPaymentGatewayCredentialService->updatePaymentLabel($paymentGatewayType, $request->paymentLabel);
 
         return ApiResponse::created("Payment gateway configuration saved successfully", 200);
     }
@@ -42,5 +44,11 @@ class UserPaymentGatewayCredentialController extends Controller
         $this->userPaymentGatewayCredentialService->deleteCredentials($paymentGatewayType);
 
         return ApiResponse::noContent();
+    }
+
+    public function checkIfUserHasCredentials(): JsonResponse
+    {
+        $credentials_count = UserPaymentGatewayCredential::where('agency_id', userAgency('id'))->count();
+        return ApiResponse::success(['credentials_count'=>$credentials_count]);
     }
 }

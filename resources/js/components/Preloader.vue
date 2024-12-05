@@ -56,7 +56,7 @@
   animation: l20 2s infinite linear;
 }
 .loader2:before {
-  content:"Trip Cart";
+  content:"Tripcart";
 }
 
 @keyframes l20 {

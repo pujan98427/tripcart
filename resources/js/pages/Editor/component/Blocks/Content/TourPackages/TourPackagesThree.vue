@@ -137,26 +137,6 @@ const styles = reactive<Style>({
             : "filled",
 });
 
-watch(props, () => {
-    styles.sectionBackgroundColor =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].value
-            ? props.style_settings[1].value
-            : "#f2f7fc";
-    styles.batchBackgroundColor =
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].value
-            ? props.style_settings[2].value
-            : "#FF754C";
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
-});
 
 watch(props, () => {
     showDummyData.value = false;
@@ -179,7 +159,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getTripsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (
@@ -259,7 +239,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[2].value
                             ? props.layout_settings[2].value
                             : 6"
-                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white  sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full  rounded-3xl transition-all ease-in-out"
                     >
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
@@ -270,7 +250,7 @@ function showMoreDestinations(index) {
                                 />
                             </div>
                             <span
-                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
+                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
                                 <span>20</span>% Off
                             </span>
@@ -427,7 +407,7 @@ function showMoreDestinations(index) {
                     <div
                         v-for="(trip, index) in tripsData"
                         :key="index"
-                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white  sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full  rounded-3xl transition-all ease-in-out"
                     >
                         <figure
                             class="relative rounded-3xl z-[2] tour-thumbnail"
@@ -444,7 +424,7 @@ function showMoreDestinations(index) {
                                     v-else
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-2xl aspect-[4/3]"
+                                    class="rounded-t-2xl aspect-[4/3] w-fit"
                                 />
                                 <div
                                     class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff] fallback-img"
@@ -452,7 +432,7 @@ function showMoreDestinations(index) {
                             </div>
 
                             <span
-                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
+                                class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                                 v-if="
                                     trip.default_price &&
                                     trip.default_price.crossed_price &&
@@ -461,16 +441,21 @@ function showMoreDestinations(index) {
                             >
                                 <span
                                     >{{
-                                        Math.ceil(
-                                            ((trip.default_price.crossed_price -
+                                        // Math.ceil(
+                                        //     ((trip.default_price.crossed_price -
+                                        //         trip.default_price
+                                        //             .selling_price) *
+                                        //         100) /
+                                        //         trip.default_price
+                                        //             .crossed_price,
+                                        // )
+                                            parseFloat(Number(((trip.default_price.crossed_price -
+                                                        trip.default_price
+                                                            .selling_price) *
+                                                    100) /
                                                 trip.default_price
-                                                    .selling_price) *
-                                                100) /
-                                                trip.default_price
-                                                    .crossed_price,
-                                        )
-                                    }} </span
-                                >% Off
+                                                    .crossed_price).toFixed(2))
+                                    }}</span>% Off
                             </span>
                         </figure>
                         <div
@@ -539,7 +524,7 @@ function showMoreDestinations(index) {
                                 >
                                     <li
                                         class="inline-flex text-tc_sm items-center flex-nowrap"
-                                        v-if="trip.duration_value_day"
+                                        v-if="trip.duration_value_day || (trip.type=='single day' && (trip.hours || trip.minutes))"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 duration"
@@ -576,13 +561,19 @@ function showMoreDestinations(index) {
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ trip.duration_value_day }}
-                                            {{ trip.duration_type
-                                            }}{{
-                                                trip.duration_value_day > 1
-                                                    ? "s"
-                                                    : ""
-                                            }}
+                                            <span v-if="trip.type=='single day'">
+                                                {{ trip.hours?`${trip.hours} hrs`:'' }}
+                                                {{ trip.minutes?`${trip.minutes} mins`:'' }}
+                                            </span>
+                                            <span v-else>
+                                                {{ trip.duration_value_day }}
+                                                {{ trip.duration_type
+                                                }}{{
+                                                    trip.duration_value_day > 1
+                                                        ? "s"
+                                                        : ""
+                                                }}
+                                            </span>
                                         </span>
                                     </li>
                                     <li
@@ -649,10 +640,10 @@ function showMoreDestinations(index) {
                                 class="border-t border-base-30 my-6 separator"
                             ></div>
                             <div
-                                class="flex items-center flex-wrap justify-between gap-4"
+                                class="flex items-center  justify-between gap-4"
                             >
                                 <span
-                                    class="inline-flex items-start gap-2"
+                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
                                     v-if="trip.default_price !== null"
                                 >
                                     <del
@@ -673,7 +664,7 @@ function showMoreDestinations(index) {
                                     >
                                 </span>
                                 <a
-                                    class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                    class="inline-block text-tc_sm whitespace-nowrap group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                     href="javascript:void(0);"
                                     >View Details</a
                                 >

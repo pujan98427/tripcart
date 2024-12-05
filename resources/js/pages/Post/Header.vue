@@ -7,22 +7,21 @@ import UserSvg from "@/svgs/UserSvg.vue";
 import CategorySvg from "@/svgs/CategorySvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import { useEventBus } from "@/eventBus";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types";
 import PreviewLink from "@/components/PreviewLink.vue";
 
+const { emitEvent } = useEventBus();
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const router = useRouter();
@@ -84,6 +83,7 @@ const removeImageFromGallery = (imageId) => {
 };
 
 const submit = (published) => {
+    emitEvent("save-focus-keyword");
     return emits("submit", published);
 };
 
@@ -140,7 +140,8 @@ onUnmounted(() => {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink v-if="!createMode" :url="postUrl" />
+            <PreviewLink v-if="!createMode" :url="postUrl" :darkColor="true"  />
+            
 
             <button
                 v-if="!createMode"

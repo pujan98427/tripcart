@@ -20,27 +20,47 @@ class GuestSession
          * sessionId is the hash of the site_password
          * Set session id if request has a session ID and it matches the site password
          */
-        if ($request->has('sessionId')) {
+        if ($request->has('sessionId') && !in_array("payments", $request->segments())) {
             if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
-
+                if($request->has('agencyKey')){
+                    session(['agencyKey' => $request->agencyKey]);
+                }
                 /**
                  * Remove Session ID from the URL
                  */
                 $redirectUrl = $request->url();
                 $queryParams = $request->query();
                 unset($queryParams['sessionId']);
+                if($request->has('agencyKey')){
+                    unset($queryParams['agencyKey']);
+                }
                 $query = http_build_query($queryParams);
-
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
-
+        /**
+         * adminSessionId is the hash of the site_password for the admin
+         * Set session id if request has a session ID and it matches the site password
+         */
+        if ($request->has('adminSessionId')) {
+            if ($request->get('adminSessionId')=== sha1(agency()->site_password??"admin")) {
+                session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+                /**
+                 * Remove Session ID from the URL
+                 */
+                $redirectUrl = $request->url();
+                $queryParams = $request->query();
+                unset($queryParams['adminSessionId']);
+                $query = http_build_query($queryParams);
+                return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
+            }
+        }
         /**
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site'];
+        $baseDomains = ['ontripcart.com', 'tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site'];
 
         /**
          * Allow access for localhost or authenticated users

@@ -23,6 +23,7 @@ import { Image } from "@/services/gallery/types.ts";
 import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
+import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -235,9 +236,11 @@ function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
 
+
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     activitySeo.value = false;
+
 }
 
 const removeSeoSelectedImage = (socialType) => {
@@ -279,17 +282,15 @@ const saveNote = (note) => {
                                     type="text"
                                 />
                                 <div class="flex items-center gap-4" v-if="!createMode">
-                                    <a
-                                        :href="`${
+                                    <PreviewLink
+                                        :url="`${
                                             authStore.user.agency_domain
                                         }/${seoData.activity ?? ''}/${
                                             formData.slug
                                         }/`"
                                         class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                        target="_blank"
                                     >
-                                        <PreviewSvg />
-                                    </a>
+                                    </PreviewLink>
                                     <button
                                         class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
@@ -352,7 +353,7 @@ const saveNote = (note) => {
                                             </label>
                                         </div>
                                     </div>
-                                  <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                  <div class="border-t activities-editor border-base-20 mt-4 pt-6 min-h-[220]">
                                     <Editor
                                       :note="formData.description"
                                       @save-note="saveNote"
@@ -420,6 +421,7 @@ const saveNote = (note) => {
 
                 <PageSeoSetting
                     v-if="activitySeo"
+
                     :description="formData.description"
                     :page-id="formData.id"
                     :agency-id="accountStore.companyProfile.id"
@@ -431,10 +433,12 @@ const saveNote = (note) => {
                     }/${formData.slug}/`"
                     page-type="activity"
                     style="z-index: 9999"
+
                     @closeModal="closeSeoModal"
                     @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
+              
             </section>
         </main>
 
@@ -501,3 +505,9 @@ const saveNote = (note) => {
     }
 }
 </style>
+<style>
+.activities-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
+}
+</style>
+

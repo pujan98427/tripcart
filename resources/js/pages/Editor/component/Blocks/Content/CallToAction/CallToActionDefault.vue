@@ -51,7 +51,7 @@ watch(props, () => {
         props.style_settings && props.style_settings[1].options["description"]
             ? props.style_settings[1].options["description"].value + "px"
             : 18 + "px";
-});
+}, { deep: true });
 </script>
 <template>
     <component :is="'style'">
@@ -63,7 +63,7 @@ watch(props, () => {
 
     <div
         aria-labelledby="cta-section"
-        class="m-[var(--section-spacing)] relative rounded-[32px] cta"
+        class="m-[var(--section-spacing)] relative rounded-[32px] px-4 cta"
         :alignment="styles.textAlignment"
     >
         <div
@@ -79,7 +79,7 @@ watch(props, () => {
                 class="relative rounded-[32px] bg-gradient"
                 :style="`background:rgba(0,0,0,calc(${props?.layout_settings[0]?.options['image']?.opacity ?? 80}%))`"
             >
-                <div class="relative container-1320 mx-auto py-32 text-center">
+                <div class="relative container-1320 mx-auto py-16 md:py-32 text-center">
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2

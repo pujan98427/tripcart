@@ -4,6 +4,7 @@ namespace App\Http\Resources\User;
 
 use App\Http\Resources\TimezoneResource;
 use App\Models\Agency;
+use App\Models\UserToggle;
 use App\Services\EncipherService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
@@ -50,15 +51,18 @@ class AuthUserResource extends JsonResource
                 ]);
             }
         }
-
+        $hasSubscription = $this->agencySubscriptions()->count() > 0;
         return [
             'id' => $this->id,
+            '_agency_key' => sha1($this->agency_id),
             'username' => $this->slug,
             'name' => $this->first_name . ' ' . $this->last_name,
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
+            'new_user_email' => $this->new_user_email,
+            'new_user_email_verified' => (bool) $this->new_user_email_verified_at,
             'avatar' => $this->avatarable($this->avatar),
             'agency_configured' => ($agency) ? $agency->is_configured : false,
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
@@ -67,6 +71,7 @@ class AuthUserResource extends JsonResource
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
             'agency_domain' => $this->useAgencyHomePage($agency),
+            'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
@@ -79,12 +84,37 @@ class AuthUserResource extends JsonResource
             'updated_at' => $this->updated_at,
             'user_type' => $this->user_type,
             'is_subscribed' => $this->is_subscribed,
+            'has_subscription' => $hasSubscription,
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
             'permissions' => $permissionsArray,
             'is_default_password' => $isDefaultPassword,
             'trial_remaining_days' => $trial_remaining_days,
+            'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
+            'hide' => $this->toggleType(),
+            'plansAndUsages' => agencyUsages()
         ];
+    }
+
+    private function toggleType(): array
+    {
+        $toggles = UserToggle::where('user_id', $this->id)
+            ->get();
+
+        if (count($toggles) === 0) {
+            return [
+                'onboarding' => false,
+            ];
+        }
+
+        $hiddenFields = [];
+        $toggles->each(function ($t) use (&$hiddenFields) {
+            if ($t->identifier === UserToggle::$onboarding) {
+                $hiddenFields['onboarding'] = $t->value === 'true';
+            }
+        });
+
+        return $hiddenFields;
     }
 }

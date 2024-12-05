@@ -50,4 +50,9 @@ class CustomForm extends Model
     {
         return $this->belongsTo(Agency::class);
     }
+
+    public function soldOutForm(): HasOne
+    {
+        return $this->hasOne(TripSoldOutForm::class);
+    }
 }

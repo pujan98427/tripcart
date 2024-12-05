@@ -21,6 +21,7 @@ class Post extends Model
 
     protected $casts = [
         'identifier' => PageType::class,
+        'focus_keywords' => 'array',
     ];
 
     public function user()
@@ -95,6 +96,10 @@ class Post extends Model
     public function defaultImage(): MorphOne
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
+    }
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
     }
 }
 

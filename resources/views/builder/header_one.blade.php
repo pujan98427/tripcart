@@ -8,9 +8,11 @@
                 --siteTitleFontSize:{{ $siteTitleFont }};
                 --siteTaglineFontSize:{{$siteTaglineFont}};
                 --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+                --siteNavigationSubMenuWidth:{{$siteNavigationSubMenuWidth}};
                 --siteTitleColor:{{ $siteTitleColor }};
                 --siteTaglineColor:{{ $siteTaglineColor }};
                 --navigationMenuColor:{{ $navigationMenuColor }};
+                --navigationSubMenuColor:{{ $navigationSubMenuColor }};
                 --topHeaderBackgroundColor:{{ $topBackgroundColor }};
                 --headerIconTextColor: {{ $topTextColor}};
                 --headerIconColor: {{ $topIconColor}};

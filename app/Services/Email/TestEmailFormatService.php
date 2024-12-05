@@ -119,17 +119,25 @@ class TestEmailFormatService
 
         $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
         $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
+        $headerText = null;
+        $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-
+        if ($headerImage===null) {
+            $agency = Agency::where('user_id', $user->id)->first();
+            $headerText = $agency->title;
+            $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
+        }
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $user?->email,
             'from_email' => $user?->email,
-            'sender_address' => 'notifications@tripcart.site',
+            'sender_address' => 'notifications@ontripcart.com',
         ];
         $email_header_footer_setting = [
             'header_image' => $headerImage,
             'footer_note' => $footerNote,
+            'header_text' => $headerText,
+            'redirection_link' => $redirectionLink,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {

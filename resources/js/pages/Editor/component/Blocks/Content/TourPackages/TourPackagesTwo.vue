@@ -139,27 +139,6 @@ const styles = reactive<Style>({
 });
 
 watch(props, () => {
-    styles.sectionBackgroundColor =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].value
-            ? props.style_settings[1].value
-            : "#f2f7fc";
-    styles.batchBackgroundColor =
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].value
-            ? props.style_settings[2].value
-            : "#FF754C";
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
-});
-
-watch(props, () => {
     showDummyData.value = false;
     styles.sectionBackgroundColor =
         props.style_settings &&
@@ -180,7 +159,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getTripsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (
@@ -472,14 +451,20 @@ function showMoreDestinations(index) {
                                     class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px] text-[rgb(var(--white-color))] py-[8px] bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))] tour-badge"
                                 >
                                     {{
-                                        Math.ceil(
-                                            ((trip.default_price.crossed_price -
+                                        // Math.ceil(
+                                        //     ((trip.default_price.crossed_price -
+                                        //         trip.default_price
+                                        //             .selling_price) *
+                                        //         100) /
+                                        //         trip.default_price
+                                        //             .crossed_price,
+                                        // )
+                                            parseFloat(Number(((trip.default_price.crossed_price -
+                                                        trip.default_price
+                                                            .selling_price) *
+                                                    100) /
                                                 trip.default_price
-                                                    .selling_price) *
-                                                100) /
-                                                trip.default_price
-                                                    .crossed_price,
-                                        )
+                                                    .crossed_price).toFixed(2))
                                     }}% Off
                                 </p>
                             </div>
@@ -548,7 +533,7 @@ function showMoreDestinations(index) {
                                 >
                                     <li
                                         class="inline-flex text-tc_sm items-center flex-nowrap"
-                                        v-if="trip.duration_value_day"
+                                        v-if="trip.duration_value_day || (trip.type=='single day' && (trip.hours || trip.minutes))"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 duration"
@@ -585,13 +570,19 @@ function showMoreDestinations(index) {
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ trip.duration_value_day }}
-                                            {{ trip.duration_type
-                                            }}{{
-                                                trip.duration_value_day > 1
-                                                    ? "s"
-                                                    : ""
-                                            }}
+                                            <span v-if="trip.type=='single day'">
+                                                {{ trip.hours?`${trip.hours} hrs`:'' }}
+                                                {{ trip.minutes?`${trip.minutes} mins`:'' }}
+                                            </span>
+                                            <span v-else>
+                                                {{ trip.duration_value_day }}
+                                                {{ trip.duration_type
+                                                }}{{
+                                                    trip.duration_value_day > 1
+                                                        ? "s"
+                                                        : ""
+                                                }}
+                                            </span>
                                         </span>
                                     </li>
                                     <li

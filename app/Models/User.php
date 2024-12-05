@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserType;
+use App\Services\Cache\AgencyCacheService;
 use App\Traits\Sluggable;
 use Carbon\Carbon;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -37,6 +38,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at',
         'user_type',
         'last_login_at',
+        'last_seen_at',
         'is_active',
         'trial_ends_at'
     ];
@@ -59,7 +61,8 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'last_login_at' => 'datetime'
+        'last_login_at' => 'datetime',
+        'last_seen_at' => 'datetime'
     ];
 
     public function emailIntegration()
@@ -208,5 +211,25 @@ class User extends Authenticatable implements MustVerifyEmail
     public function feature()
     {
         return $this->hasOne(Feature::class);
+    }
+
+    public function toggles()
+    {
+        return $this->hasMany(UserToggle::class);
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            AgencyCacheService::clearCacheByCommonFeature($model);
+        });
+        static::deleted(function ($model) {
+            AgencyCacheService::clearCacheByCommonFeature($model);
+        });
+    }
+
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
     }
 }

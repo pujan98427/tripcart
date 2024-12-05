@@ -11,12 +11,10 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import { ref, onMounted,onUnmounted } from "vue";
+import { ref, onMounted,onUnmounted, watch } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
-import Header from "@editorjs/header";
-import List from "@editorjs/list";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
@@ -90,7 +88,7 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 function save(payload:any): void {
-    if(apiResource.hitStatus('tour-faq-update')){        
+    if(apiResource.hitStatus('tour-faq-update')){
         return;
     }
     apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
@@ -127,8 +125,8 @@ function save(payload:any): void {
             if (showToast) {
                 if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
-                }  
-                if (canEmit) {                                      
+                }
+                if (canEmit) {
                     // toast.success(response.data.message);
                     emitEvent('tripSavedEventHandler');
                 } else {
@@ -215,6 +213,17 @@ function deleteFaq(index: number | string): void {
 }
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
+
+watch(
+    faqs,
+    () => {
+        const faqBlocks = faqs.value?.flatMap(el=>{
+            return el?.description?.blocks;
+        });
+        emitEvent("trip-detail-event-handler",{type:"faqs", blocks: faqBlocks });
+    },
+    { deep: true },
+);
 </script>
 <template>
     <div>
@@ -313,21 +322,24 @@ const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
                                                             {{ t("answer") }}
                                                         </label>
                                                     </div>
-                                                    <div class="flex-1">
-                                                        <Editor
-                                                            :note="
-                                                                element.description
-                                                            "
-                                                            placeholder="Provide an answer"
-                                                            @saveNote="
-                                                                (data) =>
-                                                                    saveDescription(
-                                                                        index,
-                                                                        data,
-                                                                    )
-                                                            "
-                                                            :tools="selectedEditorTools"
-                                                        />
+                                                    <div class="flex-1 ">
+                                                        <div class="faq-editor">
+                                                            <Editor
+                                                                :note="
+                                                                    element.description
+                                                                "
+                                                                placeholder="Provide an answer"
+                                                                @saveNote="
+                                                                    (data) =>
+                                                                        saveDescription(
+                                                                            index,
+                                                                            data,
+                                                                        )
+                                                                "
+                                                                :tools="selectedEditorTools"
+                                                            />
+
+                                                        </div>
                                                         <ValidationError
                                                             :errors="
                                                                 errorMessage(
@@ -396,6 +408,9 @@ const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 .faqEmpty:empty:before {
     content: "Ask your question here...";
     color: #dcdfea;
+}
+.faq-editor .codex-editor__redactor{
+    padding-bottom: 100px !important;
 }
 </style>
 <style scoped>

@@ -21,11 +21,13 @@
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"
+                    aria-label="link"
                     class="block mt-8 py-2.5 w-full text-tc_sm px-4 group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom">
                     BOOK AGAIN NOW
                 </a>
             @endif
             <a href="{{ $home }}"
+                aria-label="link"
                 class="inline-flex items-center  text-tc_sm font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6">
                 Go back to home
                 <span class="ml-1.5">

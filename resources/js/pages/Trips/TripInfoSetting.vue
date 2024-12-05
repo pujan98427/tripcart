@@ -3,7 +3,6 @@ import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import IconList from "@/components/IconList.vue";
 import Input from "@/components/Input.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore.js";
@@ -124,7 +123,7 @@ const getGlobaltripInfos = async () => {
 };
 
 function save(payload:any): void {
-    if(apiResource.hitStatus('tour-info-update')){        
+    if(apiResource.hitStatus('tour-info-update')){
         return;
     }
     apiResource.keepHit('tour-info-update',{timeout:0,state:true})
@@ -146,7 +145,7 @@ function save(payload:any): void {
             if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
-            if (showToast) {                
+            if (showToast) {
                 // toast.success("Infos saved successfully");
                 emitEvent('tripSavedEventHandler');
             }

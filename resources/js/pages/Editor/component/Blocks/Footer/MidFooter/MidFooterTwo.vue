@@ -97,7 +97,7 @@ watch(props, () => {
         props.style_settings[1].value
             ? hexToRgb(props.style_settings[1].value)
             : "rgb(255,255,255)";
-});
+},{deep:true});
 </script>
 <template>
     <component :is="'style'">

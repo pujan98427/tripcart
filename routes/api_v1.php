@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;
+use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
@@ -26,10 +27,13 @@ use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
+use App\Http\Controllers\PaymentGateway\BookingFeeController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
+use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -77,18 +81,20 @@ Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']); //tested
 Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback'); //tested
-
+Route::get('/verify-new-email/{id}', [AuthController::class, 'verifyNewEmail'])
+    ->name('verify.new.email');
 
 /*
 |--------------------------------------------------------------------------
 | Auth Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
+    Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
     /**
@@ -100,6 +106,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('check-username', [AuthController::class, 'checkUsername']);
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
         Route::post('update-profile', [AuthController::class, 'updateProfile']);
+        Route::post('store-onboarding', [AuthController::class, 'storeOnboarding']);
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile'])->middleware('can:admin_access');
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
@@ -130,7 +137,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
     Route::post('currency', [AgencyController::class, 'saveCurrency']);
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
-    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
+    Route::get('block-dates/{tripSlug?}', [BlockDateController::class, 'index']);
+    Route::post('block-dates', [BlockDateController::class, 'store']);
+    Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
+    Route::get('get-form-data', [AgencyController::class, 'getFormData']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
@@ -162,6 +172,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
+            Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
     Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
@@ -209,6 +220,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
+        Route::get('deposit-payment', [PriceController::class, 'getTripDepositAmount']);
 
         Route::apiResource('prices', PriceController::class);
         Route::apiResource('dates', TripDateController::class);
@@ -218,18 +230,27 @@ Route::middleware('auth:sanctum')->group(function () {
      * Trip Extra Service APIs
      */
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
-    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
+    Route::post('extra-services-with-items/{trip}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
     Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
     Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
     Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
     Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
     Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
-    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
+    Route::put('arrange/trip-extra-service', [TripController::class, 'arrangeTripExtraService']);
+    Route::post('trip-extra-service/{trip}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::post('extra-services/multiple', [ExtraServiceController::class, 'deleteData']);
+    Route::apiResource('global-room-settings', GlobalRoomSettingController::class)->only(['index', 'store', 'destroy']);
+    Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);
+    Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
+    Route::get('trip-room-settings/{tripSlug}', [TripController::class, 'getTripRooms']);
+    Route::put('trip-room-settings/{tripSlug}', [TripController::class, 'updateTripRooms']);
+
 
     /**
      * Trip SEO APIs
@@ -278,8 +299,11 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
             Route::get('/agency-payment-gateways', 'getPaymentGateways')->name('get-payment-gateways');
             Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
+            Route::get('/booking-fee', [BookingFeeController::class, 'index']);
+            Route::post('/booking-fee', [BookingFeeController::class, 'store']);
         });
     Route::prefix('user-payment-gateway-credentials')->group(function () {
+        Route::get('is-configured', [UserPaymentGatewayCredentialController::class, 'checkIfUserHasCredentials']);
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
@@ -292,6 +316,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('bookings', [BookingController::class, 'index']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
+    Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
 
     /**
      * Page Builder APIs
@@ -314,6 +339,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
+        Route::post('/focus-keyword/{pageType}/{pageId}', [PageSocialSeoSettingController::class, 'focusKeyword']);
+        Route::get('/trip-details/{pageId}', [PageSocialSeoSettingController::class, 'tripDetails']);
     });
 
     /**
@@ -368,6 +395,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('global-settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index']);
         Route::post('/', [GlobalSettingController::class, 'store']);
+        Route::get('is-saved', [GlobalSettingController::class, 'isWebsiteBuilderSaved']);
     });
 
     /**
@@ -409,4 +437,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/{slug}', 'destroy')->name('destroy');
             Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
         });
+
+    /**
+     * Review APIs
+     */
+    Route::prefix('reviews')->group(function () {
+        Route::get('/', [ReviewController::class, 'index']);
+        Route::post('/', [ReviewController::class, 'store']);
+    });
 });

@@ -3,11 +3,15 @@
 
 namespace App\Services\Booking;
 
-use App\Enums\PaymentGatewayType;
 use App\Models\Agency;
 use App\Models\Booking;
+use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -20,7 +24,7 @@ class BookingService extends SetterService
      * @param string|null $discount
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee): bool
     {
         $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
         $verification->startProcess();
@@ -30,7 +34,7 @@ class BookingService extends SetterService
             return false;
         }
 
-        $formSubtotal = (int)$total;
+        $formSubtotal = (int)$total - (int)$booking_fee;
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
         }
@@ -47,7 +51,7 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -59,40 +63,71 @@ class BookingService extends SetterService
             'subtotal'           => (int)$total + (int)$discount,
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
-            'paid_amount'        => 0,
+            'booking_fee'        => (int)$booking_fee,
+            'paid_amount'        => $depositAmount,
+            'deposit_amount'     => $depositAmount,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
             'is_payment_settled' => 0
         ]);
-
+        static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
         static::travellers($booking);
 
         return $booking;
     }
 
-    public static function bookingCount($trip,$date,$request): void
-    {
+    public static function bookingDate($booking, $dateId):void{
+        $time = request()->has('time') && request('time')?request('time'):null;
+        BookingDate::create(['booking_id'=>$booking->id,'trip_date_id'=>$dateId,'date'=>request('on'),'time'=>$time]);
+    }
 
-        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+    public static function bookingCount($booking): void
+    {
+        $bookingDate = BookingDate::where('booking_id', $booking->id)->first();
+        if(!$bookingDate){
+            return;
+        }
+
+        if($bookingDate->time){
+            $startsAt = "$bookingDate->date $bookingDate->time";
+        }else{
+            $startsAt = "$bookingDate->date";
+        }
+
+        if (!empty($bookingDate->time)) {
+            // Ensure the time includes seconds by appending ":00" if necessary
+            $timeWithSeconds = preg_match('/^\d{2}:\d{2}$/', $bookingDate->time)
+                ? "{$bookingDate->time}:00"
+                : $bookingDate->time;
+            $startsAt = Carbon::createFromFormat('Y-m-d H:i:s', "{$bookingDate->date} {$timeWithSeconds}")
+                ->format('Y-m-d H:i:s');
+        } else {
+            $startsAt = "$bookingDate->date 00:00:00";
+        }
+
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $booking->trip_id, 'trip_date_id' => $bookingDate->trip_date_id, 'starts_at'=> $startsAt])->first();
+
         if ($bookingStatus) {
             // Increment the booking count if a record exists
             DB::table('trip_booking_status')
                 ->where([
-                    'trip_id' => $trip->id,
-                    'trip_date_id' => $date->id,
+                    'trip_id' => $booking->trip_id,
+                    'trip_date_id' => $bookingDate->trip_date_id,
                 ])
-                ->whereDate('starts_at', $request->on)
+                ->where('starts_at', $startsAt)
                 ->update([
-                    'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
+                    'booking_count' => (int)$bookingStatus->booking_count + $booking->travellers->count(),
+                    'last_transaction' => sha1($booking->slug), // Update the last transaction hash to avoid duplicate booking count
                 ]);
         } else {
             // Create a new booking status record if none exists
             DB::table('trip_booking_status')->insert([
-                'trip_id' => $trip->id,
-                'trip_date_id' => $date->id,
-                'booking_count' => count($request->person),
-                'starts_at' => $request->on,
+                'trip_id' => $booking->trip_id,
+                'trip_date_id' => $bookingDate->trip_date_id,
+                'booking_count' => $booking->travellers->count(),
+                'starts_at' => $startsAt,
+                'last_transaction' => sha1($booking->slug),
             ]);
         }
     }
@@ -140,37 +175,75 @@ class BookingService extends SetterService
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
-        $agency = Agency::where('user_id', $booking->user_id)->first();
-
+        $agency = Agency::where('id', $booking->agency_id)->first();
         $currencySymbol = $agency->currency ?? '$';
+        $cacheKey = $agency->domain . '_currency_code';
 
+        $requiredFormattedCurrencyCode = 'usd';
+        if(Cache::has($cacheKey)){
+            $requiredFormattedCurrencyCode = Cache::get($cacheKey);
+        }else{
+            $requiredFormattedCurrencyCode = self::getCodeBasedOnSymbol($currencySymbol);
+        }
+        return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
+    }
+
+    public static function getCodeBasedOnSymbol($symbol)
+    {
         $path = public_path('js/currencies.json');
         $currencies = \File::get($path);
         $currencyJson = json_decode($currencies, true);
 
-        $requiredFormattedCurrencyCode = '';
+        $currencyCode = 'usd';
         foreach ($currencyJson as $currency) {
-            if ($currency['symbol'] == $currencySymbol) {
-                $requiredFormattedCurrencyCode = $currency['code'];
-                if ($isCodeInUpperCase) {
-                    $requiredFormattedCurrencyCode = strtoupper($currency['code']);
-                }
+            if ($currency['symbol'] === $symbol) {
+                $currencyCode = $currency['code'];
                 break;
             }
         }
-        return $requiredFormattedCurrencyCode;
+        $domain = auth()->check() ? userAgency('domain') : agency('domain');
+        $cacheKey = $domain . '_currency_code';
+        // Updating cache data
+        if(Cache::has($cacheKey)){
+            Cache::forget($cacheKey);
+        }
+        Cache::put($cacheKey, $currencyCode);
+        return $currencyCode;
     }
 
-    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt): int
     {
-
-
+        $startAt = count(explode(" ",$startAt))==2?$startAt:"$startAt 00:00:00";
         return DB::table('trip_booking_status')
-        ->where([
-            'trip_id' => $tripId,
-            'trip_date_id' => $tripDateId,
-            'starts_at' => $startAt,
-        ])
-        ->value('booking_count') ?? 0;
+            ->where([
+                'trip_id' => $tripId,
+                'trip_date_id' => $tripDateId,
+                'starts_at' => $startAt,
+            ])
+            ->value('booking_count') ?? 0;
+    }
+
+    public static function getAvailablePax($trip, $tripDate, $startingDate)
+    {
+        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $totalPax = $tripDate->total_pax;
+        // Setting the max pax of primary category if max pax of date is not set
+        if (!isset($tripDate->total_pax)) {
+            $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
+            ->where('is_default', true)
+            ->first();
+            $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
+            ->where('trip_id', $trip->id)
+            ->first() : null;
+            $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
+        }
+        // If total pax is 0, then availability count is 0
+        if($tripDate->total_pax == 0){
+            $availabilityCount = $tripDate->total_pax;
+        }else{
+            $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
+        }
+
+        return $availabilityCount;
     }
 }

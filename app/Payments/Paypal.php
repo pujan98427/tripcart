@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Payments;
 
@@ -8,7 +8,6 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
-use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
@@ -20,7 +19,7 @@ class Paypal extends Payment
 {
     private PayPalClient $provider;
 
-    public function processPayment() : string | int
+    public function processPayment(): string | int
     {
         try {
 
@@ -34,7 +33,7 @@ class Paypal extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
-            $orderAmount = $this->booking->amount;
+            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
             if (Route::current()->parameter('account')) {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
@@ -57,7 +56,7 @@ class Paypal extends Payment
                         ]
                     ]
                 ]);
-            }else{
+            } else {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
                     "application_context" => [
@@ -84,7 +83,8 @@ class Paypal extends Payment
             if (isset($response['id']) && $response['id'] != null) {
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
-                    if ($links['rel'] == 'approve'
+                    if (
+                        $links['rel'] == 'approve'
                         && $this->paymentRepository->updateStatus(
                             $payment,
                             PaymentStatusType::PENDING,
@@ -148,7 +148,8 @@ class Paypal extends Payment
 
         $response = $this->provider->capturePaymentOrder($request['token']);
 
-        if (isset($response['status'])
+        if (
+            isset($response['status'])
             && $response['status'] == 'COMPLETED'
             && $payment['session_id'] === session()->getId()
             && $this->verifyAmount($response)
@@ -163,8 +164,10 @@ class Paypal extends Payment
 
     private function verifyAmount(array $response): bool
     {
+        $bookingAmount = $this->booking->deposit_amount ?: $this->booking->amount;
+
         if (!empty($amountDetail = $response['purchase_units'][0]['payments']['captures'][0])) {
-            if ((float)$amountDetail['amount']['value'] == (float)$this->booking->amount) {
+            if ((float)$amountDetail['amount']['value'] == (float)$bookingAmount) {
                 return true;
             }
         }

@@ -13,6 +13,9 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PriceController extends Controller
 {
@@ -47,68 +50,140 @@ class PriceController extends Controller
         })
             ->all();
 
-        $trip->prices()->each(function ($price) {
-            $price->groupDiscounts()->delete();
-            $price->delete();
-        });
-        
-        foreach ($request->pricing as $key=>$price) {
-            if (!array_key_exists($price['for'], $categoryArray)) {
-                continue;
-            }
+        try {
+            DB::beginTransaction();
+            $trip->prices()->each(function ($price) {
+                $price->groupDiscounts()->delete();
+                $price->delete();
+            });
 
-            if($price['crossedPrice'] && $price['crossedPrice'] <= $price['sellingPrice']){
-                return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
-            }
+            foreach ($request->pricing as $key => $price) {
+                if (!array_key_exists($price['for'], $categoryArray)) {
+                    continue;
+                }
 
-            $tripPrice = TripPrice::create([
-                'trip_id' => $trip->id,
-                'trip_price_category_id' => $categoryArray[$price['for']],
-                'is_default' => $categoryDefaultValue[$price['for']],
-                'selling_price' => $price['sellingPrice'],
-                'selling_type' => $price['sellingType'],
-                'crossed_price' => $price['crossedPrice'],
-                'min_pax' => $price['minPax'],
-                'max_pax' => $price['maxPax'],
-                'has_group_discount' => $price['groupDiscountEnabled']
-            ]);
+                if ($price['crossedPrice'] <= $price['sellingPrice']) {
+                    return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
+                }
 
-            // Accessing the dates on which the trip has been scheduled
-            $tripDateIds = TripDate::where('trip_id', $trip->id)->pluck('id')->toArray();
-            
-            if(count($tripDateIds) > 0){
-                foreach($tripDateIds as $tripDateId){
-                    // Plucking the price category ids for later comparision
-                    $tripDatepriceCategoryIds = TripDatePrice::where('trip_date_id', $tripDateId)->pluck('trip_price_category_id')->toArray();
-                    
-                    // Checking if the current category exists in the tripdateprice table and if not create a new entry
-                    if(!in_array($categoryArray[$price['for']], $tripDatepriceCategoryIds)){
-                        $tripDatePrice = TripDatePrice::create([
-                            'trip_date_id' => $tripDateId,
-                            'trip_price_category_id' => $categoryArray[$price['for']],
-                            'selling_price' => $price['sellingPrice'],
-                            'selling_type' => $price['sellingType'],
-                            'crossed_price' => $price['crossedPrice'],
-                            'has_group_discount' => $price['groupDiscountEnabled']
+                $tripPrice = TripPrice::create([
+                    'trip_id' => $trip->id,
+                    'trip_price_category_id' => $categoryArray[$price['for']],
+                    'is_default' => $categoryDefaultValue[$price['for']],
+                    'selling_price' => $price['sellingPrice'],
+                    'selling_type' => $price['sellingType'],
+                    'crossed_price' => $price['crossedPrice'],
+                    'min_pax' => $price['minPax'],
+                    'max_pax' => $price['maxPax'],
+                    'has_group_discount' => $price['groupDiscountEnabled']
+                ]);
+
+
+                // check if the trip has date and create one if it doesn't
+                if ($trip->dates()->count() === 0) {
+                    $trip->dates()->create([
+                        'slug' => Str::random(),
+                        'starting_at' => now(),
+                        'total_pax' => null,
+                        'cutoff_time' => 2,
+                        'cutoff_type' => 'day',
+                        'repeat_enabled' => true,
+                        'repeats' => json_encode([
+                            'in' => 'daily',
+                            'when' => []
+                        ]),
+                        'repeat_ends_at' => null
+                    ]);
+                }
+
+
+                // Accessing the dates on which the trip has been scheduled
+                $tripDateIds = TripDate::where('trip_id', $trip->id)->pluck('id')->toArray();
+
+                if (count($tripDateIds) > 0) {
+                    foreach ($tripDateIds as $tripDateId) {
+                        // Plucking the price category ids for later comparison
+                        $tripDatePriceCategoryIds = TripDatePrice::where('trip_date_id', $tripDateId)->pluck('trip_price_category_id')->toArray();
+
+                        // Checking if the current category exists in the trip_date_prices table and if not create a new entry
+                        if (!in_array($categoryArray[$price['for']], $tripDatePriceCategoryIds)) {
+                            TripDatePrice::create([
+                                'trip_date_id' => $tripDateId,
+                                'trip_price_category_id' => $categoryArray[$price['for']],
+                                'selling_price' => $price['sellingPrice'],
+                                'selling_type' => $price['sellingType'],
+                                'crossed_price' => $price['crossedPrice'],
+                                'has_group_discount' => $price['groupDiscountEnabled']
+                            ]);
+                        }
+                    }
+                }
+
+                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
+                    foreach ($price['discounts'] as $discount) {
+                        TripGroupDiscount::create([
+                            'discountable_type' => TripPrice::class,
+                            'discountable_id' => $tripPrice->id,
+                            'min_person' => $discount['min'],
+                            'max_person' => $discount['max'],
+                            'price' => $discount['amount']
                         ]);
                     }
                 }
             }
-            
-            if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
-                foreach ($price['discounts'] as $discount) {
-                    TripGroupDiscount::create([
-                        'discountable_type' => TripPrice::class,
-                        'discountable_id' => $tripPrice->id,
-                        'min_person' => $discount['min'],
-                        'max_person' => $discount['max'],
-                        'price' => $discount['amount']
-                    ]);
-                }
-            }
+
+            $trip->update(['is_published' => booleanValToNum($request->is_published)]);
+
+            /**
+             * Store Deposit type and value
+             */
+            $trip->deposit_type = $request->deposit_type;
+            $trip->deposit_value = $request->deposit_value;
+            $trip->save();
+
+            DB::commit();
+        }catch (\Exception $e) {
+            DB::rollBack();
+            dd($e);
+            return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
 
-        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        // Removed the cache of trip dates and next departure
+        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
+        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
+        Cache::forget($trip_date_service_cache_name);
+        Cache::forget($trip_next_departure_service_cache_name);
+
         return ApiResponse::created('Tour price and discount created');
+    }
+
+    public function getTripDepositAmount(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+        $agency = userAgency();
+
+        $depositType = $trip->deposit_type;
+        $depositValue = $trip->deposit_value;
+
+        $globalDepositType = $agency->deposit_type;
+        $globalDepositValue = $agency->deposit_value;
+
+        // If the trip deposit value is empty, then use the agency deposit value
+        if (blank($depositValue)) {
+            $depositType = $agency->deposit_type;
+        }
+
+        return ApiResponse::success([
+            'deposit_type' => $depositType,
+            'deposit_value' => $depositValue,
+            'global_deposit_type' => $globalDepositType,
+            'global_deposit_value' => $globalDepositValue
+        ]);
     }
 }

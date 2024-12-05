@@ -150,7 +150,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['label', 'field_name', 'key_type']
             ], [
                 'table' => 'payment_plans',
-                'columns' => ['title', 'currency', 'monthly_stripe_string', 'monthly_charge', 'monthly_price_key', 'annual_stripe_string', 'annual_charge', 'annual_price_key', 'storage_space', 'email_size', 'plan_order']
+                'columns' => ['title', 'currency', 'monthly_stripe_string', 'monthly_charge', 'monthly_price_key', 'annual_stripe_string', 'annual_charge', 'annual_price_key', 'plan_order']
             ], [
                 'table' => 'payments',
                 'columns' => ['status', 'session_id']
@@ -195,7 +195,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['title', 'slug', 'disabled']
             ], [
                 'table' => 'trips',
-                'columns' => ['name', 'duration_type', 'duration_value_day', 'starting_date_time', 'is_active', 'is_published', 'itinerary_title', 'initial_factory', 'faq_section_title']
+                'columns' => ['type','name', 'duration_type', 'duration_value_day','hours','minutes', 'starting_date_time', 'is_active', 'is_published', 'itinerary_title', 'initial_factory', 'faq_section_title']
             ], [
                 'table' => 'trip_activities',
                 'columns' => ['name', 'slug', 'is_active']
@@ -244,9 +244,11 @@ class AddIndexesToTablesCommand extends Command
             ], [
                 'table' => 'user_trip_infos',
                 'columns' => ['order', 'value', 'infoable_id', 'infoable_type']
+            ], [
+                'table' => 'trip_booking_status',
+                'columns' => ['booking_count', 'starts_at']
             ]
         ];
-
         foreach ($indexes as $index) {
             $table_original_name = $index['table'];
             $columns = $index['columns'];

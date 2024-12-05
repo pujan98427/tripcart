@@ -4,23 +4,23 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
-use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
-use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
-use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
 {
@@ -29,8 +29,7 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
         private readonly PaymentService                      $paymentService,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request)
     {
@@ -41,7 +40,7 @@ class CheckoutController extends Controller
             $requestReference = request()->get('reference');
             if ($sessionTrip === $requestTrip && $sessionReference === $requestReference) {
                 session()->forget('payment-success-trip');
-                return redirect(route('trip.detail',$requestTrip));
+                return redirect(route('trip.detail', $requestTrip));
             }
         }
 
@@ -57,10 +56,10 @@ class CheckoutController extends Controller
         }
 
         $defaultConsent = $this->credentialService->defaultConsent();
-        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:0;
+        $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
-        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+        $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -69,23 +68,25 @@ class CheckoutController extends Controller
         if (!$trip) {
             return abort(404, 'Tour not found');
         }
-        //Check if trip has extra services
-        $tripExtraServiceIds = TripExtraService::where('trip_id', $trip->id)
-            ->pluck('extra_service_id')
-            ->toArray();
 
         $extraServices = [];
 
-        if(count($tripExtraServiceIds) > 0){
-            $extraServices = ExtraService::query()
-                ->with('extra_service_items','extra_service_items.defaultImage')
+        if ($trip->tripExtraServices) {
+            $extraServices = ExtraService::with(['extra_service_items', 'extra_service_items.defaultImage'])
                 ->where('agency_id', $agency->id)
-                ->has('extra_service_items', '>', '0')
-                ->where('status',1)
-                ->whereIn('id', $tripExtraServiceIds)
+                ->whereHas('extra_service_items', function ($query) {
+                    $query->where('status', 1);
+                })
+                ->where('status', 1)
+                ->whereIn('extra_services.id', collect($trip->tripExtraServices)->pluck('extra_service_id')->toArray())
                 ->get();
+            $tripExtraServicesMap = $trip->tripExtraServices->pluck('order', 'extra_service_id');
+            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+                return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
+            })->values();
         }
-        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -109,21 +110,47 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
-        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
-        $navigations = agency()->navigationMenuProvider();
+        $agency = agency();
+        $agencyUsages = agencyUsages($agency->id);
+        $hasBookingFeeFeature = data_get($agencyUsages, 'booking_fee');
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
+        $tripDates            = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations          = agency()->navigationMenuProvider();
+        $bookingFee           = ($hasBookingFeeFeature and $agency->bookingfee) ? $agency->bookingfee : null;
+        $acceptDepositPayment = $agency->accept_deposit_payment;
+
+        /**
+         * Remove payment option from session
+         */
+        Session::forget('paymentOption');
+
+        $tripRooms = TripRoomSetting::query()
+            ->withWhereHas('globalRoomSetting', function ($query) {
+                $query->where('status', 1);
+            })
+            ->where('trip_id', $trip->id)
+            ->where('trip_room_settings.status', 1)
+            ->get();
+        $params = $request->all();
+
+        // Adding the currency code to cache if not exists to fasten the payment process
+        $cacheKey = $agency->domain . '_currency_code';
+        if (!Cache::has($cacheKey)) {
+            BookingService::getCodeBasedOnSymbol($request->currency);
+        }
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
 
     public function store(StoreBookingRequest $request)
     {
+        $agency = agency();
+        $navigations = agency()->navigationMenuProvider();
+
         $request->person = array_map(function ($item) {
             $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
             return $item;
         }, $request->person);
-
-        $agency = agency();
-        $navigations = agency()->navigationMenuProvider();
 
         if (!$agency) {
             // TODO: create a blade file and render
@@ -142,11 +169,12 @@ class CheckoutController extends Controller
             return redirect()->to($checkoutRoute);
         }
 
-        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
             ->first();
+
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
 
         if (!$trip) {
@@ -158,7 +186,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -188,14 +216,29 @@ class CheckoutController extends Controller
 
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
-
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
         BookingService::setTraveller($request->person);
-        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+        BookingService::setCategoryAccounting($request->category)
+            ->setExtraAccounting($request->extra)
+            ->setRoomAccounting($request->trip_rooms, $trip->id);
 
 
-        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+        /**
+         * Partial Payment Section
+         * DepositAmount
+         */
+        $amount = $request->amount;
+        $discount = $request->discount;
+        $depositAmount = 0;
+
+        if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
+            $depositAmount = $request->deposit_amount;
+        }
+        /**
+         * Verification
+         */
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -204,9 +247,91 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
-        BookingService::bookingCount($trip,$date,$request);       
+        // Validate that the requested currency code is accepted by the payment gateway 
+        $currencyCode = 'usd';
+        $cacheKey = $agency->domain . '_currency_code';
+        if (Cache::has($cacheKey)) {
+            $currencyCode = Cache::get($cacheKey);
+        } else {
+            $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        }
+
+        $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
+
+        if (!$checkCurrencyValidation) {
+            return view('frontend.payment.fail', [
+                'error' => 'Currency is not accepted by the payment gateway.',
+                'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
+                'home' => $this->useAgencyHomePage($agency)
+            ]);
+        }
+
+        $booking = BookingService::save(
+            $amount,
+            $discount,
+            $request->query('on'),
+            Carbon::createFromFormat(
+                'd M, Y (D)',
+                $tripDates["end"]
+            )->format('Y-m-d'),
+            $trip->id,
+            $request->payment_type,
+            $request->booking_fee,
+            $depositAmount,
+            $date->id
+        );
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
+    }
+
+    /*
+    * Check if the currency is accepted by the payment gateway
+    */
+    private function isCurrencyAccepted($currencyCode, $paymentType)
+    {
+        if ($paymentType === 'stripe') {
+            $stripeAcceptingPaymentCodes = ['usd', 'aed', 'afn', 'all', 'amd', 'ang', 'aoa', 'ars', 'aud', 'awg', 'azn', 'bam', 'bbd', 'bdt', 'bgn', 'bhd', 'bif', 'bmd', 'bnd', 'bob', 'brl', 'bsd', 'bwp', 'byn', 'bzd', 'cad', 'cdf', 'chf', 'clp', 'cny', 'cop', 'crc', 'cve', 'czk', 'djf', 'dkk', 'dop', 'dzd', 'egp', 'etb', 'eur', 'fjd', 'fkp', 'gbp', 'gel', 'gip', 'gmd', 'gnf', 'gtq', 'gyd', 'hkd', 'hnl', 'hrk', 'htg', 'huf', 'idr', 'ils', 'inr', 'isk', 'jmd', 'jod', 'jpy', 'kes', 'kgs', 'khr', 'kmf', 'krw', 'kwd', 'kyd', 'kzt', 'lak', 'lbp', 'lkr', 'lrd', 'lsl', 'mad', 'mdl', 'mga', 'mkd', 'mmk', 'mnt', 'mop', 'mur', 'mvr', 'mwk', 'mxn', 'myr', 'mzn', 'nad', 'ngn', 'nio', 'nok', 'npr', 'nzd', 'omr', 'pab', 'pen', 'pgk', 'php', 'pkr', 'pln', 'pyg', 'qar', 'ron', 'rsd', 'rub', 'rwf', 'sar', 'sbd', 'scr', 'sek', 'sgd', 'shp', 'sle', 'sos', 'srd', 'std', 'szl', 'thb', 'tjs', 'tnd', 'top', 'try', 'ttd', 'twd', 'tzs', 'uah', 'ugx', 'uyu', 'uzs', 'vnd', 'vuv', 'wst', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw', 'usdc', 'btn', 'ghs', 'eek', 'lvl', 'svc', 'vef', 'ltl', 'sll', 'mro'];
+            return in_array($currencyCode, $stripeAcceptingPaymentCodes);
+        } elseif ($paymentType === 'paypal') {
+            $paypalAcceptingPaymentCodes = [
+                'aud',
+                'brl',
+                'cad',
+                'cny',
+                'czk',
+                'dkk',
+                'eur',
+                'hkd',
+                'huf',
+                'ils',
+                'jpy',
+                'myr',
+                'mxn',
+                'twd',
+                'nzd',
+                'nok',
+                'php',
+                'pln',
+                'gbp',
+                'sgd',
+                'sek',
+                'chf',
+                'thb',
+                'usd'
+            ];
+            return in_array($currencyCode, $paypalAcceptingPaymentCodes);
+        } else if($paymentType === 'cybersource') {
+            $cyberSourceAcceptingPaymentCodes = [
+                "ars", "aud", "cad", "clp", "cny", "cop", "eur", 
+                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd", 
+                "pen", "eur", "qar", "sar", "sgd", "zar", "eur", 
+                "uah", "aed", "gbp", "usd"
+            ];
+            
+            return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        }else {
+            return true;
+        }
     }
 }

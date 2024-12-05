@@ -21,6 +21,8 @@ import { useAccountStore } from "@/store/account.store.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
 import { Image } from "@/services/gallery/types.ts";
+import PreviewLink from "@/components/PreviewLink.vue";
+import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
@@ -38,6 +40,7 @@ const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const accountStore = useAccountStore();
 const pageSeo = ref(false);
+const seoSnippets = ref(false);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
@@ -49,30 +52,36 @@ let seoSelectedImage = ref({
     twitter: null,
 });
 
-
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-
+function handleSeoModal() {
+    seoSnippets.value = !seoSnippets.value;
+}
+function closeSeoAnalyzer() {
+    pageSeo.value = !pageSeo.value;
+}
 const removeSelectedImage = () => {
     selectedImage.value = null;
 };
 const pageUrl = computed(() => {
     const { agency_domain } = authStore.user;
-    const { slug } = formData.value;
+    const { slug, published } = formData.value;
     const parentSlugValue = parentSlug.value;
 
-    if (parentSlugValue != null) {
+    if (parentSlugValue) {
         return `${agency_domain}/${parentSlugValue}/${slug}/`;
-    } else {
-        if (slug) {
-            return `${agency_domain}/${slug}/  `;
-        }
-        {
-            return `${agency_domain}/  `;
-        }
     }
+
+    if (slug) {
+        return published
+            ? `${agency_domain}/${slug}/`
+            : `${agency_domain}/preview/${slug}/`;
+    }
+
+    return `${agency_domain}/`;
 });
+
 
 interface FormDataInterface {
     id: number;
@@ -355,7 +364,7 @@ const toggleImageModalPostSocial = (args = null): void => {
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    pageSeo.value = false;
+    seoSnippets.value = false;
 }
 
 function selectThisImage(image: Image, socialType = null) {
@@ -413,7 +422,7 @@ function PageTitle(text) {
                 @removeImageFromGallery="removeImageFromGallery"
                 :loading="submitting"
             />
-            <main>
+            <main >
                 <section class="">
                     <div class="max-w-[1127px] px-8 bg-white mx-auto">
                         <div class="mt-14">
@@ -430,13 +439,11 @@ function PageTitle(text) {
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4">
                                 <span>
-                                    <a
-                                        target="_blank"
-                                        class="text-base-50"
-                                        :href="pageUrl"
-                                    >
-                                        {{ pageUrl }}
-                                    </a>
+                                    <PreviewLink :url="pageUrl">
+                                        <template #linkContent>
+                                            {{ pageUrl }}
+                                        </template>
+                                    </PreviewLink>
                                     <span
                                         v-if="editTitle"
                                         class="inline-flex gap-4 ml-2"
@@ -494,8 +501,40 @@ function PageTitle(text) {
                             </div>
                         </div>
                     </div>
-                    <PageSeoSetting
-                        v-if="pageSeo"
+                    
+                    <div
+                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
+                        v-if="showTempPreviewLink"
+                    >
+                        <p class="inline-flex items-center">
+                            {{ tempPreviewMessage }}
+                            <PreviewLink
+                                v-if="formData.published"
+                                :url="pageUrl"
+                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                            >
+                                <template #linkContent>
+                                    View Page
+                                </template>
+                            </PreviewLink>
+                        </p>
+                    </div>
+                </section>
+                <SeoAnalyzer
+                    :mode="pageSeo"
+                    :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
+                    page-type="page"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                    :title="formData.title"
+                    :content="formData?.description"                    
+                    :focus-keywords="formData?.focus_keywords??[]" 
+                    @handleSeoModal="handleSeoModal"
+                    @closeSeoAnalyzer="closeSeoAnalyzer"
+                />
+            </main>
+            <PageSeoSetting
+                        v-if="seoSnippets"
                         :page-id="formData.id"
                         :agency-id="accountStore.companyProfile.id"
                         :seoSelectedImage="seoSelectedImage"
@@ -509,23 +548,6 @@ function PageTitle(text) {
                         @selectSeoImage="selectThisImage"
                         class="!z-[999999]"
                     />
-                    <div
-                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
-                        v-if="showTempPreviewLink"
-                    >
-                        <p class="inline-flex items-center">
-                            {{ tempPreviewMessage }}
-                            <a
-                                v-if="formData.published"
-                                :href="pageUrl"
-                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                                target="_blank"
-                                >View Page</a
-                            >
-                        </p>
-                    </div>
-                </section>
-            </main>
         </div>
     </layout>
 </template>

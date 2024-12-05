@@ -11,10 +11,31 @@ import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
 import CustomForm from "./editorjs/CustomForm";
 import Marker from "@editorjs/marker";
+import Alert from "editorjs-alert";
+import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
-window.addEventListener("DOMContentLoaded", (event) => {
-    const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
+class CustomEditorJSEmbed extends Embed {
+    render() {
+        this.element = Embed.prototype.render.call(this);
 
+        if (!this.data.caption) {
+            this.element.removeChild(this.element.lastChild);
+        }
+
+        return this.element;
+    }
+}
+
+function initializeEditor(blocks = {}) {
+    if (Object.keys(blocks).length === 0) {
+        blocks = document.getElementById("blocks").value;
+    }
+    let dataBlock = {};
+    if (typeof blocks !== "object") {
+        dataBlock = JSON.parse(blocks.replace("&quot;", "") || "{}");
+    }else{
+        dataBlock = blocks;
+    }
     window.editor = new EditorJS({
         holder: "editorjs",
 
@@ -24,7 +45,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
         //     document.getElementById("blocks").value = JSON.stringify(data);
         // },
         readOnly: true,
-        data: data,
+        data: dataBlock,
         tools: {
             header: Header,
             delimiter: Delimiter,
@@ -45,22 +66,17 @@ window.addEventListener("DOMContentLoaded", (event) => {
                     defaultStyle: "unordered",
                 },
             },
-            embed: Embed,
+            embed: CustomEditorJSEmbed,
             customForm: { class: CustomForm, config: { readOnly: true } },
             Marker: {
                 class: Marker,
                 shortcut: 'CMD+SHIFT+M',
             },
-
+            alert: Alert,
+            iframe: Iframe,
         },
-        // onReady: () => {
-        //     const forms = document.querySelectorAll(".custom_form");
-        //     forms.forEach((form) => {
-        //         const submitButton = document.createElement("button");
-        //         submitButton.type = "submit";
-        //         submitButton.innerText = "Submit";
-        //         form.appendChild(submitButton);
-        //     });
-        // }
     });
-});
+}
+
+// Make it accessible globally
+window.reInitializeEditor = initializeEditor;

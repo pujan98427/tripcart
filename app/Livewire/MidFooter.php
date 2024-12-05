@@ -7,7 +7,7 @@ use App\Models\UserPageBlock;
 use App\Models\AgencyNavigation;
 use Illuminate\Support\Facades\Blade;
 use App\Services\Navigations\ShowService as NavigationShowService;
-
+use Illuminate\Support\Facades\Cache;
 class MidFooter extends Component
 {
     public $layout_settings;
@@ -35,13 +35,19 @@ class MidFooter extends Component
     public function mount()
     {
         $agency = agency();
-        //header block
-        $headerPageBlock = UserPageBlock::query()
-            ->where('agency_id', $agency->id)
-            ->whereHas('blockLayout', function ($query) {
-                $query->where('identifier','like', '%header%');
-            })
-            ->first();
+        $user_block_header_cache_name = "user_block_header_{$agency->id}";
+        if (Cache::has($user_block_header_cache_name)) {
+            $headerPageBlock = Cache::get($user_block_header_cache_name);
+        }else{
+            $headerPageBlock = UserPageBlock::query()
+                ->with('blockLayout')
+                ->where('agency_id', $agency->id)
+                ->whereHas('blockLayout', function ($query) {
+                    $query->where('identifier','like', '%header%');
+                })
+                ->first();
+            Cache::put($user_block_header_cache_name, $headerPageBlock);
+        }   
         $headerSiteLogo = null;
         $this->social_icons = null;
         $this->social_icon_urls = null;
@@ -55,12 +61,20 @@ class MidFooter extends Component
                 $this->social_icon_urls = $header_layout_settings && $header_layout_settings[10]->url?$header_layout_settings[10]->url:[];
             }
         }
-        $userPageBlock = $agency ? UserPageBlock::query()
-        ->where('agency_id', $agency->id)
-        ->whereHas('blockLayout', function ($query) {
-            $query->where('identifier','like', '%mid_footer%');
-        })
-        ->first() : null;
+        $user_block_mid_footer_cache_name = "user_block_mid_footer_{$agency->id}";
+        if (Cache::has($user_block_mid_footer_cache_name)) {
+            $userPageBlock = Cache::get($user_block_mid_footer_cache_name);
+        }else{
+            $userPageBlock = $agency ? UserPageBlock::query()
+                ->with('blockLayout')
+                ->where('agency_id', $agency->id)
+                ->whereHas('blockLayout', function ($query) {
+                    $query->where('identifier','like', '%mid_footer%');
+                })
+                ->first() : null;
+            Cache::put($user_block_mid_footer_cache_name, $userPageBlock);
+        }   
+        
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $this->layout_settings = $settings?$settings[0]->layout_settings:null;
@@ -79,6 +93,18 @@ class MidFooter extends Component
                 $this->siteLogo = $headerSiteLogo;
             }
             $menu_id_2 = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'slug') && $this->layout_settings[5]->menu_id->slug?$this->layout_settings[5]->menu_id->slug:null;
+
+            // Getting svgs from icons.json
+            if (isset($this->layout_settings[4]->features)) {
+                $iconList = file_get_contents(public_path('icons/icons.json'));
+                $icons = json_decode($iconList, true);
+                foreach ($this->layout_settings[4]->features as $feature) {
+                    if (isset($feature[0]->value)) {
+                        $feature[0]->path = $icons[$feature[0]->value]['path'];
+                        $feature[0]->viewBox = $icons[$feature[0]->value]['viewBox'];
+                    }
+                }
+            }
             if ($menu_id_2) {
                 $this->navigations_2_title = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'name') && $this->layout_settings[5]->menu_id->name?$this->layout_settings[5]->menu_id->name:'Default';
                 $this->navigations_2 = $this->getMenuNavigations($menu_id_2,$agency);

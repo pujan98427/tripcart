@@ -23,10 +23,10 @@ const availableMenuItem = ref<Array<MenuItemType>>([]);
 const toast = createToaster();
 
 async function fetchAvailableMenuItems() {
-    try{
+    try {
         const response = await getNavigationList();
         availableMenuItem.value = response.data;
-    }catch (e){
+    } catch (e) {
         toast.error("Unable to fetch items please save your seo first.");
     }
 }
@@ -85,6 +85,7 @@ function saveNewMenu(): void {
         menuItems.value.push({
             name: newMenu.value.name,
             link: newMenu.value.link,
+            custom_link: newMenu.value.custom_link,
             gid: newMenu.value.gid,
             links: [],
         });
@@ -92,31 +93,39 @@ function saveNewMenu(): void {
         if (updateItemIndex.value.length === 1) {
             menuItems.value[updateItemIndex.value[0]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].custom_link = newMenu.value.custom_link;
             menuItems.value[updateItemIndex.value[0]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 2) {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].name = newMenu.value.name;
+            ].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].link = newMenu.value.link;
+            ].link = newMenu.value.link;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].gid = newMenu.value.gid;
+            ].custom_link = newMenu.value.custom_link;
+            menuItems.value[updateItemIndex.value[0]].links[
+                updateItemIndex.value[1]
+            ].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 3) {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].links[updateItemIndex.value[2]].name = newMenu.value.name;
+            ].links[updateItemIndex.value[2]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            ].links[updateItemIndex.value[2]].link = newMenu.value.link;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-                ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
+            ].links[updateItemIndex.value[2]].custom_link =
+                newMenu.value.custom_link;
+            menuItems.value[updateItemIndex.value[0]].links[
+                updateItemIndex.value[1]
+            ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
 
@@ -132,6 +141,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
             link: menuItems.value[arrayIndexes[0]].link,
+            custom_link: menuItems.value[arrayIndexes[0]].custom_link,
             gid: menuItems.value[arrayIndexes[0]].gid,
         };
     }
@@ -140,15 +150,25 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].name,
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].link,
+            custom_link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].custom_link,
             gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].gid,
         };
     }
 
     if (arrayIndexes.length === 3) {
         newMenu.value = {
-            name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].name,
-            link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].link,
-            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].gid,
+            name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+            ].name,
+            link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+            ].link,
+            custom_link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+                ].custom_link,
+            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+            ].gid,
         };
     }
 
@@ -158,7 +178,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
 const menuError = ref({});
 
 async function storeMenu(): void {
-    try{
+    try {
         const formData = {
             name: menuTitle.value,
             items: menuItems.value,
@@ -168,9 +188,13 @@ async function storeMenu(): void {
             name: "navigation-update",
             params: { slug: response.data.slug },
         });
+        menuError.value = {};
         toast.success("Menu saved successfully");
-    }catch (e){
-        toast.error("Unable to fetch items please save your seo first.");
+    } catch (error) {
+        if (error.response.status === 422) {
+            menuError.value = error.response.data.errors;
+        }
+        toast.error(error.response.data.message);
     }
 }
 
@@ -211,7 +235,7 @@ function errorMessage(
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                >Title</label
+                                    >Title</label
                                 >
                             </div>
                             <div class="flex-1">
@@ -239,7 +263,9 @@ function errorMessage(
                             <template v-if="menuItems.length">
                                 <the-nested-draggable
                                     v-model="menuItems"
-                                    @on-update="(value) => updateImplementation(value)"
+                                    @on-update="
+                                        (value) => updateImplementation(value)
+                                    "
                                 />
                             </template>
                             <div
@@ -259,7 +285,9 @@ function errorMessage(
                         </Button>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button class="px-6 py-2" @button-clicked="storeMenu">Save</Button>
+                    <Button class="px-6 py-2" @button-clicked="storeMenu"
+                        >Save</Button
+                    >
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">
@@ -271,6 +299,7 @@ function errorMessage(
                         v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
+                        :error="menuError"
                         @save="saveNewMenu"
                     />
                 </transition>

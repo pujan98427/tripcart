@@ -31,21 +31,33 @@ class TripDetailNav extends Component
             'id' => 'map',
         ],
         [
+            'name' => 'Reviews',
+            'id' => 'reviews',
+        ],
+        [
             'name' => 'FAQs',
             'id' => 'faq',
         ],
         [
-            'name' => 'Reviews',
-            'id' => 'reviews',
+            'name' => 'Other',
+            'id' => 'other_infos',
         ],
     ];
     public $finalMenu = [];
 
     public function mount($trip): void
     {
-        foreach ($this->tripDetailMenu as $key=>$menu) {
-            if ($trip[$menu['id']]==true) {
-                array_push($this->finalMenu,$menu);
+        $this->trip = $trip;
+
+        // Filter out "Booking" if trip type is "single day"
+        foreach ($this->tripDetailMenu as $menu) {
+            if ($trip['tripType'] == 'single day' && $menu['id'] == 'availability') {
+                continue; // Skip adding the "Booking" section
+            }
+
+            // Only add menu items that are enabled in the trip
+            if ($trip[$menu['id']] == true) {
+                array_push($this->finalMenu, $menu);
             }
         }
     }

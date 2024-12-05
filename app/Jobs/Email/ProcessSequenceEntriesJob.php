@@ -35,6 +35,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
         public array $trip,
         public float $travellerSumAmount,
         public float $extraServiceSumAmount,
+        public float $tripRoomSumAmount,
         public string $currency
     ){}
 
@@ -104,6 +105,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                             'trip' => $this->trip??null,
                             'traveller_sum_amount' => $this->travellerSumAmount??null,
                             'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
+                            'trip_room_sum_amount' => $this->tripRoomSumAmount??null,
                             'currency' => $this->currency??null
                         ]
                     ),

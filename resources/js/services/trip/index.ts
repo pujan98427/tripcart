@@ -158,8 +158,8 @@ export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");
 }
 
-export async function getDestination(params={}) {
-    return await Api().get("/trip/destinations",{params:params});
+export async function getDestination(params = {}) {
+    return await Api().get("/trip/destinations", { params: params });
 }
 
 export async function getDestinationBySlug(slug) {
@@ -260,6 +260,10 @@ export async function getTripExtraService(slug) {
     return await Api().get(`/trip-extra-service/${slug}`);
 }
 
+export async function arrangeTripExtraService(payload) {
+    return await Api().put(`/arrange/trip-extra-service`, { ...payload });
+}
+
 export async function getExtraServiceBySlug(slug) {
     return await Api().get(`/single-extra-service/${slug}`);
 }
@@ -268,8 +272,8 @@ export async function getExtraServiceByParent() {
     return await Api().get("/extra-services-parent");
 }
 
-export async function getExtraServiceWithItem(value) {
-    return await Api().get(`/extra-services-with-items/${value}`);
+export async function getExtraServiceWithItem(trip, services) {
+    return await Api().post(`/extra-services-with-items/${trip}`,{services:services});
 }
 
 export async function saveExtraService(formData) {
@@ -278,11 +282,41 @@ export async function saveExtraService(formData) {
 export async function updateExtraService(slug, formData) {
     return await Api().put(`/extra-services/${slug}`, formData);
 }
+
+export async function getGlobalRoomSettings() {
+    return await Api().get("/global-room-settings/");
+}
+
+export async function saveGlobalRoomSettings(formData) {
+    return await Api().post("/global-room-settings/", formData);
+}
+
+export async function removeGlobalRoomSetting(slug) {
+    return await Api().delete(`/global-room-settings/${slug}`);
+}
+
+export async function getSelectedGlobalRoomSettings() {
+    return await Api().get("/selected-global-room-settings/");
+}
+
+export async function fetchTripRoomSetting(tripSlug) {
+    return await Api().get("/trip-room-settings/"+tripSlug);
+}
+export async function updateGlobalRoomSettingStatus(slug) {
+    return await Api().put(`/global-room-settings/update-status/${slug}`);
+}
+
+export async function updateTripRoomSetting(slug, data) {
+    return await Api().put(`/trip-room-settings/${slug}`, data);
+}
+export async function arrangeExtraService(payload) {
+    return await Api().post(`/arrange/extra-services`, { services: payload });
+}
 export async function updateExtraServiceStatus(slug) {
     return await Api().post(`/extra-services/${slug}/update-status`);
 }
-export async function deleteExtraServiceData(slug) {
-    return await Api().delete(`/extra-service/${slug}`);
+export async function deleteExtraServiceData(slugs) {
+    return await Api().post("/extra-services/multiple", slugs);
 }
 
 export async function deleteExtraServiceItem(slug) {
@@ -325,8 +359,8 @@ export async function deletePriceCategory(slug) {
 export async function getTourHighlight() {
     return await Api().get("get-trip-highlight");
 }
-export async function getInquiryForm() {
-    return await Api().get("get-inquiry-form");
+export async function getFormData() {
+    return await Api().get("get-form-data");
 }
 
 export async function saveTourHighlight(formData) {
@@ -337,3 +371,27 @@ export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }
 
+export async function saveDepositPayment(formData) {
+    return await Api().post("trips/deposit-payment", formData);
+}
+
+export async function getDepositAmount(slug) {
+    return await Api().get(`trip/${slug}/deposit-payment`);
+}
+
+// BLOCK DATES
+export async function getBlockDates(tripSlug) {
+    if (tripSlug) {
+        return await Api().get(`block-dates/${tripSlug}`);
+    } else {
+        return await Api().get("block-dates");
+    }
+}
+
+export async function storeBlockDates(formData) {
+    return await Api().post("block-dates", {date: formData});
+}
+
+export async function deleteBlockDates(identifier) {
+    return await Api().delete(`block-dates/${identifier}`);
+}

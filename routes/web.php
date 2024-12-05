@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\GalleryController;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class
 Route::middleware('auth')->group(function () {
     Route::get('/{planString}/stripe/checkout', [StripeCheckoutController::class, 'create'])->middleware('auth');
     Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
-    Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
+    Route::get('/checkout-error/{plan}', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
 require base_path('routes/dynamic.php');

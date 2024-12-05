@@ -5,6 +5,7 @@ namespace App\Services\TripDate;
 
 use App\Models\Agency;
 use App\Models\TripDate;
+use App\Services\BlockDateService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -89,29 +90,41 @@ class NextDepartureService extends NextDepartureRepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates): array
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 
         if (!$dates) {
             return [];
         }
-
-        $dates->each(function ($date) use (&$expandedDates) {
-            $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration) : now()->addHours(static::$bufferDuration);
-            
-            if (!$date->repeat_enabled && $date->starting_at->gte($startingDateAfterBuffer)) {
-                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax));
+        $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration ) : now()->addHours(static::$bufferDuration);
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $startingDateAfterBuffer) {
+            $date->prices->each(function ($_date) use (&$hasGroupDiscount){
+                if(count($_date->groupDiscounts) > 0 && !$hasGroupDiscount){
+                    $hasGroupDiscount = true;
+                }
+            });
+            if (!$date->repeat_enabled && (static::$bufferDuration == 0 || $date->starting_at->gte($startingDateAfterBuffer))) {
+                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax, $hasGroupDiscount));
             }
-            
             if ($date->repeat_enabled) {
-                $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date));
+                $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date, $hasGroupDiscount));
             }
         });
 
-        
+        // Remove dates that are before the buffer duration
+        $startingDateAfterBuffer = Carbon::parse($startingDateAfterBuffer)->startOfDay(); // Set time to start of day for accurate comparison
+        $expandedDates = $expandedDates->filter(function ($expandedDate) use ($startingDateAfterBuffer) {
+            return Carbon::parse($expandedDate['start']['start_at'])->startOfDay()->gte($startingDateAfterBuffer);
+        });
+
+
+        $blockDateService = new BlockDateService();
+        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
+        $expandedDates = $expandedDates->reject(null)
+            ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
+
         $sortedDates = $expandedDates->sortBy(function ($date) { return $date['date']; });
         return $sortedDates->take(static::$limit)->toArray();
     }
-
 }

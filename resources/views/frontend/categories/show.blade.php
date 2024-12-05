@@ -2,6 +2,9 @@
 @section('title')
     Posts
 @endsection
+@push("styles")
+    @vite('resources/js/editor.js')
+@endpush
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -36,7 +39,7 @@
 {{--        <span class="inline-flex items-center justify-center gap-2 mb-2">--}}
 {{--            @foreach ($post->postCategories as $postCategory)--}}
 {{--                <a href=""--}}
-{{--                   class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>--}}
+{{--                  aria-label="link" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>--}}
 {{--            @endforeach--}}
 {{--        </span>--}}
             <h1 class="text-tc_6xl title">{{ $category->title }}</h1>
@@ -57,8 +60,10 @@
         <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center thumbnail">
             @if ($category->featured_image)
                 <img
+                    loading="lazy"
                     src="{{ $category->featured_image }}"
-                    class="rounded-[32px] mx-auto" alt="" srcset="">
+                    class="rounded-[32px] mx-auto" alt="{{$post->defaultImage->image->alt_text }}" srcset=""
+                    width="{{$category->defaultImage->image->width }}" height="{{$category->defaultImage->image->height }}"   srcset="">
                 {{-- @else
                     <img
                         src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
@@ -69,12 +74,15 @@
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4 description">
         <div id="editorjs"></div>
-        <textarea type="hidden" id="blocks" name="blocks" hidden>{{ old('blocks', $category->description ?? '') }}</textarea>
-
-        {{--        @include('frontend.partials.editor_content', ['editorData' => $category->blocks])--}}
-        {{--        <editor-js-read-only :editor-data="{{ json_encode($category->blocks) }}"></editor-js-read-only>--}}
     </div>
 
 @endsection
-@vite('resources/js/editor.js')
 
+@push('scripts')
+    <script>
+        // Call the initializeEditor function
+        document.addEventListener('DOMContentLoaded', () => {
+            reInitializeEditor(@json($category->description ?? ''));
+        });
+    </script>
+@endpush

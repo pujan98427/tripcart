@@ -1,6 +1,5 @@
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
 import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
@@ -8,27 +7,21 @@ import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import Marker from "@editorjs/marker";
+import Alert from "editorjs-alert";
+import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
 export const editorTools = {
     header: {
         class: Header,
         inlineToolbar: ["link"]
     },
-    nestedList: NestedList,
-    // list: {
-    //     class: NestedList,
-    //     inlineToolbar: true,
-    //     config: {
-    //         defaultStyle: "unordered",
-    //     },
-    // },
-    // LinkTool: {
-    //     class: LinkTool,
-    //     inlineToolbar: true,
-    //     config: {
-    //         endpoint: null,
-    //     }
-    // },
+    nestedList: {
+        class: NestedList,
+        inlineToolbar: true,
+        config: {
+            defaultStyle: "unordered",
+        },
+    },
     RawTool: {
         class: RawTool,
         inlineToolbar: true
@@ -57,25 +50,22 @@ export const editorTools = {
     embed: {
         class: Embed,
         inlineToolbar: true,
-        config: {
-            services: {
-                youtube: true,
-                codepen: {
-                    regex: /https?:\/\/codepen.io\/([^\/\?\&]*)\/pen\/([^\/\?\&]*)/,
-                    embedUrl:
-            "https://codepen.io/<%= remote_id %>?height=300&theme-id=0&default-tab=css,result&embed-version=2",
-                    html: "<iframe height='300' scrolling='no' frameborder='no' allowtransparency='true' allowfullscreen='true' style='width: 100%;'></iframe>",
-                    height: 300,
-                    width: 600,
-                    id: (groups) => groups.join("/embed/")
-                }
-            }
-        }
     },
     Marker: {
         class: Marker,
         shortcut: "CMD+SHIFT+M",
     },
+    alert: {
+        class: Alert,
+        inlineToolbar: true,
+        shortcut: 'CMD+SHIFT+A',
+        config: {
+            alertTypes: ['primary', 'secondary', 'info', 'success', 'warning', 'danger', 'light', 'dark'],
+            defaultType: 'primary',
+            messagePlaceholder: 'Enter something',
+        },
+    },
+    iframe: Iframe,
 };
 
 export const getAllTools = () => {

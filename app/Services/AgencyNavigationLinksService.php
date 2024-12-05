@@ -37,13 +37,14 @@ class AgencyNavigationLinksService
             ->where('is_published', 1)
             ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
-            ->get(['name', 'slug', 'id']);
+            ->get(['name', 'slug', 'id', 'duration_value_day', 'duration_type']);
 
         $trips->each(function ($t) use (&$links, $trip) {
+            $pluralizedDuration = $t->duration_value_day > 1 ? 's' : '';
             $links[] = [
-                'label' => $t->name,
+                'label' => "{$t->name} ({$t->duration_value_day} {$t->duration_type}${pluralizedDuration})",
                 'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $trip . URL_SEPARATOR . $t->slug),
-                'gid' => ':id/trip/' . $t->id
+                'gid' => ':id/trip/' . $t->id,
             ];
         });
 
@@ -214,6 +215,6 @@ class AgencyNavigationLinksService
     {
         $parsedUrl = parse_url($url);
 
-        return $parsedUrl['path'];
+        return $parsedUrl['path'] ?? "";
     }
 }

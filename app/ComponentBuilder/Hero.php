@@ -9,6 +9,7 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
+use App\Services\BuilderFrontendService;
 use Illuminate\Support\Facades\Blade;
 
 class Hero extends ComponentBuilder
@@ -34,13 +35,13 @@ class Hero extends ComponentBuilder
         $settings = json_decode((data_get($userPageBlock, 'settings', null)));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
-
+        $thumbnail = BuilderFrontendService::getThumbnail($layout_settings);
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         $dateLists = generateMonthlyArray();
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists', 'thumbnail')
         );
     }
 }

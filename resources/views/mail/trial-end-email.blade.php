@@ -10,26 +10,26 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We regret to inform you that there was an issue processing the payment for your Tripcart subscription {{$operation}}.
+                        We noticed that your Tripcart subscription has not been renewed for the past 7 days. As a reminder,
+                        your account and website are scheduled for deletion if the subscription is not renewed soon.
                     </div>
                     <div class="mt-8">
-                        Subscription plan: {{ $planName ?? '' }}<br/>
-                        Total Due: ${{ $billAmount ?? '' }}<br/>
+                        To prevent your site from being deleted, please renew your subscription as soon as possible.
+                    </div>
+                    <div class="mt-8">\
+                        Subscription plan: {{ $planName ?? '' }}
+                        Total Due: {{ $dueAmount ?? '' }}
                         Status: Payment Overdue
                     </div>
                     <div class="mt-4">
-                        <a href="{{userDomain()}}" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
-                            Click Here to {{$operation=='renewal'?'Renew':ucfirst($operation)}} Subscription
+                        <a href="#" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank"
+                            rel="noopener">
+                            Click Here to renew
                         </a>
                     </div>
                     <div class="mt-8">
-                        Please review your payment details and try again. You can update your payment information and retry the transaction by logging in to your dashboard.
-                    </div>
-                    <div class="mt-8">
-                        If you need any assistance, please contact our support team at {{ config('travel-sass.support_email') }}. We’re here to help!
-                    </div>
-                    <div class="mt-8">
-                        Please note that if the subscription is not renewed, your site will be deleted in 30 days from now.
+                        If you have any questions or need assistance, please contact our support team at
+                        {{ $supportEmail ?? '' }} . We’re here to help!
                     </div>
                     <div class="mt-8">
                         Best regards,

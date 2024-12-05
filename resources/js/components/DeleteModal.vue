@@ -10,7 +10,7 @@ const props = defineProps({
     },
     submitting: {
         type: Boolean,
-        required: true,
+        required: false,
         default() {
             return false;
         },

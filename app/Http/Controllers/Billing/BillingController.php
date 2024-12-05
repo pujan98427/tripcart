@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Billing;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PaymentPlanResource;
 use App\Models\PaymentPlan;
-use Illuminate\Http\Request;
 
 class BillingController extends Controller
 {
@@ -13,7 +12,8 @@ class BillingController extends Controller
     {
         return response()->json([
             'active_plan' => currentSubscription(),
-            'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get())
+            'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get()),
+            'agency_subscription_time' => agencySubscriptionTime(),
         ], 200);
     }
 }

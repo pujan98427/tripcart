@@ -35,7 +35,7 @@ class ExtraServiceItem extends Component
                 $this->activeItem->image = null;
             }
         }
-        if ($oldData && array_key_exists($loopIndex, $oldData['extra']) && $oldData['extra'][$loopIndex]['quantity']) {
+        if ($oldData && array_key_exists($loopIndex, $oldData['extra'] ?? []) && $oldData['extra'][$loopIndex]['quantity']) {
             $this->item = ModelsExtraServiceItem::where('slug',$oldData['extra'][$loopIndex]['extra'])->first();
             $this->activeItem = $defaultItem;
             $this->quantity = $oldData['extra'][$loopIndex]['quantity'];
@@ -65,6 +65,9 @@ class ExtraServiceItem extends Component
 
     public function updateQuantity()
     {
+        if ($this->quantity >= 100) {
+            $this->quantity = 100;
+        }
         if (gettype($this->item) == 'array') {
             $this->activeItem = ModelsExtraServiceItem::where('id',$this->item['id'])->first();
             if ($this->activeItem->defaultImage) {

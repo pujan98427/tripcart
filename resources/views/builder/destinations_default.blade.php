@@ -5,7 +5,7 @@
 @endif
 
 <div class="m-[var(--section-spacing)] relative destination-section">
-    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value || $layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+    @if (($layout_settings && $layout_settings[1] && $layout_settings[1]->value) || ($layout_settings && $layout_settings[2] && $layout_settings[2]->value))
         <div class="container-1320 mx-auto">
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                 <h2
@@ -48,13 +48,17 @@
                     @if ($destination->defaultImage)
                         <a href="{{ $url }}" aria-label="link">
                             <img
+                                loading="lazy"
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
-                                alt=""
+                                alt="{{ $destination->defaultImage->image->alt_text }}"
+                                width="{{ $destination->defaultImage->image->width }}"
+                                height="{{ $destination->defaultImage->image->height }}"
                                 class="rounded-lg aspect-[5/6] object-cover"
                             />
                         </a>
                     @else
                         <img
+                            loading="lazy"
                             src="{{ "/images/blocks/destination/destination-0.jpg" }}"
                             alt="destination fallback image"
                             class="rounded-lg aspect-[5/6] h-full object-cover"
@@ -101,8 +105,8 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto px-4">
             <x-button
                 link="true"
                 href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
@@ -111,6 +115,6 @@
             >
                 {{ $layout_settings[5]->value }}
             </x-button>
+        </div>
         @endif
-    </div>
 </div>

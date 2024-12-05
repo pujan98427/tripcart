@@ -19,7 +19,7 @@ Error Page
     <div class="">
         <div class=" py-16 mx-auto text-center bg-cover bg-center" style="background-image:url(/images/background.png)" >
             <div class="max-w-[532px] mx-auto px-5">
-                <img src="/images/402.png" alt="">
+                <img loading="lazy" src="/images/402.png" alt="402" width="508" height="376">
                 <p class="text-[rgb(var(--primary-color-100))] text-tc_lg font-medium">Oops!</p>
                 <h2 class="text-tc_5xl mt-2 ">Page Not Found</h2>
                 <p class="    mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>

@@ -40,4 +40,12 @@ class PaymentGateway extends Model
     {
         return $this->hasOne(GatewayMethodConset::class,'default_payment_gateway_id','id')->where('agency_id',userAgency('id'));
     }
+    public function label(): HasOne
+    {
+        $query = $this->hasOne(PaymentLabel::class, 'payment_gateway_id', 'id');
+        if(\Request::route()->getName()=="checkout"){
+            return $query->where('agency_id',agency('id'));    
+        }
+        return $query->where('agency_id',userAgency('id'));
+    }
 }

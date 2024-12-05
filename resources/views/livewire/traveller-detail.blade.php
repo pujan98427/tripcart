@@ -1,9 +1,19 @@
 <div class="">
+    <style>
+    .remove-spin-button::-webkit-outer-spin-button,
+    .remove-spin-button::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    .remove-spin-button[type="number"] {
+        -moz-appearance: textfield;
+    }
+    </style>
     <form class="mt-6 space-y-4 md:space-y-6">
         @if($errors)
             @foreach($errors as $error)
-                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category'))
-                    <span class="text-red-500">{{ $error }}</span>
+                @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'accommodation') && ! str_contains($error, 'terms'))
+                    <span class="text-red-500 block">{{ $error }}</span>
                 @endif
             @endforeach
         @endif
@@ -23,9 +33,9 @@
                 </h4>
                 <div class="">
                     <label class="font-semibold text-tc_sm">Full Name <span class="text-alert-red">*</span></label>
-                    <div class="flex gap-4 items-center mt-3">
+                    <div class="flex gap-4 items-center flex-col sm:flex-row mt-3">
                         <select id="title-{{$traveller_index}}"
-                                class=" max-w-[120px] sass-ui text-tc_sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
+                                class=" sm:max-w-[120px] sass-ui text-tc_sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
                                 name="person[{{ $loop->index }}][honorific]" form="checkout-form" required/>
                         <option value=''>Title</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mr.' ? 'selected' : '' }}>Mr.</option>
@@ -45,7 +55,7 @@
                                required
                                value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
-                             
+
                     </div>
                     @if($errors)
                         @foreach($errors as $error)
@@ -86,17 +96,17 @@
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold text-tc_sm">Phone Number <span class="text-alert-red">*</span></label>
-                            <input id="phone-{{$traveller_index}}" placeholder="+1 1234567890" type="text"
+                            <input id="phone-{{$traveller_index}}" placeholder="+1 1234567890" type="number"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    required
                                    value="{{ $oldData['person'][$loop->index]['phone'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  remove-spin-button shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                                    <x-validationError  props="phone-{{$traveller_index}}"/>
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.phone"))
-                                        <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</p>
+                                        <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</p>
                                     @endif
                                 @endforeach
                             @endif
@@ -115,7 +125,7 @@
                                    required
                                    value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                                  
+
                             <input id="dob-month-{{$traveller_index}}" placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
@@ -141,6 +151,8 @@
                                     <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</p>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_year"))
                                     <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</p>
+                                @elseif (str_contains($error, "person.$traveller_index.dob_date"))
+                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</p>
                                 @endif
                             @endforeach
                         @endif
@@ -153,7 +165,7 @@
                     <div class="space-y-3 flex-1">
                         <label class="font-semibold text-tc_sm">Nationality <span class="text-alert-red">*</span></label>
 
-                        <select id="nationality-{{$traveller_index}}" class=" sass-ui text-tc_sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
+                        <select id="nationality-{{$traveller_index}}" class=" sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
                                 name='person[{{ $loop->index }}][nationality]' form="checkout-form">
                             <option value=''>Select Nationality</option>
                             @foreach($_nationalities as $nationality)

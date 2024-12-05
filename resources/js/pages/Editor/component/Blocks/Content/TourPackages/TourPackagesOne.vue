@@ -138,26 +138,6 @@ const styles = reactive<Style>({
             : "filled",
 });
 
-watch(props, () => {
-    styles.sectionBackgroundColor =
-        props.style_settings &&
-        props.style_settings[1] &&
-        props.style_settings[1].value
-            ? props.style_settings[1].value
-            : "#f2f7fc";
-    styles.batchBackgroundColor =
-        props.style_settings &&
-        props.style_settings[2] &&
-        props.style_settings[2].value
-            ? props.style_settings[2].value
-            : "#FF754C";
-    styles.buttonType =
-        props.style_settings &&
-        props.style_settings[0] &&
-        props.style_settings[0].value
-            ? props.style_settings[0].value
-            : "filled";
-});
 
 watch(props, () => {
     showDummyData.value = false;
@@ -180,7 +160,7 @@ watch(props, () => {
             ? props.style_settings[0].value
             : "filled";
     getTripsData();
-});
+}, { deep: true });
 
 onMounted(() => {
     if (
@@ -451,12 +431,10 @@ function showMoreDestinations(index) {
                             <span
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
-                                    Math.ceil(
-                                        ((trip.default_price.crossed_price -
-                                            trip.default_price.selling_price) *
-                                            100) /
-                                            trip.default_price.crossed_price,
-                                    )
+                                    parseFloat(Number(((trip.default_price.crossed_price -
+                                                    trip.default_price.selling_price) *
+                                                100) /
+                                            trip.default_price.crossed_price).toFixed(2))
                                 }}% Off</span
                             >
                         </div>
@@ -525,7 +503,7 @@ function showMoreDestinations(index) {
                             >
                                 <li
                                     class="inline-flex text-tc_sm items-center flex-nowrap"
-                                    v-if="trip.duration_value_day"
+                                    v-if="trip.duration_value_day || (trip.type=='single day' && (trip.hours || trip.minutes))"
                                 >
                                     <span
                                         class="inline-flex items-center gap-2 duration"
@@ -562,13 +540,19 @@ function showMoreDestinations(index) {
                                                 </defs>
                                             </svg>
                                         </span>
-                                        {{ trip.duration_value_day }}
-                                        {{ trip.duration_type
-                                        }}{{
-                                            trip.duration_value_day > 1
-                                                ? "s"
-                                                : ""
-                                        }}
+                                        <span v-if="trip.type=='single day'">
+                                            {{ trip.hours?`${trip.hours} hrs`:'' }}
+                                            {{ trip.minutes?`${trip.minutes} mins`:'' }}
+                                        </span>
+                                        <span v-else>
+                                            {{ trip.duration_value_day }}
+                                            {{ trip.duration_type
+                                            }}{{
+                                                trip.duration_value_day > 1
+                                                    ? "s"
+                                                    : ""
+                                            }}
+                                        </span>
                                     </span>
                                 </li>
                                 <li

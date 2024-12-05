@@ -10,18 +10,43 @@ class TripBookingWidget extends Component
     public $pricing = [];
     public $currency = '';
     public $highlight = '';
+    public $tripType = '';
+    public $preview = false;
     public $index = 0;
+    public $tripadvisor_reviews;
+    public $google_reviews;
+    public $trustpilot_reviews;
+    public $review_count;
+    public $rating_value;
 
     public $isChooseDateButtonEnabled = false;
 
-    public function mount($pricing, $currency, $highlight, $inquiryFormInfo, $isChooseDateButtonEnabled, $index): void
+    public function mount($tripType, 
+                        $pricing, 
+                        $currency, 
+                        $highlight, 
+                        $inquiryFormInfo, 
+                        $isChooseDateButtonEnabled, 
+                        $index,
+                        $tripadvisor_reviews,
+                        $google_reviews,
+                        $trustpilot_reviews,
+                        $review_count,
+                        $rating_value, $preview = false): void
     {
-        $this->isChooseDateButtonEnabled = $isChooseDateButtonEnabled;
-        $this->pricing                   = $pricing;
-        $this->currency                  = $currency;
-        $this->highlight                 = $highlight;
-        $this->index                     = $index;
-        $this->inquiryFormInfo                     = $inquiryFormInfo;
+        $this->isChooseDateButtonEnabled  = $isChooseDateButtonEnabled;
+        $this->tripType                   = $tripType;
+        $this->pricing                    = $pricing;
+        $this->currency                   = $currency;
+        $this->highlight                  = $highlight;
+        $this->index                      = $index;
+        $this->inquiryFormInfo            = $inquiryFormInfo;
+        $this->tripadvisor_reviews        = $tripadvisor_reviews;
+        $this->google_reviews             = $google_reviews;
+        $this->trustpilot_reviews         = $trustpilot_reviews;
+        $this->review_count               = $review_count;
+        $this->preview                   = $preview;
+        $this->rating_value               = $rating_value?round($rating_value, 1):0;
     }
 
     public function render()

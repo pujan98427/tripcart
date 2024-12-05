@@ -60,6 +60,7 @@ async function saveAgencyProfile() {
 
 onMounted(async () => {
     await store.dispatchGetCountries();
+    await store.dispatchGetAgencyProfile();
     companyProfile.value = store.companyProfile;
     await getCountryCode(null, companyProfile.value.phone_code);
 });
@@ -108,38 +109,39 @@ onMounted(async () => {
                 </div>
                 <div class="flex-1 5">
                     <div class="flex max-w-[419px] w-full">
-                 
-                    <div class="relative mt-1.5">
-                        <div class="absolute">
-                            <Input
-                                v-model="companyProfile.phone_code"
-                                type="text"
-                                name="hs-leading-icon"
-                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
-                                placeholder="Code"
-                                @keyup="getCountryCode"
-                                @keydown="getCountryCode"
-                                @keypress="getCountryCode"
-                            />
-                            <div
-                                class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
-                            >
-                                <span
-                                    class="mb-1"
-                                    v-if="selectedCode && selectedCode.length"
+                        <div class="relative mt-1.5">
+                            <div class="absolute">
+                                <Input
+                                    v-model="companyProfile.phone_code"
+                                    type="text"
+                                    name="hs-leading-icon"
+                                    class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
+                                    placeholder="Code"
+                                    @keyup="getCountryCode"
+                                    @keydown="getCountryCode"
+                                    @keypress="getCountryCode"
+                                />
+                                <div
+                                    class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
                                 >
-                                    {{ selectedCode[0].flag_emoji }}</span
-                                >
+                                    <span
+                                        class="mb-1"
+                                        v-if="
+                                            selectedCode && selectedCode.length
+                                        "
+                                    >
+                                        {{ selectedCode[0].flag_emoji }}</span
+                                    >
+                                </div>
                             </div>
+                            <Input
+                                v-model="companyProfile.phone_number"
+                                type="number"
+                                class="pl-[115px] phone-number"
+                                placeholder="Enter phone number"
+                            />
                         </div>
-                        <Input
-                            v-model="companyProfile.phone_number"
-                            type="number"
-                            class="pl-[115px] phone-number"
-                            placeholder="Enter phone number"
-                        />
                     </div>
-                </div>
                     <ValidationError
                         v-if="validationErrors.phone_number"
                         :errors="validationErrors.phone_number"
@@ -192,7 +194,7 @@ onMounted(async () => {
                             />
                         </div>
                     </div>
-                    <div class=" flex flex-col md:flex-row gap-6">
+                    <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
                             <label
                                 for="trip"
@@ -298,11 +300,11 @@ onMounted(async () => {
 }
 .phone-number::-webkit-outer-spin-button,
 .phone-number::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+    -webkit-appearance: none;
+    margin: 0;
 }
 
-.phone-number[type=number] {
-  -moz-appearance: textfield;
+.phone-number[type="number"] {
+    -moz-appearance: textfield;
 }
 </style>

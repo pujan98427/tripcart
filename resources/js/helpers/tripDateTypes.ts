@@ -13,6 +13,12 @@ interface PricingInterface {
     discounts: Array<GroupDiscountInterface>;
 }
 
+interface TimeSlotInterface {
+    hour: string | number;
+    minute: string | number;
+    presenter: string;
+}
+
 interface DateInterface {
     slug?: string;
     startingDate: string;
@@ -22,6 +28,8 @@ interface DateInterface {
     repeatSpecific: string[];
     repeatUntil: string;
     pricing: Array<PricingInterface>;
+    is_hours_enabled: boolean;
+    timeSlots: Array<TimeSlotInterface>;
 }
 
 export type { DateInterface };

@@ -6,6 +6,8 @@ import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Accordion from "@/components/Accordion.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Warning from "@/components/Warning.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
@@ -20,16 +22,41 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate, getBlockDates, storeBlockDates, deleteBlockDates } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import DeleteModal from "@/components/DeleteModal.vue";
+import ArticleLoader from "@/components/ArticleLoader.vue";
+import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import MoonSvg from "@/svgs/MoonSvg.vue";
+
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
-
+const isDataLoading = ref(false);
+const showDeleteModal = ref(false);
+const currentIndex = ref(null);
+const deleteId = ref(null);
+const blockDates=ref([
+    {
+        start_date: null,
+        end_date: null,
+        trip_slug: null,
+        identifier: null,
+        repeat_every_year: false,
+    },
+]);
+const timeSlots = ref([
+    {
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    }
+]);
 const bufferTime = ref([
     // {
     //     title: "Select a time duration",
@@ -158,16 +185,123 @@ function createDate(date: string): void {
         repeatIn: "daily",
         repeatSpecific: [],
         repeatUntil: "",
+        is_hours_enabled: false,
+        timeSlots: JSON.parse(JSON.stringify(timeSlots.value))
     });
 
     localDate.value = "";
 }
 
+const addTimeSlot = (index) => {
+    dates.value[index].timeSlots.push({
+        hour:'',
+        minute:'',
+        presenter:'AM'
+    });
+}
+
+const removeTimeSlot = (index, timeIndex) => {
+    dates.value[index].timeSlots.splice(timeIndex, 1);
+}
+
+const validateTime = (index, timeIndex, flag = '') => {
+    const timeSlot = dates.value[index]?.timeSlots[timeIndex];
+    if (!timeSlot) return;
+
+    const counter = timeSlot[flag];
+    const normalizedFlag = flag.toLowerCase().trim();
+
+    switch (normalizedFlag) {
+        case 'hour': {
+            let hour, presenter;
+            if (counter < 1) {
+                hour = "01";
+                presenter = 'AM';
+            } else if (counter > 12 && counter <= 24) {
+                hour = (counter - 12).toString().padStart(2, '0');
+                presenter = 'PM';
+            } else {
+                hour = (Math.min(counter, 12)).toString().padStart(2, '0');
+                presenter = counter > 12 ? 'PM' : 'AM';
+            }
+            timeSlot.hour = hour;
+            timeSlot.presenter = presenter;
+            break;
+        }
+        case 'minute': {
+            let minute;
+            if (counter < 0) {
+                minute = "00";
+            } else if (counter > 59) {
+                minute = "59";
+            } else {
+                minute = counter.toString().padStart(2, '0');
+            }
+            timeSlot.minute = minute;
+            break;
+        }
+        default:
+            // No action for unsupported flags
+            break;
+    }
+};
+
+
+const convertTo24HourFormat = (timeStr) => {
+    // Split the input into time and period (AM/PM)
+    let [time, period] = timeStr.split(" ");
+    let [hours, minutes] = time.split(":").map(Number);
+
+    // Convert to 24-hour format
+    if (period === "PM" && hours !== 12) {
+        hours += 12;
+    } else if (period === "AM" && hours === 12) {
+        hours = 0;
+    }
+
+    // Format hours and minutes as two digits
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+
+    // Handle specific case where 12:00AM (midnight) should return an empty string
+    return `${hours}:${minutes}`;
+}
+
+
+const convertTo12HourFormat = (timeStr='') => {
+    if(timeStr){
+        let [hours, minutes] = timeStr.split(":").map(Number);
+        let period = "AM";
+
+        // Convert to 12-hour format
+        if (hours >= 12) {
+            period = "PM";
+            if (hours > 12) {
+                hours -= 12;
+            }
+        } else if (hours === 0) {
+            hours = 12;
+        }
+        // Format hours and minutes as two digits
+        return {
+            hour : hours.toString().padStart(2, '0'),
+            minute : minutes.toString().padStart(2, '0'),
+            presenter : period
+        }
+    }else{
+        return {
+            hour : '',
+            minute : '',
+            presenter : 'AM'
+        }
+    }
+};
 /**
  * Store date
  */
-async function saveDate(payload:any): void {
-    if(apiResource.hitStatus('tour-date-update')){        
+async function saveDate(payload:any):void {
+
+    if(apiResource.hitStatus('tour-date-update')){
         return;
     }
     apiResource.keepHit('tour-date-update',{timeout:0,state:true})
@@ -182,18 +316,32 @@ async function saveDate(payload:any): void {
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     try{
+        const TripDates =  dates.value?.map(date=>{
+            const FinalTimeSlot = date?.timeSlots.map(timeSlot=>{
+                return convertTo24HourFormat(`${timeSlot.hour}:${timeSlot.minute} ${timeSlot.presenter}`);
+            })??[''];
+            return {
+                ...date,
+                timeSlots:FinalTimeSlot
+            }
+        });
         const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
-            dates: dates.value,
+            dates: TripDates,
             is_published:is_published
         });
+        // Updating the data if the date is updated
+        if(dates.value != response.data.dates){
+            dates.value = reformTripDates(response.data?.dates);
+        }
+
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
-        if (showToast) {            
+        if (showToast) {
             // toast.success("Saved successfully");
             emitEvent('tripSavedEventHandler');
         }
@@ -203,7 +351,25 @@ async function saveDate(payload:any): void {
             datesError.value = error.response.data.errors;
         }
         toast.error("Unable to save trip date");
-    }    
+    }
+}
+
+const reformTripDates = (dates='')=>{
+    return  dates?.map(date=>{
+            const FinalResponseTimeSlot = date?.timeSlots.map(timeSlot=>{
+                    return convertTo12HourFormat(timeSlot);
+                })??[''];
+                return {
+                    ...date,
+                    timeSlots:FinalResponseTimeSlot
+                }
+            })??[
+                    {
+                        hour:'',
+                        minute:'',
+                        presenter:'AM'
+                    }
+                ];
 }
 
 function formatSelectedDate(
@@ -297,7 +463,7 @@ function warningIfRepeatDateExceeds(
 async function fetchDates() {
     try{
         const response = await getTripDate(useTrip.getOldSlug);
-        dates.value = response.data.data;
+        dates.value = reformTripDates(response.data?.data);
     }catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -305,12 +471,13 @@ async function fetchDates() {
 
 let categoryToObject = {};
 
-onMounted(() => {
+onMounted(async() => {
     useTrip.fetchCategories();
-    getCurrencies();
+    await getCurrencies();
     if (location.name === "trips-edit") {
-        fetchDates();
-        fetchPriceCategory();
+        await fetchDates();
+        await fetchPriceCategory();
+        await fetchBlockDates();
     }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
@@ -318,6 +485,7 @@ onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
+            saveBlockDates();
         }
       });
 });
@@ -325,6 +493,7 @@ onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
+        saveBlockDates();
     }
 });
 async function fetchPriceCategory() {
@@ -522,12 +691,110 @@ function priceChange(
     dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged = true;
     return;
 }
+
+/**
+ * Block Date Related Methods
+ */
+function createBlockDate(date: string): void {
+    const start = __formatLocalDate(date[0]);
+    const end = __formatLocalDate(date[1] ?? date[0]);
+    blockDates.value.push({
+        start_date: start,
+        end_date: end,
+        trip_slug: generalTrip.value.slug,
+        identifier: null,
+        repeat_every_year: false,
+    });
+
+}
+
+/**
+ * Remove block date
+ */
+ function removeBlockDateFromList(index: string | number) {
+    showDeleteModal.value = true;
+    currentIndex.value = index;
+    deleteId.value = blockDates.value[index].identifier;
+}
+
+
+/**
+ * Fetch block dates
+ */
+ async function fetchBlockDates() {
+    isDataLoading.value = true;
+    try {
+        const response = await getBlockDates(generalTrip.value.slug);
+        if (response) {
+            blockDates.value = response.data.data;
+        }
+    } catch (e) {
+        toast.error("Error fetching block dates");
+    } finally{
+        isDataLoading.value = false;
+    }
+}
+
+/**
+ * Store block dates
+ */
+
+async function saveBlockDates() {
+    try {
+        const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
+        if (response) {
+            blockDates.value = response.data.data.blockDates;
+        }
+    } catch (e) {
+        toast.error("Error saving block dates");
+    }
+}
+
+/**
+ * Confirm delete
+ */
+async function confirmDelete() {
+    isDataLoading.value = true;
+    // Delete the unsaved block date as the identifier is null
+    if(!deleteId.value){
+        blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
+        deleteId.value = null;
+        showDeleteModal.value = false;
+        isDataLoading.value = false;
+        toast.success("Block date deleted successfully");
+        return;
+    }
+    try {
+        const response = await deleteBlockDates(deleteId.value);
+        if (response) {
+            toast.success("Block date deleted successfully");
+            blockDates.value = blockDates.value.filter((date) => date.identifier !== deleteId.value);
+        }
+    } catch (e) {
+        toast.error("Error deleting block date");
+    }finally{
+        showDeleteModal.value = false;
+        deleteId.value = null;
+        isDataLoading.value = false;
+    }
+}
+const dayNight = ref([
+    {
+        title: "AM",
+        slug: "AM",
+    },
+    {
+        title: "PM",
+        slug: "PM",
+    },
+]);
+
 </script>
 
 <template>
     <div class="">
         <div class="">
-           
+
             <div class="space-y-6">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -536,11 +803,22 @@ function priceChange(
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
                         >
-                            Buffer Time</label
-                        >
+                            Buffer Time
+                            <span
+                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            >
+                                <HelpToolSvg />
+                                <ToolTip
+                                    class=" !z-[99999]"
+                                    :centerMode="true"
+                                    :bottomMode="true"
+                                    >Buffer Time is the number of days before this trip that prevents it from being booked.</ToolTip
+                                >
+                            </span>
+                        </label>
                     </div>
                     <div class="flex items-center gap-1.5 w-full max-w-[336px]">
-                        <Input
+                        <!-- <Input
                             type="number"
                             placeholder="2"
                             class="w-full"
@@ -555,7 +833,16 @@ function priceChange(
                             class="max-w-[205px] w-full"
                             disabled="true"
                             v-model="generalTrip.bufferTime.duration"
-                        />
+                        /> -->
+                        <div class="bg-base-20 rounded">
+                                    <Input
+                                    v-model="generalTrip.bufferTime.time"
+                                    v-numericOnly
+                                        class="max-w-[163px] !rounded  !rounded-r-[0]"
+                                        type="number"
+                                    />
+                                    <label class="text-sm py-2.5 px-4 " for="">Day(s)</label>
+                                </div>
                     </div>
                 </div>
                 <!-- field -->
@@ -888,7 +1175,72 @@ function priceChange(
                                                 "
                                             />
                                         </template>
+                                        <div
+                                            class="border-b border-base-20 my-4" v-if="generalTrip.type=='single day'"
+                                        ></div>
+                                        <div
+                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                            v-if="generalTrip.type=='single day'"
+                                        >
+                                            <div
+                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                Time</label
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center gap-1.5 flex-1"
+                                            >
+                                                <SwitchToggle
+                                                    v-model="date.is_hours_enabled"
+                                                />
 
+                                            </div>
+                                        </div>
+                                        <div v-if="date.is_hours_enabled && generalTrip.type=='single day'">
+                                            <div class="flex items-center flex-wrap gap-3.5">
+                                                <span v-for="(timeSlot, timeIndex) in date.timeSlots" :key="`time-slot-${timeIndex}`" class="relative flex ">
+                                                    <div class="flex items-center font-medium  border px-1 border-base-30 max-w-[84px] rounded-l-lg ">
+                                                            <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
+                                                                type="number"
+                                                                v-model="timeSlot.hour"
+                                                                placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'hour')"
+                                                                />
+                                                                <span class="">:</span>
+                                                                <input
+                                                                class="rounded-l-lg pl-2 pr-1 w-9 openInput placeholder-base-100 remove-spin-button"
+                                                                type="number"
+                                                                placeholder="--"
+                                                                @input="validateTime(index, timeIndex, 'minute')"
+                                                                v-model="timeSlot.minute"
+                                                                />
+
+                                                        </div>
+                                                        <SelectField
+                                                                :lists="
+                                                                    dayNight
+                                                                "
+                                                                v-model="timeSlot.presenter"
+                                                                valueKey="slug"
+                                                                nameKey="title"
+                                                                :time="true"
+                                                                class="max-w-[144px] w-full "
+                                                            />
+                                                    <span class="absolute w-5 h-5 top-[-7px] right-[-7px] flex justify-center items-center cursor-pointer bg-alert-red rounded-full text-white hover:bg-[#db2222]">
+                                                        <CrossSvg @click="removeTimeSlot(index, timeIndex)" class="w-3 h-3"/>
+                                                    </span>
+                                                </span>
+                                                <span class="text-primary-100 cursor-pointer hover:opacity-80">
+                                                    <AddInsideCircleSvg @click="addTimeSlot(index)"/>
+                                                </span>
+                                            </div>
+                                        </div>
                                         <div
                                             class="border-b border-base-20 my-4"
                                         ></div>
@@ -902,7 +1254,7 @@ function priceChange(
                                                     for="email_address"
                                                     class="text-sm font-semibold text-base-100"
                                                 >
-                                                    Enable Repeat</label
+                                                    Repeat</label
                                                 >
                                             </div>
                                             <div
@@ -946,8 +1298,9 @@ function priceChange(
                                                 </span>
                                             </label>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateWeekly-${index}`"
+                                            <div
+                                            @click="date.repeatIn = 'weekly'
+                                                        "
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -959,9 +1312,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
+
                                                     />
                                                     <label
                                                         :for="`dateWeekly-${index}`"
@@ -1006,6 +1357,7 @@ function priceChange(
                                                                     v-model="
                                                                         date.repeatSpecific
                                                                     "
+                                                                    @click.stop
                                                                 />
                                                                 <label
                                                                     :for="
@@ -1025,88 +1377,91 @@ function priceChange(
                                                         </div>
                                                     </div>
                                                 </template>
-                                            </label>
+                                            </div>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateMonthly-${index}`"
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
-                                            >
-                                                <span
-                                                    class="inline-flex items-center gap-3"
-                                                >
-                                                    <input
-                                                        type="radio"
-                                                        v-model="date.repeatIn"
-                                                        value="monthly"
-                                                        :id="`dateMonthly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
-                                                    />
-                                                    <label
-                                                        :for="`dateMonthly-${index}`"
-                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100"
-                                                    >
-                                                        Monthly
-                                                    </label>
-                                                </span>
-                                                <template
-                                                    v-if="
-                                                        date.repeatIn ===
-                                                        'monthly'
-                                                    "
-                                                >
-                                                    <div
-                                                        class="border border-primary-60 mt-4 mb-6"
-                                                    ></div>
-                                                    <span
-                                                        class="text-primary-100 text-sm font-medium"
-                                                        >Select Months:</span
-                                                    >
-                                                    <div
-                                                        class="flex flex-wrap items-center gap-8 mt-4"
-                                                    >
-                                                        <div
-                                                            class="inline-flex items-center"
-                                                            v-for="month in months"
-                                                            :key="month.value"
-                                                        >
-                                                            <span
-                                                                class="inline-flex items-center"
-                                                            >
-                                                                <input
-                                                                    class="hidden simple-checkbox1"
-                                                                    type="checkbox"
-                                                                    :id="
-                                                                        month.value
-                                                                    "
-                                                                    :value="
-                                                                        month.value
-                                                                    "
-                                                                    v-model="
-                                                                        date.repeatSpecific
-                                                                    "
-                                                                />
-                                                                <label
-                                                                    :for="
-                                                                        month.value
-                                                                    "
-                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                                ></label>
-                                                            </span>
-                                                            <label
-                                                                :for="
-                                                                    month.value
-                                                                "
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
-                                                            >
-                                                                {{ month.name }}
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </template>
-                                            </label>
+
+                                                 <div
+                                                     @click="date.repeatIn = 'monthly'"
+                                                     class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+
+                                                 >
+                                                     <span
+                                                         class="inline-flex items-center gap-3"
+                                                     >
+                                                         <input
+                                                             type="radio"
+                                                             v-model="date.repeatIn"
+                                                             value="monthly"
+                                                             :id="`dateMonthly-${index}`"
+                                                             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+
+                                                         />
+                                                         <label
+                                                             :for="`dateMonthly-${index}`"
+                                                             class="inline-block cursor-pointer text-sm font-medium text-base-100"
+                                                         >
+                                                             Monthly
+                                                         </label>
+                                                     </span>
+                                                     <template
+                                                         v-if="
+                                                             date.repeatIn ===
+                                                             'monthly'
+                                                         "
+                                                     >
+                                                         <div
+                                                             class="border border-primary-60 mt-4 mb-6"
+                                                         ></div>
+                                                         <span
+                                                             class="text-primary-100 text-sm font-medium"
+                                                             >Select Months:</span
+                                                         >
+                                                         <div
+                                                             class="flex flex-wrap items-center gap-8 mt-4"
+                                                         >
+                                                             <div
+                                                                 class="inline-flex items-center"
+                                                                 v-for="month in months"
+                                                                 :key="month.value"
+                                                             >
+                                                                 <span
+                                                                     class="inline-flex items-center"
+                                                                 >
+                                                                     <input
+                                                                         class="hidden simple-checkbox"
+                                                                         type="checkbox"
+                                                                         :id="
+                                                                             month.value
+                                                                         "
+                                                                         :value="
+                                                                             month.value
+                                                                         "
+                                                                         v-model="
+                                                                             date.repeatSpecific
+                                                                         "
+                                                                         @click.stop
+                                                                     />
+                                                                     <label
+                                                                         :for="
+                                                                             month.value
+                                                                         "
+                                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                     ></label>
+                                                                 </span>
+                                                                 <label
+                                                                     :for="
+                                                                         month.value
+                                                                     "
+                                                                     class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                                 >
+                                                                     {{ month.name }}
+                                                                 </label>
+                                                             </div>
+                                                         </div>
+                                                     </template>
+                                                 </div>
+
+
                                             <!-- field -->
                                             <label
                                                 :for="`dateYearly-${index}`"
@@ -1227,7 +1582,102 @@ function priceChange(
                     </div>
                 </template>
             </div>
-          
+
+            <div class="border-t border-base-30 mt-6 "></div>
+            <!-- Block Dates -->
+            <div class="space-y-6 mt-6">
+                <h2>Block Dates</h2>
+
+                <form @submit.prevent="saveBlockDates">
+
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Choose Dates
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip
+                                        class=" !z-[99999]"
+                                        :centerMode="true"
+                                        :bottomMode="true"
+                                        >You can set multiple dates to specify when this tour is unavailable for booking.</ToolTip
+                                    >
+                                </span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <vue-date-picker
+                                :min-date="new Date()"
+                                placeholder="Select starting date..."
+                                :enable-time-picker="false"
+                                class="w-full max-w-[336px] text-sm"
+                                format="yyyy-MM-dd"
+                                range
+                                utc
+                                @update:model-value="createBlockDate"
+                            />
+                        </div>
+                    </div>
+                    <template v-if="isDataLoading">
+                        <div class="mt-8">
+                            <ArticleLoader :editor="true"/>
+                        </div>
+                    </template>
+                    <template v-else>
+                        <div class="space-y-6 mt-8">
+                            <div class="flex items-start gap-4"  v-for="(date, blockIndex) in blockDates"
+                            :key="blockIndex">
+                                <template v-if="date.start_date && date.end_date">
+                                    <div
+                                            class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
+                                        >
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-if="date.start_date !== date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else-if="date.start_date !== date.end_date"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                            </p>
+                                            <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-else-if="date.start_date === date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(", ")[0] }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }}
+                                            </p>
+                                            <div class="flex items-center gap-3">
+                                            <p class="text-base-100 text-sm inline  cursor-pointer">Repeat every year: </p>
+                                            <SwitchToggle v-model="date.repeat_every_year" />
+                                        </div>
+                                        </div>
+                                    <button
+                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        @click.prevent="removeBlockDateFromList(blockIndex)"
+                                    >
+                                        <DeleteSvg />
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </form>
+
+            </div>
             <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"
@@ -1238,6 +1688,7 @@ function priceChange(
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
+           
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div class="max-w-[527px] flex gap-5">
@@ -1252,9 +1703,9 @@ function priceChange(
                     <div class="space-y-4">
                         <div
                             class="flex items-center"
-                            v-for="(discount, index) in dates[selectedDateIndex]
+                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="index"
+                            :key="discountIndex"
                         >
                             <Input
                                 v-model="discount.min"
@@ -1272,7 +1723,7 @@ function priceChange(
                                 min="0"
                                 placeholder="Unlimited"
                                 @update:model-value="
-                                    calculatePriceDiscount(index)
+                                    calculatePriceDiscount(discountIndex)
                                 "
                                 autofocus
                             />
@@ -1290,9 +1741,9 @@ function priceChange(
                     <div class="space-y-4">
                         <div
                             class="flex items-center"
-                            v-for="(discount, index) in dates[selectedDateIndex]
+                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="index"
+                            :key="discountIndex"
                         >
                             <Input
                                 v-model="discount.amount"
@@ -1304,5 +1755,42 @@ function priceChange(
                 </div>
             </div>
         </the-discount-modal>
+        <DeleteModal
+                v-if="showDeleteModal"
+                @confirm-delete="confirmDelete"
+                @cancel-delete="
+                    showDeleteModal = false;
+                    deleteId = null;
+                "
+            />
     </div>
 </template>
+<style scoped>
+/* input[type=time].input-time::-webkit-datetime-edit-hour-field {
+  padding: 19px 4px;
+}
+
+
+input[type=time].input-time::-webkit-datetime-edit-minute-field {
+  padding: 19px 4px;
+}
+input[type="time"].input-time::-webkit-calendar-picker-indicator {
+   display: none;
+}
+input[type="time"].input-time::-webkit-datetime-edit-ampm-field {
+   display: none;
+} */
+
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
+
+</style>

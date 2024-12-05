@@ -17,9 +17,13 @@ class TripSingleResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'type' => $this->type,
             'name' => $this->name,
             'slug' => $this->slug,
-            'duration_value_day' => $this->duration_value_day,
+            'focus_keywords' => $this->focus_keywords,
+            'duration_value_day' => $this->duration_value_day??'',
+            'hours' => $this->hours??'',
+            'minutes' => $this->minutes??'',
             'duration_type' => $this->duration_type,
             'age_range' => $this->age_range ?? [10, 70],
             'difficulty_level' => [
@@ -49,12 +53,18 @@ class TripSingleResource extends JsonResource
                 (function ($image) {
                     return [
                         'id' => $image->id,
+                        'alt_text' => $image->alt_text,
+                        'caption' => $image->caption,
+                        'width' => $image->width,
+                        'height' => $image->height,
                         'path' => GalleryService::getFullImagePath($image->image),
                         'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
                     ];
                 })
             ) : null,
-            'bufferTime' => $this->bufferTimeGenerator()
+            'bufferTime' => $this->bufferTimeGenerator(),
+            'deposit_type' => $this->deposit_type,
+            'deposit_value' => $this->deposit_value,
         ];
     }
 

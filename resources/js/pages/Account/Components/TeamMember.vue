@@ -2,7 +2,7 @@
 import SearchField from "@/components/SearchField.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import { useRouter } from "vue-router";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import { useAccountStore } from "@/store/account.store.js";
@@ -15,7 +15,8 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
 import LaravelPagination from "@/components/LaravelPagination.vue";
 import { ListRequestPayload } from "@/services/account/types.ts";
-
+import { useAuthStore } from "@/store/useAuthStore";
+const router = useRouter();
 const store = useAccountStore();
 const toast = createToaster();
 const showDeleteModal = ref(false);
@@ -24,6 +25,9 @@ const loading = ref(false);
 const deleteSubmitting = ref(false);
 const checkedUsers = ref([]);
 const isAllSelected = ref(false);
+
+const authStore = useAuthStore();
+
 const meta = ref<ListRequestPayload>(<ListRequestPayload>{
     page: 1,
     filter: "",
@@ -37,6 +41,7 @@ async function getUsers(page = 1) {
 async function init() {
     loading.value = true;
     await store.dispatchGetAgencyUsers(meta.value);
+    await authStore.fetchUser();
     loading.value = false;
 }
 
@@ -87,6 +92,24 @@ const cancelDeleteSelected = () => {
     isAllSelected.value = false;
 };
 
+const handleAddUserClick = () => {
+    if (!authStore || !authStore.user) {
+        toast.error(
+            "Authentication store is undefined or user data is missing.",
+        );
+        return;
+    }
+    const teamUsedPercentage =
+        authStore?.user?.plansAndUsages?.team_used_percentage ?? 0;
+
+    if (teamUsedPercentage >= 100) {
+        toast.error("You have exceeded the user limit.");
+        return;
+    }
+
+    router.push({ name: "team-management-create" });
+};
+
 const debounceFn = useDebounceFn(() => {
     init();
 }, 500);
@@ -113,12 +136,12 @@ watch(
 
             <div class="flex justify-center items-center gap-3">
                 <SearchField v-model="meta.filter" class="max-w-[320px]" />
-                <router-link
-                    :to="{ name: 'team-management-create' }"
-                    class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                <a
+                    @click="handleAddUserClick()"
+                    class="group relative overflow-hidden rounded border font-medium cursor-pointer transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                 >
                     <span class="inline-flex"><AddSvg /></span>Add User
-                </router-link>
+                </a>
             </div>
         </div>
         <div

@@ -34,13 +34,17 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
 use App\Models\GatewayMethodConset;
 use App\Models\Post;
 use App\Models\SequenceEntry;
+use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -139,7 +143,13 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-
+            // Handle change in email address
+            $isEmailChanged = false;
+            if ($authUser->email != $request->email && $request->email != $authUser->new_user_email) {
+                $authUser->new_user_email = $request->email;
+                $authUser->new_user_email_verified_at = null;
+                $isEmailChanged = true;
+            }
             $authUser->slug = $request->username;
             $authUser->first_name = $request->first_name;
             $authUser->last_name = $request->last_name;
@@ -153,6 +163,10 @@ class AuthController extends Controller
             $authUser->avatar = $request->avatar;
             $authUser->save();
 
+            // Send the verification email if email address is changed
+            if ($isEmailChanged) {
+                Mail::to($authUser->new_user_email)->send(new NewUserEmailVerification($authUser));
+            }
             return ApiResponse::success([], 'Profile uploaded successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
@@ -294,6 +308,16 @@ class AuthController extends Controller
         }
     }
 
+    private function canAddUser()
+    {
+        $agency = userAgency();
+        $agencyUsages = agencyUsages($agency->id);
+        if ($agencyUsages['team_used'] >= $agencyUsages['team_size']) {
+            return false;
+        }
+        return true;
+    }
+
     public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
         DB::beginTransaction();
@@ -312,6 +336,13 @@ class AuthController extends Controller
                 $user = User::findOrFail($request->id);
                 $returnMessage = 'User updated successfully.';
             } else {
+                /**
+                 * While creating new user
+                 * Return with error message if number of user exceeds subscribed plan.
+                 */
+                if (!$this->canAddUser()) {
+                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+                }
                 $user = new User();
                 $user->password = Hash::make(Str::random(15));
             }
@@ -548,61 +579,11 @@ class AuthController extends Controller
 
     public function AgencyUsages(): JsonResponse
     {
-        try {
-            $current_subscription = currentSubscription();
-            if (!$current_subscription) {
-                return ApiResponse::error([], 'Subscription not available', 200);
-            }
-            if ($current_subscription->is_expired) {
-                return ApiResponse::error([], 'Subscription was expired', 200);
-            } else {
-                $space_usages = userAgencyUsages();
-                if (blank($space_usages)) {
-                    return ApiResponse::error([], 'Agency Usages not available', 200);
-                }
-                $email_size = $current_subscription->plan->email_size;
-                $email_used = SequenceEntry::filterByAgency()->count();
-                $email_used_percentage = 0;
-                if ($email_size > 0 && $email_used) {
-                    $email_used_percentage = round(($email_used / $email_size) * 100, 2);
-                }
-
-                $storage_space = $current_subscription->plan->storage_space;
-                $storage_used = 0;
-                $storage_used_percentage = 0;
-                $storage_used_unit = '';
-                if ($space_usages['Gb'] > 0) {
-                    $storage_used = $space_usages['Gb'];
-                    $storage_used_unit = 'GB';
-                    $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
-                } else if ($space_usages['Mb'] > 0) {
-                    $storage_used = $space_usages['Mb'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
-                    $storage_used_unit = 'MB';
-                } else if ($space_usages['Kb'] > 0) {
-                    $storage_used = $space_usages['Kb'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
-                    $storage_used_unit = 'KB';
-                } else if ($space_usages['Bytes'] > 0) {
-                    $storage_used = $space_usages['Bytes'];
-                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
-                    $storage_used_unit = 'Bytes';
-                }
-
-                return ApiResponse::success([
-                    'storage_space' => $storage_space,
-                    'storage_used' => $storage_used,
-                    'storage_used_unit' => $storage_used_unit,
-                    'storage_used_percentage' => $storage_used_percentage,
-                    'email_size' => $email_size,
-                    'email_used' => $email_used,
-                    'email_used_percentage' => $email_used_percentage,
-                    'current_subscription' => $current_subscription,
-                ], 'Agency Usages', 200);
-            }
-        } catch (ModelNotFoundException | \Exception $exception) {
-            return ApiResponse::error([], $exception->getMessage(), 200);
+        $usages = agencyUsages();
+        if ($usages) {
+            return ApiResponse::success($usages, "Agency Usages", 200);
         }
+        return ApiResponse::error([], "No Agency usages found.", 200);
     }
 
     public function forgetPassword(Request $request)
@@ -672,5 +653,43 @@ class AuthController extends Controller
             return redirect()->intended('/');
         }
         return back()->withErrors(['password' => 'Invalid password']);
+    }
+
+    public function storeOnboarding()
+    {
+        $modal = UserToggle::where('user_id', auth()->id())
+            ->where('identifier', UserToggle::$onboarding)
+            ->first();
+
+        if ($modal) {
+            $modal->value = 'true';
+            $modal->save();
+        } else {
+            UserToggle::create([
+                'user_id' => auth()->id(),
+                'identifier' => UserToggle::$onboarding,
+                'value' => 'true',
+                'value_type' => 'bool'
+            ]);
+        }
+
+        return response()->json([], 204);
+    }
+
+    public function verifyNewEmail(Request $request, $id)
+    {
+        if (! $request->hasValidSignature()) {
+            abort(403, 'Invalid or expired link.');
+        }
+
+        $user = User::findOrFail($id);
+
+        // Update the verification timestamp
+        $user->email = $user->new_user_email;
+        $user->new_user_email = null;
+        $user->new_user_email_verified_at = Carbon::now();
+        $user->save();
+
+        return redirect('/')->with('success', 'New email address verified successfully!');
     }
 }

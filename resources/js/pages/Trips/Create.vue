@@ -9,6 +9,8 @@ import TripGeneralSetting from "./TripGeneralSetting.vue";
 import { deleteTrip } from "@/services/trip";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useEventBus } from '@/eventBus';
+import PreviewLink from "@/components/PreviewLink.vue";
+import TripType from "./TripType.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
@@ -36,9 +38,7 @@ const customizeField = computed(() => {
         case "DateSetting":
             return defineAsyncComponent(() => import("./TripDateSetting.vue"));
         case "ExtraService":
-            return defineAsyncComponent(
-                () => import("./TripExtraServiceSetting.vue"),
-            );
+            return defineAsyncComponent(() => import("./TripExtraServiceSetting.vue"));
         case "TripInfoSetting":
             return defineAsyncComponent(() => import("./TripInfoSetting.vue"));
         case "TripMapSetting":
@@ -46,9 +46,9 @@ const customizeField = computed(() => {
         case "TripFaqSetting":
             return defineAsyncComponent(() => import("./TripFaqSetting.vue"));
         case "TripOthersSetting":
-            return defineAsyncComponent(
-                () => import("./TripOthersSetting.vue"),
-            );
+            return defineAsyncComponent(() => import("./TripOthersSetting.vue"));
+        case "TripRoomSetting":
+            return defineAsyncComponent(() => import("./TripRoomSetting.vue"));
         default:
             return TripGeneralSetting;
     }
@@ -115,12 +115,12 @@ onMounted(() => {
         </the-section-header>
         <main class="">
             <div
-                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+                class="aside-overlay w-[282px] h-screen fixed top-0 z-[1] left-0 bottom-0"
             ></div>
             <aside
-                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="w-[282px] fixed small-scroll top-0 pb-8 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
-                <div class="pt-[104px]">
+                <div class="pt-[104px] pb-8">
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
@@ -128,7 +128,7 @@ onMounted(() => {
                     />
                 </div>
             </aside>
-           
+
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div
@@ -146,16 +146,20 @@ onMounted(() => {
                 >
                     <p class="inline-flex items-center">
                         Tour Created.
-                        <a v-if="tripCheckerStack.is_published"
-                            :href="useTrip.generalTrip.tripLink"
+                        <PreviewLink
+                            v-if="tripCheckerStack.is_published"
+                            :url="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View Tour</a
                         >
+                            <template #linkContent>
+                                View Tour
+                            </template>
+                        </PreviewLink>
                     </p>
                 </div>
             </section>
         </main>
+        <TripType />
     </Layout>
 </template>
 <style scoped>

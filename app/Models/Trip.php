@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Cache\TripCacheService;
 use App\Services\TripDate\NextDepartureService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,20 +15,24 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
-
+use Illuminate\Support\Facades\Cache;
 class Trip extends Model
 {
     use HasFactory, SoftDeletes;
 
     protected $casts = [
         'age_range' => 'array',
+        'focus_keywords' => 'array'
     ];
 
     protected $fillable = [
+        'type',
         'name',
         'slug',
         'duration_type',
         'duration_value_day',
+        'hours',
+        'minutes',
         'starting_date_time',
         'age_range',
         'excerpt',
@@ -41,8 +46,10 @@ class Trip extends Model
         'faq_section_title',
         'difficulty_level_id',
         'other_info',
+        'focus_keywords',
         'initial_factory',
-        'is_published'
+        'is_published',
+        'accept_deposit_payment',
     ];
 
     protected $hidden = [
@@ -60,7 +67,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])
             ->latest();
 
         return app(Pipeline::class)
@@ -74,7 +81,7 @@ class Trip extends Model
     public function getAllTrips()
     {
         return Trip::with([
-            'defaultImage.image'
+            'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
         ]);
     }
 
@@ -85,7 +92,7 @@ class Trip extends Model
 
     public function itineraries(): HasMany
     {
-        return $this->hasMany(TripItinerary::class);
+        return $this->hasMany(TripItinerary::class)->where("title", "!=", "");
     }
 
     public function include_excludes(): HasOne
@@ -103,9 +110,9 @@ class Trip extends Model
         return $this->hasMany(TripFaq::class)->orderBy('order');
     }
 
-    public function extra_service(): HasOne
+    public function tripExtraServices(): HasMany
     {
-        return $this->hasOne(TripExtraService::class);
+        return $this->hasMany(TripExtraService::class);
     }
 
     public function activities(): BelongsToMany
@@ -136,6 +143,14 @@ class Trip extends Model
     public function prices(): HasMany
     {
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
+    }
+
+    public function defaultCategoryPrice(): HasOne
+    {
+        return $this->hasOne(TripPrice::class)
+            ->whereHas('TripPriceCategory', function($query) {
+                $query->where('is_default', true);
+            });
     }
 
     public function groupDiscounts()
@@ -170,7 +185,7 @@ class Trip extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
     }
 
     public function bookings(): HasMany
@@ -207,13 +222,39 @@ class Trip extends Model
     }
     public function nextDepartures()
     {
-        $pricing   = $this->prices->where('is_default', 1)->first();
-        $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
-                ->setBufferTime($this->buffer_time)
-                ->setTripSlug($this->slug)
-                ->queryDomain($this->agency_id)
-                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                ->dates($this->id,3) : '';
+        $trip_next_departure_service_cache_name = "trip_next_departure_service_{$this->id}";
+        if (Cache::has($trip_next_departure_service_cache_name)) {
+            $dates = Cache::get($trip_next_departure_service_cache_name);
+        }else{
+            $pricing   = $this->prices->where('is_default', 1)->first();
+            $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
+                    ->setBufferTime($this->buffer_time)
+                    ->setTripSlug($this->slug)
+                    ->queryDomain($this->agency_id)
+                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                    ->dates($this->id,3) : '';
+            Cache::put($trip_next_departure_service_cache_name, $dates);
+        }
         return $dates;
+    }
+
+    public function rooms()
+    {
+        return $this->hasMany(TripRoomSetting::class, 'trip_id');
+    }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
+        static::deleted(function ($model) {
+            TripCacheService::clearCacheByTrip($model);
+        });
     }
 }

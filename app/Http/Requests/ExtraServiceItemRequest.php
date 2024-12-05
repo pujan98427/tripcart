@@ -30,7 +30,7 @@ class ExtraServiceItemRequest extends FormRequest
         foreach($serviceItems as $key => $items){
                 $rules["serviceItems.$key.title"] = ['required', 'string', 'min:1', new UniqueServiceItemTitle($titles)];
                 $rules["serviceItems.$key.description"] = ['nullable', 'string'];
-                $rules["serviceItems.$key.price"] = ['nullable', 'numeric', 'max:100000000'];
+                $rules["serviceItems.$key.price"] = ['required', 'numeric', 'max:100000000', 'min:1'];
         }
 
         return $rules;
@@ -44,8 +44,10 @@ class ExtraServiceItemRequest extends FormRequest
 
         foreach($serviceItems as $key => $items){
             $errors["serviceItems.$key.title.required"] = "The title is required";
+            $errors["serviceItems.$key.price.required"] = "The price is required";
             $errors["serviceItems.$key.price.numeric"] = "The price must be a number";
             $errors["serviceItems.$key.price.max"] = "The price exceeds the allowed limit";
+            $errors["serviceItems.$key.price.min"] = "The price must be greater than 0";
         }
 
         return $errors;

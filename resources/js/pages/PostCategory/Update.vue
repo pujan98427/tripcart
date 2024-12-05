@@ -249,6 +249,7 @@ const destinationSeo = ref(false);
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
+
 function CategoryTitle(text) {
     formData.value.title = text;
 }
@@ -315,7 +316,7 @@ const previewUrl = computed(() => {
                                         </h2>
                                     </div>
                                     <div class="flex items-center gap-4">
-                                        <PreviewLink :url="previewUrl" />
+                                        <PreviewLink :url="previewUrl" :darkColor="true"  />
 
                                         <button
                                             class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
@@ -426,7 +427,7 @@ const previewUrl = computed(() => {
                                             </label>
                                         </div>
                                         <div
-                                            class="border-t border-base-20 mt-4 pt-6"
+                                            class="border-t category-editor border-base-20 mt-4 pt-6"
                                         >
                                             <Editor
                                                 :note="formData.description"
@@ -538,6 +539,7 @@ const previewUrl = computed(() => {
                             </div>
                         </form>
                     </div>
+                
                     <PageSeoSetting
                         v-if="destinationSeo"
                         :description="formData.description"
@@ -618,5 +620,10 @@ const previewUrl = computed(() => {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
+}
+</style>
+<style>
+.category-editor .codex-editor__redactor{
+    padding-bottom: 90px !important;
 }
 </style>

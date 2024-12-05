@@ -6,9 +6,15 @@
 <div id="userBlockLayout-{{ $componentIndex }}" class=" footer m-[var(--section-spacing)] top-footer-img">
     @if ($showImage)
         @if ($footerImage)
-            <img src="{{ $footerImage }}" class="w-full object-cover" alt="" srcset="">
+            <img loading="lazy" src="{{ \Agent::isMobile() && $footerImage->mobile_thumbnail ? $footerImage->mobile_thumbnail : $footerImage->path }}"
+                class="w-full object-cover"
+                alt="{{ $footerImage->alt_text }}"
+                width="{{ $footerImage->width }}"
+                height="{{ $footerImage->height }}"
+                srcset="" 
+            />
         @else
-            <img src="{{ asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="" srcset="">
+            <img loading="lazy" src="{{ \Agent::isMobile() ? asset('images/footer/TopFooterTwoMobile.png') : asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="default footer image" srcset="" />
         @endif
     @endif
 </div>

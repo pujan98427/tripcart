@@ -136,7 +136,7 @@ const passwordType = computed(() => {
                     <GoogleSvg />
                 </SocialButton>
 
-                <XDivider text="Or" class="my-3" fullWidth />
+                <XDivider text="OR" class="my-3" fullWidth />
                 <div class="mb-4 pw-hide relative">
                     <Input
                         type="email"

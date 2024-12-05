@@ -6,6 +6,7 @@ namespace App\Services\TripDate;
 use App\Models\Agency;
 use App\Models\TripDate;
 use App\Models\TripPrice;
+use App\Services\BlockDateService;
 use App\Services\Dates\DatePeriodService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -118,14 +119,14 @@ class DateService extends RepeatDateService
         if (!$dates) {
             return [];
         }
-        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount) {
+        $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration ) : now()->addHours(static::$bufferDuration);
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $startingDateAfterBuffer) {
             $date->prices->each(function ($_date) use (&$hasGroupDiscount){
                 if(count($_date->groupDiscounts) > 0 && !$hasGroupDiscount){
                     $hasGroupDiscount = true;
                 }
             });
-            $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration) : now()->addHours(static::$bufferDuration);
-            if (!$date->repeat_enabled && $date->starting_at->gte($startingDateAfterBuffer)) {
+            if (!$date->repeat_enabled && (static::$bufferDuration == 0 || $date->starting_at->gte($startingDateAfterBuffer))) {
                 $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax, $hasGroupDiscount));
             }
             if ($date->repeat_enabled) {
@@ -133,6 +134,15 @@ class DateService extends RepeatDateService
             }
         });
 
+        // Remove dates that are before the buffer duration
+        $startingDateAfterBuffer = Carbon::parse($startingDateAfterBuffer)->startOfDay(); // Set time to start of day for accurate comparison
+        $expandedDates = $expandedDates->filter(function ($expandedDate) use ($startingDateAfterBuffer) {
+            return Carbon::parse($expandedDate['start']['start_at'])->startOfDay()->gte($startingDateAfterBuffer);
+        });
+
+
+        $blockDateService = new BlockDateService();
+        $expandedDates = $blockDateService->getUnBlockedDatesOnly($expandedDates, static::$tripSlug);
         $expandedDates = $expandedDates->reject(null)
             ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
 

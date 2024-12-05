@@ -294,5 +294,4 @@ class CloudFlare
         $domain = parse_url($domain, PHP_URL_HOST);
         return str_replace('www.', '', $domain);
     }
-
 }

@@ -176,7 +176,7 @@ const finalUrl = computed<string>(() => {
         <AsideMenu />
         <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="" v-if="loading">
+                <div class="-mt-8" v-if="loading">
                     <TableLoader />
                 </div>
                 <div class="text-left" v-if="isSeoDataFetched">
@@ -207,7 +207,7 @@ const finalUrl = computed<string>(() => {
                                     <div class="flex items-center flex-1">
                                         <Input
                                             type="url"
-                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -250,7 +250,7 @@ const finalUrl = computed<string>(() => {
                                     <div class="flex items-center flex-1">
                                         <Input
                                             type="url"
-                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -295,7 +295,7 @@ const finalUrl = computed<string>(() => {
                                     <div class="flex items-center flex-1">
                                         <Input
                                             type="url"
-                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -340,7 +340,7 @@ const finalUrl = computed<string>(() => {
                                     <div class="flex items-center flex-1">
                                         <Input
                                             type="url"
-                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />
@@ -383,7 +383,7 @@ const finalUrl = computed<string>(() => {
                                     <div class="flex items-center flex-1">
                                         <Input
                                             type="url"
-                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${finalUrl}/`"
                                             readonly
                                         />

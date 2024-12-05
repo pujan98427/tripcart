@@ -1,8 +1,8 @@
 <div
     class=""
-    x-data="{ activeNav: false }"
-    x-init="{ activeNav: false }"
-    @click.outside="activeNav = false"
+    x-data="manageMobileNavigation"
+    x-init="init"
+    @click.outside="closeNav"
 >
     <div class="flex items-center justify-between lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
@@ -21,7 +21,7 @@
         <button
             type="button"
             class="inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-            x-on:click="activeNav = !activeNav"
+            @click="toggleNav"
             aria-label="menu"
         >
             <span class="sr-only">Open main menu</span>
@@ -46,7 +46,7 @@
                 <button
                     type="button"
                     class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
-                    x-on:click="activeNav = !activeNav"
+                    @click="toggleNav"
                     aria-label="close menu"
                 >
                     <span class="sr-only">Close menu</span>
@@ -56,50 +56,62 @@
             <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                     <div class="space-y-2 py-6">
-                        <ul class="mobile-menu font-medium"  role="list">
+                        <ul class="mobile-menu font-medium" role="list">
                             @foreach ($mobileNavigations as $navigation)
                                 <li
-                                    class="relative  group text-base-90 {{ count($navigation["links"]) ? "has-children" : "" }}"
+                                    class="relative group text-base-90 {{ count($navigation["links"]) ? "has-children" : "" }}"
                                     @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif
                                 >
                                     @if (count($navigation["links"]) < 1)
                                         <a
                                             href="{{ $navigation["link"] }}"
                                             class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-                                        aria-label="{{ $navigation["link"] }}"
-                                            >
+                                            aria-label="{{ $navigation["link"] }}"
+                                        >
                                             {{ $navigation["name"] }}
                                         </a>
                                     @else
                                         <span
                                             class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
-                                            x-on:click="showSubmenu = !showSubmenu"
                                         >
-                                            {{ $navigation["name"] }}
+                                            <a
+                                                href="{{ $navigation["link"] }}"
+                                                class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+                                                aria-label="{{ $navigation["link"] }}"
+                                            >
+                                                {{ $navigation["name"] }}
+                                            </a>
                                             <span
                                                 class="inline-block rotate-180 menu-toggle"
+                                                x-on:click="showSubmenu = !showSubmenu"
                                             >
                                                 <x-svgs.ChevronDownSvg />
                                             </span>
                                         </span>
                                         <ul
-                                            class="sub-menu font-semibold"
+                                            class="sub-menu"
                                             :class="showSubmenu ? 'show-list' : ''"
-                                             role="list"
+                                            role="list"
                                         >
                                             @foreach ($navigation["links"] as $secondLevel)
                                                 <li
-                                                    class="relative group  {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                                    class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
                                                     @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif
                                                 >
                                                     @if (count($secondLevel["links"]) > 0)
                                                         <span
                                                             class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
-                                                            x-on:click="secondSubmenu = !secondSubmenu"
                                                         >
-                                                            {{ $secondLevel["name"] }}
+                                                            <a
+                                                                href="{{ $secondLevel["link"] }}"
+                                                                class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                aria-label="{{ $secondLevel["name"] }}"
+                                                            >
+                                                                {{ $secondLevel["name"] }}
+                                                            </a>
                                                             <span
                                                                 class="inline-block rotate-180 menu-toggle"
+                                                                x-on:click="secondSubmenu = !secondSubmenu"
                                                             >
                                                                 <x-svgs.ChevronDownSvg />
                                                             </span>
@@ -107,7 +119,7 @@
                                                         <ul
                                                             class="sub-menu"
                                                             :class="secondSubmenu ? 'show-list' : ''"
-                                                             role="list"
+                                                            role="list"
                                                         >
                                                             @foreach ($secondLevel["links"] as $thirdLevel)
                                                                 <li
@@ -116,7 +128,7 @@
                                                                     <a
                                                                         href="{{ $thirdLevel["link"] }}"
                                                                         class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
-                                                                         aria-label="{{ $thirdLevel["link"] }}"
+                                                                        aria-label="{{ $thirdLevel["link"] }}"
                                                                     >
                                                                         {{ $thirdLevel["name"] }}
                                                                     </a>
@@ -127,7 +139,7 @@
                                                         <a
                                                             href="{{ $secondLevel["link"] }}"
                                                             class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
-                                                                aria-label="{{ $secondLevel["name"] }}"
+                                                            aria-label="{{ $secondLevel["name"] }}"
                                                         >
                                                             {{ $secondLevel["name"] }}
                                                         </a>
@@ -153,7 +165,7 @@
                     @endif
                 </div>
                 <div class="">
-                @if ($buttonLabel)
+                    @if ($buttonLabel)
                         <livewire:header.button
                             :button_label="$buttonLabel"
                             :button_url="$buttonUrl ?? '#'"
@@ -174,16 +186,27 @@
 </div>
 
 <script>
-    function manageBodyClass() {
+    function manageMobileNavigation() {
         return {
             activeNav: false,
+            init() {
+                // console.log('Navigation initialized');
+            },
             toggleNav() {
                 this.activeNav = !this.activeNav;
                 if (this.activeNav) {
+                    console.log('activeNav', this.activeNav);
                     document.body.classList.add('overflow-hidden');
                 } else {
+                    console.log('activeNav', this.activeNav);
                     document.body.classList.remove('overflow-hidden');
                 }
+            },
+            closeNav() {
+                this.activeNav = false;
+                document
+                    .querySelector('body')
+                    .classList.remove('overflow-hidden');
             },
         };
     }

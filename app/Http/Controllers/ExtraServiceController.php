@@ -6,9 +6,11 @@ use App\Http\Requests\ExtraServiceItemRequest;
 use App\Http\Resources\ExtraServiceResource;
 use App\Models\ExtraService;
 use App\Models\ExtraServiceItem;
+use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Symfony\Component\HttpFoundation\Response;
@@ -90,6 +92,21 @@ class ExtraServiceController extends Controller
         return $extraService;
     }
 
+    public function arrangeServices()
+    {
+        try{
+            if(request()->has('services')){
+                $services = request()->services;
+                foreach($services as $index => $service){
+                    ExtraServiceItem::where(['slug'=> $service,'agency_id'=>userAgency('id')])->update(['order' => $index]);
+                }
+                return ApiResponse::success([], 'Services arranged successfully');
+            }
+        }catch(\Exception $e){
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     public function update(ExtraServiceItemRequest $request, string $slug)
     {
         $agency = userAgency();
@@ -141,9 +158,9 @@ class ExtraServiceController extends Controller
         }
     }
 
-    public function delete(string $slug): void
+    public function deleteData(Request $request): void
     {
-        ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->delete();
+        ExtraService::where("agency_id", userAgency('id'))->whereIn('slug', $request)->delete();
 
         ApiResponse::noContent();
     }
@@ -159,15 +176,26 @@ class ExtraServiceController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getExtraServicesWithItems(string $slug): JsonResponse
+    public function getExtraServicesWithItems($trip_slug): JsonResponse
     {
-        $extraServiceSlugs = explode(',', $slug);
-        return ApiResponse::success([
-            'extraServices' => ExtraService::query()
-                ->with('extra_service_items')
-                ->where("agency_id", userAgency('id'))
-                ->whereIn('slug', $extraServiceSlugs)
-                ->get()
-        ]);
+        $extraServices = ExtraService::with('extra_service_items')
+                ->where('agency_id', userAgency('id'))
+                ->whereIn('slug', request('services'))
+                ->get();
+        $trip = Trip::with('tripExtraServices')
+            ->whereHas('tripExtraServices')
+            ->where([
+                'slug' => $trip_slug,
+                'agency_id' => userAgency('id'),
+            ])->first();
+        if ($trip) {
+            $tripExtraServicesMap = $trip->tripExtraServices
+                ->pluck('order', 'extra_service_id');
+            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+                return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
+            })->values(); 
+        }
+        return ApiResponse::success(['extraServices' => $extraServices]);
     }
+
 }

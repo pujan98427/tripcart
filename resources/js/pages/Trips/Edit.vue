@@ -4,7 +4,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, onBeforeMount, onMounted, onUnmounted,  ref } from "vue";
+import { computed, onBeforeMount, onMounted, onUnmounted, ref } from "vue";
 import { onBeforeRouteLeave, useRouter, useRoute } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";
 import TripFaqSetting from "./TripFaqSetting.vue";
@@ -14,12 +14,14 @@ import TripInfoSetting from "./TripInfoSetting.vue";
 import TripItinerarySetting from "./TripItinerarySetting.vue";
 import TripMapSetting from "./TripMapSetting.vue";
 import TripOthersSetting from "./TripOthersSetting.vue";
+import TripRoomSetting from "./TripRoomSetting.vue";
 import TripPriceSetting from "./TripPriceSetting.vue";
 import ExtraServices from "./TripExtraServiceSetting.vue";
 import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
+import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -41,20 +43,24 @@ const customizeField = computed(() => {
             return TripItinerarySetting;
         case "IncludesSetting":
             return TripIncludesSetting;
+            case "TripInfoSetting":
+            return TripInfoSetting;
         case "PriceSetting":
             return TripPriceSetting;
         case "DateSetting":
             return TripDateSetting;
-        case "ExtraService":
-            return ExtraServices;
-        case "TripInfoSetting":
-            return TripInfoSetting;
+  
+
         case "TripMapSetting":
             return TripMapSetting;
         case "TripFaqSetting":
             return TripFaqSetting;
         case "TripOthersSetting":
             return TripOthersSetting;
+            case "ExtraService":
+            return ExtraServices;
+        case "TripRoomSetting":
+            return TripRoomSetting;
         default:
             return TripGeneralSetting;
     }
@@ -93,9 +99,9 @@ function showNextComponent(menu: string) {
 }
 
 onBeforeRouteLeave((to, from, next) => {
-    offEvent('tripSavedEventHandler');
+    offEvent("tripSavedEventHandler");
     offEvent("removeSeoSelectedImage");
-    
+
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -116,7 +122,7 @@ onBeforeMount(() => {
 
 onMounted(() => {
     fetchSeo();
-    onEvent('tripSavedEventHandler', (data) => {
+    onEvent("tripSavedEventHandler", (data) => {
         showTripUrl.value = true;
         setTimeout(() => {
             showTripUrl.value = false;
@@ -140,6 +146,19 @@ const updateSelectedImages = (image, socialType = null): void => {
 const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
+const tripUrl = computed(() => {
+    const { agency_domain } = authStore.user;
+    const { is_published } = tripCheckerStack.value;
+    const tripPath = seoData.value?.trip ?? '';
+    const { slug } = generalTrip.value;
+
+    if (is_published) {
+        return `${agency_domain}/${tripPath}/${slug}/`;
+    }
+
+    return `${agency_domain}/preview/${tripPath}/${slug}/`;
+});
+
 </script>
 <template>
     <Layout>
@@ -147,23 +166,25 @@ const removeSeoSelectedImage = (socialType) => {
             :page-id="generalTrip.id ? generalTrip.id : null"
             :seoSelectedImage="seoSelectedImage"
             :showPostCategory="false"
-            :trip-url="`${authStore.user.agency_domain}/${seoData.trip ?? ''}/${
-                generalTrip.slug
-            }/`"
+            :trip-url="tripUrl"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
             :currentComponent="customizeField"
         >
         </the-section-header>
-        <select-file ref="seoImage" title="Seo Image" @file-selected="updateSelectedImages"/>
+        <select-file
+            ref="seoImage"
+            title="Seo Image"
+            @file-selected="updateSelectedImages"
+        />
         <main class="">
             <div
-                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+                class="aside-overlay w-[282px] h-screen fixed top-0 z-[1] left-0 bottom-0"
             ></div>
             <aside
-                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="w-[282px] fixed small-scroll top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] overflow-y-auto transition-all duration-300 ease-in-out"
             >
-                <div class="pt-[104px]">
+                <div class="pt-[104px] pb-8">
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
@@ -188,12 +209,13 @@ const removeSeoSelectedImage = (socialType) => {
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.
-                        <a v-if="tripCheckerStack.is_published"
-                            :href="useTrip.generalTrip.tripLink"
+                        <PreviewLink
+                            v-if="tripCheckerStack.is_published"
+                            :url="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View Tour</a
                         >
+                            <template #linkContent> View Tour </template>
+                        </PreviewLink>
                     </p>
                 </div>
             </section>

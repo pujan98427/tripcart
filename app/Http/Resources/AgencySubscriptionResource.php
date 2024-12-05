@@ -13,36 +13,97 @@ class AgencySubscriptionResource extends JsonResource
      *
      * @return array<string, mixed>
      */
-
     public function toArray(Request $request): array
     {
-        $expirationDate = Carbon::parse($this->expires_at);
-        $daysRemaining = Carbon::now()->diffInDays($expirationDate);
-        if (!$expirationDate->isPast()) {
-            $daysRemaining =  ++$daysRemaining;
-        }
-        $currentDate = $expirationDate->isPast()?Carbon::now():Carbon::parse($this->expires_at);
-        $priceKey = '';
-        if (str_ends_with($this->stripe_string, 'monthly')) {
-            $priceKey = $this->plan->monthly_price_key;
-        } else if (str_ends_with($this->stripe_string, 'annual')) {
-            $priceKey = $this->plan->annual_price_key;
-        }
-        $bill = nextBill($currentDate, $this->stripe_string, $priceKey);
-        if($bill['next_bill_prorated_amount']==0){
-            $bill = nextBill($bill['ends_at']->addDay(), $this->stripe_string, $priceKey,true);
-        }
-        return [
-            'title' => $this->plan ? $this->plan->title : '',
-            // 'monthly_string' => $this->plan ? $this->plan->monthly_stripe_string : '',
-            // 'annual_string' => $this->plan ? $this->plan->annual_stripe_string : '',
-            'description' => $this->plan ? $this->plan->description : '',
-            'expires_at'=>$this->expires_at,
+        $expirationDate = $this->getExpirationDate();
+
+        $daysRemaining = $this->getDaysRemaining($expirationDate);
+
+        $priceKey = $this->determinePriceKey();
+
+        $bill = nextBill($this->stripe_string, $priceKey, $this->expires_at);
+
+        $features = $this->extractFeatures();
+
+        return array_merge([
+            'title' => $this->plan->title ?? '',
+            'description' => $this->plan->description ?? '',
+            'expires_at' => $this->expires_at,
             'is_expired' => $expirationDate->isPast(),
             'days' => $daysRemaining,
             'subscription_string' => $this->stripe_string,
-            'storage_space' => $this->plan ? $this->plan->storage_space : '',
-            'email_size' => $this->plan ? $this->plan->email_size : '',
-        ]+$bill;
+        ], $bill, $features);
+    }
+
+    /**
+     * Get the expiration date as a Carbon instance.
+     *
+     * @return Carbon
+     */
+    private function getExpirationDate(): Carbon
+    {
+        return Carbon::parse($this->expires_at);
+    }
+
+    /**
+     * Determine the current date based on expiration status.
+     *
+     * @param Carbon $expirationDate
+     * @return Carbon
+     */
+    private function getCurrentDate(Carbon $expirationDate): Carbon
+    {
+        return $expirationDate->isPast() ? Carbon::now() : $expirationDate;
+    }
+
+    /**
+     * Calculate the remaining days until expiration.
+     *
+     * @param Carbon $expirationDate
+     * @return int
+     */
+    private function getDaysRemaining(Carbon $expirationDate): int
+    {
+        $daysRemaining = Carbon::now()->diffInDays($expirationDate);
+        return $expirationDate->isPast() ? $daysRemaining : $daysRemaining + 1;
+    }
+
+    /**
+     * Determine the price key based on the subscription string.
+     *
+     * @return string
+     */
+    private function determinePriceKey(): string
+    {
+        if (str_ends_with($this->stripe_string, 'monthly')) {
+            return $this->plan->monthly_price_key ?? '';
+        }
+
+        if (str_ends_with($this->stripe_string, 'annual')) {
+            return $this->plan->annual_price_key ?? '';
+        }
+
+        return '';
+    }
+
+    /**
+     * Extract relevant features from the plan.
+     *
+     * @return array<string, int>
+     */
+    private function extractFeatures(): array
+    {
+        if (!$this->plan) {
+            return [];
+        }
+        return collect($this->plan->features)
+            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
+            ->mapWithKeys(function ($feature) {
+                $key = str_replace('-', '_', data_get($feature, 'slug')) . "_size";
+                return [
+                    $key => data_get($feature, 'size')
+                ];
+            })
+            ->toArray();
     }
 }

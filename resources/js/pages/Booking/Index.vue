@@ -11,7 +11,9 @@ import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
 import {getBookings} from "@/services/booking";
+import { useAccountStore } from "@/store/account.store.ts";
 
+const accountStore = useAccountStore();
 const toast = createToaster();
 const isLoading = ref(true);
 const debounceFn = useDebounceFn(() => {
@@ -118,7 +120,7 @@ function paginationData(pagination_param, page_no) {
                                             class="align-middle inline-flex items-center gap-1"
                                         > ID
 
-                                         
+
                                         </span>
                                     </th>
                                     <th
@@ -198,22 +200,22 @@ function paginationData(pagination_param, page_no) {
                                             {{ booking.travelers }}
                                         </td>
                                         <td class="px-6 py-4 text-sm text-center whitespace-nowrap">
-                                            US${{ booking.amount }}
+                                            {{ accountStore.companyProfile.currency}} {{ booking.amount }}
                                         </td>
                                         <td class="px-6 py-4 text-sm text-center whitespace-nowrap">
-                                            US${{ booking.remaining }}
+                                            {{ accountStore.companyProfile.currency}} {{ booking.remaining }}
                                         </td>
                                         <td class="px-6 py-4  text-sm whitespace-nowrap">
                                             {{ booking.date }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
                                             <span
-                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                                                 :class="
                                                     booking.status ===
                                                     'Completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
-                                                        : 'text-[#F79009] bg-[#FFF6EB]'
+                                                        : (booking.status === 'Pending' ? 'text-alert-red bg-alert-red/10' : 'text-alert-yellow bg-[#FEEFEE]')
                                                 "
                                             >
                                                 {{ booking.status }}
