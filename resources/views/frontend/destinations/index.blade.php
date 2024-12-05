@@ -1,4 +1,4 @@
-@extends("layouts.master")
+@extends('layouts.master', ['class' => 'trip-destinations'])
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
 @endsection

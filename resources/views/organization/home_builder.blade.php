@@ -1,4 +1,4 @@
-@extends('layouts.master')
+@extends('layouts.master', ['class' => 'home'])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => $agencyTitle])
 @endsection
