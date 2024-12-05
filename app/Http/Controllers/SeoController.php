@@ -15,7 +15,7 @@ class SeoController extends Controller
 {
     public function index()
     {
-        $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label'])
+        $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'client_account', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label'])
             ->where("agency_id", userAgency('id'))
             ->first();
         if ($seo) {
@@ -39,6 +39,7 @@ class SeoController extends Controller
             'destination'            => $request->destination,
             'activity'               => $request->activity,
             'post_category'          => $request->post_category,
+            'client_account'          => $request->client_account,
             'post'                   => $request->post,
             'blog_page'              => $request->page,
             'is_breadcrumb_enabled'  => $request->is_breadcrumb_enabled ? 1 : 0,

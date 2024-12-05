@@ -18,6 +18,7 @@ class Seo extends Model
         'post_category',
         'post',
         'blog_page',
+        'client_account',
         'is_breadcrumb_enabled',
         'breadcrumb_separator',
         'homepage_label',
