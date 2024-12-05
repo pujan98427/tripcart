@@ -8,7 +8,8 @@
 >
     @if ($site_logo || $show_site_title || $show_site_tagline)
         <div
-            class="trip_cart_Title site-branding gap-4 {{ $centered ? "text-center" : "flex flex-col md:items-center md:flex-row" }}"
+        class="trip_cart_Title site-branding gap-4 {{ $centered ? 'text-center' : (!$centered && $show_site_title && $site_title ? 'flex flex-col md:items-center md:flex-row' : 'flex') }}"
+
         >
             @if ($site_logo)
                 <a
