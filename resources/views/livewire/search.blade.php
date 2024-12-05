@@ -1234,9 +1234,9 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                // return Math.ceil(
-                //     ((firstPrice - SecondPrice) / firstPrice) * 100,
-                // );
+                if({{$roundOffDiscount}}){
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
             return 0;
