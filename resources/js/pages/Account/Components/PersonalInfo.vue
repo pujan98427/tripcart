@@ -16,7 +16,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
-import { useRouter } from 'vue-router';
+import { useRouter } from "vue-router";
 import "vue-select/dist/vue-select.css";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -83,10 +83,10 @@ async function updateProfile() {
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
         await authStore.fetchUser();
-        console.log(authStore.user);
         profile.value.email = authStore.user.email;
         profile.value.new_user_email = authStore.user.new_user_email;
-        profile.value.new_user_email_verified = authStore.user.new_user_email_verified;
+        profile.value.new_user_email_verified =
+            authStore.user.new_user_email_verified;
         toast.success(response.data.message);
     } catch (error) {
         validationErrors.value = error.response.data.errors;
@@ -372,8 +372,11 @@ watch(
                         placeholder="Enter email address"
                     />
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 mt-2 rounded-xl"
-                        v-if="profile.new_user_email && !profile.new_user_email_verified"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 mt-2 rounded-lg"
+                        v-if="
+                            profile.new_user_email &&
+                            !profile.new_user_email_verified
+                        "
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">
@@ -394,13 +397,12 @@ watch(
                                     </svg>
                                 </span>
                                 A verification email has been sent to
-                                <span
-                                
-                                    class="text-primary-100 font-semibold  "
-                                >
-                                {{ profile.new_user_email }}
+                                <span class="text-primary-100 font-semibold">
+                                    {{ profile.new_user_email }}
                                 </span>
-                                Please check your inbox and click the verification link to verify your new email address.
+                                Please check your inbox and click the
+                                verification link to verify your new email
+                                address.
                             </p>
                         </div>
                     </div>

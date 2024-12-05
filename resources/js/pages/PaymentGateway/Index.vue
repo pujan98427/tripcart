@@ -67,7 +67,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const GatewayErrors = ref({});
 
-const paymentLabel = ref('');
+const paymentLabel = ref("");
 
 onMounted(() => {
     fetchPaymentGateways();
@@ -203,8 +203,6 @@ const toggleImageModalCart = (args = null): void => {
 function selectThisImage(image, socialType = null) {
     editorImage.showImage(image);
 }
-console.log(paymentGateways);
-
 </script>
 
 <template>
@@ -241,7 +239,7 @@ console.log(paymentGateways);
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
-                   
+
                     <div v-if="currentIntegration.key == 'payment-gateways'">
                         <div
                             v-for="(paymentGateway, index) in paymentGateways"
@@ -257,21 +255,30 @@ console.log(paymentGateways);
                                         />
                                     </figure>
                                     <div class="">
-                                        <h3 class="text-base-100 ">
+                                        <h3 class="text-base-100">
                                             {{ paymentGateway.name }}
                                             <span
-                                                v-if="paymentGateway.type == 'book_now_and_pay_later'"
-                                                class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
+                                                v-if="
+                                                    paymentGateway.type ==
+                                                    'book_now_and_pay_later'
+                                                "
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                    class=" !z-[99999]"
+                                                    class="!z-[99999]"
                                                     :centerMode="true"
-                                                    >Allow booking without advance payment. But, if another booking is made with advance payment for the same slot, the paid booking takes the slot, canceling the unpaid booking.
+                                                    >Allow booking without
+                                                    advance payment. But, if
+                                                    another booking is made with
+                                                    advance payment for the same
+                                                    slot, the paid booking takes
+                                                    the slot, canceling the
+                                                    unpaid booking.
                                                 </ToolTip>
                                             </span>
                                         </h3>
-                                        <p class="mt-0.5 text-sm ">
+                                        <p class="mt-0.5 text-sm">
                                             {{ paymentGateway.description }}
                                         </p>
                                     </div>
@@ -490,15 +497,18 @@ console.log(paymentGateways);
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                > Payment Label </label
                             >
+                                Payment Label
+                            </label>
                         </div>
                         <div class="flex-1">
                             <div class="relative">
                                 <Input
                                     v-model="paymentLabel"
                                     class="w-full flex-1 pr-10"
-                                    :placeholder="gateway.payment_label??gateway.name"
+                                    :placeholder="
+                                        gateway.payment_label ?? gateway.name
+                                    "
                                     type="text"
                                 />
                             </div>
@@ -555,25 +565,24 @@ console.log(paymentGateways);
                                     v-if="credential.input_type == 'text'"
                                     class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
                                 >
-                                <EyeSvg
-                                    class="stroke-base-50 w-5"
-                                    @click.prevent="
-                                        credential.input_type = 'password'
-                                    "
-                                />
-                            </span>
+                                    <EyeSvg
+                                        class="stroke-base-50 w-5"
+                                        @click.prevent="
+                                            credential.input_type = 'password'
+                                        "
+                                    />
+                                </span>
                                 <span
                                     v-else
                                     class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
                                 >
-                                <EyeOffSvg
-                                    class="stroke-base-50 w-5"
-                                    @click.prevent="
-                                        credential.input_type = 'text'
-                                    "
-                                />
-                            </span>
-
+                                    <EyeOffSvg
+                                        class="stroke-base-50 w-5"
+                                        @click.prevent="
+                                            credential.input_type = 'text'
+                                        "
+                                    />
+                                </span>
                             </div>
                             <ValidationError
                                 :errors="GatewayErrors[credential.field_name]"

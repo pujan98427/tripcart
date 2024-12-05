@@ -64,7 +64,6 @@ const saveBookingFeeData = async (): void => {
         if (error.response?.status === 422) {
             validationErrors.value = error.response.data.errors;
         }
-        console.log(error);
     } finally {
         loading.value = false;
     }

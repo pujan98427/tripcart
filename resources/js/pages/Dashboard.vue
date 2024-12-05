@@ -7,7 +7,11 @@ import TrendUpSvg from "@/svgs/TrendUpSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import EyeSvg from "@/svgs/EyeSvg.vue";
-import { fetchRecords, getBookingsAndRevenues, markSetupWidgetComplete } from "@/services/dashboard";
+import {
+    fetchRecords,
+    getBookingsAndRevenues,
+    markSetupWidgetComplete,
+} from "@/services/dashboard";
 import { useEventBus } from "@/eventBus";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
@@ -125,7 +129,6 @@ async function handleDateFilter(date, type) {
         }
     }
 }
-
 </script>
 
 <template>
@@ -136,7 +139,7 @@ async function handleDateFilter(date, type) {
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-xl mb-6"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                         v-if="authStore.user?.is_subscribed === false"
                     >
                         <div class="space-y-1">
@@ -171,8 +174,14 @@ async function handleDateFilter(date, type) {
                         </div>
                     </div>
 
-                    <h2 v-if="!authStore.user.setup_widget_complete" class=" text-3xl mb-6" >Welcome {{ authStore.user?.first_name }}, Congrats on Your New Site!</h2>
-                    <SetupWidget v-if="!authStore.user.setup_widget_complete"/>
+                    <h2
+                        v-if="!authStore.user.setup_widget_complete"
+                        class="text-3xl mb-6"
+                    >
+                        Welcome {{ authStore.user?.first_name }}, Congrats on
+                        Your New Site!
+                    </h2>
+                    <SetupWidget v-if="!authStore.user.setup_widget_complete" />
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"

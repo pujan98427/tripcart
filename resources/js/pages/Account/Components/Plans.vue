@@ -106,8 +106,8 @@ const CheckoutTo = (url) => {
                         :to="{ name: 'plans' }"
                         class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                     >
-                        subscribe to a plan
-                    </router-link>.
+                        subscribe to a plan </router-link
+                    >.
                 </p>
             </div>
         </div>
@@ -171,7 +171,7 @@ const CheckoutTo = (url) => {
             Plans to Grow Your Travel Business
         </h2>
         <p class="text-sm mt-2 text-center text-base-80">
-            All Plans starts with 30-Day Trail.
+            All Plans starts with 30-Day Trial.
         </p>
         <div class="mt-6">
             <div class="flex item-center text-center justify-center">
