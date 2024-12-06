@@ -4,11 +4,8 @@ x-data="{
     windowHeight: window.innerHeight,
     divHeight: 0,
     updateSticky() {
-    console.log('this.windowHeight' , this.windowHeight)
-    console.log('this.divHeight' ,this.divHeight + 200)
         this.divHeight = this.$refs.tripDetails.offsetHeight;
         this.isSticky = this.divHeight + 100 < this.windowHeight;
-        console.log(this.isSticky)
     },
     tripType: @entangle('type')
 }"
