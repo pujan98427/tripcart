@@ -392,6 +392,8 @@ class AgencyController extends Controller
                     ['value' => ($request->roundOffDiscount ?? false)]
                 );
 
+//            clear all cache
+            Cache::flush();
             $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
             Cache::put($trip_highlight_cache_name, $highlight->refresh());
 

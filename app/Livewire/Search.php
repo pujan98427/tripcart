@@ -89,8 +89,7 @@ class Search extends Component
             ])->filterByDomain()->first();
             Cache::put($user_agency_default_menu_cache_name, $agency);
         }
-        $agencyRoundOffDiscount = $agency->agencyValues->where("key", "round_off_discount")->first();
-        $this->roundOffDiscount = $agencyRoundOffDiscount->value ?? 0;
+        $this->roundOffDiscount = $agency->getValue("round_off_discount");
         $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
         if (Cache::has($agency_trip_price_cache_name)) {
             $prices = Cache::get($agency_trip_price_cache_name);

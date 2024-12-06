@@ -295,6 +295,12 @@ class Agency extends Model
         return $this->hasMany(AgencyValue::class);
     }
 
+    public function getValue($key)
+    {
+        return $this->agencyValues->where("key", $key)->first()->value ?? null;
+    }
+
+
     protected static function booted()
     {
         static::saved(function ($model) {

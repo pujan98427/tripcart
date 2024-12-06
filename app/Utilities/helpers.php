@@ -693,8 +693,8 @@ if (!function_exists('roundOff')) {
     function roundOff($field = 0): float
     {
         $agency = userAgency() ?: agency();
-        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
-        if (($agencyRoundOffDiscount->value ?? 0) == 1) {
+//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        if ($agency->getValue("round_off_discount") == 1) {
             return round($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');

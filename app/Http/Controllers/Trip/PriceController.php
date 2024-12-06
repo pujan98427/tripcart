@@ -144,7 +144,6 @@ class PriceController extends Controller
             DB::commit();
         }catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
 

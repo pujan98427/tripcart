@@ -260,7 +260,7 @@ onBeforeMount(async () => {
                             </div>
                         </div>
                         <div class="border-t border-base-30 pb-2"></div>
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
                             <div
                                 class="basis-[200px] inline-flex items-center gap-1.5"
                             >
@@ -270,8 +270,8 @@ onBeforeMount(async () => {
                                 >Discount % Format</label
                                 >
                             </div>
-                            <div class="flex-1">
-                                <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-20 space-x-1">
+                            <div class="basis-1/2 ">
+                                <fieldset class=" p-1 rounded-lg flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         id="roundoff_discount_true"
