@@ -1,5 +1,24 @@
 <div
-    class="{{ $type == "desktop" ? "flex-[0_0_380px] sticky top-8 hidden lg:block" : "" }}"
+x-data="{
+    isSticky: false,
+    windowHeight: window.innerHeight,
+    divHeight: 0,
+    updateSticky() {
+    console.log('this.windowHeight' , this.windowHeight)
+    console.log('this.divHeight' ,this.divHeight + 200)
+        this.divHeight = this.$refs.tripDetails.offsetHeight;
+        this.isSticky = this.divHeight + 100 < this.windowHeight;
+        console.log(this.isSticky)
+    },
+    tripType: @entangle('type')
+}"
+x-init="updateSticky()"
+x-resize.window="updateSticky()"
+x-ref="tripDetails"
+:class="{
+    'flex-[0_0_380px] sticky top-8 hidden lg:block': isSticky && tripType === 'desktop',
+    '': !(isSticky && tripType === 'desktop')
+}"
 >
     <div
         class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
