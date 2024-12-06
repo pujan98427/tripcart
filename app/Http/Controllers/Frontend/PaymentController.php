@@ -10,12 +10,14 @@ use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Jobs\NabilLog;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
+use App\Models\Client\ClientUser;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
+use App\Notifications\Client\AccountCreationNotification;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
@@ -95,7 +97,7 @@ class PaymentController extends Controller
         if(!$paymentDetail && isset($payment->booking->trip->slug)){
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
-        $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(["agency",'travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
 
@@ -180,6 +182,7 @@ class PaymentController extends Controller
                     BookingService::bookingCount($booking);
                 }
             }
+            $this->makeClientUser($booking);
             return view('frontend.payment.success', [
                 'payment'          => $paymentDetail,
                 'booking'          => $booking,
@@ -200,6 +203,25 @@ class PaymentController extends Controller
         }
         return redirect()->to(route('payments.fail', ['booking' => $booking]));
     }
+
+    private function makeClientUser($booking=[])
+    {
+        try {
+            if($booking){
+                $traveler = $booking->travellers->first();
+                $clientUser = ClientUser::where('email')->first();
+                if(!$clientUser){
+                    $slug = slug($traveler->full_name).'-'.rand(1,9999);
+                    $user = ClientUser::create(['name'=>$traveler->full_name, 'email'=>$traveler->email, 'slug'=>$slug, 'phone'=>$traveler->phone, 'is_active'=>false]);
+                    $user->notify(new AccountCreationNotification($booking->agency));
+                }
+            }
+        } catch (\Exception $e) {
+            Log::error('Client User :: ', ['error' => $e->getMessage()]);
+            return null;
+        }
+    }
+
 
     private function decodePaymentId($paymentId)
     {
