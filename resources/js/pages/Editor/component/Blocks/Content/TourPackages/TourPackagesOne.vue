@@ -27,6 +27,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const tripsData = ref([]);
 const showDummyData = ref(true);
 const currency = ref(null);
+const roundOffDiscount = ref(0);
 const defaultLayoutSettings = ref([
     {
         type: "text",
@@ -185,6 +186,7 @@ const getTripsData = async () => {
         });
         tripsData.value = response.data.trips;
         currency.value = response.data.currency;
+        roundOffDiscount.value = response.data.roundOffDiscount;
         tripsData.value.forEach((trip) => {
             trip.showMoreDestination = false;
         });
@@ -429,12 +431,28 @@ function showMoreDestinations(index) {
                             "
                         >
                             <span
+                                v-if="roundOffDiscount == 1"
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
+                                    Math.ceil(
+                                        ((trip.default_price
+                                                    .crossed_price -
+                                                trip.default_price
+                                                    .selling_price) *
+                                            100) /
+                                        trip.default_price
+                                            .crossed_price,
+                                    )
+                                }}% Off</span
+                            >
+                            <span
+                                v-else
+                                class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                            >{{
                                     parseFloat(Number(((trip.default_price.crossed_price -
-                                                    trip.default_price.selling_price) *
-                                                100) /
-                                            trip.default_price.crossed_price).toFixed(2))
+                                                trip.default_price.selling_price) *
+                                            100) /
+                                        trip.default_price.crossed_price).toFixed(2))
                                 }}% Off</span
                             >
                         </div>

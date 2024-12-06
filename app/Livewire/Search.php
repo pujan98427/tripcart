@@ -46,6 +46,7 @@ class Search extends Component
     public $seoData = null;
     public $seoFacebook = null;
     public $seoTwitter = null;
+    public $roundOffDiscount = 0;
 
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
@@ -88,6 +89,7 @@ class Search extends Component
             ])->filterByDomain()->first();
             Cache::put($user_agency_default_menu_cache_name, $agency);
         }
+        $this->roundOffDiscount = $agency->getValue("round_off_discount");
         $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
         if (Cache::has($agency_trip_price_cache_name)) {
             $prices = Cache::get($agency_trip_price_cache_name);

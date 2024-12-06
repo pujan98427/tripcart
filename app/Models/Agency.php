@@ -58,7 +58,7 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
-    
+
     public function Subscriptions(): HasMany
     {
         return $this->hasMany(AgencySubscription::class);
@@ -284,11 +284,22 @@ class Agency extends Model
     {
         return $this->hasOne(TripSoldOutForm::class);
     }
-    
+
     public function mailStatus(): HasMany
     {
         return $this->hasMany(EmailNotifierStatus::class);
     }
+
+    public function agencyValues()
+    {
+        return $this->hasMany(AgencyValue::class);
+    }
+
+    public function getValue($key)
+    {
+        return $this->agencyValues->where("key", $key)->first()->value ?? null;
+    }
+
 
     protected static function booted()
     {
