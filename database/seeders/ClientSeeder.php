@@ -16,7 +16,7 @@ class ClientSeeder extends Seeder
         $seos = Seo::all();
         foreach ($seos as $seo) {
             $seo->update([
-                "client_account"     => "my-account",
+                "client_account"     => "account",
             ]);
         }
     }

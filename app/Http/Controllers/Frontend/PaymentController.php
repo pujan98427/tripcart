@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -208,11 +209,12 @@ class PaymentController extends Controller
     {
         try {
             if($booking){
+                $agency = $booking->agency;
                 $traveler = $booking->travellers->first();
-                $clientUser = ClientUser::where('email')->first();
+                $clientUser = ClientUser::where(['agency_id'=>$agency->id, 'email'=>$traveler->email])->first();
                 if(!$clientUser){
-                    $slug = slug($traveler->full_name).'-'.rand(1,9999);
-                    $user = ClientUser::create(['name'=>$traveler->full_name, 'email'=>$traveler->email, 'slug'=>$slug, 'phone'=>$traveler->phone, 'is_active'=>false]);
+                    $slug = sha1(Str::beforeLast($traveler->email, '@')."-$agency->id");
+                    $user = ClientUser::create(['agency_id'=>$agency->id,'name'=>$traveler->full_name, 'email'=>$traveler->email, 'slug'=>$slug, 'phone'=>$traveler->phone, 'is_active'=>false]);
                     $user->notify(new AccountCreationNotification($booking->agency));
                 }
             }

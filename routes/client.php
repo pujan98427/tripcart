@@ -13,4 +13,6 @@ if($agency){
     $seo = $agency->seo;
     $clientAccount = data_get($seo, 'client_account');
     Route::get("/$clientAccount", [ClientController::class, 'clientAccount'])->name('client.account');
+    Route::get("/client/email/{slug}/verify", [ClientController::class, 'VerifyEmail'])->name('client.verify.email');
+    Route::get("/client/set/{remember_token}/password", [ClientController::class, 'setPassword'])->name('client.set.password');
 }

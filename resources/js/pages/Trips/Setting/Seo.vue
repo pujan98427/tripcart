@@ -418,7 +418,7 @@ const finalUrl = computed<string>(() => {
                                     />
                                 </div>
                             </div>
-                            <!-- My Account  -->
+                            <!-- Account  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
@@ -427,7 +427,7 @@ const finalUrl = computed<string>(() => {
                                         for="client_account"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        My Account</label
+                                        Account</label
                                     >
                                 </div>
 

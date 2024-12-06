@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('client_users', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('agency_id')->constrained()->cascadeOnDelete();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('email');
             $table->string('password')->nullable();
             $table->string('slug')->unique();
             $table->text('avatar')->nullable();
