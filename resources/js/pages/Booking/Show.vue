@@ -383,7 +383,6 @@ const markAsComplete = (): void => {
             document.body.classList.remove("overflow-hidden");
         })
         .catch((error: AxiosError) => {
-            console.log(error);
             toast.error(error.response.data.message);
         })
         .finally(() => {

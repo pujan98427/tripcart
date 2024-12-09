@@ -45,6 +45,7 @@ abstract class Payment
         throw new UserPaymentCredentialNotFoundException('User payment credential not found for payment');
     }
 
+
     public function cancelPayment(PaymentModel $payment, int $userId): bool
     {
         return $this->paymentRepository->updateStatus($payment, PaymentStatusType::CANCELED, $userId);
