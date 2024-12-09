@@ -39,6 +39,7 @@ class ForgetPasswordNotification extends Notification
             ->markdown('mail.client.forget-password', [
                 'notifiable' => $notifiable,
                 'agency' => $notifiable->agency,
+                'url' => route('client.set.forgot.password', $notifiable->remember_token)
             ]);
     }
 

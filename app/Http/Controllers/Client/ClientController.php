@@ -45,6 +45,15 @@ class ClientController extends Controller
     {
         return view('client.auth.forget-password');
     }
+    /**
+     * Display the set forget password view.
+     *
+     * @return string
+     */
+    public function setForgotPassword($rememberToken)
+    {
+        return redirect()->route('client.set.password', $rememberToken);
+    }
 
     /**
      * Verify the client's email using the provided slug.
@@ -86,19 +95,23 @@ class ClientController extends Controller
         try {
             $clientUser = ClientUser::with(['agency'])->where(['email' => $request->email, 'agency_id' => agency('id')])->first();
             if ($clientUser) {
-                $clientUser->notify(new ForgetPasswordNotification());
+                $rememberToken = sha1($clientUser->slug . now()->timestamp);
+                $clientUser->update([
+                    'remember_token' => $rememberToken,
+                ]);
+                $clientUser->refresh()->notify(new ForgetPasswordNotification());
                 return response()->json([
-                    'status'=>'success',
+                    'status' => 'success',
                     'message' => 'A password reset link has been sent to your email address.'
                 ], 200);
             }
             return response()->json([
-                'status'=>'error',
+                'status' => 'error',
                 'message' => 'The password has already been updated or the reset link is invalid.'
             ], 200);
         } catch (\Exception $e) {
             return response()->json([
-                'status'=>'success',
+                'status' => 'success',
                 'message' => 'An error occurred while sending the password reset link. Please try again later.',
                 'error' => $e->getMessage()
             ], 500);
