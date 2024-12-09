@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\PasswordRequest;
 use App\Models\Client\ClientUser;
+use App\Models\Seo;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class ClientController extends Controller
@@ -70,9 +73,9 @@ class ClientController extends Controller
     public function setPassword(string $rememberToken)
     {
         try {
-            $client = ClientUser::select('name','email','remember_token')->where('remember_token', $rememberToken)->first();
+            $client = ClientUser::select('name', 'email', 'remember_token')->where('remember_token', $rememberToken)->first();
             if ($client) {
-                return view('client.auth.set-password',compact('client'));
+                return view('client.auth.set-password', compact('client'));
             }
         } catch (\Exception $e) {
             $this->logError('Error verifying client token', [
@@ -84,11 +87,34 @@ class ClientController extends Controller
         return redirect()->to($this->useAgencyHomePage());
     }
 
-    public function savePassword(Request $request, $remember_token){
-        // Log the request data for debugging (optional)
-        Log::info($request->all());
-        dd($remember_token);
+    public function savePassword(PasswordRequest $request, $remember_token)
+    {
+        try {
+            $client = ClientUser::where('remember_token', $remember_token)->first();
+
+            if ($client) {
+                $client->update([
+                    'password' => Hash::make($request->password),
+                    'remember_token' => null,
+                ]);
+
+                return response()->json([
+                    'message' => 'Your password has been successfully updated!',
+                    'account' => route('client.account')
+                ], 200);
+            } else {
+                return response()->json([
+                    'message' => 'The password has already been updated or the link is invalid.'
+                ], 200);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'An error occurred while updating the password. Please try again later.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
+
     /**
      * Log an error message.
      *

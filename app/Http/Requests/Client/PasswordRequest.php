@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Requests\Client;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
+
+class PasswordRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(8)
+                    ->letters()
+            ],
+        ];
+    }
+
+    /**
+     * Customize the error messages (optional).
+     */
+    public function messages(): array
+    {
+        return [
+            'password.required' => 'The password is required.',
+            'password.confirmed' => 'Passwords do not match.',
+            'password.min' => 'The password must be at least 8 characters long.',
+        ];
+    }
+}
