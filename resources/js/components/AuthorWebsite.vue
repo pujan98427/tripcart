@@ -86,7 +86,7 @@ async function purgeAndClearCache() {
             @click.prevent="showDropdown"
         >
             <div
-                class="text-sm w-[250px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                class="text-sm w-[180px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
                 :class="expandDropdown? 'border-primary-100 border shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'no-border'"
             >
                 <span class="">
@@ -143,7 +143,7 @@ async function purgeAndClearCache() {
             <DropdownCard
                 v-if="expandDropdown"
                 id="website-list"
-                class="min-w-[250px] top-[calc(100%_+_5px)] !py-0 right-0"
+                class="min-w-[180px] top-[calc(100%_+_5px)] !py-0 right-0"
                 :pointedArrow="false"
                 @outside="outsideClicked"
             >
