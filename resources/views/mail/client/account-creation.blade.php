@@ -7,9 +7,7 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <p>
-                        Dear {{ $notifiable->name??'' }},
-                    </p>
+                    <p>Dear {{ explode(' ', $notifiable->name)[0] }},</p>
                     <div class="mt-8">
                         Welcome to {{$agencyName}}! We're excited to have you join our community of travel enthusiasts and professionals.
                     </div>
