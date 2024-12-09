@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\EmailRequest;
 use App\Http\Requests\Client\PasswordRequest;
 use App\Models\Client\ClientUser;
 use App\Models\Seo;
+use App\Notifications\Client\ForgetPasswordNotification;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +35,15 @@ class ClientController extends Controller
     public function login()
     {
         return view('client.auth.login');
+    }
+    /**
+     * Display the forget password view.
+     *
+     * @return string
+     */
+    public function forgotPassword()
+    {
+        return view('client.auth.forget-password');
     }
 
     /**
@@ -63,6 +74,37 @@ class ClientController extends Controller
 
         return redirect()->to($this->useAgencyHomePage());
     }
+
+    /**
+     * Verify the client's email using the provided slug.
+     *
+     * @param string $slug
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function forgotPasswordLinker(EmailRequest $request)
+    {
+        try {
+            $clientUser = ClientUser::with(['agency'])->where(['email' => $request->email, 'agency_id' => agency('id')])->first();
+            if ($clientUser) {
+                $clientUser->notify(new ForgetPasswordNotification());
+                return response()->json([
+                    'status'=>'success',
+                    'message' => 'A password reset link has been sent to your email address.'
+                ], 200);
+            }
+            return response()->json([
+                'status'=>'error',
+                'message' => 'The password has already been updated or the reset link is invalid.'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'=>'success',
+                'message' => 'An error occurred while sending the password reset link. Please try again later.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
 
     /**
      * Display the set password view for the given token.

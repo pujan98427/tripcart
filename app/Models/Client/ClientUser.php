@@ -2,8 +2,10 @@
 
 namespace App\Models\Client;
 
+use App\Models\Agency;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Notifications\Notifiable;
 
 class ClientUser extends Model
@@ -20,4 +22,9 @@ class ClientUser extends Model
         'password',
         'remember_token',
     ];
+
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
+    }
 }

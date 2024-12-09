@@ -46,7 +46,7 @@
                             @enderror
                         </div>
                         <p class="text-sm mt-2">
-                            <a class="underline-offset-4 text-base-60  hover:text-secondary-100 font-medium hover:underline">
+                            <a href="{{route('client.forgot.password')}}" class="underline-offset-4 text-base-60  hover:text-secondary-100 font-medium hover:underline">
                                 Forgot your password?
                             </a>
                         </p>
@@ -54,11 +54,6 @@
                             class="py-[11px] text-white text-sm rounded border inline-flex items-center gap-2.5 justify-center  w-full px-4   border-secondary-100 bg-secondary-100 hover:border-secondary-100 hover:bg-white hover:text-secondary-100">
                             Log In
                         </Button>
-
-                        <p class="text-base-60 text-sm max-w-[360px] mx-auto font-medium text-center">
-                            Don't have an account?
-                            <a class="text-secondary-100" href="" rel="noopener noreferrer" target="_blank">Sign up!</a>
-                        </p>
                     </div>
             </div>
         </div>

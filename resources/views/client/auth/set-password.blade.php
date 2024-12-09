@@ -80,13 +80,12 @@
                             <p
                                 class="text-base-60 text-sm max-w-[360px] mx-auto font-medium text-center"
                             >
-                                Don't have an account?
-                                <a
+                                Return to
+                                <a href="{{route('client.account')}}"
                                     class="text-secondary-100"
                                     rel="noopener noreferrer"
-                                    target="_blank"
                                 >
-                                    Sign up!
+                                    Log In
                                 </a>
                             </p>
                         </div>
@@ -128,10 +127,7 @@
                         if (response?.data?.account) {
                             window.location.href = response.data.account;
                         } else {
-                            // Display error if account URL is missing
-                            displayErrorMessage(
-                                'An unexpected error occurred. Please try again.',
-                            );
+                            displayErrorMessage(response.data.message);
                         }
                     } catch (error) {
                         const errors = error?.response?.data?.errors;

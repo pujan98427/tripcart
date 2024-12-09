@@ -34,7 +34,7 @@ class AccountCreationNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $subject = "Verify Your " . $this->agency->title . " Account";
+        $subject = "Welcome to " . $this->agency->title . "!";
         return (new MailMessage)
             ->subject($subject)
             ->markdown('mail.client.account-creation', [
