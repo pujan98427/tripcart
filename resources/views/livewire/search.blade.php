@@ -508,7 +508,7 @@
 
                                             <div class="filter-item" x-data="{
                                                 activeDuration: {{ $isDurationAvailable }},
-                                            }">
+                                            }">===
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -1234,7 +1234,8 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                if({{$roundOffDiscount}}){
+                let roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+                if(roundOffDiscount === 1){
                     return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
                 }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));

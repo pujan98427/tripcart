@@ -393,7 +393,7 @@ class AgencyController extends Controller
                 );
 
 //            clear all cache
-            Cache::flush();
+            Cache::clear();
             $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
             Cache::put($trip_highlight_cache_name, $highlight->refresh());
 
