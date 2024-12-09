@@ -771,7 +771,7 @@ function checkAndUpdateContact(formValue, formField) {
                                     </span>
                                     <div class="mt-2">
                                         <textarea
-                                            class="w-full border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
+                                            class="w-full border text-sm placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
                                             v-autoResize
                                             cols="50"
                                             placeholder="<iframe></iframe>"
@@ -829,7 +829,7 @@ function checkAndUpdateContact(formValue, formField) {
                                 </div>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Enter text here"
@@ -1387,7 +1387,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                     }}</label
                                                                 >
                                                                 <textarea
-                                                                    class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4"
+                                                                    class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4"
                                                                     v-model="
                                                                         field.value
                                                                     "
@@ -1820,7 +1820,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                                 }}</label
                                                                             >
                                                                             <textarea
-                                                                                class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4"
+                                                                                class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4"
                                                                                 v-model="
                                                                                     fieldset.value
                                                                                 "
@@ -2138,7 +2138,7 @@ function checkAndUpdateContact(formValue, formField) {
                                 </label>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Add CSS here"

@@ -462,6 +462,6 @@ const requireSeo = ref(false);
 </style>
 <style>
 .category-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 50px !important;
 }
 </style>

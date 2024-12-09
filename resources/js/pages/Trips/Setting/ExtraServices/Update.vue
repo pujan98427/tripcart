@@ -199,7 +199,7 @@ const arrangeItemServices = async (event: any): void => {
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <table class="w-full rounded-lg">
+                            <table class="w-full  rounded-lg table">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -217,7 +217,7 @@ const arrangeItemServices = async (event: any): void => {
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 text-center border-b   border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Price
                                             <span v-if="currency.length > 0"
@@ -260,7 +260,7 @@ const arrangeItemServices = async (event: any): void => {
                                             appear
                                         >
                                             <td
-                                                class="px-6 py-4 text-sm w-[202px] whitespace-nowrap"
+                                                class="px-6 py-4 text-sm w-[180px] whitespace-nowrap"
                                             >
                                                 <span
                                                     class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
@@ -316,8 +316,8 @@ const arrangeItemServices = async (event: any): void => {
                                                 <textarea
                                                     v-model="service.title"
                                                     placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none font-medium pt-5"
-                                                    v-autoResize
+                                                    class="XtraTitle   w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                  
                                                 ></textarea>
                                                 <ValidationError
                                                     :errors="
@@ -330,11 +330,11 @@ const arrangeItemServices = async (event: any): void => {
                                             </td>
 
                                             <td
-                                                class="px-6 py-4 text-center text-[14px]"
+                                                class="px-6 py-4 w-[155px] text-center text-[14px]"
                                             >
-                                                <input
+                                                <Input
                                                     type="text"
-                                                    class="openInput text-center font-medium"
+                                                    class="text-center font-medium !w-16"
                                                     placeholder="250"
                                                     v-model="service.price"
                                                     v-numericOnly
@@ -352,7 +352,7 @@ const arrangeItemServices = async (event: any): void => {
                                             <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                     type="text"
-                                                    class="w-full openInput"
+                                                    class="w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
                                                     placeholder="Description here"
                                                     v-model="
                                                         service.description
@@ -380,10 +380,10 @@ const arrangeItemServices = async (event: any): void => {
                                                 >
                                                     <DeleteSvg />
                                                     <span
-                                                        class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                        class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-100 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                                     >
                                                         <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-100"
                                                         ></span>
                                                         Delete
                                                     </span>
