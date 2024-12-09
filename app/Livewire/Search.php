@@ -165,6 +165,11 @@ class Search extends Component
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
 
+//            if trying to access child destination without parent
+            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug)) {
+               abort(404);
+            }
+
             if (data_get($destination, 'parent_id') === null) {
                 $this->parentFilterDestinations[] = $destination->id;
             } else {
