@@ -204,12 +204,12 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --vs-dropdown-option--active-bg: #2a85ff;
     --vs-border-color: #dcdfea;
     --vs-search-input-placeholder-color: #b9c0d4;
-    --vs-border-radius: 8px;
+    --vs-border-radius: 4px;
 }
 
 .vs--open .vs__dropdown-toggle {
     border-bottom-color: #dcdfea !important;
-    --vs-border-radius: 8px;
+    --vs-border-radius: 4px;
     border-bottom-left-radius: var(--vs-border-radius) !important;
     border-bottom-right-radius: var(--vs-border-radius) !important;
     border-radius: var(--vs-border-radius) !important;
@@ -254,9 +254,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --dp-border-radius: 8px;
     --dp-border-color: #dcdfea;
     --dp-font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
-    
+
         box-shadow: 0px 1px 2px 0px rgba(16,24,40,0.05);
-    
+
 }
 .vs__search,
 .dp__input {
@@ -264,7 +264,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .vs__selected {
-    --vs-border-radius: 8px;
+    --vs-border-radius: 4px;
     --vs-selected-bg: #eff1f5;
     --vs-selected-color: #111322;
     border: 0 !important;
@@ -303,7 +303,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2a85ff;
     --vs-border-color: #eaecf0;
-    --vs-border-radius: 8px;
+    --vs-border-radius: 4px;
     border: 1px solid var(--vs-border-color);
     top: calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
