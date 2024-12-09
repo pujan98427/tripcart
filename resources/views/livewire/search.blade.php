@@ -96,9 +96,9 @@
                     <div
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
                         <div class="flex justify-between items-center">
-                            <h2 class="text-tc_xl filter-title">
+                            <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
                                 Sort & Filter
-                            </h2>
+                            </strong>
                             <div>
                                 <button onclick="clearFilters()"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
@@ -446,9 +446,9 @@
                 <div class="w-full mb-8 md:mb-12 ">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-tc_4xl page-title">
+                            <h1 class="text-tc_4xl page-title">
                                 {{ $title }}
-                            </h2>
+                            </h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
@@ -490,9 +490,9 @@
                                                     class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]">
                                                     <x-svgs.CrossSvg />
                                                 </button>
-                                                <h2 class="font-medium filter-title">
+                                                <strong class=" font-medium filter-title">
                                                     Sort & Filter
-                                                </h2>
+                                                </strong>
                                                 <button onclick="clearFilters()"
                                                     class="underline-offset-4 clear-btn text-tc_sm font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                                     Clear all
@@ -508,7 +508,7 @@
 
                                             <div class="filter-item" x-data="{
                                                 activeDuration: {{ $isDurationAvailable }},
-                                            }">
+                                            }">===
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -940,7 +940,7 @@
                                                             <span
                                                                 class="-top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[81px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[85px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                         calculateSavingPercentage(
@@ -954,13 +954,13 @@
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-tc_2xl tour-title">
+                                                    <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="link"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">
                                                             {{ $trip->name }}
                                                         </a>
-                                                    </h3>
+                                                    </h2>
 
                                                     <div class="mt-2 text-tc_sm line-clamp-2 description">
                                                         <x-single-editor-description :content="$trip->description" />
@@ -1234,9 +1234,10 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                // return Math.ceil(
-                //     ((firstPrice - SecondPrice) / firstPrice) * 100,
-                // );
+                let roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+                if(roundOffDiscount === 1){
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
             return 0;

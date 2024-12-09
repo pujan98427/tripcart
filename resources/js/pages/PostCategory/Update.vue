@@ -624,6 +624,6 @@ const previewUrl = computed(() => {
 </style>
 <style>
 .category-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 50px !important;
 }
 </style>

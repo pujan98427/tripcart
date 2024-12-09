@@ -699,6 +699,6 @@ const editorTools = {
 </style>
 <style>
 .itinerary-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 30px !important;
 }
 </style>
