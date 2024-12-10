@@ -203,7 +203,7 @@ const arrangeItemServices = async (event: any): void => {
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b w-[180px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Uploads
                                         </th>
@@ -311,12 +311,12 @@ const arrangeItemServices = async (event: any): void => {
                                                 </div>
                                             </td>
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                                class="px-6 py-4  whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                             >
                                                 <textarea
                                                     v-model="service.title"
                                                     placeholder="Title here"
-                                                    class="XtraTitle   w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                    class="XtraTitle   min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content]"
                                                   
                                                 ></textarea>
                                                 <ValidationError
@@ -330,11 +330,11 @@ const arrangeItemServices = async (event: any): void => {
                                             </td>
 
                                             <td
-                                                class="px-6 py-4 w-[155px] text-center text-[14px]"
+                                                class="px-6 py-4  text-center text-[14px]"
                                             >
                                                 <Input
                                                     type="text"
-                                                    class="text-center font-medium !w-16"
+                                                    class="text-center font-medium !w-24"
                                                     placeholder="250"
                                                     v-model="service.price"
                                                     v-numericOnly
@@ -352,7 +352,7 @@ const arrangeItemServices = async (event: any): void => {
                                             <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                     type="text"
-                                                    class="w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                    class="w-full py-2.5 px-4 rounded shadow-1 min-w-[300px]  border border-base-30  [field-sizing:content]"
                                                     placeholder="Description here"
                                                     v-model="
                                                         service.description

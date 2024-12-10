@@ -989,11 +989,11 @@ const arrangeItemServices = async (event: any): void => {
                                             </div>
                                         </td>
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                            class="px-6 py-4  whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                             <textarea
                                                 type="text"
-                                                class="XXtraTitle   w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                class="XXtraTitle   w-full  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content]"
                                                 placeholder="Title here"
                                                 v-model="service.title"
                                             ></textarea>
@@ -1007,7 +1007,7 @@ const arrangeItemServices = async (event: any): void => {
                                         <td class="px-6 py-4 w-[155px] text-center text-[14px]">
                                             <Input
                                                 type="text"
-                                                class="text-center font-medium !w-16"
+                                                class="text-center font-medium !w-24"
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -1022,7 +1022,7 @@ const arrangeItemServices = async (event: any): void => {
                                         <td class="px-6 py-4 text-[14px]">
                                             <textarea
                                                 v-model="service.description"
-                                                class="w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                class="w-full py-2.5 px-4 min-w-[300px] rounded shadow-1  border border-base-30   [field-sizing:content]"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
