@@ -165,8 +165,8 @@ class Search extends Component
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
 
-//            if trying to access child destination without parent
-            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug)) {
+//            if trying to access child destination without parent destination and request param destination is null
+            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
                abort(404);
             }
 
@@ -329,7 +329,12 @@ class Search extends Component
                 });
             })
             ->when(!empty($this->filterDifficultyLevels), function ($query) {
-                $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels);
+//                $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels)
+//                    ->orWhereNull('difficulty_level_id');
+                $query->whereHas('difficultyLevel', function ($q) {
+                    $q->whereIn('id', $this->filterDifficultyLevels)
+                        ->orWhereIn('slug', $this->filterDifficultyLevels);
+                });
             })->when(!empty($this->filterDates), function ($query) {
                 $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
