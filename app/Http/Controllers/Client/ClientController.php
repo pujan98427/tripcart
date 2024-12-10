@@ -99,7 +99,7 @@ class ClientController extends Controller
                 $clientUser->update([
                     'remember_token' => $rememberToken,
                 ]);
-                $clientUser->refresh()->notify(new ForgetPasswordNotification());
+                $clientUser->refresh()->notify(new ForgetPasswordNotification($clientUser->agency));
                 return response()->json([
                     'status' => 'success',
                     'message' => 'A password reset link has been sent to your email address.'
