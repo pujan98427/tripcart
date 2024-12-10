@@ -17,6 +17,7 @@ class EmailSequenceEmail extends Model
         'agency_id',
         'type',
         'name',
+        'slug',
         'subject',
         'body',
         'is_scheduled',
