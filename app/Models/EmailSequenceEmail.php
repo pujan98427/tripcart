@@ -33,4 +33,8 @@ class EmailSequenceEmail extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
+    }
 }

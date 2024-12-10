@@ -2,6 +2,7 @@
 
 namespace App\Notifications\Client;
 
+use App\Services\Email\AccountEmailTemplateFormattingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -34,14 +35,17 @@ class AccountCreationNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $subject = "Welcome to " . $this->agency->title . "!";
-        return (new MailMessage)
-            ->subject($subject)
+        $emailService = new AccountEmailTemplateFormattingService();
+        $emailTemplate = $emailService->getTemplate('new-account', $this->agency->id);
+        if ($emailTemplate) {
+            $url = route('client.verify.email',$notifiable->slug);
+            $formatedTemplate = $emailService->replaceEmailKeyWords($emailTemplate, $notifiable, $url);
+            return (new MailMessage)
+            ->subject($formatedTemplate['formattedSubject'])
             ->markdown('mail.client.account-creation', [
-                'notifiable' => $notifiable,
-                'agency' => $this->agency,
-                'url' => route('client.verify.email',$notifiable->slug)
+                'content' => $formatedTemplate['formattedBody'],
             ]);
+        }        
     }
 
     /**
