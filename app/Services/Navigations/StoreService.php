@@ -217,7 +217,7 @@ class StoreService
         if ("client" === $type) {
             return [
                 'resource_type' => 'App\Models\Seo',
-                'resource_id'   => $awayLink
+                'resource_id'   => $id ? (int) $id : null
             ];
         }
     }
