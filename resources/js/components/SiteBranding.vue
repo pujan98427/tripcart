@@ -4,6 +4,7 @@ import { computed } from 'vue';
 type NameType = string | { name: string };
 interface PropsInterface {
     main?: boolean;
+    classes?: string;
     location?: NameType;
 }
 
@@ -28,8 +29,8 @@ const logoHeight = computed<number>(() => {
 
 <template>
  
-        <h1 class="inline-flex text-5xl" v-once>
-            <router-link :to="props.location" class="inline-block"
+        <h1 class="inline-flex items-center text-5xl" v-once>
+            <router-link :to="props.location" :class="`inline-block ${props.classes}`"
                 ><img
                     :width="logoWidth"
                     :height="logoHeight"
@@ -37,6 +38,7 @@ const logoHeight = computed<number>(() => {
                     :src="logoURL"
                     alt="site logo"
             /></router-link>
+            <span class="ml-3 text-[12px] inline-flex leading-[18px] text-white items-center font-medium rounded-full py-0.5 px-1.5 bg-white/20"><span class="w-2 h-2 mr-1 rounded-full bg-white"></span>Beyond Horizons</span>
         </h1>
  
 </template>
