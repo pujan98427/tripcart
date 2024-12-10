@@ -37,6 +37,7 @@ class Agency extends Model
         'accept_deposit_payment',
         'setup_widget_complete',
         'website_configured',
+        'language_id',
     ];
 
     public function seo(): HasOne
@@ -298,5 +299,10 @@ class Agency extends Model
         static::deleted(function ($model) {
             AgencyCacheService::clearCacheByAgency($model);
         });
+    }
+
+    public function language(): BelongsTo
+    {
+        return $this->belongsTo(Language::class);
     }
 }
