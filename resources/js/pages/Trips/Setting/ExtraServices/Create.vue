@@ -253,11 +253,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 </div>
                                     </td>
                                         <td
-                                            class="px-6 py-4 tablet-md:w-[294px]  relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                            class="px-6 py-4 whitespace-nowrap  relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                                 <textarea
                                                     placeholder="Title here"
-                                                    class="XtraTitle   w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content] "
+                                                    class="XtraTitle  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content] "
                                                     v-model="service.title"
                                                   
                                                 ></textarea>
@@ -273,7 +273,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </td>
                                         <td class="px-6 py-4 w-[155px] text-center text-[14px]">
                                             <Input
-                                                type="text-center font-medium !w-16 "
+                                                type="text-center font-medium !w-24 "
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -296,7 +296,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     v-model="
                                                         service.description
                                                     "
-                                                    class="w-full py-2.5 px-4 rounded shadow-1  border border-base-30  resize-none [field-sizing:content]"
+                                                    class=" py-2.5 px-4 w-full rounded shadow-1 min-w-[300px] border border-base-30  [field-sizing:content]"
                                                 ></textarea>
                                             <ValidationError
                                                 :errors="
