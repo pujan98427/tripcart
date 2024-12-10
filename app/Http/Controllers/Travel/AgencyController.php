@@ -425,4 +425,20 @@ class AgencyController extends Controller
             }
         }
     }
+
+    public function switchAgency(Request $request)
+    {
+        $request->validate([
+            'agency_id' => 'required|integer'
+        ]);
+        $agencyId = $request->agency_id;
+        $authUser = auth()->user();
+        $userAgency = UserAgency::where('user_id', $authUser->id)->where('agency_id', $agencyId)->first();
+        if ($userAgency) {
+            $authUser->agency_id = $agencyId;
+            $authUser->save();
+            return ApiResponse::success([], 'Agency switched successfully');
+        }
+        return ApiResponse::error([], 'Agency not found');
+    }
 }

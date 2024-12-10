@@ -146,6 +146,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
+    Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
 
     /**
      * Navigation APIs

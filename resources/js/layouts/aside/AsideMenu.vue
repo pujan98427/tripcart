@@ -23,12 +23,17 @@ import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
 import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import { switchAgency } from "@/services/auth";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
 const route = useRoute();
 const activeSubmenus = ref({});
 const useOnBoarding = useOnBoardingStore();
+const authStore = useAuthStore();
+const switch_agency_submitting = ref(false);
 
 const onboardingAside = ref(
     localStorage.getItem("showOnboardingModal") == "true" ? true : false,
@@ -408,9 +413,27 @@ watch(route, setActiveSubmenus, { immediate: true });
 const getArrowRotationClass = (item) =>
     activeSubmenus.value[item.label] ? "rotate-0" : "rotate-180";
 
+const agencies = ref([]);
+const userAgency = ref("");
+const setAgencies = () => {
+    agencies.value = authStore.user.agencies;
+    userAgency.value = authStore.user.agency;
+};
+
+const switchUserAgency = async (agency, index) => {
+    switch_agency_submitting.value = index;
+    const payload = {
+        agency_id: agency.id,
+    };
+    const response = await switchAgency(payload);
+    switch_agency_submitting.value = false;
+    window.location.reload();
+};
+
 onBeforeMount(() => {
     initializeMenuItems();
     setActiveSubmenus();
+    setAgencies();
 });
 </script>
 
@@ -573,7 +596,7 @@ onBeforeMount(() => {
                         </ul>
                     </li>
                 </template>
-                <li class="group relative ">
+                <li class="group relative">
                     <div
                         class="fixed bottom-0 w-[240px] z-[9999999] bg-[#EEF4F9] border-t border-base-30 cursor-pointer font-semibold text-base-70 hyphen"
                     >
@@ -597,32 +620,44 @@ onBeforeMount(() => {
                             </span>
                         </span>
                     </div>
-                    <ul class="fixed left-[-9999px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg invisible opacity-0 group-hover:left-[260px] group-hover:opacity-100 group-hover:visible">
+                    <ul
+                        class="fixed left-[-9999px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg invisible opacity-0 group-hover:left-[260px] group-hover:opacity-100 group-hover:visible"
+                    >
                         <li class="mb-1">
                             <span
-                                class="block text-base-50 pt-2.5  px-3 text-[12px] font-medium"
+                                class="block text-base-50 pt-2.5 px-3 text-[12px] font-medium"
                             >
                                 WORKSPACE
                             </span>
                         </li>
-                        <li v-for="i in 3">
-                            <!-- selected :class="hover:bg-[#F8F8FA] "> -->
+                        <li
+                            v-for="(agency, index) in agencies"
+                            :key="agency.id"
+                        >
+                            <a
+                                href="#"
+                                @click.prevent="switchUserAgency(agency, index)"
+                                :class="
+                                    userAgency.id === agency.id
+                                        ? 'bg-[#F8F8FA]'
+                                        : ''
+                                "
+                                class="flex items-center gap-4 transition-all font-medium duration-300 rounded ease-in-out py-3 px-3 hover:bg-[#F8F8FA]"
+                            >
+                                <spinner-svg1
+                                    v-if="switch_agency_submitting === index"
+                                    class="mt-0.5"
+                                />{{ agency.title }}
+                            </a>
+                        </li>
+                        <li class="border-t border-base-30">
                             <router-link
                                 to="'item.to'"
-                                class="flex items-center gap-4 transition-all font-medium duration-300 rounded ease-in-out py-3 px-3  hover:bg-[#F8F8FA] "
+                                class="block transition-all duration-300 font-medium rounded ease-in-out py-3 px-3 text-primary-100 underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                               Wanderlust Adventures Co.
+                                Create New
                             </router-link>
                         </li>
-                        <li class="border-t border-base-30 ">
-                            <router-link
-                                to="'item.to'"
-                                class="block transition-all duration-300 font-medium rounded ease-in-out py-3 px-3 text-primary-100  underline underline-offset-4 hover:underline-offset-[6px]"
-                            >
-                            Create New
-                            </router-link>
-                        </li>
-
                     </ul>
                 </li>
             </ul>
