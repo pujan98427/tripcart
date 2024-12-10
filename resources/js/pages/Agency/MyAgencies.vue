@@ -8,7 +8,7 @@ import SearchField from "@/components/SearchField.vue";
 
 <template>
     <Layout>
-        <Header />
+        <Header  />
         <main class="">
            
             <section class="">
@@ -51,7 +51,7 @@ import SearchField from "@/components/SearchField.vue";
                                     </div>
                                 </div>
                                 <div
-                                    class="inline-flex gap-4 items-center mt-4"
+                                    class="inline-flex gap-4 items-center "
                                 >
                                     <Button :outline="true">
                                         Visit Website
