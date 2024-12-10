@@ -306,6 +306,7 @@ if (!function_exists('planUsagesMapper')) {
         } else {
             $team_used = User::filterByAgency()->count();
         }
+        $team_used = $team_used ? $team_used - 1 : $team_used; // Exclude the owner
 
         $team_used_percentage = 0;
         if ($team_size > 0 && $team_used) {
@@ -693,7 +694,7 @@ if (!function_exists('roundOff')) {
     function roundOff($field = 0): float
     {
         $agency = userAgency() ?: agency();
-//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
         if ($agency->getValue("round_off_discount") == 1) {
             return ceil($field);
         } else {

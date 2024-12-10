@@ -6,6 +6,7 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Http\Resources\InquiryFormResource;
+use App\Http\Resources\MyAgencyResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
@@ -29,6 +30,7 @@ use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
+use App\Models\UserAgency;
 use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -207,7 +209,7 @@ class AgencyController extends Controller
         return ApiResponse::success([
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
-            'custom_domain' => $agency->custom_domain?preg_replace('/^https?:\/\//', '', $agency->custom_domain):null,
+            'custom_domain' => $agency->custom_domain ? preg_replace('/^https?:\/\//', '', $agency->custom_domain) : null,
             'nameserver_1' => $agency->cloudflare_nameserver_1,
             'nameserver_2' => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
@@ -259,18 +261,18 @@ class AgencyController extends Controller
              * Add DNS record to Cloudflare
              */
             if (!blank($request->custom_domain)) {
-                    $zoneId = config('travel-sass.zone_id');
+                $zoneId = config('travel-sass.zone_id');
 
-                    $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain,$zoneId);
-                    /*
+                $cloudFlare = new CloudFlare();
+                $cloudFlareResponse = $cloudFlare->addCustomHostname($request->custom_domain, $zoneId);
+                /*
                     * Get zone id and nameservers from Cloudflare
                     * and save to agency
                     */
-                    if (isset($cloudFlareResponse->result)) {
-                        $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
-                        $agency->save();
-                    }
+                if (isset($cloudFlareResponse->result)) {
+                    $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
+                    $agency->save();
+                }
             } else {
                 /**
                  * Reset fields if custom domain is not provided
@@ -279,7 +281,7 @@ class AgencyController extends Controller
                 if (!blank($agency->cloudflare_zone_id)) {
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId,$agency->cloudflare_zone_id);
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
                 }
 
                 $agency->cloudflare_zone_id = null;
@@ -377,7 +379,7 @@ class AgencyController extends Controller
              */
             $agency = userAgency();
 
-            $highlight = TripHighlight::updateOrCreate(['agency_id'=> $agency->id],['description'=>$request->description]);
+            $highlight = TripHighlight::updateOrCreate(['agency_id' => $agency->id], ['description' => $request->description]);
 
             $agency_slug = slug($agency->title);
 
@@ -385,16 +387,16 @@ class AgencyController extends Controller
             $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", 'inquiryForm', TripInquiryForm::class, 'button_label');
             $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", 'soldOutForm', TripSoldOutForm::class, 'sold_out_button_label');
 
-//            update round off discount
+            //            update round off discount
             AgencyValue::query()
                 ->updateOrCreate(
                     ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
                     ['value' => ($request->roundOffDiscount ?? false)]
                 );
 
-//            clear all cache
+            //            clear all cache
             Cache::clear();
-            $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
+            $trip_highlight_cache_name = "trip_highlight_" . authUserDomainKey();
             Cache::put($trip_highlight_cache_name, $highlight->refresh());
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
