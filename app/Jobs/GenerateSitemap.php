@@ -43,10 +43,6 @@ class GenerateSitemap implements ShouldQueue
 
         // Process each agency to generate its sitemap.
         foreach ($agencies as $agency) {
-            $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
-            if (File::exists($path)) {
-                File::delete($path);
-            }
             $this->processAgencySitemap($agency);
         }
 
