@@ -46,7 +46,7 @@
                         >
                             Password
                         </label>
-                        <p class="text-red-500 mt-1.5 text-tc_sm">password Error msg here</p
+                        <p class="text-red-500 mt-1.5 text-tc_sm">password Error msg here</p>
 
                         @error("password")
                             <small class="text-danger">

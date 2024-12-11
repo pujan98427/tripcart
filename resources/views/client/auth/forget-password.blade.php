@@ -23,7 +23,7 @@
                         >
                             Email Address
                         </label>
-                        <p class="text-red-500 mt-1.5 text-tc_sm">email Error msg here</p
+                        <p class="text-red-500 mt-1.5 text-tc_sm">email Error msg here</p>
                     </div>
 
                     <x-button type="submit" class="py-2.5 w-full px-4">
