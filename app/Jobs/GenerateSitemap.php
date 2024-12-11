@@ -228,7 +228,7 @@ class GenerateSitemap implements ShouldQueue
 
     private function addPostsToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
-        $posts = Post::where('agency_id', $agency->id)->get(['slug']);
+        $posts = Post::where(['agency_id' => $agency->id, 'published' => true])->get(['slug']);
 
         foreach ($posts as $post) {
             $url = $this->formatUrl($domain, "/{$post->slug}");
@@ -242,7 +242,7 @@ class GenerateSitemap implements ShouldQueue
 
     private function addUsersToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
-        $users = User::where('agency_id', $agency->id)->get(['slug']);
+        $users = User::where(['agency_id' => $agency->id, 'is_active' => true])->get(['slug']);
 
         foreach ($users as $user) {
             $url = $this->formatUrl($domain, "/author/{$user->slug}");
@@ -280,7 +280,7 @@ class GenerateSitemap implements ShouldQueue
 
     private function addActivitiesToSitemap(Sitemap $sitemap, Agency $agency, $seoActivity, string $domain): void
     {
-        $activities = TripActivity::where('agency_id', $agency->id)->get(['slug']);
+        $activities = TripActivity::where(['agency_id' => $agency->id, 'is_active' => true])->get(['slug']);
 
         foreach ($activities as $activity) {
             $url = $this->formatUrl($domain, "/{$seoActivity}/{$activity->slug}");
@@ -297,7 +297,7 @@ class GenerateSitemap implements ShouldQueue
         $destinations = TripDestination::query()
             ->with("parentDestination")
             ->select("id", "slug", "parent_id")
-            ->where('agency_id', $agency->id)
+            ->where(['agency_id' => $agency->id, 'is_active' => true])
             ->get();
 
         foreach ($destinations as $destination) {
@@ -323,7 +323,7 @@ class GenerateSitemap implements ShouldQueue
         $postCategories = PostCategory::query()
             ->with("parentPostCategory")
             ->select("id", "slug", "parent_id")
-            ->where('agency_id', $agency->id)
+            ->where(['agency_id' => $agency->id, 'status' => true])
             ->get();
 
         foreach ($postCategories as $postCategory) {
@@ -348,7 +348,7 @@ class GenerateSitemap implements ShouldQueue
         $pages = BlogPage::query()
             ->with(['parent'])
             ->select("id", "slug", "parent_id")
-            ->where('agency_id', $agency->id)
+            ->where(['agency_id' => $agency->id, 'published' => true])
             ->get();
 
         foreach ($pages as $page) {
@@ -367,7 +367,7 @@ class GenerateSitemap implements ShouldQueue
 
     private function addTripsToSitemap(Sitemap $sitemap, Agency $agency, $seoTrip, string $domain): void
     {
-        $trips = Trip::where('agency_id', $agency->id)->where('is_active', true)->get(['slug']);
+        $trips = Trip::where(['agency_id' => $agency->id, 'is_active' => true])->get(['slug']);
 
         foreach ($trips as $trip) {
             $url = $this->formatUrl($domain, "/{$seoTrip}/{$trip->slug}");
