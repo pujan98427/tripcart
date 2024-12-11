@@ -10,6 +10,7 @@ use App\Models\Seo;
 use App\Notifications\Client\ForgetPasswordNotification;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
@@ -24,19 +25,14 @@ class ClientController extends Controller
      */
     public function clientAccount()
     {
-        return $this->login();
-    }
-
-    /**
-     * Display the login view.
-     *
-     * @return string
-     */
-    public function login()
-    {
-        $navigations         = agency()->navigationMenuProvider();
+        // Check if the client is already authenticated
+        if (Auth::guard('client')->check()) {
+            return redirect()->route('client.dashboard');
+        }
+        $navigations = agency()->navigationMenuProvider();
         return view('client.auth.login', compact('navigations'));
     }
+
     /**
      * Display the forget password view.
      *
