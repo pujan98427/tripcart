@@ -54,12 +54,12 @@
                 after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
             ">
             <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
-                ">{{ $pricing['discount_percentage'] }}% Off</span>
+                ">{{ $pricing['discount_percentage'] }}% {{ $translations['Off'] }}</span>
         </div>
         @endif
         @if($pricing['starting_price'])
         <div class="trip-price">
-            <span class="text-tc_sm font-semibold mb-1"> From <del
+            <span class="text-tc_sm font-semibold mb-1"> {{ $translations['From'] }} <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
             <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
@@ -82,7 +82,7 @@
             </span>
             </span>
             <span class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 group-hover:underline-offset-[6px] hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
-                {{ $review_count }} review{{ $review_count > 1 ? "s" : "" }}
+                {{ $review_count }} {{ $review_count > 1 ? $translations['reviews'] : $translations['review'] }}
             </span>
         </a>
         @endif
@@ -120,18 +120,18 @@
         @if($tripType == 'single day')
             @if($preview)
                 <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    Choose your date
+                    {{ $translations['Choose your date'] }}
                 </x-button>
             @else 
                 <x-button x-on:click="toggleDate = !toggleDate"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    Choose your date
+                    {{ $translations['Choose your date'] }}
                 </x-button>
             @endif
         @else
         <x-button link="true" href="#availability"
             class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-            Choose your date
+            {{ $translations['Choose your date'] }}
         </x-button>
         @endif
         @endif
@@ -174,7 +174,7 @@
                         <a href="#tripcart-tripadvisor-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $tripadvisor_reviews["review_count"] }}
-                            review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
+                            {{ $tripadvisor_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                         </a>
                     </span>
                 </div>
@@ -215,7 +215,7 @@
                         <a href="#tripcart-google-review"
                             class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                             {{ $google_reviews["review_count"] }}
-                            review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
+                            {{ $google_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                         </a>
                     </span>
                 </div>
@@ -255,7 +255,7 @@
                     <a href="#tripcart-trustpilot-review"
                         class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-[1.2] underline underline-offset-4 hover:underline-offset-[6px] transition-all duration-300 ease-in-out">
                         {{ $trustpilot_reviews["review_count"] }}
-                        review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
+                        {{ $trustpilot_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                     </a>
                 </div>
             </div>

@@ -119,7 +119,7 @@
                                         {{ $trip->minutes?"$trip->minutes min":"" }}
                                     @else
                                         {{ $trip->duration_value_day }}
-                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                        {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                     @endif
                                 </span>
                             </li>

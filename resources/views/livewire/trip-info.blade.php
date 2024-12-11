@@ -112,7 +112,7 @@
                                     @endif
 
                                     @if ($loop->last && $tripInfo["name"] == "Age Range")
-                                        &nbsp;years
+                                        &nbsp;{{ $translations['years'] }}
                                     @endif
                                 @endforeach
                             </span>

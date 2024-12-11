@@ -305,4 +305,9 @@ class Agency extends Model
     {
         return $this->belongsTo(Language::class);
     }
+
+    public function translations(): HasMany
+    {
+        return $this->hasMany(AgencyTranslation::class);
+    }
 }
