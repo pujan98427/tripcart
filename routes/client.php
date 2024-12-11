@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Client\AuthController;
 use App\Http\Controllers\Client\ClientController;
+use App\Http\Controllers\Client\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,9 +17,7 @@ if ($agency) {
     $clientAccount = data_get($seo, 'client_account');
     Route::get("/$clientAccount", [ClientController::class, 'clientAccount'])->name('client.account');
     Route::group(['middleware' => ['auth:client'], 'prefix' => "$clientAccount", 'as' => 'client.'], function () {
-        Route::get("/dashboard", function () {
-            return 'client.dashboard';
-        })->name('dashboard');
+        Route::get("/dashboard", [DashboardController::class, 'index'])->name('dashboard');
     });
 }
 
