@@ -24,10 +24,11 @@ class BookingController extends Controller
 
     public function show(string $slug)
     {
+        $agency = userAgency();
         $booking = Booking::with([
             'trip', 'bookingDate', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
-            ->where('agency_id', userAgency('id'))
+            ->where('agency_id', $agency->id)
             ->where('slug', $slug)
             ->first();
 
@@ -44,7 +45,7 @@ class BookingController extends Controller
         $extra_services   = [];
         $rooms   = [];
         $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
-            userAgency('id'))->where("status", 1)->get();
+            $agency->id)->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
@@ -78,8 +79,8 @@ class BookingController extends Controller
             }
         }
 
-        $currency     = userAgency('currency');
-        $bookingFeeData = userAgency()->bookingfee;
+        $currency     = $agency->currency;
+        $bookingFeeData = $agency->bookingfee;
         if ($bookingFeeData) {
             $booking_fee  = [
                 "show_booking_fee" => $bookingFeeData->show_booking_fee,
@@ -98,6 +99,7 @@ class BookingController extends Controller
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
+            'round_off_discount' => $agency->getValue("round_off_discount"),
             "nationalities"    => $nationalities,
             "extra_services"   => $extra_services,
             'rooms'            => $rooms,

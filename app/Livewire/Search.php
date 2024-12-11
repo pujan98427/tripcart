@@ -3,8 +3,6 @@
 namespace App\Livewire;
 
 use App\Http\Resources\DefaultSeoMapper;
-use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
-use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
@@ -13,7 +11,6 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -71,6 +68,7 @@ class Search extends Component
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
     public $navigations = [];
+    public $params = [];
 
     public function mount(): void
     {
@@ -101,7 +99,8 @@ class Search extends Component
                     $query->where('is_published', true);
                 }
             )
-                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+//                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+                ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
                 ->where('is_default', true)
                 ->first();
             Cache::put($agency_trip_price_cache_name, $prices);
@@ -115,9 +114,7 @@ class Search extends Component
         if (!blank(request('destination'))) {
             $this->destinationSlug = request('destination');
         }
-        if (!blank(request('difficulty'))) {
-            $this->filterDifficultyLevels = [request('difficulty')];
-        }
+
         if (!blank(request('minPrice')) and !blank(request('maxPrice'))) {
             $minPrice = (int) request('minPrice');
             $maxPrice = (int) request('maxPrice');
@@ -165,8 +162,8 @@ class Search extends Component
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
 
-//            if trying to access child destination without parent
-            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug)) {
+//            if trying to access child destination without parent destination and request param destination is null
+            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
                abort(404);
             }
 
@@ -287,6 +284,12 @@ class Search extends Component
             }])->get();
             Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels);
         }
+
+        if (!blank(request('difficulty'))) {
+            $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
+            $this->filterDifficultyLevels = [$difficulty_level->id];
+        }
+        $this->params = request()->query();
     }
 
     private function setDefaultTitle(): void
@@ -297,7 +300,7 @@ class Search extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(), "params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
+        return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()]);
     }
 
     private function applySearch()
