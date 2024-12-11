@@ -1,80 +1,76 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="csrf-token" content="{{ csrf_token() }}" />
-        <title>{{ config("app.name") }}</title>
-        @vite("resources/scss/app.scss")
-        @vite("resources/scss/frontend.scss")
-        <style>
-            body{
-              --text-base: 18px;
-            }  
-      </style>
-        <script src="{{ asset("js/axios.min.js") }}"></script>
-    </head>
-    <body class="antialiased">
-        <div
-            class="[background:linear-gradient(0deg,rgba(10,180,81,0.50)0%,_rgba(10,180,81,0.50)100%),#000]"
-        >
-            <div
-                class="flex justify-center items-center h-screen overflow-auto"
-            >
-                <div
-                    class="max-w-[610px] w-full bg-white py-10 px-6 md:px-10 rounded-lg my-10 mx-4"
-                >
-                    <div class="mb-4">
-                        <h1 class="inline-flex text-tc_4xl max-w-[112px]">
-                            <a class="inline-block">
-                                <img
-                                    width="246"
-                                    height="56"
-                                    class="mx-auto w-full"
-                                    src="{{ asset("images/tripCartLogoMain.svg") }}"
-                                    alt="Logo"
-                                />
-                            </a>
-                        </h1>
+@extends("layouts.master", ["class" => "pages"])
+@section("content")
+    {{--
+        <div class="shadow-11">
+        @livewire("header", ["navigations" => $navigations])
+        </div>
+    --}}
+    <div class="mx-4 my-20">
+        <div class="max-w-[530px] w-full px-6 rounded-lg mx-auto">
+            <h2 class="text-tc_2xl text-center">Reset your Password</h2>
+            <form class="mt-8" id="forgetPassword">
+                <div class="space-y-6 mt-4">
+                    <div class="relative">
+                        <input
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-30))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            required
+                        />
+                        <label
+                            class="absolute cursor-text bg-white px-1 left-[10px] top-[16px] text-[rgb(var(--primary-color-100))] text-sm transition-all transform origin-left peer-focus:-top-2 peer-focus:left-2.5 peer-focus:text-xs peer-focus:text-[rgb(var(--primary-color-100))] scale-0 peer-focus:scale-95"
+                        >
+                            Email Address
+                        </label>
+                        <p class="text-red-500 mt-1.5 text-tc_sm">email Error msg here</p
                     </div>
 
-                    <h2 class="text-tc_4xl font-medium">Reset your Password</h2>
-                    <form id="forgetPassword">
-                        <div class="space-y-6 mt-4">
-                            <div class="mb-4 pw-hide relative">
-                                <input
-                                    name="email"
-                                    class="openInput focus:border-secondary-100 py-2.5 px-4 rounded shadow-1 h-11 border border-base-30 w-full text-tc_xs text-base-100 placeholder-base-50"
-                                    type="email"
-                                    placeholder="Email Address"
-                                    required
-                                />
-                            </div>
-
-                            <button
-                                type="submit"
-                                class="py-[11px] text-white text-tc_xs rounded border inline-flex items-center gap-2.5 justify-center w-full px-4 border-secondary-100 bg-secondary-100 hover:border-secondary-100 hover:bg-white hover:text-secondary-100"
-                            >
-                                Reset My Password
-                            </button>
-                            <p
-                                class="text-base-60 text-tc_xs max-w-[360px] mx-auto font-medium text-center"
-                            >
-                                Return to
-                                <a
-                                    href="{{ route("client.account") }}"
-                                    class="text-secondary-100 underline underline-offset-4     hover:underline"
-                                    rel="noopener noreferrer"
-                                >
-                                    Log In
-                                </a>
-                            </p>
-                        </div>
-                    </form>
+                    <x-button type="submit" class="py-2.5 w-full px-4">
+                        Reset My Password
+                    </x-button>
+                    <p class="text-tc_xs text-center">
+                        <a
+                            href="{{ route("client.account") }}"
+                            class="underline underline-offset-4 text-[rgb(var(--primary-color-100))] font-medium hover:underline"
+                        >
+                            Back to login
+                        </a>
+                    </p>
                 </div>
+            </form>
+            <div
+                class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm font-medium flex py-4 w-full px-6 gap-4 border border-alert-yellow rounded-xl"
+            >
+                <span class="">
+                    <svg
+                        width="24"
+                        height="25"
+                        viewBox="0 0 24 25"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M11.9998 9.91576V13.9158M11.9998 17.9158H12.0098M10.6151 4.80748L2.39019 19.0141C1.93398 19.8021 1.70588 20.1961 1.73959 20.5195C1.769 20.8015 1.91677 21.0578 2.14613 21.2246C2.40908 21.4158 2.86435 21.4158 3.77487 21.4158H20.2246C21.1352 21.4158 21.5904 21.4158 21.8534 21.2246C22.0827 21.0578 22.2305 20.8015 22.2599 20.5195C22.2936 20.1961 22.0655 19.8021 21.6093 19.0141L13.3844 4.80748C12.9299 4.02232 12.7026 3.62973 12.4061 3.49788C12.1474 3.38287 11.8521 3.38287 11.5935 3.49788C11.2969 3.62973 11.0696 4.02232 10.6151 4.80748Z"
+                            stroke="#F79009"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
+                <span>
+                    If an account with that email exist, we’ll send you a link
+                    to reset your password. Please check your inbox including
+                    spam/junk folder.
+                </span>
             </div>
         </div>
-    </body>
+    </div>
+@endsection
+
+@push("scripts")
+    <script src="{{ asset("js/axios.min.js") }}"></script>
     <script>
         document
             .getElementById('forgetPassword')
@@ -198,4 +194,4 @@
             button.innerHTML = 'Reset My Password'; // Restore the original button text
         }
     </script>
-</html>
+@endpush
