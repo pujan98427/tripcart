@@ -424,6 +424,7 @@
                                                     <input wire:model.live="filterDifficultyLevels"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
+                                                        {{($difficultyLevel->slug == ($params["difficulty"] ?? null)) ? 'checked' : ''}}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
                                                         class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -834,7 +835,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4">
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            tour{{ $trips->total() > 1 ? 's' : '' }} found
+                            tour{{ $trips->total() > 1 ? 's' : '' }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
@@ -934,7 +935,7 @@
                                                         </div>
                                                     @endif
 
-                                                    @if ($trip->defaultPrice !== null)
+                                                    @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <span
                                                             class="z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]">
                                                             <span
@@ -986,7 +987,8 @@
                                                                 </strong>
 
                                                                 <span class="inline-flex gap-2 text-tc_xs">
-                                                                    {{ $trip->difficultyLevel->title }}
+                                                                    <a href='{{url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug])}}' aria-label="link" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
+                                                                        {{ $trip->difficultyLevel->title }}</a>
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
@@ -1047,25 +1049,29 @@
                                                                 </strong>
                                                             </div>
                                                             <div class="md:max-w-[85px] md:w-full md:text-right">
-                                                                <p class="text-tc_xs">
-                                                                    From
-                                                                    <del class="text-[#DE2D2D]">
-                                                                        @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
-                                                                        @endif
-                                                                    </del>
-                                                                </p>
+                                                                @if($trip->defaultPrice->crossed_price)
+                                                                    <p class="text-tc_xs">
+                                                                        From
+                                                                        <del class="text-[#DE2D2D]">
+                                                                            @if ($trip->defaultPrice !== null)
+                                                                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                                            @endif
+                                                                        </del>
+                                                                    </p>
+                                                                @endif
                                                                 <strong class="text-tc_xl">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="text-tc_xxs">
-                                                                    You save
-                                                                    @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
-                                                                    @endif
-                                                                </p>
+                                                                @if($trip->defaultPrice->crossed_price)
+                                                                    <p class="text-tc_xxs">
+                                                                        You save
+                                                                        @if ($trip->defaultPrice !== null)
+                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        @endif
+                                                                    </p>
+                                                                @endif
                                                             </div>
                                                         </div>
                                                     @endif

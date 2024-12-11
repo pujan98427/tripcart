@@ -209,6 +209,7 @@
                                                     x-text="currency + date.price.selling"
                                                 ></strong>
                                                 <span
+                                                    x-show="date.price.crossed != 0"
                                                     class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
                                                     x-text="currency + date.price.crossed"
                                                 ></span>
