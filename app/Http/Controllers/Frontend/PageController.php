@@ -231,7 +231,7 @@ class PageController extends Controller
                 })
                 ->where('posts.id', '!=', $post->id)
                 ->latest('created_at')
-                ->limit(3)
+                ->limit(6)
                 ->get()
                 ->map(function ($post) use ($agency) {
                     $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image,

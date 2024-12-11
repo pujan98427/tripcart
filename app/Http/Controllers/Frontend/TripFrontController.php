@@ -164,7 +164,7 @@ class TripFrontController extends Controller
                             $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
                         })
                         ->whereNotIn('id', [$trip->id])
-                        ->limit(3)
+                        ->limit(6)
                         ->orderBy('created_at', 'desc')
                         ->get();
                     $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
