@@ -365,6 +365,12 @@
                                 element,
                                 `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
                             );
+                        }else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
+                            );
                         } else {
                             handleError(element);
                         }

@@ -424,7 +424,7 @@
                                                     <input wire:model.live="filterDifficultyLevels"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
-                                                        :checked="{{$difficultyLevel->slug == ($params["difficulty"] ?? null)}}"
+                                                        {{($difficultyLevel->slug == ($params["difficulty"] ?? null)) ? 'checked' : ''}}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
                                                         class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -835,7 +835,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4">
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            tour{{ $trips->total() > 1 ? 's' : '' }} found
+                            tour{{ $trips->total() > 1 ? 's' : '' }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
