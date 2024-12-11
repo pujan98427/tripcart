@@ -22,6 +22,7 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -176,6 +177,13 @@ const allMenuItems = [
         icon: BookingSvg,
         to: { name: "booking-report" },
         activeRoutes: ["single-booking-report"],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Customers",
+        icon: UserSvg,
+        to: { name: "customers" },
+       
     },
     { type: "DIVIDER", label: "" },
     {
