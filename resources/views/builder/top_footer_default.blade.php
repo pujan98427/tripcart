@@ -21,7 +21,7 @@
         @else
             <img
                 loading="lazy"
-                src="{{ \Agent::isMobile() ? asset("images/footer/TopFooterDefaultMobile.png") : asset("images/footer/TopFooterDefault.png") }}"
+                src="{{ \Agent::isMobile() ? asset("images/footer/TopFooterDefaultMobile.png") : asset("images/footer/TopFooterDefault.svg") }}"
                 class="w-full object-cover"
                 alt="Travel Image"
                 width="1920"

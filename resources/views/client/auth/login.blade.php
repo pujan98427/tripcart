@@ -4,16 +4,17 @@
         @livewire("header", ["navigations" => $navigations])
     </div>
 
-    <div class="mx-4 my-20">
-        <div class="max-w-[530px] w-full px-6 rounded-lg mx-auto">
-            <h2 class="text-tc_2xl text-center">Log into Your Account</h2>
-            <form class="mt-8" id="loginForm" method="POST">
+    <div class="my-10 md:my-20">
+        <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
+            <h2 class="text-tc_2xl ">Log into Your Account</h2>
+            <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
+            <form class="" id="loginForm" method="POST">
                 @csrf
                 <div class="space-y-6 mt-4">
                     <div class="relative inputField">
                     
                         <input
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-30))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             placeholder="Email"
                             id="email"
                             type="email"
@@ -34,7 +35,7 @@
                     </div>
                     <div class="relative inputField">
                         <input
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-30))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password"
                             placeholder="Password"
                             type="password"
@@ -65,7 +66,7 @@
                             />
                             <label
                                 for="remember-me"
-                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
+                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-20))] cursor-pointer w-5 h-5"
                             ></label>
                         </span>
                         <label
@@ -75,7 +76,7 @@
                             Remember me
                         </label>
                     </div>
-                    <x-button type="submit" class="py-2.5 w-full px-4">
+                    <x-button type="submit" class="py-2.5 !font-bold w-full px-4">
                         Log In
                     </x-button>
                     <p class="text-tc_xs text-center">

@@ -5,14 +5,25 @@
         @livewire("header", ["navigations" => $navigations])
         </div>
     --}}
-    <div class="mx-4 my-20">
-        <div class="max-w-[530px] w-full px-6 rounded-lg mx-auto">
-            <h2 class="text-tc_2xl text-center">Reset your Password</h2>
-            <form class="mt-8" id="forgetPassword">
+    <div class="my-10 md:my-20">
+        <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
+            <div
+            class="text-[rgb(var(--base-color-100))]  bg-alert-yellow/5 text-tc_sm font-medium  p-4 w-full border border-alert-yellow rounded-lg"
+        >
+           
+            <span>
+                If an account with that email exist, we’ll send you a link
+                    to reset your password. Please check your inbox including
+                spam/junk folder.
+            </span>
+        </div>
+            <h2 class="mt-6 text-tc_2xl ">Reset your Password</h2>
+            <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
+            <form class="" id="forgetPassword">
                 <div class="space-y-6 mt-4">
                     <div class="relative">
                         <input
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-30))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             type="email"
                             name="email"
                             placeholder="Email Address"
@@ -26,7 +37,7 @@
                         <p class="text-red-500 mt-1.5 text-tc_sm">email Error msg here</p>
                     </div>
 
-                    <x-button type="submit" class="py-2.5 w-full px-4">
+                    <x-button type="submit" class="py-2.5 !font-bold w-full px-4">
                         Reset My Password
                     </x-button>
                     <p class="text-tc_xs text-center">
@@ -39,32 +50,7 @@
                     </p>
                 </div>
             </form>
-            <div
-                class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm font-medium flex py-4 w-full px-6 gap-4 border border-alert-yellow rounded-xl"
-            >
-                <span class="">
-                    <svg
-                        width="24"
-                        height="25"
-                        viewBox="0 0 24 25"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M11.9998 9.91576V13.9158M11.9998 17.9158H12.0098M10.6151 4.80748L2.39019 19.0141C1.93398 19.8021 1.70588 20.1961 1.73959 20.5195C1.769 20.8015 1.91677 21.0578 2.14613 21.2246C2.40908 21.4158 2.86435 21.4158 3.77487 21.4158H20.2246C21.1352 21.4158 21.5904 21.4158 21.8534 21.2246C22.0827 21.0578 22.2305 20.8015 22.2599 20.5195C22.2936 20.1961 22.0655 19.8021 21.6093 19.0141L13.3844 4.80748C12.9299 4.02232 12.7026 3.62973 12.4061 3.49788C12.1474 3.38287 11.8521 3.38287 11.5935 3.49788C11.2969 3.62973 11.0696 4.02232 10.6151 4.80748Z"
-                            stroke="#F79009"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
-                </span>
-                <span>
-                    If an account with that email exist, we’ll send you a link
-                    to reset your password. Please check your inbox including
-                    spam/junk folder.
-                </span>
-            </div>
+        
         </div>
     </div>
 @endsection
