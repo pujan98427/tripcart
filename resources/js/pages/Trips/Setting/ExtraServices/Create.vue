@@ -190,7 +190,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b w-[180px] text-left border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Uploads
                                     </th>
@@ -200,9 +200,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                             >Title
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
-                                                </span>
+                                               
                                             </span>
                                     </th>
                                     <th
@@ -255,13 +253,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 </div>
                                     </td>
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 whitespace-nowrap  relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                                 <textarea
                                                     placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none  font-medium pt-5 "
+                                                    class="XtraTitle  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content] "
                                                     v-model="service.title"
-                                                    v-autoResize
+                                                  
                                                 ></textarea>
                                             <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
                                             <ValidationError
@@ -273,10 +271,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     "
                                             />
                                         </td>
-                                        <td class="px-6 py-4 text-sm">
-                                            <input
-                                                type="text"
-                                                class="openInput   text-center "
+                                        <td class="px-6 py-4 w-[155px] text-center text-[14px]">
+                                            <Input
+                                                type="text-center font-medium !w-24 "
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -292,14 +289,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </td>
 
 
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                 
                                                  placeholder="Description here"
                                                     v-model="
                                                         service.description
                                                     "
-                                                    class="w-full openInput"
+                                                    class=" py-2.5 px-4 w-full rounded shadow-1 min-w-[300px] border border-base-30  [field-sizing:content]"
                                                 ></textarea>
                                             <ValidationError
                                                 :errors="

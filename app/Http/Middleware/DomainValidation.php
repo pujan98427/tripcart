@@ -47,7 +47,7 @@ class DomainValidation
             if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
                 return Redirect::to('/login');
             }
-            return Redirect::to(env('APP_URL'));
+            abort(404);
         }
     }
 }

@@ -433,7 +433,7 @@ function selectThisImage(image, socialType = null) {
                         <div class="mt-4">
                             <textarea
                                 v-model="formData.message"
-                                class="w-full border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4 min-h-[115px]"
+                                class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4 min-h-[115px]"
                                 placeholder="Enter Message"
                             />
                             <ValidationError

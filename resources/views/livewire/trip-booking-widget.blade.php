@@ -59,8 +59,10 @@
         @endif
         @if($pricing['starting_price'])
         <div class="trip-price">
+            @if($pricing['starting_price'] > $pricing['discount_price'])
             <span class="text-tc_sm font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
+            @endif
             <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
         @endif
@@ -122,7 +124,7 @@
                 <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
                     Choose your date
                 </x-button>
-            @else 
+            @else
                 <x-button x-on:click="toggleDate = !toggleDate"
                 class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
                     Choose your date
@@ -287,7 +289,7 @@
     // const widgetState = bookingWidgetContainer.querySelector('[x-data]');
     if (stickyPoint && bookingWidgetContainer) {
         window.addEventListener('scroll', () => {
-            const stickyPointPosition = stickyPoint.getBoundingClientRect().top + window.scrollY; 
+            const stickyPointPosition = stickyPoint.getBoundingClientRect().top + window.scrollY;
             const scrollY = window.scrollY;
 
             // Access and update the Alpine.js state
@@ -300,7 +302,7 @@
             }
 
         });
-    } 
+    }
 });
 </script>
 @endpush

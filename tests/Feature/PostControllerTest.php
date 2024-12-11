@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Post;
+namespace Tests\Feature;
 
 use App\Http\Controllers\Post\PostController;
 use App\Http\Requests\Post\PostRequest;

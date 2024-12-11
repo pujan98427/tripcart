@@ -170,9 +170,7 @@ const CheckoutTo = (url) => {
         <h2 class="text-3xl text-center mt-12">
             Plans to Grow Your Travel Business
         </h2>
-        <p class="text-sm mt-2 text-center text-base-80">
-            All Plans starts with 30-Day Trial.
-        </p>
+
         <div class="mt-6">
             <div class="flex item-center text-center justify-center">
                 <div class="relative">
