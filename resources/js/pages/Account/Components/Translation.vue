@@ -278,6 +278,7 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                                 >
                                 <Input
                                     type="text"
+                                    class="flex-1"
                                     @blur="updateTranslation(keyword)"
                                     v-model="keyword.translation"
                                     placeholder="Your text here..."
