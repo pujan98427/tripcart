@@ -136,6 +136,10 @@ watch(
 );
 
 const updateTranslation = useDebounceFn(async(keyword) => {
+    if (!companyProfile.value.language_id) {
+        toast.error("Please select language first");
+        return;
+    }
     const formData = {
         keyword: keyword.keyword,
         translated_value: keyword.translation,
