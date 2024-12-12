@@ -1022,17 +1022,17 @@
                                                 </div>
                                                 <div class="md:max-w-[211px] w-full">
                                                     @if ($trip->defaultPrice)
-                                                        <div class="flex justify-between gap-6 tour-price">
+                                                        <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-                                                                <p class="text-tc_xs">
+                                                                <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
                                                                     Price/day
                                                                 </p>
-                                                                <strong class="text-tc_sm">
+                                                                <strong class="text-tc_sm text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                         {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="mt-2 text-tc_xs">
+                                                                <p class="mt-2 text-tc_xs text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         Duration
                                                                     @else
@@ -1048,9 +1048,9 @@
                                                                     @endif
                                                                 </strong>
                                                             </div>
-                                                            <div class="md:max-w-[85px] md:w-full md:text-right">
+                                                            <div class="md:max-w-[100px] md:w-full md:text-right">
                                                                 @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xs">
+                                                                    <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
                                                                         From
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
@@ -1059,13 +1059,13 @@
                                                                         </del>
                                                                     </p>
                                                                 @endif
-                                                                <strong class="text-tc_xl">
+                                                                <strong class="text-tc_xl text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
                                                                 @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xxs">
+                                                                    <p class="text-tc_xxs font-medium text-[rgb(var(--base-color-100))]">
                                                                         You save
                                                                         @if ($trip->defaultPrice !== null)
                                                                             {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
