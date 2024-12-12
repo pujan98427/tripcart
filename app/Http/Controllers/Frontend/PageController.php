@@ -15,6 +15,7 @@ use App\Models\CustomForm;
 use App\Models\CustomFormField;
 use App\Models\CustomFormSetting;
 use App\Models\Feature;
+use App\Models\Lead;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
@@ -115,13 +116,13 @@ class PageController extends Controller
         $seoMataHeaders         = $this->seoMetaHeaders();
         $agencyTitle            = $agency->title;
         return view('organization.home_builder',
-            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders','agencyTitle'));
+            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
     }
 
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        $seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()?: new \stdClass();
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first() ?: new \stdClass();
         $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
         if ($socialSettings) {
             $seoMataHeader->socialSettings = $socialSettings;
@@ -141,8 +142,8 @@ class PageController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $isPreview = explode('/', $request->path())[0]=="preview";
-        $page = BlogPage::query()
+        $isPreview           = explode('/', $request->path())[0] == "preview";
+        $page                = BlogPage::query()
             ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
@@ -176,9 +177,10 @@ class PageController extends Controller
 
             $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
                 \agency("id"), true));
-            $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(), $agency->user_id) : null;
+            $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(),
+                $agency->user_id) : null;
             $seoMataHeaders       = [];
-            $seoMataHeader        = $page->seoSetting?: new \stdClass();
+            $seoMataHeader        = $page->seoSetting ?: new \stdClass();
             if ($page->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $page->seoSocialSetting;
                 $mapper                        = new SeoMapper();
@@ -248,7 +250,7 @@ class PageController extends Controller
             ];
 
             $seoMataHeaders = [];
-            $seoMataHeader  = $post->seoSetting?: new \stdClass();
+            $seoMataHeader  = $post->seoSetting ?: new \stdClass();
             if ($post->seoSocialSetting) {
                 $seoMataHeader->socialSettings = $post->seoSocialSetting;
                 $mapper                        = new SeoMapper();
@@ -264,7 +266,8 @@ class PageController extends Controller
                 });
                 $customFormIds = $formIds->toArray();
             }
-            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id) : null;
+            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(),
+                $agency->user_id) : null;
 
             return view(
                 'frontend.posts.show',
@@ -290,13 +293,33 @@ class PageController extends Controller
     {
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request["custom_form_id"])->first();
         $agency            = $customFormSetting->customForm->agency;
-        $customFormFields = CustomFormField::query()
+        $customFormFields  = CustomFormField::query()
             ->where("custom_form_id", $request["custom_form_id"])
-            ->pluck( "label", "slug");
+            ->pluck("label", "slug");
+
+
+        // Extract known fields
+        $leadData         = $request->only(['name', 'email', 'custom_form_id']);
+        $leadData['page'] = "Custom Form";
+        // Extract other fields
+        $otherDetails = $request->except(['name', 'email', 'custom_form_id', '_token']);
+
+        // Save the lead with other details
+        $lead = Lead::query()->create([
+            'name'           => $leadData['name'],
+            'email'          => $leadData['email'],
+            'page'           => $leadData['page'],
+            'custom_form_id' => $leadData['custom_form_id'],
+            'other_details'  => $otherDetails, // Store other data in JSON format
+        ]);
+
+
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
-                EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
+                EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency,
+                    $customFormFields);
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
+                    $request->all(), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
