@@ -10,4 +10,9 @@ class Translation extends Model
     use HasFactory;
 
     protected $guarded = [];
+
+    public function agencyTranslations()
+    {
+        return $this->hasMany(AgencyTranslation::class, 'translation_id');
+    }
 }

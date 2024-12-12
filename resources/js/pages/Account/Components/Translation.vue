@@ -1,63 +1,155 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
 import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
-import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import TableLoader from "@/components/TableLoader.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { createToaster } from "@/toast";
 import { useDebounceFn } from "@vueuse/core";
-import CheckedSvg from "@/svgs/CheckedSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
 import { useRouter } from "vue-router";
 import "vue-select/dist/vue-select.css";
-import ToolTip from "@/components/ToolTip.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import Pagination from "@/components/Pagination.vue";
 import SearchField from "@/components/SearchField.vue";
+import { storeCurrentLanguage,getTranslationText, storeTranslation } from "@/services/account";
 
 const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 const router = useRouter();
+const loading = ref(true);
+const pageloading = ref(true);
 
-const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>(
     <UpdateProfileValidation>{},
 );
-const usernameLoading = ref(false);
-const usernameResponseMessage = ref(null);
-const usernameAvailable = ref(false);
-const profileSubmitting = ref(false);
+const companyProfile = ref<Agency>(<Agency>{});
+const untranslated = ref([]);
+const translated = ref([]);
+const translated_page = ref(1);
+const untranslated_page = ref(1);
+const untranslated_count = ref(0);
+const translated_count = ref(0);
 
-onMounted(() => {
-    profile.value = authStore.user;
+const filter = ref({
+    search: "",
+    perPage: 20,
 });
 
-const selectedCode = ref(null);
-const companyProfile = ref<Agency>(<Agency>{});
-
-
+onMounted(async() => {
+    retrieveTranslationText(translated_page.value, untranslated_page.value);
+    await store.dispatchGetAgencyProfile();
+    companyProfile.value = store.companyProfile;
+    pageloading.value = false;
+});
 const navigation = ref([
-    { label: "Untranslated", value: "204", key: "Untranslated" },
-    { label: "Translated", value: "304", key: "Translated" },
+    { label: "Untranslated", value: untranslated_count, key: "Untranslated" },
+    { label: "Translated", value: translated_count, key: "Translated" },
 ]);
 const currentIntegration = ref(
     navigation.value.find((item) => item.key === "Untranslated"),
 );
-console.log(store.countries);
+async function retrieveTranslationText(translated_page, untranslated_page) {
+    loading.value = true;
+    const response = await getTranslationText(translated_page, untranslated_page, filter.value);
+    untranslated.value = response.data.data.untranslatedPaginated;
+    translated.value = response.data.data.translatedPaginated;
+    untranslated_count.value = untranslated.value.meta.total;
+    translated_count.value = translated.value.meta.total;
+    loading.value = false;
+}
 
+watch(
+    () => companyProfile.value.language_id,
+    (value) => {
+        storeLanguage(value);
+    },
+);
+
+async function storeLanguage (value){
+    const response = await storeCurrentLanguage({'language_id':value});
+    toast.success(response.data.message);
+    retrieveTranslationText(translated_page.value, untranslated_page.value, filter.value);
+}
+function paginationTranslatedData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            translated_page.value = translated_page.value - 1;
+            break;
+        case "page":
+            translated_page.value = page_no;
+            break;
+        case "next":
+            translated_page.value = translated_page.value + 1;
+            break;
+        default:
+            break;
+    }
+}
+function paginationUntranslatedData(pagination_param, page_no) {
+    console.log(pagination_param, page_no);
+    
+    switch (pagination_param) {
+        case "prev":
+            untranslated_page.value = untranslated_page.value - 1;
+            break;
+        case "page":
+            untranslated_page.value = page_no;
+            break;
+        case "next":
+            untranslated_page.value = untranslated_page.value + 1;
+            break;
+        default:
+            break;
+    }
+}
+
+watch(
+    untranslated_page,
+    () => {
+        retrieveTranslationText(translated_page.value, untranslated_page.value);
+    },
+    {
+        deep: true,
+    },
+);
+watch(
+    translated_page,
+    () => {
+        retrieveTranslationText(translated_page.value, untranslated_page.value);
+    },
+    {
+        deep: true,
+    },
+);
+watch(
+    filter,
+    () => {
+        translated_page.value = 1;
+        untranslated_page.value = 1;
+        retrieveTranslationText(translated_page.value, untranslated_page.value, filter.value);
+    },
+    {
+        deep: true,
+    },
+);
+
+const updateTranslation = useDebounceFn(async(keyword) => {
+    const formData = {
+        keyword: keyword.keyword,
+        translated_value: keyword.translation,
+    };
+    const response = await storeTranslation(formData);
+    toast.success(response.data.message);
+}, 500);
 </script>
 
 <template>
-    <div class=" ">
+    <div class="-mt-6" v-if="pageloading">
+        <TableLoader />
+    </div>
+    <div class=" translation" v-else>
         <h2 class="text-3xl text-base-90">Translation</h2>
         <p class="text-base-70 text-sm mt-2">
             You can translate the text into your local language here.
@@ -76,12 +168,13 @@ console.log(store.countries);
                 </div>
                 <div class="flex-1 5">
                     <v-select
-                        class="w-full max-w-[200px] text-sm"
-                        :options="store.countries"
+                        class="w-full max-w-[250px] text-sm"
+                        :options="store.languages"
                         label="name"
-                        placeholder="Select country"
-                        v-model="companyProfile.country_id"
-                        :reduce="(country) => country.id"
+                        :clearable="false"
+                        placeholder="Select language"
+                        v-model="companyProfile.language_id"
+                        :reduce="(language) => language.id"
                     >
                         <template v-slot:option="option">
                             <span class="mr-2">{{ option.flag_emoji }}</span
@@ -95,10 +188,6 @@ console.log(store.countries);
                         </template>
                     </v-select>
 
-                    <ValidationError
-                        v-if="validationErrors.timezone"
-                        :errors="validationErrors.timezone"
-                    />
                 </div>
             </div>
 
@@ -119,70 +208,101 @@ console.log(store.countries);
                         {{ item.label }}({{ item.value }})
                     </button>
                 </nav>
-                <SearchField class="max-w-[265px] mb-2.5"/>
+                <SearchField class="max-w-[265px] mb-2.5" v-model="filter.search"/>
             </div>
-
-            <!-- untranslated -->
-            <div v-if="currentIntegration.key == 'Untranslated'">
-                <div class="border border-base-30 rounded-lg">
-                    <div
-                        class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
-                    >
-                        <span class="text-sm font-medium text-base-70"
-                            >Text</span
-                        >
-                    </div>
-                    <div
-                        class="[&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-base-30"
-                    >
+            <div class="-mt-6" v-if="loading">
+                <TableLoader />
+            </div>
+            <template v-else>
+                <!-- untranslated -->
+                <div v-if="currentIntegration.key == 'Untranslated'">
+                    <div class="border border-base-30 rounded-lg">
                         <div
-                            class="flex items-center py-3 px-4"
-                            v-for="items in 5"
+                            class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
                         >
-                            <label
-                                class="text-sm font-semibold text-base-100 basis-[536px]"
-                                >Add Tour</label
+                            <span class="text-sm font-medium text-base-70"
+                                >Text</span
                             >
-                            <Input
-                                type="text"
-                                placeholder="Your text here..."
-                            />
+                        </div>
+                        <div
+                            class="[&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-base-30"
+                        >
+                            <div
+                                class="flex items-center py-3 px-4"
+                                v-for="(keyword, index) in untranslated.data"
+                            >
+                                <label
+                                    class="text-sm font-semibold text-base-100 basis-[536px]"
+                                    >{{ keyword.keyword }}</label
+                                >
+                                <Input
+                                    type="text"
+                                    v-model="keyword.translation"
+                                    @blur="updateTranslation(keyword)"
+                                    placeholder="Your text here..."
+                                />
+                            </div>
                         </div>
                     </div>
+                    <Pagination
+                        v-if="
+                            untranslated.meta && untranslated.meta.total > filter.perPage
+                        "
+                        :meta="untranslated.meta"
+                        :class="'pb-0'"
+                        :links="untranslated.links"
+                        @buttonClicked="paginationUntranslatedData"
+                    ></Pagination>
                 </div>
-            </div>
-            <!-- untranslated -->
-            <div v-if="currentIntegration.key == 'Translated'">
-                <div class="border border-base-30 rounded-lg">
-                    <div
-                        class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
-                    >
-                        <span class="text-sm font-medium text-base-70"
-                            >Text</span
-                        >
-                    </div>
-                    <div
-                        class="[&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-base-30"
-                    >
+                <!-- untranslated -->
+                <div v-if="currentIntegration.key == 'Translated'">
+                    <div class="border border-base-30 rounded-lg">
                         <div
-                            class="flex items-center py-3 px-4"
-                            v-for="items in 5"
+                            class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
                         >
-                            <label
-                                class="text-sm font-semibold text-base-100 basis-[536px]"
-                                >Add Tour</label
+                            <span class="text-sm font-medium text-base-70"
+                                >Text</span
                             >
-                            <Input
-                                type="text"
-                                placeholder="Your text here..."
-                            />
+                        </div>
+                        <div
+                            class="[&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-base-30"
+                        >
+                            <div
+                                class="flex items-center py-3 px-4"
+                                v-for="(keyword, index) in translated.data"
+                            >
+                                <label
+                                    class="text-sm font-semibold text-base-100 basis-[536px]"
+                                    >{{ keyword.keyword }}</label
+                                >
+                                <Input
+                                    type="text"
+                                    @blur="updateTranslation(keyword)"
+                                    v-model="keyword.translation"
+                                    placeholder="Your text here..."
+                                />
+                            </div>
                         </div>
                     </div>
+                    <Pagination
+                        v-if="
+                            translated.meta && translated.meta.total > filter.perPage
+                        "
+                        :meta="translated.meta"
+                        :class="'pb-0'"
+                        :links="translated.links"
+                        @buttonClicked="paginationTranslatedData"
+                    ></Pagination>
                 </div>
-            </div>
+            </template>
         </form>
-        <Pagination :meta="''" :class="'pb-0 !px-0'" :links="''" />
     </div>
 </template>
 
-<style scoped></style>
+<style>
+#app:has(.translation) {
+    height: 100%;
+}
+
+</style>
+
