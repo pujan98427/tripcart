@@ -8,8 +8,24 @@ import Pagination from "@/components/Pagination.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import { ref } from "vue";
 
-
+const formList = ref([
+    { label: "Choose Form", value: "all" },
+    { label: "Form 1", value: "form1" },
+    { label: "Form 2", value: "form2" },
+    { label: "Form 3", value: "form3" },
+    { label: "Form 4", value: "form4" },
+    { label: "Form 5", value: "form5" },
+    { label: "Form 6", value: "form6" },
+    { label: "Form 7", value: "form7" },
+    { label: "Form 8", value: "form8" },
+    { label: "Form 9", value: "form9" },
+    { label: "Form 10", value: "form10" },
+]);
+const selectedForm = ref(formList.value[0]);
 </script>
 
 <template>
@@ -19,19 +35,28 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="max-w-[1200px] p-8 bg-white mx-auto">
-                    <div class="flex justify-between items-center mb-6">
+                    <div class="flex justify-between  mb-6">
                         <div class="inline-flex items-center gap-3">
-                            <h1 class="text-3xl">Customers</h1>
+                            <h1 class="text-3xl">Leads</h1>
                             <span
                                 class="inline-block text-white bg-alert-green text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                             >
                                 660
                             </span>
                         </div>
-
-                        <SearchField
-                            class="max-w-[280px]"
-                        />
+                        <div class="flex gap-2">
+                            <v-select
+                                v-model="selectedForm"
+                                :options="formList"
+                                class=" w-[200px] text-sm"
+                                placeholder="Select Filter"
+                            >
+                                <template #no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>  
+                            <SearchField class="max-w-[280px] w-full" />
+                        </div>
                     </div>
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
@@ -44,16 +69,16 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
                               
                             >
                             </EmptyCase> -->
-                            <table class="w-full rounded-lg" >
+                            <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        S.N
+                                            S.N
                                         </th>
                                         <th
-                                            class="px-6 py-3  border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                         >
                                             <span
                                                 class="inline-flex items-center gap-1"
@@ -63,29 +88,26 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Email
+                                            Email
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Page
+                                            Page
                                         </th>
-                                    
+
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Date
+                                            Date
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
-                                        >
-                                        </th>
+                                        ></th>
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="(customers,index) in 10"
-                                        
-                                    >
+                                    <template v-for="(customers, index) in 10">
                                         <transition-group
                                             name="slide-up"
                                             appear
@@ -93,61 +115,56 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
                                             <tr
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
-                                            <td
+                                                <td
                                                     class="px-6 py-4 text-sm text-base-100 font-semibold w-[72px] text-center whitespace-nowrap"
                                                 >
-                                                {{index+1}} 
+                                                    {{ index + 1 }}
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 w-[192px] max-[1024px]:whitespace-nowrap  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[192px] max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
-                                                    
-                                                   
-                                                        <span
-                                                            class="align-middle inline-block overflow-hidden flex-1"
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
+                                                        <a
+                                                            target="_blank"
+                                                            href=""
+                                                            class="line-clamp-2 hover:text-primary-100"
                                                         >
-                                                            <a target="_blank" href=""
-                                                                class="line-clamp-2  hover:text-primary-100"
-                                                                
-                                                            >
                                                             Emily Parker
-                                                            </a>
-                                                        </span>
-                                                 
+                                                        </a>
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-base-70 w-[270px] text-sm text-left whitespace-nowrap"
                                                 >
-                                                <a target="_blank" href=""
-                                                                class="line-clamp-2 text-base-70 hover:text-primary-100"
-                                                                
-                                                            >
-                                                            emily.parker@example.com
-                                                            </a>
+                                                    <a
+                                                        target="_blank"
+                                                        href=""
+                                                        class="line-clamp-2 text-base-70 hover:text-primary-100"
+                                                    >
+                                                        emily.parker@example.com
+                                                    </a>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm text-base-70 w-[302px] text-left whitespace-nowrap"
                                                 >
-                                                Everest Base Camp Trek
+                                                    Everest Base Camp Trek
                                                 </td>
 
-                                            
                                                 <td
                                                     class="px-6 py-4 text-base-70 text-sm whitespace-nowrap"
                                                 >
-                                                Nov 26, 2024
+                                                    Nov 26, 2024
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-center w-[100px]"
                                                 >
                                                     <span class="space-x-4">
-                                                        <PreviewLink
-                                                           
-                                                        />
-                                               
+                                                        <PreviewLink />
+
                                                         <span
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                           
                                                         >
                                                             <DeleteSvg />
                                                             <span
@@ -168,7 +185,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
                             </table>
                         </div>
                         <Pagination
-                           
                             :meta="''"
                             :class="'pb-0'"
                             :links="''"
