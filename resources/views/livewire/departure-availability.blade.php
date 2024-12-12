@@ -64,7 +64,7 @@
                                             class="absolute inline-block -top-2 z-50 group-discount"
                                         >
                                             <button
-                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
+                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xxs sm:text-tc_xs relative z-[0]"
                                             >
                                                 Group Discount Available
                                             </button>
@@ -161,7 +161,7 @@
                                     </template>
                                     <template x-if="date.price.discount && date.available != 0">
                                         <span
-                                            class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
+                                            class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="date.price.discount_percentage + '%' + ' off'"
                                         ></span>
                                     </template>
@@ -178,12 +178,12 @@
                                                         x-text="date.start.day"
                                                     ></span>
                                                     <strong
-                                                        class="text-tc_xl block start-date"
+                                                        class="text-tc_xl text-[rgb(var(--base-color-100))] block start-date"
                                                         x-text="date.start.date"
                                                     ></strong>
                                                 </div>
                                             </div>
-                                            <span>
+                                            <span class="text-[rgb(var(--base-color-40))]">
                                                 <!-- Replace with your SVG component -->
                                                 <x-svgs.ArrowCircleRightSvg />
                                             </span>
@@ -194,7 +194,7 @@
                                                         x-text="date.end.day"
                                                     ></span>
                                                     <strong
-                                                        class="text-tc_xl block end-date"
+                                                        class="text-tc_xl text-[rgb(var(--base-color-100))] block end-date"
                                                         x-text="date.end.date"
                                                     ></strong>
                                                 </div>
@@ -205,12 +205,12 @@
                                         >
                                             <div class="space-y-1 text-center">
                                                 <strong
-                                                    class="text-tc_2xl block selling-rpice"
+                                                    class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
                                                     x-text="currency + date.price.selling"
                                                 ></strong>
                                                 <span
                                                     x-show="date.price.crossed != 0"
-                                                    class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
+                                                    class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
                                                     x-text="currency + date.price.crossed"
                                                 ></span>
                                             </div>
@@ -223,7 +223,7 @@
                                                             class="block font-semibold date"
                                                             x-text="date.available"
                                                         ></span>
-                                                        <span class="block">
+                                                        <span class="block text-[rgb(var(--base-color-100))]">
                                                             Available
                                                         </span>
                                                     </span>
