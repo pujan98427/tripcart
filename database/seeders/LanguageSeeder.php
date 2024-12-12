@@ -15,49 +15,19 @@ class LanguageSeeder extends Seeder
     {
         $languages = array(
             array(
+                'name' => 'Amharic',
+                'flag_emoji' => '🇪🇹',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/et.svg'
+            ),
+            array(
                 'name' => 'Arabic',
                 'flag_emoji' => '🇸🇦',
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/sa.svg'
             ),
             array(
-                'name' => 'English (UK)',
-                'flag_emoji' => '🇬🇧',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/gb.svg'
-            ),
-            array(
-                'name' => 'English (US)',
-                'flag_emoji' => '🇺🇸',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/us.svg'
-            ),
-            array(
-                'name' => 'French',
-                'flag_emoji' => '🇫🇷',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/fr.svg'
-            ),
-            array(
-                'name' => 'Spanish',
-                'flag_emoji' => '🇪🇸',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/es.svg'
-            ),
-            array(
-                'name' => 'Portuguese',
-                'flag_emoji' => '🇵🇹',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pt.svg'
-            ),
-            array(
-                'name' => 'Mandarin Chinese',
-                'flag_emoji' => '🇨🇳',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/cn.svg'
-            ),
-            array(
-                'name' => 'Russian',
-                'flag_emoji' => '🇷🇺',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ru.svg'
-            ),
-            array(
-                'name' => 'Hindi',
-                'flag_emoji' => '🇮🇳',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+                'name' => 'Azerbaijani',
+                'flag_emoji' => '🇦🇿',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/az.svg'
             ),
             array(
                 'name' => 'Bengali',
@@ -65,9 +35,69 @@ class LanguageSeeder extends Seeder
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/bd.svg'
             ),
             array(
+                'name' => 'Burmese',
+                'flag_emoji' => '🇲🇲',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/mm.svg'
+            ),
+            array(
+                'name' => 'Chhattisgarhi',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Czech',
+                'flag_emoji' => '🇨🇿',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/cz.svg'
+            ),
+            array(
+                'name' => 'English',
+                'flag_emoji' => '🇬🇧',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/gb.svg'
+            ),
+            array(
+                'name' => 'Farsi (Persian)',
+                'flag_emoji' => '🇮🇷',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ir.svg'
+            ),
+            array(
+                'name' => 'French',
+                'flag_emoji' => '🇫🇷',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/fr.svg'
+            ),
+            array(
                 'name' => 'German',
                 'flag_emoji' => '🇩🇪',
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/de.svg'
+            ),
+            array(
+                'name' => 'Greek',
+                'flag_emoji' => '🇬🇷',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/gr.svg'
+            ),
+            array(
+                'name' => 'Gujarati',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Hausa',
+                'flag_emoji' => '🇳🇬',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ng.svg'
+            ),
+            array(
+                'name' => 'Hindi',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Hungarian',
+                'flag_emoji' => '🇭🇺',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/hu.svg'
+            ),
+            array(
+                'name' => 'Indonesian',
+                'flag_emoji' => '🇮🇩',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/id.svg'
             ),
             array(
                 'name' => 'Italian',
@@ -80,44 +110,94 @@ class LanguageSeeder extends Seeder
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/jp.svg'
             ),
             array(
+                'name' => 'Kannada',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Kazakh',
+                'flag_emoji' => '🇰🇿',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/kz.svg'
+            ),
+            array(
                 'name' => 'Korean',
                 'flag_emoji' => '🇰🇷',
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/kr.svg'
             ),
             array(
-                'name' => 'Dutch',
-                'flag_emoji' => '🇳🇱',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/nl.svg'
+                'name' => 'Malay (Bahasa Melayu)',
+                'flag_emoji' => '🇲🇾',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/my.svg'
             ),
             array(
-                'name' => 'Swedish',
-                'flag_emoji' => '🇸🇪',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/se.svg'
+                'name' => 'Malayalam',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
             ),
             array(
-                'name' => 'Danish',
-                'flag_emoji' => '🇩🇰',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/dk.svg'
+                'name' => 'Mandarin Chinese',
+                'flag_emoji' => '🇨🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/cn.svg'
             ),
             array(
-                'name' => 'Norwegian',
-                'flag_emoji' => '🇳🇴',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/no.svg'
+                'name' => 'Marathi',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
             ),
             array(
-                'name' => 'Finnish',
-                'flag_emoji' => '🇫🇮',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/fi.svg'
+                'name' => 'Odia (Oriya)',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
             ),
             array(
-                'name' => 'Greek',
-                'flag_emoji' => '🇬🇷',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/gr.svg'
+                'name' => 'Polish',
+                'flag_emoji' => '🇵🇱',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pl.svg'
             ),
             array(
-                'name' => 'Turkish',
-                'flag_emoji' => '🇹🇷',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/tr.svg'
+                'name' => 'Portuguese',
+                'flag_emoji' => '🇵🇹',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pt.svg'
+            ),
+            array(
+                'name' => 'Punjabi (Western)',
+                'flag_emoji' => '🇵🇰',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pk.svg'
+            ),
+            array(
+                'name' => 'Romanian',
+                'flag_emoji' => '🇷🇴',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ro.svg'
+            ),
+            array(
+                'name' => 'Russian',
+                'flag_emoji' => '🇷🇺',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ru.svg'
+            ),
+            array(
+                'name' => 'Serbo-Croatian',
+                'flag_emoji' => '🇷🇸',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/rs.svg'
+            ),
+            array(
+                'name' => 'Shona',
+                'flag_emoji' => '🇿🇼',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/zw.svg'
+            ),
+            array(
+                'name' => 'Sindhi',
+                'flag_emoji' => '🇵🇰',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pk.svg'
+            ),
+            array(
+                'name' => 'Somali',
+                'flag_emoji' => '🇸🇴',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/so.svg'
+            ),
+            array(
+                'name' => 'Spanish',
+                'flag_emoji' => '🇪🇸',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/es.svg'
             ),
             array(
                 'name' => 'Swahili',
@@ -125,14 +205,59 @@ class LanguageSeeder extends Seeder
                 'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ke.svg'
             ),
             array(
-                'name' => 'Malay',
-                'flag_emoji' => '🇲🇾',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/my.svg'
+                'name' => 'Tagalog (Filipino)',
+                'flag_emoji' => '🇵🇭',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ph.svg'
             ),
             array(
-                'name' => 'Nepali',
-                'flag_emoji' => '🇳🇵',
-                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/np.svg'
+                'name' => 'Tamil',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Telugu',
+                'flag_emoji' => '🇮🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/in.svg'
+            ),
+            array(
+                'name' => 'Thai',
+                'flag_emoji' => '🇹🇭',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/th.svg'
+            ),
+            array(
+                'name' => 'Turkish',
+                'flag_emoji' => '🇹🇷',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/tr.svg'
+            ),
+            array(
+                'name' => 'Ukrainian',
+                'flag_emoji' => '🇺🇦',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ua.svg'
+            ),
+            array(
+                'name' => 'Urdu',
+                'flag_emoji' => '🇵🇰',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/pk.svg'
+            ),
+            array(
+                'name' => 'Vietnamese',
+                'flag_emoji' => '🇻🇳',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/vn.svg'
+            ),
+            array(
+                'name' => 'Xhosa',
+                'flag_emoji' => '🇿🇦',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/za.svg'
+            ),
+            array(
+                'name' => 'Yoruba',
+                'flag_emoji' => '🇳🇬',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/ng.svg'
+            ),
+            array(
+                'name' => 'Zulu',
+                'flag_emoji' => '🇿🇦',
+                'flag_image' => 'https://cdn.jsdelivr.net/npm/world-flags-sprite/images/za.svg'
             )
         );
 
