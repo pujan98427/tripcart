@@ -26,12 +26,6 @@
                         >
                             Email
                         </label>
-                        <p class="text-red-500 mt-1.5 text-tc_sm">Email Error msg here</p>
-                        @error("email")
-                            <small class="text-danger">
-                                {{ $message }}
-                            </small>
-                        @enderror
                     </div>
                     <div class="relative inputField">
                         <input
@@ -47,13 +41,6 @@
                         >
                             Password
                         </label>
-                        <p class="text-red-500 mt-1.5 text-tc_sm">password Error msg here</p>
-
-                        @error("password")
-                            <small class="text-danger">
-                                {{ $message }}
-                            </small>
-                        @enderror
                     </div>
                     <div class="inputField inline-flex items-center">
                         <span class="inline-flex items-center">
