@@ -963,7 +963,11 @@
                                                     </h3>
 
                                                     <div class="mt-2 text-tc_sm line-clamp-2 description">
-                                                        <x-single-editor-description :content="$trip->description" />
+                                                        @if ($trip->excerpt)
+                                                            <p>{{ $trip->excerpt }}</p>
+                                                        @else
+                                                            <x-single-editor-description :content="$trip->description" />
+                                                        @endif
                                                     </div>
                                                     <div class="space-y-2 mt-4">
                                                         @if ($trip->destinations->count() > 0)

@@ -88,6 +88,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     starting_date_time: [],
     age_range: [],
     description: [],
+    excerpt: [],
     activities: [],
     video_url: [],
     images: [],
@@ -178,6 +179,7 @@ interface ValidationErrorsInterface {
     starting_date_time?: Array<string>;
     age_range?: Array<string>;
     description?: Array<string>;
+    excerpt?: Array<string>;
     activities?: Array<string>;
     video_url?: Array<string>;
     images?: Array<string>;
@@ -289,6 +291,7 @@ const resetValidationErrors = () => {
         starting_date_time: [],
         age_range: [],
         description: [],
+        excerpt: [],
         activities: [],
         video_url: [],
         images: [],
@@ -313,6 +316,7 @@ const updateTrip = async (payload: any): void => {
     form.append("hours", generalTrip.value.hours);
     form.append("minutes", generalTrip.value.minutes);
     form.append("description", JSON.stringify(generalTrip.value.description));
+    form.append("excerpt", JSON.stringify(generalTrip.value.excerpt));
     form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
         "difficulty_level",
@@ -1177,6 +1181,24 @@ const selectedEditorTools = getAllTools();
                             />
                         </div>
                     </div>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="excerpt"
+                            >
+                                Excerpt</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <textarea
+                                v-model="generalTrip.excerpt"
+                                class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4 [field-sizing:content]"
+                                placeholder="Enter Excerpt Description"
+                            ></textarea>
+                            <ValidationError :errors="validationErrors.excerpt" />
+                        </div>
+                    </div>
                 </div>
 
                 <div class="max-w-[250px] xl:max-w-[352px] w-full">
@@ -1265,7 +1287,8 @@ const selectedEditorTools = getAllTools();
                 </div>
             </div>
         </div>
-
+        <!-- Excerpt field -->
+        
         <div class="mt-6">
             <label
                 class="text-sm font-semibold text-base-100 block"
