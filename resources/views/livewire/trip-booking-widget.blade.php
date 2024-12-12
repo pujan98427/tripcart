@@ -47,7 +47,7 @@
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
     <div
-        class=" rounded-[32px]  px-6 py-8 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-20))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : '' }}">
+        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
         @if ($pricing['discount_percentage']>0)
         <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
             before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
@@ -63,7 +63,7 @@
             <span class="text-tc_sm font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
             @endif
-            <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+            <strong class="{{($pricing['starting_price'] > $pricing['discount_price']) ? 'text-tc_2xl' : 'text-tc_4xl' }} text-[rgb(var(--base-color-100))] block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
         @endif
         @if ($rating_value && $review_count)
