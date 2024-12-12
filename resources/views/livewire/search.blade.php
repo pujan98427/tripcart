@@ -96,9 +96,10 @@
                     <div
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
                         <div class="flex justify-between items-center">
-                            <h2 class="text-tc_xl filter-title">
-                                {{ $translations['Sort & Filter'] }}
-                            </h2>
+                            <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
+                                 {{ $translations['Sort & Filter'] }}
+                            </strong>
+
                             <div>
                                 <button onclick="clearFilters()"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
@@ -424,6 +425,7 @@
                                                     <input wire:model.live="filterDifficultyLevels"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
+                                                        {{($difficultyLevel->slug == ($params["difficulty"] ?? null)) ? 'checked' : ''}}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
                                                         class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -446,9 +448,9 @@
                 <div class="w-full mb-8 md:mb-12 ">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-tc_4xl page-title">
+                            <h1 class="text-tc_4xl page-title">
                                 {{ $title }}
-                            </h2>
+                            </h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
@@ -490,9 +492,9 @@
                                                     class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]">
                                                     <x-svgs.CrossSvg />
                                                 </button>
-                                                <h2 class="font-medium filter-title">
+                                                <strong class=" font-medium filter-title">
                                                     {{ $translations['Sort & Filter'] }}
-                                                </h2>
+                                                </strong>
                                                 <button onclick="clearFilters()"
                                                     class="underline-offset-4 clear-btn text-tc_sm font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                                     {{ $translations['Clear all'] }}
@@ -508,7 +510,7 @@
 
                                             <div class="filter-item" x-data="{
                                                 activeDuration: {{ $isDurationAvailable }},
-                                            }">
+                                            }">===
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -934,13 +936,13 @@
                                                         </div>
                                                     @endif
 
-                                                    @if ($trip->defaultPrice !== null)
+                                                    @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <span
                                                             class="z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]">
                                                             <span
                                                                 class="-top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
                                                             <span
-                                                                class="bg-[#FF754C] max-w-[81px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                class="bg-[#FF754C] max-w-[85px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                                 <span
                                                                     x-text="
                                                                         calculateSavingPercentage(
@@ -954,13 +956,13 @@
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-tc_2xl tour-title">
+                                                    <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
                                                             aria-label="link"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">
                                                             {{ $trip->name }}
                                                         </a>
-                                                    </h3>
+                                                    </h2>
 
                                                     <div class="mt-2 text-tc_sm line-clamp-2 description">
                                                         <x-single-editor-description :content="$trip->description" />
@@ -986,7 +988,8 @@
                                                                 </strong>
 
                                                                 <span class="inline-flex gap-2 text-tc_xs">
-                                                                    {{ $trip->difficultyLevel->title }}
+                                                                    <a href='{{url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug])}}' aria-label="link" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
+                                                                        {{ $trip->difficultyLevel->title }}</a>
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
@@ -1020,17 +1023,18 @@
                                                 </div>
                                                 <div class="md:max-w-[211px] w-full">
                                                     @if ($trip->defaultPrice)
-                                                        <div class="flex justify-between gap-6 tour-price">
+                                                        <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-                                                                <p class="text-tc_xs">
-                                                                    {{ $translations['Price/day'] }}
+
+                                                                <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
+                                                                     {{ $translations['Price/day'] }}
                                                                 </p>
-                                                                <strong class="text-tc_sm">
+                                                                <strong class="text-tc_sm text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                         {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="mt-2 text-tc_xs">
+                                                                <p class="mt-2 text-tc_xs text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
                                                                     @else
@@ -1046,26 +1050,32 @@
                                                                     @endif
                                                                 </strong>
                                                             </div>
-                                                            <div class="md:max-w-[85px] md:w-full md:text-right">
-                                                                <p class="text-tc_xs">
-                                                                    {{ $translations['From'] }}
-                                                                    <del class="text-[#DE2D2D]">
-                                                                        @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
-                                                                        @endif
-                                                                    </del>
-                                                                </p>
-                                                                <strong class="text-tc_xl">
+
+                                                            <div class="md:max-w-[100px] md:w-full md:text-right">
+                                                                @if($trip->defaultPrice->crossed_price)
+                                                                    <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
+                                                                         {{ $translations['From'] }}
+                                                                        <del class="text-[#DE2D2D]">
+                                                                            @if ($trip->defaultPrice !== null)
+                                                                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                                                            @endif
+                                                                        </del>
+                                                                    </p>
+                                                                @endif
+                                                                <strong class="text-tc_xl text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="text-tc_xxs">
-                                                                    {{ $translations['You save'] }}
-                                                                    @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
-                                                                    @endif
-                                                                </p>
+                                                                @if($trip->defaultPrice->crossed_price)
+                                                                    <p class="text-tc_xxs font-medium text-[rgb(var(--base-color-100))]">
+                                                                         {{ $translations['You save'] }}
+                                                                        @if ($trip->defaultPrice !== null)
+                                                                            {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        @endif
+                                                                    </p>
+                                                                @endif
+
                                                             </div>
                                                         </div>
                                                     @endif
@@ -1234,9 +1244,10 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                // return Math.ceil(
-                //     ((firstPrice - SecondPrice) / firstPrice) * 100,
-                // );
+                let roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
+                if(roundOffDiscount === 1){
+                    return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
+                }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
             }
             return 0;

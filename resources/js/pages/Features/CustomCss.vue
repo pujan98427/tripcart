@@ -75,7 +75,7 @@ async function storeCustomCss() {
                                 >
                                 <textarea
                                     v-model="custom_css.css"
-                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[380px]"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[380px]"
                                     placeholder="Custom Css">
                                 
                                 </textarea>

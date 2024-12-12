@@ -52,15 +52,13 @@ class PageController extends Controller
         $agency = agency();
         // Define the path to the sitemap file inside the public folder
         $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
-
-        GenerateSitemap::dispatch($agency->domain);
-
-        // Get the sitemap file content
-        $sitemapContent = File::get($path);
-
-        // Return the sitemap content as an XML response
-        return response($sitemapContent, 200)
-            ->header('Content-Type', 'application/xml');
+        // GenerateSitemap::dispatch($agency->domain);
+        if (File::exists($path)) {
+            $sitemapContent = File::get($path);
+            return response($sitemapContent, 200)
+                ->header('Content-Type', 'application/xml');
+        }
+        return response()->json(['error' => 'Sitemap not found'], 404);
     }
 
     public function robots()
@@ -231,7 +229,7 @@ class PageController extends Controller
                 })
                 ->where('posts.id', '!=', $post->id)
                 ->latest('created_at')
-                ->limit(3)
+                ->limit(6)
                 ->get()
                 ->map(function ($post) use ($agency) {
                     $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image,

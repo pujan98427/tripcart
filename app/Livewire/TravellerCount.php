@@ -50,14 +50,16 @@ class TravellerCount extends Component
 
     public function obtainGroupDiscounts(): void
     {
-        $this->prices->each(function ($price) {
-            if ($price->trip_price_category_id === $this->category->id) {
-                $this->tripPrices->each(function ($tripPrice) use ($price) {
+        $this->prices->each(function ($datePrice) {
+            if ($datePrice->trip_price_category_id === $this->category->id) {
+                $this->tripPrices->each(function ($tripPrice) use ($datePrice) {
                     if ($tripPrice->trip_price_category_id === $this->category->id) {
-                        if ($tripPrice->selling_price != $price->selling_price) {
-                            $this->groupDiscounts = $price->groupDiscounts;
-                        } else {
-                            if ($tripPrice->has_group_discount) {
+//                        apply trip date groups discounts if available
+                        if ($datePrice->groupDiscounts->count()) {
+                            $this->groupDiscounts = $datePrice->groupDiscounts;
+                        } else{
+//                            otherwise apply trip groups discounts if available and the selling price is the same
+                            if ($tripPrice->groupDiscounts->count() && ($tripPrice->selling_price == $datePrice->selling_price)) {
                                 $this->groupDiscounts = $tripPrice->groupDiscounts;
                             }
                         }

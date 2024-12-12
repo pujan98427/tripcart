@@ -588,6 +588,6 @@ const saveNote = (note) => {
 </style>
 <style>
 .destination-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 50px !important;
 }
 </style>

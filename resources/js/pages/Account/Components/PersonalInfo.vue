@@ -426,7 +426,7 @@ watch(
                         v-model="profile.bio"
                         v-autoResize
                         rows="2"
-                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
                         placeholder="Enter your bio here..."
                     ></textarea>
                     <ValidationError

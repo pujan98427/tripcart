@@ -23,6 +23,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\URL;
 
 class TripFrontController extends Controller
 {
@@ -68,7 +69,6 @@ class TripFrontController extends Controller
 
         $seo      = $agency->seo;
         $currency = $agency->currency;
-        $currency_code = 'usd';
         $cacheKey = $agency->domain . '_currency_code';
         if(Cache::has($cacheKey)){
             $currency_code = Cache::get($cacheKey);
@@ -83,7 +83,6 @@ class TripFrontController extends Controller
             }
 
             if ($trip) {
-                $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting?: new \stdClass();
                 if ($trip->seoSocialSetting && count($trip->seoSocialSetting) > 0) {
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
@@ -113,10 +112,6 @@ class TripFrontController extends Controller
 
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url       = $this->useAgencyHomePage($agency);
-//                $decodedDescription  = null;
-//                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
-//                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
-//                }
                 $breadcrumbs = [
                     [
                         'url'   => $home_page_url,
@@ -164,7 +159,7 @@ class TripFrontController extends Controller
                             $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
                         })
                         ->whereNotIn('id', [$trip->id])
-                        ->limit(3)
+                        ->limit(6)
                         ->orderBy('created_at', 'desc')
                         ->get();
                     $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
@@ -389,55 +384,54 @@ class TripFrontController extends Controller
                         }
                     }
                 }
-
                 return view('frontend.trip_detail', [
-                    'seo'                    => $seo,
-                    'faq_schemas'            => $faq_schemas,
-                    'itineraries'            => $trip['itineraries'],
+                    'seo'                 => $seo,
+                    'faq_schemas'         => $faq_schemas,
+                    'itineraries'         => $trip['itineraries'],
 //                    'decodedtripDescription' => $decodedDescription,
-                    'breadcrumbs'            => $breadcrumbs,
-                    'breadcrumb_settings'    => $breadcrumb_settings,
-                    'tripType'              => $trip['type'],
-                    'hours'              => $trip['hours'],
-                    'minutes'              => $trip['minutes'],
-                    'tripTitle'              => $trip['title'],
-                    'durationType'           => $trip['duration_type'],
-                    'itinerary_title'        => $trip['itinerary_title'],
-                    'tripDescription'        => $trip['description'],
-                    'tripInfos'              => $savedInfos,
-                    'pricing'                => $trip['pricing'],
-                    'galleries'              => $trip['galleries'],
-                    'slide_galleries'        => $trip['slide_galleries'],
-                    'hasIncludeExcludes'     => $trip['hasIncludeExcludes'],
-                    'includeExcludes'        => $trip['includeExcludes'],
-                    'map'                    => $trip['map'],
-                    'faq_section_title'      => $trip['faq_section_title'],
-                    'faqs'                   => $trip['faqs'],
-                    'other_info'             => $trip['other_info'],
-                    'dates'                  => $trip['dates'],
-                    'cutOfDetail'            => $trip['cutOfDetail'],
-                    'groupDiscounts'         => $trip['groupDiscounts'],
-                    'currency'               => $currency,
-                    'currency_code'          => strtoupper($currency_code),
-                    'highlight'              => $highlight,
-                    'navigations'            => $agency->navigationMenuProvider(),
-                    "seoMataHeaders"         => $seoMataHeaders,
-                    "inquiryFormInfo"        => $inquiryFormInfo,
-                    "related_trips"          => $related_trips,
-                    "formId"                 => $formId,
-                    "tripadvisor_reviews"    => $tripadvisor_reviews,
-                    "google_reviews"         => $google_reviews,
-                    "trustpilot_reviews"     => $trustpilot_reviews,
-                    "review_label"           => $review_label,
-                    "review_count"           => $review_count,
-                    "rating_value"           => $review_count>0? $rating_value/$review_count: 0,
-                    "best_rating"            => $best_rating,
-                    "worst_rating"           => $worst_rating,
-                    "rating_schemas"         => $rating_schemas,
-                    "soldOutFormInfo"        => $soldOutFormInfo,
-                    "soldOutFormId"          => $soldOutFormId,
-                    "siteKey"                => $siteKey,
-                    "preview"               => $isPreview,
+                    'breadcrumbs'         => $breadcrumbs,
+                    'breadcrumb_settings' => $breadcrumb_settings,
+                    'tripType'            => $trip['type'],
+                    'hours'               => $trip['hours'],
+                    'minutes'             => $trip['minutes'],
+                    'tripTitle'           => $trip['title'],
+                    'durationType'        => $trip['duration_type'],
+                    'itinerary_title'     => $trip['itinerary_title'],
+                    'tripDescription'     => $trip['description'],
+                    'tripInfos'           => $savedInfos,
+                    'pricing'             => $trip['pricing'],
+                    'galleries'           => $trip['galleries'],
+                    'slide_galleries'     => $trip['slide_galleries'],
+                    'hasIncludeExcludes'  => $trip['hasIncludeExcludes'],
+                    'includeExcludes'     => $trip['includeExcludes'],
+                    'map'                 => $trip['map'],
+                    'faq_section_title'   => $trip['faq_section_title'],
+                    'faqs'                => $trip['faqs'],
+                    'other_info'          => $trip['other_info'],
+                    'dates'               => $trip['dates'],
+                    'cutOfDetail'         => $trip['cutOfDetail'],
+                    'groupDiscounts'      => $trip['groupDiscounts'],
+                    'currency'            => $currency,
+                    'currency_code'       => strtoupper($currency_code),
+                    'highlight'           => $highlight,
+                    'navigations'         => $agency->navigationMenuProvider(),
+                    "seoMataHeaders"      => $seoMataHeaders,
+                    "inquiryFormInfo"     => $inquiryFormInfo,
+                    "related_trips"       => $related_trips,
+                    "formId"              => $formId,
+                    "tripadvisor_reviews" => $tripadvisor_reviews,
+                    "google_reviews"      => $google_reviews,
+                    "trustpilot_reviews"  => $trustpilot_reviews,
+                    "review_label"        => $review_label,
+                    "review_count"        => $review_count,
+                    "rating_value"        => $review_count > 0 ? $rating_value / $review_count : 0,
+                    "best_rating"         => $best_rating,
+                    "worst_rating"        => $worst_rating,
+                    "rating_schemas"      => $rating_schemas,
+                    "soldOutFormInfo"     => $soldOutFormInfo,
+                    "soldOutFormId"       => $soldOutFormId,
+                    "siteKey"             => $siteKey,
+                    "preview"             => $isPreview,
                 ]);
             } else {
                 abort(404);
@@ -475,24 +469,19 @@ class TripFrontController extends Controller
         }
     }
 
-    private function getTripInfoLink($type, $trip, $destination_slug, $activity_slug, $home_page_url)
+    private function getTripInfoLink($type, $trip, $seo, $home_page_url)
     {
-        switch ($type) {
-            case 'Destination':
-                return $trip->destinations->map(function ($destination) use ($destination_slug, $home_page_url) {
-                    return $destination->url;
-//                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
-                });
-                break;
-            case 'Activities':
-                return $trip->activities->map(function ($activity) use ($activity_slug, $home_page_url) {
-                    return $home_page_url . '/' . $activity_slug . '/' . $activity->slug . '/';
-                });
-                break;
-            default:
-                return '#';
-                break;
-        }
+        return match ($type) {
+            'Destination' => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
+                return $destination->url;
+//                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
+            }),
+            'Activities' => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
+                return $home_page_url.'/'.$seo->activity.'/'.$activity->slug.'/';
+            }),
+            'Difficulty' => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
+            default => '#',
+        };
     }
 
     public function apiTest()
@@ -542,8 +531,7 @@ class TripFrontController extends Controller
             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
             'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip),
-            'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity,
-                $home_page_url),
+            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url),
         ];
     }
 

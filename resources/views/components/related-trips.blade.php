@@ -191,12 +191,13 @@
                         <span
                             class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
                         >
-                            <del
-                                class="text-tc_sm text-alert-red crossed-price"
-                            >
-                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
-                            </del>
-
+                            @if($trip->defaultPrice->crossed_price)
+                                <del
+                                    class="text-tc_sm text-alert-red crossed-price"
+                                >
+                                    {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                </del>
+                            @endif
                             <strong class="text-tc_4xl selling-price">
                                 {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                             </strong>
