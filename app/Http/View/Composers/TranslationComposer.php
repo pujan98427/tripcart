@@ -19,7 +19,7 @@ class TranslationComposer
         $agencyTranslations = [];
         if ($agency = agency()) {
             if (Cache::has('agencyTranslations_' . $agency->id)) {
-                $agencyTranslations = Cache::get('agencyTranslations_' . agency()->id);
+                $agencyTranslations = Cache::get('agencyTranslations_' . $agency->id);
             }else{
                 $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                     $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);

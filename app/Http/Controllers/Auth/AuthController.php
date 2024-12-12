@@ -652,14 +652,10 @@ class AuthController extends Controller
     public function storeCurrentLanguage(Request $request)
     {
         $language = Language::where('id', $request->language_id)->first();
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
         if ($language && $agency) {
             $agency->update(['language_id' => $language->id]);
             switch ($language->name) {
-                case 'English (UK)':
-                case 'English (US)':
-                    $translations = Translation::pluck('english as keywords', 'id')->toArray();
-                    break;
                 case 'Spanish':
                     $translations = Translation::pluck('spanish as keywords', 'id')->toArray();
                     break;
@@ -688,13 +684,13 @@ class AuthController extends Controller
                             'translated_value' => $translation,
                         ]);
                     }
-                    /**
-                     * Clear agency cache
-                     */
-                    $agency_cache_name = "agencyTranslations_" . $agency->id;
-                    Cache::forget($agency_cache_name);
                 }
             }
+            /**
+             * Clear agency cache
+             */
+            $agency_cache_name = "agencyTranslations_" . $agency->id;
+            Cache::forget($agency_cache_name);
             return ApiResponse::success([], 'Saved!', 200);
         }else{
             return ApiResponse::error([], 'Invalid langauage selected', 422);
@@ -848,6 +844,6 @@ class AuthController extends Controller
          */
         $agency_cache_name = "agencyTranslations_" . $agency->id;
         Cache::forget($agency_cache_name);
-        return ApiResponse::success([], 'Saved !', 200);
+        return ApiResponse::success([], 'Saved!', 200);
     }
 }
