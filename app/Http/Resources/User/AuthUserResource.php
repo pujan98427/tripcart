@@ -25,11 +25,16 @@ class AuthUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = userAgency();
-
-        $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
-        $permissionsArray = json_decode($permissionsJson);
+        // dd($agency);
+        $permissions = auth()->check() ? auth()->user()->permissions()->where('agency_id', $agency->id)->pluck('name')->toArray() : 0;
+        // dd($permissions);
+        // $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
+        // $permissionsArray = json_decode($permissionsJson);
+        $permissionsArray = new \stdClass();
+        $permissionsArray->permissions = $permissions;
+        $permissionsArray->roles = [];
         $permissionsArray->permissions[] = auth()->user()->getUserType();
-
+        // dd($permissionsArray);
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
 
         if ($agency) {

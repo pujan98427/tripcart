@@ -40,6 +40,7 @@ use App\Models\Country;
 use App\Models\GatewayMethodConset;
 use App\Models\Post;
 use App\Models\SequenceEntry;
+use App\Models\UserAgency;
 use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
 use Carbon\Carbon;
@@ -48,6 +49,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Permission;
 use Stripe\OAuth;
 
 class AuthController extends Controller
@@ -192,20 +194,19 @@ class AuthController extends Controller
                 /*
                  * Send agency site deleted email to admin
                  */
-                $feedBackUrl = config('travel-sass.feedback_url');
                 $admin = User::find($agency->user_id);
-                $admin->notify(new AgencyDeletedNotification($feedBackUrl));
-
-                /*
-                 * Delete agency related data
-                 */
-                GatewayMethodConset::where('agency_id', $agency->id)->delete();
+                $admin->notify(new AgencyDeletedNotification());
 
                 /**
                  * Delete posts
                  */
                 Post::where('agency_id', $agency->id)->delete();
                 BlogPage::where('agency_id', $agency->id)->delete();
+
+                /*
+                 * Delete agency related data
+                 */
+                GatewayMethodConset::where('agency_id', $agency->id)->delete();
 
                 /*
                  * Delete user
@@ -331,29 +332,44 @@ class AuthController extends Controller
             /*
              * Create or update user
              */
+            $user = User::where('email', $request->email)->first();
             $returnMessage = 'User added successfully.';
-            if (isset($request->id) and !blank($request->id)) {
-                $user = User::findOrFail($request->id);
-                $returnMessage = 'User updated successfully.';
-            } else {
-                /**
-                 * While creating new user
-                 * Return with error message if number of user exceeds subscribed plan.
-                 */
-                if (!$this->canAddUser()) {
-                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+            if (!$user) {
+                if (isset($request->id) and !blank($request->id)) {
+                    $user = User::findOrFail($request->id);
+                    $returnMessage = 'User updated successfully.';
+                } else {
+                    /**
+                     * While creating new user
+                     * Return with error message if number of user exceeds subscribed plan.
+                     */
+                    if (!$this->canAddUser()) {
+                        return ApiResponse::error([], "You have exceeded the user limit.", 422);
+                    }
+                    $user = new User();
+                    $user->password = Hash::make(Str::random(15));
                 }
-                $user = new User();
-                $user->password = Hash::make(Str::random(15));
+                $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
+                $user->first_name = $request->first_name;
+                $user->last_name = $request->last_name;
+                $user->email = $request->email;
+                // $user->designation = $request->designation;
+                $user->agency_id = $agency->id;
+                $user->user_type = UserType::TRAVELAGENT;
+                $user->save();
             }
-            $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
-            $user->first_name = $request->first_name;
-            $user->last_name = $request->last_name;
-            $user->email = $request->email;
-            $user->designation = $request->designation;
-            $user->agency_id = $agency->id;
-            $user->user_type = UserType::TRAVELAGENT;
-            $user->save();
+
+            /**
+             * Add user to multi agency table (user_agencies)
+             */
+            $checkUserAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $agency->id)->first();
+            if (!$checkUserAgency) {
+                $userAgency = new UserAgency();
+                $userAgency->user_id = $user->id;
+                $userAgency->agency_id = $agency->id;
+                $userAgency->designation = $request->designation;
+                $userAgency->save();
+            }
 
             /**
              * Store user to Brevo
@@ -365,11 +381,23 @@ class AuthController extends Controller
              */
             $userPermissionInput = $request->permission;
             if (!blank($userPermissionInput)) {
-                foreach ($userPermissionInput as $key => $value) {
+                foreach ($userPermissionInput as $permissionName => $value) {
                     if ($value) {
-                        $user->givePermissionTo($key);
+                        // dd($agency->id);
+                        // $user->givePermissionTo($permissionName, $agency->id);
+                        $permission = Permission::where('name', $permissionName)->first();
+                        /**
+                         * Update agency id in model_has_permissions table
+                         */
+                        DB::table('model_has_permissions')
+                            ->insert([
+                                'permission_id' => $permission->id,
+                                'model_id' => $user->id,
+                                'model_type' => get_class($user),
+                                'agency_id' => $agency->id
+                            ]);
                     } else {
-                        $user->revokePermissionTo($key);
+                        $user->revokePermissionTo($permissionName);
                     }
                 }
             }
@@ -498,18 +526,19 @@ class AuthController extends Controller
 
             /*
              * Get users
+             * Exclude user with user_type = TRAVELADMIN
              */
-            $query = User::query();
+            $query = UserAgency::query();
+            $query->whereNot('user_id', $agency->user_id);
             $query->where('agency_id', $agency->id);
-            $query->where('user_type', '<>', UserType::TRAVELADMIN->value);
             if (!blank($filter)) {
-                $query->where(function ($q) use ($filter) {
-                    $q->orWhere('first_name', 'LIKE', '%' . $filter . '%');
+                $query->whereHas('user', function ($q) use ($filter) {
+                    $q->where('first_name', 'LIKE', '%' . $filter . '%');
                     $q->orWhere('last_name', 'LIKE', '%' . $filter . '%');
                 });
             }
-
-            $result = $query->paginate($perPage)->withQueryString();
+            $userAgency = $query->paginate($perPage)->withQueryString();
+            $result = $userAgency->pluck('user');
             $users = (new UserPaginatedResource($result))->response()->getData(true);
 
             return ApiResponse::successObject($users, 'success', 200);
@@ -526,13 +555,13 @@ class AuthController extends Controller
              */
             $authUser = auth()->user();
             $agency = $authUser->agency;
-
+            // dd($agency, $authUser);
             /*
              * Get user
              */
             $query = User::query();
             $query->where('id', $userId);
-            $query->where('agency_id', $agency->id);
+            // $query->where('agency_id', $agency->id);
             $result = $query->firstOrFail();
             $user = new PublicUserResource($result);
 

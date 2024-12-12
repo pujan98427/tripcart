@@ -364,7 +364,7 @@ let routes = [
         name: "my-agencies",
         component: importPageFromDir("Agency", "MyAgencies"),
         meta: {
-            title: "Agencies", 
+            title: "Agencies",
             auth: true,
         },
     },

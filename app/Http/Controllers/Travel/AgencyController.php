@@ -431,9 +431,21 @@ class AgencyController extends Controller
         $request->validate([
             'agency_id' => 'required|integer'
         ]);
+
         $agencyId = $request->agency_id;
         $authUser = auth()->user();
         $userAgency = UserAgency::where('user_id', $authUser->id)->where('agency_id', $agencyId)->first();
+
+        /**
+         * Check if user has agency.
+         */
+        if (!$userAgency) {
+            return ApiResponse::error([], 'Agency not found.');
+        }
+
+        /**
+         * Update user agency id
+         */
         if ($userAgency) {
             $authUser->agency_id = $agencyId;
             $authUser->save();

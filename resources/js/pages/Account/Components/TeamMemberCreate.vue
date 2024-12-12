@@ -84,10 +84,10 @@ onBeforeMount(async () => {
             <router-link
                 :to="{ name: 'team-management' }"
                 class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
-                >
+            >
                 <ArrowLeftSvg />
             </router-link>
-            {{ route.params.id ? 'Update User' : 'Add New User'}}
+            {{ route.params.id ? "Update User" : "Add New User" }}
         </h2>
         <p class="text-base-70 text-sm mt-2">
             New user account creation and site access.
@@ -164,88 +164,89 @@ onBeforeMount(async () => {
                 </div>
             </div>
             <!-- form field -->
-            <div class="border-t border-base-30"></div>
+            <template v-if="can('travel_admin')">
+                <div class="border-t border-base-30"></div>
 
-            <!-- form field -->
-            <div
-                class="flex flex-col md:flex-row gap-4"
-                v-if="can('travel_admin')"
-            >
-                <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-60"
-                        >Permissions</label
+                <!-- form field -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="basis-[248px]">
+                        <label
+                            for="trip"
+                            class="text-sm font-semibold text-base-60"
+                            >Permissions</label
+                        >
+                    </div>
+                    <div
+                        class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl"
                     >
-                </div>
-                <div
-                    class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl"
-                >
-                    <div class="">
+                        <div class="">
+                            <div class="flex items-center justify-between">
+                                <label
+                                    for="trip"
+                                    class="text-sm inline-flex gap-2 font-medium text-base-100"
+                                >
+                                    <span class="text-base-50">
+                                        <UserCheckSvg />
+                                    </span>
+                                    Allow Admin Access</label
+                                >
+                                <SwitchToggle
+                                    v-model="userAccess.admin_access"
+                                    @update:model-value="setAdminAccess"
+                                />
+                            </div>
+
+                            <div
+                                class="bg-primary-10 rounded-lg text-sm text-base-80 mt-4 px-4 py-2.5"
+                            >
+                                Enabling this access will provide your team
+                                member full access to your site.
+                            </div>
+                        </div>
                         <div class="flex items-center justify-between">
                             <label
                                 for="trip"
                                 class="text-sm inline-flex gap-2 font-medium text-base-100"
                             >
-                                <span class="text-base-50">
-                                    <UserCheckSvg />
-                                </span>
-                                Allow Admin Access</label
-                            >
+                                <span class="text-base-50"><TripSvg /></span>
+                                Manage Tours
+                            </label>
                             <SwitchToggle
-                                v-model="userAccess.admin_access"
-                                @update:model-value="setAdminAccess"
+                                v-model="userAccess.manage_tours"
+                                :disabled="adminAccess"
                             />
                         </div>
-
-                        <div
-                            class="bg-primary-10 rounded-lg text-sm text-base-80 mt-4 px-4 py-2.5"
-                        >
-                            Enabling this access will provide your team member
-                            full access to your site.
+                        <div class="border-t border-base-30"></div>
+                        <div class="flex items-center justify-between">
+                            <label
+                                for="trip"
+                                class="text-sm inline-flex gap-2 font-medium text-base-100"
+                            >
+                                <span class="text-base-50"><PinSvg /></span>
+                                Manage Posts
+                            </label>
+                            <SwitchToggle
+                                v-model="userAccess.manage_posts"
+                                :disabled="adminAccess"
+                            />
+                        </div>
+                        <div class="border-t border-base-30"></div>
+                        <div class="flex items-center justify-between">
+                            <label
+                                for="trip"
+                                class="text-sm inline-flex gap-2 font-medium text-base-100"
+                            >
+                                <span class="text-base-50"><FileSvg /></span>
+                                Manage Pages
+                            </label>
+                            <SwitchToggle
+                                v-model="userAccess.manage_pages"
+                                :disabled="adminAccess"
+                            />
                         </div>
                     </div>
-                    <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50"><TripSvg /></span>
-                            Manage Tours
-                        </label>
-                        <SwitchToggle
-                            v-model="userAccess.manage_tours"
-                            :disabled="adminAccess"
-                        />
-                    </div>
-                    <div class="border-t border-base-30"></div>
-                    <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50"><PinSvg /></span>
-                            Manage Posts
-                        </label>
-                        <SwitchToggle
-                            v-model="userAccess.manage_posts"
-                            :disabled="adminAccess"
-                        />
-                    </div>
-                    <div class="border-t border-base-30"></div>
-                    <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50"><FileSvg /></span>
-                            Manage Pages
-                        </label>
-                        <SwitchToggle
-                            v-model="userAccess.manage_pages"
-                            :disabled="adminAccess"
-                        />
-                    </div>
                 </div>
-            </div>
+            </template>
 
             <div class="border-t border-base-30 pb-2"></div>
 

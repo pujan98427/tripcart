@@ -9,10 +9,12 @@ interface PropsInterface {
     main?: boolean;
     classes?: string;
     location?: NameType;
+    showAgency?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     location: "/login",
+    showAgency: true,
 });
 
 const logoURL = computed<string>(() => {
@@ -48,6 +50,7 @@ onBeforeMount(() => {
                 alt="site logo"
         /></router-link>
         <span
+            v-if="userAgency && props.showAgency"
             class="ml-3 text-[12px] inline-flex leading-[18px] text-white items-center font-medium rounded-full py-0.5 px-1.5 bg-white/20"
             ><span class="w-2 h-2 mr-1 rounded-full bg-white"></span
             >{{ userAgency?.title }}</span
