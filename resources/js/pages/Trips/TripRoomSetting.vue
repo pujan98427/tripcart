@@ -218,23 +218,23 @@ async function update(is_toaster = true) {
                             class="border-b border-base-30 last:border-b-0"
                         >
                             <td
-                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px] text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px]  text-base-100 text-left align-middle"
                             >
                                 {{ tripRoom.room_type }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium w-[240px] text-sm text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium w-[240px]  text-base-100 text-center align-middle"
                             >
                                 {{ tripRoom.no_of_guests }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm w-[240px] text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium  w-[240px] text-base-100 text-center align-middle"
                             >
                                 <Input
                                     type="number"
-                                    class="w-[192px] font-medium remove-spin-button"
+                                    class="w-[192px]  font-medium remove-spin-button"
                                     placeholder="250"
                                     v-model="tripRoom.price"
                                     v-numericOnly

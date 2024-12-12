@@ -34,6 +34,7 @@ const toast = createToaster();
 
 const editable = ref(false);
 const paymentComplete = ref(true);
+const roundOffDiscount = ref(0);
 const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
@@ -219,6 +220,7 @@ async function fetchBooking(): void {
         price_details.value = response.data.data.price_details;
         price_categories.value = response.data.data.price_categories;
         paymentComplete.value = response.data.data.booking.is_payment_settled;
+        roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
     } catch (error) {
         toast.error(error.response.data.message);
@@ -1098,7 +1100,7 @@ const markAsComplete = (): void => {
                                             rows="2"
                                             v-model="booking.note"
                                             :readonly="!editable"
-                                            class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
                                             placeholder="Enter your notes here..."
                                         ></textarea>
                                         <ValidationError
@@ -1250,7 +1252,12 @@ const markAsComplete = (): void => {
                                                     v-if="price_detail.discount > 0"
                                                     class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                 >
-                                                  {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                    <span v-if="roundOffDiscount == 0">
+                                                        {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                    </span>
+                                                    <span v-else>
+                                                        {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
+                                                    </span>
                                                 </span>
                                                 </span>
                                                 <strong class="font-semibold text-base-100 text-sm">

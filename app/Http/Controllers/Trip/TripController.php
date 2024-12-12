@@ -407,8 +407,11 @@ class TripController extends Controller
         } else {
             $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
         }
-        $currency = auth()->user()->agency->currency;
-        return ['trips' => TripPageBuilderResource::collection($trips), 'currency' => $currency];
+        $agency = auth()->user()->agency;
+        $currency = $agency->currency;
+        $roundOffDiscount = $agency->getValue('round_off_discount');
+
+        return ['trips' => TripPageBuilderResource::collection($trips), 'currency' => $currency, 'roundOffDiscount' => $roundOffDiscount];
     }
 
     public function generateSlug(Request $request)
