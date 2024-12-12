@@ -54,8 +54,12 @@
                         </a>
                     </p>
                 </div>
-            </form>
-        
+            </form>        
+        </div>
+        <div id="success-toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999] hidden">
+            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+                <p>The password reset link has been successfully sent to your email. Please check your inbox.</p>
+            </div>
         </div>
     </div>
 @endsection
@@ -95,7 +99,11 @@
                         },
                     );
                     if (response.data.status == 'success') {
-                        displaySuccessMessage(response.data.message);
+                        const successWrapper = document.getElementById('success-toast-body');
+                        successWrapper.classList.remove('hidden');
+                        setTimeout(() => {
+                            hideSuccessAlert()
+                        }, 5000);
                         form.reset();
                     } else {
                         displayErrorMessage(response.data.message);
@@ -125,10 +133,6 @@
             }
         }
 
-        function displaySuccessMessage(message) {
-            console.log("displaySuccessMessage", message);            
-        }
-
         function showLoading(button) {
             // Change button text to loading and add a spinner
             button.disabled = true;
@@ -145,11 +149,17 @@
             );
             button.innerHTML = ''; // Clear the button text
             button.appendChild(loadingSpinner);
+            hideSuccessAlert();
         }
 
         function hideLoading(button) {
             button.disabled = false;
             button.innerHTML = 'Reset My Password';
+        }
+
+        function hideSuccessAlert(){
+            const successWrapper = document.getElementById('success-toast-body');
+            successWrapper.classList.add('hidden');
         }
     </script>
 @endpush
