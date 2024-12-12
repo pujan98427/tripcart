@@ -84,6 +84,22 @@ export async function getCurrentCountry(ip) {
     return await Api().get("/auth/current-country?ip=" + ip);
 }
 
+export async function getCurrentLanguage() {
+    return await Api().get("/auth/current-language");
+}
+
+export async function storeCurrentLanguage(formData) {
+    return await Api().post("/auth/store-language", formData);
+}
+
+export async function getTranslationText(translated_page,untranslated_page, filter) {
+    return await Api().get("/auth/translation-text?translated_page=" + translated_page + "&untranslated_page=" + untranslated_page+ "&perPage=" + filter.perPage + "&search=" + filter.search);
+}
+
+export async function storeTranslation(formData) {
+    return await Api().post("/auth/store-translation", formData);
+}
+
 export async function storeOnboarding() {
     return await Api().post("/auth/store-onboarding");
 }
