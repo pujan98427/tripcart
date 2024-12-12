@@ -413,7 +413,7 @@
                         :seoTripSlug="$seo->trip"
                         :seoDestinationSlug="$seo->destination"
                         :currency="$currency"
-                        title="Related Tours"
+                        :title="$translations['Related Tours']"
                     />
                 </section>
             </div>
