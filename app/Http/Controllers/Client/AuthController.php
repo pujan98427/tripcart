@@ -21,7 +21,7 @@ class AuthController extends Controller
             ]);
         } else {
             return response()->json([
-                'message' => 'The provided credentials are incorrect.'
+                'message' => 'These credentials do not match our records.'
             ]);
         }
     }
