@@ -136,10 +136,6 @@ watch(
 );
 
 const updateTranslation = useDebounceFn(async(keyword) => {
-    if (!companyProfile.value.language_id) {
-        toast.error("Please select language first");
-        return;
-    }
     const formData = {
         keyword: keyword.keyword,
         translated_value: keyword.translation,
@@ -196,8 +192,8 @@ const updateTranslation = useDebounceFn(async(keyword) => {
             </div>
 
             <div class="border-t border-base-20 mt-6 mb-2.5"></div>
-            <div class="border-b border-base-20 mb-8 flex items-center justify-between">
-                <nav aria-label="Tabs" class="-mb-px flex self-end gap-1">
+            <div class="border-b border-base-20 mb-8 flex justify-between">
+                <nav aria-label="Tabs" class="-mb-px flex gap-1">
                     <button
                         v-for="(item, index) in navigation"
                         :key="`tab-${index}`"
@@ -205,8 +201,8 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                         :class="[
                             currentIntegration.key == item.key
                                 ? 'bg-primary-100 text-white'
-                                : '  hover:bg-primary-100 text-base-80 hover:text-white ',
-                            'inline-flex items-center  rounded-t-md  px-3 py-3.5 text-sm font-medium transition-all duration-300 ease-in-out',
+                                : '  hover:bg-primary-100 hover:text-white ',
+                            'inline-flex items-center b rounded-t-md  p-3 text-sm font-medium transition-all duration-300 ease-in-out',
                         ]"
                     >
                         {{ item.label }}({{ item.value }})
@@ -241,7 +237,6 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                                 >
                                 <Input
                                     type="text"
-                                    class="flex-1"
                                     v-model="keyword.translation"
                                     @blur="updateTranslation(keyword)"
                                     placeholder="Your text here..."
@@ -254,7 +249,7 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                             untranslated.meta && untranslated.meta.total > filter.perPage
                         "
                         :meta="untranslated.meta"
-                        :class="'pb-0 mt-4 px-0'"
+                        :class="'pb-0'"
                         :links="untranslated.links"
                         @buttonClicked="paginationUntranslatedData"
                     ></Pagination>
@@ -282,7 +277,6 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                                 >
                                 <Input
                                     type="text"
-                                    class="flex-1"
                                     @blur="updateTranslation(keyword)"
                                     v-model="keyword.translation"
                                     placeholder="Your text here..."
@@ -295,7 +289,7 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                             translated.meta && translated.meta.total > filter.perPage
                         "
                         :meta="translated.meta"
-                        class="pb-0 mt-4 px-0"
+                        :class="'pb-0'"
                         :links="translated.links"
                         @buttonClicked="paginationTranslatedData"
                     ></Pagination>
