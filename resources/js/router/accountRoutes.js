@@ -96,6 +96,14 @@ export default [
                     title: "Cache",
                 },
             },
+            {
+                path: "/account/translation",
+                name: "translation",
+                component: importFromComponentDir("Components", "Translation"),
+                meta: {
+                    title: "Translation",
+                },
+            },
         ],
     },
 ];

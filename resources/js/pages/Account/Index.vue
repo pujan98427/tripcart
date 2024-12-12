@@ -73,6 +73,12 @@ const allMenuItems = [
         to: { name: "cache-settings" },
         permission: "admin_access | travel_admin",
     },
+    {
+        type: "ITEM",
+        label: "Translation",
+        to: { name: "translation" },
+        permission: "admin_access | travel_admin",
+    },
 ];
 
 const route = useRoute();
@@ -81,6 +87,7 @@ const checkActiveRoute = (item) => {
 };
 async function initData() {
     await accountStore.dispatchGetCountries();
+    await accountStore.dispatchGetLanguages();
     await accountStore.dispatchGetTimezones();
     await accountStore.dispatchGetAgencyProfile();
 }

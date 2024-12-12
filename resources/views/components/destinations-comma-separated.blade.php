@@ -2,7 +2,7 @@
 
 <div class="flex max-[767px]:justify-between md:items-baseline  dest-list {{$class}} "  x-data="{showMoreData: false}"  x-cloak>
     @if ($showLabel)
-        <strong class="font-semibold   flex-[0_0_110px] ">Destinations:</strong>
+        <strong class="font-semibold   flex-[0_0_110px] ">{{ $translations['Destinations'] }}:</strong>
     @endif
     <div    id="destinations-show-less-{{$tripId}}" x-show="!showMoreData" >
             @foreach ($destinations->slice(0,2) as $destination)
@@ -17,7 +17,7 @@
             <span
                 class="admin cursor-pointer text-[rgb(var(--primary-color-100))] inline-block hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 x-on:click="showMoreData = !showMoreData">
-                    +{{ $remainingCount }} more
+                    +{{ $remainingCount }} {{ $translations['more'] }}
                 </span>
         @endif
     </div>
@@ -31,7 +31,7 @@
             <span
                 class="admin  cursor-pointer  text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  font-normal"
                 x-on:click="showMoreData = !showMoreData">
-                show less
+                {{ $translations['show less'] }}
             </span>
     </div>
 </div>

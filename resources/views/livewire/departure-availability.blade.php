@@ -1,7 +1,7 @@
 <div>
     <div x-data="bookingComponent()" x-init="init">
         <div>
-            <h2 class="text-tc_4xl title">Booking</h2>
+            <h2 class="text-tc_4xl title">{{ $translations['Booking'] }}</h2>
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
                     <div class="lg:grid grid-cols-6 gap-4 hidden mb-14">
@@ -64,9 +64,9 @@
                                             class="absolute inline-block -top-2 z-50 group-discount"
                                         >
                                             <button
-                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
+                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xxs sm:text-tc_xs relative z-[0]"
                                             >
-                                                Group Discount Available
+                                                {{ $translations['Group Discount Available'] }}
                                             </button>
 
                                             <div
@@ -79,12 +79,12 @@
                                                         <strong
                                                             class="font-medium traveller-count"
                                                         >
-                                                            No. of Travellers
+                                                            {{ $translations['No. of Travellers'] }}
                                                         </strong>
                                                         <strong
                                                             class="font-medium price-per-person"
                                                         >
-                                                            Price/Person
+                                                            {{ $translations['Price/Person'] }}
                                                         </strong>
                                                     </div>
                                                     <div
@@ -114,7 +114,7 @@
                                                                             <span
                                                                                 x-text="discount.max_person ? discount.max_person : 'Unlimited'"
                                                                             ></span>
-                                                                            Pax
+                                                                            {{ $translations['Pax'] }}
                                                                         </span>
                                                                         <span
                                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
@@ -143,7 +143,7 @@
                                                                         ></span>
                                                                         -
                                                                         <span x-text="discount.max_person ?? 'Unlimited'"></span>
-                                                                        Pax
+                                                                        {{ $translations['Pax'] }}
                                                                     </span>
                                                                     <span
                                                                         class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
@@ -161,7 +161,7 @@
                                     </template>
                                     <template x-if="date.price.discount && date.available != 0">
                                         <span
-                                            class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
+                                            class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
                                             x-text="date.price.discount_percentage + '%' + ' off'"
                                         ></span>
                                     </template>
@@ -178,12 +178,12 @@
                                                         x-text="date.start.day"
                                                     ></span>
                                                     <strong
-                                                        class="text-tc_xl block start-date"
+                                                        class="text-tc_xl text-[rgb(var(--base-color-100))] block start-date"
                                                         x-text="date.start.date"
                                                     ></strong>
                                                 </div>
                                             </div>
-                                            <span>
+                                            <span class="text-[rgb(var(--base-color-40))]">
                                                 <!-- Replace with your SVG component -->
                                                 <x-svgs.ArrowCircleRightSvg />
                                             </span>
@@ -194,7 +194,7 @@
                                                         x-text="date.end.day"
                                                     ></span>
                                                     <strong
-                                                        class="text-tc_xl block end-date"
+                                                        class="text-tc_xl text-[rgb(var(--base-color-100))] block end-date"
                                                         x-text="date.end.date"
                                                     ></strong>
                                                 </div>
@@ -205,12 +205,12 @@
                                         >
                                             <div class="space-y-1 text-center">
                                                 <strong
-                                                    class="text-tc_2xl block selling-rpice"
+                                                    class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
                                                     x-text="currency + date.price.selling"
                                                 ></strong>
                                                 <span
                                                     x-show="date.price.crossed != 0"
-                                                    class="inline-block lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
+                                                    class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
                                                     x-text="currency + date.price.crossed"
                                                 ></span>
                                             </div>
@@ -223,14 +223,14 @@
                                                             class="block font-semibold date"
                                                             x-text="date.available"
                                                         ></span>
-                                                        <span class="block">
-                                                            Available
+                                                        <span class="block text-[rgb(var(--base-color-100))]">
+                                                            {{ $translations['available'] }}
                                                         </span>
                                                     </span>
                                                 </template>
                                                 <template x-if="date.available == 0">
                                                     <span class="block text-[#F04438]">
-                                                        Sold Out
+                                                        {{ $translations['Sold Out'] }}
                                                     </span>
                                                 </template>
                                             </div>
@@ -251,7 +251,7 @@
                                                         aria-disabled="true"
                                                         aria-label="link"
                                                     >
-                                                        Sold Out
+                                                        {{ $translations['Sold Out'] }}
                                                     </a>
                                                 @endif
                                             </template>
@@ -262,7 +262,7 @@
                                                     aria-label="link"
                                                     >
 
-                                                        Book Now
+                                                        {{ $translations['Book Now'] }}
                                                     </a>
                                                 @else
                                                     <a
@@ -270,7 +270,7 @@
                                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                         aria-label="link"
                                                     >
-                                                        Book Now
+                                                        {{ $translations['Book Now'] }}
                                                     </a>
                                                 @endif
                                             </template>

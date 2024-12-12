@@ -8,6 +8,12 @@ export type Country = {
     flag_emoji: string;
 }
 
+export type Language = {
+    id: number;
+    name: string;
+    flag_emoji: string;
+}
+
 export type Timezone = {
     id: number;
     text: string;

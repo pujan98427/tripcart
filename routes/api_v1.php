@@ -75,6 +75,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/countries', [\App\Http\Controllers\CountryController::class, 'getCountries']); // tested
 Route::get('/timezones', [\App\Http\Controllers\CountryController::class, 'getTimezones']); // tested
+Route::get('/languages', [\App\Http\Controllers\CountryController::class, 'getLanguages']); // tested
 Route::post('/upload-file', [FileController::class, 'upload']);
 Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
@@ -116,6 +117,10 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
         Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
         Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
+        Route::get('current-language', [AuthController::class, 'getCurrentLanguage']);
+        Route::post('store-language', [AuthController::class, 'storeCurrentLanguage']);
+        Route::get('translation-text', [AuthController::class, 'getTranslationText']);
+        Route::post('store-translation', [AuthController::class, 'storeCurrentTranslation']);
     });
 
     /**
