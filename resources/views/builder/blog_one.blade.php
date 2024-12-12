@@ -76,7 +76,7 @@
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
-                        <h2 class="text-tc_4xl">
+                        <h3 class="text-tc_4xl">
                             <a
                                 href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"
                                 aria-label="link"
@@ -84,7 +84,7 @@
                             >
                                 {{ $posts->first()->title }}
                             </a>
-                        </h2>
+                        </h3>
                         @if ($posts->first()->short_description)
                             <p class="mt-2">
                                 {{ $posts->first()->short_description }}
