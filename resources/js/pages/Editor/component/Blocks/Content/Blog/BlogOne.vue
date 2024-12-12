@@ -197,14 +197,14 @@ const getPostsData = async () => {
                             </div>
                         </figure>
                         <div class="pt-6 px-6">
-                            <h2 class="text-tc_4xl blog-title">
+                            <h3 class="text-tc_4xl blog-title">
                                 <a
                                     href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >Maximizing Your Wanderlust: How We Enhances
                                     Exploration</a
                                 >
-                            </h2>
+                            </h3>
                             <p class="mt-2 blog-description">
                                 Learn how features like destination insights,
                                 local recommendations, and interactive maps
@@ -246,14 +246,14 @@ const getPostsData = async () => {
                                     >
                                 </span>
                             </div>
-                            <h2 class="text-xl mt-3">
+                            <h3 class="text-xl mt-3">
                                 <a
                                     href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >Maximizing Your Wanderlust: How We Enhances
                                     Exploration</a
                                 >
-                            </h2>
+                            </h3>
                         </div>
                     </div>
                 </div>
@@ -292,13 +292,13 @@ const getPostsData = async () => {
                             </div>
                         </figure>
                         <div class="pt-6 px-6">
-                            <h2 class="text-tc_4xl blog-title">
+                            <h3 class="text-tc_4xl blog-title">
                                 <a
                                     href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >{{ postsData[0].title }}</a
                                 >
-                            </h2>
+                            </h3>
 
                             <p
                                 class="mt-2 blog-description"
@@ -349,7 +349,7 @@ const getPostsData = async () => {
                                         >
                                     </div>
                                 </div>
-                                <h2
+                                <h3
                                     class="text-tc_lg"
                                     :class="
                                         post.post_categories.length > 0
@@ -362,7 +362,7 @@ const getPostsData = async () => {
                                         class="hover:text-[rgb(var(--primary-color-100))] blog-title"
                                         >{{ post.title }}</a
                                     >
-                                </h2>
+                                </h3>
                             </div>
                         </div>
                     </template>
