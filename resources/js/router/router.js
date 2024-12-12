@@ -17,7 +17,9 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
     document.title = `Tripcart - ${to.meta.title}`;
-
+    if(to.name=='NotFound'){
+        window.location.href='/not-found'
+    }
     /**
      * Check if user is subscribed / trial remaining days
      * If not subscribed, redirect to plans page
