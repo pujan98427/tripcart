@@ -40,7 +40,8 @@ class ClientController extends Controller
      */
     public function forgotPassword()
     {
-        return view('client.auth.forget-password');
+        $navigations = agency()->navigationMenuProvider();
+        return view('client.auth.forget-password', compact('navigations'));
     }
     /**
      * Display the set forget password view.

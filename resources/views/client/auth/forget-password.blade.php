@@ -1,10 +1,9 @@
 @extends("layouts.master", ["class" => "pages"])
 @section("content")
-    {{--
-        <div class="shadow-11">
+    <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
-        </div>
-    --}}
+    </div>
+
     <div class="my-10 md:my-20">
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
             <div
@@ -34,7 +33,13 @@
                         >
                             Email Address
                         </label>
-                        <p class="text-red-500 mt-1.5 text-tc_sm">email Error msg here</p>
+                        <span class="text-alert-red text-tc_xs flex items-start my-2 hidden" id="error-block-wrapper">
+                            <span class="inline-block mr-2 align-middle">
+                                <svg width="17" height="18" viewBox="0 0 17 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.5 7.47217V4.5555M8.5 10.3888H8.50833M6.75 14.7222L7.96667 16.3444C8.1476 16.5856 8.23807 16.7063 8.34897 16.7494C8.44611 16.7872 8.55389 16.7872 8.65103 16.7494C8.76193 16.7063 8.8524 16.5856 9.03333 16.3444L10.25 14.7222C10.4943 14.3965 10.6164 14.2336 10.7654 14.1092C10.9641 13.9435 11.1986 13.8262 11.4504 13.7668C11.6393 13.7222 11.8429 13.7222 12.25 13.7222C13.4149 13.7222 13.9973 13.7222 14.4567 13.5319C15.0693 13.2781 15.556 12.7914 15.8097 12.1789C16 11.7194 16 11.137 16 9.97217V5.22217C16 3.82204 16 3.12197 15.7275 2.58719C15.4878 2.11679 15.1054 1.73434 14.635 1.49465C14.1002 1.22217 13.4001 1.22217 12 1.22217H5C3.59987 1.22217 2.8998 1.22217 2.36502 1.49465C1.89462 1.73434 1.51217 2.11679 1.27248 2.58719C1 3.12197 1 3.82204 1 5.22217V9.97217C1 11.137 1 11.7194 1.1903 12.1789C1.44404 12.7914 1.93072 13.2781 2.54329 13.5319C3.00272 13.7222 3.58515 13.7222 4.75 13.7222C5.15715 13.7222 5.36072 13.7222 5.54959 13.7668C5.80141 13.8262 6.03593 13.9435 6.23458 14.1092C6.38357 14.2336 6.50571 14.3965 6.75 14.7222Z" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>    </span>
+                            <span id="error-title">These credentials do not match our records.</span>
+                        </span>
                     </div>
 
                     <x-button type="submit" class="py-2.5 !font-bold w-full px-4">
@@ -90,10 +95,7 @@
                         },
                     );
                     if (response.data.status == 'success') {
-                        // Display success message below the submit button
                         displaySuccessMessage(response.data.message);
-
-                        // Reset the form input field
                         form.reset();
                     } else {
                         displayErrorMessage(response.data.message);
@@ -101,23 +103,10 @@
                 } catch (error) {
                     const errors = error?.response?.data?.errors;
                     if (errors) {
-                        // Since there's only one input (email), show errors for email
-                        const emailInput = form.querySelector('[name="email"]');
-                        if (emailInput) {
-                            const errorElement =
-                                document.createElement('small');
-                            errorElement.classList.add(
-                                'error-message',
-                                'text-red-500',
-                                'block',
-                                'mt-1',
-                            );
-                            errorElement.textContent =
-                                errors.email?.join(', ') || 'An error occurred';
-                            emailInput
-                                .closest('.pw-hide')
-                                .appendChild(errorElement);
-                        }
+                        const firstError = Object.values(errors)[0];
+                        displayErrorMessage(typeof firstError=='object'?firstError[0]:firstError);
+                    } else {
+                        displayErrorMessage(error?.response?.data?.message || 'An error occurred. Please try again.');
                     }
                 } finally {
                     // Remove loading spinner and restore button text
@@ -126,34 +115,18 @@
             });
 
         function displayErrorMessage(message) {
-            const form = document.getElementById('forgetPassword');
-            const errorContainer = document.createElement('div');
-            errorContainer.classList.add(
-                'error-message',
-                'text-red-500',
-                'text-center',
-                'mb-4',
-            );
-            errorContainer.textContent = message;
-
-            // Append error message to the form
-            form.prepend(errorContainer);
+            const errorWrapper = document.getElementById('error-block-wrapper');
+            const errorTitle = document.getElementById('error-title');
+            if (message) {
+                errorTitle.textContent = message;
+                errorWrapper.classList.remove('hidden');
+            } else {
+                errorWrapper.classList.add('hidden');
+            }
         }
 
         function displaySuccessMessage(message) {
-            const form = document.getElementById('forgetPassword');
-            const successContainer = document.createElement('div');
-            successContainer.classList.add(
-                'success-message',
-                'text-green-500',
-                'text-center',
-                'mt-4', // margin-top to give space from submit button
-            );
-            successContainer.textContent = message;
-
-            // Append success message below the submit button
-            const submitButton = form.querySelector('button[type="submit"]');
-            submitButton.insertAdjacentElement('afterend', successContainer);
+            console.log("displaySuccessMessage", message);            
         }
 
         function showLoading(button) {
@@ -175,9 +148,8 @@
         }
 
         function hideLoading(button) {
-            // Restore original button text and remove the spinner
             button.disabled = false;
-            button.innerHTML = 'Reset My Password'; // Restore the original button text
+            button.innerHTML = 'Reset My Password';
         }
     </script>
 @endpush

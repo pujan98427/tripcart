@@ -125,9 +125,8 @@
         } catch (error) {
             const errors = error?.response?.data?.errors;
             if (errors) {
-                console.log('errors', errors);
-                // If errors array is available, display the first error message
-                displayErrorMessage(Object.values(errors)[0]);
+                const firstError = Object.values(errors)[0];
+                displayErrorMessage(typeof firstError=='object'?firstError[0]:firstError);
             } else {
                 displayErrorMessage(error?.response?.data?.message || 'An error occurred. Please try again.');
             }
