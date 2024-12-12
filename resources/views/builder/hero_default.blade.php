@@ -221,11 +221,11 @@
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-                        <h2
+                        <h1
                             class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
                         >
                             {!! $layout_settings[1]->value !!}
-                        </h2>
+                        </h1>
                     @endif
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
