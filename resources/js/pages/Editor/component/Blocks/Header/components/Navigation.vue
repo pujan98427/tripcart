@@ -2,7 +2,7 @@
 import { reactive, computed, watch, onMounted, ref } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { getSpecificNavigation } from "@/services/editor";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 const builderStore = useBuilderStore();
@@ -171,8 +171,12 @@ watch(props, () => {
                                 ? 'inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]'
                                 : 'group-hover:text-[rgb(var(--primary-color-100))]'
                            "
-                        >{{ navigation.label }}</a
-                    >
+                        >
+                            <span class="inline-block align-text-top mr-1" v-if="navigation.gid.includes(':id/client')">
+                                <UserCircleSvg />
+                            </span>
+                            {{ navigation.label }}
+                        </a>
                     <span
                         v-else
                         class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] cursor-pointer text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]"
