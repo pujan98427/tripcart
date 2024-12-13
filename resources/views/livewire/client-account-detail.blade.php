@@ -160,10 +160,26 @@
 
     <!-- Flash Messages -->
     @if (session()->has("message"))
-        <div class="text-green-500 mt-4">{{ session("message") }}</div>
+        <div id="success-alert"
+            class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+        >
+            <div
+                class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]"
+            >
+                <p>{{ session("message") }}</p>
+            </div>
+        </div>
     @endif
 
     @if (session()->has("error"))
-        <div class="text-red-500 mt-4">{{ session("error") }}</div>
+        <div id="error-alert"
+            class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+        >
+            <div
+                class="rounded py-4 px-6  font-medium text-base-100 text-tc_sm bg-alert-red/10 border border-alert-red"
+            >
+                <p>{{ session("error") }}</p>
+            </div>
+        </div>
     @endif
 </div>
