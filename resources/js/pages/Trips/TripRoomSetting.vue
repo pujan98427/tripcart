@@ -159,8 +159,8 @@ async function update(is_toaster = true) {
             You can add accommodation from 
             <router-link :to="{ name: 'trip-global-room-setting' }"
                 class="text-primary-100" target="_blank">
-                <b>global accommodation</b>
-            </router-link> setting.
+                <b>Global Accommodation Settings</b>
+            </router-link>.
         </Subdued>
         <AlertBox class="mt-4">
             The price you set here is for the entire room. However, on the
