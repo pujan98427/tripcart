@@ -18,6 +18,8 @@ class PublicUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $agency = userAgency();
+        $userAgency = $this->userAgencies()->where('agency_id', $agency->id)->first();
         return [
             'id' => $this->id,
             'username' => $this->username,
@@ -28,7 +30,7 @@ class PublicUserResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'bio' => $this->bio,
-            'designation' => $this->designation,
+            'designation' => $userAgency ? $userAgency->designation : null,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
             'twitter_link' => $this->twitter_link,

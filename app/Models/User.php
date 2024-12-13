@@ -237,4 +237,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $query->where('agency_id', userAgency('id'));
     }
+
+    public function userAgencies()
+    {
+        return $this->hasMany(UserAgency::class);
+    }
 }

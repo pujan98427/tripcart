@@ -63,7 +63,7 @@ const v$ = useVuelidate(rules, credentials);
 const handlePostLogin = async () => {
     await galleryStore.dispatchGetGalleryImages();
     await accountStore.dispatchGetAgencyProfile();
-    if (authStore.user.agencies.length > 0) {
+    if (authStore.user.agencies?.length > 0) {
         await router.push({ name: "my-agencies" });
     } else {
         await redirectIfAuthenticated();

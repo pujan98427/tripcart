@@ -50,16 +50,27 @@ class AgencyController extends Controller
             } else {
                 $agency = new Agency();
             }
+            /**
+             * Setting super admin for agency
+             */
             $agency->user_id = $authUser->id;
+
             $agency->title = $request->name;
             $agency->domain = $request->subdomain;
             $agency->currency = '$';
             $agency->site_password = Str::random(6);
             $agency->save();
 
-            // add agencyId to user
+            /**
+             * Assign agency to user
+             */
             $authUser->agency_id = $agency->id;
             $authUser->save();
+
+            $userAgency = new UserAgency();
+            $userAgency->user_id = $authUser->id;
+            $userAgency->agency_id = $agency->id;
+            $userAgency->save();
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {

@@ -27,6 +27,7 @@ const adminAccess = ref(false);
 const userAccess = ref<UserAccess>(<UserAccess>{});
 const userResponse = ref();
 const userData = ref<Profile>(<Profile>{});
+const userAgency = ref();
 const validationErrors = ref();
 const submitting = ref(false);
 
@@ -68,6 +69,7 @@ onBeforeMount(async () => {
     if (route.params.id) {
         userResponse.value = await store.getUserById(route.params.id);
         userData.value = userResponse.value.user;
+        userData.value.designation = userResponse.value.userAgency.designation;
 
         let permission = <UserAccess>{};
         await userResponse.value.permission.map((val) => {

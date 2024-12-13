@@ -353,7 +353,6 @@ class AuthController extends Controller
                 $user->first_name = $request->first_name;
                 $user->last_name = $request->last_name;
                 $user->email = $request->email;
-                // $user->designation = $request->designation;
                 $user->agency_id = $agency->id;
                 $user->user_type = UserType::TRAVELAGENT;
                 $user->save();
@@ -383,21 +382,35 @@ class AuthController extends Controller
             if (!blank($userPermissionInput)) {
                 foreach ($userPermissionInput as $permissionName => $value) {
                     if ($value) {
-                        // dd($agency->id);
-                        // $user->givePermissionTo($permissionName, $agency->id);
                         $permission = Permission::where('name', $permissionName)->first();
                         /**
                          * Update agency id in model_has_permissions table
                          */
                         DB::table('model_has_permissions')
-                            ->insert([
+                            ->updateOrInsert(
+                                [
+                                    'permission_id' => $permission->id,
+                                    'model_id' => $user->id,
+                                    'model_type' => get_class($user),
+                                    'agency_id' => $agency->id
+                                ],
+                                [
+                                    'permission_id' => $permission->id,
+                                    'model_id' => $user->id,
+                                    'model_type' => get_class($user),
+                                    'agency_id' => $agency->id
+                                ]
+                            );
+                    } else {
+                        $permission = Permission::where('name', $permissionName)->first();
+                        DB::table('model_has_permissions')
+                            ->where([
                                 'permission_id' => $permission->id,
                                 'model_id' => $user->id,
                                 'model_type' => get_class($user),
                                 'agency_id' => $agency->id
-                            ]);
-                    } else {
-                        $user->revokePermissionTo($permissionName);
+                            ])
+                            ->delete();
                     }
                 }
             }
@@ -555,19 +568,19 @@ class AuthController extends Controller
              */
             $authUser = auth()->user();
             $agency = $authUser->agency;
-            // dd($agency, $authUser);
+
             /*
              * Get user
              */
             $query = User::query();
             $query->where('id', $userId);
-            // $query->where('agency_id', $agency->id);
             $result = $query->firstOrFail();
+
+            $userAgency = $result->userAgencies()->where('agency_id', $agency->id)->first();
             $user = new PublicUserResource($result);
+            $permission = PermissionResource::collection($result->permissions()->where('agency_id', $agency->id)->get());
 
-            $permission = PermissionResource::collection($result->getAllPermissions());
-
-            return ApiResponse::successObject((object)compact('user', 'permission'), 'success', 200);
+            return ApiResponse::successObject((object)compact('user', 'permission', 'userAgency'), 'success', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -575,6 +588,7 @@ class AuthController extends Controller
 
     public function deleteAgencyUser(Request $request): JsonResponse
     {
+        $userAgency = userAgency();
         $input = $request->userId;
         try {
             if (is_array($input)) {
@@ -584,20 +598,15 @@ class AuthController extends Controller
                  * Delete users from array
                  */
                 foreach ($users as $user) {
-                    if (!blank($user->avatar)) {
-                        Storage::delete($user->avatar);
-                    }
-                    $user->delete();
+                    $userAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $userAgency->id)->first();
+                    $userAgency->delete();
                 }
             } else {
                 /*
                  * Delete user by id
                  */
-                $user = User::findOrFail($input);
-                if (!blank($user->avatar)) {
-                    Storage::delete($user->avatar);
-                }
-                $user->delete();
+                $userAgency = UserAgency::where('user_id', $input)->where('agency_id', $userAgency->id)->first();
+                $userAgency->delete();
             }
 
             return ApiResponse::success([], 'User removed successfully.', 200);

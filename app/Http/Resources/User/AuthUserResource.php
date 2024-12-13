@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\User;
 
+use App\Enums\UserType;
 use App\Http\Resources\TimezoneResource;
 use App\Models\Agency;
 use App\Models\UserToggle;
@@ -12,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
 
 class AuthUserResource extends JsonResource
 {
@@ -25,16 +27,20 @@ class AuthUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = userAgency();
-        // dd($agency);
-        $permissions = auth()->check() ? auth()->user()->permissions()->where('agency_id', $agency->id)->pluck('name')->toArray() : 0;
-        // dd($permissions);
-        // $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
-        // $permissionsArray = json_decode($permissionsJson);
         $permissionsArray = new \stdClass();
-        $permissionsArray->permissions = $permissions;
-        $permissionsArray->roles = [];
-        $permissionsArray->permissions[] = auth()->user()->getUserType();
-        // dd($permissionsArray);
+        if ($agency) {
+            $permissions = auth()->check() ? auth()->user()->permissions()->where('agency_id', $agency->id)->pluck('name')->toArray() : 0;
+            $permissionsArray->permissions = $permissions;
+            $permissionsArray->roles = [];
+
+            /**
+             * if user is super admin then add travel_admin permission
+             */
+            if ($this->id === $agency->user_id) {
+                $permissionsArray->permissions[] = UserType::TRAVELADMIN;
+            }
+        }
+
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
 
         if ($agency) {
