@@ -7,9 +7,13 @@ use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
 use App\Models\Booking;
+use Illuminate\Support\Str;
+use App\Models\EmailSequenceEmail;
+use App\Models\SequenceEntry;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
+use App\Services\Email\DelayDateTimeService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -187,6 +191,41 @@ class BookingController extends Controller
         $booking->is_payment_settled = true;
         $booking->save();
 
+        if ($booking->completedPayment->paymentGateway->name=="Book Now & Pay Later") {
+            $emailSequence = EmailSequenceEmail::where([
+                'agency_id'=> userAgency()->id,
+                'type'=>'customer',
+                'name'=>'Booking Confirmation',
+                'is_active'=>1
+            ])->first();
+            if ($emailSequence) {
+                $sequence = SequenceEntry::
+                where(['agency_id'=> userAgency()->id,
+                    'resourceable_id'=>$booking->id,
+                    'resourceable_type'=>Booking::class,
+                    'sequence_email_id'=>$emailSequence->id
+                ])->first();
+
+                if ($sequence) {
+                    $time = DelayDateTimeService::timestamp(now())
+                            ->specifyTime($emailSequence->trigger_duration)
+                            ->generate(Str::lower(Str::upper($emailSequence->trigger_unit)));
+    
+                    SequenceEntry::create([
+                        'agency_id' => userAgency()->id,
+                        'user_id' => auth()->user()->id,
+                        'resourceable_type' => Booking::class,
+                        'resourceable_id' => $booking->id,
+                        'customer_details' =>$sequence->customer_details,
+                        'booking_info'=>$sequence->booking_info,
+                        'sequence_email_id' => $emailSequence->id,
+                        'is_pending' => false,
+                        'is_executed' => false,
+                        'execute_at' => $time,
+                    ]);
+                }
+            }
+        }
 //        if not partial paid booking
         if(!$booking->paid_amount || !$booking->deposit_amount) {
             BookingService::bookingCount($booking);
