@@ -70,7 +70,7 @@
         </div>
         <div class="container-1320 mx-auto  pt-8 pb-24">
             <div class="" :class="{'hidden opacity-0 transition-all duration-500 ease-in-out': selectedTab !== 0,'block opacity-100 transition-all duration-500 ease-in-out': selectedTab == 0 }">
-                booking info
+                <livewire:booking  />
             </div>
             <div class="" :class="{'hidden opacity-0 transition-all duration-500 ease-in-out': selectedTab !== 1,'block opacity-100 transition-all duration-500 ease-in-out': selectedTab == 1 }">
                client address
