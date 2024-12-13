@@ -44,8 +44,7 @@
 
                     <x-button type="submit" class="py-2.5 inline-flex justify-center items-center gap-2 !font-bold w-full px-4">
                         Reset My Password
-                        <span class="spinner hidden" 
-                        >
+                        <span class="spinner hidden" >
                             <x-svgs.SpinnerSvg  />
                         </span>
                     </x-button>
@@ -77,9 +76,7 @@
                 event.preventDefault();
                 const form = event.target;
                 const formData = new FormData(form);
-                const submitButton = form.querySelector(
-                    'button[type="submit"]',
-                );
+                const submitButton = form.querySelector('button[type="submit"]');
 
                 // Clear previous error messages and success messages
                 document

@@ -19,7 +19,7 @@
                         </p>
                     </div>
                     <div class="">
-                        <button
+                        <a href="{{route('client.logout')}}"
                             class="font-medium text-tc_sm hover:opacity-90 inline-flex gap-2 items-center bg-white shadow-1 rounded py-2.5 px-6"
                         >
                             <span class="text-alert-red">
@@ -40,7 +40,7 @@
                                 </svg>
                             </span>
                             Log Out
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <nav aria-label="Tabs" class="-mb-px flex gap-1">

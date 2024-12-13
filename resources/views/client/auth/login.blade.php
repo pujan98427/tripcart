@@ -72,6 +72,9 @@
                     </div>
                     <x-button type="submit" class="py-2.5 !font-bold w-full px-4">
                         Log In
+                        <span class="spinner hidden" >
+                            <x-svgs.SpinnerSvg  />
+                        </span>
                     </x-button>
                     <p class="text-tc_xs text-center">
                         <a
@@ -84,6 +87,11 @@
                 </div>
             </form>
         </div>
+        <div id="success-toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999] hidden">
+            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+                <p>Login Success</p>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -94,15 +102,10 @@
         event.preventDefault();
         const form = event.target;
         const formData = new FormData(form);
-
-        // Select error wrapper and error message elements
-        const errorWrapper = document.getElementById('error-block-wrapper');
-        const errorTitle = document.getElementById('error-title');
-
-        // Clear previous error messages by hiding the error block and resetting error title
-        errorWrapper.classList.add('hidden');
-        errorTitle.textContent = ''; // Clear the previous error message
-
+        const submitButton = form.querySelector('button[type="submit"]');
+        
+        // Show loading spinner and disable the button
+        showLoading(submitButton);
         try {
             const response = await axios.patch(
                 '{{ route('client.login') }}',
@@ -118,6 +121,10 @@
 
             // Redirect to the dashboard or another page if login is successful
             if (response?.data?.url) {
+                submitButton.disabled = true;
+                form.reset();
+                const successWrapper = document.getElementById('success-toast-body');
+                successWrapper.classList.remove('hidden');
                 window.location.href = response.data.url;
             } else {
                 displayErrorMessage(response.data.message);
@@ -130,6 +137,9 @@
             } else {
                 displayErrorMessage(error?.response?.data?.message || 'An error occurred. Please try again.');
             }
+        } finally {
+            // Remove loading spinner and restore button text
+            hideLoading(submitButton);
         }
     });
 
@@ -144,6 +154,23 @@
         } else {
             errorWrapper.classList.add('hidden'); // Hide the error block if no message
         }
+    }
+
+    function showLoading(button) {
+        const errorWrapper = document.getElementById('error-block-wrapper').classList.add('hidden');
+        button.disabled = true;
+        document.querySelector('.spinner')?.classList.add('!inline-block');
+        hideSuccessAlert();
+    }
+
+    function hideLoading(button) {
+        button.disabled = false;
+        document.querySelector('.spinner')?.classList.remove('!inline-block');
+    }
+
+    function hideSuccessAlert(){
+        const successWrapper = document.getElementById('success-toast-body');
+        successWrapper.classList.add('hidden');
     }
 </script>
 @endpush

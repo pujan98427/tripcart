@@ -28,4 +28,4 @@ Route::patch("/user/save-password/{remember_token}", [ClientController::class, '
 Route::get("/user/email/{slug}/verify", [ClientController::class, 'VerifyEmail'])->name('client.verify.email');
 Route::get("/user/set/{remember_token}/password", [ClientController::class, 'setPassword'])->name('client.set.password');
 Route::patch("/user/in-attempt", [AuthController::class, 'login'])->name('client.login');
-Route::patch("/user/out-attempt", [AuthController::class, 'logout'])->name('client.logout');
+Route::any("/user/out-attempt", [AuthController::class, 'logout'])->name('client.logout');
