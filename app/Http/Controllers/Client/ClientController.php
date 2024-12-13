@@ -128,7 +128,8 @@ class ClientController extends Controller
         try {
             $client = ClientUser::select('name', 'email', 'remember_token')->where('remember_token', $rememberToken)->first();
             if ($client) {
-                return view('client.auth.set-password', compact('client'));
+                $navigations = agency()->navigationMenuProvider();
+                return view('client.auth.set-password', compact(['client','navigations']));
             }
         } catch (\Exception $e) {
             $this->logError('Error verifying client token', [

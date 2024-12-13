@@ -1,13 +1,11 @@
 @extends("layouts.master", ["class" => "pages"])
 @section("content")
-    {{--
-        <div class="shadow-11">
+    <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
-        </div>
-    --}}
+    </div>
     <div class="my-10 md:my-20">
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
-            <h2 class="text-tc_2xl text-center">
+            <h2 class="text-tc_2xl">
                 {{-- Welcome {{ explode(" ", $client->name)[0] }}, --}}
                 Let's create your Password
             </h2>
@@ -17,7 +15,7 @@
                     <div class="relative">
                         <input
                             readonly
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             type="email"
                             value="{{ $client->email }}"
                             placeholder="Email Address"
@@ -31,7 +29,7 @@
 
                     <div class="relative">
                         <input
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password"
                             placeholder="New Password"
                             type="password"
@@ -53,7 +51,7 @@
 
                     <div class="mb-4 relative">
                         <input
-                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded-lg px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
+                            class="peer w-full h-[54px] bg-transparent placeholder:text-base-30 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             name="password_confirmation"
                             placeholder="Confirm Password"
                             type="password"
