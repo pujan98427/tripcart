@@ -10,6 +10,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
@@ -445,4 +446,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::post('/', [ReviewController::class, 'store']);
     });
+
+    /**
+     * Customer APIs
+     */
+    Route::controller(CustomerController::class)
+        ->prefix('customers')
+        ->as('customers.')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+        });
+
 });

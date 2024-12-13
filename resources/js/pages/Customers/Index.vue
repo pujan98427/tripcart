@@ -8,8 +8,24 @@ import Pagination from "@/components/Pagination.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { onMounted, ref, watch } from "vue";
+import { fetchCustomer } from "@/services/customer";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
 
+onMounted(async () => {
+    await getCustomerData();
+});
+
+const getCustomerData = async () => {
+    try {
+        const response = await fetchCustomer();
+        console.log("fetchCustomer", response);
+    } catch (error) {
+        toast.error("Unable to fetch trip data");
+    }
+};
 </script>
 
 <template>
