@@ -8,6 +8,7 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import Subdued from "@/components/Subdued.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -506,7 +507,13 @@ const arrangeItemServices = async (event: any): void => {
 </script>
 <template>
     <div>
-        <form @submit.prevent="createTripExtraService">
+        <h2 class="text-3xl text-base-90">Add-ons</h2>
+        <Subdued>
+            Offer extra services and experiences to enhance your tour. 
+            Add options like guided activities or airport pickup that guests 
+            can choose at checkout—boosting value and increasing revenue.
+        </Subdued>
+        <form @submit.prevent="createTripExtraService" class="mt-6">
             <v-select
                 class="w-full max-w-[448px] font-medium text-[12px]"
                 :options="extraService"
