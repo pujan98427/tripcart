@@ -316,7 +316,7 @@ const updateTrip = async (payload: any): void => {
     form.append("hours", generalTrip.value.hours);
     form.append("minutes", generalTrip.value.minutes);
     form.append("description", JSON.stringify(generalTrip.value.description));
-    form.append("excerpt", generalTrip.value.excerpt);
+    form.append("excerpt", generalTrip.value.excerpt?generalTrip.value.excerpt:'');
     form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
         "difficulty_level",
