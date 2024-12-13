@@ -23,12 +23,7 @@ class PasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'password' => [
-                'required',
-                'confirmed',
-                Password::min(8)
-                    ->letters()
-            ],
+            'password' => ['required', 'confirmed', Password::min(8)->letters()],
         ];
     }
 
