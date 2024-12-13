@@ -191,6 +191,11 @@
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[rgb(var(--header-nav-text-color))]  text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
                             >
+                                @if (strpos($navigation["gid"], ":id/client") !== false)
+                                <span class="inline-block align-text-top mr-1">
+                                    <x-svgs.UserCircleSvg />
+                                </span>
+                                @endif
                                 {{ $navigation["name"] }}
                             </a>
                         @else
