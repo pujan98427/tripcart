@@ -137,7 +137,7 @@
     function displayErrorMessage(message) {
         const errorWrapper = document.getElementById('error-block-wrapper');
         const errorTitle = document.getElementById('error-title');
-
+        const newPasswordField = document.querySelector('input[name="email"]').focus();
         if (message) {
             errorTitle.textContent = message; // Replace the error message content
             errorWrapper.classList.remove('hidden'); // Show the error block

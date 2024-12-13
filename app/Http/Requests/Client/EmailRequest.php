@@ -29,4 +29,18 @@ class EmailRequest extends FormRequest
             ],
         ];
     }
+
+    /**
+     * Get custom error messages for validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'The email field is required.',
+            'email.email' => 'Please enter a valid email address.',
+            'email.exists' => 'The provided email does not match our records.',
+        ];
+    }
 }

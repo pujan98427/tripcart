@@ -125,6 +125,7 @@
         function displayErrorMessage(message) {
             const errorWrapper = document.getElementById('error-block-wrapper');
             const errorTitle = document.getElementById('error-title');
+            const newPasswordField = document.querySelector('input[name="email"]').focus();
             if (message) {
                 errorTitle.textContent = message;
                 errorWrapper.classList.remove('hidden');
@@ -134,6 +135,7 @@
         }
 
         function showLoading(button) {
+            const errorWrapper = document.getElementById('error-block-wrapper').classList.add('hidden');
             // Change button text to loading and add a spinner
             button.disabled = true;
             const loadingSpinner = document.createElement('span');

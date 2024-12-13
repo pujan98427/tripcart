@@ -39,7 +39,7 @@ class PasswordRequest extends FormRequest
     {
         return [
             'password.required' => 'The password is required.',
-            'password.confirmed' => 'Passwords do not match.',
+            'password.confirmed' => 'Password and confirmation password do not match.',
             'password.min' => 'The password must be at least 8 characters long.',
         ];
     }
