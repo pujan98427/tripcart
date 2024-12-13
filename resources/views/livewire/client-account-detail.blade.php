@@ -21,9 +21,7 @@
                     placeholder="First Name"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                @error("first_name")
-                    <span class="text-alert-red text-sm">{{ $message }}</span>
-                @enderror
+                <x-validationErrorMessage props="first_name" />
             </div>
         </div>
 
@@ -46,9 +44,7 @@
                     placeholder="Last Name"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                @error("last_name")
-                    <span class="text-alert-red text-sm">{{ $message }}</span>
-                @enderror
+                <x-validationErrorMessage props="last_name" />
             </div>
         </div>
 
@@ -103,9 +99,7 @@
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                @error("current_password")
-                    <span class="text-alert-red text-sm">{{ $message }}</span>
-                @enderror
+                <x-validationErrorMessage props="current_password" />
             </div>
         </div>
 
@@ -127,9 +121,7 @@
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                @error("new_password")
-                    <span class="text-alert-red text-sm">{{ $message }}</span>
-                @enderror
+                <x-validationErrorMessage props="new_password" />
             </div>
         </div>
 
@@ -151,9 +143,7 @@
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                @error("password_confirmation")
-                    <span class="text-alert-red text-sm">{{ $message }}</span>
-                @enderror
+                <x-validationErrorMessage props="password_confirmation" />
             </div>
         </div>
 
