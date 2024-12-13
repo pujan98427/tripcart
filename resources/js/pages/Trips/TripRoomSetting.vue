@@ -156,7 +156,11 @@ async function update(is_toaster = true) {
             Provide flexible lodging options to suit every guest's preference.
             From budget to luxury, let customers upgrade their experience at 
             checkout and increase your revenue with upsells.
-            You can add accommodation from global accommodation setting.
+            You can add accommodation from 
+            <router-link :to="{ name: 'trip-global-room-setting' }"
+                class="text-primary-100" target="_blank">
+                <b>global accommodation</b>
+            </router-link> setting.
         </Subdued>
         <AlertBox class="mt-4">
             The price you set here is for the entire room. However, on the
