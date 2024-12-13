@@ -183,7 +183,7 @@ class AuthController extends Controller
         ]);
         $authUser = auth()->user();
         $agency = $authUser->agency;
-
+        // dd($agency->id);
 
         if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
@@ -213,26 +213,31 @@ class AuthController extends Controller
                  * Delete oAuth provider
                  * Remove avatar
                  */
-                $allAgencyUsers = User::where('agency_id', $agency->id)->get();
-                foreach ($allAgencyUsers as $user) {
-                    if (!blank($user->avatar)) {
-                        Storage::delete($user->avatar);
-                    }
-                    OAuthProvider::where('user_id', $user->id)->delete();
-                    $user->delete();
-                }
+                // $allAgencyUsers = User::where('agency_id', $agency->id)->get();
+                // foreach ($allAgencyUsers as $user) {
+                //     if (!blank($user->avatar)) {
+                //         Storage::delete($user->avatar);
+                //     }
+                //     OAuthProvider::where('user_id', $user->id)->delete();
+                //     $user->delete();
+                // }
 
                 /*
                  * Delete agency main user
                  */
-                User::where('agency_id', $agency->id)->delete();
+                // User::where('agency_id', $agency->id)->delete();
+
+                /**
+                 * Delete User's access from UserAgency (user_agencies table)
+                 */
+                UserAgency::where('agency_id', $agency->id)->delete();
 
                 /*
                  * Delete agency
                  */
                 $agency->delete();
 
-                $request->session()->flush();
+                // $request->session()->flush();
                 DB::commit();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }

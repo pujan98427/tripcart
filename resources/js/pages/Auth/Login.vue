@@ -20,7 +20,7 @@ import { email } from "@vuelidate/validators";
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-import { oAuthLogin } from "@/services/auth";
+import { oAuthLogin, switchAgency } from "@/services/auth";
 import { useGalleryStore } from "@/store/gallery.store";
 import { useAccountStore } from "@/store/account.store";
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -63,9 +63,20 @@ const v$ = useVuelidate(rules, credentials);
 const handlePostLogin = async () => {
     await galleryStore.dispatchGetGalleryImages();
     await accountStore.dispatchGetAgencyProfile();
-    if (authStore.user.agencies?.length > 0) {
+
+    /**
+     * If user has multiple agencies, redirect to my-agencies page
+     * else switch to the first agency and redirect to dashboard
+     */
+    if (authStore.user.agencies?.length > 1) {
         await router.push({ name: "my-agencies" });
     } else {
+        if (authStore.user.agencies.length) {
+            const payload = {
+                agency_id: authStore.user.agencies[0].id,
+            };
+            const response = await switchAgency(payload);
+        }
         await redirectIfAuthenticated();
     }
 };

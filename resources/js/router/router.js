@@ -23,13 +23,13 @@ router.beforeEach(async (to, from, next) => {
      * If not subscribed, redirect to plans page
      * If subscribed, redirect to dashboard
      */
-    if(to.name=='team-management-create'){
+    if (to.name == 'team-management-create') {
         let plansAndUsages = localStorage.getItem('plansAndUsages');
-        plansAndUsages = plansAndUsages?JSON.parse(plansAndUsages):{};
-        if(plansAndUsages){
+        plansAndUsages = plansAndUsages ? JSON.parse(plansAndUsages) : {};
+        if (plansAndUsages) {
             switch (to.name.trim()) {
                 case 'team-management-create':
-                        plansAndUsages.team_used_percentage>=100?next({ name: "team-management" }):next();
+                    plansAndUsages.team_used_percentage >= 100 ? next({ name: "team-management" }) : next();
                     break;
                 default:
                     break;
@@ -42,7 +42,19 @@ router.beforeEach(async (to, from, next) => {
 async function checkSubscription(to) {
     const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
     const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
-    if (!trialRemainingDays && !isSubscribed && !["login", "plans", "register", "verify-email", "forget-password", "password-notification"].includes(to.name.trim())) {
+    const excludedRoutes = [
+        "agency-info",
+        "website-info",
+        "agency-address",
+        "my-agencies",
+        "login",
+        "plans",
+        "register",
+        "verify-email",
+        "forget-password",
+        "password-notification"
+    ];
+    if (!trialRemainingDays && !isSubscribed && !excludedRoutes.includes(to.name.trim())) {
         if (trialRemainingDays == null && isSubscribed == null) {
             const response = await fetchUserData();
             if (response.data.data) {

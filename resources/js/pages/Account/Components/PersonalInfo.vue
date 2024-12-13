@@ -108,7 +108,7 @@ const confirmDelete = async () => {
         const response = await store.dispatchDeleteAgencyProfile(formData);
         if (response) {
             toast.success(response.data.message);
-            window.location.reload();
+            window.location.href = "/my-agencies";
         }
     } catch (error) {
         toast.error(error.response.data.message);

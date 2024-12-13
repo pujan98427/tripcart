@@ -35,7 +35,9 @@ onMounted(() => {
                 event.key === "F12" ||
                 (event.ctrlKey &&
                     event.shiftKey &&
-                    (event.key === "I" || event.key === "J" || event.key === "C")) || 
+                    (event.key === "I" ||
+                        event.key === "J" ||
+                        event.key === "C")) ||
                 (event.ctrlKey && event.key === "U")
             ) {
                 event.preventDefault();

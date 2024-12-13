@@ -19,7 +19,10 @@ class PublicUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = userAgency();
-        $userAgency = $this->userAgencies()->where('agency_id', $agency->id)->first();
+        $userAgency = null;
+        if ($agency) {
+            $userAgency = $this->userAgencies()->where('agency_id', $agency->id)->first();
+        }
         return [
             'id' => $this->id,
             'username' => $this->username,

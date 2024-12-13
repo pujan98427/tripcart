@@ -13,12 +13,17 @@ import Avatar from "@/components/Avatar.vue";
 import SiteBranding from "@/components/SiteBranding.vue";
 import AuthorWebsite from "@/components/AuthorWebsite.vue";
 import ExternalLink from "@/components/ExternalLink.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
+import { useAccountStore } from "@/store/account.store";
 
 const authStore = useAuthStore();
+const accountStore = useAccountStore();
 const switch_agency_submitting = ref(false);
 const agencies = ref(authStore.user?.agencies);
 const filterQuery = ref("");
 const filteredAgencies = ref([]);
+const { redirectIfAuthenticated } = useAuthHelper();
+const add_agency_submitting = ref(false);
 
 const openWebsite = (domain) => {
     window.open(domain, "_blank");
@@ -43,6 +48,16 @@ const openDashboard = async (agency, index) => {
     await authStore.fetchUser();
     await router.push({ name: "dashboard" });
     switch_agency_submitting.value = false;
+};
+
+const addNewAgency = async () => {
+    add_agency_submitting.value = true;
+    const payload = {};
+    const response = await switchAgency(payload);
+    await authStore.fetchUser();
+    accountStore.companyProfile = {};
+    redirectIfAuthenticated();
+    add_agency_submitting.value = false;
 };
 watch(
     filterQuery,
@@ -82,9 +97,14 @@ watch(
                                 />
                                 <Button
                                     classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                    @click.prevent="addNewAgency"
                                 >
                                     <span class="inline-flex">
-                                        <AddSvg />
+                                        <SpinnerSvg1
+                                            class="mt-1"
+                                            v-if="add_agency_submitting"
+                                        />
+                                        <AddSvg v-else />
                                     </span>
                                     Add Agency
                                 </Button>

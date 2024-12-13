@@ -67,10 +67,14 @@ class AgencyController extends Controller
             $authUser->agency_id = $agency->id;
             $authUser->save();
 
-            $userAgency = new UserAgency();
-            $userAgency->user_id = $authUser->id;
-            $userAgency->agency_id = $agency->id;
-            $userAgency->save();
+            $userAgency = UserAgency::firstOrNew([
+                'user_id' => $authUser->id,
+                'agency_id' => $agency->id,
+            ]);
+
+            if (!$userAgency->exists) {
+                $userAgency->save();
+            }
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -440,11 +444,22 @@ class AgencyController extends Controller
     public function switchAgency(Request $request)
     {
         $request->validate([
-            'agency_id' => 'required|integer'
+            'agency_id' => 'nullable|integer'
         ]);
 
         $agencyId = $request->agency_id;
         $authUser = auth()->user();
+
+        /**
+         * if agency id is null, then remove agency id from user
+         * which redirects user to agency-info page for creating new agency
+         */
+        if (blank($agencyId)) {
+            $authUser->agency_id = null;
+            $authUser->save();
+            return ApiResponse::success([], 'Agency switched successfully');
+        }
+
         $userAgency = UserAgency::where('user_id', $authUser->id)->where('agency_id', $agencyId)->first();
 
         /**
@@ -458,7 +473,7 @@ class AgencyController extends Controller
          * Update user agency id
          */
         if ($userAgency) {
-            $authUser->agency_id = $agencyId;
+            $authUser->agency_id = $agencyId ?: null;
             $authUser->save();
             return ApiResponse::success([], 'Agency switched successfully');
         }

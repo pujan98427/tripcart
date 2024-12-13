@@ -26,6 +26,9 @@ import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { switchAgency } from "@/services/auth";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store";
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -33,7 +36,10 @@ const route = useRoute();
 const activeSubmenus = ref({});
 const useOnBoarding = useOnBoardingStore();
 const authStore = useAuthStore();
+const accountStore = useAccountStore();
 const switch_agency_submitting = ref(false);
+const add_agency_submitting = ref(false);
+const { redirectIfAuthenticated } = useAuthHelper();
 
 const onboardingAside = ref(
     localStorage.getItem("showOnboardingModal") == "true" ? true : false,
@@ -430,6 +436,16 @@ const switchUserAgency = async (agency, index) => {
     window.location.reload();
 };
 
+const addNewAgency = async () => {
+    add_agency_submitting.value = true;
+    const payload = {};
+    const response = await switchAgency(payload);
+    await authStore.fetchUser();
+    accountStore.companyProfile = {};
+    redirectIfAuthenticated();
+    add_agency_submitting.value = false;
+};
+
 onBeforeMount(() => {
     initializeMenuItems();
     setActiveSubmenus();
@@ -638,7 +654,7 @@ onBeforeMount(() => {
                                 href="#"
                                 @click.prevent="switchUserAgency(agency, index)"
                                 :class="
-                                    userAgency.id === agency.id
+                                    userAgency?.id === agency.id
                                         ? 'bg-[#F8F8FA]'
                                         : ''
                                 "
@@ -651,12 +667,16 @@ onBeforeMount(() => {
                             </a>
                         </li>
                         <li class="border-t border-base-30">
-                            <router-link
-                                to="'item.to'"
-                                class="block transition-all duration-300 font-medium rounded ease-in-out py-3 px-3 text-primary-100 underline underline-offset-4 hover:underline-offset-[6px]"
+                            <button
+                                @click.prevent="addNewAgency"
+                                class="inline-flex block transition-all duration-300 font-medium rounded ease-in-out py-3 px-3 text-primary-100 underline underline-offset-4 hover:underline-offset-[6px]"
                             >
+                                <SpinnerSvg1
+                                    v-if="add_agency_submitting"
+                                    class="mt-0.5 mr-1"
+                                />
                                 Create New
-                            </router-link>
+                            </button>
                         </li>
                     </ul>
                 </li>
