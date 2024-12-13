@@ -12,7 +12,7 @@
                         <strong
                             class="text-tc_2xl inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
                         >
-                            Hello James!
+                            Hello {{ authClientUser('first_name') }}!
                         </strong>
                         <p class="mt-2 sm:mt-3 text-[rgb(var(--base-color-100))]">
                             You can manage your booking and profile from here.

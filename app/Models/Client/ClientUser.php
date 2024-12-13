@@ -12,7 +12,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class ClientUser extends Authenticatable
 {
     use HasFactory, Notifiable;
-    protected $fillable = ['agency_id', 'name', 'email', 'password', 'slug', 'avatar', 'phone', 'email_verified_at', 'last_login_at', 'is_active','remember_token'];
+    protected $fillable = ['agency_id', 'name', 'email', 'password', 'slug', 'avatar', 'phone', 'email_verified_at', 'last_login_at', 'is_active', 'remember_token'];
+    protected $visible = ['agency_id', 'name', 'email', 'slug', 'avatar', 'phone', 'last_login_at', 'is_active'];
 
     /**
      * The attributes that should be hidden for serialization.
