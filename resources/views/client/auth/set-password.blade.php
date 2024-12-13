@@ -66,6 +66,9 @@
 
                     <x-button type="submit" class="py-2.5 w-full px-4">
                         Change Password
+                        <span class="spinner hidden" >
+                            <x-svgs.SpinnerSvg  />
+                        </span>
                     </x-button>
                     <p class="text-tc_xs text-center">
                         <a
@@ -90,12 +93,13 @@
                 event.preventDefault();
                 const form = event.target;
                 const formData = new FormData(form);
-
+                const submitButton = form.querySelector('button[type="submit"]');
                 // Clear previous error messages
                 document
                     .querySelectorAll('.error-message')
                     .forEach((el) => el.remove());
-
+                // Show loading spinner and disable the button
+                showLoading(submitButton);
                 try {
                     const response = await axios.patch(
                         '{{ route("client.save.password", $client->remember_token) }}',
@@ -124,6 +128,9 @@
                     } else {
                         displayErrorMessage(error?.response?.data?.message || 'An error occurred. Please try again.');
                     }
+                } finally {
+                    // Remove loading spinner and restore button text
+                    hideLoading(submitButton);
                 }
             });
 
@@ -137,6 +144,17 @@
             } else {
                 errorWrapper.classList.add('hidden');
             }
+        }
+
+        function showLoading(button) {
+            const errorWrapper = document.getElementById('error-block-wrapper').classList.add('hidden');
+            button.disabled = true;
+            document.querySelector('.spinner')?.classList.add('!inline-block');
+        }
+
+        function hideLoading(button) {
+            button.disabled = false;
+            document.querySelector('.spinner')?.classList.remove('!inline-block');
         }
     </script>
 @endpush
