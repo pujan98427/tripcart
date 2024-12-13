@@ -135,7 +135,8 @@ class AccountEmailTemplateFormattingService
     private function replaceLinks(string $emailBody, string $url): string
     {
         $linkReplacement = "<a href='$url' class='font-semibold block text-[rgb(var(--primary-color-100))]' target='_blank' rel='noopener'>";
-        return str_ireplace(['<a href="">', "<a href=''>"], $linkReplacement, $emailBody);
+        $emailBody = str_ireplace(['<a href="">', "<a href=''>"], $linkReplacement, $emailBody);
+        return str_ireplace("<a ", "<a title='$url' ", $emailBody);
     }
 
     /**
