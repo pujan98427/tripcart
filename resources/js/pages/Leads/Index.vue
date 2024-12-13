@@ -10,22 +10,124 @@ import PreviewLink from "@/components/PreviewLink.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref } from "vue";
+import { onMounted, ref, watch } from "vue";
+import { createToaster } from "@/toast";
+import { deleteSingleLead, getCustomForms, getLeads } from "@/services/lead";
+import { useDebounceFn } from "@vueuse/core";
+import DeleteModal from "@/components/DeleteModal.vue";
 
-const formList = ref([
-    { label: "Choose Form", value: "all" },
-    { label: "Form 1", value: "form1" },
-    { label: "Form 2", value: "form2" },
-    { label: "Form 3", value: "form3" },
-    { label: "Form 4", value: "form4" },
-    { label: "Form 5", value: "form5" },
-    { label: "Form 6", value: "form6" },
-    { label: "Form 7", value: "form7" },
-    { label: "Form 8", value: "form8" },
-    { label: "Form 9", value: "form9" },
-    { label: "Form 10", value: "form10" },
-]);
-const selectedForm = ref(formList.value[0]);
+const toast = createToaster();
+const loading = ref(true);
+const emptyMessage = ref({
+    title: "No leads available",
+});
+const filters = ref({
+    perPage: 10,
+    page: 1,
+    search_lead: "",
+    custom_form_id: "all"
+});
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+
+const debounceFn = useDebounceFn(() => {
+    fetchLeads();
+}, 500);
+
+const leads = ref<Array<any>>([]);
+const customForms = ref<Array<any>>([]);
+
+onMounted(() => {
+    fetchLeads();
+    fetchCustomForms();
+});
+const fetchLeads = async () => {
+    try {
+        const response = await getLeads({ params: filters.value });
+        leads.value = response.data;
+
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_lead.length > 0
+        ) {
+            loading.value = true;
+            filters.value.page = 1;
+        } else {
+            filters.value.page = response.data.meta.current_page;
+            loading.value = false;
+        }
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+        if (
+            leads.value.data?.length < 1 &&
+            filters.value.search_lead.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_lead} doesn't exist`;
+        }
+    }
+};
+const fetchCustomForms = async () => {
+    try {
+        const response = await getCustomForms();
+        customForms.value = response.data.data;
+    } catch (error) {
+        toast.error(error.response.data.message);
+    }
+};
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+    case "prev":
+        filters.value.page = filters.value.page - 1;
+        break;
+    case "page":
+        filters.value.page = page_no;
+        break;
+    case "next":
+        filters.value.page = filters.value.page + 1;
+        break;
+    default:
+        break;
+    }
+}
+
+const showDeleteModal = ref(false);
+const deleteSlug = ref("");
+
+const toggleDeleteModal = (slug: string): void => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteSlug.value = slug;
+};
+
+const confirmDelete = (): void => {
+    showDeleteModal.value = false;
+    deleteLead(deleteSlug.value);
+};
+
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+};
+
+async function deleteLead(slug: string) {
+    try {
+        await deleteSingleLead(slug);
+        toast.success("Deleted successfully");
+        await fetchLeads();
+    } catch (e) {
+        toast.error(e.response.data.message);
+    }
+}
+
 </script>
 
 <template>
@@ -41,35 +143,37 @@ const selectedForm = ref(formList.value[0]);
                             <span
                                 class="inline-block text-white bg-alert-green text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                             >
-                                660
+                                {{ leads.meta?.total }}
                             </span>
                         </div>
                         <div class="flex gap-2">
                             <v-select
-                                v-model="selectedForm"
-                                :options="formList"
+                                v-model="filters.custom_form_id"
+                                :options="customForms"
                                 class=" w-[200px] text-sm"
                                 placeholder="Select Filter"
+                                :reduce="(customForm) => customForm.value"
                             >
                                 <template #no-options>
                                     <span></span>
                                 </template>
-                            </v-select>  
-                            <SearchField class="max-w-[280px] w-full" />
+                            </v-select>
+                            <SearchField class="max-w-[280px] w-full" v-model="filters.search_lead"/>
                         </div>
                     </div>
-                    <div v-if="isLoading" class="-mt-6">
+                    <div v-if="loading" class="-mt-6">
                         <TableLoader />
                     </div>
                     <div v-else>
                         <div
                             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <!-- <EmptyCase
-                              
+                            <EmptyCase
+                                v-if="leads.data?.length < 1 && !loading"
+                                :title="emptyMessage.title"
                             >
-                            </EmptyCase> -->
-                            <table class="w-full rounded-lg">
+                            </EmptyCase>
+                            <table v-else class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -107,7 +211,7 @@ const selectedForm = ref(formList.value[0]);
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="(customers, index) in 10">
+                                    <template v-for="(lead, index) in leads.data">
                                         <transition-group
                                             name="slide-up"
                                             appear
@@ -126,45 +230,37 @@ const selectedForm = ref(formList.value[0]);
                                                     <span
                                                         class="align-middle inline-block overflow-hidden flex-1"
                                                     >
-                                                        <a
-                                                            target="_blank"
-                                                            href=""
-                                                            class="line-clamp-2 hover:text-primary-100"
-                                                        >
-                                                            Emily Parker
-                                                        </a>
+                                                        {{  lead.name }}
                                                     </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-base-70 w-[270px] text-sm text-left whitespace-nowrap"
                                                 >
-                                                    <a
-                                                        target="_blank"
-                                                        href=""
-                                                        class="line-clamp-2 text-base-70 hover:text-primary-100"
-                                                    >
-                                                        emily.parker@example.com
-                                                    </a>
+                                                    {{ lead.email }}
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm text-base-70 w-[302px] text-left whitespace-nowrap"
                                                 >
-                                                    Everest Base Camp Trek
+                                                    {{ lead.page }}
                                                 </td>
 
                                                 <td
                                                     class="px-6 py-4 text-base-70 text-sm whitespace-nowrap"
                                                 >
-                                                    Nov 26, 2024
+                                                    {{ lead.date}}
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-center w-[100px]"
                                                 >
                                                     <span class="space-x-4">
                                                         <PreviewLink />
-
                                                         <span
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                            @click="
+                                                                    toggleDeleteModal(
+                                                                        lead.slug,
+                                                                    )
+                                                                    "
                                                         >
                                                             <DeleteSvg />
                                                             <span
@@ -182,12 +278,20 @@ const selectedForm = ref(formList.value[0]);
                                         </transition-group>
                                     </template>
                                 </tbody>
+                                <DeleteModal
+                                    v-if="showDeleteModal"
+                                    @confirmDelete="confirmDelete"
+                                    @cancelDelete="cancelDelete"
+                                />
                             </table>
                         </div>
                         <Pagination
-                            :meta="''"
+                            v-if="
+                                leads.meta && leads.meta.total > filters.perPage
+                            "
+                            :meta="leads.meta"
                             :class="'pb-0'"
-                            :links="''"
+                            :links="leads.links"
                             @button-clicked="paginationData"
                         ></Pagination>
                     </div>

@@ -54,9 +54,9 @@ class TripResource extends JsonResource
         }
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
-            'type'              => $this->type,
+            'type'               => $this->type,
             'hours'              => $this->hours,
-            'minutes'              => $this->minutes,
+            'minutes'            => $this->minutes,
             'title'              => $title,
             'description'        => $this->description,
             'itinerary_title'    => $this->itinerary_title,
@@ -69,7 +69,8 @@ class TripResource extends JsonResource
                     'images'        => $item->galleries ? $item->galleries->map(function ($gallery) {
                         return [
                             'id'            => $gallery->id,
-                            'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
+                            'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image,
+                                $this->user_id) : null,
                             'image_title'   => $gallery->title,
                             'image_caption' => $gallery->caption,
                             'image_width'   => $gallery->width,
@@ -88,7 +89,12 @@ class TripResource extends JsonResource
             ],
             'hasIncludeExcludes' => $this->include_excludes && ($this->include_excludes->include_excludes || $this->include_excludes->excludes_title),
             'includeExcludes'    => $this->include_excludes ?
-                ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
+                [
+                    'includes_title' => $this->include_excludes->includes_title,
+                    'includes_list'  => $this->include_excludes->includes_list,
+                    'excludes_list'  => $this->include_excludes->excludes_list,
+                    'excludes_title' => $this->include_excludes->excludes_title
+                ]
                 : null,
             'faq_section_title'  => $this->faq_section_title,
             'faqs'               => $this->faqFormat($this->faqs),
@@ -96,7 +102,8 @@ class TripResource extends JsonResource
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
-                'map_image' => $mapGallery ? GalleryService::getFullImagePathWithUser($mapGallery->image, $this->user_id) : null
+                'map_image' => $mapGallery ? GalleryService::getFullImagePathWithUser($mapGallery->image,
+                    $this->user_id) : null
             ] : null,
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,

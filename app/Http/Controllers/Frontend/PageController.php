@@ -11,10 +11,8 @@ use App\Jobs\GenerateSitemap;
 use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
-use App\Models\CustomForm;
 use App\Models\CustomFormField;
 use App\Models\CustomFormSetting;
-use App\Models\Feature;
 use App\Models\Lead;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
@@ -27,7 +25,6 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -187,9 +184,15 @@ class PageController extends Controller
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
             }
 
+            $pageable = [
+                'id'   => $page->id,
+                'type' => BlogPage::class,
+            ];
+
             return view(
                 'frontend.pages.show',
                 [
+                    'pageable'            => $pageable,
                     'page'                => new PageResource($page, true),
                     'customFormIds'       => $customFormIds,
                     'breadcrumbs'         => $breadcrumbs,
@@ -269,9 +272,15 @@ class PageController extends Controller
             $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(),
                 $agency->user_id) : null;
 
+            $pageable = [
+                'id'   => $post->id,
+                'type' => Post::class,
+            ];
+
             return view(
                 'frontend.posts.show',
                 [
+                    'pageable'            => $pageable,
                     'seo'                 => $seo,
                     'post'                => $post,
                     'previous_post'       => $previousPost,
@@ -297,22 +306,22 @@ class PageController extends Controller
             ->where("custom_form_id", $request["custom_form_id"])
             ->pluck("label", "slug");
 
-
         // Extract known fields
-        $leadData         = $request->only(['name', 'email', 'custom_form_id']);
-        $leadData['page'] = "Custom Form";
+        $leadData         = $request->only(['name', 'email', 'custom_form_id', 'pageable_id', 'pageable_type']);
+
         // Extract other fields
-        $otherDetails = $request->except(['name', 'email', 'custom_form_id', '_token']);
+        $otherDetails = $request->except(['name', 'email', 'custom_form_id', '_token', 'pageable_id', 'pageable_type']);
 
         // Save the lead with other details
-        $lead = Lead::query()->create([
+        Lead::query()->create([
             'name'           => $leadData['name'],
             'email'          => $leadData['email'],
-            'page'           => $leadData['page'],
+            'pageable_id'    => $leadData['pageable_id'],
+            'pageable_type'  => $leadData['pageable_type'],
             'custom_form_id' => $leadData['custom_form_id'],
+            'agency_id'      => $agency->id,
             'other_details'  => $otherDetails, // Store other data in JSON format
         ]);
-
 
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
