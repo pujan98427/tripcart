@@ -4,7 +4,7 @@
         @livewire("header", ["navigations" => $navigations])
     </div>
 
-    <div class="my-10 md:my-20">
+    <div class="my-10 md:my-20" >
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
             <div
             class="text-[rgb(var(--base-color-100))]  bg-alert-yellow/5 text-tc_sm font-medium  p-4 w-full border border-alert-yellow rounded-lg"
@@ -42,8 +42,12 @@
                         </span>
                     </div>
 
-                    <x-button type="submit" class="py-2.5 !font-bold w-full px-4">
+                    <x-button type="submit" class="py-2.5 inline-flex justify-center items-center gap-2 !font-bold w-full px-4">
                         Reset My Password
+                        <span class="spinner hidden" 
+                        >
+                            <x-svgs.SpinnerSvg  />
+                        </span>
                     </x-button>
                     <p class="text-tc_xs text-center">
                         <a
@@ -136,27 +140,14 @@
 
         function showLoading(button) {
             const errorWrapper = document.getElementById('error-block-wrapper').classList.add('hidden');
-            // Change button text to loading and add a spinner
             button.disabled = true;
-            const loadingSpinner = document.createElement('span');
-            loadingSpinner.classList.add(
-                'spinner',
-                'border-2',
-                'border-t-transparent',
-                'border-white',
-                'animate-spin',
-                'w-4',
-                'h-4',
-                'inline-block',
-            );
-            button.innerHTML = ''; // Clear the button text
-            button.appendChild(loadingSpinner);
+            document.querySelector('.spinner')?.classList.add('!inline-block');
             hideSuccessAlert();
         }
 
         function hideLoading(button) {
             button.disabled = false;
-            button.innerHTML = 'Reset My Password';
+            document.querySelector('.spinner')?.classList.remove('!inline-block');
         }
 
         function hideSuccessAlert(){
