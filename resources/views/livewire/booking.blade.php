@@ -21,10 +21,10 @@
         </nav>
     </div>
     <div class="  pt-6 ">
-        <div class="" :class="{'hidden opacity-0 transition-all duration-500 ease-in-out': selectedBookingTab !== 0,'block opacity-100 transition-all duration-500 ease-in-out': selectedTab == 0 }">
+        <div x-show="selectedBookingTab == 0" wire:transition.scale.90.origin.left.top.duration.500ms class="" >
             <livewire:active-booking  />
         </div>
-        <div class="" :class="{'hidden opacity-0 transition-all duration-500 ease-in-out': selectedBookingTab !== 1,'block opacity-100 transition-all duration-500 ease-in-out': selectedTab == 1 }">
+        <div class=""  x-show="selectedBookingTab == 1" wire:transition.scale.90.origin.left.top.duration.500ms >
             <livewire:booking-history  />
         </div>
         
