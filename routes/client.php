@@ -27,7 +27,6 @@ if ($agency) {
         Route::group(['middleware' => ['auth:client']], function () {
             Route::get("/dashboard", [DashboardController::class, 'index'])->name('dashboard');
             Route::any("/out-attempt", [AuthController::class, 'logout'])->name('logout');
-            Route::patch("/update/details", [ClientController::class, 'updateDetails'])->name('update.details');
         });
     });
 }

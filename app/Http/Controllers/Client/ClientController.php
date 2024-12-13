@@ -169,11 +169,6 @@ class ClientController extends Controller
         }
     }
 
-
-    public function updateDetails(){
-        dd('ok');
-    }
-
     /**
      * Log an error message.
      *
