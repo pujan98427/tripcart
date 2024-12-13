@@ -1062,30 +1062,6 @@ const markAsComplete = (): void => {
                                             />
                                         </div>
                                     </div>
-                                    <div
-                                        class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
-                                        v-if="
-                                            booking.status == 'Pending' &&
-                                            editable
-                                        "
-                                    >
-                                        <div class="space-y-1.5 flex-1">
-                                            <span
-                                                v-if="
-                                                    booking.status == 'Pending'
-                                                "
-                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
-                                            >
-                                                {{ booking.status }}
-                                            </span>
-                                        </div>
-                                        <div class="space-y-1.5 flex-1">
-                                            <Checkbox
-                                                label="Mark as Complete"
-                                                v-model="booking.mark_complete"
-                                            />
-                                        </div>
-                                    </div>
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
                                         This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}
