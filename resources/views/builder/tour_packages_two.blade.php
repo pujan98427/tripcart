@@ -244,7 +244,7 @@
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="py-3.5 px-6 block group relative w-full overflow-hidden text-center rounded-lg font-medium transition-all tour-btn"
                             >
-                                View Details
+                                {{ $translations['View Details'] }}
                             </x-button>
                         </div>
                     </div>
