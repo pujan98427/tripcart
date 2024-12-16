@@ -342,11 +342,8 @@ const isAllChecked = computed(() => {
                                                                     trip.thumbnail
                                                                 "
                                                             >
-                                                                <img v-if="imageLoaded[index]" :src="trip.thumbnail" :alt="trip.name"
-                                                                    @load="imageLoaded[index] = true"
-                                                                    class="w-10 h-10 object-cover rounded-lg"
-                                                                />
-                                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
+                                                                <img @load="imageLoaded[index] = true" @error="imageLoaded[index] = false" :src="trip.thumbnail" :alt="trip.name" class="w-10 h-10 object-cover rounded-lg" v-show="imageLoaded[index]"/>
+                                                                <PlaceholderSvg v-show="!imageLoaded[index]" class="w-10 h-10 rounded-lg" />
                                                             </span>
                                                             <span
                                                                 class="align-middle basis-10 inline-block mr-3"
