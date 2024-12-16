@@ -379,7 +379,7 @@ class AgencyController extends Controller
             $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", 'soldOutForm', TripSoldOutForm::class, 'sold_out_button_label');
             
             $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
-            Cache::put($trip_highlight_cache_name, $highlight->refresh());
+            Cache::put($trip_highlight_cache_name, $highlight->refresh(), now()->addDay());
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
@@ -394,7 +394,7 @@ class AgencyController extends Controller
                 ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
             );
             if ($form) {
-                Cache::put($formCacheName, $form);
+                Cache::put($formCacheName, $form, now()->addDay());
             } else {
                 Cache::forget($formCacheName);
             }

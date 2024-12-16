@@ -233,7 +233,7 @@ class Trip extends Model
                     ->queryDomain($this->agency_id)
                     ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                     ->dates($this->id,3) : '';
-            Cache::put($trip_next_departure_service_cache_name, $dates);
+            Cache::put($trip_next_departure_service_cache_name, $dates, now()->addDay());
         }
         return $dates;
     }

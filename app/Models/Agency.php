@@ -100,7 +100,7 @@ class Agency extends Model
             $seo = Cache::get($agency_seo_cache_name);
         }else{
             $seo = Seo::where('agency_id', $agencyID)->first();
-            Cache::put($agency_seo_cache_name, $seo);
+            Cache::put($agency_seo_cache_name, $seo, now()->addDay());
         }
 
         /**
