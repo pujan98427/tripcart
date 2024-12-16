@@ -286,7 +286,7 @@ const addSmartTag = (text_to_add, element) => {
     <div v-if="formSettingCurrentTab == 'confirmation'" class="space-y-6">
         <div class="">
             <label class="text-sm font-semibold text-base-100" for="email_address"> Successful form submission message </label>
-            <textarea v-model="customForm.form_settings.confirmation_message" class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]" placeholder="Your text here..."></textarea>
+            <textarea v-model="customForm.form_settings.confirmation_message" class="w-full mt-1.5 h-32 border border-base-30 rounded p-4 min-h-[140px]" placeholder="Your text here..."></textarea>
         </div>
     </div>
     </transition>

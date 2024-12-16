@@ -79,7 +79,7 @@
                                     <span
                                         class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                     >
-                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% Off
+                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% {{ $translations['Off'] }}
                                     </span>
                                 </div>
                             @endif
@@ -183,14 +183,14 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        Duration
+                                                        {{ $translations['Duration'] }}:
                                                     </span>
                                                     @if($trip->type=='single day')
                                                         {{ $trip->hours?"$trip->hours hrs":"" }}
                                                         {{ $trip->minutes?"$trip->minutes min":"" }}
                                                     @else
                                                         {{ $trip->duration_value_day }}
-                                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                        {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                                     @endif
                                                 </span>
                                             </span>
@@ -224,7 +224,7 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        Grade
+                                                        {{ $translations['grade'] }}
                                                     </span>
                                                     {{ $trip->difficultyLevel->title }}
                                                 </span>

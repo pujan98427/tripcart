@@ -241,7 +241,7 @@ async function storeRedirection() {
                                 <div class="flex-1">
                                     <textarea
                                     v-model="reCaptcha.callback"
-                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
                                     placeholder="Callback function here">
                                 
                                     </textarea>

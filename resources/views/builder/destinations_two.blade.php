@@ -115,7 +115,7 @@
                                     </svg>
                                 </span>
                                 {{ $destination->trips_count }}
-                                tour{{ $destination->parentTripsCount + $destination->trips_count > 1 ? "s" : "" }}
+                                {{ $destination->parentTripsCount + $destination->trips_count > 1 ? $translations['tours'] : $translations['tour'] }}
                             </p>
                         </div>
                     </div>
