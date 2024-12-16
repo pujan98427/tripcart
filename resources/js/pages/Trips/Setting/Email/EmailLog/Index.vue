@@ -26,12 +26,13 @@ const emailLogs = ref<EmailLogInterface[]>([]);
 const currentIndex = ref(null);
 const statusList = [
     { name: "All Status", value: "all_status" },
-    { name: "Successful", value: "successful" },
-    { name: "Failed", value: "failed" },
+    { name: "Successful", value: "Sent" },
+    { name: "Failed", value: "Failed" },
 ];
-function toggleModal() {
-    logModal.value = !logModal.value;
-}
+const allEmailLogs = ref<EmailLogInterface[]>([]);
+
+const currentStatus = ref("all_status");
+
 function closeModal() {
     document.body.classList.remove("overflow-hidden");
     logModal.value = false;
@@ -52,27 +53,14 @@ onMounted(() => {
 })
 
 async function handleDate(dates) {
-    if (dates != null) {
-        console.log(dates);
-        // const response = await getBookingsAndRevenues(
-        //     bookingSelectedFilter.value,
-        //     type,
-        //     dates,
-        // );
-        // if (type === "booking") {
-        //     chartBookings.value = response.data.chart_bookings;
-        //     chartBookingLabels.value = response.data.chart_labels;
-        // } else {
-        //     chartRevenues.value = response.data.chart_revenues;
-        //     chartRevenueLabels.value = response.data.chart_labels;
-        // }
-    }
+    // to do later
 }
 
 const getLogs = async () => {
     try {
         const response = await getEmailLogs(filters.value);
-        emailLogs.value = response.data.data;
+        allEmailLogs.value = response.data.data;
+        emailLogs.value = allEmailLogs.value;
     } catch (e) {
     }
 };
@@ -87,6 +75,17 @@ const resendEmailLog = async (index) => {
 const showLogModal = (index) => {
     logModal.value = true;
     currentIndex.value = index;
+}
+
+const changeStatus = (index) => {
+    currentStatus.value = statusList[index].value;
+    if(currentStatus.value === "all_status") {
+        emailLogs.value = allEmailLogs.value;
+    }else{
+        emailLogs.value = allEmailLogs.value.filter((log) => {
+            return log.status == statusList[index].value;
+        });
+    }
 }
 
 </script>
@@ -110,6 +109,8 @@ const showLogModal = (index) => {
                     <label
                         :for="status.value"
                         class="block py-2.5 px-4 cursor-pointer text-sm font-semibold border peer-checked:border-primary-100 peer:border-primary-100 group-first:rounded-l group-last:rounded-r peer-checked:bg-primary-100 peer-checked:text-white hover:bg-primary-100 hover:border-primary-100 hover:text-white transition-all duration-300 w-full text-center ease-in-out"
+                        :class="currentStatus == status.value ? 'bg-primary-100 border-primary-100 text-white' : ''"
+                        @click="changeStatus(index)"
                     >
                         {{ status.name }}
                     </label>
@@ -121,6 +122,8 @@ const showLogModal = (index) => {
                 :enable-time-picker="false"
                 class="w-full max-w-[242px]"
                 format="yyyy-MM-dd"
+                range
+                utc
             />
             <div class="flex gap-3">
                 <SearchField
@@ -222,10 +225,10 @@ const showLogModal = (index) => {
                                     {{ log.toEmail }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-sm">
-                            <!-- update based on the status for different -->
+                            <td class="px-6 py-4 text-xs">
                                 <span
-                                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
+                                    class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize "
+                                    :class="log.status == 'Sent' ? 'text-alert-green bg-[#E6F5EE]' : 'text-alert-red bg-alert-red/10'"
                                     >{{ log.status }}</span
                                 >
                             </td>
