@@ -714,3 +714,20 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
+
+if (!function_exists('clearCacheByKey')) {
+    function clearCacheByKey($key,$isAgencyCache=false)
+    {
+        if (Cache::has($key)) {
+            Cache::forget($key);
+            if($isAgencyCache){
+                $cache_key = "agency_" . authUserDomainKey();
+                if (Cache::has($cache_key)) {
+                    Cache::forget($cache_key);
+                }
+            }
+        }
+    }
+}
+
+
