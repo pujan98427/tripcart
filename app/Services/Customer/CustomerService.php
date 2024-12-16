@@ -4,6 +4,7 @@ namespace App\Services\Customer;
 
 use App\Models\Booking;
 use App\Models\BookingTraveller;
+use Illuminate\Support\Facades\DB;
 
 class CustomerService extends BaseService
 {
@@ -12,9 +13,24 @@ class CustomerService extends BaseService
      *
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function getPaginate($perpage = 2)
+    public function getPaginate($perpage = 10)
     {
-        return Booking::with(['trip', 'leadTraveller'])->paginate($perpage);
+        $searchkey = request()->has('searchKey')?request('searchKey'):'';
+        $query = Booking::with(['trip', 'leadTraveller']);
+        if (!empty($searchkey)) {
+            $query->where(function ($q) use ($searchkey) {
+                $q->whereHas('leadTraveller', function ($q1) use ($searchkey) {
+                    $q1->where(DB::raw("CONCAT(honorific, ' ', full_name)"), 'like', '%' . $searchkey . '%');
+                })
+                ->orWhereHas('leadTraveller', function ($q2) use ($searchkey) {
+                    $q2->where('email', 'like', "$searchkey");
+                })
+                ->orWhereHas('trip', function ($q3) use ($searchkey) {
+                    $q3->where('name', 'like', '%' . $searchkey . '%');
+                });
+            });
+        }
+        return $query->paginate($perpage);
     }
     /**
      * Get all bookings.

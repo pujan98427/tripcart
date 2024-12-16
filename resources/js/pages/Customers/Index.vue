@@ -19,7 +19,7 @@ const isLoading = ref(false);
 const showDeleteModal = ref(false);
 const deleteId = ref(null);
 const filters = ref({
-    key:'',
+    searchKey:'',
     page:1
 })
 onMounted(async () => {
@@ -75,6 +75,11 @@ function paginationData(pagination_param, page_no) {
     }
     getCustomerData();
 }
+watch(filters, (newValue) => {
+    if (newValue) {
+        getCustomerData();
+    }
+}, { deep: true });
 </script>
 
 <template>
@@ -90,11 +95,10 @@ function paginationData(pagination_param, page_no) {
                             <span
                                 class="inline-block text-alert-green bg-[#E6F5EE] text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
                             >
-                                660
+                                {{customerLists?.meta?.total??0}}
                             </span>
                         </div>
-
-                        <SearchField class="max-w-[280px]" />
+                        <SearchField v-model="filters.searchKey" class="max-w-[280px]" />
                     </div>
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />

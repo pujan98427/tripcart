@@ -25,7 +25,6 @@ class CustomerController extends Controller
     public function index(): JsonResponse
     {
         try {
-
             $customers = $this->customerService->getPaginate();
             $paginatedData = CustomerResource::collection($customers)->response()->getData(true);
             return ApiResponse::success($paginatedData,"Form data lists.",Response::HTTP_OK);
