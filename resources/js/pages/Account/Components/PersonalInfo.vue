@@ -255,19 +255,9 @@ watch(
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img
-                            v-if="profile.avatar && profilePictureLoaded"
-                            @load="profilePictureLoaded = true"
-                            class="w-20 h-20 rounded-lg object-cover"
-                            :src="profile.avatar"
-                            alt="Rounded avatar"
-                        />                        
-                        <img
-                            v-else
-                            class="w-20 h-20 rounded-lg"
-                            :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)"
-                            alt="Rounded avatar"
-                        />
+                        <img @load="profilePictureLoaded = true" @error="profilePictureLoaded = false" :src="profile.avatar" class="w-20 h-20 rounded-lg object-cover" alt="Rounded avatar" v-show="profilePictureLoaded"/>
+                        <img v-show="!profilePictureLoaded" :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)" class="w-20 h-20 rounded-lg" alt="Rounded avatar"/>
+
                         <ButtonOutline
                             class="px-6 py-3 text-sm"
                             @click.prevent="$refs.selectAvatar.openDialog()"
