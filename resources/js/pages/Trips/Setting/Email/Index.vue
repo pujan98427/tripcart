@@ -7,6 +7,7 @@ import Notification from "./Notification/Index.vue";
 import Settings from "./Settings/Index.vue";
 // import EmailLog from "./Log/Index.vue";
 import EmailHeaderFooter from "./HeaderFooter/Index.vue";
+import EmailLog from "./EmailLog/Index.vue";
 import { computed } from "vue";
 
 const selectedOption = ref<string>("notification");
@@ -27,6 +28,11 @@ const tabNavigation = [
     //     value: "emailLog",
     //     file: EmailLog,
     // },
+    {
+        label: "Email Logs",
+        value: "emailLogs",
+        file: EmailLog,
+    },
     {
         label: "Email Header/Footer",
         value: "emailHeaderFooter",
