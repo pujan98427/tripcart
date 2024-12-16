@@ -24,7 +24,6 @@
                                 user, please login to your
                                 dashboard and remove the
                                 user.
-
                             </div>
                         </div>
                         <div class="mt-8">
