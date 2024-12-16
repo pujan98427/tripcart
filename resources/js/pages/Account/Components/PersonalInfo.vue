@@ -6,6 +6,7 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
+import { getImageUrl } from "@/services/image/imageService";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -264,7 +265,7 @@ watch(
                         <img
                             v-else
                             class="w-20 h-20 rounded-lg"
-                            :src="`https://ui-avatars.com/api/?name=${profile.first_name}+${profile.last_name}&size=40&rounded=true&background=EAECF0&color=556575`"
+                            :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)"
                             alt="Rounded avatar"
                         />
                         <ButtonOutline

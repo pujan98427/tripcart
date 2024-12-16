@@ -6,6 +6,7 @@ import { ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import { getImageUrl } from "@/services/image/imageService";
 
 const router = useRouter();
 
@@ -78,7 +79,7 @@ const logoutUser = async () => {
                 class="rounded-full aspect-[1] aspect-h-[1] object-cover"
                 draggable="false"
             />
-            <img v-else class="rounded-full aspect-[1] aspect-h-[1] object-cover" :src="`https://ui-avatars.com/api/?name=${authStore.user.first_name}+${authStore.user.last_name}&size=40&rounded=true&background=EAECF0&color=556575`" alt="Rounded avatar"/>
+            <img v-else class="rounded-full aspect-[1] aspect-h-[1] object-cover" :src="getImageUrl(`${authStore.user.first_name} ${authStore.user.last_name}`)" alt="Rounded avatar"/>
         </button>
         <!-- drop down -->
         <transition
