@@ -162,7 +162,7 @@
                                     <template x-if="date.price.discount && date.available != 0">
                                         <span
                                             class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
-                                            x-text="date.price.discount_percentage + '%' + ' off'"
+                                            x-text="date.price.discount_percentage + '%' + ' {{ $translations['Off'] }}'"
                                         ></span>
                                     </template>
                                     <div
