@@ -13,6 +13,7 @@ const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const submitting = ref<boolean>(false);
+const avatarLoaded = ref(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -68,7 +69,8 @@ const logoutUser = async () => {
             @click.prevent="showDropdown"
         >
             <img
-                v-if="authStore.getAvatar"
+                v-if="authStore.getAvatar && avatarLoaded"
+                @load="avatarLoaded = true"
                 :src="authStore.getAvatar"
                 alt="profile image"
                 loading="lazy"
@@ -76,6 +78,7 @@ const logoutUser = async () => {
                 class="rounded-full aspect-[1] aspect-h-[1] object-cover"
                 draggable="false"
             />
+            <img v-else class="rounded-full aspect-[1] aspect-h-[1] object-cover" :src="`https://ui-avatars.com/api/?name=${authStore.user.first_name}+${authStore.user.last_name}&size=40&rounded=true&background=EAECF0&color=556575`" alt="Rounded avatar"/>
         </button>
         <!-- drop down -->
         <transition

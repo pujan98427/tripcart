@@ -37,6 +37,8 @@ const loading = ref(true);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 const seoData = ref<Array<any>>([]);
+const imageLoaded = ref([]);
+
 onMounted(() => {
     fetchTripList();
     fetchSeo();
@@ -80,6 +82,7 @@ const fetchTripList = async () => {
         ) {
             emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
         }
+        trips.value.forEach(() => imageLoaded.push(false));
     }
 };
 
@@ -200,6 +203,7 @@ const checkAllTrips = () => {
 const isAllChecked = computed(() => {
     return checkedTrips.value.length === trips.value.data.length;
 });
+
 </script>
 
 <template>
@@ -338,15 +342,11 @@ const isAllChecked = computed(() => {
                                                                     trip.thumbnail
                                                                 "
                                                             >
-                                                                <img
-                                                                    :src="
-                                                                        trip.thumbnail
-                                                                    "
-                                                                    :alt="
-                                                                        trip.name
-                                                                    "
+                                                                <img v-if="imageLoaded[index]" :src="trip.thumbnail" :alt="trip.name"
+                                                                    @load="imageLoaded[index] = true"
                                                                     class="w-10 h-10 object-cover rounded-lg"
                                                                 />
+                                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
                                                             </span>
                                                             <span
                                                                 class="align-middle basis-10 inline-block mr-3"

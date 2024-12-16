@@ -25,7 +25,7 @@ const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 const router = useRouter();
-
+const profilePictureLoaded = ref(false);
 const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>(
     <UpdateProfileValidation>{},
@@ -255,15 +255,16 @@ watch(
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
                         <img
-                            v-if="profile.avatar"
+                            v-if="profile.avatar && profilePictureLoaded"
+                            @load="profilePictureLoaded = true"
                             class="w-20 h-20 rounded-lg object-cover"
                             :src="profile.avatar"
                             alt="Rounded avatar"
-                        />
+                        />                        
                         <img
                             v-else
                             class="w-20 h-20 rounded-lg"
-                            src="/images/avatar.png"
+                            :src="`https://ui-avatars.com/api/?name=${profile.first_name}+${profile.last_name}&size=40&rounded=true&background=EAECF0&color=556575`"
                             alt="Rounded avatar"
                         />
                         <ButtonOutline
