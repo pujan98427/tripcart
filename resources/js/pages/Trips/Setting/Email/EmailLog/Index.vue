@@ -68,6 +68,7 @@ const getLogs = async () => {
 const resendEmailLog = async (index) => {
     try {
         const response = await resendEmail(emailLogs.value[index].identifier);
+        emailLogs.value[index].status = "Sent";
     } catch (e) {
     }
 };
