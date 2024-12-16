@@ -17,7 +17,7 @@ class CustomCss extends Component
             $feature = Cache::get($agency_feature_cache_name);
         }else{
             $feature = $agency ? Feature::where('agency_id', $agency->id)->first() : null;
-            Cache::put($agency_feature_cache_name, $feature);
+            Cache::put($agency_feature_cache_name, $feature, now()->addDay());
         }   
         $this->customCss = $agency && $feature && $feature->is_custom_css_enabled && $feature->custom_css ? json_decode($feature->custom_css) : null;
     }

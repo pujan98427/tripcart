@@ -38,7 +38,7 @@ class ActivityFrontController extends Controller
                 $activity = Cache::get($activity_slug);
                 return view('frontend.activities.show', compact('activity'));
             } elseif ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', $agency->id)->first()) {
-                Cache::put($activity->slug, $activity);
+                Cache::put($activity->slug, $activity, now()->addDay());
                 return view('frontend.activities.show', compact('activity'));
             } else {
                 abort(404);
