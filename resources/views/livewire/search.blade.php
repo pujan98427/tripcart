@@ -182,7 +182,11 @@
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </span>
                                                 <span class="cursor-pointer">
-                                                    {{ $key }}
+                                                    @php
+                                                        $date_split = explode(',', $key);
+                                                        $translated_month = $translations[$date_split[0]].' '.$date_split[1];
+                                                    @endphp
+                                                    {{ $translated_month }}
                                                 </span>
                                             </label>
                                             <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
@@ -510,7 +514,7 @@
 
                                             <div class="filter-item" x-data="{
                                                 activeDuration: {{ $isDurationAvailable }},
-                                            }">===
+                                            }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
                                                     <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
@@ -755,7 +759,11 @@
 
                                                                 <label class="cursor-pointer"
                                                                     for="{{ $month['date'] }}-mobile">
-                                                                    {{ $key }}
+                                                                    @php
+                                                                        $date_split = explode(',', $key);
+                                                                        $translated_month = $translations[$date_split[0]].' '.$date_split[1];
+                                                                    @endphp
+                                                                    {{ $translated_month }}
                                                                 </label>
                                                             </li>
                                                         @endforeach
@@ -1101,7 +1109,11 @@
                                                                             class="inline-block text-secondary-100 pr-1.5">
                                                                             <x-svgs.CheckedSmallSvg />
                                                                         </span>
-                                                                        {{ $nextDeparture['start']['arrange'] }}
+                                                                        @php
+                                                                            $date_split = explode(' ', $nextDeparture['start']['arrange']);
+                                                                            $translated_month = $date_split[0].' '.$translations[$date_split[1]];
+                                                                        @endphp
+                                                                        {{ $translated_month }}
                                                                         <span class="italic">
                                                                             ({{ $nextDeparture['available'] }}
                                                                             {{ $nextDeparture['available'] == 1 ? $translations['seat'] : $translations['seats'] }}

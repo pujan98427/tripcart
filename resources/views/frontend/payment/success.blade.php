@@ -409,9 +409,15 @@
                             <div class="max-w-[156px]">
                                 <span class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['Starts on'] }}:</span>
                                 @if($booking->bookingDate)
-                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}</strong>
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
+                                        {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d') }} {{ $translations[\Carbon\Carbon::parse($booking->bookingDate->date)->format('M')] }},
+                                        {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('Y') }} ({{ $translations[\Carbon\Carbon::parse($booking->bookingDate->date)->format('D')] }})
+                                    </strong>
                                 @else
-                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+                                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
+                                        {{ $booking->starts_at->format('j') }} {{ $translations[$booking->starts_at->format('M')] }},
+                                        {{ $booking->starts_at>format('Y') }} ({{ $translations[$booking->starts_at>format('D')] }})
+                                    </strong>
                                 @endif
                             </div>
                             <div class="">
@@ -448,7 +454,8 @@
                             <strong
                                 class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block"
                             >
-                                {{ $booking->starts_at->format("j M, Y (D)") }}
+                                {{ $booking->starts_at->format('j') }} {{ $translations[$booking->starts_at->format('M')] }},
+                                {{ $booking->starts_at>format('Y') }} ({{ $translations[$booking->starts_at>format('D')] }})
                             </strong>
                         </div>
                         <div class="">
@@ -467,7 +474,8 @@
                             <strong
                                 class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
                             >
-                                {{ $endsOn->format("j M, Y (D)") }}
+                                {{ $endsOn->format('j') }} {{ $translations[$endsOn->format('M')] }},
+                                {{ $endsOn>format('Y') }} ({{ $translations[$endsOn>format('D')] }})
                             </strong>
                         </div>
                     </div>
@@ -526,7 +534,8 @@
                                     <strong
                                         class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                                     >
-                                        {{ $traveller->dob->format("j M, Y") }}
+                                        {{ $traveller->dob->format('j') }} {{ $translations[$traveller->dob->format('M')] }},
+                                        {{ $traveller->dob>format('Y') }}
                                     </strong>
                                 </div>
                             </div>
