@@ -43,7 +43,7 @@
                                 <img
                                     loading="lazy"
                                     src="{{ $posts->first()->featured_image }}"
-                                    class="rounded-2xl w-full object-cover"
+                                    class="rounded-2xl max-h-[411px] w-full object-cover"
                                     width="{{$posts->first()->galleries->first()->width}}"
                                     alt="{{ $posts->first()->title }}"
                                     height="{{$posts->first()->galleries->first()->height}}"
