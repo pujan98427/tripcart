@@ -104,9 +104,8 @@
                         <div class="tablet-md:max-xl:max-w-[210px] xl:max-w-[270px]  w-full tablet-md:self-center">
                             <x-button
                                 :outline="true"
-                                class=" block py-2.5 tour-btn text-center"
-                                link="true"
-                                href=""
+                                class="w-full px-4 block py-2.5 tour-btn text-center"
+                                x-on:click="singleBooking = true"
                             >
                                 View Details
                             </x-button>
