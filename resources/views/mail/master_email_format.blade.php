@@ -34,7 +34,7 @@
             }
             p {
                 font-size: 16px !important;
-                color: #556575 !important;
+                color: #4A5578 !important;
             }
 
             .text-center {
@@ -80,6 +80,11 @@
                 margin-top: 16px;
                 margin-bottom: 0;
             }
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
+         
 
             .text-primary-100 {
                 color: rgba(42, 133, 255, 1);
@@ -118,14 +123,13 @@
             }
 
             .text-base-100 {
-                color: rgab(17, 19, 34, 1);
+                color: #111322 !important;
             }
 
             .p-8 {
                 padding: 32px;
             }
-            .[rgb(var(--base-color-80))] {
-                --tw-text-opacity: 1;
+            .text-base-80 {
                 color: rgba(74, 85, 120, 1);
             }
             .max-w-\[590px\] {
@@ -459,7 +463,7 @@
                                 >
                                     <tr>
                                         <td
-                                            class="default-header-color body"
+                                            class="default-header-color body mb-8"
                                             width="100%"
                                             cellpadding="0"
                                             cellspacing="0"

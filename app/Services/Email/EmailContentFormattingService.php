@@ -89,11 +89,11 @@ class EmailContentFormattingService
      */
     private static function generateInquiryContent($mailData, $customFormFields): string
     {
-        $inquiryContent = '<div class="mt-4"><ul style="list-style-type: none">';
+        $inquiryContent = '<div class="mt-2"><ul style="list-style-type: none; color:#111322 !important;">';
         foreach ($mailData as $key => $value) {
             if (!self::isExcludedField($key)) {
                 $formattedValue = is_array($value) ? implode(', ', $value) : $value;
-                $inquiryContent .= '<li><strong>'.ucwords($customFormFields[$key]).':</strong> '.$formattedValue.'</li>';
+                $inquiryContent .= '<li class="mt-2"><strong class="text-base-100" style="color: #111322 !important;" >'.ucwords($customFormFields[$key]).':</strong> '.$formattedValue.'</li>';
             }
         }
         $inquiryContent .= '</ul></div>';

@@ -5,29 +5,29 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <p>
+                    <p style="color: #111322 !important;">
                         Hello {{ $agency->user->first_name }} {{ $agency->user->last_name }},
                     </p>
-                    <div class="mt-8">
+                    <p class="mt-2" style="color: #111322 !important;">
                         You have received a form submission on {{ $agency->title }}
-                    </div>
-                    <div class="mt-4">
-                        Here are the details of the submission:
+                    </p>
+                    <p class="mt-4" style="color: #111322 !important;"> Here are the details of the submission:</p>
+                    <ul class=" " style="list-style-type: none;margin:0; padding:0; color: #111322 !important;">
                         @foreach($mailData as $key => $value)
                             @if(!in_array($key, ["_token", "custom_form_id", "g-recaptcha-response"]))
-                                <div class="mt-2">
-                                    <strong>
+                                <li class="mt-2">
+                                    <strong class="text-base-100" style="color: #111322 !important;">
                                         {{ ucwords($customFormFields[$key]) }} :
                                     </strong>
                                     {{ is_array($value) ? implode(", ", $value) :  $value }}
-                                </div>
+                                </li>
                             @endif
                         @endforeach
-                    </div>
-                    <div class="mt-8">
+                    </ul>
+                    <div class="mt-8" style="color: #111322 !important;">
                         Best regards,
                         <br/>
-                        <strong>
+                        <strong style="color: #111322 !important;">
                             Tripcart Team
                         </strong>
                     </div>
