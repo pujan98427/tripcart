@@ -19,7 +19,7 @@ class ScrollToTop extends Component
             $globalSetting = Cache::get($agency_global_setting_cache_name);
         }else{
             $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
-            Cache::put($agency_global_setting_cache_name, $globalSetting);
+            Cache::put($agency_global_setting_cache_name, $globalSetting, now()->addDay());
         }   
         $scrollToTopSetting = $globalSetting && $globalSetting->scroll_to_top_setting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $this->scrollTopEnabled = $globalSetting && $scrollToTopSetting ? $scrollToTopSetting->enable_scroll_to_top->value : true;

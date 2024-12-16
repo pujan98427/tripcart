@@ -56,7 +56,7 @@ class ActivityController extends Controller
                     }
                 ])->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
-            Cache::put($activity_cache_name, $formatted_activities->resolve());
+            Cache::put($activity_cache_name, $formatted_activities->resolve(), now()->addDay());
             return view(
                 'frontend.activities.index',
                 [
