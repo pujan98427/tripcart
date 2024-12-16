@@ -15,8 +15,13 @@ class CustomerResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->leadTraveller->honorific . " " . $this->leadTraveller->full_name,
-            'email' => $this->leadTraveller->email,
+            'code' => base64_encode(json_encode([
+                'booking_id' => $this->id,
+                'trip_id' => $this->trip->id,
+                'traveller_id' => optional($this->leadTraveller)->id,
+            ])),
+            'name' => optional($this->leadTraveller)->honorific . " " . optional($this->leadTraveller)->full_name,
+            'email' => optional($this->leadTraveller)->email,
             'trip' => $this->trip->name,
             'paid_amount' => $this->paid_amount,
             'date' => $this->created_at->format('M d, Y'),

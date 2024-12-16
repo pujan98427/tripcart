@@ -3,6 +3,7 @@
 namespace App\Services\Customer;
 
 use App\Models\Booking;
+use App\Models\BookingTraveller;
 
 class CustomerService extends BaseService
 {
@@ -33,13 +34,14 @@ class CustomerService extends BaseService
      * @param int $id
      * @return bool
      */
-    public function delete(int $id): bool
+    public function delete($code): bool
     {
-        $booking = Booking::find($id);
+        $bookingDetail = json_decode(base64_decode($code));
+        $booking = Booking::find($bookingDetail->booking_id);
         if (!$booking) {
             return false;
         }
-
+        BookingTraveller::where('booking_id', $bookingDetail->booking_id)->delete();
         return $booking->delete();
     }
 }

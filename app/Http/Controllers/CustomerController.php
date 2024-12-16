@@ -55,14 +55,12 @@ class CustomerController extends Controller
      * @param int $id
      * @return JsonResponse
      */
-    public function destroy(int $id): JsonResponse
-    {
-        $deleted = $this->customerService->delete($id);
-
+    public function destroy($code): JsonResponse
+    {        
+        $deleted = $this->customerService->delete($code);
         if (!$deleted) {
-            return response()->json(['message' => 'Customer not found or could not be deleted'], 404);
+            return ApiResponse::error([], 'Customer not found or could not be deleted.');
         }
-
-        return response()->json(['message' => 'Customer deleted successfully'], 200);
+        return ApiResponse::success([], "Customer deleted successfully");
     }
 }

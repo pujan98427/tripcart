@@ -7,12 +7,17 @@ import TableLoader from "@/components/TableLoader.vue";
 import Pagination from "@/components/Pagination.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { onMounted, ref, watch } from "vue";
-import { fetchCustomer } from "@/services/customer";
+import { fetchCustomer, dropCustomer } from "@/services/customer";
 import { createToaster } from "@/toast";
 
 const toast = createToaster();
+const customerLists = ref([]);
+const isLoading = ref(false);
+const showDeleteModal = ref(false);
+const deleteId = ref(null);
 
 onMounted(async () => {
     await getCustomerData();
@@ -20,10 +25,35 @@ onMounted(async () => {
 
 const getCustomerData = async () => {
     try {
+        isLoading.value = true;
         const response = await fetchCustomer();
-        console.log("fetchCustomer", response);
+        if (response?.data?.status == "success") {
+            customerLists.value = response.data.data ?? [];
+        } else {
+            toast.error(response?.data?.message);
+        }
     } catch (error) {
-        toast.error("Unable to fetch trip data");
+        toast.error("Unable to fetch customer data");
+    } finally {
+        isLoading.value = false;
+    }
+};
+const toggleDeleteModal = (id) => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteId.value = id;
+};
+const confirmDelete = async () => {
+    try {
+        const response = await dropCustomer(deleteId.value);
+        if (response) {
+            await getCustomerData();       
+            toast.success(response.data.message);
+        }
+    } catch (e) {
+        toast.error(e.response.data.message);
+    } finally {
+        showDeleteModal.value = !showDeleteModal.value;
+        deleteId.value = null;
     }
 };
 </script>
@@ -45,9 +75,7 @@ const getCustomerData = async () => {
                             </span>
                         </div>
 
-                        <SearchField
-                            class="max-w-[280px]"
-                        />
+                        <SearchField class="max-w-[280px]" />
                     </div>
                     <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
@@ -56,11 +84,8 @@ const getCustomerData = async () => {
                         <div
                             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <!-- <EmptyCase
-                              
-                            >
-                            </EmptyCase> -->
-                            <table class="w-full rounded-lg" >
+                            <EmptyCase v-if="!customerLists?.length" title="You do not have any customers at this time."></EmptyCase>
+                            <table v-else class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -88,42 +113,34 @@ const getCustomerData = async () => {
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Email
+                                            Email
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Tour(s) Booked
+                                            Tour(s) Booked
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Spent
+                                            Spent
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                        Date
+                                            Date
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
-                                        >
-                                        </th>
+                                        ></th>
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="customers in 10"
-                                        
-                                    >
-                                        <transition-group
-                                            name="slide-up"
-                                            appear
-                                        >
-                                            <tr
-                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
-                                            >
+                                    <template v-for="(customer, index) in customerLists" :key="`customer-${index}`">
+                                        <transition-group name="slide-up" appear>
+                                            <tr class="rounded-2xl border-b border-base-20 last:border-b-0">
                                                 <td
-                                                    class="px-6 py-4 w-[192px] max-[1024px]:whitespace-nowrap  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[192px] max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <span
                                                         class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -136,7 +153,6 @@ const getCustomerData = async () => {
                                                                 type="checkbox"
                                                             />
                                                             <label
-                                                             
                                                                 class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                             ></label>
                                                         </span>
@@ -147,11 +163,13 @@ const getCustomerData = async () => {
                                                         <span
                                                             class="align-middle inline-block overflow-hidden flex-1"
                                                         >
-                                                            <a target="_blank" href=""
-                                                                class="line-clamp-2  hover:text-primary-100"
-                                                                
+                                                            <a
+                                                                target="_blank"
+                                                                class="line-clamp-2 hover:text-primary-100"
                                                             >
-                                                            Emily Parker
+                                                                {{
+                                                                    customer.name
+                                                                }}
                                                             </a>
                                                         </span>
                                                     </div>
@@ -159,42 +177,38 @@ const getCustomerData = async () => {
                                                 <td
                                                     class="px-6 py-4 text-base-70 w-[270px] text-sm text-left whitespace-nowrap"
                                                 >
-                                                <a target="_blank" href=""
-                                                                class="line-clamp-2 text-base-70 hover:text-primary-100"
-                                                                
-                                                            >
-                                                            emily.parker@example.com
-                                                            </a>
+                                                    <a
+                                                        target="_blank"
+                                                        class="line-clamp-2 text-base-70 hover:text-primary-100"
+                                                    >
+                                                        {{ customer.email }}
+                                                    </a>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm text-base-70 w-[270px] text-left whitespace-nowrap"
                                                 >
-                                                Everest Base Camp Trek
+                                                    {{ customer.trip }}
                                                 </td>
 
                                                 <td
                                                     class="px-6 py-4 text-base-70 text-sm whitespace-nowrap"
                                                 >
-                                                $1,200
+                                                    {{ customer.paid_amount }}
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-base-70 text-sm whitespace-nowrap"
                                                 >
-                                                Nov 26, 2024
+                                                    {{ customer.date }}
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-center w-[100px]"
                                                 >
                                                     <span class="space-x-4">
-                                                        <PreviewLink
-                                                           
-                                                        />
-                                               
+                                                        <!-- <PreviewLink :url="`/${customer.code}`"/> -->
                                                         <span
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                           
                                                         >
-                                                            <DeleteSvg />
+                                                            <DeleteSvg @click="toggleDeleteModal(customer.code)"/>
                                                             <span
                                                                 class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                             >
@@ -212,15 +226,15 @@ const getCustomerData = async () => {
                                 </tbody>
                             </table>
                         </div>
-                        <Pagination
-                           
+                        <!-- <Pagination
                             :meta="''"
                             :class="'pb-0'"
                             :links="''"
                             @button-clicked="paginationData"
-                        ></Pagination>
+                        ></Pagination> -->
                     </div>
                 </div>
+                <DeleteModal v-if="showDeleteModal" @confirm-delete="confirmDelete" @cancel-delete="showDeleteModal = false; deleteId = null;"/>
             </section>
         </main>
     </Layout>
