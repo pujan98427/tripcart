@@ -25,8 +25,10 @@ class CustomerController extends Controller
     public function index(): JsonResponse
     {
         try {
-            $customers = $this->customerService->getAll();
-            return ApiResponse::success(CustomerResource::collection($customers)->resolve(), "Form data lists.", Response::HTTP_CREATED);
+
+            $customers = $this->customerService->getPaginate();
+            $paginatedData = CustomerResource::collection($customers)->response()->getData(true);
+            return ApiResponse::success($paginatedData,"Form data lists.",Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'An error occurred while fetching form data.');
         }

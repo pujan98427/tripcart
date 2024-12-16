@@ -454,7 +454,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->prefix('customers')
         ->as('customers.')
         ->group(function () {
-            Route::get('/', 'index')->name('index');
+            Route::any('/', 'index')->name('index');
             Route::delete('/{code}', 'destroy')->name('destroy');
         });
 

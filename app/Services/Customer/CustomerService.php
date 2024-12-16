@@ -12,6 +12,15 @@ class CustomerService extends BaseService
      *
      * @return \Illuminate\Database\Eloquent\Collection
      */
+    public function getPaginate($perpage = 2)
+    {
+        return Booking::with(['trip', 'leadTraveller'])->paginate($perpage);
+    }
+    /**
+     * Get all bookings.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
     public function getAll()
     {
         return Booking::with(['trip', 'leadTraveller'])->get();

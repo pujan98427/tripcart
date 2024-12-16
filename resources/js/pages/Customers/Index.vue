@@ -18,7 +18,10 @@ const customerLists = ref([]);
 const isLoading = ref(false);
 const showDeleteModal = ref(false);
 const deleteId = ref(null);
-
+const filters = ref({
+    key:'',
+    page:1
+})
 onMounted(async () => {
     await getCustomerData();
 });
@@ -26,7 +29,7 @@ onMounted(async () => {
 const getCustomerData = async () => {
     try {
         isLoading.value = true;
-        const response = await fetchCustomer();
+        const response = await fetchCustomer({...filters.value});
         if (response?.data?.status == "success") {
             customerLists.value = response.data.data ?? [];
         } else {
@@ -56,6 +59,22 @@ const confirmDelete = async () => {
         deleteId.value = null;
     }
 };
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+    case "prev":
+        filters.value.page = filters.value.page - 1;
+        break;
+    case "page":
+        filters.value.page = page_no;
+        break;
+    case "next":
+        filters.value.page = filters.value.page + 1;
+        break;
+    default:
+        break;
+    }
+    getCustomerData();
+}
 </script>
 
 <template>
@@ -84,7 +103,7 @@ const confirmDelete = async () => {
                         <div
                             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <EmptyCase v-if="!customerLists?.length" title="You do not have any customers at this time."></EmptyCase>
+                            <EmptyCase v-if="!customerLists?.data?.length" title="You do not have any customers at this time."></EmptyCase>
                             <table v-else class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
@@ -136,7 +155,7 @@ const confirmDelete = async () => {
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="(customer, index) in customerLists" :key="`customer-${index}`">
+                                    <template v-for="(customer, index) in customerLists.data" :key="`customer-${index}`">
                                         <transition-group name="slide-up" appear>
                                             <tr class="rounded-2xl border-b border-base-20 last:border-b-0">
                                                 <td
@@ -226,12 +245,7 @@ const confirmDelete = async () => {
                                 </tbody>
                             </table>
                         </div>
-                        <!-- <Pagination
-                            :meta="''"
-                            :class="'pb-0'"
-                            :links="''"
-                            @button-clicked="paginationData"
-                        ></Pagination> -->
+                        <Pagination :meta="customerLists?.meta??{}" :class="'pb-0'" :links="customerLists?.links??{}" @button-clicked="paginationData"></Pagination>
                     </div>
                 </div>
                 <DeleteModal v-if="showDeleteModal" @confirm-delete="confirmDelete" @cancel-delete="showDeleteModal = false; deleteId = null;"/>
