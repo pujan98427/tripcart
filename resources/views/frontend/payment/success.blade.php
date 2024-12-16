@@ -407,7 +407,7 @@
                     @if($trip['type']=="single day")
                         <div class="flex items-center justify-between mt-6">
                             <div class="max-w-[156px]">
-                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['Start Date'] }}:</span>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['Starts on'] }}:</span>
                                 @if($booking->bookingDate)
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}</strong>
                                 @else
