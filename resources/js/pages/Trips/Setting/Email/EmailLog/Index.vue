@@ -73,26 +73,20 @@ const getLogs = async () => {
     try {
         const response = await getEmailLogs(filters.value);
         emailLogs.value = response.data.data;
-        console.log(response);
     } catch (e) {
-        console.log(e);
     }
 };
 
 const resendEmailLog = async (index) => {
     try {
         const response = await resendEmail(emailLogs.value[index].identifier);
-        console.log(response);
     } catch (e) {
-        console.log(e);
     }
 };
 
 const showLogModal = (index) => {
     logModal.value = true;
     currentIndex.value = index;
-    console.log(emailLogs.value[currentIndex.value]);
-    
 }
 
 </script>
