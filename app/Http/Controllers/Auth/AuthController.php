@@ -42,6 +42,7 @@ use App\Models\Post;
 use App\Models\SequenceEntry;
 use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
+use App\Notifications\PasswordResetSuccessNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -120,6 +121,7 @@ class AuthController extends Controller
             return ApiResponse::error([], $exception->getMessage(), 500);
         }
     }
+
     public function checkSubdomain(Request $request): JsonResponse
     {
         $request->validate([
@@ -344,13 +346,13 @@ class AuthController extends Controller
                     return ApiResponse::error([], "You have exceeded the user limit.", 422);
                 }
                 $user = new User();
-                $user->password = Hash::make(Str::random(15));
+                $user->password = Hash::make(config('travel-sass.default_password'));
             }
             $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
             $user->last_name = $request->last_name;
             $user->email = $request->email;
-            $user->designation = $request->designation;
+            // $user->designation = $request->designation;
             $user->agency_id = $agency->id;
             $user->user_type = UserType::TRAVELAGENT;
             $user->save();
@@ -382,7 +384,7 @@ class AuthController extends Controller
              */
             if (blank($request->id)) {
                 $token = Password::getRepository()->create($user);
-                $url = route('password.reset', $token);
+                $url = route('password.reset', ['token' => $token, 'context' => 'invitation']);
                 $reset = new PasswordReset();
                 $reset->email = $user->email;
                 $reset->token = $token;
@@ -400,9 +402,10 @@ class AuthController extends Controller
     public function getResetPassword($token)
     {
         try {
+            $context = request()->get('context');
             $reset = PasswordReset::where('token', $token)->firstOrFail();
             $user = User::where('email', $reset->email)->firstOrFail();
-            return view('auth.reset-password', ['token' => $token, 'reset' => $reset, 'user' => $user]);
+            return view('auth.reset-password', ['token' => $token, 'reset' => $reset, 'user' => $user, 'context' => $context]);
         } catch (ModelNotFoundException | \Exception $exception) {
             return redirect('/dashboard');
         }
@@ -414,14 +417,15 @@ class AuthController extends Controller
             $request->validate([
                 'token' => 'required|string',
                 'password' => 'required|string|min:8|confirmed',
+                'context' => 'nullable|string'
             ]);
 
-            /*
+            /**
              * Get user email from token
              */
             $token = PasswordReset::where('token', $request->token)->firstOrFail();
 
-            /*
+            /**
              * Update user password
              */
             $user = User::where('email', $token->email)->firstOrFail();
@@ -429,12 +433,12 @@ class AuthController extends Controller
             $user->email_verified_at = now();
             $user->save();
 
-            /*
+            /**
              * Delete token
              */
             PasswordReset::where('token', $request->token)->delete();
 
-            /*
+            /**
              * Get new user's roles
              */
             $permissions = $user->getPermissionNames()->toArray();
@@ -447,16 +451,27 @@ class AuthController extends Controller
             $agency = $user->userAgency;
             $admin = User::find($agency->user_id);
 
-            // Send email to admin
-            $admin->notify(new UserJoinedNotification($admin, $user, $roles));
+            /**
+             * If context is invitation
+             * Send email to admin on user join
+             * And notify user on join
+             */
+            if (($request->has('context')) and ($request->context == 'invitation')) {
+                dd('invitation');
+                $admin->notify(new UserJoinedNotification($admin, $user, $roles));
+            } else {
+                $user->notify(new PasswordResetSuccessNotification());
+            }
 
-            /*
-             * Authenticate user and redirect to dashboard
+            /**
+             * Authenticate user & set session
+             * And redirect to dashboard
              */
             Auth::login($user, true);
             $request->session()->regenerate();
             return redirect('/dashboard');
         } catch (ModelNotFoundException | \Exception $exception) {
+            Log::error($exception->getMessage());
             return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
         }
     }

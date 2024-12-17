@@ -107,7 +107,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
         Route::post('update-profile', [AuthController::class, 'updateProfile']);
         Route::post('store-onboarding', [AuthController::class, 'storeOnboarding']);
-        Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile'])->middleware('can:admin_access');
+        Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
         Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware('can:admin_access');
