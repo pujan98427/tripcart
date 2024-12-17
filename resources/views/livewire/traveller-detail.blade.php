@@ -60,11 +60,26 @@
                     @if($errors)
                         @foreach($errors as $error)
                             @if (str_contains($error, "person.$traveller_index.honorific"))
-                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.honorific", 'Honorific', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.honorific", 'Honorific', $error)) }}</span>
+                                </span>
                             @elseif (str_contains($error, "person.$traveller_index.firstName"))
-                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.firstName", 'First name', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.firstName", 'First name', $error)) }}</span>
+                                </span>
                             @elseif (str_contains($error, "person.$traveller_index.lastName"))
-                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.lastName", 'Last name', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.lastName", 'Last name', $error)) }}</span>
+                                </span>
                             @endif
                         @endforeach
                     @endif
@@ -89,7 +104,12 @@
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.email"))
-                                        <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</p>
+                                        <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                            <span class="inline-block mr-2 align-middle">
+                                                <x-svgs.ErrorSvg />
+                                            </span>
+                                            <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</span>
+                                        </span>
                                     @endif
                                 @endforeach
                             @endif
@@ -106,7 +126,12 @@
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.phone"))
-                                        <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</p>
+                                        <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                            <span class="inline-block mr-2 align-middle">
+                                                <x-svgs.ErrorSvg />
+                                            </span>
+                                            <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</span>
+                                        </span>
                                     @endif
                                 @endforeach
                             @endif
@@ -146,13 +171,33 @@
                         @if ($errors)
                             @foreach($errors as $error)
                                 @if (str_contains($error, "person.$traveller_index.dob_day"))
-                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_day", 'Day of birth', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.dob_day", 'Day of birth', $error)) }}</span>
+                                </span>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_month"))
-                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</span>
+                                </span>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_year"))
-                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</span>
+                                </span>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_date"))
-                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</span>
+                                </span>
                                 @endif
                             @endforeach
                         @endif
@@ -176,7 +221,12 @@
                         @if ($errors)
                             @foreach($errors as $error)
                                 @if (str_contains($error, "person.$traveller_index.nationality"))
-                                    <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.nationality", 'Nationality', $error)) }}</p>
+                                <span class="text-alert-red error-element text-tc_xs flex items-start my-2">
+                                    <span class="inline-block mr-2 align-middle">
+                                        <x-svgs.ErrorSvg />
+                                    </span>
+                                    <span class="error-message-label">{{ ucfirst(str_replace("person.$traveller_index.nationality", 'Nationality', $error)) }}</span>
+                                </span>
                                 @endif
                             @endforeach
                         @endif
@@ -194,10 +244,10 @@
 
 <script>
     setTimeout(() => {
-        const firstErrorElement = document.querySelector('.error-element');
-        if (firstErrorElement && firstErrorElement.textContent.trim() !== "") {
-            firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            const inputField = firstErrorElement.closest('div').querySelector('input, select, textarea');
+        const firstErrorLabel = document.querySelector('.error-message-label');
+        if (firstErrorLabel && firstErrorLabel.textContent.trim() !== "") {
+            firstErrorLabel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inputField = firstErrorLabel.closest('div').querySelector('input, select, textarea');
             if (inputField) {
                 inputField.focus();
             }
