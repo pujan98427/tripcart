@@ -12,17 +12,7 @@ class EmailLogController extends Controller
 {
     public function index()
     {
-        $emailLogs = EmailLog::query()
-            ->where('agency_id', userAgency('id'))
-            ->with(['sequenceEntry' => function ($query) {
-                $query->where(function ($query) {
-                    $query->where('executed_at', null)
-                        ->where('execute_at', '<', now());
-                })->orWhere('is_executed', true);
-            }])
-            ->get();
-
-        return EmailLogResource::collection($emailLogs);
+        return EmailLogResource::collection(EmailLog::filteredEmailLogList());
     }
 
     public function resendEmail($identifier)

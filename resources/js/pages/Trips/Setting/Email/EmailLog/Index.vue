@@ -7,10 +7,12 @@ import EyeSvg from "@/svgs/EyeSvg.vue";
 import RecycleSvg from "@/svgs/RecycleSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { getEmailLogs, resendEmail } from "@/services/trip";
+import { useDebounceFn } from '@vueuse/core';
+import EmptyCase from "@/components/EmptyCase.vue";
+import { createToaster } from "@/toast";
 
-const logModal = ref(false);
 interface EmailLogInterface{
     identifier: string,
     subject:  string,
@@ -22,16 +24,28 @@ interface EmailLogInterface{
     toEmail:  string,
     createdAt:  string,
 }
+
+const logModal = ref(false);
+const isLoading = ref(true);
+const toast = createToaster();
 const emailLogs = ref<EmailLogInterface[]>([]);
+const allEmailLogs = ref<EmailLogInterface[]>([]);
 const currentIndex = ref(null);
+const currentStatus = ref("all_status");
+
 const statusList = [
     { name: "All Status", value: "all_status" },
     { name: "Successful", value: "Sent" },
     { name: "Failed", value: "Failed" },
 ];
-const allEmailLogs = ref<EmailLogInterface[]>([]);
+const debounceFn = useDebounceFn(() => {
+    isLoading.value = true;
+    getLogs();
+}, 500);
 
-const currentStatus = ref("all_status");
+const emptyMessage = ref({
+    title: "No email log data available",
+});
 
 function closeModal() {
     document.body.classList.remove("overflow-hidden");
@@ -42,8 +56,7 @@ const filters = ref({
     perPage: 10,
     page: 1,
     search_email_log: "",
-    status: "allStatus",
-    dateTime: "",
+    dateTime: [],
     sort_by: "id",
     sort_type: "desc",
 });
@@ -52,16 +65,44 @@ onMounted(() => {
     getLogs();
 })
 
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+
 async function handleDate(dates) {
-    // to do later
+    if(dates && dates.length == 2 && dates[0] && !dates[1]){
+        filters.value.dateTime = [dates[0], dates[0]];
+    }
 }
 
 const getLogs = async () => {
-    try {
-        const response = await getEmailLogs(filters.value);
+    try{
+        isLoading.value = true;
+        const response = await getEmailLogs({params: filters.value});
+
+        // The original data will be stored in allEmailLogs which will be further used in filtering based on status
         allEmailLogs.value = response.data.data;
         emailLogs.value = allEmailLogs.value;
-    } catch (e) {
+        if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_email_log.length > 0){
+            isLoading.value = true;
+            filters.value.page = 1;
+        }else{
+            filters.value.page = response.data.meta.current_page;
+            isLoading.value = false;
+        }
+    }catch (e) {
+        toast.error("Email Log not found");
+    }finally {
+        isLoading.value = false;
+        if(emailLogs.value.length < 1 && filters.value.search_email_log.length > 0){
+            emptyMessage.value.title = `${filters.value.search_email_log} doesn't exist`;
+        }
     }
 };
 
@@ -69,6 +110,8 @@ const resendEmailLog = async (index) => {
     try {
         const response = await resendEmail(emailLogs.value[index].identifier);
         emailLogs.value[index].status = "Sent";
+        // Removing the email log from failed and updating status as sent
+        changeStatus(2);
     } catch (e) {
     }
 };
@@ -119,24 +162,32 @@ const changeStatus = (index) => {
             </ul>
             <vue-date-picker
                 :min-date="new Date()"
+                v-model="filters.dateTime"
                 placeholder="Select starting date..."
                 :enable-time-picker="false"
                 class="w-full max-w-[242px]"
                 format="yyyy-MM-dd"
                 range
+                @update:model-value="
+                    handleDate($event)
+                "
                 utc
             />
             <div class="flex gap-3">
                 <SearchField
                     placeholder="Search "
                     class="w-full max-w-[280px]"
+                    v-model="filters.search_email_log"
                 />
                 <button class="flex items-center rounded bg-primary-100 hover:bg-primary-100/90  text-white justify-center w-11 h-11">
                     <RecycleSvg />
                 </button>
             </div>
         </div>
+        <EmptyCase v-if="emailLogs.length < 1 && !isLoading" :title="emptyMessage.title">
+        </EmptyCase>
         <div
+        v-else
             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
         >
             <table class="w-full rounded-lg">
