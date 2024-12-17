@@ -8,7 +8,7 @@
                     <p style="color: #111322 !important;">
                         Hello {{ $agency->user->first_name }} {{ $agency->user->last_name }},
                     </p>
-                    <p class="mt-2" style="color: #111322 !important;">
+                    <p class="mt-8" style="color: #111322 !important;">
                         You have received a form submission on {{ $agency->title }}
                     </p>
                     <p class="mt-4" style="color: #111322 !important;"> Here are the details of the submission:</p>

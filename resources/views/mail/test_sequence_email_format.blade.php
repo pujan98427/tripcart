@@ -33,8 +33,8 @@
                 }
             }
             p {
-                font-size: 14px !important;
-                color: #556575 !important;
+                font-size: 16px !important;
+                color: #111322 !important;
             }
 
             .text-center {

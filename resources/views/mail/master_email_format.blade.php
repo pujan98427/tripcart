@@ -34,7 +34,7 @@
             }
             p {
                 font-size: 16px !important;
-                color: #4A5578 !important;
+                color: #111322 !important;
             }
 
             .text-center {
