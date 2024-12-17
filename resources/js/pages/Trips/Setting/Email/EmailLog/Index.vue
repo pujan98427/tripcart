@@ -149,6 +149,10 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
+const updateSortType = () => {
+    filters.value.sort_type = filters.value.sort_type === "asc" ? "desc" : "asc";
+}
+
 </script>
 <template>
     <div>
@@ -222,10 +226,11 @@ function paginationData(pagination_param, page_no) {
                                 ></label>
                             </span>
 
-                            <span class="inline-flex items-center gap-1"
+                            <span class="inline-flex items-center gap-1 cursor-pointer" @click="updateSortType"
                                 >Subject
-                                <span class="inline-block transition-all">
+                                <span class="inline-block transition-all" :class="filters.sort_type == 'asc' ? 'rotate-180' : ''">
                                     <ArrowDownSvg />
+
                                 </span>
                             </span>
                         </th>
