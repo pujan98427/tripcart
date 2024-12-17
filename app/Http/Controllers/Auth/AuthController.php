@@ -352,7 +352,7 @@ class AuthController extends Controller
             $user->first_name = $request->first_name;
             $user->last_name = $request->last_name;
             $user->email = $request->email;
-            // $user->designation = $request->designation;
+            $user->designation = $request->designation;
             $user->agency_id = $agency->id;
             $user->user_type = UserType::TRAVELAGENT;
             $user->save();
@@ -456,8 +456,8 @@ class AuthController extends Controller
              * Send email to admin on user join
              * And notify user on join
              */
+
             if (($request->has('context')) and ($request->context == 'invitation')) {
-                dd('invitation');
                 $admin->notify(new UserJoinedNotification($admin, $user, $roles));
             } else {
                 $user->notify(new PasswordResetSuccessNotification());
