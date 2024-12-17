@@ -587,11 +587,18 @@
                                                     <span
                                                         x-text="formatTimeWithMeridian(slot.time)"
                                                     ></span>
-                                                    <span
-                                                        x-text="` - ${slot.status}`"
-                                                        :class="slot.status=='Available'?'text-alert-green':'text-alert-red'"
-                                                        class="text-alert-green"
-                                                    ></span>
+                                                    <template x-if="slot.status=='Available'">
+                                                        <span
+                                                            x-text="`- {{ $translations['available'] }}`"
+                                                            class="text-alert-green"
+                                                        ></span>
+                                                    </template>
+                                                    <template x-if="slot.status!='Available'">
+                                                        <span
+                                                            x-text="`- {{ $translations['Sold Out'] }}`"
+                                                            class="text-alert-red"
+                                                        ></span>
+                                                    </template>
                                                 </li>
                                             </template>
                                         </ul>
@@ -701,7 +708,7 @@
                 },
                 formatTimeWithMeridian(time) {
                     if (time === 'Time') {
-                        return time;
+                        return "{{ $translations['Time'] }}";
                     }
                     let [hour, minute] = time.split(':');
                     hour = parseInt(hour, 10);

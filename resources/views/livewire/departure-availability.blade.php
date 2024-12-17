@@ -18,7 +18,7 @@
                                 class="items-center border rounded-lg p-3 text-tc_sm font-medium single-date"
                                 :aria-current="item.current ? 'page' : ''"
                             >
-                                <span x-text="item.label"></span>
+                                <span x-text="item.translated_label"></span>
                             </button>
                         </template>
                     </div>
@@ -162,7 +162,7 @@
                                     <template x-if="date.price.discount && date.available != 0">
                                         <span
                                             class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
-                                            x-text="date.price.discount_percentage + '%' + ' off'"
+                                            x-text="date.price.discount_percentage + '%' + ' {{ $translations['Off'] }}'"
                                         ></span>
                                     </template>
                                     <div
@@ -175,11 +175,11 @@
                                                 <div class="space-y-1">
                                                     <span
                                                         class="block text-tc_sm font-semibold start-day"
-                                                        x-text="date.start.day"
+                                                        x-text="date.translated_start_day"
                                                     ></span>
                                                     <strong
                                                         class="text-tc_xl text-[rgb(var(--base-color-100))] block start-date"
-                                                        x-text="date.start.date"
+                                                        x-text="date.translated_start_date"
                                                     ></strong>
                                                 </div>
                                             </div>
@@ -191,11 +191,11 @@
                                                 <div class="space-y-1">
                                                     <span
                                                         class="block text-tc_sm font-semibold end-day"
-                                                        x-text="date.end.day"
+                                                        x-text="date.translated_end_day"
                                                     ></span>
                                                     <strong
                                                         class="text-tc_xl text-[rgb(var(--base-color-100))] block end-date"
-                                                        x-text="date.end.date"
+                                                        x-text="date.translated_end_date"
                                                     ></strong>
                                                 </div>
                                             </div>

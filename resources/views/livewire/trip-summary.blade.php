@@ -55,7 +55,8 @@ x-ref="tripDetails"
             <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Date'] }}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
-                    {{ \Carbon\Carbon::parse($params['on'])->format('d M, Y (D)') }}
+                    {{ \Carbon\Carbon::parse($params['on'])->format('d') }} {{ $translations[\Carbon\Carbon::parse($params['on'])->format('M')] }},
+                    {{ \Carbon\Carbon::parse($params['on'])->format('Y') }} ({{ $translations[\Carbon\Carbon::parse($params['on'])->format('D')] }})
                 </span>
             </div>
 
@@ -83,17 +84,29 @@ x-ref="tripDetails"
                 @endif
             </div>
 
-            <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
+            <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{$translations['Starts on']}}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
-                    {{ $tripDates["start"] }}
+                    @php
+                        $exploded_date = explode(' ',$tripDates["start"]);
+                        $month = explode(',',$exploded_date[1]);
+                        $day = trim($exploded_date[3], "()");
+                        $start_date = $exploded_date[0].' '.$translations[$month[0]].', '.$exploded_date[2].' ('.$translations[$day].')';
+                    @endphp
+                    {{ $start_date }}
                 </span>
             </div>
 
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Ends on'] }}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
-                    {{ $tripDates["end"] }}
+                    @php
+                        $exploded_date = explode(' ',$tripDates["end"]);
+                        $month = explode(',',$exploded_date[1]);
+                        $day = trim($exploded_date[3], "()");
+                        $end_date = $exploded_date[0].' '.$translations[$month[0]].', '.$exploded_date[2].' ('.$translations[$day].')';
+                    @endphp
+                    {{ $end_date }}
                 </span>
             </div>
         @endif
