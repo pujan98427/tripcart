@@ -9,7 +9,7 @@
                         Hello
                         {{ $name ?? '' }},
                     </p>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         We noticed that you recently updated your email address. To keep your account secure and ensure uninterrupted service, we need you to verify this new email address.
                     </div>
                     <div class="mt-4">
