@@ -4,7 +4,6 @@ import Modal from "@/components/Modal.vue";
 import SearchField from "@/components/SearchField.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
-import RecycleSvg from "@/svgs/RecycleSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import { ref, onMounted, watch } from "vue";
@@ -179,9 +178,6 @@ const changeStatus = (index) => {
                     class="w-full max-w-[280px]"
                     v-model="filters.search_email_log"
                 />
-                <button class="flex items-center rounded bg-primary-100 hover:bg-primary-100/90  text-white justify-center w-11 h-11">
-                    <RecycleSvg />
-                </button>
             </div>
         </div>
         <EmptyCase v-if="emailLogs.length < 1 && !isLoading" :title="emptyMessage.title">
