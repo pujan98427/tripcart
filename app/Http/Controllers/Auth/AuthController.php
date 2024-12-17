@@ -689,8 +689,7 @@ class AuthController extends Controller
             /**
              * Clear agency cache
              */
-            $agency_cache_name = "agencyTranslations_" . $agency->id;
-            Cache::forget($agency_cache_name);
+            clearCacheByKey("agencyTranslations_$agency->id", true);
             return ApiResponse::success([], 'Saved!', 200);
         }else{
             return ApiResponse::error([], 'Invalid langauage selected', 422);
@@ -842,8 +841,7 @@ class AuthController extends Controller
         /**
          * Clear agency cache
          */
-        $agency_cache_name = "agencyTranslations_" . $agency->id;
-        Cache::forget($agency_cache_name);
+        clearCacheByKey("agencyTranslations_$agency->id", true);
         return ApiResponse::success([], 'Saved!', 200);
     }
 }
