@@ -247,6 +247,15 @@
     .font-medium {
         font-weight: 500;
     }
+    .font-semibold {
+    font-weight: 600;
+}  .border-b {
+        border-bottom-width: 1px;
+    }
+    .border-t {
+        border-top-width: 1px;
+    }
+
 
     .transition-all {
         transition-property: all;
@@ -280,6 +289,20 @@
     .w-2\/4 {
         width: 50%;
     }
+    .text-base-70 {
+                color: #4A5578 !important;
+            }
+            .text-sm {
+                font-size: 14px;
+            }
+            .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 16px;
+                margin-bottom: 0;
+            }
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
 </style>
 <div class="max-w-[590px] mx-auto p-8  bg-primary-10">
     <figure class="max-w-[211px] mx-auto my-0 ">

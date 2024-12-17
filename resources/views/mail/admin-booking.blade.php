@@ -9,7 +9,7 @@
         <strong class="text-6xl block text-center">Booking Confirmed!</strong>
         <p class="  mt-2 text-center">Order Number #{{ $booking->slug }}</p>
         <hr class="mt-6 mb-8">
-        <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>
+        <strong class="text-tc_lg text-left block my-8">Payment Summary:</strong>
         <div class="space-y-4">
             <div class="flex ">
                 <p class="w-2/4 ">

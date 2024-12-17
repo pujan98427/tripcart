@@ -125,6 +125,12 @@
             .text-base-100 {
                 color: #111322 !important;
             }
+            .text-base-70 {
+                color: #4A5578 !important;
+            }
+            .text-sm {
+                font-size: 14px;
+            }
 
             .p-8 {
                 padding: 32px;
@@ -280,9 +286,6 @@
                 margin-right: 12px;
             }
 
-            .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 16px;
-            }
 
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 24px;
@@ -318,6 +321,16 @@
             .font-medium {
                 font-weight: 500;
             }
+            .  .border-b {
+        border-bottom-width: 1px;
+    }
+    .border-t {
+        border-top-width: 1px;
+    }
+
+            .font-semibold {
+    font-weight: 600;
+}
 
             .transition-all {
                 transition-property: all;

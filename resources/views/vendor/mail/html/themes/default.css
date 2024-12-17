@@ -554,6 +554,20 @@ img {
     .leading-\[1\.5\] {
         line-height: 1.5;
     }
+    .text-base-70 {
+        color: #4A5578 !important;
+    }
+    .text-sm {
+        font-size: 14px;
+    }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 16px;
+        margin-bottom: 0;
+    }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
 
     .py-2\.5 {
         padding-top: 0.625em
@@ -566,6 +580,15 @@ img {
 
     .font-medium {
         font-weight: 500;
+    }
+    .font-semibold {
+        font-weight: 600;
+    }
+    .border-b {
+        border-bottom-width: 1px;
+    }
+    .border-t {
+        border-top-width: 1px;
     }
 
     .transition-all {
