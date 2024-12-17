@@ -377,7 +377,8 @@ function paginationData(pagination_param, page_no) {
                     >Status:</label
                 >
                 <span
-                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
+                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                    :class="emailLogs[currentIndex].status == 'Sent' ? 'text-alert-green bg-[#E6F5EE]' : 'text-alert-red bg-alert-red/10'"
                     >{{ emailLogs[currentIndex].status }}</span
                 >
             </div>
