@@ -175,7 +175,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
-    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->only(['index', 'show']);
+    Route::apiResource('trips', TripController::class)->except(['index', 'show'])->middleware('can:manage_tours');
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
