@@ -166,7 +166,7 @@
                         <label class="font-semibold text-tc_sm">Nationality <span class="text-alert-red">*</span></label>
 
                         <select id="nationality-{{$traveller_index}}" class=" sass-ui text-[16px] border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
-                                name='person[{{ $loop->index }}][nationality]' form="checkout-form">
+                                name='person[{{ $loop->index }}][nationality]' form="checkout-form" required>
                             <option value=''>Select Nationality</option>
                             @foreach($_nationalities as $nationality)
                                 <option {{ isset($oldData['person'][$traveller_index]['nationality']) && $oldData['person'][$traveller_index]['nationality'] == $nationality ? 'selected' : '' }}>{{$nationality}}</option>
