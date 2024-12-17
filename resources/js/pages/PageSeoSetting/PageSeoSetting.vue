@@ -834,7 +834,7 @@ const generalDescriptionPercentage = computed(() =>
                                         v-model="formData.description"
                                         v-autoResize
                                         rows="2"
-                                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                                         placeholder="Description here"
                                     >
                                     </textarea>
@@ -1096,7 +1096,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     socialFormData.facebook
                                                         .description
                                                 "
-                                                class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 min-h-[92px] py-2.5 px-4"
+                                                class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 min-h-[92px] py-2.5 px-4"
                                                 placeholder="Description"
                                             />
                                             <ValidationError
@@ -1323,7 +1323,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     socialFormData.twitter
                                                         .description
                                                 "
-                                                class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 min-h-[92px] py-2.5 px-4"
+                                                class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 min-h-[92px] py-2.5 px-4"
                                                 placeholder="Title here"
                                             ></textarea>
                                             <ValidationError

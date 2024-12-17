@@ -94,10 +94,10 @@
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <div class="absolute -top-4 right-10 tour-badge">
                                 <p
-                                    class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px] text-[rgb(var(--white-color))] py-[8px] bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]"
+                                    class="pointed-clip rounded-t-lg text-[12px] {{$discountRoundOff?'w-[64px] py-[8px]':'w-[75px] py-3'}} font-medium text-center  text-[rgb(var(--white-color))]  bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]"
                                 >
                                     {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}%
-                                    Off
+                                    {{ $translations['Off'] }}
                                 </p>
                             </div>
                         @endif
@@ -171,7 +171,7 @@
                                                 {{ $trip->minutes?"$trip->minutes min":"" }}
                                             @else
                                                 {{ $trip->duration_value_day }}
-                                                {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                             @endif
                                         </span>
                                     </li>
@@ -202,7 +202,7 @@
                                                 </svg>
                                             </span>
                                             {{ $trip->defaultPrice->max_pax }}
-                                            {{ $trip->defaultPrice->max_pax > 0 ? "People" : "Person" }}
+                                            {{ $trip->defaultPrice->max_pax > 0 ? $translations['People'] : $translations['Person'] }}
                                         </span>
                                     </li>
                                 @endif

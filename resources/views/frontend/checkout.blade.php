@@ -21,7 +21,7 @@
     <div class="bg-base-20 min-h-full">
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
-            <h2 class="text-tc_4xl">Confirm & Pay</h2>
+            <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
@@ -31,7 +31,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Travellers
+                            {{ $translations['Travellers'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -51,7 +51,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                Accommodation
+                                {{ $translations['Accommodation'] }}
                             </h3>
 
                             <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
@@ -66,7 +66,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                Add-ons
+                                {{$translations['Add-ons']}}
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -81,7 +81,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Add Traveller Details
+                            {{ $translations['Add Traveller Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
@@ -102,7 +102,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Add Payment Details
+                            {{ $translations['Add Payment Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -116,8 +116,7 @@
                                 </svg>
                             </span>
                             <span>
-                                This is a secure and SSL-encrypted payment. Your
-                                credit card details are safe.
+                                {{$translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.']}}
                             </span>
                         </div>
                         <div>
@@ -135,7 +134,7 @@
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
                                         <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                            Select Your Payment Method
+                                            {{ $translations['Select Your Payment Method'] }}
                                             <span class="text-alert-red">
                                                 *
                                             </span>
@@ -244,7 +243,7 @@
 
                                 <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4">
-                                        Book Now
+                                        {{$translations['Book Now']}}
                                     </x-button>
                                 </div>
                             </form>
@@ -364,6 +363,12 @@
                             handleError(
                                 element,
                                 `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
+                            );
+                        }else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
                             );
                         } else {
                             handleError(element);

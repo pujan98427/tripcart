@@ -32,6 +32,7 @@ class TripRequest extends FormRequest
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
             'description' => ['nullable', 'string'],
+            'excerpt' => ['nullable', 'string'],
             'is_active' => ['boolean'],
             'is_published' => ['required'],
             'video_url' => ['nullable', 'string', 'url'],

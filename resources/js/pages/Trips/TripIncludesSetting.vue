@@ -266,7 +266,7 @@ watch(
 }
 
 .include-exclude .codex-editor__redactor{
-    padding-bottom: 100px !important;
+    padding-bottom: 50px !important;
 }
 
 </style>

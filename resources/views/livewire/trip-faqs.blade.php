@@ -8,7 +8,7 @@
             <span
                 class="text-[rgb(var(--base-color-80))] text-tc_xs font-medium whitespace-nowrap expand-btn"
             >
-                Expand all
+                {{ $translations['Expand all'] }}
             </span>
             {{-- <livewire:switch-toggle :component="'faq'"/> --}}
             <button
@@ -19,7 +19,6 @@
                 role="switch"
                 :aria-checked="enable_faq_switch"
             >
-                <span class="sr-only">Use setting</span>
                 <span
                     aria-hidden="true"
                     :class="{ 'translate-x-5':enable_faq_switch, 'translate-x-0': !enable_faq_switch}"

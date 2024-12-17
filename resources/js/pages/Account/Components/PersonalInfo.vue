@@ -6,6 +6,7 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
+import { getImageUrl } from "@/services/image/imageService";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -25,7 +26,7 @@ const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 const router = useRouter();
-
+const profilePictureLoaded = ref(false);
 const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>(
     <UpdateProfileValidation>{},
@@ -254,18 +255,9 @@ watch(
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img
-                            v-if="profile.avatar"
-                            class="w-20 h-20 rounded-lg object-cover"
-                            :src="profile.avatar"
-                            alt="Rounded avatar"
-                        />
-                        <img
-                            v-else
-                            class="w-20 h-20 rounded-lg"
-                            src="/images/avatar.png"
-                            alt="Rounded avatar"
-                        />
+                        <img @load="profilePictureLoaded = true" @error="profilePictureLoaded = false" :src="profile.avatar" class="w-20 h-20 rounded-lg object-cover" alt="Rounded avatar" v-show="profilePictureLoaded"/>
+                        <img v-show="!profilePictureLoaded" :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)" class="w-20 h-20 rounded-lg" alt="Rounded avatar"/>
+
                         <ButtonOutline
                             class="px-6 py-3 text-sm"
                             @click.prevent="$refs.selectAvatar.openDialog()"
@@ -426,7 +418,7 @@ watch(
                         v-model="profile.bio"
                         v-autoResize
                         rows="2"
-                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
                         placeholder="Enter your bio here..."
                     ></textarea>
                     <ValidationError

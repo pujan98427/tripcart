@@ -197,7 +197,7 @@ const cancelDelete = (): void => {
                                         <span class="align-middle">Level </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        class="px-6 py-3 w-[251px] border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Icon
                                     </th>
@@ -293,7 +293,7 @@ const cancelDelete = (): void => {
                                                 v-model="
                                                     difficultyLevel.description
                                                 "
-                                                class="w-full border p-2"
+                                                class="w-full border py-2.5 px-4 [field-sizing:content] rounded"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
