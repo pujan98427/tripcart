@@ -18,7 +18,7 @@
                                 class="items-center border rounded-lg p-3 text-tc_sm font-medium single-date"
                                 :aria-current="item.current ? 'page' : ''"
                             >
-                                <span x-text="item.label"></span>
+                                <span x-text="item.translated_label"></span>
                             </button>
                         </template>
                     </div>
@@ -175,11 +175,11 @@
                                                 <div class="space-y-1">
                                                     <span
                                                         class="block text-tc_sm font-semibold start-day"
-                                                        x-text="date.start.day"
+                                                        x-text="date.translated_start_day"
                                                     ></span>
                                                     <strong
                                                         class="text-tc_xl text-[rgb(var(--base-color-100))] block start-date"
-                                                        x-text="date.start.date"
+                                                        x-text="date.translated_start_date"
                                                     ></strong>
                                                 </div>
                                             </div>
@@ -191,11 +191,11 @@
                                                 <div class="space-y-1">
                                                     <span
                                                         class="block text-tc_sm font-semibold end-day"
-                                                        x-text="date.end.day"
+                                                        x-text="date.translated_end_day"
                                                     ></span>
                                                     <strong
                                                         class="text-tc_xl text-[rgb(var(--base-color-100))] block end-date"
-                                                        x-text="date.end.date"
+                                                        x-text="date.translated_end_date"
                                                     ></strong>
                                                 </div>
                                             </div>
