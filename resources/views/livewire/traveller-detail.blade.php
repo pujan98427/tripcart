@@ -13,7 +13,7 @@
         @if($errors)
             @foreach($errors as $error)
                 @if (! str_contains($error, 'person.') && ! str_contains($error, 'category') && ! str_contains($error, 'accommodation') && ! str_contains($error, 'terms'))
-                    <span class="text-red-500 block">{{ $error }}</span>
+                    <span class="text-red-500 error-element block">{{ $error }}</span>
                 @endif
             @endforeach
         @endif
@@ -60,11 +60,11 @@
                     @if($errors)
                         @foreach($errors as $error)
                             @if (str_contains($error, "person.$traveller_index.honorific"))
-                                <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.honorific", 'Honorific', $error)) }}</p>
+                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.honorific", 'Honorific', $error)) }}</p>
                             @elseif (str_contains($error, "person.$traveller_index.firstName"))
-                                <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.firstName", 'First name', $error)) }}</p>
+                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.firstName", 'First name', $error)) }}</p>
                             @elseif (str_contains($error, "person.$traveller_index.lastName"))
-                                <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.lastName", 'Last name', $error)) }}</p>
+                                <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.lastName", 'Last name', $error)) }}</p>
                             @endif
                         @endforeach
                     @endif
@@ -89,7 +89,7 @@
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.email"))
-                                        <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</p>
+                                        <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.email", 'Email', $error)) }}</p>
                                     @endif
                                 @endforeach
                             @endif
@@ -106,7 +106,7 @@
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.phone"))
-                                        <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</p>
+                                        <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.phone", 'Phone', $error)) }}</p>
                                     @endif
                                 @endforeach
                             @endif
@@ -146,13 +146,13 @@
                         @if ($errors)
                             @foreach($errors as $error)
                                 @if (str_contains($error, "person.$traveller_index.dob_day"))
-                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_day", 'Day of birth', $error)) }}</p>
+                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_day", 'Day of birth', $error)) }}</p>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_month"))
-                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</p>
+                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_month", 'Month of birth', $error)) }}</p>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_year"))
-                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</p>
+                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_year", 'Year of birth', $error)) }}</p>
                                 @elseif (str_contains($error, "person.$traveller_index.dob_date"))
-                                    <p class="text-red-500 mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</p>
+                                    <p class="text-red-500 error-element mt-1.5">{{ ucfirst(str_replace("person.$traveller_index.dob_date", 'Date of birth', $error)) }}</p>
                                 @endif
                             @endforeach
                         @endif
@@ -176,7 +176,7 @@
                         @if ($errors)
                             @foreach($errors as $error)
                                 @if (str_contains($error, "person.$traveller_index.nationality"))
-                                    <p class="text-red-500 mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.nationality", 'Nationality', $error)) }}</p>
+                                    <p class="text-red-500 error-element mt-1.5 text-tc_sm">{{ ucfirst(str_replace("person.$traveller_index.nationality", 'Nationality', $error)) }}</p>
                                 @endif
                             @endforeach
                         @endif
@@ -191,3 +191,16 @@
         @endforeach
     </form>
 </div>
+
+<script>
+    setTimeout(() => {
+        const firstErrorElement = document.querySelector('.error-element');
+        if (firstErrorElement && firstErrorElement.textContent.trim() !== "") {
+            firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inputField = firstErrorElement.closest('div').querySelector('input, select, textarea');
+            if (inputField) {
+                inputField.focus();
+            }
+        }  
+    }, 500); 
+</script>
