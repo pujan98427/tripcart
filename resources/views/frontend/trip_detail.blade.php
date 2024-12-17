@@ -352,6 +352,18 @@
                             ></div>
 
                             {!! $inquiryFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
                         </div>
                     </div>
                 </div>
@@ -399,6 +411,18 @@
                             ></div>
 
                             {!! $soldOutFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
                         </div>
                     </div>
                 </div>
