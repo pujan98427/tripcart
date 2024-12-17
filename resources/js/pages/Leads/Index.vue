@@ -7,7 +7,6 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Pagination from "@/components/Pagination.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
-import PreviewLink from "@/components/PreviewLink.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -46,6 +45,7 @@ const debounceFn = useDebounceFn(() => {
 const leads = ref<Array<any>>([]);
 const customForms = ref<Array<any>>([]);
 const logModal = ref(false);
+const viewLead = ref<any>({});
 
 onMounted(() => {
     fetchLeads();
@@ -273,7 +273,7 @@ function closeModal() {
                                                         <span
                                                             @click="
                                                                 logModal =
-                                                                    !logModal
+                                                                    !logModal; viewLead = lead
                                                             "
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
@@ -329,9 +329,10 @@ function closeModal() {
                         ></Pagination>
                     </div>
                 </div>
+
                 <Modal
                     v-if="logModal"
-                    title="Email Log"
+                    title="Lead"
                     @closeModal="closeModal"
                 >
                     <div class="border-t border-base-30 my-4"></div>
@@ -340,21 +341,20 @@ function closeModal() {
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >Status:</label
-                            >
-                            <span
-                                class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
-                                >Sent</span
-                            >
-                        </div>
-                        <div class="flex gap-4 items-center flex-1">
-                            <label
-                                for=""
-                                class="text-base-80 text-sm font-semibold"
-                                >Date-Time:</label
+                                >Name:</label
                             >
                             <span class="text-sm text-base-80 font-medium"
-                                >16 Feb, 2024 3:30PM</span
+                            >{{ viewLead.name }}</span
+                            >
+                        </div>
+                        <div class="flex gap-4 items-center flex-1">
+                            <label
+                                for=""
+                                class="text-base-80 text-sm font-semibold"
+                                >Email:</label
+                            >
+                            <span class="text-sm text-base-80 font-medium"
+                                >{{ viewLead.email }}</span
                             >
                         </div>
                     </div>
@@ -364,87 +364,50 @@ function closeModal() {
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >From
+                                >Date
                             </label>
                             <p class="text-sm text-base-80 mt-1 font-medium">
-                                Name &#x3c;name@company.com&#x3e;
+                                {{ viewLead.date }}
                             </p>
                         </div>
                         <div class="flex-1">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >To:</label
+                                >Form:</label
                             >
                             <p class="text-sm mt-1 text-base-80 font-medium">
-                                name@company.com
+                                {{  viewLead.custom_form }}
                             </p>
                         </div>
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
                     <div class="flex items-center">
-                        <div class="flex gap-4 items-center flex-1">
+                        <div class="flex-1">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >Subject:</label
+                            >Page:</label
                             >
-                            <p class="text-sm text-base-80 font-medium">
-                                Booking Confirmed!
+                            <p class="text-sm mt-1 text-base-80 font-medium">
+                                {{  viewLead.page }}
                             </p>
-                        </div>
-                        <div class="flex gap-4 items-center flex-1">
-                            <label
-                                for=""
-                                class="text-base-80 text-sm font-semibold"
-                                >Mailer:</label
-                            >
-                            <span class="text-sm text-base-80 font-medium">
-                                TravelSaaS</span
-                            >
                         </div>
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
-                    <label for="" class="text-base-80 text-sm font-semibold"
-                        >Email Body:</label
+                    <label for="" class="text-base-80 rounded-lg text-sm font-semibold"
+                        >Lead Details:</label
                     >
-                    <div class="border border-base-30 rounded-lg mt-4">
-                        <div
-                            class="bg-primary-20 rounded-t-lg px-4 py-2 font-semibold"
-                        >
-                            Name
-                        </div>
-                        <p class="px-12 py-2 font-medium">Traveller's Name</p>
-                        <div class="bg-primary-20 px-4 py-2 font-semibold">
-                            Email
-                        </div>
-                        <p class="px-12 py-2 font-medium">name@company.com</p>
-                        <div class="bg-primary-20 px-4 py-2 font-semibold">
-                            How did you hear about me?
-                        </div>
-                        <p class="px-12 py-2 font-medium">Google</p>
-                        <div class="bg-primary-20 px-4 py-2 font-semibold">
-                            Subject
-                        </div>
-                        <p class="px-12 py-2 font-medium">Booking Confirmed!</p>
-                        <div class="bg-primary-20 px-4 py-2 font-semibold">
-                            Subject
-                        </div>
-                        <p class="px-12 py-2 font-medium">
-                            Traveller's Name
-                            <br />
-                            <br />
-                            We are delighted to confirm your booking for an
-                            unforgettable trip to Indonesia! 🎉 Get ready to
-                            immerse yourself in the breathtaking beauty, rich
-                            culture, and diverse landscapes of this tropical
-                            paradise.
-                            <br />
-                            <br />
-                            Warm regards,
-                            <br />
-                            Your Name
-                        </p>
+                    <div class="border border-base-30 rounded-lg  mt-4">
+                        <template v-for="(value, key) in viewLead.other_details">
+                            <div
+                                class="bg-primary-20 first-child:rounded-t-lg px-4 py-2 font-semibold"
+                            >
+                            <!--capitalize first letter of key-->
+                                {{ key.charAt(0).toUpperCase() + key.slice(1) }}
+                            </div>
+                            <p class="px-12 py-2 font-medium">{{ value }}</p>
+                        </template>
                     </div>
                 </Modal>
             </section>

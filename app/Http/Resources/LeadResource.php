@@ -15,12 +15,13 @@ class LeadResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'    => encrypt($this->id),
-            'name'  => $this->name,
-            'email' => $this->email,
-            'slug'  => $this->slug,
-            'page'  => $this->pageable->name ?? $this->pageable->title,
-            'date'  => $this->date->format('M d, Y'),
+            'name'          => $this->name,
+            'email'         => $this->email,
+            'slug'          => $this->slug,
+            'page'          => $this->pageable->name ?? $this->pageable->title,
+            'date'          => $this->date->format('M d, Y'),
+            'other_details' => $this->other_details,
+            'custom_form'   => $this->customForm->title,
         ];
     }
 }
