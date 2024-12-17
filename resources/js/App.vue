@@ -4,6 +4,8 @@ import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useAccountStore } from "@/store/account.store";
 import Preloader from "@/components/Preloader.vue";
+import { useRoute } from "vue-router";
+const route = useRoute();
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
@@ -23,7 +25,9 @@ async function init() {
 }
 
 onMounted(() => {
-    init();
+    if(route.name!='NotFound'){
+        init();
+    }    
     if (showContextMenu.value == "true") {
         document.addEventListener("contextmenu", function (event) {
             event.preventDefault();

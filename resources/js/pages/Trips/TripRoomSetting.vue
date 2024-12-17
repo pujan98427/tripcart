@@ -11,6 +11,7 @@ import {
 } from "@/services/trip";
 import { onMounted, onUnmounted, ref } from "vue";
 import { useEventBus } from "@/eventBus";
+import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
@@ -149,7 +150,19 @@ async function update(is_toaster = true) {
 </script>
 <template>
     <div class="relative">
-        <AlertBox>
+        <h2 class="text-3xl text-base-90">Accommodation</h2>
+        <Subdued>
+        
+            Provide flexible lodging options to suit every guest's preference.
+            From budget to luxury, let customers upgrade their experience at 
+            checkout and increase your revenue with upsells.
+            You can add accommodation from 
+            <router-link :to="{ name: 'trip-global-room-setting' }"
+                class="text-primary-100" target="_blank">
+                <b>Global Accommodation Settings</b>
+            </router-link>.
+        </Subdued>
+        <AlertBox class="mt-4">
             The price you set here is for the entire room. However, on the
             website, the price is displayed per person. For example, if you set
             $200 for a twin room here, the website will display it as $100 per

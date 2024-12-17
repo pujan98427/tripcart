@@ -105,6 +105,7 @@ export type Agency = {
     phone_code?: string | null;
     phone_number?: string | null;
     country?: Country | null;
+    language?: Language | null;
     website_info?: WebsiteInfo | null;
     site_password?: string | null;
     accept_deposit_payment?: boolean | null;
@@ -131,6 +132,12 @@ export type Country = {
     currency_symbol: string | null;
     tld: string | null;
     native: string | null;
+    flag_emoji: string | null;
+};
+
+export type Language = {
+    id: number | null;
+    name: string | null;
     flag_emoji: string | null;
 };
 

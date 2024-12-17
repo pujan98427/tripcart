@@ -339,16 +339,7 @@ let routes = [
     },
     {
         path: "/:pathMatch(.*)*",
-        redirect: "/not-found",
-    },
-    {
-        name: "not-found",
-        path: "/not-found",
-        component: () => import("@/pages/Errors/404.vue"),
-        meta: {
-            title: "404 - Not Found",
-            auth: false,
-        },
+        name: "NotFound",
     },
     {
         name: "forbidden",

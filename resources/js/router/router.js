@@ -18,25 +18,29 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
     document.title = `Tripcart - ${to.meta.title}`;
 
-    /**
-     * Check if user is subscribed / trial remaining days
-     * If not subscribed, redirect to plans page
-     * If subscribed, redirect to dashboard
-     */
-    if (to.name == 'team-management-create') {
-        let plansAndUsages = localStorage.getItem('plansAndUsages');
-        plansAndUsages = plansAndUsages ? JSON.parse(plansAndUsages) : {};
-        if (plansAndUsages) {
-            switch (to.name.trim()) {
-                case 'team-management-create':
-                    plansAndUsages.team_used_percentage >= 100 ? next({ name: "team-management" }) : next();
-                    break;
-                default:
-                    break;
+    if(to.name=='NotFound'){
+        window.location.href='/not-found'
+    }else{
+        /**
+         * Check if user is subscribed / trial remaining days
+         * If not subscribed, redirect to plans page
+         * If subscribed, redirect to dashboard
+         */
+        if(to.name=='team-management-create'){
+            let plansAndUsages = localStorage.getItem('plansAndUsages');
+            plansAndUsages = plansAndUsages?JSON.parse(plansAndUsages):{};
+            if(plansAndUsages){
+                switch (to.name.trim()) {
+                    case 'team-management-create':
+                            plansAndUsages.team_used_percentage>=100?next({ name: "team-management" }):next();
+                        break;
+                    default:
+                        break;
+                }
             }
         }
-    }
-    await checkSubscription(to) ? next() : next({ name: "plans" });
+        await checkSubscription(to) ? next() : next({ name: "plans" });
+    }    
 });
 
 async function checkSubscription(to) {

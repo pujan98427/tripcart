@@ -29,6 +29,7 @@ class AgencyResource extends JsonResource
             "full_domain"             => $this->useAgencyHomePage($this->resource),
             "custom_domain"           => $this->custom_domain,
             "country_id"              => $this->country_id,
+            "language_id"             => $this->language_id,
             "currency"                => $this->currency,
             "address1"                => $this->address1,
             "address2"                => $this->address2,
