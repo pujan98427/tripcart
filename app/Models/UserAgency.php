@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserAgency extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'agency_id',
+    ];
     use HasFactory;
 
     public function user()

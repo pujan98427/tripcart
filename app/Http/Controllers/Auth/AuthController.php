@@ -333,6 +333,7 @@ class AuthController extends Controller
              */
             $authUser = auth()->user();
             $agency = $authUser->agency;
+            $newUser = false;
 
             /*
              * Create or update user
@@ -348,6 +349,7 @@ class AuthController extends Controller
                      * While creating new user
                      * Return with error message if number of user exceeds subscribed plan.
                      */
+                    $newUser = true;
                     if (!$this->canAddUser()) {
                         return ApiResponse::error([], "You have exceeded the user limit.", 422);
                     }
@@ -428,7 +430,7 @@ class AuthController extends Controller
              */
             if (blank($request->id)) {
                 $token = Password::getRepository()->create($user);
-                $url = route('password.reset', $token);
+                $url = ($newUser) ? route('password.reset', $token) : config('app.url') . '/dashboard';
                 $reset = new PasswordReset();
                 $reset->email = $user->email;
                 $reset->token = $token;
