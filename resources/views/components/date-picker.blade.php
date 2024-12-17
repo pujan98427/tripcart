@@ -130,20 +130,28 @@
 
 <script>
     const MONTH_NAMES = [
-        'January',
-        'February',
-        'March',
-        'April',
-        'May',
-        'June',
-        'July',
-        'August',
-        'September',
-        'October',
-        'November',
-        'December',
+        "{{ $translations['January'] }}",
+        "{{ $translations['February'] }}",
+        "{{ $translations['March'] }}",
+        "{{ $translations['April'] }}",
+        "{{ $translations['May'] }}",
+        "{{ $translations['June'] }}",
+        "{{ $translations['July'] }}",
+        "{{ $translations['August'] }}",
+        "{{ $translations['September'] }}",
+        "{{ $translations['October'] }}",
+        "{{ $translations['November'] }}",
+        "{{ $translations['December'] }}",
     ];
-    const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sat'];
+    const DAYS = [
+        "{{ $translations['Sun'] }}",
+        "{{ $translations['Mon'] }}",
+        "{{ $translations['Tue'] }}",
+        "{{ $translations['Wed'] }}",
+        "{{ $translations['Thu'] }}",
+        "{{ $translations['Fri'] }}",
+        "{{ $translations['Sat'] }}",
+    ];
 
     function app(dates, currency) {
         return {
