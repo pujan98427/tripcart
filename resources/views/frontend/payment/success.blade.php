@@ -416,7 +416,7 @@
                                 @else
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">
                                         {{ $booking->starts_at->format('j') }} {{ $translations[$booking->starts_at->format('M')] }},
-                                        {{ $booking->starts_at>format('Y') }} ({{ $translations[$booking->starts_at>format('D')] }})
+                                        {{ $booking->starts_at->format('Y') }} ({{ $translations[$booking->starts_at->format('D')] }})
                                     </strong>
                                 @endif
                             </div>
@@ -455,7 +455,7 @@
                                 class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block"
                             >
                                 {{ $booking->starts_at->format('j') }} {{ $translations[$booking->starts_at->format('M')] }},
-                                {{ $booking->starts_at>format('Y') }} ({{ $translations[$booking->starts_at>format('D')] }})
+                                {{ $booking->starts_at->format('Y') }} ({{ $translations[$booking->starts_at->format('D')] }})
                             </strong>
                         </div>
                         <div class="">
@@ -475,7 +475,7 @@
                                 class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
                             >
                                 {{ $endsOn->format('j') }} {{ $translations[$endsOn->format('M')] }},
-                                {{ $endsOn>format('Y') }} ({{ $translations[$endsOn>format('D')] }})
+                                {{ $endsOn->format('Y') }} ({{ $translations[$endsOn->format('D')] }})
                             </strong>
                         </div>
                     </div>
@@ -535,7 +535,7 @@
                                         class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                                     >
                                         {{ $traveller->dob->format('j') }} {{ $translations[$traveller->dob->format('M')] }},
-                                        {{ $traveller->dob>format('Y') }}
+                                        {{ $traveller->dob->format('Y') }}
                                     </strong>
                                 </div>
                             </div>
