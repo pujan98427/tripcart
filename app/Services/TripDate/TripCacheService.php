@@ -21,7 +21,7 @@ class TripCacheService
                 ->queryDomain($trip->agency_id)
                 ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                 ->dates($trip->id) : '';
-            Cache::put($trip_date_service_cache_name, $tripDateService);
+            Cache::put($trip_date_service_cache_name, $tripDateService, now()->addDay());
 
             $nextDepartureDates = $pricing ? NextDepartureService::setDuration($trip->duration_value_day, $trip->duration_type)
                 ->setBufferTime($trip->buffer_time)
@@ -29,7 +29,7 @@ class TripCacheService
                 ->queryDomain($trip->agency_id)
                 ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                 ->dates($trip->id, 3) : '';
-            Cache::put($trip_next_departure_service_cache_name, $nextDepartureDates);
+            Cache::put($trip_next_departure_service_cache_name, $nextDepartureDates, now()->addDay());
         } catch (\Exception $e) {
             Cache::forget($trip_date_service_cache_name);
             Cache::forget($trip_next_departure_service_cache_name);

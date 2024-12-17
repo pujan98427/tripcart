@@ -50,7 +50,7 @@ class TripResource extends JsonResource
                                     ->queryDomain($this->agency_id)
                                     ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                                     ->dates($this->id) : '';
-            Cache::put($trip_date_service_cache_name, $trip_date_service);
+            Cache::put($trip_date_service_cache_name, $trip_date_service, now()->addDay());
         }
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
@@ -83,7 +83,7 @@ class TripResource extends JsonResource
                 ];
             }),
             'pricing'            => [
-                'starting_price'      => $pricing ? $pricing->crossed_price : null,
+                'starting_price'      => $pricing ? ($pricing->crossed_price ?? $pricing->selling_price) : null,
                 'discount_price'      => $pricing ? $pricing->selling_price : null,
                 'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? roundOff(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],

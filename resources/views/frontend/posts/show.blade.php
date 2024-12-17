@@ -186,7 +186,7 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
+                    <strong class="text-tc_2xl  text-[rgb(var(--base-color-100))] font-semibold usename"> {{ $post->author->full_name ?? $post->author->username }} </strong>
                     <p class="mt-2   bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
 

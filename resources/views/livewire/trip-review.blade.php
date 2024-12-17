@@ -49,7 +49,7 @@
                                     class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                                 >
                                     {{ $tripadvisor_reviews["review_count"] }}
-                                    review{{ $tripadvisor_reviews["review_count"] > 1 ? "s" : "" }}
+                                    {{ $tripadvisor_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                                 </a>
                             </span>
                         </div>
@@ -118,14 +118,14 @@
                             <span>
                                 <x-svgs.TripadvisorSvg />
                             </span>
-                            Write a Review
+                            {{ $translations['Write a Review'] }}
                         </x-button>
                         @if ($currentTripadvisorIndex < count($tripadvisor_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('tripadvisor')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                Load More Reviews
+                                {{ $translations['Load More Reviews'] }}
                             </button>
                         @endif
                     </div>
@@ -156,7 +156,7 @@
                             class="flex gap-2 sm:gap-4 items-center flex-wrap flex-row"
                         >
                             <span class="text-[rgb(var(--base-color-100))]">
-                                {{ $google_reviews["average_rating"] }} Stars
+                                {{ $google_reviews["average_rating"] }} {{ $translations['Stars'] }}
                             </span>
                             <span class="relative">
                                 <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
@@ -186,7 +186,7 @@
                                     class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                                 >
                                     {{ $google_reviews["review_count"] }}
-                                    review{{ $google_reviews["review_count"] > 1 ? "s" : "" }}
+                                    {{ $google_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                                 </a>
                             </span>
                         </div>
@@ -256,14 +256,14 @@
                             <span>
                                 <x-svgs.GoogleSvg />
                             </span>
-                            Write a Review on Google
+                            {{ $translations['Write a Review on Google'] }}
                         </x-button>
                         @if ($currentGoogleIndex < count($google_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('google')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                Load More Reviews
+                                {{ $translations['Load More Reviews'] }}
                             </button>
                         @endif
                     </div>
@@ -291,7 +291,7 @@
                         <div class="flex items-center flex-wrap gap-2">
                             <span class="text-[rgb(var(--base-color-100))]">
                                 {{ $trustpilot_reviews["average_rating"] }}
-                                Stars
+                                {{ $translations['Stars'] }}
                             </span>
                             <span class="relative">
                                 <span class="whitespace-nowrap text-base-30">
@@ -320,7 +320,7 @@
                                 class="border-b leading-[1.2] border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                             >
                                 {{ $trustpilot_reviews["review_count"] }}
-                                review{{ $trustpilot_reviews["review_count"] > 1 ? "s" : "" }}
+                                {{ $trustpilot_reviews["review_count"] > 1 ? $translations['reviews'] : $translations['review'] }}
                             </a>
                         </div>
                     </div>
@@ -408,14 +408,14 @@
                             <span>
                                 <x-svgs.TrustpilotSvg />
                             </span>
-                            Write a Review on Trustpilot
+                            {{ $translations['Write a Review on Trustpilot'] }}
                         </x-button>
                         @if ($currentTrustpilotIndex < count($trustpilot_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('trustpilot')"
                                 class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
                             >
-                                Load More Reviews
+                                {{ $translations['Load More Reviews'] }}
                             </button>
                         @endif
                     </div>

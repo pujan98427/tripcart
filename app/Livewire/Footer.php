@@ -31,7 +31,7 @@ class Footer extends Component
                     $query->where('identifier','like', 'footer%');
                 })
                 ->first() : null;
-            Cache::put($user_block_footer_cache_name, $userPageBlock);
+            Cache::put($user_block_footer_cache_name, $userPageBlock, now()->addDay());
         }   
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;

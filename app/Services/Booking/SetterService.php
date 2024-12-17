@@ -35,8 +35,9 @@ class SetterService
             $discountAmount = 0;
 
             // Check for group discounts in filtered date price or trip price
-            $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : $filteredTripPrice->groupDiscounts;
-            $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
+            $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : ($filteredDatePrice->selling_price == $filteredTripPrice->selling_price ? $filteredTripPrice->groupDiscounts : []);
+//            $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
+            $sellingPrice   =  $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
 
             foreach ($groupDiscounts as $discount) {
                 if ((int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
@@ -46,11 +47,11 @@ class SetterService
             }
 
             static::$bookingAccounting->push([
-                'accountable_id' => (int) $category['category'],
+                'accountable_id'   => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
-                'base_price' => $category['price'],
-                'discount_amount' => $discountAmount,
-                'quantity' => (int) $category['quantity']
+                'base_price'       => $category['price'],
+                'discount_amount'  => $discountAmount,
+                'quantity'         => (int) $category['quantity']
             ]);
         }
 

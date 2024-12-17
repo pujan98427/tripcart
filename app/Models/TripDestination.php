@@ -110,6 +110,16 @@ class TripDestination extends Model
         );
     }
 
+    public function tripsCount(): Attribute
+    {
+        return new Attribute(get: fn() => TripDestinationTrip::query()
+            ->where('trip_destination_id', $this->id)
+            ->orWhereIn('trip_destination_id', $this->childDestinations->pluck('id')->toArray())
+            ->distinct('trip_id')
+            ->count('trip_id')
+        );
+    }
+
     public function seoSetting(): MorphOne
     {
         return $this->morphOne(PageSeoSetting::class, 'seoable');

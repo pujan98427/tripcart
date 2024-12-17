@@ -38,8 +38,10 @@ use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
 use App\Models\GatewayMethodConset;
+use App\Models\Language;
 use App\Models\Post;
 use App\Models\SequenceEntry;
+use App\Models\Translation;
 use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
 use Carbon\Carbon;
@@ -49,6 +51,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Stripe\OAuth;
+use Illuminate\Support\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class AuthController extends Controller
 {
@@ -639,6 +643,59 @@ class AuthController extends Controller
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
 
+    public function getCurrentLanguage(Request $request)
+    {
+        $language = auth()->user()->agency->language;
+        return ApiResponse::success(compact('language'), 'Country fetched successfully', 200);
+    }
+
+    public function storeCurrentLanguage(Request $request)
+    {
+        $language = Language::where('id', $request->language_id)->first();
+        $agency = userAgency();
+        if ($language && $agency) {
+            $agency->update(['language_id' => $language->id]);
+            switch ($language->name) {
+                case 'Spanish':
+                    $translations = Translation::pluck('spanish as keywords', 'id')->toArray();
+                    break;
+                case 'French':
+                    $translations = Translation::pluck('french as keywords', 'id')->toArray();
+                    break;
+                case 'German':
+                    $translations = Translation::pluck('german as keywords', 'id')->toArray();
+                    break;
+                case 'Japanese':
+                    $translations = Translation::pluck('japanese as keywords', 'id')->toArray();
+                    break;
+                default:
+                    $translations = null;
+                    break;
+            }
+            if ($translations) {
+                $agencyTranslations = $agency->translations()->where('language_id', $agency->language_id)->get();
+                if ($agencyTranslations->count() < 1) {
+                    foreach ($translations as $key=>$translation) {
+                        $agency->translations()->updateOrCreate([
+                            'agency_id' => $agency->id,
+                            'language_id' => $agency->language_id,
+                            'translation_id' => $key,
+                        ], [
+                            'translated_value' => $translation,
+                        ]);
+                    }
+                }
+            }
+            /**
+             * Clear agency cache
+             */
+            clearCacheByKey("agencyTranslations_$agency->id", true);
+            return ApiResponse::success([], 'Saved!', 200);
+        }else{
+            return ApiResponse::error([], 'Invalid langauage selected', 422);
+        }
+    }
+
     public function setGuestPassword(Request $request)
     {
         $inputPassword = $request->input('password');
@@ -691,5 +748,100 @@ class AuthController extends Controller
         $user->save();
 
         return redirect('/')->with('success', 'New email address verified successfully!');
+    }
+
+    public function getTranslationText(Request $request){
+        $agency = userAgency();
+        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+            $query->where(['agency_id'=>$agency->id,'language_id'=>$agency->language_id]);
+        }])->where('keywords', 'like', "%$request->search%")->get();
+        $translated = [];
+        $untranslated = [];
+        foreach ($translations as $translation) {
+            $agencyTranslation = $translation->agencyTranslations->first();
+            if ($agencyTranslation && $agencyTranslation->translated_value) {
+                $translated[] = [
+                    'keyword' => $translation->keywords,
+                    'translation' => $agencyTranslation->translated_value,
+                ];
+            } else {
+                $untranslated[] = [
+                    'keyword' => $translation->keywords,
+                    'translation' => null,
+                ];
+            }
+        }
+        $translatedPaginated   = $this->paginateCollection(collect($translated), $request->input('translated_page', 1), 20);
+        $untranslatedPaginated = $this->paginateCollection(collect($untranslated), $request->input('untranslated_page', 1), 20);
+        $translatedPaginated   = $this->formatPaginator($translatedPaginated);
+        $untranslatedPaginated = $this->formatPaginator($untranslatedPaginated);
+        return ApiResponse::success(compact('translatedPaginated', 'untranslatedPaginated'), 'success', 200);
+    }
+
+    /**
+     * Paginate a collection manually.
+     *
+     * @param Collection $collection
+     * @param int $currentPage
+     * @param int $perPage
+     * @return LengthAwarePaginator
+    */
+    protected function paginateCollection(Collection $collection, $currentPage, $perPage)
+    {
+        $currentPageItems = $collection->forPage($currentPage, $perPage);
+        return new LengthAwarePaginator(
+            $currentPageItems->values(),
+            $collection->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+    }
+
+    /**
+     * Format the paginator to include meta and links sections.
+     *
+     * @param LengthAwarePaginator $paginator
+     * @return array
+     */
+    protected function formatPaginator(LengthAwarePaginator $paginator)
+    {
+        return [
+            'data' => $paginator->items(),
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'from' => $paginator->firstItem(),
+                'last_page' => $paginator->lastPage(),
+                'per_page' => $paginator->perPage(),
+                'to' => $paginator->lastItem(),
+                'total' => $paginator->total(),
+            ],
+            'links' => [
+                'first' => $paginator->url(1),
+                'last' => $paginator->url($paginator->lastPage()),
+                'prev' => $paginator->previousPageUrl(),
+                'next' => $paginator->nextPageUrl(),
+            ],
+        ];
+    }
+
+    public function storeCurrentTranslation(Request $request){
+        $agency = userAgency();
+        $translation = $request->translation;
+        $translation = Translation::where('keywords',$request->keyword)->first();
+        if ($translation) {
+            $agency->translations()->updateOrCreate([
+                'agency_id' => $agency->id,
+                'language_id' => $agency->language_id,
+                'translation_id' => $translation->id,
+            ], [
+                'translated_value' => $request->translated_value,
+            ]);
+        }
+        /**
+         * Clear agency cache
+         */
+        clearCacheByKey("agencyTranslations_$agency->id", true);
+        return ApiResponse::success([], 'Saved!', 200);
     }
 }

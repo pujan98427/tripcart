@@ -9,12 +9,14 @@ use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
+use App\Models\AgencyValue;
 use App\Models\BlogPage;
 use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
 use App\Services\Booking\BookingService;
+use App\Services\Cache\AgencyCacheService;
 use App\Services\CloudFlare;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -343,7 +345,7 @@ class AgencyController extends Controller
         $highlight = TripHighlight::where('agency_id', $agency->id)->first();
         return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
     }
-    
+
     /*
     * Get form data for trip inquiry and sold out form
     */
@@ -352,7 +354,12 @@ class AgencyController extends Controller
         $inquiryForm = $this->getForm(TripInquiryForm::class);
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms], 'Form data fetched successfully');
+        $roundOffDiscount = AgencyValue::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('key', 'round_off_discount')
+            ->first()->value ?? 0;
+
+        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount], 'Form data fetched successfully');
     }
 
     private function getForm($formClass)
@@ -377,9 +384,18 @@ class AgencyController extends Controller
             // Saving inquiry and sold out form
             $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", 'inquiryForm', TripInquiryForm::class, 'button_label');
             $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", 'soldOutForm', TripSoldOutForm::class, 'sold_out_button_label');
-            
+
+//            update round off discount
+            AgencyValue::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
+                    ['value' => ($request->roundOffDiscount ?? false)]
+                );
+
+//            clear all cache
+            Cache::clear();
             $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
-            Cache::put($trip_highlight_cache_name, $highlight->refresh());
+            Cache::put($trip_highlight_cache_name, $highlight->refresh(), now()->addDay());
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
@@ -394,7 +410,7 @@ class AgencyController extends Controller
                 ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
             );
             if ($form) {
-                Cache::put($formCacheName, $form);
+                Cache::put($formCacheName, $form, now()->addDay());
             } else {
                 Cache::forget($formCacheName);
             }

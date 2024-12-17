@@ -23,6 +23,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\URL;
 
 class TripFrontController extends Controller
 {
@@ -50,7 +51,7 @@ class TripFrontController extends Controller
                     'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
                 ]), "seo"
             ])->filterByDomain()->first();
-            Cache::put($agency_default_menu_cache_name, $agency);
+            Cache::put($agency_default_menu_cache_name, $agency, now()->addDay());
         }
         /*
          * Trip Highlight
@@ -61,24 +62,27 @@ class TripFrontController extends Controller
             $highlightData = Cache::get($trip_highlight_cache_name);
         } else {
             $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
-            Cache::put($trip_highlight_cache_name, $highlightData);
+            Cache::put($trip_highlight_cache_name, $highlightData, now()->addDay());
         }
 
         if ($highlightData) {
             $highlight = $highlightData->description;
         }
-
-        $seo           = $agency->seo;
-        $currency      = $agency->currency;
-        $currency_code = 'usd';
-        $cacheKey      = $agency->domain.'_currency_code';
-        if (Cache::has($cacheKey)) {
+      
+        $seo      = $agency->seo;
+        $currency = $agency->currency;
+        $cacheKey = $agency->domain . '_currency_code';
+        if(Cache::has($cacheKey)){
             $currency_code = Cache::get($cacheKey);
         } else {
             $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
         }
         if ($trip_url === $seo->trip) {
-            $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
+            if($isPreview){
+                $trip_by_slug_cache_name = "trip_by_preview_slug_{$slug}_".clientDomainKey();
+            }else{
+                $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
+            }
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
                 $trip = Trip::with([
                     "seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries',
@@ -125,11 +129,8 @@ class TripFrontController extends Controller
                     'enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator
                 ];
                 $home_page_url       = $this->useAgencyHomePage($agency);
-//                $decodedDescription  = null;
-//                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
-//                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
-//                }
-                $breadcrumbs               = [
+
+                $breadcrumbs = [
                     [
                         'url'   => $home_page_url,
                         'label' => $seo->homepage_label ?: 'Home'
@@ -165,7 +166,7 @@ class TripFrontController extends Controller
                             return $this->getCustomizedTripInfoArr($item, $item->value, $trip, $seo, $home_page_url);
                         });
                     }
-                    Cache::put($user_trip_info_cache_name, $savedInfos);
+                    Cache::put($user_trip_info_cache_name, $savedInfos, now()->addDay());
                 }
 
                 $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
@@ -183,7 +184,7 @@ class TripFrontController extends Controller
                             $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
                         })
                         ->whereNotIn('id', [$trip->id])
-                        ->limit(3)
+                        ->limit(6)
                         ->orderBy('created_at', 'desc')
                         ->get();
                     $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
@@ -194,10 +195,10 @@ class TripFrontController extends Controller
                             $relates_to_trips = Cache::get($relates_to_trips_cache_name);
                         }
                         array_push($relates_to_trips, $slug);
-                        $relates_to_trips = array_unique($relates_to_trips);
-                        Cache::put($relates_to_trips_cache_name, $relates_to_trips);
+                        $relates_to_trips=array_unique($relates_to_trips);
+                        Cache::put($relates_to_trips_cache_name, $relates_to_trips, now()->addDay());
                     }
-                    Cache::put($related_trips_cache_name, $related_trips);
+                    Cache::put($related_trips_cache_name, $related_trips, now()->addDay());
                 }
 
                 $trip = (new TripResource($trip))->resolve();
@@ -414,7 +415,6 @@ class TripFrontController extends Controller
                         }
                     }
                 }
-
                 return view('frontend.trip_detail', [
                     'pageable'            => $pageable,
                     'seo'                 => $seo,
@@ -503,24 +503,19 @@ class TripFrontController extends Controller
         }
     }
 
-    private function getTripInfoLink($type, $trip, $destination_slug, $activity_slug, $home_page_url)
+    private function getTripInfoLink($type, $trip, $seo, $home_page_url)
     {
-        switch ($type) {
-            case 'Destination':
-                return $trip->destinations->map(function ($destination) use ($destination_slug, $home_page_url) {
-                    return $destination->url;
-//                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
-                });
-                break;
-            case 'Activities':
-                return $trip->activities->map(function ($activity) use ($activity_slug, $home_page_url) {
-                    return $home_page_url.'/'.$activity_slug.'/'.$activity->slug.'/';
-                });
-                break;
-            default:
-                return '#';
-                break;
-        }
+        return match ($type) {
+            'Destination' => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
+                return $destination->url;
+//                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
+            }),
+            'Activities' => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
+                return $home_page_url.'/'.$seo->activity.'/'.$activity->slug.'/';
+            }),
+            'Difficulty' => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
+            default => '#',
+        };
     }
 
     public function apiTest()
@@ -573,8 +568,7 @@ class TripFrontController extends Controller
             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
             'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip),
-            'link'        => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity,
-                $home_page_url),
+            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url),
         ];
     }
 
@@ -586,7 +580,7 @@ class TripFrontController extends Controller
             $formData = Cache::get($cacheName);
         } else {
             $formData = $className::filterByAgency()->first();
-            Cache::put($cacheName, $formData ?? []);
+            Cache::put($cacheName, $formData??[], now()->addDay());
         }
         if ($formData) {
             $customForm = $this->formService->showClient($formData);

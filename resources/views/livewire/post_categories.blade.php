@@ -120,7 +120,7 @@
                                     @endforeach
                                 </span>
                             </div>
-                            <h3 class="text-tc_lg mt-4">
+                            <h2 class="text-tc_lg mt-4">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                     aria-label="link"
@@ -128,7 +128,7 @@
                                 >
                                     {{ $post->title }}
                                 </a>
-                            </h3>
+                            </h2>
                             <p class="mt-2">
                                 @if ($post->short_description)
                                         {!! $post->short_description !!}...

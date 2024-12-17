@@ -46,7 +46,7 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%header%');
                 })
                 ->first();
-            Cache::put($user_block_header_cache_name, $headerPageBlock);
+            Cache::put($user_block_header_cache_name, $headerPageBlock, now()->addDay());
         }   
         $headerSiteLogo = null;
         $this->social_icons = null;
@@ -72,7 +72,7 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%mid_footer%');
                 })
                 ->first() : null;
-            Cache::put($user_block_mid_footer_cache_name, $userPageBlock);
+            Cache::put($user_block_mid_footer_cache_name, $userPageBlock, now()->addDay());
         }   
         
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';

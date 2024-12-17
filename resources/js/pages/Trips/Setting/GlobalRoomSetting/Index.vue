@@ -214,7 +214,7 @@ const cancelDelete = (): void => {
                                             class="border-b border-base-20 last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 w-[232px] font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 w-[232px] font-medium  text-base-100 text-left align-middle"
                                             >
                                                 <Input
                                                     class="min-w-[200px]"
@@ -224,7 +224,7 @@ const cancelDelete = (): void => {
                                                 />
                                             </td>
                                             <td
-                                                class="px-6 py-4 w-[140px] font-medium text-sm text-base-100 text-center align-middle"
+                                                class="px-6 py-4 w-[140px] font-medium  text-base-100 text-center align-middle"
                                             >
                                                 <Input
                                                     type="number"
@@ -235,7 +235,7 @@ const cancelDelete = (): void => {
                                                 />
                                             </td>
                                             <td
-                                                class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 font-medium w-[389px]  text-base-100 text-left align-middle"
                                             >
                                                 <Input
                                                     class="text-base-90 font-normal min-w-[300px]"
