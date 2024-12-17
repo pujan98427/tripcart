@@ -11,6 +11,7 @@ import { getEmailLogs, resendEmail } from "@/services/trip";
 import { useDebounceFn } from '@vueuse/core';
 import EmptyCase from "@/components/EmptyCase.vue";
 import { createToaster } from "@/toast";
+import Pagination from "@/components/Pagination.vue";
 
 interface EmailLogInterface{
     identifier: string,
@@ -86,13 +87,13 @@ const getLogs = async () => {
         const response = await getEmailLogs({params: filters.value});
 
         // The original data will be stored in allEmailLogs which will be further used in filtering based on status
-        allEmailLogs.value = response.data.data;
-        emailLogs.value = allEmailLogs.value;
-        if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_email_log.length > 0){
+        allEmailLogs.value = response.data;
+        emailLogs.value = allEmailLogs.value.data;
+        if(filters.value.page != 1 && allEmailLogs.value.data.length < 1 && filters.value.search_email_log.length > 0){
             isLoading.value = true;
             filters.value.page = 1;
         }else{
-            filters.value.page = response.data.meta.current_page;
+            filters.value.page = allEmailLogs.value.meta.current_page;
             isLoading.value = false;
         }
     }catch (e) {
@@ -110,7 +111,8 @@ const resendEmailLog = async (index) => {
         const response = await resendEmail(emailLogs.value[index].identifier);
         emailLogs.value[index].status = "Sent";
         // Removing the email log from failed and updating status as sent
-        changeStatus(2);
+        const currentStatusIndex = statusList.findIndex(status => status.value === currentStatus.value);
+        changeStatus(currentStatusIndex);
     } catch (e) {
     }
 };
@@ -123,11 +125,27 @@ const showLogModal = (index) => {
 const changeStatus = (index) => {
     currentStatus.value = statusList[index].value;
     if(currentStatus.value === "all_status") {
-        emailLogs.value = allEmailLogs.value;
+        emailLogs.value = allEmailLogs.value.data;
     }else{
-        emailLogs.value = allEmailLogs.value.filter((log) => {
+        emailLogs.value = allEmailLogs.value.data.filter((log) => {
             return log.status == statusList[index].value;
         });
+    }
+}
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+    case "prev":
+        filters.value.page = filters.value.page - 1;
+        break;
+    case "page":
+        filters.value.page = page_no;
+        break;
+    case "next":
+        filters.value.page = filters.value.page + 1;
+        break;
+    default:
+        break;
     }
 }
 
@@ -338,6 +356,17 @@ const changeStatus = (index) => {
                 </tbody>
             </table>
         </div>
+            <Pagination
+                v-if="
+                    allEmailLogs.meta &&
+                    allEmailLogs.meta.total > filters.perPage && 
+                    emailLogs.length > 0
+                "
+                :meta="allEmailLogs.meta"
+                :class="'pb-0 px-0'"
+                :links="allEmailLogs.links"
+                @button-clicked="paginationData"
+            ></Pagination>
     </div>
 
     <Modal v-if="logModal" title="Email Log" @closeModal="closeModal">
