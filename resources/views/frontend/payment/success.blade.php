@@ -475,7 +475,7 @@
                                 class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
                             >
                                 {{ $endsOn->format('j') }} {{ $translations[$endsOn->format('M')] }},
-                                {{ $endsOn>format('Y') }} ({{ $translations[$endsOn>format('D')] }})
+                                {{ $endsOn->format('Y') }} ({{ $translations[$endsOn->format('D')] }})
                             </strong>
                         </div>
                     </div>
@@ -535,7 +535,7 @@
                                         class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                                     >
                                         {{ $traveller->dob->format('j') }} {{ $translations[$traveller->dob->format('M')] }},
-                                        {{ $traveller->dob>format('Y') }}
+                                        {{ $traveller->dob->format('Y') }}
                                     </strong>
                                 </div>
                             </div>
