@@ -7,6 +7,7 @@ use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
+use App\Models\Translation;
 use App\Models\TripActivity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -26,9 +27,14 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Activities'],
+            ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],
         ];
         $activity_cache_name = "activities_list_" . clientDomainKey();
         if (Cache::has($activity_cache_name)) {
