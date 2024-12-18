@@ -22,7 +22,7 @@
         value="{{ $customFormFields->first() ? $customFormFields->first()->custom_form_id : null }}"
     />
     <div class="flex gap-4">
-        <div class="flex-1 py-4 space-y-6">
+        <div class="flex-1 pb-4 space-y-6">
             @foreach ($customFormFields as $field)
                 <div>
                     <div class="">

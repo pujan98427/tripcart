@@ -9,7 +9,7 @@
                         Hello
                         {{ $notifiable->first_name ?? '' }},
                     </p>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         We received a request to reset the password for your Tripcart account. If you did not make this request, please disregard this email.
                         If you did request a password reset, please follow the instructions below to regain access to your account.
                         To reset your password, click on the link below:
