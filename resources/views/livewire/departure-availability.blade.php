@@ -15,7 +15,7 @@
                                     'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
                                     'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
                                 }"
-                                class="items-center border rounded-lg p-3 text-tc_sm font-medium single-date"
+                                class="items-center border rounded p-3 text-tc_sm font-medium single-date"
                                 :aria-current="item.current ? 'page' : ''"
                             >
                                 <span x-text="item.translated_label"></span>
@@ -24,7 +24,7 @@
                     </div>
                 </template>
                 <select
-                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded-lg"
+                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
                     x-model="selectedIndex"
                     x-on:change="selectHandler"
                     aria-labelledby="dates-selector"
@@ -238,16 +238,16 @@
                                         <div>
                                             <template x-if="date.available == 0">
                                                 @if($soldOutFormInfo && isset($soldOutFormInfo))
-                                                    <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
+                                                    <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); soldOutModal = !soldOutModal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
                                                         {{isset($soldOutFormInfo['button_label'])? $soldOutFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
                                                 @elseif($inquiryFormInfo && isset($inquiryFormInfo))
-                                                    <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
+                                                    <x-button type="button" outline="true"  x-on:click="loadRecaptcha(); modal = !modal" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group  border-2 font-medium transition-all text-tc_sm text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]">
                                                         {{isset($inquiryFormInfo['button_label'])? $inquiryFormInfo['button_label'] : 'Ask a Question'}}
                                                     </x-button>
                                                 @else
                                                     <a
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 sold-out-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgba(var(--primary-color-100),0.4)] border-none cursor-not-allowed"
                                                         aria-disabled="true"
                                                         aria-label="link"
                                                     >
@@ -258,7 +258,7 @@
                                             <template x-if="date.available != 0 || date.available == null">
                                                 @if ($isPreview)
                                                     <a
-                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                     aria-label="link"
                                                     >
 
@@ -267,7 +267,7 @@
                                                 @else
                                                     <a
                                                         :href="date.booking"
-                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                         aria-label="link"
                                                     >
                                                         {{ $translations['Book Now'] }}

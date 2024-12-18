@@ -168,7 +168,7 @@ function responsiveToggler(mode: string) {
             <PreviewLink :url="getPreviewUrl()"  :darkColor="true"/>
 
             <Button
-                class="admin py-[11px] px-6 group rounded-lg text-white border font-medium transition-all"
+                class="admin py-[11px] px-6 group rounded text-white border font-medium transition-all"
                 @click="builderStore.saveUserBlockLayouts"
             >
                 Save

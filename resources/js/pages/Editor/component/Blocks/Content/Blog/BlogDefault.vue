@@ -316,7 +316,7 @@ const getPostsData = async () => {
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&

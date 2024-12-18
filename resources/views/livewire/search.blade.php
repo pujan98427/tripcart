@@ -137,11 +137,11 @@
                                         <div
                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                             <span
-                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                 {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
                                             </span>
                                             <span
-                                                class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                 {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
                                             </span>
                                         </div>
@@ -227,10 +227,10 @@
 
                                     <div class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
                                         <span
-                                            class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                            class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                             {{ $filterPrices ? (int) $filterPrices[0] : $minPrice }}
                                         </span>
-                                        <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                        <span class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                             {{ $filterPrices ? (int) $filterPrices[1] : $maxPrice }}
                                         </span>
                                     </div>
@@ -269,7 +269,7 @@
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
                                                         <label for="{{ $destination->slug }}"
-                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -291,7 +291,7 @@
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
                                                                     <label for="{{ $childDestination->slug }}"
-                                                                        class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
                                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -353,7 +353,7 @@
                                                         wire:model.live="filterActivities"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
-                                                        class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -376,7 +376,7 @@
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
-                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -432,7 +432,7 @@
                                                         {{($difficultyLevel->slug == ($params["difficulty"] ?? null)) ? 'checked' : ''}}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
-                                                        class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
                                                     class="ml-3 text-tc_sm cursor-pointer">
@@ -457,7 +457,7 @@
                             </h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
-                                    class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden min-[1201px]:block max-w-[260px]">
+                                    class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
@@ -536,11 +536,11 @@
                                                             <div
                                                                 class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                                                 <span
-                                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                     {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
                                                                 </span>
                                                                 <span
-                                                                    class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                    class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                     {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
                                                                 </span>
                                                             </div>
@@ -577,11 +577,11 @@
                                                         <div
                                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                                             <span
-                                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                 {{ $filterPrices ? (int) $filterPrices[0] : 0 }}
                                                             </span>
                                                             <span
-                                                                class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                 {{ $filterPrices ? (int) $filterPrices[1] : $maxPrice }}
                                                             </span>
                                                         </div>
@@ -625,7 +625,7 @@
                                                                                 id="{{ $destination->slug }}-mobile" />
                                                                             <label
                                                                                 for="{{ $destination->slug }}-mobile"
-                                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
                                                                             class="ml-3 text-tc_sm cursor-pointer">
@@ -653,7 +653,7 @@
                                                                                             id="{{ $childDestination->slug }}-mobile" />
                                                                                         <label
                                                                                             for="{{ $childDestination->slug }}-mobile"
-                                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
@@ -709,7 +709,7 @@
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
                                                                         <label for="{{ $activity->slug }}-mobile"
-                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
@@ -803,7 +803,7 @@
                                                                             id="{{ $difficultyLevel->slug }}-mobile" />
                                                                         <label
                                                                             for="{{ $difficultyLevel->slug }}-mobile"
-                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
                                                                         class="ml-3 text-tc_sm cursor-pointer">
