@@ -8,15 +8,19 @@ import Pagination from "@/components/Pagination.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import { onMounted, ref, watch } from "vue";
-import { fetchCustomer, dropCustomer } from "@/services/customer";
+import { onMounted, ref, computed, watch } from "vue";
+import { fetchCustomer, dropCustomer, dropMultiCustomer } from "@/services/customer";
 import { createToaster } from "@/toast";
 
 const toast = createToaster();
 const customerLists = ref([]);
+const checkedCustomers = ref([]);
 const isLoading = ref(false);
 const showDeleteModal = ref(false);
+const showMultiDeleteModal = ref(false);
+const isAllSelected = ref(false);
 const deleteId = ref(null);
 const filters = ref({
     searchKey:'',
@@ -25,6 +29,19 @@ const filters = ref({
 onMounted(async () => {
     await getCustomerData();
 });
+
+const isAllChecked = computed(() => {
+    return checkedCustomers.value.length === customerLists.value.length;
+});
+
+const checkAllCustomers = () => {
+    isAllSelected.value = !isAllSelected.value;
+    if (isAllSelected.value == true) {
+        checkedCustomers.value = customerLists.value?.data?.map((customer) => customer.code)??[];
+    } else {
+        checkedCustomers.value = [];
+    }
+};
 
 const getCustomerData = async () => {
     try {
@@ -45,6 +62,17 @@ const toggleDeleteModal = (id) => {
     showDeleteModal.value = !showDeleteModal.value;
     deleteId.value = id;
 };
+
+const deleteSelectedCustomers= async () => {    
+    const response = await dropMultiCustomer(checkedCustomers.value);
+    if (response) {
+        await getCustomerData();       
+        showMultiDeleteModal.value = !showMultiDeleteModal.value;
+        checkedCustomers.value = [];
+        toast.success(response.data.message);
+    }
+};
+
 const confirmDelete = async () => {
     try {
         const response = await dropCustomer(deleteId.value);
@@ -59,6 +87,7 @@ const confirmDelete = async () => {
         deleteId.value = null;
     }
 };
+
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
     case "prev":
@@ -121,6 +150,9 @@ watch(filters, (newValue) => {
                                                     class="hidden select-all-checkbox"
                                                     type="checkbox"
                                                     id="checkAllCustomers"
+                                                    v-model="isAllSelected"
+                                                    :checked="isAllChecked"
+                                                    @click="checkAllCustomers"
                                                 />
                                                 <label
                                                     for="checkAllCustomers"
@@ -171,13 +203,8 @@ watch(filters, (newValue) => {
                                                         <span
                                                             class="inline-flex items-center"
                                                         >
-                                                            <input
-                                                                class="hidden simple-checkbox"
-                                                                type="checkbox"
-                                                            />
-                                                            <label
-                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                            ></label>
+                                                            <input class="hidden simple-checkbox" type="checkbox" :id="`customer-checkbox-${index}`" :value="customer.code" v-model="checkedCustomers"/>
+                                                            <label :for="`customer-checkbox-${index}`" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                         </span>
                                                     </span>
                                                     <div
@@ -253,6 +280,8 @@ watch(filters, (newValue) => {
                     </div>
                 </div>
                 <DeleteModal v-if="showDeleteModal" @confirm-delete="confirmDelete" @cancel-delete="showDeleteModal = false; deleteId = null;"/>
+                <MultiDelete v-if="checkedCustomers.length > 0" :image-ids="checkedCustomers" @delete-clicked="showMultiDeleteModal = !showMultiDeleteModal;" @delete-cancelled="checkedCustomers=[]"></MultiDelete>
+                <DeleteModal v-if="showMultiDeleteModal" @confirm-delete="deleteSelectedCustomers" @cancel-delete="showMultiDeleteModal = false;"/>
             </section>
         </main>
     </Layout>

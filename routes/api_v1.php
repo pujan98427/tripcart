@@ -456,6 +456,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->group(function () {
             Route::any('/', 'index')->name('index');
             Route::delete('/{code}', 'destroy')->name('destroy');
+            Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
         });
 
 });

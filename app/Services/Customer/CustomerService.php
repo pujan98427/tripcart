@@ -15,19 +15,19 @@ class CustomerService extends BaseService
      */
     public function getPaginate($perpage = 10)
     {
-        $searchkey = request()->has('searchKey')?request('searchKey'):'';
+        $searchkey = request()->has('searchKey') ? request('searchKey') : '';
         $query = Booking::with(['trip', 'leadTraveller']);
         if (!empty($searchkey)) {
             $query->where(function ($q) use ($searchkey) {
                 $q->whereHas('leadTraveller', function ($q1) use ($searchkey) {
                     $q1->where(DB::raw("CONCAT(honorific, ' ', full_name)"), 'like', '%' . $searchkey . '%');
                 })
-                ->orWhereHas('leadTraveller', function ($q2) use ($searchkey) {
-                    $q2->where('email', 'like', "$searchkey");
-                })
-                ->orWhereHas('trip', function ($q3) use ($searchkey) {
-                    $q3->where('name', 'like', '%' . $searchkey . '%');
-                });
+                    ->orWhereHas('leadTraveller', function ($q2) use ($searchkey) {
+                        $q2->where('email', 'like', "$searchkey");
+                    })
+                    ->orWhereHas('trip', function ($q3) use ($searchkey) {
+                        $q3->where('name', 'like', '%' . $searchkey . '%');
+                    });
             });
         }
         return $query->paginate($perpage);
@@ -68,5 +68,27 @@ class CustomerService extends BaseService
         }
         BookingTraveller::where('booking_id', $bookingDetail->booking_id)->delete();
         return $booking->delete();
+    }
+
+    /**
+     * Delete a booking by IDs.
+     *
+     * @param int $id
+     * @return bool
+     */
+    public function multiDestroy($codes): bool
+    {
+        $status = false;
+        foreach ($codes as $code) {
+            $bookingDetail = json_decode(base64_decode($code));
+            $booking = Booking::find($bookingDetail->booking_id);
+            if (!$booking) {
+                $status = false;
+            }
+            BookingTraveller::where('booking_id', $bookingDetail->booking_id)->delete();
+            $booking->delete();
+            $status = true;
+        }
+        return $status;
     }
 }

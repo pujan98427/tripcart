@@ -64,4 +64,20 @@ class CustomerController extends Controller
         }
         return ApiResponse::success([], "Customer deleted successfully");
     }
+    /**
+     * Remove the specified customer.
+     *
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function multiDestroy(): JsonResponse
+    {      
+        if(request()->has('codes')){
+            $deleted = $this->customerService->multiDestroy(request('codes'));
+            if (!$deleted) {
+                return ApiResponse::error([], 'Unable to delete customers. Either they were not found or the deletion process failed.');
+            }
+            return ApiResponse::success([], 'Customers were successfully deleted.');
+        }
+    }
 }
