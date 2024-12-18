@@ -53,12 +53,12 @@ function closeModal() {
 }
 
 const filters = ref({
-    perPage: 10,
     page: 1,
     search_email_log: "",
     dateTime: [],
     sort_by: "id",
     sort_type: "desc",
+    status: "all_status",
 });
 
 onMounted(() => {
@@ -86,21 +86,21 @@ const getLogs = async () => {
         isLoading.value = true;
         const response = await getEmailLogs({params: filters.value});
 
-        // The original data will be stored in allEmailLogs which will be further used in filtering based on status
         allEmailLogs.value = response.data;
-        emailLogs.value = allEmailLogs.value.data;
-        if(filters.value.page != 1 && allEmailLogs.value.data.length < 1 && filters.value.search_email_log.length > 0){
+        emailLogs.value = response.data;
+        
+        if(filters.value.page != 1 && emailLogs.value.data.length < 1){
             isLoading.value = true;
             filters.value.page = 1;
         }else{
-            filters.value.page = allEmailLogs.value.meta.current_page;
+            filters.value.page = emailLogs.value.meta.current_page;
             isLoading.value = false;
         }
     }catch (e) {
         toast.error("Email Log not found");
     }finally {
         isLoading.value = false;
-        if(emailLogs.value.length < 1 && filters.value.search_email_log.length > 0){
+        if(emailLogs.value.data.length < 1 && filters.value.search_email_log.length > 0){
             emptyMessage.value.title = `${filters.value.search_email_log} doesn't exist`;
         }
     }
@@ -108,8 +108,8 @@ const getLogs = async () => {
 
 const resendEmailLog = async (index) => {
     try {
-        const response = await resendEmail(emailLogs.value[index].identifier);
-        emailLogs.value[index].status = "Sent";
+        const response = await resendEmail(emailLogs.value.data[index].identifier);
+        emailLogs.value.data[index].status = "Sent";
         // Removing the email log from failed and updating status as sent
         const currentStatusIndex = statusList.findIndex(status => status.value === currentStatus.value);
         changeStatus(currentStatusIndex);
@@ -124,13 +124,7 @@ const showLogModal = (index) => {
 
 const changeStatus = (index) => {
     currentStatus.value = statusList[index].value;
-    if(currentStatus.value === "all_status") {
-        emailLogs.value = allEmailLogs.value.data;
-    }else{
-        emailLogs.value = allEmailLogs.value.data.filter((log) => {
-            return log.status == statusList[index].value;
-        });
-    }
+    filters.value.status = statusList[index].value;
 }
 
 function paginationData(pagination_param, page_no) {
@@ -156,6 +150,7 @@ const updateSortType = () => {
 </script>
 <template>
     <div>
+    <h1>Add Table loader when loading data</h1>
         <div class="mt-6 flex items-center justify-between gap-4">
             <ul class="flex">
                 <li
@@ -182,7 +177,6 @@ const updateSortType = () => {
                 </li>
             </ul>
             <vue-date-picker
-                :min-date="new Date()"
                 v-model="filters.dateTime"
                 placeholder="Select starting date..."
                 :enable-time-picker="false"
@@ -202,8 +196,9 @@ const updateSortType = () => {
                 />
             </div>
         </div>
-        <EmptyCase v-if="emailLogs.length < 1 && !isLoading" :title="emptyMessage.title">
+        <EmptyCase v-if="emailLogs?.meta?.total < 1 && !isLoading" :title="emptyMessage.title">
         </EmptyCase>
+        <!-- else if condition for table loader when loading true -->
         <div
         v-else
             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
@@ -214,18 +209,6 @@ const updateSortType = () => {
                         <th
                             class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                         >
-                            <span class="inline-flex items-center">
-                                <input
-                                    class="hidden select-all-checkbox"
-                                    type="checkbox"
-                                    id="checkAllEmailslog"
-                                />
-                                <label
-                                    for="checkAllEmailslog"
-                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                ></label>
-                            </span>
-
                             <span class="inline-flex items-center gap-1 cursor-pointer" @click="updateSortType"
                                 >Subject
                                 <span class="inline-block transition-all" :class="filters.sort_type == 'asc' ? 'rotate-180' : ''">
@@ -252,37 +235,21 @@ const updateSortType = () => {
                             Date-Time
                         </th>
                         <th
-                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
                         >
                             Actions
                         </th>
                     </tr>
                 </thead>
                 <tbody class="w-full">
-                    <template v-for="(log, index) in emailLogs" :key="index">
+                    <template v-for="(log, index) in emailLogs.data" :key="index">
                         <tr
                             class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                         >
                             <td
                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                             >
-                                <span
-                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                >
-                                    <span class="inline-flex items-center">
-                                        <input
-                                            class="hidden simple-checkbox"
-                                            type="checkbox"
-                                            id="email-log"
-                                        />
-                                        <label
-                                            for="email-log"
-                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                        ></label>
-                                    </span>
-                                </span>
-
-                                <span class="inline-block overflow-hidden pl-8">
+                                <span class="inline-block overflow-hidden">
                                     <span
                                         @click="showLogModal(index)"
                                         class="line-clamp-1 hover:text-primary-100 cursor-pointer"
@@ -362,14 +329,10 @@ const updateSortType = () => {
             </table>
         </div>
             <Pagination
-                v-if="
-                    allEmailLogs.meta &&
-                    allEmailLogs.meta.total > filters.perPage && 
-                    emailLogs.length > 0
-                "
-                :meta="allEmailLogs.meta"
-                :class="'pb-0 px-0'"
-                :links="allEmailLogs.links"
+                v-if="emailLogs?.meta?.total > 10"
+                :meta="emailLogs.meta"
+                :class="'pb-0 !px-0'"
+                :links="emailLogs.links"
                 @button-clicked="paginationData"
             ></Pagination>
     </div>
@@ -383,8 +346,8 @@ const updateSortType = () => {
                 >
                 <span
                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                    :class="emailLogs[currentIndex].status == 'Sent' ? 'text-alert-green bg-[#E6F5EE]' : 'text-alert-red bg-alert-red/10'"
-                    >{{ emailLogs[currentIndex].status }}</span
+                    :class="emailLogs.data[currentIndex].status == 'Sent' ? 'text-alert-green bg-[#E6F5EE]' : 'text-alert-red bg-alert-red/10'"
+                    >{{ emailLogs.data[currentIndex].status }}</span
                 >
             </div>
             <div class="flex gap-4 items-center flex-1">
@@ -392,7 +355,7 @@ const updateSortType = () => {
                     >Date-Time:</label
                 >
                 <span class="text-sm text-base-80 font-medium"
-                    >{{ emailLogs[currentIndex].createdAt }}</span
+                    >{{ emailLogs.data[currentIndex].createdAt }}</span
                 >
             </div>
         </div>
@@ -403,14 +366,14 @@ const updateSortType = () => {
                     >From
                 </label>
                 <p class="text-sm text-base-80 mt-1 font-medium">
-                    {{ emailLogs[currentIndex].fromName }} &#x3c;{{ emailLogs[currentIndex].fromEmail }}&#x3e;
+                    {{ emailLogs.data[currentIndex].fromName }} &#x3c;{{ emailLogs.data[currentIndex].fromEmail }}&#x3e;
                 </p>
             </div>
             <div class="flex-1">
                 <label for="" class="text-base-80 text-sm font-semibold"
                     >To:</label
                 >
-                <p class="text-sm mt-1 text-base-80 font-medium">{{ emailLogs[currentIndex].toEmail }}</p>
+                <p class="text-sm mt-1 text-base-80 font-medium">{{ emailLogs.data[currentIndex].toEmail }}</p>
             </div>
         </div>
         <div class="border-t border-base-30 my-4"></div>
@@ -420,7 +383,7 @@ const updateSortType = () => {
                     >Subject:</label
                 >
                 <p class="text-sm text-base-80 font-medium">
-                    {{ emailLogs[currentIndex].subject }}
+                    {{ emailLogs.data[currentIndex].subject }}
                 </p>
             </div>
             <div class="flex gap-4 items-center flex-1">
@@ -440,13 +403,13 @@ const updateSortType = () => {
             <div class="bg-primary-20 rounded-t-lg px-4 py-2 font-semibold">
                 Name
             </div>
-            <p class="px-12 py-2 font-medium">{{ emailLogs[currentIndex].toName }}</p>
+            <p class="px-12 py-2 font-medium">{{ emailLogs.data[currentIndex].toName }}</p>
             <div class="bg-primary-20 px-4 py-2 font-semibold">Email</div>
-            <p class="px-12 py-2 font-medium">{{ emailLogs[currentIndex].toEmail }}</p>
+            <p class="px-12 py-2 font-medium">{{ emailLogs.data[currentIndex].toEmail }}</p>
             <div class="bg-primary-20 px-4 py-2 font-semibold">Subject</div>
-            <p class="px-12 py-2 font-medium">{{ emailLogs[currentIndex].subject }}</p>
+            <p class="px-12 py-2 font-medium">{{ emailLogs.data[currentIndex].subject }}</p>
             <div class="bg-primary-20 px-4 py-2 font-semibold">Body</div>
-            <div v-html="emailLogs[currentIndex].body" class="p-4"></div>
+            <div v-html="emailLogs.data[currentIndex].body" class="p-4"></div>
         </div>
     </Modal>
 </template>
