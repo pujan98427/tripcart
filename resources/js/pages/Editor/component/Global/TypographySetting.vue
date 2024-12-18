@@ -224,7 +224,7 @@ async function saveSetting() {
                         ></Slider>
 
                         <div
-                            class="relative items-center text-xs rounded-lg shadow-1 border border-primary-100 text-base-100"
+                            class="relative items-center text-xs rounded shadow-1 border border-primary-100 text-base-100"
                         >
                             <span
                                 class="inline-block py-1.5 min-w-10 px-1.5 pr-5 openInput"

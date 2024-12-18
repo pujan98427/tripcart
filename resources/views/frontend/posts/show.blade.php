@@ -123,7 +123,7 @@
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                             aria-label="link"
-                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
@@ -139,7 +139,7 @@
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                             aria-label="link"
-                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />

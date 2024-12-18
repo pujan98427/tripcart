@@ -654,7 +654,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                 "
                                             >
                                                 <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                    class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                     @click.prevent="
                                                         toggleGallery(index)
                                                     "
@@ -1224,7 +1224,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                         for="gallery-upload"
                                                                     >
                                                                         <div
-                                                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                            class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                             @click.prevent="
                                                                                 toggleRepeaterGallery(
                                                                                     featureindex,
@@ -1650,7 +1650,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                                     for="gallery-upload"
                                                                                 >
                                                                                     <div
-                                                                                        class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                                        class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                                         @click.prevent="
                                                                                             toggleFieldsetRepeaterGallery(
                                                                                                 featureindex,

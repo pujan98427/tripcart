@@ -445,7 +445,7 @@
                 <div class="flex items-center search-item basis-[57px]">
                     <a
                         id="searchButton"
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded"
                         href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . "?destination=" : "/" }}"
                         aria-label="link"
                     >

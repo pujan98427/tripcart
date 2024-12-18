@@ -876,7 +876,7 @@ const selectedEditorTools = getAllTools();
                                 @input="
                                     updateAgeRange($event.target.textContent, 0)
                                 "
-                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded-lg shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[0] }}
                             </div>
@@ -892,7 +892,7 @@ const selectedEditorTools = getAllTools();
                                     updateAgeRange($event.target.textContent, 1)
                                 "
                                 v-numericOnly
-                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded-lg shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[1] }}
                             </div>
@@ -919,7 +919,7 @@ const selectedEditorTools = getAllTools();
                                         ? 'px-3 py-[11px]'
                                         : 'px-1 py-[3px]'
                                 "
-                                class="w-full border border-base-30 destinationInput rounded-lg text-left customFocus pr-6"
+                                class="w-full border border-base-30 destinationInput rounded text-left customFocus pr-6"
                                 type="button"
                                 @click="toggleDropdown($event)"
                             >
@@ -934,7 +934,7 @@ const selectedEditorTools = getAllTools();
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-lg group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
@@ -1194,7 +1194,7 @@ const selectedEditorTools = getAllTools();
                         </div>
                         <div class="mt-4">
                             <div
-                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                 @click="toggleImageModalGeneral()"
                             >
                                 <span

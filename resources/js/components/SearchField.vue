@@ -34,7 +34,7 @@ const clicked = () => {
 <template>
     <form  class="relative xl:w-[440px]" v-on:keydown.enter.prevent="clicked">
         <input
-            class="h-11 text-sm shadow-1 rounded-lg py-3 border border-base-30 w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
+            class="h-11 text-sm shadow-1 rounded py-3 border border-base-30 w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
             type="search"
             name="search"
             :value="props.modelValue"

@@ -255,7 +255,7 @@ watch(
                         <template #item="{ element, index }">
                             <div class="flex items-start gap-4">
                                 <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                                    class="border border-base-30 flex-1 shadow-1 rounded p-5"
                                 >
                                     <Accordion v-if="element.type === 'faq'">
                                         <template #AccodionTitle>

@@ -283,7 +283,7 @@ async function saveSetting() {
                 ></Slider>
                 <div
                     v-numericOnly
-                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                     contenteditable="true"
                 >
                     {{ buttonSettings.font_size.value }}
