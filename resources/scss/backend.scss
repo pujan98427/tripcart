@@ -1,4 +1,4 @@
-@import "./font/font";
+@use "./font/font";
 
 body {
     @apply bg-white font-normal text-base-100;
