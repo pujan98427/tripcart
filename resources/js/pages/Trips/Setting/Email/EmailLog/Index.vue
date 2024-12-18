@@ -114,7 +114,10 @@ const resendEmailLog = async (index) => {
         // Removing the email log from failed and updating status as sent
         const currentStatusIndex = statusList.findIndex(status => status.value === currentStatus.value);
         changeStatus(currentStatusIndex);
+        getLogs();
+        toast.success("Email resent successfully");
     } catch (e) {
+        toast.error("Failed to resend email");
     }
 };
 
