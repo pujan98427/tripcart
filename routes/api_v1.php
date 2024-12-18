@@ -24,6 +24,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GlobalSettingController;
+use App\Http\Controllers\LeadController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
@@ -181,7 +182,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
-    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->only(['index', 'show']);
+    Route::apiResource('trips', TripController::class)->except(['index', 'show'])->middleware('can:manage_tours');
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
@@ -324,6 +326,11 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
     Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
 
+    /**
+     * Leads APIs
+     */
+    Route::get('leads/custom-forms', [LeadController::class, 'getCustomForms']);
+    Route::apiResource('leads', LeadController::class);
     /**
      * Page Builder APIs
      */

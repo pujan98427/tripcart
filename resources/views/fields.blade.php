@@ -1,4 +1,4 @@
-@php($formId = "CustomForm" . ($customFormFields->first() ? $customFormFields->first()->id : \Illuminate\Support\Str::random(5)))
+@php($formId = "CustomForm" . ($customFormFields->first() ? $customFormFields->first()->custom_form_id : \Illuminate\Support\Str::random(5)))
 @if (app()->environment("production"))
     @php($url = str_replace("http://", "https://", route("page.form")))
 @else

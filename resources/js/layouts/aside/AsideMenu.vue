@@ -29,6 +29,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
+import FileSvg from "@/svgs/FileSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -189,6 +190,12 @@ const allMenuItems = [
         icon: BookingSvg,
         to: { name: "booking-report" },
         activeRoutes: ["single-booking-report"],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Leads",
+        icon: FileSvg,
+        to: { name: "leads" },
     },
     { type: "DIVIDER", label: "" },
     {
