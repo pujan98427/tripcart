@@ -16,7 +16,7 @@ class Lead extends Model
     protected $fillable = ['name', 'email', 'slug', 'pageable_id', 'pageable_type', 'date', 'other_details', 'custom_form_id', 'agency_id'];
 
     protected $casts = [
-        'other_details' => 'array', // Automatically cast JSON to array
+        'other_details' => 'object',
         'date'          => 'datetime',
     ];
 

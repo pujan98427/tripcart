@@ -318,7 +318,7 @@ class PageController extends Controller
             'pageable_type'  => $leadData['pageable_type'],
             'custom_form_id' => $leadData['custom_form_id'],
             'agency_id'      => $agency->id,
-            'other_details'  => $otherDetails, // Store other data in JSON format
+            'other_details'  => json_encode((object) $otherDetails),
         ]);
 
         try {
