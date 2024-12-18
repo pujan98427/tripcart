@@ -271,7 +271,7 @@ onBeforeMount(async () => {
                                 >
                             </div>
                             <div class="basis-1/2 ">
-                                <fieldset class=" p-1 rounded-lg flex items-center bg-base-20 space-x-1">
+                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         id="roundoff_discount_true"
@@ -283,7 +283,7 @@ onBeforeMount(async () => {
                                     />
                                     <label
                                         for="roundoff_discount_true"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Roundoff
                                     </label>
@@ -299,7 +299,7 @@ onBeforeMount(async () => {
                                     />
                                     <label
                                         for="roundoff_discount_false"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Without RoundOff
                                     </label>

@@ -764,7 +764,7 @@ const selectedEditorTools = getAllTools();
                             >
                         </div>
                         <div class="flex-1">
-                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-20 space-x-1">
+                            <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         id="tour_type_single"
@@ -776,7 +776,7 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_single"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Activity/Single-Day
                                     </label>
@@ -792,7 +792,7 @@ const selectedEditorTools = getAllTools();
                                     />
                                     <label
                                         for="tour_type_multi"
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                     >
                                         Multi Day
                                     </label>
