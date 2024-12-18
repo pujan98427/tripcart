@@ -821,7 +821,7 @@ function errorMessage(
                                 "
                             />
                             <span
-                                class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                class="border border-base-30 rounded-r px-3 font-medium py-2"
                                 v-if="depositType === 'percentage'"
                                 >%</span
                             >

@@ -670,7 +670,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[4] &&
                         props.layout_settings[4].value
                     "
-                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 tour-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 tour-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[0] &&

@@ -126,7 +126,7 @@ const saveBookingFeeData = async (): void => {
                                 type="number"
                             />
                             <span
-                                class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                class="border border-base-30 rounded-r px-3 font-medium py-2"
                                 >%</span
                             >
                         </div>

@@ -388,7 +388,7 @@ function showMoreDestinations(index) {
                             <div class="">
                                 <a
                                     href="#"
-                                    class="inline-block group rounded-lg block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
+                                    class="inline-block group rounded block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
                                 >
                                     View Details
                                 </a>
@@ -660,7 +660,7 @@ function showMoreDestinations(index) {
                             <div class="">
                                 <a
                                     href="#"
-                                    class="inline-block group rounded-lg text-tc_sm block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
+                                    class="group rounded text-tc_sm block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
                                 >
                                     View Details
                                 </a>
@@ -678,7 +678,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[4] &&
                         props.layout_settings[4].value
                     "
-                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[0] &&

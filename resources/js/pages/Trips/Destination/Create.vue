@@ -236,7 +236,7 @@ const saveNote = (note) => {
                                             <label for="email_address" class="text-sm font-semibold text-base-100">Featured Image</label>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
-                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                            <div class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                  @click="$refs.featuredImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />

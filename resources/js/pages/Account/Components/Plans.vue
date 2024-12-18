@@ -65,7 +65,7 @@ const CheckoutTo = (url) => {
         ></div>
 
         <div
-            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-xl mb-6"
+            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
             v-if="useAuth.user?.is_subscribed === false"
         >
             <div class="space-y-1">

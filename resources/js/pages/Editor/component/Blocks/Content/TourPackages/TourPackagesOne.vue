@@ -395,7 +395,7 @@ function showMoreDestinations(index) {
                                 >
                             </span>
                             <a
-                                class="group text-tc_sm relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                class="group text-tc_sm relative overflow-hidden rounded border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                 href="javascript:void(0);"
                                 >View Details</a
                             >
@@ -657,7 +657,7 @@ function showMoreDestinations(index) {
                                 </strong>
                             </span>
                             <a
-                                class="group relative text-tc_sm overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                class="group relative text-tc_sm overflow-hidden md:whitespace-nowrap rounded border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                 href="javascript:void(0);"
                                 >View Details</a
                             >
@@ -673,7 +673,7 @@ function showMoreDestinations(index) {
                     props.layout_settings[4] &&
                     props.layout_settings[4].value
                 "
-                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&
