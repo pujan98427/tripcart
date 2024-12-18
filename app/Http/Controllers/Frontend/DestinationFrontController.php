@@ -40,9 +40,14 @@ class DestinationFrontController extends Controller
         $site_url               = "$agencyDomainURL/$seo->destination";
         $homeUrl                = $this->useAgencyHomePage($agency);
         $breadcrumb_settings    = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $breadcrumbs            = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Destinations'],
+            ['url' => '#', 'label' => $translations['Destinations'] ?? 'Destinations'],
         ];
         $destination_cache_name = "destinations_list_" . clientDomainKey();
         if (Cache::has($destination_cache_name)) {

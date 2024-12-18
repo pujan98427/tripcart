@@ -182,11 +182,7 @@
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </span>
                                                 <span class="cursor-pointer">
-                                                    @php
-                                                        $date_split = explode(',', $key);
-                                                        $translated_month = $translations[$date_split[0]].' '.$date_split[1];
-                                                    @endphp
-                                                    {{ $translated_month }}
+                                                    {{$key}}
                                                 </span>
                                             </label>
                                             <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
@@ -759,11 +755,7 @@
 
                                                                 <label class="cursor-pointer"
                                                                     for="{{ $month['date'] }}-mobile">
-                                                                    @php
-                                                                        $date_split = explode(',', $key);
-                                                                        $translated_month = $translations[$date_split[0]].' '.$date_split[1];
-                                                                    @endphp
-                                                                    {{ $translated_month }}
+                                                                    {{$key}}
                                                                 </label>
                                                             </li>
                                                         @endforeach
