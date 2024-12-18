@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class UserAgencySeeder extends Seeder
 {
@@ -12,7 +14,7 @@ class UserAgencySeeder extends Seeder
      */
     public function run(): void
     {
-        $users = \App\Models\User::all();
+        $users = User::all();
 
         $users->each(function ($user) {
             $userAgency = new \App\Models\UserAgency();
@@ -21,5 +23,16 @@ class UserAgencySeeder extends Seeder
             $userAgency->designation = $user->designation;
             $userAgency->save();
         });
+
+        $permissions = DB::table('model_has_permissions')->get();
+        foreach ($permissions as $permission) {
+            $user = User::find($permission->model_id);
+            if ($user) {
+                DB::table('model_has_permissions')
+                    ->where('permission_id', $permission->permission_id)
+                    ->where('model_id', $permission->model_id)
+                    ->update(['agency_id' => $user->agency_id]);
+            }
+        }
     }
 }
