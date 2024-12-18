@@ -32,6 +32,7 @@
                     <div class="space-y-6 mt-4">
                         @csrf
                         <input type="hidden" name="token" value="{{ request()->route('token') }}">
+                        <input type="hidden" name="context" value="{{ $context ?? '' }}">
                         <div class="mb-4 pw-hide relative">
                             <input readonly disabled
                                 class="openInput focus:border-secondary-100 py-2.5 px-4 rounded  shadow-1 h-11 border border-base-30 w-full text-tc_sm text-base-100 placeholder-base-50"
@@ -42,7 +43,7 @@
                         </div>
                         <div class="mb-4 pw-hide relative">
                             <input
-                                class="py-2.5 px-4 rounded-lg  shadow-1 h-11 openInput focus:border-secondary-100 border border-base-30 w-full text-tc_sm text-base-100 placeholder-base-50"
+                                class="py-2.5 px-4 rounded  shadow-1 h-11 openInput focus:border-secondary-100 border border-base-30 w-full text-tc_sm text-base-100 placeholder-base-50"
                                 name="password" placeholder="New Password" type="password" />
                             @error('password')
                                 <small class="text-danger">{{ $message }}</small>
@@ -50,7 +51,7 @@
                         </div>
                         <div class="mb-4 pw-hide relative">
                             <input
-                                class="py-2.5 px-4 rounded-lg  shadow-1 h-11 openInput focus:border-secondary-100 border border-base-30 w-full text-tc_sm text-base-100 placeholder-base-50"
+                                class="py-2.5 px-4 rounded  shadow-1 h-11 openInput focus:border-secondary-100 border border-base-30 w-full text-tc_sm text-base-100 placeholder-base-50"
                                 name="password_confirmation" placeholder="Confirm Password" type="password" />
                             @error('password_confirmation')
                                 <small class="text-danger">{{ $message }}</small>

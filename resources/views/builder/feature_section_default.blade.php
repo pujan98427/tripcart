@@ -61,11 +61,11 @@
                         @endif
                     </span>
                     @if ($feature[2] && $feature[2]->value)
-                        <h2
+                        <h3
                             class="text-[clamp(1.375em,5vw,_var(--titleFontSize))] feature-title mt-4 md:mt-8"
                         >
                             {{ $feature[2]->value }}
-                        </h2>
+                        </h3>
                     @endif
 
                     @if ($feature[3] && $feature[3]->value)

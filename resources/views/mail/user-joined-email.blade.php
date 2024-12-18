@@ -1,7 +1,6 @@
 @extends('mail.partials.layout')
 @section('body')
     <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
-        <!-- Body content -->
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
@@ -9,7 +8,7 @@
                         Hello
                         {{ $admin->first_name ?? '' }},
                     </p>
-                    @if(!blank($roles))
+                    @if (!blank($roles))
                         <div class="mt-8">
                             {{ $user->first_name ?? '' }} has
                             successfully joined your
@@ -18,21 +17,21 @@
                                 {{ $roles ?? '' }}
                             </strong>
                             role.
-                            @endif
-                            <div class="mt-4">
-                                If you haven’t added this
-                                user, please login to your
-                                dashboard and remove the
-                                user.
-                            </div>
                         </div>
-                        <div class="mt-8">
-                            Best regards,
-                            <br />
-                            <strong>
-                                {{ config("app.name", 'Tripcart') }} Team
-                            </strong>
-                        </div>
+                    @endif
+                    <div class="mt-4">
+                        If you haven’t added this
+                        user, please login to your
+                        dashboard and remove the
+                        user.
+                    </div>
+                    <div class="mt-8">
+                        Best regards,
+                        <br />
+                        <strong>
+                            {{ config('app.name', 'Tripcart') }} Team
+                        </strong>
+                    </div>
                 </div>
             </td>
         </tr>

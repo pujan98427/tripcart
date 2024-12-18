@@ -14,7 +14,7 @@
                     {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
                         @if ($booking->discount > 0)
                             <span class="text-alert-green block">
-                            {{ roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}% Off
+                            {{ roundOff((($keeping->discount_amount / $keeping->base_price) * 100), $booking->agency) }}% Off
                         </span>
                         @endif
                     </span>

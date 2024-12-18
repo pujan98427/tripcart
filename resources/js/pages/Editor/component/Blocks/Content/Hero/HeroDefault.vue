@@ -237,7 +237,7 @@ const overlayComputed = computed(() => {
                                 props.layout_settings[3] &&
                                 props.layout_settings[3].value
                             "
-                            class="inline-block px-10 text-tc_sm py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
+                            class="inline-block px-10 text-tc_sm py-3.5 mt-8 rounded font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
                             :target="
                                 props.layout_settings &&
                                 props.layout_settings[4] &&
@@ -363,7 +363,7 @@ const overlayComputed = computed(() => {
                 </div>
                 <div class="flex items-center basis-[57px]">
                     <button
-                        class="flex justify-center items-center transition duration-300 ease-in-out text-white p-[17px] w-full md:w-auto rounded-lg bg-gradient-custom"
+                        class="flex justify-center items-center transition duration-300 ease-in-out text-white p-[17px] w-full md:w-auto rounded bg-gradient-custom"
                     >
                         <SearchSvg />
                     </button>

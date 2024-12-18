@@ -22,7 +22,7 @@ class TourPackages extends ComponentBuilder
         $count = 3;
         $settings = $userPageBlock->settings;
 
-
+        $agency = data_get($userPageBlock, 'agency');
         $currency = data_get($userPageBlock, 'agency.currency');
         $seoDestinationSlug = data_get($userPageBlock, 'seo.destination', 'destinations');
         $seoTripSlug = data_get($userPageBlock,'agency.seo.trip', 'tour');
@@ -52,9 +52,10 @@ class TourPackages extends ComponentBuilder
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         //user page block id retrieve to make each builder component index unique
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
+        $discountRoundOff = $agency->getValue('round_off_discount');
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex')
+            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex', 'discountRoundOff')
         );
     }
 }

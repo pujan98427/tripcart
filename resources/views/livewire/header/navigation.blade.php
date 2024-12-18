@@ -12,13 +12,15 @@
     }
     .desktop-menu .has-children .sub-menu {
         transition:
-            all 0.3s ease;
+            all 0.3s ease, scale 0s ease;
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        scale: 0;
     }
     .has-children:hover > .sub-menu {
         opacity: 1;
         visibility: visible;
-        transition:all 0.3s ease;
+        transition:all 0.3s ease, scale 0s ease;
+        scale: 1;
     }
     .desktop-menu:not(.header_four,.header_two) ul ul {
         left: 100%;

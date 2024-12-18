@@ -80,7 +80,7 @@
                                 </a>
                             @endforeach
                         </div>
-                        <h2 class="text-tc_lg mt-4 blog-title">
+                        <h3 class="text-tc_lg mt-4 blog-title">
                             <a
                                 aria-label="link"
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
@@ -88,7 +88,7 @@
                             >
                                 {{ $post->title }}
                             </a>
-                        </h2>
+                        </h3>
                         <p class="mt-2 blog-description">
                             {{ $post->short_description }}
                         </p>

@@ -3,8 +3,6 @@
 namespace App\Livewire;
 
 use App\Http\Resources\DefaultSeoMapper;
-use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
-use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
@@ -13,7 +11,6 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -46,6 +43,7 @@ class Search extends Component
     public $seoData = null;
     public $seoFacebook = null;
     public $seoTwitter = null;
+    public $roundOffDiscount = 0;
 
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
@@ -70,6 +68,7 @@ class Search extends Component
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
     public $navigations = [];
+    public $params = [];
 
     public function mount(): void
     {
@@ -86,8 +85,9 @@ class Search extends Component
                     'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
                 ])
             ])->filterByDomain()->first();
-            Cache::put($user_agency_default_menu_cache_name, $agency);
+            Cache::put($user_agency_default_menu_cache_name, $agency, now()->addDay());
         }
+        $this->roundOffDiscount = $agency->getValue("round_off_discount") ?? 0;
         $agency_trip_price_cache_name = "agency_trip_price_{$agency->id}";
         if (Cache::has($agency_trip_price_cache_name)) {
             $prices = Cache::get($agency_trip_price_cache_name);
@@ -99,10 +99,11 @@ class Search extends Component
                     $query->where('is_published', true);
                 }
             )
-                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+//                ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+                ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
                 ->where('is_default', true)
                 ->first();
-            Cache::put($agency_trip_price_cache_name, $prices);
+            Cache::put($agency_trip_price_cache_name, $prices, now()->addDay());
         }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
@@ -113,9 +114,7 @@ class Search extends Component
         if (!blank(request('destination'))) {
             $this->destinationSlug = request('destination');
         }
-        if (!blank(request('difficulty'))) {
-            $this->filterDifficultyLevels = [request('difficulty')];
-        }
+
         if (!blank(request('minPrice')) and !blank(request('maxPrice'))) {
             $minPrice = (int) request('minPrice');
             $maxPrice = (int) request('maxPrice');
@@ -162,6 +161,11 @@ class Search extends Component
                 )
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
+
+//            if trying to access child destination without parent destination and request param destination is null
+            if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
+               abort(404);
+            }
 
             if (data_get($destination, 'parent_id') === null) {
                 $this->parentFilterDestinations[] = $destination->id;
@@ -242,7 +246,7 @@ class Search extends Component
                 }])
                 ->get()
                 ->sortByDesc('created_by');
-            Cache::put($agency_trip_destinations_cache_name, $this->destinations);
+            Cache::put($agency_trip_destinations_cache_name, $this->destinations, now()->addDay());
         }
         $agency_trip_durations_cache_name = "agency_trip_durations_{$agency->id}";
         if (Cache::has($agency_trip_durations_cache_name)) {
@@ -257,7 +261,7 @@ class Search extends Component
                 ->groupBy('duration_value_day')
                 ->get()
                 ->pluck('duration_value_day');
-            Cache::put($agency_trip_durations_cache_name, $this->durations);
+            Cache::put($agency_trip_durations_cache_name, $this->durations, now()->addDay());
         }
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
@@ -269,7 +273,7 @@ class Search extends Component
             $this->activities = TripActivity::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
-            Cache::put($agency_trip_activities_cache_name, $this->activities);
+            Cache::put($agency_trip_activities_cache_name, $this->activities, now()->addDay());
         }
         $agency_difficulty_levels_cache_name = "agency_difficulty_levels_{$agency->id}";
         if (Cache::has($agency_difficulty_levels_cache_name)) {
@@ -278,8 +282,14 @@ class Search extends Component
             $this->difficultyLevels = DifficultyLevel::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
-            Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels);
+            Cache::put($agency_difficulty_levels_cache_name, $this->difficultyLevels, now()->addDay());
         }
+
+        if (!blank(request('difficulty'))) {
+            $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
+            $this->filterDifficultyLevels = [$difficulty_level->id];
+        }
+        $this->params = request()->query();
     }
 
     private function setDefaultTitle(): void
@@ -290,7 +300,7 @@ class Search extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(), "params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
+        return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()]);
     }
 
     private function applySearch()

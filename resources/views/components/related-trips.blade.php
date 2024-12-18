@@ -47,7 +47,7 @@
                         class="bg-[#FF754C] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[#FF754C] before:[filter:brightness(0.8)] tour-badge"
                     >
                         <span>
-                            {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price)}}% Off
+                            {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price)}}% {{ $translations['Off'] }}
                         </span>
                     </span>
                 @endif
@@ -119,7 +119,7 @@
                                         {{ $trip->minutes?"$trip->minutes min":"" }}
                                     @else
                                         {{ $trip->duration_value_day }}
-                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                        {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                     @endif
                                 </span>
                             </li>
@@ -150,7 +150,7 @@
                                         </svg>
                                     </span>
                                     {{ $trip->defaultPrice->max_pax }}
-                                    {{ $trip->defaultPrice->max_pax > 0 ? "People" : "Person" }}
+                                    {{ $trip->defaultPrice->max_pax > 0 ? $translations['People'] : $translations['Person'] }}
                                 </span>
                             </li>
                         @endif
@@ -191,12 +191,13 @@
                         <span
                             class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
                         >
-                            <del
-                                class="text-tc_sm text-alert-red crossed-price"
-                            >
-                                {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
-                            </del>
-
+                            @if($trip->defaultPrice->crossed_price)
+                                <del
+                                    class="text-tc_sm text-alert-red crossed-price"
+                                >
+                                    {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                </del>
+                            @endif
                             <strong class="text-tc_4xl selling-price">
                                 {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                             </strong>
@@ -208,7 +209,7 @@
                         href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                         class="whitespace-nowrap inline-block px-6 py-3.5 text-center tour-btn"
                     >
-                        View Details
+                        {{ $translations['View Details'] }}
                     </x-button>
                 </div>
             </div>

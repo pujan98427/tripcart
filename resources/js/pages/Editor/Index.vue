@@ -1095,7 +1095,7 @@ onMounted(() => {
     />
 </template>
 <style lang="scss" scoped>
-@import "../../../scss/frontend.scss";
+@use "../../../scss/frontend.scss";
 </style>
 <style lang="scss">
 :root {

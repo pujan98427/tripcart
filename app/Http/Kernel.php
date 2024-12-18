@@ -5,6 +5,7 @@ namespace App\Http;
 use App\Http\Middleware\DomainValidation;
 use App\Http\Middleware\ExcludeVueRoutes;
 use App\Http\Middleware\GuestSession;
+use App\Http\Middleware\LoginProtector;
 use App\Http\Middleware\SeenTimeRequest;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
@@ -41,6 +42,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            LoginProtector::class
         ],
 
         'api' => [

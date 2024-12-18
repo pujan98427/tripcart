@@ -34,7 +34,7 @@ class EmailTemplateFormattingService
                 $globalEmailSequence = null;
             }
             //get the formatted email after keyword replacement
-            $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
+            $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
 
             static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
         }
@@ -270,5 +270,15 @@ class EmailTemplateFormattingService
         }
 
         return $booking_details;
+    }
+
+    /**
+     * Used to get the formatted email content in email log for admin and while firing email
+     */
+    public static function getFormattedEmailContent($entry, $user)
+    {
+        $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
+
+        return $formattedEmailContent;
     }
 }
