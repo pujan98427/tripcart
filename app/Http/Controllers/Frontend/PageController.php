@@ -18,6 +18,7 @@ use App\Models\Feature;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Models\Translation;
 use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
@@ -26,6 +27,7 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
@@ -146,7 +148,11 @@ class PageController extends Controller
             ->where('agency_id', $agency->id)
             ->wherePublished(!$isPreview)
             ->first();
-
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         if ($page) {
             if ($page->parent) {
                 if ($parentSlug !== $page->parent->slug) {
@@ -241,7 +247,7 @@ class PageController extends Controller
 
             $breadcrumbs = [
                 ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => route("agency.blog"), 'label' => $seo->post_label ?: 'Blog'],
+                ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
                 ['url' => '#', 'label' => $post->title],
             ];
 

@@ -10,6 +10,7 @@ use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\CustomForm;
 use App\Models\CustomTripInfo;
+use App\Models\Translation;
 use App\Models\Trip;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
@@ -112,6 +113,11 @@ class TripFrontController extends Controller
 
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url       = $this->useAgencyHomePage($agency);
+                if ($agency ) {
+                    $translations = Cache::get('agencyTranslations_' . $agency->id);
+                }else{
+                    $translations = Translation::pluck('english','keywords')->toArray();
+                }
                 $breadcrumbs = [
                     [
                         'url'   => $home_page_url,
@@ -119,7 +125,7 @@ class TripFrontController extends Controller
                     ],
                     [
                         'url'   => $home_page_url . '/' . $seo->trip . '/' ?? 'trip',
-                        'label' => 'Tour'
+                        'label' => $translations['tour'] ?? 'Tour'
                     ],
                     [
                         'url'   => null,

@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
+use App\Models\Translation;
 use App\Models\User;
 use App\Services\GalleryService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 class AuthorController extends Controller
 {
@@ -32,6 +34,11 @@ class AuthorController extends Controller
         $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $breadcrumbs = [
             [
                 'url'   => $home_page_url,
@@ -39,7 +46,7 @@ class AuthorController extends Controller
             ],
             [
                 'url'   => route("agency.blog"),
-                'label' => "Blog",
+                'label' => $translations['Blog'] ?? 'Blog',
             ],
             [
                 'url'   => "#",

@@ -7,6 +7,7 @@ use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
+use App\Models\Translation;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -114,6 +115,23 @@ if (!function_exists('generateMonthlyArray')) {
         // Loop through each month from start to end date
         while ($startDate <= $endDate) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
+            if ($agency = agency()) {
+                if (Cache::has('agencyTranslations_' . $agency->id)) {
+                    $translations = Cache::get('agencyTranslations_' . $agency->id);
+                }else{
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $translations = $translations->mapWithKeys(function ($translation) {
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+                    Cache::put('agencyTranslations_' . $agency->id, $translations, now()->addDay());
+                }
+            }else{
+                $translations = Translation::pluck('english','keywords')->toArray();
+            }
+            $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
 
             // Add the formatted date to the array
