@@ -17,6 +17,9 @@
 
                 font-family: 'Inter', sans-serif;
             }
+            .max-w-\[150px\] {
+                max-width: 150px;
+            }
             @media only screen and (max-width: 600px) {
                 .inner-body {
                     width: 100% !important;
@@ -175,7 +178,9 @@
             .p-4 {
                 padding: 16px;
             }
-
+            .p-6 {
+                padding: 24px;
+            }
             img {
                 max-width: 100%;
             }
@@ -410,7 +415,7 @@
                                 >
                                     @if ($email_header_footer_setting['header_image'] != null)
                                         <img
-                                            class=""
+                                            class="max-w-[150px] mx-auto"
                                             src="{{ $email_header_footer_setting['header_image'] }}"
                                             alt="Tripcart logo"
                                         />
@@ -422,7 +427,7 @@
                                         </span>
                                     @else
                                         <img
-                                            class=""
+                                            class="max-w-[150px] mx-auto"
                                             src="{{ asset('images/tripCartLogoPng.png') }}"
                                             alt="Tripcart logo"
                                         />

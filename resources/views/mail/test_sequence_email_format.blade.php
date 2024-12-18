@@ -163,6 +163,9 @@
             .p-4 {
                 padding: 1em;
             }
+            .p-6 {
+                padding: 24px;
+            }
 
             img {
                 max-width: 100%;

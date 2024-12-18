@@ -10,8 +10,7 @@
             @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                 <p class="flex">
                     <span class="block text-base-70 text-sm mt-1 w-2/4">
-                    {{ $keeping->quantity }} Travellers
-                    ({{ $keeping->accountable->label }}) x
+                    {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
                     {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
                         @if ($booking->discount > 0)
                             <span class="text-alert-green block">
@@ -27,22 +26,21 @@
         @endforeach
     </div>
     @if ($extraServiceSum > 0)
-        <div class="flex justify-between">
-            <p class="w-2/4">
+        <div class="">
                 <strong class="font-medium">Add-ons</strong>
                 @foreach ($booking->bookkeepings as $keeping)
                     @if ($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
+                    <p class="flex justify-between">
                         <span class="block text-sm text-base-70 mt-1">
-                            {{ $keeping->quantity }}
-                            {{ $keeping->accountable?$keeping->accountable->title:null }} x
+                            {{ $keeping->accountable?$keeping->accountable->title:null }}: {{ $keeping->quantity }} x
                             {{ $currency }}{{ $keeping->base_price }}
                         </span>
+                        <strong class="text-base-100 w-2/4 text-right">
+                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                        </strong>
+                    </p>
                     @endif
                 @endforeach
-            </p>
-            <strong class="text-base-100  w-2/4 text-right">
-                {{ $currency }}{{ $extraServiceSum }}
-            </strong>
         </div>
     @endif
     @if ($tripRoomSum > 0)
@@ -52,8 +50,7 @@
                 @if ($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
                 <p class="flex justify-between">
                     <span class="block text-sm text-base-70 mt-1 w-2/4">
-                        {{ $keeping->quantity }}
-                        {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }} x
+                        {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }}: {{ $keeping->quantity }} x
                         {{ $currency }}{{ $keeping->base_price }}
                     </span>
                     <strong class="text-base-100 w-2/4 text-right">

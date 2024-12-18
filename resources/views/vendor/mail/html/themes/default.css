@@ -353,9 +353,12 @@ img {
     }
 
     .p-4 {
-        padding: 1em
+        padding: 16px;
             /* 16px */
         ;
+    }
+    .p-6 {
+        padding: 24px;
     }
 
     img {
