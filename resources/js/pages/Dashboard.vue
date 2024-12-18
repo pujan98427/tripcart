@@ -68,7 +68,7 @@ const fetchData = async () => {
         chartBookings.value = records.value.chart_bookings;
         chartRevenues.value = records.value.chart_revenues;
     } catch (error) {
-        console.error(error);
+        // console.error(error);
     }
 };
 // onMounted get data from api
