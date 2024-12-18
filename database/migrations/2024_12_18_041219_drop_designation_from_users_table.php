@@ -11,7 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        if (Schema::hasColumn('users', 'designation')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('designation');
+            });
+        }
     }
 
     /**
@@ -19,6 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('users', function (Blueprint $table) {
+            //
+        });
     }
 };

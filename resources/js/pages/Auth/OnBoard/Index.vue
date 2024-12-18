@@ -28,8 +28,10 @@ onUnmounted(() => {
 
 <template>
     <div class="min-h-screen flex h-auto p-4">
-        <div class="max-w-[377px] lg:max-w-[476px] py-6 px-4 lg:p-8 w-full sticky top-8 rounded-xl bg-primary-10 hidden sm:block">
-            <SiteBranding main class="max-w-[164px]"/>
+        <div
+            class="max-w-[377px] lg:max-w-[476px] py-6 px-4 lg:p-8 w-full sticky top-8 rounded-xl bg-primary-10 hidden sm:block"
+        >
+            <SiteBranding main classes="max-w-[164px]" />
             <div
                 class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[48px] [&>*:not(:last-child)]:before:h-[calc(100%_+_20px)] lg:[&>*:not(:last-child)]:before:h-full [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[24px]"
             >
@@ -69,7 +71,7 @@ onUnmounted(() => {
                     disabled
                 >
                     <span
-                        class="flex items-center  shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
+                        class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
                         aria-hidden="true"
                     >
                         <span
@@ -137,12 +139,10 @@ onUnmounted(() => {
 
         <div class="flex item-center overflow-auto flex-1">
             <div class="sm:px-8 py-12 max-w-[594px] w-full m-auto">
-                <SiteBranding main class="max-w-[164px] mb-10"/>
+                <SiteBranding main classes="max-w-[164px]" class="mb-10" />
 
                 <router-view />
             </div>
         </div>
     </div>
 </template>
-
-

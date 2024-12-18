@@ -358,6 +358,15 @@ let routes = [
             auth: false,
         },
     },
+    {
+        path: "/my-agencies",
+        name: "my-agencies",
+        component: importPageFromDir("Agency", "MyAgencies"),
+        meta: {
+            title: "Agencies",
+            auth: true,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];

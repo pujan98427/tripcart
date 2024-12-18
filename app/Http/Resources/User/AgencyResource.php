@@ -2,12 +2,14 @@
 
 namespace App\Http\Resources\User;
 
+use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Hash;
 
 class AgencyResource extends JsonResource
 {
+    use AgencyHomePage;
     /**
      * Transform the resource into an array.
      *
@@ -24,6 +26,7 @@ class AgencyResource extends JsonResource
             "travel_category_id"      => $this->travel_category_id,
             "domain"                  => $this->domain,
             "has_custom_domain"       => $this->has_custom_domain,
+            "full_domain"             => $this->useAgencyHomePage($this->resource),
             "custom_domain"           => $this->custom_domain,
             "country_id"              => $this->country_id,
             "language_id"             => $this->language_id,

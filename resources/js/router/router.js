@@ -17,6 +17,7 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
     document.title = `Tripcart - ${to.meta.title}`;
+
     if(to.name=='NotFound'){
         window.location.href='/not-found'
     }else{
@@ -45,7 +46,19 @@ router.beforeEach(async (to, from, next) => {
 async function checkSubscription(to) {
     const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
     const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
-    if (!trialRemainingDays && !isSubscribed && !["login", "plans", "register", "verify-email", "forget-password", "password-notification"].includes(to.name.trim())) {
+    const excludedRoutes = [
+        "agency-info",
+        "website-info",
+        "agency-address",
+        "my-agencies",
+        "login",
+        "plans",
+        "register",
+        "verify-email",
+        "forget-password",
+        "password-notification"
+    ];
+    if (!trialRemainingDays && !isSubscribed && !excludedRoutes.includes(to.name.trim())) {
         if (trialRemainingDays == null && isSubscribed == null) {
             const response = await fetchUserData();
             if (response.data.data) {
