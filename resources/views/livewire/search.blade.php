@@ -182,7 +182,7 @@
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </span>
                                                 <span class="cursor-pointer">
-                                                    {{$key}}
+                                                    {{ $key }}
                                                 </span>
                                             </label>
                                             <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
@@ -755,7 +755,7 @@
 
                                                                 <label class="cursor-pointer"
                                                                     for="{{ $month['date'] }}-mobile">
-                                                                    {{$key}}
+                                                                    {{ $key }}
                                                                 </label>
                                                             </li>
                                                         @endforeach

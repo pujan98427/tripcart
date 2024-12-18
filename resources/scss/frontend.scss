@@ -277,11 +277,11 @@ blockquote {
     word-break: break-word;
 
     ul {
-        @apply list-disc pl-5 ml-3;
+        @apply list-disc  ml-3;
     }
 
     ol {
-        @apply list-decimal pl-5 ml-3;
+        @apply list-decimal  ml-3;
     }
 
     :is(ul, ol) li {

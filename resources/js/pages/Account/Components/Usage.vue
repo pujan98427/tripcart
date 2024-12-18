@@ -60,7 +60,7 @@ async function fetchAgencyUsages(){
                             >
                                 <ServerSvg />
                             </span>
-                            <span class="font-semibold">File Storage</span>
+                            <span class="font-semibold">Files Storage</span>
                         </div>
                         <h3 class="mt-4 text-5xl">{{ agencyUsages.storage_used }} {{ agencyUsages.storage_used_unit }}</h3>
                         <p class="mt-1 text-base-60">/ {{ agencyUsages.storage_space }} GB</p>
