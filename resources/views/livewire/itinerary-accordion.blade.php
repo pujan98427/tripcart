@@ -10,7 +10,7 @@
             @if($tripType=='single day')
                 {{ $day ? "$day: " : "" }}
                 @else
-                {{ $day ? "$durationType $day: " : "" }}
+                {{ $day ? (is_numeric(trim(strip_tags($day))) ? $translations['Day'].' '.$day.':'  : "$day:") : "" }}
             @endif
                 {{ $title }}
             </h3>

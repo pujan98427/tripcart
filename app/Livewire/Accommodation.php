@@ -2,7 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Models\Translation;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
@@ -28,6 +30,11 @@ class Accommodation extends Component
     public function mount(Collection $tripRooms, string $currency, $oldData): void
     {
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
+        if ($agency = agency()) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
 
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
@@ -51,12 +58,12 @@ class Accommodation extends Component
         }
 
         $this->travellers = [
-            0 => '0 Traveller',
-            1 => '1 Traveller',
+            0 => '0 '.$translations['Traveller'],
+            1 => '1 '.$translations['Traveller'],
         ];
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' Travellers';
+            $this->travellers[$i] = $i .' '. $translations['Travellers'];
         }
 
         $this->currency = $currency;
@@ -81,6 +88,11 @@ class Accommodation extends Component
     public function updateTravellerCount(string $type, mixed $id = null): void
     {
         // Make all trip rooms quantity = 0
+        if ($agency = agency()) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity']                 = 0;
             $tripRoom['travellers_count']         = 0;
@@ -90,8 +102,8 @@ class Accommodation extends Component
         }, $this->tripRooms);
 
         $this->travellers = [
-            0 => '0 Traveller',
-            1 => '1 Traveller',
+            0 => '0 '.$translations['Traveller'],
+            1 => '1 '.$translations['Traveller'],
         ];
 
         if ($type === 'add') {
@@ -101,7 +113,7 @@ class Accommodation extends Component
         }
 
         for ($i = 2; $i <= $this->travellerCount; $i++) {
-            $this->travellers[$i] = $i . ' Travellers';
+            $this->travellers[$i] = $i .' '. $translations['Travellers'];
         }
 
         $this->nomadTraveller = $this->travellerCount;

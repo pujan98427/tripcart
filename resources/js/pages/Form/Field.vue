@@ -74,7 +74,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                         :type="fields.type?.id"
                                     />
 
-                                    <textarea v-else-if="fields.type?.id === 'textarea'" v-autoResize class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" :placeholder="fields.placeholder"></textarea>
+                                    <textarea v-else-if="fields.type?.id === 'textarea'" v-autoResize class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" :placeholder="fields.placeholder"></textarea>
                                     <div v-else-if="fields.type?.id === 'radio'" class="flex items-center flex-wrap gap-4 mt-4">
                                         <RadioToggle v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
                                     </div>

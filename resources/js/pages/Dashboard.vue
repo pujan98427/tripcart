@@ -68,7 +68,7 @@ const fetchData = async () => {
         chartBookings.value = records.value.chart_bookings;
         chartRevenues.value = records.value.chart_revenues;
     } catch (error) {
-        console.error(error);
+        // console.error(error);
     }
 };
 // onMounted get data from api
@@ -162,14 +162,14 @@ async function handleDateFilter(date, type) {
                                 </span>
                                 Your free trial will expire in
                                 {{ authStore.user?.trial_remaining_days }} days.
-                                To continue using Tripcart, please
+                                Get first 3 months for just $1/month.
                                 <router-link
                                     :to="{ name: 'plans' }"
-                                    class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                                    class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
-                                    subscribe to a plan
+                                Get Started Now
                                 </router-link>
-                                before the trial ends.
+                                .
                             </p>
                         </div>
                     </div>

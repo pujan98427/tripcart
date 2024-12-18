@@ -43,7 +43,7 @@
                                 <img
                                     loading="lazy"
                                     src="{{ $posts->first()->featured_image }}"
-                                    class="rounded-2xl w-full object-cover"
+                                    class="rounded-2xl max-h-[411px] w-full object-cover"
                                     width="{{$posts->first()->galleries->first()->width}}"
                                     alt="{{ $posts->first()->title }}"
                                     height="{{$posts->first()->galleries->first()->height}}"
@@ -76,7 +76,7 @@
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
-                        <h2 class="text-tc_4xl">
+                        <h3 class="text-tc_4xl">
                             <a
                                 href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"
                                 aria-label="link"
@@ -84,7 +84,7 @@
                             >
                                 {{ $posts->first()->title }}
                             </a>
-                        </h2>
+                        </h3>
                         @if ($posts->first()->short_description)
                             <p class="mt-2">
                                 {{ $posts->first()->short_description }}

@@ -20,7 +20,7 @@ import { email } from "@vuelidate/validators";
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-import { oAuthLogin } from "@/services/auth";
+import { oAuthLogin, switchAgency } from "@/services/auth";
 import { useGalleryStore } from "@/store/gallery.store";
 import { useAccountStore } from "@/store/account.store";
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -60,6 +60,26 @@ const rules = {
 
 const v$ = useVuelidate(rules, credentials);
 
+const handlePostLogin = async () => {
+    await galleryStore.dispatchGetGalleryImages();
+    await accountStore.dispatchGetAgencyProfile();
+
+    /**
+     * If user has multiple agencies, redirect to my-agencies page
+     * else switch to the first agency and redirect to dashboard
+     */
+    if (authStore.user.agencies?.length > 1) {
+        await router.push({ name: "my-agencies" });
+    } else {
+        if (authStore.user.agencies.length) {
+            const payload = {
+                agency_id: authStore.user.agencies[0].id,
+            };
+            const response = await switchAgency(payload);
+        }
+        await redirectIfAuthenticated();
+    }
+};
 const loginSubmit = async (): Promise<void> => {
     const isValid = await v$.value.$validate();
     try {
@@ -68,9 +88,7 @@ const loginSubmit = async (): Promise<void> => {
             btnLabel.value = "Logging in...";
             const response = await authStore.dispatchLogin(credentials);
             if (response.status === 200) {
-                galleryStore.dispatchGetGalleryImages();
-                accountStore.dispatchGetAgencyProfile();
-                await redirectIfAuthenticated();
+                handlePostLogin();
             }
         }
     } catch (error) {
@@ -111,9 +129,7 @@ const apprehendOAuthSignal = async (event) => {
     authStore
         .fetchUser()
         .then(async (user) => {
-            galleryStore.dispatchGetGalleryImages();
-            accountStore.dispatchGetAgencyProfile();
-            await redirectIfAuthenticated();
+            handlePostLogin();
         })
         .catch((error) => {});
 };
@@ -125,9 +141,7 @@ const passwordType = computed(() => {
 
 <template>
     <AuthContainer>
-        <Card
-            title="Log In"
-        >
+        <Card title="Log In">
             <div class="space-y-6 mt-4">
                 <SocialButton
                     @clicked="authLogin('google')"
@@ -141,7 +155,7 @@ const passwordType = computed(() => {
                     <Input
                         type="email"
                         name="email"
-                          class="openInput focus:border-secondary-100"
+                        class="openInput focus:border-secondary-100"
                         placeholder="Email Address"
                         v-model="credentials.email"
                         @keydown.enter="loginSubmit"
@@ -177,7 +191,7 @@ const passwordType = computed(() => {
                 <p class="text-sm mt-2">
                     <router-link
                         :to="{ name: 'forget-password' }"
-                        class="underline-offset-4 text-base-60  hover:text-secondary-100 font-medium hover:underline"
+                        class="underline-offset-4 text-base-60 hover:text-secondary-100 font-medium hover:underline"
                     >
                         Forgot your password?
                     </router-link>
@@ -191,11 +205,22 @@ const passwordType = computed(() => {
                         ><spinner-svg1 class="" v-if="submitting"
                     /></span>
                     {{ btnLabel }}
-                    <span >
-                        <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M12.5 3.14954H13.5C14.9001 3.14954 15.6002 3.14954 16.135 3.42202C16.6054 3.6617 16.9878 4.04415 17.2275 4.51456C17.5 5.04934 17.5 5.74941 17.5 7.14954V14.1495C17.5 15.5497 17.5 16.2497 17.2275 16.7845C16.9878 17.2549 16.6054 17.6374 16.135 17.8771C15.6002 18.1495 14.9001 18.1495 13.5 18.1495H12.5M8.33333 6.48287L12.5 10.6495M12.5 10.6495L8.33333 14.8162M12.5 10.6495L2.5 10.6495" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-
+                    <span>
+                        <svg
+                            width="20"
+                            height="21"
+                            viewBox="0 0 20 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M12.5 3.14954H13.5C14.9001 3.14954 15.6002 3.14954 16.135 3.42202C16.6054 3.6617 16.9878 4.04415 17.2275 4.51456C17.5 5.04934 17.5 5.74941 17.5 7.14954V14.1495C17.5 15.5497 17.5 16.2497 17.2275 16.7845C16.9878 17.2549 16.6054 17.6374 16.135 17.8771C15.6002 18.1495 14.9001 18.1495 13.5 18.1495H12.5M8.33333 6.48287L12.5 10.6495M12.5 10.6495L8.33333 14.8162M12.5 10.6495L2.5 10.6495"
+                                stroke="currentcolor"
+                                stroke-width="1.67"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
                     </span>
                 </Button>
 

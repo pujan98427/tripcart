@@ -37,6 +37,7 @@ class Agency extends Model
         'accept_deposit_payment',
         'setup_widget_complete',
         'website_configured',
+        'language_id',
     ];
 
     public function seo(): HasOne
@@ -58,7 +59,7 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
-    
+
     public function Subscriptions(): HasMany
     {
         return $this->hasMany(AgencySubscription::class);
@@ -100,7 +101,7 @@ class Agency extends Model
             $seo = Cache::get($agency_seo_cache_name);
         }else{
             $seo = Seo::where('agency_id', $agencyID)->first();
-            Cache::put($agency_seo_cache_name, $seo);
+            Cache::put($agency_seo_cache_name, $seo, now()->addDay());
         }
 
         /**
@@ -284,11 +285,22 @@ class Agency extends Model
     {
         return $this->hasOne(TripSoldOutForm::class);
     }
-    
+
     public function mailStatus(): HasMany
     {
         return $this->hasMany(EmailNotifierStatus::class);
     }
+
+    public function agencyValues()
+    {
+        return $this->hasMany(AgencyValue::class);
+    }
+
+    public function getValue($key)
+    {
+        return $this->agencyValues->where("key", $key)->first()->value ?? null;
+    }
+
 
     protected static function booted()
     {
@@ -299,9 +311,19 @@ class Agency extends Model
             AgencyCacheService::clearCacheByAgency($model);
         });
     }
-
+  
     public function emaillogs()
     {
         return $this->hasMany(EmailLog::class);
+    }
+  
+    public function language(): BelongsTo
+    {
+        return $this->belongsTo(Language::class);
+    }
+
+    public function translations(): HasMany
+    {
+        return $this->hasMany(AgencyTranslation::class);
     }
 }

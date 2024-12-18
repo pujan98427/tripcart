@@ -84,7 +84,7 @@ const getNotifications = async () => {
         isLoading.value = true;
         const response = await getEmailNotifications();
         notifications.value = response.data.data;
-        notification.value = notifications.value.admin_email_notifications[0];
+        fetchMailOwner('customer');
     }catch (error) {
         toast.error("Notification fetch failed");
     }finally {

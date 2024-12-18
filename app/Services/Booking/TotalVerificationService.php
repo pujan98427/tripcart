@@ -65,8 +65,8 @@ class TotalVerificationService
             ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
 
         $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ?  $filteredTripPrice->groupDiscounts : []);
-        // $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
-        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
+//        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
+        $sellingPrice   =  $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
 
         foreach ($groupDiscounts as $discount) {
             if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
