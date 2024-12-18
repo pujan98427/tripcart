@@ -88,8 +88,6 @@ function paginationTranslatedData(pagination_param, page_no) {
     }
 }
 function paginationUntranslatedData(pagination_param, page_no) {
-    console.log(pagination_param, page_no);
-    
     switch (pagination_param) {
         case "prev":
             untranslated_page.value = untranslated_page.value - 1;
@@ -181,14 +179,10 @@ const updateTranslation = useDebounceFn(async(keyword) => {
                         :reduce="(language) => language.id"
                     >
                         <template v-slot:option="option">
-                            <span class="mr-2">{{ option.flag_emoji }}</span
-                            ><span>{{ option.name }}</span>
+                            <span>{{ option.name }}</span>
                         </template>
                         <template v-slot:selected-option="option">
-                            <span class="mr-1 mb-1">{{
-                                option.flag_emoji
-                            }}</span
-                            ><span>{{ option.name }}</span>
+                            <span>{{ option.name }}</span>
                         </template>
                     </v-select>
 
