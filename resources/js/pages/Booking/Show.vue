@@ -1060,7 +1060,7 @@ const markAsComplete = (): void => {
                                             />
                                         </div>
                                     </div>
-                                    <div
+                                    <!-- <div
                                         class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
                                         v-if="
                                             booking.status == 'Pending' &&
@@ -1083,7 +1083,7 @@ const markAsComplete = (): void => {
                                                 v-model="booking.mark_complete"
                                             />
                                         </div>
-                                    </div>
+                                    </div> -->
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
                                         This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}

@@ -88,7 +88,7 @@ class DestinationFrontController extends Controller
                 ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption', 'galleries.width', 'galleries.height')
                 ->get();
             $formatted_destinations = new DestinationIndexCollection($destinations);
-            Cache::put($destination_cache_name, $formatted_destinations->resolve());
+            Cache::put($destination_cache_name, $formatted_destinations->resolve(), now()->addDay());
 
             return view('frontend.destinations.index', [
                 'destinations'        => $formatted_destinations->resolve(),
@@ -156,7 +156,7 @@ class DestinationFrontController extends Controller
                     ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
-                Cache::put($destination->slug, $destination);
+                Cache::put($destination->slug, $destination, now()->addDay());
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -177,7 +177,7 @@ class DestinationFrontController extends Controller
                     ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
-                Cache::put($activity->slug, $activity);
+                Cache::put($activity->slug, $activity, now()->addDay());
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -221,7 +221,7 @@ class DestinationFrontController extends Controller
                     ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
-                Cache::put($destination->slug, $destination);
+                Cache::put($destination->slug, $destination, now()->addDay());
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -242,7 +242,7 @@ class DestinationFrontController extends Controller
                     ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
-                Cache::put($activity->slug, $activity);
+                Cache::put($activity->slug, $activity, now()->addDay());
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
