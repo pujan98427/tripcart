@@ -48,7 +48,7 @@ class TripFrontController extends Controller
                     'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
                 ]), "seo"
             ])->filterByDomain()->first();
-            Cache::put($agency_default_menu_cache_name, $agency);
+            Cache::put($agency_default_menu_cache_name, $agency, now()->addDay());
         }
         /*
          * Trip Highlight
@@ -59,7 +59,7 @@ class TripFrontController extends Controller
             $highlightData = Cache::get($trip_highlight_cache_name);
         } else {
             $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
-            Cache::put($trip_highlight_cache_name, $highlightData);
+            Cache::put($trip_highlight_cache_name, $highlightData, now()->addDay());
         }
 
         if ($highlightData) {
@@ -79,7 +79,7 @@ class TripFrontController extends Controller
             $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
             if (!($trip = Cache::get($trip_by_slug_cache_name))) {
                 $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries', 'itineraries.galleries',  "map.galleries", "include_excludes", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', !$isPreview)->first();
-                Cache::put($trip_by_slug_cache_name, $trip);
+                Cache::put($trip_by_slug_cache_name, $trip, now()->addDay());
             }
 
             if ($trip) {
@@ -146,7 +146,7 @@ class TripFrontController extends Controller
                             return $this->getCustomizedTripInfoArr($item, $item->value, $trip, $seo, $home_page_url);
                         });
                     }
-                    Cache::put($user_trip_info_cache_name, $savedInfos);
+                    Cache::put($user_trip_info_cache_name, $savedInfos, now()->addDay());
                 }
 
                 $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
@@ -176,9 +176,9 @@ class TripFrontController extends Controller
                         }
                         array_push($relates_to_trips, $slug);
                         $relates_to_trips=array_unique($relates_to_trips);
-                        Cache::put($relates_to_trips_cache_name, $relates_to_trips);
+                        Cache::put($relates_to_trips_cache_name, $relates_to_trips, now()->addDay());
                     }
-                    Cache::put($related_trips_cache_name, $related_trips);
+                    Cache::put($related_trips_cache_name, $related_trips, now()->addDay());
                 }
 
                 $trip = (new TripResource($trip))->resolve();
@@ -555,7 +555,7 @@ class TripFrontController extends Controller
             $formData = Cache::get($cacheName);
         }else{
             $formData = $className::filterByAgency()->first();
-            Cache::put($cacheName, $formData??[]);
+            Cache::put($cacheName, $formData??[], now()->addDay());
         }
         if ($formData) {
             $customForm = $this->formService->showClient($formData);

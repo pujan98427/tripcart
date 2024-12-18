@@ -207,7 +207,7 @@ class BookingService extends SetterService
         if(Cache::has($cacheKey)){
             Cache::forget($cacheKey);
         }
-        Cache::put($cacheKey, $currencyCode);
+        Cache::put($cacheKey, $currencyCode, now()->addDay());
         return $currencyCode;
     }
 

@@ -66,7 +66,7 @@ class Header extends Component
                     $query->where('identifier','like', '%header%');
                 })
                 ->first();
-            Cache::put($user_block_live_header_cache_name, $userPageBlock);
+            Cache::put($user_block_live_header_cache_name, $userPageBlock, now()->addDay());
         }   
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'header_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
