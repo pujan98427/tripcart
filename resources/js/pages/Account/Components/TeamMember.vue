@@ -128,7 +128,7 @@ watch(
 </script>
 
 <template>
-    <div>
+    <div class="team-member">
         <div class="flex items-center justify-between">
             <h2 class="inline-flex text-3xl text-base-90 items-center gap-2">
                 Team Members
@@ -351,4 +351,6 @@ watch(
     </div>
 </template>
 
-<style scoped></style>
+<style >
+
+</style>
