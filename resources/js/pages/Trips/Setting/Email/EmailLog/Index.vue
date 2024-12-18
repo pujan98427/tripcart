@@ -103,6 +103,8 @@ const getLogs = async () => {
         isLoading.value = false;
         if(emailLogs.value.data.length < 1 && filters.value.search_email_log.length > 0){
             emptyMessage.value.title = `${filters.value.search_email_log} doesn't exist`;
+        } else if(filters.value.search_email_log.length < 1){
+            emptyMessage.value.title = "No email log data available";
         }
     }
 };
