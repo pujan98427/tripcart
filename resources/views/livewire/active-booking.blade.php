@@ -103,13 +103,12 @@
                         </div>
                         <div class="tablet-md:max-xl:max-w-[210px] xl:max-w-[270px]  w-full tablet-md:self-center">
                             <x-button
-                                :outline="true"
-                                class=" block py-2.5 tour-btn text-center"
-                                link="true"
-                                href=""
-                            >
-                                View Details
-                            </x-button>
+                            :outline="true"
+                            class="w-full px-4 block py-2.5 tour-btn text-center"
+                            x-on:click="singleBooking = true"
+                        >
+                            View Details
+                        </x-button>
                         </div>
                     </div>
                 </div>
@@ -141,8 +140,7 @@
                         Due
                         <strong class="font-semibold">$10,000</strong>
                         needs to be paid by
-                        <strong class="font-semibold">15th December, 2024</strong>
-                        . <a href="" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">Pay now</a> 
+                        <strong class="font-semibold">15th December, 2024</strong>. <a href="" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">Pay now</a> 
                     </span>
                 </div>
             </div>
