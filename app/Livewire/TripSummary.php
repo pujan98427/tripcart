@@ -243,10 +243,8 @@ class TripSummary extends Component
                             'initial_selling_price' => $temp['selling_price'],
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
-                            'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
+                            'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,
                             'discount_percentage'   => $discount_condition_check ? roundOff((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
-                            // 'discount_amount'       => 0,
-                            // 'discount_percentage'   => 0,
                         ];
                     }
                 }
@@ -263,17 +261,15 @@ class TripSummary extends Component
         foreach ($tempPrice as $temp) {
             foreach ($this->priceCategories as $category) {
                 if ($category->id === $temp['category_id']) {
-//                    $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+                    $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                     $this->initialPriceForReference[] = [
                         'label'                 => $category->localized ?? $category->label,
                         'category'              => $category->id,
                         'initial_selling_price' => $temp['selling_price'],
                         'selling_price'         => $temp['selling_price'],
                         'crossed_price'         => $temp['crossed_price'],
-//                        'discount_amount'       => $temp['crossed_price'] - $temp['selling_price'],
-//                        'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
-                        'discount_amount'       => 0,
-                        'discount_percentage'   => 0,
+                        'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,
+                        'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
                     ];
                 }
             }

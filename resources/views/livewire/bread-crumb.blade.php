@@ -19,7 +19,7 @@
                 @endif
             @endif
         @else
-            <span class="inline-block align-middle font-medium  label">
+            <span class="inline-block align-middle font-medium  label text-[rgb(var(--base-color-100))]">
                 <span>{{ $breadcrumb['label'] }}</span>
             </span>
         @endif

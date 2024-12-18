@@ -306,6 +306,7 @@ if (!function_exists('planUsagesMapper')) {
         } else {
             $team_used = User::filterByAgency()->count();
         }
+        $team_used = $team_used ? $team_used - 1 : $team_used; // Exclude the owner
 
         $team_used_percentage = 0;
         if ($team_size > 0 && $team_used) {
@@ -514,9 +515,9 @@ if (!function_exists('agency')) {
                 $agency = Cache::get("agency_" . $cache_key);
             } else {
                 if (isDevEnv()) {
-                    $agency = Agency::with('countryDetails')->first();
+                    $agency = Agency::with(['countryDetails', 'agencyValues'])->first();
                 } else {
-                    $agency = Agency::with('countryDetails')->filterByDomain()->first();
+                    $agency = Agency::with(['countryDetails', 'agencyValues'])->filterByDomain()->first();
                 }
                 Cache::put("agency_" . $cache_key, $agency, now()->addDay());
             }
@@ -568,7 +569,7 @@ if (!function_exists('userAgency')) {
             // if(Cache::has("agency_".$cache_key)){
             //     $agency = Cache::get("agency_".$cache_key);
             // }else{
-            $agency = Agency::find(auth()->user()->agency_id);
+            $agency = Agency::with('agencyValues')->find(auth()->user()->agency_id);
             //     if($agency && optional($agency)->is_configured){
             //         Cache::put("agency_".$cache_key, $agency, now()->addDay());
             //     }
@@ -687,11 +688,20 @@ if (!function_exists('nextBill')) {
             'next_bill_date' => $nextBillDate
         ];
     }
+}
 
-    if (!function_exists('roundOff')) {
-        function roundOff($field = 0): float
-        {
-            return (float)number_format((float)$field, 2, '.', '');
+if (!function_exists('roundOff')) {
+    function roundOff($field = 0, $agency = null): float
+    {
+//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        if (is_null($agency)) {
+            $agency = userAgency() ? userAgency() : agency();
+        }
+
+        if ($agency->getValue("round_off_discount") == 1) {
+            return ceil($field);
+        } else {
+            return (float) number_format((float) $field, 2, '.', '');
         }
     }
 }
@@ -706,3 +716,20 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
+
+if (!function_exists('clearCacheByKey')) {
+    function clearCacheByKey($key,$isAgencyCache=false)
+    {
+        if (Cache::has($key)) {
+            Cache::forget($key);
+            if($isAgencyCache){
+                $cache_key = "agency_" . authUserDomainKey();
+                if (Cache::has($cache_key)) {
+                    Cache::forget($cache_key);
+                }
+            }
+        }
+    }
+}
+
+

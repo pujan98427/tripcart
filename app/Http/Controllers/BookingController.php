@@ -7,9 +7,13 @@ use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
 use App\Models\Booking;
+use Illuminate\Support\Str;
+use App\Models\EmailSequenceEmail;
+use App\Models\SequenceEntry;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
+use App\Services\Email\DelayDateTimeService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,10 +28,11 @@ class BookingController extends Controller
 
     public function show(string $slug)
     {
+        $agency = userAgency();
         $booking = Booking::with([
             'trip', 'bookingDate', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
-            ->where('agency_id', userAgency('id'))
+            ->where('agency_id', $agency->id)
             ->where('slug', $slug)
             ->first();
 
@@ -44,7 +49,7 @@ class BookingController extends Controller
         $extra_services   = [];
         $rooms   = [];
         $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
-            userAgency('id'))->where("status", 1)->get();
+            $agency->id)->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
@@ -78,8 +83,8 @@ class BookingController extends Controller
             }
         }
 
-        $currency     = userAgency('currency');
-        $bookingFeeData = userAgency()->bookingfee;
+        $currency     = $agency->currency;
+        $bookingFeeData = $agency->bookingfee;
         if ($bookingFeeData) {
             $booking_fee  = [
                 "show_booking_fee" => $bookingFeeData->show_booking_fee,
@@ -98,6 +103,7 @@ class BookingController extends Controller
         return ApiResponse::success(data: [
             "booking"          => new BookingShowResource($booking),
             "currency"         => $currency,
+            'round_off_discount' => $agency->getValue("round_off_discount"),
             "nationalities"    => $nationalities,
             "extra_services"   => $extra_services,
             'rooms'            => $rooms,
@@ -187,6 +193,41 @@ class BookingController extends Controller
         $booking->is_payment_settled = true;
         $booking->save();
 
+        if ($booking->completedPayment->paymentGateway->name=="Book Now & Pay Later") {
+            $emailSequence = EmailSequenceEmail::where([
+                'agency_id'=> userAgency()->id,
+                'type'=>'customer',
+                'name'=>'Booking Confirmation',
+                'is_active'=>1
+            ])->first();
+            if ($emailSequence) {
+                $sequence = SequenceEntry::
+                where(['agency_id'=> userAgency()->id,
+                    'resourceable_id'=>$booking->id,
+                    'resourceable_type'=>Booking::class,
+                    'sequence_email_id'=>$emailSequence->id
+                ])->first();
+
+                if ($sequence) {
+                    $time = DelayDateTimeService::timestamp(now())
+                            ->specifyTime($emailSequence->trigger_duration)
+                            ->generate(Str::lower(Str::upper($emailSequence->trigger_unit)));
+    
+                    SequenceEntry::create([
+                        'agency_id' => userAgency()->id,
+                        'user_id' => auth()->user()->id,
+                        'resourceable_type' => Booking::class,
+                        'resourceable_id' => $booking->id,
+                        'customer_details' =>$sequence->customer_details,
+                        'booking_info'=>$sequence->booking_info,
+                        'sequence_email_id' => $emailSequence->id,
+                        'is_pending' => false,
+                        'is_executed' => false,
+                        'execute_at' => $time,
+                    ]);
+                }
+            }
+        }
 //        if not partial paid booking
         if(!$booking->paid_amount || !$booking->deposit_amount) {
             BookingService::bookingCount($booking);

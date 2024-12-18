@@ -179,7 +179,7 @@
                                     <p
                                         class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
-                                        {{ $activity["trips_count"] }} tours
+                                        {{ $activity["trips_count"] }} {{ $translations["tours"] }}
                                     </p>
                                 @endif
                             </div>
@@ -191,7 +191,7 @@
                                     link="true"
                                     href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
                                 >
-                                    View All Tours
+                                    {{ $translations["View All Tours"] }}
                                 </x-button>
                             </div>
                         </div>
@@ -273,7 +273,7 @@
                             <p
                                 class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                             >
-                                {{ $activity["trips_count"] }} tours
+                                {{ $activity["trips_count"] }} {{ $translations["tours"] }}
                             </p>
                         @endif
                     </div>
@@ -299,7 +299,7 @@
                                     <p
                                         class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
-                                        {{ $activity["trips_count"] }} tours
+                                        {{ $activity["trips_count"] }} {{ $translations["tours"] }}
                                     </p>
                                 @endif
 
@@ -308,7 +308,7 @@
                                     link="true"
                                     href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
                                 >
-                                    View All Tours
+                                    {{ $translations["View All Tours"] }}
                                 </x-button>
                             </div>
                         </div>

@@ -261,7 +261,7 @@
             <div class="flex py-4 px-5 items-center justify-between">
                 <div class="">
                     <span class="text-tc_xs font-semibold mb-1">
-                        From
+                        {{ $translations['From'] }}
                         <del class="text-[rgb(var(--base-color-40))]">
                             {{ $currency }}{{ $pricing["starting_price"] }}
                         </del>
@@ -273,16 +273,17 @@
                 <div class="">
                     @if($tripType == 'single day')
                         @if($preview==true)
-                            <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+
+                            <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                 Choose your date
                             </x-button>
                         @else
-                            <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                            <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                 Choose your date
                             </x-button>
                         @endif
                     @else
-                        <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                        <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                             Choose your date
                         </x-button>
                     @endif
@@ -352,6 +353,18 @@
                             ></div>
 
                             {!! $inquiryFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
                         </div>
                     </div>
                 </div>
@@ -399,6 +412,18 @@
                             ></div>
 
                             {!! $soldOutFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
                         </div>
                     </div>
                 </div>
@@ -413,7 +438,7 @@
                         :seoTripSlug="$seo->trip"
                         :seoDestinationSlug="$seo->destination"
                         :currency="$currency"
-                        title="Related Tours"
+                        :title="$translations['Related Tours']"
                     />
                 </section>
             </div>
@@ -461,7 +486,7 @@
                     <div
                         class="flex items-center px-8 py-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
                     >
-                        <h2 class="text-tc_2xl filter-title">Choose a Date</h2>
+                        <h2 class="text-tc_2xl filter-title">{{ $translations['Choose a Date'] }}</h2>
 
                         <button
                             class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
@@ -502,7 +527,7 @@
                         <label
                             class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                         >
-                            Choose a Time
+                            {{ $translations['Choose a Time'] }}
                             <span class="text-alert-red">*</span>
                         </label>
 
@@ -587,11 +612,18 @@
                                                     <span
                                                         x-text="formatTimeWithMeridian(slot.time)"
                                                     ></span>
-                                                    <span
-                                                        x-text="` - ${slot.status}`"
-                                                        :class="slot.status=='Available'?'text-alert-green':'text-alert-red'"
-                                                        class="text-alert-green"
-                                                    ></span>
+                                                    <template x-if="slot.status=='Available'">
+                                                        <span
+                                                            x-text="`- {{ $translations['available'] }}`"
+                                                            class="text-alert-green"
+                                                        ></span>
+                                                    </template>
+                                                    <template x-if="slot.status!='Available'">
+                                                        <span
+                                                            x-text="`- {{ $translations['Sold Out'] }}`"
+                                                            class="text-alert-red"
+                                                        ></span>
+                                                    </template>
                                                 </li>
                                             </template>
                                         </ul>
@@ -607,7 +639,7 @@
                     <div
                         class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
                     >
-                        <strong class="font-semibold">Price</strong>
+                        <strong class="font-semibold">{{ $translations['Price'] }}</strong>
                         <strong
                             x-text="selectedPrice"
                             class="font-semibold whitespace-nowrap"
@@ -628,7 +660,7 @@
                             }"
                             :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
                         >
-                            Book Now
+                            {{ $translations['Book Now'] }}
                         </a>
                     </div>
                 </div>
@@ -701,7 +733,7 @@
                 },
                 formatTimeWithMeridian(time) {
                     if (time === 'Time') {
-                        return time;
+                        return "{{ $translations['Time'] }}";
                     }
                     let [hour, minute] = time.split(':');
                     hour = parseInt(hour, 10);

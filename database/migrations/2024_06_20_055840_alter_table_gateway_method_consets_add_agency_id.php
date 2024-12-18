@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('gateway_method_consets', function (Blueprint $table) {
-            $table->foreignId("agency_id")->after('id')->nullable()->constrained("agencies");
+            $table->foreignId("agency_id")->after('id')->nullable()->constrained("agencies")->onDelete('cascade')->onUpdate('cascade');
         });
     }
 

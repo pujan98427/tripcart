@@ -111,6 +111,21 @@
                 <div id="editorjs"></div>
                 <textarea type="hidden" id="blocks" class="hidden" name="blocks"
                         hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
+                {{--        pageable section for leads store purpose--}}
+                @foreach($customFormIds as $customFormId)
+                    <input
+                        type="hidden"
+                        name="pageable_id"
+                        form="CustomForm{{$customFormId}}"
+                        value="{{ $pageable["id"] }}"
+                    />
+                    <input
+                        type="hidden"
+                        name="pageable_type"
+                        form="CustomForm{{$customFormId}}"
+                        value="{{ $pageable["type"] }}"
+                    />
+                @endforeach
             </div>
         @endif
 
@@ -123,7 +138,7 @@
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                             aria-label="link"
-                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
@@ -139,7 +154,7 @@
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                             aria-label="link"
-                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                            class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
@@ -171,7 +186,7 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
+                    <strong class="text-tc_2xl  text-[rgb(var(--base-color-100))] font-semibold usename"> {{ $post->author->full_name ?? $post->author->username }} </strong>
                     <p class="mt-2   bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
 

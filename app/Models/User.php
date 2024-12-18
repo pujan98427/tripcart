@@ -113,6 +113,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(Agency::class, 'agency_id');
     }
 
+    public function agencies()
+    {
+        return $this->belongsToMany(Agency::class, 'user_agencies', 'user_id', 'agency_id');
+    }
+
     public function userAgency(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
@@ -196,7 +201,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
     public function agencySubscriptions(): HasMany
     {
-        return $this->hasMany(AgencySubscription::class,'agency_id','agency_id');
+        return $this->hasMany(AgencySubscription::class, 'agency_id', 'agency_id');
     }
     protected $appends = ['is_subscribed'];
 
@@ -231,5 +236,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
+    }
+
+    public function userAgencies()
+    {
+        return $this->hasMany(UserAgency::class);
     }
 }

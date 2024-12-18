@@ -66,7 +66,7 @@
         @if ($galleries->count() > 0)
             <button
                 id="openGallery"
-                class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-10 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
+                class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-10 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-lg px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
                 onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '')"
             >
                 <span>
@@ -86,7 +86,7 @@
                         />
                     </svg>
                 </span>
-                Show all photos
+                {{ $translations['Show all photos'] }}
             </button>
         @endif
     </div>

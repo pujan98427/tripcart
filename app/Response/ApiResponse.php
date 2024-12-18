@@ -31,7 +31,7 @@ class ApiResponse
     /**
      * Generate a successful JSON response.
      *
-     * @param object $data The data to be included in the response.
+     * @param object|array $data The data to be included in the response.
      * @param string|null $message The message to be included in the response.
      * @param int $statusCode The HTTP status code of the response.
      * @return JsonResponse
