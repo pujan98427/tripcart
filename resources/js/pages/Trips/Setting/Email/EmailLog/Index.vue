@@ -12,6 +12,7 @@ import { useDebounceFn } from '@vueuse/core';
 import EmptyCase from "@/components/EmptyCase.vue";
 import { createToaster } from "@/toast";
 import Pagination from "@/components/Pagination.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 interface EmailLogInterface{
     identifier: string,
@@ -150,7 +151,6 @@ const updateSortType = () => {
 </script>
 <template>
     <div>
-    <h1>Add Table loader when loading data</h1>
         <div class="mt-6 flex items-center justify-between gap-4">
             <ul class="flex">
                 <li
@@ -198,7 +198,9 @@ const updateSortType = () => {
         </div>
         <EmptyCase v-if="emailLogs?.meta?.total < 1 && !isLoading" :title="emptyMessage.title">
         </EmptyCase>
-        <!-- else if condition for table loader when loading true -->
+        <div v-else-if="isLoading" class="-mt-6">
+            <TableLoader />
+        </div>
         <div
         v-else
             class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
