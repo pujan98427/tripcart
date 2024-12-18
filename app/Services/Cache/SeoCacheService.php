@@ -13,7 +13,9 @@ class SeoCacheService
             case 'trip':
                 if($trip = Trip::select('slug')->find($pageSeo->seoable_id)){
                     $trip_by_slug_cache_name = "trip_by_slug_{$trip->slug}_".authUserDomainKey();
+                    $trip_by_preview_slug_cache_name = "trip_by_preview_slug_{$trip->slug}_".authUserDomainKey();
                     self::clearCacheByKey($trip_by_slug_cache_name);
+                    self::clearCacheByKey($trip_by_preview_slug_cache_name);
                 }
                 break;
             default:

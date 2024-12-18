@@ -1,4 +1,4 @@
-@php($formId = "CustomForm" . ($customFormFields->first() ? $customFormFields->first()->id : \Illuminate\Support\Str::random(5)))
+@php($formId = "CustomForm" . ($customFormFields->first() ? $customFormFields->first()->custom_form_id : \Illuminate\Support\Str::random(5)))
 @if (app()->environment("production"))
     @php($url = str_replace("http://", "https://", route("page.form")))
 @else
@@ -41,14 +41,14 @@
                             type="{{ $field->type }}"
                             value="{{ old($field->slug) }}"
                             placeholder="{{ $field->placeholder }}"
-                            class="w-full mt-2 rounded-lg shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-tc_xs py-2.5 px-4"
+                            class="w-full mt-2 rounded shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-tc_xs py-2.5 px-4"
                             name="{{ $field->slug }}"
                         />
                     @endif
 
                     @if ($field->type === "textarea")
                         <textarea
-                            class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
+                            class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
                             placeholder="{{ $field->placeholder }}"
                             name="{{ $field->slug }}"
                         >

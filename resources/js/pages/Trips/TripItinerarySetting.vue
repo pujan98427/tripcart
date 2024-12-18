@@ -557,7 +557,7 @@ const editorTools = {
                                     </div>
                                     <div class="flex-1">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                             @click="
                                                 toggleImageModalItinerary(index)
                                             "

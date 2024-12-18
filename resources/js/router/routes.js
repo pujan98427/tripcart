@@ -216,6 +216,14 @@ let routes = [
         },
     },
     {
+        path: "/leads",
+        name: "leads",
+        component: importPageFromDir("Leads", "Index"),
+        meta: {
+            title: "Leads",
+        },
+    },
+    {
         path: "/payment-unsuccessful",
         name: "payment-unsuccessful",
         component: importPage("PaymentUnsuccessful"),
@@ -348,6 +356,15 @@ let routes = [
         meta: {
             title: "403 - Forbidden",
             auth: false,
+        },
+    },
+    {
+        path: "/my-agencies",
+        name: "my-agencies",
+        component: importPageFromDir("Agency", "MyAgencies"),
+        meta: {
+            title: "Agencies",
+            auth: true,
         },
     },
 ];

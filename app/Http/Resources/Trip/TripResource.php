@@ -30,6 +30,7 @@ class TripResource extends JsonResource
             'image' => $path,
             'thumbnail' => ($thumbnail) ? $thumbnail : $path,
             'description' => json_decode($this->description, true),
+            'excerpt' => $this->excerpt,
             'duration_type' => $this->duration_type,
             'hours' => $this->hours,
             'minutes' => $this->minutes,

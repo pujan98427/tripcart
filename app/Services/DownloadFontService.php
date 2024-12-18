@@ -76,7 +76,7 @@ class DownloadFontService
         if(Cache::has($cacheKey)){
             Cache::forget($cacheKey);
         }
-        Cache::put($cacheKey, $cssFilePath);
+        Cache::put($cacheKey, $cssFilePath, now()->addDay());
         return true;
     }
 

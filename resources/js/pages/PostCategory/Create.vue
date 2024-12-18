@@ -349,7 +349,7 @@ const requireSeo = ref(false);
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                 @click.prevent="$refs.categoryImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />

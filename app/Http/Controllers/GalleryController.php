@@ -22,7 +22,7 @@ class GalleryController extends Controller
     public function uploadImage(ImageGalleryRequest $request): JsonResponse
     {
         if ($request->hasfile('images')) {
-            if(isExceeded('storage')){
+            if (isExceeded('storage')) {
                 return ApiResponse::error([], 'You have exceeded the storage limit..');
             }
             $image = GalleryService::storeBlobImages($request);
@@ -47,6 +47,7 @@ class GalleryController extends Controller
         $query = Gallery::query();
         $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail']);
         $query->where('user_id', auth()->id());
+        $query->where('agency_id', userAgency('id'));
         $query->orderBy('id', 'desc');
         if (!blank($filter)) {
             $query->where(function ($q) use ($filter) {
