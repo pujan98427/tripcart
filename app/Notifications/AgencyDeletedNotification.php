@@ -11,15 +11,10 @@ class AgencyDeletedNotification extends Notification
 {
     use Queueable;
 
-    public mixed $feedbackUrl;
-
     /**
      * Create a new notification instance.
      */
-    public function __construct($feedbackUrl)
-    {
-        $this->feedbackUrl = $feedbackUrl;
-    }
+    public function __construct() {}
 
     /**
      * Get the notification's delivery channels.
@@ -37,10 +32,10 @@ class AgencyDeletedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Your ".config('app.name', 'Tripcart')." Account has been successfully deleted!")
+            ->subject("Your " . config('app.name', 'Tripcart') . " Account has been successfully deleted!")
             ->markdown("mail.agency-deleted-email", [
-                'notifiable' =>$notifiable,
-                'feedbackUrl' => $this->feedbackUrl
+                'notifiable' => $notifiable,
+                'feedbackUrl' => config('travel-sass.feedback_url')
             ]);
     }
 

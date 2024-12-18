@@ -278,7 +278,7 @@
                         @endforeach
                     @endforeach
 
-                    <x-select type="Destinations" :options="$destinations" />
+                    <x-select :type="$translations['Destinations']" :options="$destinations" />
                 </div>
                 <div
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
@@ -295,7 +295,7 @@
                         <?php $activities[$activity["name"]] = $activity["slug"]; ?>
                     @endforeach
 
-                    <x-select type="Activities" :options="$activities" />
+                    <x-select :type="$translations['Activities']" :options="$activities" />
                 </div>
 
                 <div
@@ -439,7 +439,7 @@
                     >
                         <x-svgs.CalenderCheckSvg />
                     </span>
-                    <x-select type="Choose a date" :options="$dateLists" />
+                    <x-select :type="$translations['Choose a Date']" :options="$dateLists" />
                 </div>
 
                 <div class="flex items-center search-item basis-[57px]">
@@ -494,7 +494,7 @@
     function budgetComponent() {
         return {
             open: false,
-            budgetLable: 'Budget',
+            budgetLable: "{{ $translations['Budget'] }}",
             minPrice: 0,
             maxPrice: 4000,
             toggle() {
@@ -547,7 +547,7 @@
     function durationComponent() {
         return {
             open: false,
-            durationLable: 'Duration',
+            durationLable: "{{ $translations['Duration'] }}",
             startDuration: 0,
             endDuration: 15,
             toggle() {
@@ -598,27 +598,27 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('selected', function (event) {
-            if (event.detail.type === 'Duration') {
+            if (event.detail.type === "{{ $translations['Duration'] }}") {
                 const data = JSON.parse(event.detail.value);
                 startDuration = data[0];
                 endDuration = data[1];
                 generateUrl();
             }
-            if (event.detail.type === 'Budget') {
+            if (event.detail.type === "{{ $translations['Budget'] }}") {
                 const data = JSON.parse(event.detail.value);
                 minPrice = data[0];
                 maxPrice = data[1];
                 generateUrl();
             }
-            if (event.detail.type === 'Activities') {
+            if (event.detail.type === "{{ $translations['Activities'] }}") {
                 filterActivity = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === 'Destinations') {
+            if (event.detail.type === "{{ $translations['Destinations'] }}") {
                 filterDestination = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === 'Choose a date') {
+            if (event.detail.type === "{{ $translations['Choose a Date'] }}") {
                 date = event.detail.value;
                 generateUrl();
             }

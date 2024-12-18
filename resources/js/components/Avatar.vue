@@ -6,6 +6,7 @@ import { ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import { getImageUrl } from "@/services/image/imageService";
 
 const router = useRouter();
 
@@ -13,6 +14,7 @@ const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const submitting = ref<boolean>(false);
+const avatarLoaded = ref(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -67,15 +69,8 @@ const logoutUser = async () => {
             :aria-controls="cardId"
             @click.prevent="showDropdown"
         >
-            <img
-                v-if="authStore.getAvatar"
-                :src="authStore.getAvatar"
-                alt="profile image"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-                class="rounded-full aspect-[1] aspect-h-[1] object-cover"
-                draggable="false"
-            />
+            <img @load="avatarLoaded = true" @error="avatarLoaded = false" :src="authStore.getAvatar" alt="profile image" loading="lazy" referrerpolicy="no-referrer" class="rounded-full aspect-[1] aspect-h-[1] object-cover" draggable="false" v-show="avatarLoaded"/>
+            <img v-show="!avatarLoaded" :src="getImageUrl(`${authStore.user.first_name} ${authStore.user.last_name}`)" class="rounded-full aspect-[1] aspect-h-[1] object-cover" alt="Rounded avatar"/>
         </button>
         <!-- drop down -->
         <transition

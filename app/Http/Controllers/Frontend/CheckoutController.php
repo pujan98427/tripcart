@@ -52,7 +52,7 @@ class CheckoutController extends Controller
             && !$request->query('reference')
             && !$request->query('on')
         ) {
-            return abort(404, 'please provide query string to get');
+            abort(404, 'please provide query string to get');
         }
 
         $defaultConsent = $this->credentialService->defaultConsent();
@@ -66,7 +66,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$trip) {
-            return abort(404, 'Tour not found');
+            abort(404, 'Tour not found');
         }
 
         $extraServices = [];
@@ -92,7 +92,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$date || $date->prices->count() < 1) {
-            return abort(404, 'Tour date not found');
+            abort(404, 'Tour date not found');
         }
 
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
@@ -107,7 +107,7 @@ class CheckoutController extends Controller
             ->check($request->query('on'));
 
         if (!$isCheckoutDateAllowed) {
-            return abort(404, 'Departure date is not applicable');
+            abort(404, 'Departure date is not applicable');
         }
 
         $agency = agency();
@@ -247,7 +247,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        // Validate that the requested currency code is accepted by the payment gateway 
+        // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = 'usd';
         $cacheKey = $agency->domain . '_currency_code';
         if (Cache::has($cacheKey)) {
@@ -323,12 +323,12 @@ class CheckoutController extends Controller
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
         } else if($paymentType === 'cybersource') {
             $cyberSourceAcceptingPaymentCodes = [
-                "ars", "aud", "cad", "clp", "cny", "cop", "eur", 
-                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd", 
-                "pen", "eur", "qar", "sar", "sgd", "zar", "eur", 
+                "ars", "aud", "cad", "clp", "cny", "cop", "eur",
+                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd",
+                "pen", "eur", "qar", "sar", "sgd", "zar", "eur",
                 "uah", "aed", "gbp", "usd"
             ];
-            
+
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
         }else {
             return true;

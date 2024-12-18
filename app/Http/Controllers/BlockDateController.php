@@ -16,7 +16,7 @@ class BlockDateController extends Controller
     {
         $tripId = null;
         if($tripSlug){
-            $tripId = Trip::where('slug', $tripSlug)->first()->id;
+            $tripId = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first()->id;
         }
         $blockDates = BlockDate::select(['id', 'start_date', 'end_date', 'trip_id', 'repeat_every_year'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
 
@@ -29,7 +29,7 @@ class BlockDateController extends Controller
         $tripId = null;
         // Check if the request is from a single trip or global
         if(count($data) > 0 && !is_null($data[0]['trip_slug'])){
-            $trip = Trip::where('slug', $data[0]['trip_slug'])->first();
+            $trip = Trip::where('slug', $data[0]['trip_slug'])->where('agency_id', userAgency('id'))->first();
             if(!$trip){
                 return ApiResponse::error([], 'Trip not found', 404);
             } else{

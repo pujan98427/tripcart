@@ -6,6 +6,7 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
+import { getImageUrl } from "@/services/image/imageService";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -25,7 +26,7 @@ const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 const router = useRouter();
-
+const profilePictureLoaded = ref(false);
 const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>(
     <UpdateProfileValidation>{},
@@ -108,7 +109,7 @@ const confirmDelete = async () => {
         const response = await store.dispatchDeleteAgencyProfile(formData);
         if (response) {
             toast.success(response.data.message);
-            window.location.reload();
+            window.location.href = "/my-agencies";
         }
     } catch (error) {
         toast.error(error.response.data.message);
@@ -254,18 +255,9 @@ watch(
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img
-                            v-if="profile.avatar"
-                            class="w-20 h-20 rounded-lg object-cover"
-                            :src="profile.avatar"
-                            alt="Rounded avatar"
-                        />
-                        <img
-                            v-else
-                            class="w-20 h-20 rounded-lg"
-                            src="/images/avatar.png"
-                            alt="Rounded avatar"
-                        />
+                        <img @load="profilePictureLoaded = true" @error="profilePictureLoaded = false" :src="profile.avatar" class="w-20 h-20 rounded-lg object-cover" alt="Rounded avatar" v-show="profilePictureLoaded"/>
+                        <img v-show="!profilePictureLoaded" :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)" class="w-20 h-20 rounded-lg" alt="Rounded avatar"/>
+
                         <ButtonOutline
                             class="px-6 py-3 text-sm"
                             @click.prevent="$refs.selectAvatar.openDialog()"
@@ -571,7 +563,7 @@ watch(
         </form>
         <div
             v-if="can('travel_admin')"
-            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8"
+            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8 hidden"
         >
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>

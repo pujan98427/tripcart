@@ -34,6 +34,7 @@ const toast = createToaster();
 
 const editable = ref(false);
 const paymentComplete = ref(true);
+const roundOffDiscount = ref(0);
 const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
@@ -219,6 +220,7 @@ async function fetchBooking(): void {
         price_details.value = response.data.data.price_details;
         price_categories.value = response.data.data.price_categories;
         paymentComplete.value = response.data.data.booking.is_payment_settled;
+        roundOffDiscount.value = response.data.data.round_off_discount;
         payment.value = (response.data.data.booking.payment?.id) ? response.data.data.booking.payment : response.data.data.booking.incompletepayment;
     } catch (error) {
         toast.error(error.response.data.message);
@@ -454,7 +456,7 @@ const markAsComplete = (): void => {
                                 >
                                     <PreviewSvg />
                                     <span
-                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                     >
                                         <span
                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -1060,30 +1062,6 @@ const markAsComplete = (): void => {
                                             />
                                         </div>
                                     </div>
-                                    <div
-                                        class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
-                                        v-if="
-                                            booking.status == 'Pending' &&
-                                            editable
-                                        "
-                                    >
-                                        <div class="space-y-1.5 flex-1">
-                                            <span
-                                                v-if="
-                                                    booking.status == 'Pending'
-                                                "
-                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
-                                            >
-                                                {{ booking.status }}
-                                            </span>
-                                        </div>
-                                        <div class="space-y-1.5 flex-1">
-                                            <Checkbox
-                                                label="Mark as Complete"
-                                                v-model="booking.mark_complete"
-                                            />
-                                        </div>
-                                    </div>
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
                                         This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}
@@ -1250,7 +1228,12 @@ const markAsComplete = (): void => {
                                                     v-if="price_detail.discount > 0"
                                                     class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                 >
-                                                  {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                    <span v-if="roundOffDiscount == 0">
+                                                        {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                    </span>
+                                                    <span v-else>
+                                                        {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
+                                                    </span>
                                                 </span>
                                                 </span>
                                                 <strong class="font-semibold text-base-100 text-sm">

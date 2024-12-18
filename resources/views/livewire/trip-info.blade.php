@@ -48,7 +48,7 @@
                             </p>
                     </div>
                 </div>
-            @else 
+            @else
                 <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
                     <div class="text-[rgb(var(--base-color-60))]">
                         @if ($tripInfo["slug"] == "difficulty")
@@ -112,16 +112,15 @@
                                     @endif
 
                                     @if ($loop->last && $tripInfo["name"] == "Age Range")
-                                        &nbsp;years
+                                        &nbsp;{{ $translations['years'] }}
                                     @endif
                                 @endforeach
                             </span>
                         @else
-                            <p
-                                class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value {{ $tripInfo["slug"] == "difficulty" ? "flex gap-1 items-center" : "" }}"
-                            >
-                                {{ $tripInfo["value"] }}
-                                @if ($tripInfo["slug"] == "difficulty" && $tripInfo["tooltip"])
+                            @if($tripInfo['slug']=='difficulty')
+                                <a href="{{ $tripInfo['link'] }}" class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value flex gap-1 items-center">
+                                    {{ $tripInfo["value"] }}
+                                @if ($tripInfo["tooltip"])
                                     <span
                                         class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                     >
@@ -138,19 +137,18 @@
                                     </span>
                                     </span>
                                 @endif
-
-                                {{--
-                                    @if($tripInfo['name']=='Destination')
-                                    <a href="">
-                                    {{$tripInfo['value']}}
-                                    </a>
-                                    @endif
-                                --}}
+                                </a>
+                            @else
+                            <p
+                                class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value"
+                            >
+                                {{ $tripInfo["value"] }}
                             </p>
+                            @endif
                         @endif
                     </div>
                 </div>
-            @endif            
+            @endif
         @endif
     @endforeach
 </div>
