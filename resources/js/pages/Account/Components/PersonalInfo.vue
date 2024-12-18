@@ -109,7 +109,7 @@ const confirmDelete = async () => {
         const response = await store.dispatchDeleteAgencyProfile(formData);
         if (response) {
             toast.success(response.data.message);
-            window.location.reload();
+            window.location.href = "/my-agencies";
         }
     } catch (error) {
         toast.error(error.response.data.message);
@@ -563,7 +563,7 @@ watch(
         </form>
         <div
             v-if="can('travel_admin')"
-            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8"
+            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8 hidden"
         >
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>

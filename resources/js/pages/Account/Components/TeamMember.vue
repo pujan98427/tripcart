@@ -56,7 +56,7 @@ const checkAllUsers = () => {
 };
 
 const isAllChecked = computed(() => {
-    return checkedUsers.value.length === store.users.data.length;
+    return checkedUsers.value.length === store.users?.data.length;
 });
 
 const confirmDelete = async () => {

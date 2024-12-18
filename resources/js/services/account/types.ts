@@ -38,6 +38,7 @@ export type Profile = {
     is_default_password: boolean | null;
     session_id: string | null;
     plansAndUsages: PlansAndUsages;
+    agencies: Agency[];
 };
 
 export type PlansAndUsages = {
@@ -93,6 +94,7 @@ export type Agency = {
     domain?: string | null;
     has_custom_domain?: boolean | null;
     custom_domain?: string | null;
+    full_domain?: string | null;
     country_id?: number | null;
     currency?: string | null;
     address1?: string | null;

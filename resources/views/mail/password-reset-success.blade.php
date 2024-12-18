@@ -10,7 +10,7 @@
                         {{ $user->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We wanted to let you know that your TripCart account password has been successfully reset. You can
+                        We wanted to let you know that your Tripcart account password has been successfully reset. You can
                         now log in to your account using your new password.
                     </div>
                     <div class="mt-4">
@@ -20,10 +20,10 @@
                         </a>
                     </div>
                     <div class="mt-4">
-                        This link will be valid for 24 hours. After this period, you will need to request a new password
-                        reset.
                         If you encounter any issues or have any questions, feel free to contact our support team at
                         support@tripcart.com. We are here to assist you.
+                    </div>
+                    <div class="mt-4">
                         Thank you for choosing TripCart. We look forward to helping you create and manage your professional
                         travel booking website.
                     </div>
