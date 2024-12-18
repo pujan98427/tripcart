@@ -1603,5 +1603,5 @@ const generalDescriptionPercentage = computed(() =>
     </Modal>
 </template>
 <style lang="scss" scoped>
-@import "../../../scss/font/arial.scss";
+@use "../../../scss/font/arial.scss";
 </style>
