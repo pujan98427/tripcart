@@ -17,11 +17,13 @@ class UserAgencySeeder extends Seeder
         $users = User::all();
 
         $users->each(function ($user) {
-            $userAgency = new \App\Models\UserAgency();
-            $userAgency->agency_id = $user->agency_id;
-            $userAgency->user_id = $user->id;
-            $userAgency->designation = $user->designation;
-            $userAgency->save();
+            if ($user and $user->agency_id) {
+                $userAgency = new \App\Models\UserAgency();
+                $userAgency->agency_id = $user->agency_id;
+                $userAgency->user_id = $user->id;
+                $userAgency->designation = $user->designation ?? null;
+                $userAgency->save();
+            }
         });
 
         $permissions = DB::table('model_has_permissions')->get();
