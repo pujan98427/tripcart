@@ -242,7 +242,7 @@ watch(
                         class="text-sm font-semibold text-base-100"
                         >Profile Picture
                         <span
-                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            class="align-text-top inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                         >
                             <HelpToolSvg />
                             <ToolTip

@@ -311,7 +311,12 @@ class Agency extends Model
             AgencyCacheService::clearCacheByAgency($model);
         });
     }
-
+  
+    public function emaillogs()
+    {
+        return $this->hasMany(EmailLog::class);
+    }
+  
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);

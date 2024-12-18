@@ -3,11 +3,14 @@
 namespace App\Jobs\Email;
 
 use App\Models\Booking;
+use App\Models\EmailIntegration;
+use App\Models\EmailLog;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;
 use App\Models\SequenceEntry;
 use App\Services\Email\DelayDateTimeService;
+use App\Services\Email\EmailTemplateFormattingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -87,7 +90,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                 }
             }
             if ($create_sequence) {
-                SequenceEntry::create([
+                $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $user->agency_id,
                     'user_id' => $this->userId, // is this needed?
                     'resourceable_type' => $this->resourceType,
@@ -114,6 +117,20 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                     'is_executed' => false,
                     'execute_at' => $time,
                 ]);
+                $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
+                if($emailIntegration && $emailIntegration->integration_type == 'custom'){
+                    $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
+                        $sequenceEntry,
+                        $user,
+                    );
+                    EmailLog::create([
+                        'agency_id' => $user->agency_id,
+                        'email_sequence_email_id' => $sequence->id,
+                        'sequence_entry_id' => $sequenceEntry->id,
+                        'subject' => $formattedEmailContent['formattedSubject'],
+                        'body' => $formattedEmailContent['formattedBody'],
+                    ]);
+                }
             }
         }
     }
