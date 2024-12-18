@@ -131,6 +131,7 @@ const showLogModal = (index) => {
 const changeStatus = (index) => {
     currentStatus.value = statusList[index].value;
     filters.value.status = statusList[index].value;
+    filters.value.page = 1;
 }
 
 function paginationData(pagination_param, page_no) {
