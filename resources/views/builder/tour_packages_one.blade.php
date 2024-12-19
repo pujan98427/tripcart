@@ -222,7 +222,7 @@
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                             >
-                                @if ($trip->defaultPrice !== null)
+                                @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                     <del
                                         class="text-tc_sm text-alert-red crossed-price"
                                     >
