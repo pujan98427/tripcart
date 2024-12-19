@@ -136,7 +136,7 @@
                                                     </svg>
                                                 </span>
                                                 <span>
-                                                    @if ($trip->defaultPrice !== null)
+                                                    @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >

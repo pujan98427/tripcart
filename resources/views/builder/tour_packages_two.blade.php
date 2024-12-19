@@ -83,7 +83,7 @@
                                     </strong>
                                 @endif
 
-                                @if ($trip->defaultPrice !== null)
+                                @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                     <del class="text-tc_sm crossed-price">
                                         {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
                                     </del>
