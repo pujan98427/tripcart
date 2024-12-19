@@ -307,7 +307,7 @@ const requireSeo = ref(false);
                                                 Description
                                             </label>
                                         </div>
-                                        <div class="border-t category-editor border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <div class="border-t category-editor border-base-20 mt-4 pt-6 ">
                                           <Editor
                                             :note="formData.description"
                                             @save-note="saveNote"
