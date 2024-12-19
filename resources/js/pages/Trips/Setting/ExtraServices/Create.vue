@@ -204,7 +204,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b  text-center border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b whitespace-nowrap text-center border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Price
                                         <span v-if="currency.length > 0"
