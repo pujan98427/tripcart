@@ -55,7 +55,7 @@ watch(
 const CheckoutTo = (url) => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
-        event: "begin_purchase",
+        event: "begin_checkout",
         ecommerce: {
             transaction_id: "T12345",
             currency: "USD",
