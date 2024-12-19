@@ -13,7 +13,7 @@ class ClientAccountDetail extends Component
     public $last_name = '';
     public $current_password;
     public $new_password;
-    public $password_confirmation;
+    public $new_password_confirmation;
 
     // Validation rules
     protected $rules = [
@@ -21,7 +21,7 @@ class ClientAccountDetail extends Component
         'last_name' => 'required|string|max:100',
         'current_password' => 'required|string',
         'new_password' => 'required|string|min:8|confirmed',
-        'password_confirmation' => 'required|string|min:8',
+        'new_password_confirmation' => 'required|string|min:8',
     ];
 
     // Mount method to populate initial data if needed
@@ -40,10 +40,10 @@ class ClientAccountDetail extends Component
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
         ];
-        if ($this->current_password || $this->new_password || $this->password_confirmation) {
+        if ($this->current_password || $this->new_password || $this->new_password_confirmation) {
             $rules['current_password'] = 'required|string';
             $rules['new_password'] = 'required|string|min:8|confirmed';
-            $rules['password_confirmation'] = 'required|string|min:8';
+            $rules['new_password_confirmation'] = 'required|string|min:8';
         }
         return $rules;
     }
@@ -57,7 +57,7 @@ class ClientAccountDetail extends Component
             $user->name = "$this->first_name $this->last_name";
 
             // Handle password change
-            if ($this->current_password || $this->new_password || $this->password_confirmation) {
+            if ($this->current_password || $this->new_password || $this->new_password_confirmation) {
                 if (!Hash::check($this->current_password, $user->password)) {
                     session()->flash('error', 'The current password you entered is incorrect.');
                     return;

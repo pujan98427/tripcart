@@ -129,7 +129,7 @@
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
             <div class="sm:basis-[280px] inline-flex items-center gap-1.5">
                 <label
-                    for="password_confirmation"
+                    for="new_password_confirmation"
                     class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
                 >
                     Confirm New Password
@@ -138,12 +138,12 @@
             <div class="sm:flex-1">
                 <input
                     type="password"
-                    id="password_confirmation"
-                    wire:model="password_confirmation"
+                    id="new_password_confirmation"
+                    wire:model="new_password_confirmation"
                     placeholder="********"
                     class="rounded shadow-1 h-14 border border-[rgb(var(--base-color-20))] text-[rgb(var(--base-color-100))] placeholder-[rgb(var(--base-color-50))] text-sm py-2.5 px-4 w-full"
                 />
-                <x-validationErrorMessage props="password_confirmation" />
+                <x-validationErrorMessage props="new_password_confirmation" />
             </div>
         </div>
 
