@@ -101,7 +101,7 @@
                 // Show loading spinner and disable the button
                 showLoading(submitButton);
                 try {
-                    const response = await axios.patch(
+                    const response = await axios.put(
                         '{{ secureURL(route("client.save.password", $client->remember_token)) }}',
                         Object.fromEntries(formData.entries()),
                         {

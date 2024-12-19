@@ -87,7 +87,7 @@
                 showLoading(submitButton);
 
                 try {
-                    const response = await axios.patch(
+                    const response = await axios.put(
                         '{{ secureURL(route("client.forgot.password.link")) }}',
                         Object.fromEntries(formData.entries()),
                         {
