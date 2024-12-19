@@ -16,7 +16,7 @@
                 @endif
             </button>
             @if (count($groupDiscounts) > 0)
-                <div class="text-tc_sm absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                <div class="text-tc_sm absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none custom-transition"
                     style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                     <span
                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4  -translate-x-2/4  border-transparent border-b-white "></span>

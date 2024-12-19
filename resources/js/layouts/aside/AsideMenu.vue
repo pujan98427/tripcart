@@ -644,7 +644,7 @@ onBeforeMount(() => {
                         </span>
                     </div>
                     <ul
-                        class="fixed left-[-9999px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg invisible opacity-0 group-hover:left-[260px] group-hover:opacity-100 group-hover:visible"
+                        class="fixed left-[-9999px] w-[250px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg invisible opacity-0 group-hover:left-[260px] group-hover:opacity-100 group-hover:visible"
                     >
                         <li class="mb-1">
                             <span

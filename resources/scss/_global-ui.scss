@@ -346,3 +346,6 @@ option[disabled]:not([value="null"]) {
 .cdx-alert{
     margin: .4em 0;
 }
+.custom-transition {
+    transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
+  }
