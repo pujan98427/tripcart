@@ -86,4 +86,4 @@
             }
         });
     </script>
-@endsection
+@endpush
