@@ -134,7 +134,7 @@ watch(filters, (newValue) => {
                     </div>
                     <div v-else>
                         <div
-                            class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1367px]:overflow-x-auto max-[1367px]:overflow-y-hidden"
                         >
                             <EmptyCase v-if="!customerLists?.data?.length" title="You do not have any customers at this time."></EmptyCase>
                             <table v-else class="w-full rounded-lg">
@@ -211,7 +211,7 @@ watch(filters, (newValue) => {
                                                         class="flex items-center pl-8"
                                                     >
                                                         <span
-                                                            class="align-middle inline-block overflow-hidden flex-1"
+                                                            class="align-middle inline-block overflow-hidden flex-1 whitespace-nowrap"
                                                         >
                                                             <a
                                                                 target="_blank"
@@ -225,17 +225,14 @@ watch(filters, (newValue) => {
                                                     </div>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-base-70 w-[270px] text-sm text-left whitespace-nowrap"
+                                                    class="px-6 py-4 text-base-70 w-[270px] text-sm text-left "
                                                 >
-                                                    <a
-                                                        target="_blank"
-                                                        class="line-clamp-2 text-base-70 hover:text-primary-100"
-                                                    >
+                                                    
                                                         {{ customer.email }}
-                                                    </a>
+                                                    
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-sm text-base-70 w-[270px] text-left whitespace-nowrap"
+                                                    class="px-6 py-4 text-sm text-base-70 w-[270px] text-left "
                                                 >
                                                     {{ customer.trip }}
                                                 </td>
@@ -276,7 +273,7 @@ watch(filters, (newValue) => {
                                 </tbody>
                             </table>
                         </div>
-                        <Pagination :meta="customerLists?.meta??{}" :class="'pb-0'" :links="customerLists?.links??{}" @button-clicked="paginationData"></Pagination>
+                        <Pagination :meta="customerLists?.meta??{}" :class="'pb-0 !px-0'" :links="customerLists?.links??{}" @button-clicked="paginationData"></Pagination>
                     </div>
                 </div>
                 <DeleteModal v-if="showDeleteModal" @confirm-delete="confirmDelete" @cancel-delete="showDeleteModal = false; deleteId = null;"/>
