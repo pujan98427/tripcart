@@ -209,7 +209,7 @@ function selectThisImage(image, socialType = null) {
     <Layout>
         <Header />
         <main class="">
-            <AsideMenu />
+            <AsideMenu  />
             <section class="pl-[282px]">
                 <div
                     class="max-w-[1139px] p-8 pb-[220px] relative bg-white mx-auto"
@@ -324,7 +324,7 @@ function selectThisImage(image, socialType = null) {
                             ></div>
                         </div>
                         <div
-                            class="fixed left-[282px] right-0 bg-white z-[9999] bottom-0"
+                            class="fixed left-[282px] right-0 bg-white z-[999] bottom-0"
                         >
                             <div class="max-w-[1139px] px-8 pb-8 mx-auto">
                                 <div
