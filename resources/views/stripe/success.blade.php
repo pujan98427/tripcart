@@ -74,3 +74,16 @@
         </a>
     </div>
 @endsection
+@push('scripts')
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: "purchase",
+            ecommerce: {
+                transaction_id: "T12345",
+                currency: "USD",
+                value: 100.00,
+            }
+        });
+    </script>
+@endsection

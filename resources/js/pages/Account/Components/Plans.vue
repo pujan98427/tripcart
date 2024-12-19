@@ -53,6 +53,15 @@ watch(
 );
 
 const CheckoutTo = (url) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: "begin_purchase",
+        ecommerce: {
+            transaction_id: "T12345",
+            currency: "USD",
+            value: 100.00,
+        }
+    });
     window.location.href = url;
 };
 </script>
