@@ -353,7 +353,7 @@ const saveNote = (note) => {
                                             </label>
                                         </div>
                                     </div>
-                                  <div class="border-t activities-editor border-base-20 mt-4 pt-6 min-h-[220]">
+                                  <div class="border-t activities-editor border-base-20 mt-4 pt-6 ">
                                     <Editor
                                       :note="formData.description"
                                       @save-note="saveNote"
