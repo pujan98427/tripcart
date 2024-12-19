@@ -6,16 +6,13 @@
 
     <div class="my-10 md:my-20" >
         <div class="max-w-[547px] w-full px-4 rounded-lg mx-auto">
-            <div
-            class="text-[rgb(var(--base-color-100))]  bg-alert-yellow/5 text-tc_sm font-medium  p-4 w-full border border-alert-yellow rounded-lg"
-        >
-           
-            <span>
-                If an account with that email exist, we’ll send you a link
-                    to reset your password. Please check your inbox including
-                spam/junk folder.
-            </span>
-        </div>
+            <div id="password-reset-info" class="text-[rgb(var(--base-color-100))]  bg-alert-yellow/5 text-tc_sm font-medium  p-4 w-full border border-alert-yellow rounded-lg hidden">           
+                <span>
+                    If an account with that email exist, we’ll send you a link
+                        to reset your password. Please check your inbox including
+                    spam/junk folder.
+                </span>
+            </div>
             <h2 class="mt-6 text-tc_2xl ">Reset your Password</h2>
             <div class="border-t border-[rgb(var(--base-color-20))] mt-4 mb-6"></div>
             <form class="" id="forgetPassword">
@@ -100,8 +97,8 @@
                         },
                     );
                     if (response.data.status == 'success') {
-                        const successWrapper = document.getElementById('success-toast-body');
-                        successWrapper.classList.remove('hidden');
+                        document.getElementById('success-toast-body')?.classList?.remove('hidden');
+                        document.getElementById('password-reset-info')?.classList?.remove('hidden');
                         setTimeout(() => {
                             hideSuccessAlert()
                         }, 5000);
@@ -139,6 +136,7 @@
             const errorWrapper = document.getElementById('error-block-wrapper').classList.add('hidden');
             button.disabled = true;
             document.querySelector('.spinner')?.classList.add('!inline-block');
+            document.getElementById('password-reset-info')?.classList?.add('hidden');
             hideSuccessAlert();
         }
 
@@ -148,8 +146,7 @@
         }
 
         function hideSuccessAlert(){
-            const successWrapper = document.getElementById('success-toast-body');
-            successWrapper.classList.add('hidden');
+            document.getElementById('success-toast-body')?.classList?.add('hidden');
         }
     </script>
 @endpush
