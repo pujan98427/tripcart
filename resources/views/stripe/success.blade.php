@@ -73,8 +73,6 @@
             Return to Home
         </a>
     </div>
-@endsection
-@push('scripts')
     <script>
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
@@ -86,4 +84,4 @@
             }
         });
     </script>
-@endpush
+@endsection
