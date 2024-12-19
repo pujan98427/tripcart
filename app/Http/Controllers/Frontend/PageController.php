@@ -330,10 +330,10 @@ class PageController extends Controller
 
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
-                EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency,
+                EmailContentFormattingService::sendMail($customFormSetting, $request->except(['pageable_id', 'pageable_type']), $agency,
                     $customFormFields);
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
-                    $request->all(), $agency, $customFormFields));
+                    $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
