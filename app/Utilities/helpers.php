@@ -192,13 +192,16 @@ if (!function_exists('secureURL')) {
         if ($url) {
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
-                return preg_replace('/^http:/i', 'https:', $url);
+                $url= preg_replace('/^http:/i', 'https:', $url);
             } else {
                 // Use Laravel's secure_url helper for paths
-                return secure_url($url);
+                $url= secure_url($url);
             }
         }
-        return '';
+        if(env('APP_ENV')=='local'){
+            return str_replace('https:', 'http:', $url);
+        }
+        return $url;
     }
 }
 

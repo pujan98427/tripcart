@@ -108,7 +108,7 @@
         showLoading(submitButton);
         try {
             const response = await axios.patch(
-                '{{ route('client.login') }}',
+                '{{ secureURL(route("client.login")) }}',
                 Object.fromEntries(formData.entries()),
                 {
                     headers: {

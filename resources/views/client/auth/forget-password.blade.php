@@ -88,7 +88,7 @@
 
                 try {
                     const response = await axios.patch(
-                        '{{ route("client.forgot.password.link") }}',
+                        '{{ secureURL(route("client.forgot.password.link")) }}',
                         Object.fromEntries(formData.entries()),
                         {
                             headers: {

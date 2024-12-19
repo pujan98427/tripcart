@@ -102,7 +102,7 @@
                 showLoading(submitButton);
                 try {
                     const response = await axios.patch(
-                        '{{ route("client.save.password", $client->remember_token) }}',
+                        '{{ secureURL(route("client.save.password", $client->remember_token)) }}',
                         Object.fromEntries(formData.entries()),
                         {
                             headers: {
