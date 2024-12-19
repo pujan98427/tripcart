@@ -66,7 +66,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                {{$translations['Add-ons']}}
+                                {{ $translations['Add-ons'] }}
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -116,7 +116,7 @@
                                 </svg>
                             </span>
                             <span>
-                                {{$translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.']}}
+                                {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
                             </span>
                         </div>
                         <div>
@@ -243,7 +243,7 @@
 
                                 <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4">
-                                        {{$translations['Book Now']}}
+                                        {{ $translations['Book Now'] }}
                                     </x-button>
                                 </div>
                             </form>
@@ -364,7 +364,7 @@
                                 element,
                                 `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
                             );
-                        }else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                        } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
                             hasErrors = true;
                             handleError(
                                 element,
