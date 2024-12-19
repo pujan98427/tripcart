@@ -70,10 +70,10 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
-        $formattedStartDate    = isset($params['on'])?$params['on']:DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
-        if($trip->type=="single day" && isset($params['time'])){
-            $formattedStartDate = "$formattedStartDate ".$params['time'].":00";
-        }else{
+        $formattedStartDate    = isset($params['on']) ? $params['on'] : DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        if ($trip->type == "single day" && isset($params['time'])) {
+            $formattedStartDate = "$formattedStartDate " . $params['time'] . ":00";
+        } else {
             $formattedStartDate = "$formattedStartDate 00:00:00";
         }
         $bookingsCount         = BookingService::getAvailableBookingCount(
@@ -236,7 +236,7 @@ class TripSummary extends Component
             foreach ($tempPrice as $temp) {
                 foreach ($this->priceCategories as $category) {
                     if ($category->id === $temp['category_id']) {
-                       $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
+                        $discount_condition_check         = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                         $this->initialPriceForReference[] = [
                             'label'                 => $category->localized ?? $category->label,
                             'category'              => $category->id,
@@ -342,6 +342,4 @@ class TripSummary extends Component
             $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
     }
-
-
 }

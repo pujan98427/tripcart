@@ -70,6 +70,11 @@ class DepositAmount extends Component
     public function changePaymentMethod($type)
     {
         $this->paymentMethod = $type;
+        if ($type == 'book_now_and_pay_later') {
+            Session::put('paymentOption', 'full');
+            $this->paymentOption = 'full';
+            $this->dispatch('update-deposit-amount', 'full');
+        }
     }
 
     #[On('update-deposit')]
