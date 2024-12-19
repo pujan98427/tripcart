@@ -18,15 +18,17 @@ if ($agency) {
     Route::group(['prefix' => "$clientAccount", 'as' => 'client.'], function () {
         Route::get("/", [ClientController::class, 'clientAccount'])->name('account');
         Route::get("/forget-password", [ClientController::class, 'forgotPassword'])->name('forgot.password');
-        Route::put("/forget-password-link", [ClientController::class, 'forgotPasswordLinker'])->name('forgot.password.link');
         Route::get("/{remember_token}/forget-password", [ClientController::class, 'setForgotPassword'])->name('set.forgot.password');
-        Route::put("/save-password/{remember_token}", [ClientController::class, 'savePassword'])->name('save.password');
         Route::get("/email/{slug}/verify", [ClientController::class, 'VerifyEmail'])->name('verify.email');
         Route::get("/set/{remember_token}/password", [ClientController::class, 'setPassword'])->name('set.password');
-        Route::put("/in-attempt", [AuthController::class, 'login'])->name('login');
         Route::group(['middleware' => ['auth:client']], function () {
             Route::get("/dashboard", [DashboardController::class, 'index'])->name('dashboard');
             Route::any("/out-attempt", [AuthController::class, 'logout'])->name('logout');
         });
+    });
+    Route::group(['prefix' => "api/v1/$clientAccount", 'as' => 'client.'], function () {
+        Route::post("/forget-password-link", [ClientController::class, 'forgotPasswordLinker'])->name('forgot.password.link');
+        Route::post("/save-password/{remember_token}", [ClientController::class, 'savePassword'])->name('save.password');
+        Route::post("/in-attempt", [AuthController::class, 'login'])->name('login');
     });
 }
