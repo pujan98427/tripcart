@@ -74,12 +74,14 @@ class EmailLogController extends Controller
             })
             // Filter by email within JSON `customer_details` in the related sequenceEntry
             ->when($filterValue, function ($query) use ($filterValue) {
-                $query->where('subject', 'like','%' . $filterValue . '%')
-                    ->orWhereHas('sequenceEntry', function ($query) use ($filterValue) {
-                    $query->whereRaw(
-                        "LOWER(JSON_UNQUOTE(JSON_EXTRACT(JSON_UNQUOTE(customer_details), '$.email'))) LIKE ?",
-                        ['%' . strtolower($filterValue) . '%']
-                    );
+                $query->where(function($query) use($filterValue){
+                    $query->where('subject', 'like','%' . $filterValue . '%')
+                        ->orWhereHas('sequenceEntry', function ($query) use ($filterValue) {
+                            $query->whereRaw(
+                                "LOWER(JSON_UNQUOTE(JSON_EXTRACT(JSON_UNQUOTE(customer_details), '$.email'))) LIKE ?",
+                                ['%' . strtolower($filterValue) . '%']
+                            );
+                        });
                 });
             })
             // Apply status filter if provided
