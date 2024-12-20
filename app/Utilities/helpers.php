@@ -12,26 +12,29 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
 
-if (!function_exists('ensureStorageWritable')) {
+if (!function_exists('ensureStorageHasCorrectPermissions')) {
     /**
-     * Ensure the storage directory is writable.
-     *
-     * @param string $storagePath
+     * Ensure the storage directory has 777 permissions.
      */
-    function ensureStorageWritable($storagePath)
+    function ensureStorageHasCorrectPermissions()
     {
-        if (!is_writable($storagePath)) {
-            // Set permissions to 777 if the directory is not writable.
-            chmod($storagePath, 777);
+        $storagePath = storage_path();
+
+        // Check if the current permissions are not 777
+        if (substr(sprintf('%o', fileperms($storagePath)), -3) !== '777') {
+            chmod($storagePath, 0777); // Set permissions to 777
+            Log::info("Permissions for storage set to 777.");
         }
     }
 }
+
 
 /**
  * Generate the throttle key.
