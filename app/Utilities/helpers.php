@@ -28,7 +28,7 @@ if (!function_exists('ensureStorageWritable')) {
     {
         if (!is_writable($storagePath)) {
             // Set permissions to 777 if the directory is not writable.
-            chmod($storagePath, 0777);
+            chmod($storagePath, 777);
         }
     }
 }
