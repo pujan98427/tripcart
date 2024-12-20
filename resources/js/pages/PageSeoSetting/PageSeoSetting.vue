@@ -999,7 +999,7 @@ const generalDescriptionPercentage = computed(() =>
                                             "
                                         >
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                 @click.prevent="openSeoGallery"
                                             >
                                                 <span
@@ -1227,7 +1227,7 @@ const generalDescriptionPercentage = computed(() =>
                                             "
                                         >
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                 @click.prevent="openSeoGallery"
                                             >
                                                 <span
@@ -1603,5 +1603,5 @@ const generalDescriptionPercentage = computed(() =>
     </Modal>
 </template>
 <style lang="scss" scoped>
-@import "../../../scss/font/arial.scss";
+@use "../../../scss/font/arial.scss";
 </style>

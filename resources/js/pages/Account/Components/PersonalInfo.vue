@@ -242,7 +242,7 @@ watch(
                         class="text-sm font-semibold text-base-100"
                         >Profile Picture
                         <span
-                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                            class="align-text-top inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                         >
                             <HelpToolSvg />
                             <ToolTip
@@ -563,7 +563,7 @@ watch(
         </form>
         <div
             v-if="can('travel_admin')"
-            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8"
+            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8 hidden"
         >
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>

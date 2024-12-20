@@ -349,11 +349,11 @@
                                             class="flex gap-1 items-center justify-between mt-4 font-semibold"
                                         >
                                             <span
-                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="minPrice"
                                             ></span>
                                             <span
-                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="maxPrice"
                                             ></span>
                                         </div>
@@ -416,11 +416,11 @@
                                             class="flex gap-1 items-center justify-between mt-4 font-semibold"
                                         >
                                             <span
-                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="startDuration"
                                             ></span>
                                             <span
-                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="endDuration"
                                             ></span>
                                         </div>
@@ -445,7 +445,7 @@
                 <div class="flex items-center search-item basis-[57px]">
                     <a
                         id="searchButton"
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded"
                         href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . "?destination=" : "/" }}"
                         aria-label="link"
                     >

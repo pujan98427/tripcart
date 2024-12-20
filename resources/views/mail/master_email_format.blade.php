@@ -17,6 +17,9 @@
 
                 font-family: 'Inter', sans-serif;
             }
+            .max-w-\[150px\] {
+                max-width: 150px;
+            }
             @media only screen and (max-width: 600px) {
                 .inner-body {
                     width: 100% !important;
@@ -34,7 +37,7 @@
             }
             p {
                 font-size: 16px !important;
-                color: #556575 !important;
+                color: #111322 !important;
             }
 
             .text-center {
@@ -80,6 +83,11 @@
                 margin-top: 16px;
                 margin-bottom: 0;
             }
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
+         
 
             .text-primary-100 {
                 color: rgba(42, 133, 255, 1);
@@ -118,14 +126,19 @@
             }
 
             .text-base-100 {
-                color: rgab(17, 19, 34, 1);
+                color: #111322 !important;
+            }
+            .text-base-70 {
+                color: #4A5578 !important;
+            }
+            .text-sm {
+                font-size: 14px;
             }
 
             .p-8 {
                 padding: 32px;
             }
-            .[rgb(var(--base-color-80))] {
-                --tw-text-opacity: 1;
+            .text-base-80 {
                 color: rgba(74, 85, 120, 1);
             }
             .max-w-\[590px\] {
@@ -165,7 +178,9 @@
             .p-4 {
                 padding: 16px;
             }
-
+            .p-6 {
+                padding: 24px;
+            }
             img {
                 max-width: 100%;
             }
@@ -276,9 +291,6 @@
                 margin-right: 12px;
             }
 
-            .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 16px;
-            }
 
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 24px;
@@ -314,6 +326,16 @@
             .font-medium {
                 font-weight: 500;
             }
+            .  .border-b {
+        border-bottom-width: 1px;
+    }
+    .border-t {
+        border-top-width: 1px;
+    }
+
+            .font-semibold {
+    font-weight: 600;
+}
 
             .transition-all {
                 transition-property: all;
@@ -393,7 +415,7 @@
                                 >
                                     @if ($email_header_footer_setting['header_image'] != null)
                                         <img
-                                            class=""
+                                            class="max-w-[150px] mx-auto"
                                             src="{{ $email_header_footer_setting['header_image'] }}"
                                             alt="Tripcart logo"
                                         />
@@ -405,7 +427,7 @@
                                         </span>
                                     @else
                                         <img
-                                            class=""
+                                            class="max-w-[150px] mx-auto"
                                             src="{{ asset('images/tripCartLogoPng.png') }}"
                                             alt="Tripcart logo"
                                         />
@@ -459,7 +481,7 @@
                                 >
                                     <tr>
                                         <td
-                                            class="default-header-color body"
+                                            class="default-header-color body mb-8"
                                             width="100%"
                                             cellpadding="0"
                                             cellspacing="0"

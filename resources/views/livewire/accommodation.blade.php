@@ -43,7 +43,7 @@
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
                             data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
-                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl  max-w-[260px]">
+                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded  max-w-[260px]">
                         @foreach($travellers as $quantity => $travellerLabel)
                             @if($quantity > $nomadTraveller && ($quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
                                 <option value="{{ $quantity }}" disabled>{{ $travellerLabel }}</option>

@@ -875,7 +875,7 @@ const dayNight = ref([
                         :key="index"
                     >
                         <div
-                            class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                            class="border border-base-30 flex-1 shadow-1 rounded p-5"
                         >
                             <Accordion>
                                 <template #AccodionTitle>

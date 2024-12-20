@@ -398,7 +398,7 @@ const saveNote = (note) => {
                                             </label>
                                         </div>
                                         <div
-                                            class="border-t destination-editor border-base-20 mt-4 pt-6 min-h-[220]"
+                                            class="border-t destination-editor border-base-20 mt-4 pt-6 "
                                         >
                                             <Editor
                                                 :note="formData.description"
@@ -435,7 +435,7 @@ const saveNote = (note) => {
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                 @click="
                                                     $refs.featuredImage.openDialog()
                                                 "

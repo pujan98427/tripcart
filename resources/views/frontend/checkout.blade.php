@@ -66,7 +66,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                {{$translations['Add-ons']}}
+                                {{ $translations['Add-ons'] }}
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -106,7 +106,7 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
+                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-lg">
                             <span class="">
                                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -116,7 +116,7 @@
                                 </svg>
                             </span>
                             <span>
-                                {{$translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.']}}
+                                {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
                             </span>
                         </div>
                         <div>
@@ -143,7 +143,7 @@
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
-                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4">
+                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
                                                     <span class="inline-flex gap-4 items-center">
                                                         @php
                                                             $payment_gateway_id = $defaultConsent
@@ -210,7 +210,7 @@
                                                 <input class="hidden simple-checkbox" type="checkbox" value="1"
                                                     name="consent" id="consent" />
                                                 <label for="consent"
-                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
+                                                    class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                             </span>
                                             <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
@@ -243,7 +243,7 @@
 
                                 <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4">
-                                        {{$translations['Book Now']}}
+                                        {{ $translations['Book Now'] }}
                                     </x-button>
                                 </div>
                             </form>
@@ -364,7 +364,7 @@
                                 element,
                                 `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
                             );
-                        }else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                        } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
                             hasErrors = true;
                             handleError(
                                 element,

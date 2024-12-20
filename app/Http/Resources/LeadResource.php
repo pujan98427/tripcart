@@ -20,7 +20,7 @@ class LeadResource extends JsonResource
             'slug'          => $this->slug,
             'page'          => $this->pageable->name ?? $this->pageable->title,
             'date'          => $this->date->format('M d, Y'),
-            'other_details' => $this->other_details,
+            'other_details' => json_decode($this->other_details),
             'custom_form'   => $this->customForm->title,
         ];
     }

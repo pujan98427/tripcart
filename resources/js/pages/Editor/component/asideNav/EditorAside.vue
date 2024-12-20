@@ -610,7 +610,7 @@ function checkAndUpdateContact(formValue, formField) {
                                         />
                                         <label
                                             :for="index"
-                                            class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                         >
                                             {{ option.text }}
                                         </label>
@@ -654,7 +654,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                 "
                                             >
                                                 <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                    class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                     @click.prevent="
                                                         toggleGallery(index)
                                                     "
@@ -829,12 +829,11 @@ function checkAndUpdateContact(formValue, formField) {
                                 </div>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4  min-h-[68px] [field-sizing:content]  "
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Enter text here"
                                         :name="block.name"
-                                        v-autoResize
                                     ></textarea>
                                 </fieldset>
                             </div>
@@ -1224,7 +1223,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                         for="gallery-upload"
                                                                     >
                                                                         <div
-                                                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                            class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                             @click.prevent="
                                                                                 toggleRepeaterGallery(
                                                                                     featureindex,
@@ -1650,7 +1649,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                                     for="gallery-upload"
                                                                                 >
                                                                                     <div
-                                                                                        class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                                        class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                                         @click.prevent="
                                                                                             toggleFieldsetRepeaterGallery(
                                                                                                 featureindex,
@@ -2045,7 +2044,7 @@ function checkAndUpdateContact(formValue, formField) {
                                         />
                                         <label
                                             :for="index"
-                                            class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                         >
                                             {{ option.text }}
                                         </label>

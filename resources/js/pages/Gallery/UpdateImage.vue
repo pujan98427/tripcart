@@ -72,7 +72,7 @@ const updateImageInformation = (async () => {
                             v-model="image.caption"
                             cols="50"
                             placeholder="Add caption here"
-                            v-autoResize></textarea>
+                            ></textarea>
                         <ValidationError v-if="ValidationErrors.caption" :errors="ValidationErrors.caption" />
                     </div>
                     <div class="text-right">

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Frontend;
 
 use App\Models\CustomFormField;
 use App\Models\Feature;
+use App\Rules\MobileNumber;
 use App\Rules\ReCaptchaV2;
 use App\Rules\ReCaptchaV3;
 use Illuminate\Foundation\Http\FormRequest;
@@ -26,7 +27,11 @@ class CustomFormRequest extends FormRequest
     public function rules(): array
     {
         $feature = Feature::where('agency_id', agency("id"))->first();
-        $rules   = [];
+        $rules   = [
+            'custom_form_id' => 'required|exists:custom_forms,id',
+            'pageable_id'    => 'required',
+            'pageable_type'  => 'required',
+        ];
 
         if ($feature && $feature->is_reCaptcha_enabled){
             if ($feature->reCaptcha_version === 'v3') {
@@ -40,9 +45,19 @@ class CustomFormRequest extends FormRequest
             ->where('custom_form_id', request('custom_form_id'))
             ->get();
 
+
         foreach ($customFormFields as $customFormField) {
             if ($customFormField->is_required && $customFormField->is_active) {
                 $rules[$customFormField->slug] = 'required';
+            }
+            if ($customFormField->slug == "name") {
+                $rules[$customFormField->slug] = 'required|string|min:3|max:255';
+            }
+            if ($customFormField->slug == "email") {
+                $rules[$customFormField->slug] = 'required|email';
+            }
+            if ($customFormField->is_required && $customFormField->is_active && $customFormField->slug == "phone") {
+                $rules[$customFormField->slug] = ['required', new MobileNumber];
             }
         }
         return $rules;

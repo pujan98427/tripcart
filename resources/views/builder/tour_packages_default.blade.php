@@ -136,7 +136,7 @@
                                                     </svg>
                                                 </span>
                                                 <span>
-                                                    @if ($trip->defaultPrice !== null)
+                                                    @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >
@@ -246,7 +246,7 @@
                     link="true"
                     href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
                     outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
-                    class="py-3.5 px-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all section-btn"
+                    class="py-3.5 px-6 inline-block group relative w-full overflow-hidden  font-medium transition-all section-btn"
                 >
                     {{ $layout_settings[4]->value }}
                 </x-button>

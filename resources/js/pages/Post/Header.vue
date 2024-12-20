@@ -188,7 +188,8 @@ onUnmounted(() => {
                     <DropdownCard
                         v-if="expandDropdown"
                         :left="true"
-                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
+                        :pointedArrow="false"
+                        class="min-w-[295px] postSetting top-[calc(100%_+_29px)] showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >
                         <div class="post-sidebar">
@@ -202,7 +203,7 @@ onUnmounted(() => {
                                 </label>
                                 <div class="mt-1" v-if="!props.selectedImage">
                                     <div
-                                        class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                        class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                         @click.prevent="toggleImageModal"
                                     >
                                         <span

@@ -53,6 +53,28 @@ watch(
 );
 
 const CheckoutTo = (url) => {
+    const plan_info = plans.value.find(
+        (plan) =>
+            plan.annual_string === url.split("/")[1] ||
+            plan.monthly_string === url.split("/")[1],
+    );
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: "begin_checkout",
+        ecommerce: {
+            items: [
+                {
+                    id: useAuth.user._agency_key,
+                    item_name: plan_info.name+ " - " + (isYearlyPlan.value?"Yearly":"Monthly"),
+                    currency: "USD",
+                    price: "$"+(isYearlyPlan.value
+                        ? plan_info.annual_charge
+                        : plan_info.monthly_charge)+".00",
+                    quantity: 1
+                }
+            ]
+        }
+    });
     window.location.href = url;
 };
 </script>
@@ -65,7 +87,7 @@ const CheckoutTo = (url) => {
         ></div>
 
         <div
-            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-xl mb-6"
+            class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
             v-if="useAuth.user?.is_subscribed === false"
         >
             <div class="space-y-1">
@@ -159,7 +181,7 @@ const CheckoutTo = (url) => {
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <router-link
-                        class="group rounded-lg block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
+                        class="group rounded block text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"
                         :to="{ name: 'payment-history' }"
                         >View Transaction History</router-link
                     >

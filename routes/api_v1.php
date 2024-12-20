@@ -15,6 +15,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\EmailIntegrationController;
+use App\Http\Controllers\EmailLogController;
 use App\Http\Controllers\EmailNotificationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
@@ -400,6 +401,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
         Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
+        Route::get('/logs', [EmailLogController::class, 'index']);
+        Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);
     });
 
     /**

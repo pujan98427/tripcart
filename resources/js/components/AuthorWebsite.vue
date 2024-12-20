@@ -143,7 +143,7 @@ async function purgeAndClearCache() {
             <DropdownCard
                 v-if="expandDropdown"
                 id="website-list"
-                class="min-w-[185px] top-[calc(100%_+_5px)] !py-0 right-0"
+                class="min-w-[250px] top-[calc(100%_+_5px)] !py-0 left-2/4 -translate-x-2/4"
                 :pointedArrow="false"
                 @outside="outsideClicked"
             >

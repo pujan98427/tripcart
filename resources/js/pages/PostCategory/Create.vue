@@ -307,7 +307,7 @@ const requireSeo = ref(false);
                                                 Description
                                             </label>
                                         </div>
-                                        <div class="border-t category-editor border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <div class="border-t category-editor border-base-20 mt-4 pt-6 ">
                                           <Editor
                                             :note="formData.description"
                                             @save-note="saveNote"
@@ -349,7 +349,7 @@ const requireSeo = ref(false);
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                 @click.prevent="$refs.categoryImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
