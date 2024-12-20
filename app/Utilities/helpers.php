@@ -9,6 +9,7 @@ use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -704,5 +705,30 @@ if (!function_exists('agencySubscriptionTime')) {
         $currentDate = Carbon::now();
         $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
         return $subscriptionDurationInMonths;
+    }
+}
+
+
+if (!function_exists('authClientUser')) {
+    function authClientUser($key = '')
+    {
+        $authChecker = Auth::guard('client')->check();
+        if (!$key) {
+            return $authChecker ? Auth::guard('client')->user() : null;
+        }
+        if ($authChecker) {
+            $user = Auth::guard('client')->user();
+            if (in_array($key, ['first_name', 'last_name'])) {
+                $nameExplode = explode(' ', $user->name);
+                if ($key == 'first_name') {
+                    return isset($nameExplode[0]) ? $nameExplode[0] : null;
+                }
+                if ($key == 'last_name') {
+                    return isset($nameExplode[1]) ? $nameExplode[1] : (isset($nameExplode[0]) ? $nameExplode[0] : null);
+                }
+            }
+            return $user->{$key} ?? null;
+        }
+        return null;
     }
 }

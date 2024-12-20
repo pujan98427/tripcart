@@ -8,7 +8,6 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
 use Illuminate\Support\Facades\File;
-
 class AppServiceProvider extends ServiceProvider
 {
     /**
