@@ -101,6 +101,15 @@ if (!function_exists('decode')) {
     }
 }
 
+if (!function_exists('agencyLanguage')) {
+    function agencyLanguage()
+    {
+        if ($agency = agency()) {
+            return $agency->language->country_code;
+        }
+    }
+}
+
 if (!function_exists('generateMonthlyArray')) {
     function generateMonthlyArray()
     {
