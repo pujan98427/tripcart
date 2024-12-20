@@ -29,7 +29,7 @@ if (!function_exists('ensureStorageHasCorrectPermissions')) {
 
         // Check if the current permissions are not 777
         if (substr(sprintf('%o', fileperms($storagePath)), -3) !== '777') {
-            chmod($storagePath, 0777); // Set permissions to 777
+            chmod($storagePath, 777); // Set permissions to 777
             Log::info("Permissions for storage set to 777.");
         }
     }
