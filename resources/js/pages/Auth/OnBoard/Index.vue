@@ -139,8 +139,6 @@ onUnmounted(() => {
 
         <div class="flex item-center overflow-auto flex-1">
             <div class="sm:px-8 py-12 max-w-[594px] w-full m-auto">
-                <SiteBranding main classes="max-w-[164px]" class="mb-10" />
-
                 <router-view />
             </div>
         </div>

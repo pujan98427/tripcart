@@ -462,7 +462,7 @@ const switchUserAgency = async (agency, index) => {
     };
     const response = await switchAgency(payload);
     switch_agency_submitting.value = false;
-    window.location.reload();
+    window.location.href = "/dashboard";
 };
 
 const addNewAgency = async () => {
@@ -673,7 +673,6 @@ onBeforeMount(() => {
                         </span>
                     </div>
                     <ul
-
                         v-if="agenciesToggler"
                         class="fixed agencies-toggler w-[250px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg left-[260px]"
                     >
