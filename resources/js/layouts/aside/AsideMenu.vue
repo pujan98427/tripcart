@@ -320,6 +320,12 @@ const allMenuItems = [
                 description: "Manage tools and features",
                 onboarding: false,
             },
+            {
+                label: "Translation",
+                icon: false,
+                to: { name: "translation" },
+                onboarding: false,
+            },
         ],
     },
     {

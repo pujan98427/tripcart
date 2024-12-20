@@ -213,7 +213,7 @@ function fileSelected(file: Image) {
                     <DropdownCard
                         v-if="expandDropdown"
                         :left="true"
-                                 :pointedArrow="false"
+                            :pointedArrow="false"
                         class="min-w-[295px] top-[calc(100%_+_29px)] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >

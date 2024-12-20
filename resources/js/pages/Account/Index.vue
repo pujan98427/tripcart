@@ -73,12 +73,7 @@ const allMenuItems = [
         to: { name: "cache-settings" },
         permission: "admin_access | travel_admin",
     },
-    {
-        type: "ITEM",
-        label: "Translation",
-        to: { name: "translation" },
-        permission: "admin_access | travel_admin",
-    },
+    
 ];
 
 const route = useRoute();
