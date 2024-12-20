@@ -26,7 +26,7 @@ if (!function_exists('setStoragePermissions')) {
      * @param string $directory
      * @param int $permissions
      */
-    function setStoragePermissions($directory, $permissions = 777)
+    function setStoragePermissions($directory, $permissions = 0777)
     {
         if (!file_exists($directory)) {
             return;
