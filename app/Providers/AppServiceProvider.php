@@ -6,7 +6,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
-use App\Http\View\Composers\TranslationComposer;
 use App\Http\View\Composers\CustomScriptComposer;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
@@ -44,10 +43,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             '*', // This means the composer will be applied to all views
             CustomScriptComposer::class
-        );
-        View::composer(
-            '*', // This means the composer will be applied to all views
-            TranslationComposer::class
         );
     }
 
