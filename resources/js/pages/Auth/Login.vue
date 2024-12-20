@@ -129,6 +129,13 @@ const apprehendOAuthSignal = async (event) => {
     authStore
         .fetchUser()
         .then(async (user) => {
+            if(!authStore.isAgencyConfigured){
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: "user.registered",
+                    useremail: credentials.email,
+                });
+            }
             handlePostLogin();
         })
         .catch((error) => {});
