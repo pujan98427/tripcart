@@ -8,6 +8,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -49,14 +51,18 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function ensureStorageDirectoriesExist()
     {
-        $logPath = storage_path('logs');
-
-        if (!File::exists($logPath)) {
-            File::makeDirectory($logPath, 0777, true, true); // Create the directory with 777 permissions
-        }
-
-        if (!is_writable($logPath)) {
-            chmod($logPath, 0777); // Ensure the directory is writable
+        $paths = ['logs','framework/cache','framework/sessions','framework/testing','framework/views'];
+        foreach($paths as $path){
+            $permDir = storage_path($path);
+            if (!File::exists($permDir)) {
+                File::makeDirectory($permDir, 0777, true, true); // Create the directory with 777 permissions
+                Log::info("New Directory : $permDir with permission 0777");
+            }
+    
+            if (!is_writable($permDir)) {
+                chmod($permDir, 0777); // Ensure the directory is writable
+                Log::info("Permission reset 0777 to $permDir");
+            }
         }
     }
 }
