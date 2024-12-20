@@ -9,50 +9,12 @@ use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-
-
-if (!function_exists('setStoragePermissions')) {
-    /**
-     * Recursively set permissions for a directory.
-     *
-     * @param string $directory
-     * @param int $permissions
-     */
-    function setStoragePermissions($directory, $permissions = 0777)
-    {
-        if (!file_exists($directory)) {
-            return;
-        }
-
-        // Set permissions for the directory itself
-        chmod($directory, $permissions);
-
-        // Recursively set permissions for all files and subdirectories
-        foreach (scandir($directory) as $item) {
-            if ($item === '.' || $item === '..') {
-                continue;
-            }
-
-            $path = $directory . DIRECTORY_SEPARATOR . $item;
-
-            if (is_dir($path)) {
-                setStoragePermissions($path, $permissions);
-            } else {
-                chmod($path, $permissions);
-            }
-        }
-    }
-}
-
-
 
 /**
  * Generate the throttle key.
@@ -164,31 +126,6 @@ if (!function_exists('generateMonthlyArray')) {
     }
 }
 
-if (!function_exists('authClientUser')) {
-    function authClientUser($key = '')
-    {
-        $authChecker = Auth::guard('client')->check();
-        if (!$key) {
-            return $authChecker ? Auth::guard('client')->user() : null;
-        }
-        if ($authChecker) {
-            $user = Auth::guard('client')->user();
-            if (in_array($key, ['first_name', 'last_name'])) {
-                $nameExplode = explode(' ', $user->name);
-                if ($key == 'first_name') {
-                    return isset($nameExplode[0]) ? $nameExplode[0] : null;
-                }
-                if ($key == 'last_name') {
-                    return isset($nameExplode[1]) ? $nameExplode[1] : (isset($nameExplode[0]) ? $nameExplode[0] : null);
-                }
-            }
-            return $user->{$key} ?? null;
-        }
-        return null;
-    }
-}
-
-
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
     {
@@ -229,16 +166,13 @@ if (!function_exists('secureURL')) {
         if ($url) {
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
-                $url= preg_replace('/^http:/i', 'https:', $url);
+                return preg_replace('/^http:/i', 'https:', $url);
             } else {
                 // Use Laravel's secure_url helper for paths
-                $url= secure_url($url);
+                return secure_url($url);
             }
         }
-        if(env('APP_ENV')=='local'){
-            return str_replace('https:', 'http:', $url);
-        }
-        return $url;
+        return '';
     }
 }
 
