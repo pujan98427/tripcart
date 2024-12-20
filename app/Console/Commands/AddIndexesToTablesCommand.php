@@ -33,7 +33,7 @@ class AddIndexesToTablesCommand extends Command
         $indexes = [
             [
                 'table' => 'agencies',
-                'columns' => ['title', 'has_custom_domain']
+                'columns' => ['title', 'has_custom_domain', 'site_password', 'trial_ends_at']
             ], [
                 'table' => 'agency_navigations',
                 'columns' => ['title', 'preview_items']
