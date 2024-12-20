@@ -7,6 +7,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
+use Illuminate\Support\Facades\File;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        setStoragePermissions(storage_path());
+        $this->ensureStorageDirectoriesExist();
         Str::macro('slugify', function ($modelClass, ...$args) {
             $slugField = 'slug';
 
@@ -42,5 +43,21 @@ class AppServiceProvider extends ServiceProvider
             '*', // This means the composer will be applied to all views
             CustomScriptComposer::class
         );
+    }
+
+    /**
+     * Ensure storage/logs directory exists and has correct permissions.
+     */
+    protected function ensureStorageDirectoriesExist()
+    {
+        $logPath = storage_path('logs');
+
+        if (!File::exists($logPath)) {
+            File::makeDirectory($logPath, 0777, true, true); // Create the directory with 777 permissions
+        }
+
+        if (!is_writable($logPath)) {
+            chmod($logPath, 0777); // Ensure the directory is writable
+        }
     }
 }
