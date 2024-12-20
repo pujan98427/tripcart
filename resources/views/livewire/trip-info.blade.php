@@ -118,7 +118,7 @@
                             </span>
                         @else
                             @if($tripInfo['slug']=='difficulty')
-                                <a href="{{ $tripInfo['link'] }}" class="text-[rgb(var(--base-color-80))] text-tc_sm mt-0.5 value flex gap-1 items-center">
+                                <a href="{{ $tripInfo['link'] }}" class="text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--primary-color-100))] text-tc_sm mt-0.5 value flex gap-1 items-center">
                                     {{ $tripInfo["value"] }}
                                 @if ($tripInfo["tooltip"])
                                     <span
