@@ -224,6 +224,14 @@ let routes = [
         },
     },
     {
+        path: "/translation",
+        name: "translation",
+        component: importPageFromDir("Translation", "Index"),
+        meta: {
+            title: "Translation",
+        },
+    },
+    {
         path: "/payment-unsuccessful",
         name: "payment-unsuccessful",
         component: importPage("PaymentUnsuccessful"),
