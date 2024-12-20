@@ -18,22 +18,17 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
 
-if (!function_exists('ensureWritableLogFile')) {
+if (!function_exists('ensureStorageWritable')) {
     /**
-     * Ensure the storage log file is writable.
+     * Ensure the storage directory is writable.
      *
-     * @param string $filePath
+     * @param string $storagePath
      */
-    function ensureWritableLogFile($filePath)
+    function ensureStorageWritable($storagePath)
     {
-        if (!file_exists($filePath)) {
-            // If the file does not exist, create it.
-            file_put_contents($filePath, '');
-        }
-
-        if (!is_writable($filePath)) {
-            // Set permissions to 777 if not writable.
-            chmod($filePath, 0777);
+        if (!is_writable($storagePath)) {
+            // Set permissions to 777 if the directory is not writable.
+            chmod($storagePath, 0777);
         }
     }
 }
