@@ -1,5 +1,5 @@
 <div class="hr mt-5 mb-6"></div>
-<strong class="text-6xl block text-center">Booking Confirmed!</strong>
+<strong class="text-6xl block text-center">Booking Summary!</strong>
 <p class="  mt-2 text-center">Order Number #{{ $booking->booking_id }}</p>
 <div class="hr mt-6 mb-8"></div>
 <div class="space-y-4 bg-primary-10 rounded-lg p-6">

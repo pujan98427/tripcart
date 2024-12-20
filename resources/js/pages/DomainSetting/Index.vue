@@ -441,6 +441,12 @@ async function SaveCustomDomain() {
                                         >
                                         <p class="mt-3 text-base-80">CNAME</p>
                                     </div>
+                                    <div class="basis-[120px]">
+                                        <span for="" class="font-semibold"
+                                            >Host</span
+                                        >
+                                        <p class="mt-3 text-base-80">@</p>
+                                    </div>
                                     <div class="">
                                         <span for="" class="font-semibold"
                                             >Value</span
