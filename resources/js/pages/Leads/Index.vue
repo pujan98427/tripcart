@@ -16,6 +16,7 @@ import { deleteSingleLead, getCustomForms, getLeads } from "@/services/lead";
 import { useDebounceFn } from "@vueuse/core";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
 const toast = createToaster();
 const loading = ref(true);
@@ -46,6 +47,7 @@ const leads = ref<Array<any>>([]);
 const customForms = ref<Array<any>>([]);
 const logModal = ref(false);
 const viewLead = ref<any>({});
+const authStore = useAuthStore();
 
 onMounted(() => {
     fetchLeads();
@@ -244,8 +246,13 @@ function closeModal() {
                                                 >
                                                     <span
                                                         class="align-middle inline-block overflow-hidden flex-1"
+                                                        @click="
+                                                            logModal =
+                                                                !logModal; viewLead = lead"
                                                     >
-                                                        {{ lead.name }}
+                                                         <span class="line-clamp-1 hover:text-primary-100 cursor-pointer">
+                                                            {{ lead.name }}
+                                                         </span>
                                                     </span>
                                                 </td>
                                                 <td
@@ -256,7 +263,11 @@ function closeModal() {
                                                 <td
                                                     class="px-6 py-4 text-sm text-base-70 w-[302px] text-left whitespace-nowrap"
                                                 >
-                                                    {{ lead.page }}
+                                                    <a
+                                                        :href="`${authStore.user.agency_domain}/`"
+                                                        target="_blank">
+                                                        {{ lead.page_title }}
+                                                    </a>
                                                 </td>
 
                                                 <td
