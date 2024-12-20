@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        ensureStorageHasCorrectPermissions();
+        setStoragePermissions(storage_path());
         Str::macro('slugify', function ($modelClass, ...$args) {
             $slugField = 'slug';
 

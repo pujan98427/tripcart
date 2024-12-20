@@ -19,21 +19,39 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
 
-if (!function_exists('ensureStorageHasCorrectPermissions')) {
+if (!function_exists('setStoragePermissions')) {
     /**
-     * Ensure the storage directory has 777 permissions.
+     * Recursively set permissions for a directory.
+     *
+     * @param string $directory
+     * @param int $permissions
      */
-    function ensureStorageHasCorrectPermissions()
+    function setStoragePermissions($directory, $permissions = 777)
     {
-        $storagePath = storage_path();
+        if (!file_exists($directory)) {
+            return;
+        }
 
-        // Check if the current permissions are not 777
-        if (substr(sprintf('%o', fileperms($storagePath)), -3) !== '777') {
-            chmod($storagePath, 777); // Set permissions to 777
-            Log::info("Permissions for storage set to 777.");
+        // Set permissions for the directory itself
+        chmod($directory, $permissions);
+
+        // Recursively set permissions for all files and subdirectories
+        foreach (scandir($directory) as $item) {
+            if ($item === '.' || $item === '..') {
+                continue;
+            }
+
+            $path = $directory . DIRECTORY_SEPARATOR . $item;
+
+            if (is_dir($path)) {
+                setStoragePermissions($path, $permissions);
+            } else {
+                chmod($path, $permissions);
+            }
         }
     }
 }
+
 
 
 /**
