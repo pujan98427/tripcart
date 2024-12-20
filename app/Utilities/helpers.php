@@ -16,6 +16,27 @@ use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
+
+if (!function_exists('ensureWritableLogFile')) {
+    /**
+     * Ensure the storage log file is writable.
+     *
+     * @param string $filePath
+     */
+    function ensureWritableLogFile($filePath)
+    {
+        if (!file_exists($filePath)) {
+            // If the file does not exist, create it.
+            file_put_contents($filePath, '');
+        }
+
+        if (!is_writable($filePath)) {
+            // Set permissions to 777 if not writable.
+            chmod($filePath, 0777);
+        }
+    }
+}
+
 /**
  * Generate the throttle key.
  *
