@@ -18,7 +18,7 @@ import { useAccountStore } from "@/store/account.store";
 
 const authStore = useAuthStore();
 const accountStore = useAccountStore();
-const switch_agency_submitting = ref(false);
+const switch_agency_submitting = ref(-1);
 const agencies = ref(authStore.user?.agencies);
 const filterQuery = ref("");
 const filteredAgencies = ref([]);
@@ -125,25 +125,33 @@ watch(
                                         />
                                     </figure>
                                     <div class="">
-                                        <h3 class="text-lg leading-[28px]">
-                                            {{ agency.title }}
-                                        </h3>
-                                        <p
-                                            class="mt-1 text-base-50 text-sm leading-[20px]"
+                                        <h3
+                                            class="text-lg leading-[28px] hover:text-primary-100"
                                         >
-                                            {{ agency.full_domain }}
-                                        </p>
+                                            <a
+                                                href="#"
+                                                @click.prevent="
+                                                    openDashboard(agency, index)
+                                                "
+                                                >{{ agency.title }}
+                                            </a>
+                                        </h3>
+                                        <span
+                                            class="mt-1 text-base-50 hover:text-primary-100 text-sm inline-block leading-[20px]"
+                                        >
+                                            <a
+                                                href="#"
+                                                @click.prevent="
+                                                    openWebsite(
+                                                        agency.full_domain,
+                                                    )
+                                                "
+                                                >{{ agency.full_domain }}</a
+                                            >
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="inline-flex gap-4 items-center">
-                                    <Button
-                                        :outline="true"
-                                        @click.prevent="
-                                            openWebsite(agency.full_domain)
-                                        "
-                                    >
-                                        Visit Website
-                                    </Button>
                                     <Button
                                         class="inline-flex"
                                         :outline="true"
@@ -158,6 +166,14 @@ watch(
                                             "
                                             class="mt-0.5 mr-1"
                                         />Open Dashboard
+                                    </Button>
+                                    <Button
+                                        :outline="true"
+                                        @click.prevent="
+                                            openWebsite(agency.full_domain)
+                                        "
+                                    >
+                                        Visit Website
                                     </Button>
                                 </div>
                             </div>
