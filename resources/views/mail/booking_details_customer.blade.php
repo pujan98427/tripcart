@@ -120,7 +120,7 @@
         </div>
     @endif
     <div class="flex justify-between">
-        <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5]">
+        <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
             <span class="mr-3">
                 <img src='{{ asset('images/credit-card-02.png') }}' alt="" srcset="">
             </span>

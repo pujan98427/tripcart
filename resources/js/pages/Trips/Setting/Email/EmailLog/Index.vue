@@ -215,6 +215,11 @@ const updateSortType = () => {
                 <thead class="w-full">
                     <tr class="rounded-t-2xl bg-base-10">
                         <th
+                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
+                        >
+                            Date-Time
+                        </th>
+                        <th
                             class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                         >
                             <span class="inline-flex items-center gap-1 cursor-pointer" @click="updateSortType"
@@ -225,7 +230,6 @@ const updateSortType = () => {
                                 </span>
                             </span>
                         </th>
-
                         <th
                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                         >
@@ -235,12 +239,6 @@ const updateSortType = () => {
                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                         >
                             Status
-                        </th>
-
-                        <th
-                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
-                        >
-                            Date-Time
                         </th>
                         <th
                             class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
@@ -254,6 +252,11 @@ const updateSortType = () => {
                         <tr
                             class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                         >
+                            <td class="px-6 py-4 text-center text-base-70 text-sm">
+                                <span class="whitespace-nowrap">
+                                    {{ log.createdAt }}
+                                </span>
+                            </td>
                             <td
                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                             >
@@ -277,11 +280,6 @@ const updateSortType = () => {
                                     :class="log.status == 'Sent' ? 'text-alert-green bg-[#E6F5EE]' : 'text-alert-red bg-alert-red/10'"
                                     >{{ log.status }}</span
                                 >
-                            </td>
-                            <td class="px-6 py-4 text-center text-base-70 text-sm">
-                                <span class="whitespace-nowrap">
-                                    {{ log.createdAt }}
-                                </span>
                             </td>
 
                             <td class="px-6 py-4 text-center whitespace-nowrap">
@@ -347,8 +345,8 @@ const updateSortType = () => {
 
     <Modal v-if="logModal" title="Email Log" @closeModal="closeModal">
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center">
-            <div class="flex gap-4 items-center flex-1">
+        <div class="flex items-center gap-4">
+            <div class="flex gap-4 items-center w-full max-w-[375px] ">
                 <label for="" class="text-base-80 text-sm font-semibold"
                     >Status:</label
                 >
@@ -368,25 +366,25 @@ const updateSortType = () => {
             </div>
         </div>
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center">
-            <div class="flex-1">
+        <div class="flex items-center gap-4">
+            <div class="flex gap-4 items-center w-full max-w-[375px] ">
                 <label for="" class="text-base-80 text-sm font-semibold"
-                    >From
+                    >From:
                 </label>
-                <p class="text-sm text-base-80 mt-1 font-medium">
+                <p class="text-sm text-base-80  font-medium break-word">
                     {{ emailLogs.data[currentIndex].fromName }} &#x3c;{{ emailLogs.data[currentIndex].fromEmail }}&#x3e;
                 </p>
             </div>
-            <div class="flex-1">
+            <div class="flex gap-4 items-center flex-1">
                 <label for="" class="text-base-80 text-sm font-semibold"
                     >To:</label
                 >
-                <p class="text-sm mt-1 text-base-80 font-medium">{{ emailLogs.data[currentIndex].toEmail }}</p>
+                <p class="text-sm  text-base-80 font-medium">{{ emailLogs.data[currentIndex].toEmail }}</p>
             </div>
         </div>
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center">
-            <div class="flex gap-4 items-center flex-1">
+        <div class="flex items-center gap-4">
+            <div class="flex gap-4 items-center  w-full max-w-[375px]">
                 <label for="" class="text-base-80 text-sm font-semibold"
                     >Subject:</label
                 >
@@ -417,7 +415,9 @@ const updateSortType = () => {
             <div class="bg-primary-20 px-4 py-2 font-semibold">Subject</div>
             <p class="px-12 py-2 font-medium">{{ emailLogs.data[currentIndex].subject }}</p>
             <div class="bg-primary-20 px-4 py-2 font-semibold">Body</div>
-            <div v-html="emailLogs.data[currentIndex].body" class="p-4"></div>
+            <div class="px-12 py-4">
+                <div class="text-base bg-white border-base-30 rounded-lg space-y-4" v-html="emailLogs.data[currentIndex].body" ></div>
+            </div>
         </div>
     </Modal>
 </template>
