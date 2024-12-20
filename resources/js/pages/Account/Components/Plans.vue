@@ -53,6 +53,28 @@ watch(
 );
 
 const CheckoutTo = (url) => {
+    const plan_info = plans.value.find(
+        (plan) =>
+            plan.annual_string === url.split("/")[1] ||
+            plan.monthly_string === url.split("/")[1],
+    );
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: "begin_checkout",
+        ecommerce: {
+            items: [
+                {
+                    id: useAuth.user._agency_key,
+                    item_name: plan_info.name+ " - " + (isYearlyPlan.value?"Yearly":"Monthly"),
+                    currency: "USD",
+                    price: "$"+(isYearlyPlan.value
+                        ? plan_info.annual_charge
+                        : plan_info.monthly_charge)+".00",
+                    quantity: 1
+                }
+            ]
+        }
+    });
     window.location.href = url;
 };
 </script>
