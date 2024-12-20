@@ -101,7 +101,7 @@ const CheckoutTo = (url) => {
                         ></span>
                         has been expired.</span
                     >
-                    To continue using Tripcart, please
+                    Get first 3 months for just $1/month.
                     <router-link
                         :to="{ name: 'plans' }"
                         class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
