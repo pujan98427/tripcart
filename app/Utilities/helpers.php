@@ -105,7 +105,7 @@ if (!function_exists('agencyLanguage')) {
     function agencyLanguage()
     {
         if ($agency = agency()) {
-            return $agency->language->country_code;
+            return ($agency?->language->country_code) ?? 'en-GB';
         }
     }
 }
