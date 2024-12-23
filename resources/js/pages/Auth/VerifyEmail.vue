@@ -10,7 +10,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 
 const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
-const showResendButton = ref(true);
+const isResendLoading = ref(false);
 const updateMode = ref(false);
 const toast = createToaster();
 
@@ -21,12 +21,15 @@ onMounted(async () => {
 
 const resendVerificationEmail = async () => {
     try{
+        isResendLoading.value = true;
         const response = await sendVerificationEmail();
         if(response.status === 202){
             toast.success("An email for verification has been sent to you. Check your email.");
         }
     }catch (error){
         toast.error("Error while sending verification email.");
+    }finally{
+        isResendLoading.value = false;
     }
 };
 
@@ -43,14 +46,6 @@ const modifyVerificationEmail = async () => {
     }catch (error){
         toast.error(error?.response?.data?.message??"Error while sending verification email.");
     }    
-}
-
-function resendEmailVerification() {
-    showResendButton.value = false;
-    resendVerificationEmail();
-    setTimeout(() => {
-        showResendButton.value = true;
-    }, 60000);
 }
 </script>
 <template>
@@ -72,17 +67,13 @@ function resendEmailVerification() {
                             please reach out</span
                         >
                     </p>
-                    <p v-if="showResendButton" class="mt-8">
+                    <p class="mt-8">
                         <input type="email" class="mb-8" v-model="authStore.user.email" :disabled="!updateMode">
                         <Button @click="modifyVerificationEmail">{{ updateMode?'Save':'Update' }}</Button>
                         <Button
                             classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
-                            @click="resendEmailVerification"
-                        >Resend verification link
-                        </Button>
-                    </p>
-                    <p v-else class="mt-8">
-                        <Button classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100" disabled
+                            :disabled="isResendLoading"
+                            @click="resendVerificationEmail"
                         >Resend verification link
                         </Button>
                     </p>
