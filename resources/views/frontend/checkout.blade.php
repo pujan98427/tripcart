@@ -129,6 +129,12 @@
                                 @if ($acceptDepositPayment and $depositPayment)
                                     <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 @endif
+                                @php
+                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
+                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
+                                        $payment_gateway_id = $paymentGateways[0]->id;
+                                    }
+                                @endphp
 
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
@@ -139,18 +145,12 @@
                                                 *
                                             </span>
                                         </label>
-                                        {{-- @dd($paymentGateways) --}}
+                                        
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
                                                     class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">
-                                                        @php
-                                                            $payment_gateway_id = $defaultConsent
-                                                                ? $defaultConsent['payment_gateway_id']
-                                                                : $paymentGateways[0]['id'] ?? null;
-                                                        @endphp
-
+                                                    <span class="inline-flex gap-4 items-center">                                                        
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
@@ -200,52 +200,51 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                @endif
+                                    @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                        <div class="mt-6">
+                                            <div class="inline-flex items-center">
+                                                <span class="inline-flex items-center">
+                                                    <input type="hidden" name="consent" value="0">
+                                                    <input class="hidden simple-checkbox" type="checkbox" value="1"
+                                                        name="consent" id="consent" />
+                                                    <label for="consent"
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
-                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                    <div class="mt-6">
-                                        <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input type="hidden" name="consent" value="0">
-                                                <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                    name="consent" id="consent" />
-                                                <label for="consent"
-                                                    class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
-
-                                            </span>
-                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                                {{ $defaultConsent->privacy_consent }}
-                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                    target="_blank" aria-label="link">
-                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
-                                                </a>
-                                                @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    and
-                                                @endif
-
-                                                @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                </span>
+                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                    {{ $defaultConsent->privacy_consent }}
+                                                    <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                         target="_blank" aria-label="link">
-                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        {{ optional($defaultConsent->termsConditionPage)->title }}
                                                     </a>
-                                                @endif
-                                                .
-                                            </label>
-                                        </div>
-                                        <x-validationError props="consent" />
-                                        @error('consent')
-                                            <div class="text-red-500 mb-2">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
+                                                    @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        and
+                                                    @endif
 
-                                <div class="mt-6 booking-button">
-                                    <x-button class="py-3 w-full px-4">
-                                        {{ $translations['Book Now'] }}
-                                    </x-button>
-                                </div>
+                                                    @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                            class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                            target="_blank" aria-label="link">
+                                                            {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        </a>
+                                                    @endif
+                                                    .
+                                                </label>
+                                            </div>
+                                            <x-validationError props="consent" />
+                                            @error('consent')
+                                                <div class="text-red-500 mb-2">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    @endif
+
+                                    <div class="mt-6 booking-button">
+                                        <x-button class="py-3 w-full px-4">
+                                            {{ $translations['Book Now'] }}
+                                        </x-button>
+                                    </div>
+                                @endif                                
                             </form>
                         </div>
                     </div>
