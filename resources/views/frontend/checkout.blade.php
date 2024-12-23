@@ -129,6 +129,12 @@
                                 @if ($acceptDepositPayment and $depositPayment)
                                     <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 @endif
+                                @php
+                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
+                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
+                                        $payment_gateway_id = $paymentGateways[0]->id;
+                                    }
+                                @endphp
 
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
@@ -139,18 +145,12 @@
                                                 *
                                             </span>
                                         </label>
-                                        {{-- @dd($paymentGateways) --}}
+                                        
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
                                                     class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">
-                                                        @php
-                                                            $payment_gateway_id = $defaultConsent
-                                                                ? $defaultConsent['payment_gateway_id']
-                                                                : $paymentGateways[0]['id'] ?? null;
-                                                        @endphp
-
+                                                    <span class="inline-flex gap-4 items-center">                                                        
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
