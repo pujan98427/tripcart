@@ -200,52 +200,51 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                @endif
+                                    @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                        <div class="mt-6">
+                                            <div class="inline-flex items-center">
+                                                <span class="inline-flex items-center">
+                                                    <input type="hidden" name="consent" value="0">
+                                                    <input class="hidden simple-checkbox" type="checkbox" value="1"
+                                                        name="consent" id="consent" />
+                                                    <label for="consent"
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
-                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                    <div class="mt-6">
-                                        <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input type="hidden" name="consent" value="0">
-                                                <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                    name="consent" id="consent" />
-                                                <label for="consent"
-                                                    class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
-
-                                            </span>
-                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                                {{ $defaultConsent->privacy_consent }}
-                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                    target="_blank" aria-label="link">
-                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
-                                                </a>
-                                                @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    and
-                                                @endif
-
-                                                @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                </span>
+                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                    {{ $defaultConsent->privacy_consent }}
+                                                    <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                         target="_blank" aria-label="link">
-                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        {{ optional($defaultConsent->termsConditionPage)->title }}
                                                     </a>
-                                                @endif
-                                                .
-                                            </label>
-                                        </div>
-                                        <x-validationError props="consent" />
-                                        @error('consent')
-                                            <div class="text-red-500 mb-2">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
+                                                    @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        and
+                                                    @endif
 
-                                <div class="mt-6 booking-button">
-                                    <x-button class="py-3 w-full px-4">
-                                        {{ $translations['Book Now'] }}
-                                    </x-button>
-                                </div>
+                                                    @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                            class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                            target="_blank" aria-label="link">
+                                                            {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        </a>
+                                                    @endif
+                                                    .
+                                                </label>
+                                            </div>
+                                            <x-validationError props="consent" />
+                                            @error('consent')
+                                                <div class="text-red-500 mb-2">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    @endif
+
+                                    <div class="mt-6 booking-button">
+                                        <x-button class="py-3 w-full px-4">
+                                            {{ $translations['Book Now'] }}
+                                        </x-button>
+                                    </div>
+                                @endif                                
                             </form>
                         </div>
                     </div>
