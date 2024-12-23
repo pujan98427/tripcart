@@ -16,6 +16,7 @@ import { deleteSingleLead, getCustomForms, getLeads } from "@/services/lead";
 import { useDebounceFn } from "@vueuse/core";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
 const toast = createToaster();
 const loading = ref(true);
@@ -46,6 +47,7 @@ const leads = ref<Array<any>>([]);
 const customForms = ref<Array<any>>([]);
 const logModal = ref(false);
 const viewLead = ref<any>({});
+const authStore = useAuthStore();
 
 onMounted(() => {
     fetchLeads();
@@ -244,8 +246,13 @@ function closeModal() {
                                                 >
                                                     <span
                                                         class="align-middle inline-block overflow-hidden flex-1"
+                                                        @click="
+                                                            logModal =
+                                                                !logModal; viewLead = lead"
                                                     >
-                                                        {{ lead.name }}
+                                                         <span class="line-clamp-1 hover:text-primary-100 cursor-pointer">
+                                                            {{ lead.name }}
+                                                         </span>
                                                     </span>
                                                 </td>
                                                 <td
@@ -254,9 +261,13 @@ function closeModal() {
                                                     {{ lead.email }}
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-sm text-base-70 w-[302px] text-left whitespace-nowrap"
+                                                    class="px-6 py-4 text-sm text-base-100 w-[302px] text-left whitespace-nowrap hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    {{ lead.page }}
+                                                    <a
+                                                        :href="`${authStore.user.agency_domain}/${lead.page_url}/`"
+                                                        target="_blank">
+                                                        {{ lead.page_title }}
+                                                    </a>
                                                 </td>
 
                                                 <td
@@ -323,7 +334,7 @@ function closeModal() {
                                 leads.meta && leads.meta.total > filters.perPage
                             "
                             :meta="leads.meta"
-                            :class="'pb-0'"
+                            :class="'pb-0 !px-0'"
                             :links="leads.links"
                             @button-clicked="paginationData"
                         ></Pagination>
@@ -360,36 +371,36 @@ function closeModal() {
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
                     <div class="flex items-center">
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >Date
+                                >Date:
                             </label>
-                            <p class="text-sm text-base-80 mt-1 font-medium">
+                            <p class="text-sm text-base-80  font-medium">
                                 {{ viewLead.date }}
                             </p>
                         </div>
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
                                 >Form:</label
                             >
-                            <p class="text-sm mt-1 text-base-80 font-medium">
+                            <p class="text-sm text-base-80 font-medium">
                                 {{  viewLead.custom_form }}
                             </p>
                         </div>
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
                     <div class="flex items-center">
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
                             >Page:</label
                             >
-                            <p class="text-sm mt-1 text-base-80 font-medium">
+                            <p class="text-sm  text-base-80 font-medium">
                                 {{  viewLead.page }}
                             </p>
                         </div>
