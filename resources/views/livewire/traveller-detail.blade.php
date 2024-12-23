@@ -119,7 +119,7 @@
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold text-tc_sm">{{$translations['Phone Number']}} <span class="text-alert-red">*</span></label>
-                            <input id="phone-{{$traveller_index}}" placeholder="+1 1234567890" type="number"
+                            <input id="phone-{{$traveller_index}}" placeholder="1234567890" type="number"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    required
