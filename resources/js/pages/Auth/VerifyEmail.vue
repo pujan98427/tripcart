@@ -11,6 +11,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
 const isResendLoading = ref(false);
+const isUpdateLoading = ref(false);
 const updateMode = ref(false);
 const toast = createToaster();
 
@@ -36,6 +37,7 @@ const resendVerificationEmail = async () => {
 const modifyVerificationEmail = async () => {
     try{
         if(updateMode.value){
+            isUpdateLoading.value = true
             const response = await updateVerificationEmail(authStore?.user?.email??'');
             if(response?.data?.status=="success"){
                 toast.success(response?.data?.message??"An email for verification has been sent to you. Check your email.");
@@ -45,7 +47,9 @@ const modifyVerificationEmail = async () => {
         }        
     }catch (error){
         toast.error(error?.response?.data?.message??"Error while sending verification email.");
-    }    
+    }finally{
+        isUpdateLoading.value = false;
+    }
 }
 </script>
 <template>
