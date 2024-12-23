@@ -7,6 +7,7 @@ import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
 import { sendVerificationEmail, updateVerificationEmail } from "@/services/auth";
 import { useAuthStore } from "@/store/useAuthStore";
+import Input from "@/components/Input.vue";
 
 const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -41,6 +42,7 @@ const modifyVerificationEmail = async () => {
             const response = await updateVerificationEmail(authStore?.user?.email??'');
             if(response?.data?.status=="success"){
                 toast.success(response?.data?.message??"An email for verification has been sent to you. Check your email.");
+                updateMode.value =! updateMode.value;
             }
         }else{
             updateMode.value =! updateMode.value;
@@ -54,12 +56,12 @@ const modifyVerificationEmail = async () => {
 </script>
 <template>
     <AuthContainer>
-        <Card title="" sub-title="" class="text-center">
+        <Card title="" sub-title="" class="text-center justify-center">
             <div class="">
-                <h2 class="text-3xl text-center mb-6">
+                <h2 class="text-3xl text-left mb-6">
                     Please confirm your e-mail
                 </h2>
-                <div class="text-center">
+                <div class="text-left">
                     <p>
                         Before continuing, we need to verify your email address.
                         Please check your inbox including spam/ junk folder for
@@ -71,15 +73,27 @@ const modifyVerificationEmail = async () => {
                             please reach out</span
                         >
                     </p>
-                    <p class="mt-8">
-                        <input type="email" class="mb-8" v-model="authStore.user.email" :disabled="!updateMode">
-                        <Button @click="modifyVerificationEmail">{{ updateMode?'Save':'Update' }}</Button>
-                        <Button
-                            classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
+                    <div
+                                class="relative  mt-8"
+                            >
+                                <Input
+                                    type="text"
+                                    placeholder="subdomain"
+                                    class="w-full"
+                                    v-model="authStore.user.email"
+                                    :disabled="!updateMode"
+                                />
+                                <Button class="rounded-l-[0] !py-[11px] absolute top-2/4 -translate-y-2/4 right-0" @click="modifyVerificationEmail" :disabled="isUpdateLoading">{{ updateMode?'Save':'Update' }}</Button>                            
+                            </div>
+                    <p class="mt-6">
+
+                        
+                        <button
+                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
                             :disabled="isResendLoading"
                             @click="resendVerificationEmail"
                         >Resend verification link
-                        </Button>
+                        </button>
                     </p>
                 </div>
             </div>
