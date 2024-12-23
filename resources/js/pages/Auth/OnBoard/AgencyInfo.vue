@@ -138,7 +138,7 @@ onMounted(async () => {
                 <Input
                     type="text"
                     class="mt-1.5 openInput focus:border-secondary-100"
-                    placeholder="Agency Name"
+                    placeholder="Your Company Name"
                     v-model="store.companyProfile.title"
                     @input="generateSlug"
                 />
