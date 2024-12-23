@@ -21,7 +21,9 @@ const useOnBoarding = useOnBoardingStore();
 
 const store = useAccountStore();
 const toast = createToaster();
-const loading = ref(false);
+const allCacheLoading = ref(false);
+const cloudflareCacheLoading = ref(false);
+const siteCacheLoading = ref(false);
 function showDropdown() {
     if (expandDropdown.value) {
         expandDropdown.value = false;
@@ -55,12 +57,43 @@ const skipWizard = () => {
 };
 
 
-
-
-
-async function purgeAndClearCache() {
+async function clearAllCache() {
     try {
-        loading.value = true;
+        allCacheLoading.value = true;
+        const response = await store.allCacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        allCacheLoading.value = false;
+    } finally {
+        allCacheLoading.value = false;
+    }
+}
+
+async function clearSiteCache() {
+    try {
+        siteCacheLoading.value = true;
+        const response = await store.cacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        siteCacheLoading.value = false;
+    } finally {
+        siteCacheLoading.value = false;
+    }
+}
+
+async function clearCloudflareCache() {
+    try {
+        cloudflareCacheLoading.value = true;
         const response = await store.purgeCloudflareCache();
         if (response?.data?.status == "success") {
             toast.success(response?.data?.message);
@@ -69,9 +102,9 @@ async function purgeAndClearCache() {
         }
     } catch (error) {
         toast.error(error?.response?.data?.message);
-        loading.value = false;
+        cloudflareCacheLoading.value = false;
     } finally {
-        loading.value = false;
+        cloudflareCacheLoading.value = false;
     }
 }
 </script>
@@ -186,15 +219,17 @@ async function purgeAndClearCache() {
                     <div class=" my-3"></div>
                     <span class="text-xs font-medium text-base-50">PURGE CACHE</span>
                     <div class="border-t border-base-20 my-2"></div>
-                    <button class="text-sm  font-medium hover:text-primary-100">Site Cache</button>
-                    <div class="border-t border-base-20 my-2"></div>
-                    <button class="text-sm  font-medium hover:text-primary-100" >Cloudflare Cache</button>
-                    <div class="border-t border-base-20 my-2"></div>
-                    <button  :disabled="loading" @click="purgeAndClearCache" class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]">
-
-                        <SpinnerSvg1 v-if="loading" class="mr-1 mt-0.5" /> Clear All Cache
+                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="siteCacheLoading" @click="clearSiteCache">
+                        <SpinnerSvg1 v-if="siteCacheLoading" class="mr-1 mt-0.5" /> Site Cache
                     </button>
-
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="cloudflareCacheLoading" @click="clearCloudflareCache">
+                        <SpinnerSvg1 v-if="cloudflareCacheLoading" class="mr-1 mt-0.5" /> Cloudflare Cache
+                    </button>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]" @click="clearAllCache" :disabled="allCacheLoading">
+                        <SpinnerSvg1 v-if="allCacheLoading" class="mr-1 mt-0.5" /> Clear All Cache
+                    </button>
                 </div>
             </DropdownCard>
         </transition>
