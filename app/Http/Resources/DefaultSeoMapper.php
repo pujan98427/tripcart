@@ -16,7 +16,7 @@ class DefaultSeoMapper
      */
     public function toArray($object): array
     {
-        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks) > 0) {
+        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks ?? []) > 0) {
             $decodedDescription = (json_decode($object->description)->blocks[0]->data->text) ?? null;
         }else{
             $decodedDescription = $object->description;

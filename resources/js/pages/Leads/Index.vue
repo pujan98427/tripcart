@@ -261,10 +261,10 @@ function closeModal() {
                                                     {{ lead.email }}
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-sm text-base-70 w-[302px] text-left whitespace-nowrap"
+                                                    class="px-6 py-4 text-sm text-base-100 w-[302px] text-left whitespace-nowrap hover:text-primary-100 cursor-pointer"
                                                 >
                                                     <a
-                                                        :href="`${authStore.user.agency_domain}/`"
+                                                        :href="`${authStore.user.agency_domain}/${lead.page_url}/`"
                                                         target="_blank">
                                                         {{ lead.page_title }}
                                                     </a>
@@ -334,7 +334,7 @@ function closeModal() {
                                 leads.meta && leads.meta.total > filters.perPage
                             "
                             :meta="leads.meta"
-                            :class="'pb-0'"
+                            :class="'pb-0 !px-0'"
                             :links="leads.links"
                             @button-clicked="paginationData"
                         ></Pagination>
@@ -371,36 +371,36 @@ function closeModal() {
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
                     <div class="flex items-center">
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
-                                >Date
+                                >Date:
                             </label>
-                            <p class="text-sm text-base-80 mt-1 font-medium">
+                            <p class="text-sm text-base-80  font-medium">
                                 {{ viewLead.date }}
                             </p>
                         </div>
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
                                 >Form:</label
                             >
-                            <p class="text-sm mt-1 text-base-80 font-medium">
+                            <p class="text-sm text-base-80 font-medium">
                                 {{  viewLead.custom_form }}
                             </p>
                         </div>
                     </div>
                     <div class="border-t border-base-30 my-4"></div>
                     <div class="flex items-center">
-                        <div class="flex-1">
+                        <div class="flex-1 flex items-center gap-4">
                             <label
                                 for=""
                                 class="text-base-80 text-sm font-semibold"
                             >Page:</label
                             >
-                            <p class="text-sm mt-1 text-base-80 font-medium">
+                            <p class="text-sm  text-base-80 font-medium">
                                 {{  viewLead.page }}
                             </p>
                         </div>

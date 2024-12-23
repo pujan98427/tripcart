@@ -32,16 +32,16 @@ class LeadResource extends JsonResource
     private function getPageUrl($page): string
     {
        if ($page instanceof Trip) {
-           return route('trip.detail', $page->slug);
+           return userAgency()->seo->trip.'/'.$page->slug;
        }else{
            if ($page instanceof BlogPage) {
                if ($page->parent_id) {
-                   return route('page.detail', [$page->parent->slug, $page->slug]);
+                   return $page->parent->slug . '/' . $page->slug;
                }else{
-                     return route('page.show', $page->slug);
+                   return $page->slug;
                }
            }else{
-                return route('page.show', $page->slug);
+               return $page->slug;
            }
        }
     }
