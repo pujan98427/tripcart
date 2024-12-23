@@ -73,6 +73,7 @@ const allMenuItems = [
         to: { name: "cache-settings" },
         permission: "admin_access | travel_admin",
     },
+    
 ];
 
 const route = useRoute();
@@ -81,6 +82,7 @@ const checkActiveRoute = (item) => {
 };
 async function initData() {
     await accountStore.dispatchGetCountries();
+    await accountStore.dispatchGetLanguages();
     await accountStore.dispatchGetTimezones();
     await accountStore.dispatchGetAgencyProfile();
 }
@@ -177,7 +179,7 @@ onMounted(() => {
             </ul>
         </div>
     </aside>
-    <main class="pl-[265px] bg-white min-h-full overflow-x-hidden">
+    <main class="pl-[265px] bg-white min-h-full overflow-x-clip">
         <section class="flex-1 h-full relative">
             <div class="max-w-[1139px] p-8 bg-white mx-auto">
                 <router-view />

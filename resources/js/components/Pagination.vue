@@ -21,7 +21,7 @@ const clicked = (pagination_param, page_no = null) => {
     >
         <a
             v-if="pagination.links.prev"
-            class="bg-base-20 rounded-lg cursor-pointer font-semibold inline-block text-base-100 hover:bg-primary-500 shadow-1 px-3.5 py-2 hover:text-white"
+            class="bg-base-20 rounded cursor-pointer font-semibold inline-block text-base-100 hover:bg-primary-500 shadow-1 px-3.5 py-2 hover:text-white"
             @click="clicked('prev')"
         >
             <span class="inline-block mr-3">
@@ -45,7 +45,7 @@ const clicked = (pagination_param, page_no = null) => {
         </a>
         <button
             v-else
-            class="bg-base-20 rounded-lg cursor-pointer font-semibold inline-block text-base-90 hover:bg-primary-100 shadow-1 px-3.5 py-2 hover:text-white"
+            class="bg-base-20 rounded cursor-pointer font-semibold inline-block text-base-90 hover:bg-primary-100 shadow-1 px-3.5 py-2 hover:text-white"
             disabled
         >
             <span class="inline-block mr-3">
@@ -71,14 +71,14 @@ const clicked = (pagination_param, page_no = null) => {
             <!-- for current page : bg-base-20 text-primary-100  shadow-1  -->
             <a
                 v-if="pagination.meta.current_page - 3 > 0"
-                class="text-base-90 rounded-lg cursor-pointer font-medium inline-block w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-90 rounded cursor-pointer font-medium inline-block w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', 1)"
             >
                 1
             </a>
             <a
                 v-if="pagination.meta.current_page - 3 > 0"
-                class="text-base-100 rounded-lg cursor-pointer font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded cursor-pointer font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 href="javascript:void(0);"
             >
                 ...
@@ -86,20 +86,20 @@ const clicked = (pagination_param, page_no = null) => {
 
             <a
                 v-if="pagination.meta.current_page - 2 > 0"
-                class="text-base-100 rounded-lg font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', pagination.meta.current_page - 2)"
             >
                 {{ pagination.meta.current_page - 2 }}
             </a>
             <a
                 v-if="pagination.meta.current_page - 1 > 0"
-                class="text-base-100 rounded-lg font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', pagination.meta.current_page - 1)"
             >
                 {{ pagination.meta.current_page - 1 }}
             </a>
             <a
-                class="bg-base-20 text-primary-100 cursor-pointer shadow-1  rounded-lg font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="bg-base-20 text-primary-100 cursor-pointer shadow-1  rounded font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', pagination.meta.current_page)"
             >
                 {{ pagination.meta.current_page }}
@@ -109,7 +109,7 @@ const clicked = (pagination_param, page_no = null) => {
                     pagination.meta.current_page + 1 <=
                     pagination.meta.last_page
                 "
-                class="text-base-100 rounded-lg font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', pagination.meta.current_page + 1)"
             >
                 {{ pagination.meta.current_page + 1 }}
@@ -119,7 +119,7 @@ const clicked = (pagination_param, page_no = null) => {
                     pagination.meta.current_page + 2 <=
                     pagination.meta.last_page
                 "
-                class="text-base-100 rounded-lg font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium cursor-pointer  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 @click="clicked('page', pagination.meta.current_page + 2)"
             >
                 {{ pagination.meta.current_page + 2 }}
@@ -128,7 +128,7 @@ const clicked = (pagination_param, page_no = null) => {
                 v-if="
                     pagination.meta.current_page + 3 < pagination.meta.last_page
                 "
-                class="text-base-100 rounded-lg font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 href="javascript:void(0);"
             >
                 ...
@@ -137,7 +137,7 @@ const clicked = (pagination_param, page_no = null) => {
                 v-if="
                     pagination.meta.current_page + 3 < pagination.meta.last_page
                 "
-                class="text-base-100 rounded-lg font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
+                class="text-base-100 rounded font-medium  w-10 h-10 flex justify-center items-center hover:bg-base-20 hover:text-primary-100 hover:shadow-1"
                 href="javascript:void(0);"
                 @click="clicked('page', pagination.meta.last_page)"
             >
@@ -147,7 +147,7 @@ const clicked = (pagination_param, page_no = null) => {
 
         <a
             v-if="pagination.links.next"
-            class="bg-base-20 shadow-1 font-semibold cursor-pointer rounded-lg px-3.5 py-2 inline-block text-base-100 hover:bg-primary-500 hover:text-white"
+            class="bg-base-20 shadow-1 font-semibold cursor-pointer rounded px-3.5 py-2 inline-block text-base-100 hover:bg-primary-500 hover:text-white"
             @click="clicked('next')"
         >
             <span class="">Next</span>
@@ -172,7 +172,7 @@ const clicked = (pagination_param, page_no = null) => {
         </a>
         <button
             v-else
-            class="bg-base-20 shadow-1 font-semibold rounded-lg px-3.5 py-2 inline-block text-base-100 hover:bg-primary-500 hover:text-white"
+            class="bg-base-20 shadow-1 font-semibold rounded px-3.5 py-2 inline-block text-base-100 hover:bg-primary-500 hover:text-white"
             disabled
         >
             <span class="">Next</span>

@@ -40,7 +40,7 @@ const classes = computed<string>(() => {
             className = `${className} text-primary-100 border-primary-100 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100`;
         }
     } else {
-        className = `${className} text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100`;
+        className = `${className} text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100`;
     }
 
     if (props.classes) {
@@ -68,9 +68,7 @@ const emitElseSubmit = (): void => {
         @click="emitElseSubmit"
         :disabled="props.disabled"
     >
-        <span class="inline-block mr-1" v-if="loading"
-            ><SpinnerSvg1 class="mt-0.5"
-        /></span>
+        <span class="inline-block mr-1" v-if="loading"><SpinnerSvg1 /> </span>
         <slot></slot>
     </button>
 </template>

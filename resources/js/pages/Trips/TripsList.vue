@@ -37,6 +37,8 @@ const loading = ref(true);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 const seoData = ref<Array<any>>([]);
+const imageLoaded = ref([]);
+
 onMounted(() => {
     fetchTripList();
     fetchSeo();
@@ -80,6 +82,7 @@ const fetchTripList = async () => {
         ) {
             emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
         }
+        trips.value.forEach(() => imageLoaded.push(false));
     }
 };
 
@@ -200,6 +203,7 @@ const checkAllTrips = () => {
 const isAllChecked = computed(() => {
     return checkedTrips.value.length === trips.value.data.length;
 });
+
 </script>
 
 <template>
@@ -338,15 +342,8 @@ const isAllChecked = computed(() => {
                                                                     trip.thumbnail
                                                                 "
                                                             >
-                                                                <img
-                                                                    :src="
-                                                                        trip.thumbnail
-                                                                    "
-                                                                    :alt="
-                                                                        trip.name
-                                                                    "
-                                                                    class="w-10 h-10 object-cover rounded-lg"
-                                                                />
+                                                                <img @load="imageLoaded[index] = true" @error="imageLoaded[index] = false" :src="trip.thumbnail" :alt="trip.name" class="w-10 h-10 object-cover rounded-lg" v-show="imageLoaded[index]"/>
+                                                                <PlaceholderSvg v-show="!imageLoaded[index]" class="w-10 h-10 rounded-lg" />
                                                             </span>
                                                             <span
                                                                 class="align-middle basis-10 inline-block mr-3"
@@ -424,7 +421,7 @@ const isAllChecked = computed(() => {
                                                             >
                                                                 <EditSvg />
                                                                 <span
-                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                                 >
                                                                     <span
                                                                         class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -443,7 +440,7 @@ const isAllChecked = computed(() => {
                                                             >
                                                                 <CopySvg />
                                                                 <span
-                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                                 >
                                                                     <span
                                                                         class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -461,7 +458,7 @@ const isAllChecked = computed(() => {
                                                             >
                                                                 <DeleteSvg />
                                                                 <span
-                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                                 >
                                                                     <span
                                                                         class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"

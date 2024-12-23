@@ -25,7 +25,9 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
             class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30"
             @click="emits('cancelDelete')"
         ></div>
-        <div class="flex justify-center items-center h-full w-full p-4 delete-modal">
+        <div
+            class="flex justify-center items-center h-full w-full p-4 delete-modal"
+        >
             <div class="z-1 w-full max-w-[465px]">
                 <!-- 504 -->
                 <div class="bg-white relative rounded-2xl p-8">
@@ -41,12 +43,22 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                         </button>
                     </div>
                     <p class="mt-2 text-sm">
-                        This action <b class="font-semibold">CANNOT</b> be undone. It will
-                        permanently delete this from your site.
+                        This action <b class="font-semibold">CANNOT</b> be
+                        undone. It will permanently delete this from your site.
                     </p>
                     <div class="flex items-center justify-end mt-6 space-x-4">
-                        <Button class="inline-flex" :danger="true" @click="emits('confirmDelete')"><spinner-svg1 v-if="submitting" class="mr-1 mt-0.5"/>Delete</Button>
-                        <Button :outline="true" @click="emits('cancelDelete')">Cancel</Button>
+                        <Button
+                            class="inline-flex"
+                            :danger="true"
+                            @click="emits('confirmDelete')"
+                            ><spinner-svg1
+                                v-if="submitting"
+                                class="mr-1 mt-0.5"
+                            />Delete</Button
+                        >
+                        <Button :outline="true" @click="emits('cancelDelete')"
+                            >Cancel</Button
+                        >
                     </div>
                 </div>
             </div>

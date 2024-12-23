@@ -13,9 +13,8 @@ import ExternalLink from '@/components/ExternalLink.vue';
     <header
         class="bg-extraPrimary-100 px-8 py-2 flex sticky top-0 items-center justify-between   z-[9999]"
     >
-    <SiteBranding
+    <SiteBranding classes="max-w-[120px]"
             :location="{ name: 'dashboard' }"
-            class="max-w-[120px] "
             white
         />
         <div class="flex items-center gap-6">

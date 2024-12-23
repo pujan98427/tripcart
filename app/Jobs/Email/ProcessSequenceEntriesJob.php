@@ -75,8 +75,8 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
             }else{
-                if ($sequence->name=="Payment Pending" ) {
-                    if ($this->paymentProcessor!=="Book Now & Pay Later" && ($booking && $booking->amount !== $booking->paid_amount)) {
+                if ($sequence->name=="Payment Pending" || $sequence->name=="Abandon Cart") {
+                    if ($this->paymentProcessor!=="Book Now & Pay Later" && ($booking && $booking->amount !== $booking->paid_amount && !$booking->is_payment_settled)) {
                         $time = DelayDateTimeService::timestamp($time)
                             ->specifyTime(30)
                             ->generate('minutes');

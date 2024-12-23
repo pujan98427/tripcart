@@ -57,6 +57,9 @@
         padding: 1em
         ;
     }
+    .p-6 {
+                padding: 24px;
+            }
 
     img {
         max-width: 100%;
@@ -247,6 +250,15 @@
     .font-medium {
         font-weight: 500;
     }
+    .font-semibold {
+    font-weight: 600;
+}  .border-b {
+        border-bottom-width: 1px;
+    }
+    .border-t {
+        border-top-width: 1px;
+    }
+
 
     .transition-all {
         transition-property: all;
@@ -280,6 +292,20 @@
     .w-2\/4 {
         width: 50%;
     }
+    .text-base-70 {
+                color: #4A5578 !important;
+            }
+            .text-sm {
+                font-size: 14px;
+            }
+            .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 16px;
+                margin-bottom: 0;
+            }
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
 </style>
 <div class="max-w-[590px] mx-auto p-8  bg-primary-10">
     <figure class="max-w-[211px] mx-auto my-0 ">
@@ -293,7 +319,7 @@
         </p>
         <p class="text-center mt-4">Cheers !</p>
         <hr class=" mt-5 mb-6">
-        <strong class="text-6xl block text-center">Booking Confirmed!</strong>
+        <strong class="text-6xl block text-center">Booking Summary!</strong>
         <p class="  mt-2 text-center">Order Number #hsdhasdhisis</p>
         <hr class="mt-6 mb-8">
         <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>

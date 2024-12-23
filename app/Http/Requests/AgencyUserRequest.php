@@ -25,7 +25,7 @@ class AgencyUserRequest extends FormRequest
         return [
             'first_name' => 'required',
             'last_name' => 'required',
-            'email' => ['required', 'string', 'max:50', Rule::unique('users')->ignore($request->id)],
+            'email' => ['required', 'string', 'max:50'],
             'designation' => 'nullable',
             'permission' => 'nullable',
         ];
