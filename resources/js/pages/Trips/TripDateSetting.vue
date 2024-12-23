@@ -167,6 +167,11 @@ function datePricingGenerator(): Array<T> {
 }
 
 function createDate(date: string): void {
+    if(useTrip.pricing.length == 0){
+        toast.warning("Please add price first");
+        localDate.value = "";
+        return;
+    }
     const selectedDate = __formatLocalDate(date);
 
     const searchIfTheDateIsAlreadySelected = dates.value.filter(
