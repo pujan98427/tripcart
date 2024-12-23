@@ -5,10 +5,13 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
-import { sendVerificationEmail } from "@/services/auth";
+import { sendVerificationEmail, updateVerificationEmail } from "@/services/auth";
+import { useAuthStore } from "@/store/useAuthStore";
 
+const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
 const showResendButton = ref(true);
+const updateMode = ref(false);
 const toast = createToaster();
 
 onMounted(async () => {
@@ -26,6 +29,21 @@ const resendVerificationEmail = async () => {
         toast.error("Error while sending verification email.");
     }
 };
+
+const modifyVerificationEmail = async () => {
+    try{
+        if(updateMode.value){
+            const response = await updateVerificationEmail(authStore?.user?.email??'');
+            if(response?.data?.status=="success"){
+                toast.success(response?.data?.message??"An email for verification has been sent to you. Check your email.");
+            }
+        }else{
+            updateMode.value =! updateMode.value;
+        }        
+    }catch (error){
+        toast.error(error?.response?.data?.message??"Error while sending verification email.");
+    }    
+}
 
 function resendEmailVerification() {
     showResendButton.value = false;
@@ -55,6 +73,8 @@ function resendEmailVerification() {
                         >
                     </p>
                     <p v-if="showResendButton" class="mt-8">
+                        <input type="email" class="mb-8" v-model="authStore.user.email" :disabled="!updateMode">
+                        <Button @click="modifyVerificationEmail">{{ updateMode?'Save':'Update' }}</Button>
                         <Button
                             classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                             @click="resendEmailVerification"
