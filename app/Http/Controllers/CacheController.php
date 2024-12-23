@@ -13,8 +13,7 @@ class CacheController extends Controller
         try {
             $domain = userAgency('custom_domain');
             $cloudFlare = new CloudFlare();
-            $response = $cloudFlare->purgeCache($domain);
-            Artisan::call('cache:clear');
+            $cloudFlare->purgeCache($domain);
             return ApiResponse::success([],'Cache cleared successfully.');
         }catch (\Exception $e){
             return ApiResponse::error([], 'Failed to clear cache.');
@@ -24,6 +23,16 @@ class CacheController extends Controller
     {
         try {
             Artisan::call('cache:clear');
+            return ApiResponse::success([],'Cache cleared successfully.');
+        }catch (\Exception $e){
+            return ApiResponse::error([], 'Failed to clear cache.');
+        }
+    }
+    public function cacheAllClear()
+    {
+        try {
+            $this->purgeCache();
+            $this->cacheClear();
             return ApiResponse::success([],'Cache cleared successfully.');
         }catch (\Exception $e){
             return ApiResponse::error([], 'Failed to clear cache.');
