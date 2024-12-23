@@ -11,6 +11,7 @@ import vSelect from "vue-select";
 import { useRouter } from "vue-router";
 import "vue-select/dist/vue-select.css";
 import Pagination from "@/components/Pagination.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 import SearchField from "@/components/SearchField.vue";
 import {
     storeCurrentLanguage,
@@ -249,7 +250,13 @@ const updateTranslation = useDebounceFn(async (keyword) => {
                                 v-if="currentIntegration.key == 'Untranslated'"
                             >
                                 <div class="border border-base-30 rounded-lg">
+                                    <EmptyCase
+                                            v-if="untranslated.data.length < 1"
+                                            title="No keywords found"
+                                        >
+                                    </EmptyCase>
                                     <div
+                                        v-else
                                         class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
                                     >
                                         <span
@@ -296,7 +303,13 @@ const updateTranslation = useDebounceFn(async (keyword) => {
                             <!-- untranslated -->
                             <div v-if="currentIntegration.key == 'Translated'">
                                 <div class="border border-base-30 rounded-lg">
+                                    <EmptyCase
+                                            v-if="translated.data.length < 1"
+                                            title="No keywords found"
+                                        >
+                                    </EmptyCase>
                                     <div
+                                        v-else
                                         class="px-6 py-2 bg-base-10 rounded-t-lg border-b border-base-30"
                                     >
                                         <span

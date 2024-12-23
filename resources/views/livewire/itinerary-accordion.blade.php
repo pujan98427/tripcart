@@ -37,25 +37,20 @@
                         {{--                                      hidden>{{ $description }}</textarea>--}}
                     </div>
                     <div>
-                        <div class="relative">
+                        <div class="relative ">
                             <div
                                     class="sm:grid sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden"
                             >
                                 @foreach ($images as $index => $image)
                                     <a
-                                            class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
+                                            class="relative image-link group max-h-[150px] max-[640px]:min-w-[207px]"
                                             aria-label="link"
-                                            onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
+                                              data-images="{{ json_encode($galleries->pluck('image')->toArray()) }}"
+                    data-image-detail="{{ json_encode($image) }}"
                                     >
                                         <img
                                                 loading="lazy"
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
-                                                srcset="
-                                                    {{ $image["image"] }} 480w,
-                                                    {{ $image["image"] }} 800w
-                                                "
-                                                sizes="(max-width: 600px) 480px,
-                                            800px"
                                                 src="{{ $image["image"] }}"
                                                 alt="{{ $image["image_title"] }}"
                                                 title="{{ $image["image_caption"] }}"
@@ -86,9 +81,11 @@
                             </div>
                             @if ($images_count > 3)
                                 <button
-                                        class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-tc_xs rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
-                                        onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($slide_images->first()) }}')"
-{{--                                        wire:click="toggleGallery"--}}
+                                        class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-tc_xs rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]  gallery-btn"
+                                          data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
+                                            data-image-detail="{{ json_encode($slide_images->first()) }}"
+                                            aria-label="Show all photos"
+                                           
                                 >
                                     <span>+ {{ $images_count - 3 }}</span>
                                     photos

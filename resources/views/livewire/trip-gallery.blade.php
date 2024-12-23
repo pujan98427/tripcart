@@ -7,17 +7,13 @@
                 <a
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
                     aria-label="link"
-                    onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '{{ json_encode($gallery) }}')"
+                    data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
+                    data-image-detail="{{ json_encode($gallery) }}"
                 >
-                @if($index > 0 && isset($gallery["thumbnail_image"]))
-                    <img
-                        @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
-                        srcset="
-                            {{ $gallery["thumbnail_image"] }} 480w,
-                            {{ $gallery["thumbnail_image"] }} 800w
-                        "
-                        sizes="(max-width: 600px) 480px, 800px"
+                    @if ($index > 0 && isset($gallery["thumbnail_image"]))
+                        <img
+                            @if(\Agent::isMobile()) loading="lazy" @endif
+                            class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -27,13 +23,7 @@
                     @else
                         <img
                             class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
-                            srcset="
-                                {{ \Agent::isMobile() && $gallery["mobile_thumbnail"] ? $gallery["mobile_thumbnail"] : $gallery["image"] }} 480w,
-                                {{ $gallery["image"] }}                                                                                     800w
-                            "
-                            sizes="(max-width: 600px) 480px,
-                            800px"
-                            src="{{ \Agent::isMobile() && $gallery["mobile_thumbnail"] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
+                            src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
                             alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
@@ -67,7 +57,8 @@
             <button
                 id="openGallery"
                 class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-10 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-lg px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
-                onclick="openGallery('{{ json_encode($galleries->pluck("image")->toArray()) }}', '')"
+                data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
+                aria-label="Show all photos"
             >
                 <span>
                     <svg
@@ -94,8 +85,9 @@
 <script src="{{ asset("js/fslightbox.js") }}" defer></script>
 <script>
     // Preloading the featured image
-    const imagegalleries = @json($galleries);
     document.addEventListener('DOMContentLoaded', function () {
+        // Preloading the featured image
+        const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
             const preloadFeaturedImage = document.createElement('link');
             preloadFeaturedImage.rel = 'preload';
@@ -103,28 +95,56 @@
             preloadFeaturedImage.href = imagegalleries[0].image;
             document.head.appendChild(preloadFeaturedImage);
         }
-    });
 
-    function openGallery(images, imageDetail = '') {
-        let startIndex = 0;
-        images = JSON.parse(images);
-
-        if (imageDetail) {
-            const image = JSON.parse(imageDetail);
-            const index = images.indexOf(image.image);
-            if (index !== -1) {
-                startIndex = index;
-            }
+        // Event delegation for image links
+        const targets = document.querySelectorAll('.image-link');
+        if (targets) {
+            targets.forEach((target) => {
+                target.addEventListener('click', function () {
+                    const images = JSON.parse(target.dataset.images);
+                    const imageDetail = target.dataset.imageDetail
+                        ? JSON.parse(target.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
         }
 
-        var lightbox = new FsLightbox();
-        lightbox.props.sources = images;
-        lightbox.props.startIndex = startIndex;
-        lightbox.open(startIndex);
-    }
-    document.addEventListener('livewire:init', () => {
-        Livewire.on('slideshowgallery', () => {
-            document.getElementById('openGallery').click();
+        // Event listener for "Show all photos" button
+        const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
+
+        if (showAllPhotosButtons) {
+            showAllPhotosButtons.forEach((showAllPhotosButton) => {
+                showAllPhotosButton.addEventListener('click', function () {
+                    const images = JSON.parse(showAllPhotosButton.dataset.images);
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail
+                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
+
+        function openGallery(images, imageDetail = '') {
+            let startIndex = 0;
+
+            if (imageDetail) {
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
+                }
+            }
+
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
+            lightbox.props.startIndex = startIndex;
+            lightbox.open(startIndex);
+        }
+
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('slideshowgallery', () => {
+                document.getElementById('openGallery').click();
+            });
         });
     });
 </script>

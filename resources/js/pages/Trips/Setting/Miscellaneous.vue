@@ -90,7 +90,7 @@ async function submitForm() {
             roundOffDiscount: roundOffDiscount.value,
         });
         if (response) {
-            toast.success(response.data.message);
+            toast.success("Saved!");
         }
     } catch (e) {
         submitting.value = false;
