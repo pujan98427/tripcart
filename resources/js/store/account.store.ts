@@ -5,10 +5,11 @@ import {
     Profile,
     UserAccess,
 } from "../services/account/types";
-import { Country, Timezone } from "../services/other/types";
+import { Country, Timezone, Language } from "../services/other/types";
 import {
     addAgencyUsers,
     cacheClear,
+    allCacheClear,
     checkSubdomain,
     checkUsername,
     deleteAgencyProfile,
@@ -17,6 +18,9 @@ import {
     getAgencyProfile,
     getAgencyUsers,
     getCurrentCountry,
+    getCurrentLanguage,
+    storeCurrentLanguage,
+    getTranslationText,
     getUserById,
     purgeCloudflareCache,
     storeAgencyAddress,
@@ -27,7 +31,7 @@ import {
     updateProfile,
     updateSitePassword,
 } from "../services/account";
-import { getCountries, getTimezones } from "../services/other";
+import { getCountries, getTimezones, getLanguages } from "../services/other";
 
 import { createToaster } from "@/toast";
 import { defineStore } from "pinia";
@@ -37,6 +41,7 @@ export const useAccountStore = defineStore("account", {
     state: () => ({
         timezones: [] as Timezone[],
         countries: [] as Country[],
+        languages: [] as Language[],
         companyProfile: {} as Agency,
         users: {
             data: [] as Profile[],
@@ -48,6 +53,12 @@ export const useAccountStore = defineStore("account", {
             if (!this.countries.length) {
                 const response = await getCountries();
                 this.countries = response.data.data;
+            }
+        },
+        async dispatchGetLanguages() {
+            if (!this.languages.length) {
+                const response = await getLanguages();
+                this.languages = response.data.data;
             }
         },
         async dispatchGetTimezones() {
@@ -109,6 +120,9 @@ export const useAccountStore = defineStore("account", {
         async cacheClear() {
             return await cacheClear();
         },
+        async allCacheClear() {
+            return await allCacheClear();
+        },
         async dispatchCheckSubdomainAvailability(payload) {
             return await checkSubdomain(payload);
         },
@@ -126,6 +140,18 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchGetCurrentCountry(ip = null) {
             return await getCurrentCountry(ip);
+        },
+        async dispatchGetCurrentLanguage() {
+            return await getCurrentLanguage();
+        },
+        async dispatchStoreCurrentLanguage(formData) {
+            return await storeCurrentLanguage(formData);
+        },
+        async dispatchGetTranslationText(translated_page,untranslated_page,filter) {
+            return await getTranslationText(translated_page,untranslated_page,filter);
+        },
+        async dispatchStoreTranslation(formData) {
+            return await storeTranslation(formData);
         },
     },
 });

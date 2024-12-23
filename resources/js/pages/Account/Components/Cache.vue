@@ -12,7 +12,7 @@ const loading = ref(false);
 async function purgeAndClearCache() {
     try {
         loading.value = true;
-        const response = await store.purgeCloudflareCache();
+        const response = await store.allCacheClear();
         if (response?.data?.status == "success") {
             toast.success(response?.data?.message);
         } else {

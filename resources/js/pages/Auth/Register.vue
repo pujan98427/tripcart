@@ -102,6 +102,11 @@ const registerSubmit = async (): Promise<void> => {
                     data: credentials,
                 })
                     .then((res: AxiosResponse) => {
+                        window.dataLayer = window.dataLayer || [];
+                        window.dataLayer.push({
+                            event: "user.registered",
+                            useremail: credentials.email,
+                        });
                         toast.success('Account created successfully. Please verify your email.');
                         router.push({ name: 'verify-email' });
                     })

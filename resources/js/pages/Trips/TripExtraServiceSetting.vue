@@ -8,6 +8,7 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import Subdued from "@/components/Subdued.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -39,6 +40,7 @@ import {
     updateExtraService,
     arrangeTripExtraService
 } from "@/services/trip";
+import Input from "@/components/Input.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
@@ -506,7 +508,13 @@ const arrangeItemServices = async (event: any): void => {
 </script>
 <template>
     <div>
-        <form @submit.prevent="createTripExtraService">
+        <h2 class="text-3xl text-base-90">Add-ons</h2>
+        <Subdued>
+            Offer extra services and experiences to enhance your tour. 
+            Add options like guided activities or airport pickup that guests 
+            can choose at checkout—boosting value and increasing revenue.
+        </Subdued>
+        <form @submit.prevent="createTripExtraService" class="mt-6">
             <v-select
                 class="w-full max-w-[448px] font-medium text-[12px]"
                 :options="extraService"
@@ -617,10 +625,10 @@ const arrangeItemServices = async (event: any): void => {
                                         >
                                             <EditSvg />
                                             <span
-                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-100 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                             >
                                                 <span
-                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-100"
                                                 ></span>
                                                 Edit
                                             </span>
@@ -632,10 +640,10 @@ const arrangeItemServices = async (event: any): void => {
                                         >
                                             <DeleteSvg />
                                             <span
-                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-100 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                             >
                                                 <span
-                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-100"
                                                 ></span>
                                                 Delete
                                             </span>
@@ -830,10 +838,10 @@ const arrangeItemServices = async (event: any): void => {
                                             >
                                                 <DeleteSvg />
                                                 <span
-                                                    class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                    class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-100 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                                 >
                                                     <span
-                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-100"
                                                     ></span>
                                                     Delete
                                                 </span>
@@ -874,12 +882,13 @@ const arrangeItemServices = async (event: any): void => {
         >
             <Modal
                 v-if="showEditModal"
+                       :sticky="true"
                 title="Edit Add-on"
                 max-width="max-w-[1139px]"
                 @close-modal="closeModal"
             >
                 <form @submit.prevent="updateExtraServiceData">
-                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="border-t border-base-20 mt-1.5 mb-6"></div>
                     <input
                         type="text"
                         class="text-4xl openInput text-base-100 font-medium p-1 w-full"
@@ -911,7 +920,7 @@ const arrangeItemServices = async (event: any): void => {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 text-center border-b   border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Price
                                         <span v-if="currency.length > 0"
@@ -920,13 +929,13 @@ const arrangeItemServices = async (event: any): void => {
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b w-[400px] text-left border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Description
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 text-center w-[150px] border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Actions
                                     </th>
@@ -942,7 +951,7 @@ const arrangeItemServices = async (event: any): void => {
                                     <tr
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm w-[180px] whitespace-nowrap">
                                             <div
                                                 class="w-16 h-16 overflow-hidden group rounded-lg relative"
                                                 v-if="service?.image"
@@ -987,11 +996,11 @@ const arrangeItemServices = async (event: any): void => {
                                             </div>
                                         </td>
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                            class="px-6 py-4  whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                             <textarea
                                                 type="text"
-                                                class="XtraTitle openInput resize-none font-medium pt-5"
+                                                class="XXtraTitle   w-full  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content]"
                                                 placeholder="Title here"
                                                 v-model="service.title"
                                             ></textarea>
@@ -1002,10 +1011,10 @@ const arrangeItemServices = async (event: any): void => {
                                             />
                                         </td>
 
-                                        <td class="px-6 py-4 text-[14px]">
-                                            <input
+                                        <td class="px-6 py-4 w-[155px] text-center text-[14px]">
+                                            <Input
                                                 type="text"
-                                                class="openInput font-medium"
+                                                class="text-center font-medium !w-24"
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -1020,7 +1029,7 @@ const arrangeItemServices = async (event: any): void => {
                                         <td class="px-6 py-4 text-[14px]">
                                             <textarea
                                                 v-model="service.description"
-                                                class="w-full border p-2"
+                                                class="w-full py-2.5 px-4 min-w-[300px] rounded shadow-1  border border-base-30   [field-sizing:content]"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
@@ -1031,19 +1040,19 @@ const arrangeItemServices = async (event: any): void => {
                                                 "
                                             />
                                         </td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-6 py-4 text-center">
                                             <span
-                                                class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                 @click="
                                                     deleteEditServiceItem(index)
                                                 "
                                             >
                                                 <DeleteSvg />
                                                 <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-100 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                                 >
                                                     <span
-                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-100"
                                                     ></span>
                                                     Delete
                                                 </span>

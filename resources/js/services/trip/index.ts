@@ -211,6 +211,14 @@ export async function deleteEmailData(notificationId) {
     return await Api().delete(`/email/notifications/${notificationId}`);
 }
 
+export async function getEmailLogs(searchData) {
+    return await Api().get("/email/logs", searchData);
+}
+
+export async function resendEmail(identifier: string) {
+    return await Api().get(`/email/logs/${identifier}/resend`);
+}
+
 export async function getIntegration() {
     return await Api().get("/email-settings/brevo");
 }
@@ -273,7 +281,7 @@ export async function getExtraServiceByParent() {
 }
 
 export async function getExtraServiceWithItem(trip, services) {
-    return await Api().post(`/extra-services-with-items/${trip}`,{services:services});
+    return await Api().post(`/extra-services-with-items/${trip}`, { services: services });
 }
 
 export async function saveExtraService(formData) {
@@ -300,7 +308,7 @@ export async function getSelectedGlobalRoomSettings() {
 }
 
 export async function fetchTripRoomSetting(tripSlug) {
-    return await Api().get("/trip-room-settings/"+tripSlug);
+    return await Api().get("/trip-room-settings/" + tripSlug);
 }
 export async function updateGlobalRoomSettingStatus(slug) {
     return await Api().put(`/global-room-settings/update-status/${slug}`);
@@ -389,7 +397,7 @@ export async function getBlockDates(tripSlug) {
 }
 
 export async function storeBlockDates(formData) {
-    return await Api().post("block-dates", {date: formData});
+    return await Api().post("block-dates", { date: formData });
 }
 
 export async function deleteBlockDates(identifier) {

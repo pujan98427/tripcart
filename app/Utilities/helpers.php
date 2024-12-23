@@ -7,6 +7,7 @@ use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\PaymentPlan;
 use App\Models\SequenceEntry;
+use App\Models\Translation;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -100,6 +101,15 @@ if (!function_exists('decode')) {
     }
 }
 
+if (!function_exists('agencyLanguage')) {
+    function agencyLanguage()
+    {
+        if ($agency = agency()) {
+            return ($agency?->language->country_code) ?? 'en-GB';
+        }
+    }
+}
+
 if (!function_exists('generateMonthlyArray')) {
     function generateMonthlyArray()
     {
@@ -114,6 +124,23 @@ if (!function_exists('generateMonthlyArray')) {
         // Loop through each month from start to end date
         while ($startDate <= $endDate) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
+            if ($agency = agency()) {
+                if (Cache::has('agencyTranslations_' . $agency->id)) {
+                    $translations = Cache::get('agencyTranslations_' . $agency->id);
+                }else{
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $translations = $translations->mapWithKeys(function ($translation) {
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+                    Cache::put('agencyTranslations_' . $agency->id, $translations, now()->addDay());
+                }
+            }else{
+                $translations = Translation::pluck('english','keywords')->toArray();
+            }
+            $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
 
             // Add the formatted date to the array
@@ -136,7 +163,7 @@ if (!function_exists('storageOrigin')) {
         if ($userID) {
             $agencyID = User::find($userID)->agency_id;
             $storage_location = encode("agency-$agencyID-$origin");
-            Cache::put("storage_location_$userID", $storage_location);
+            Cache::put("storage_location_$userID", $storage_location, now()->addDay());
             return $storage_location;
         }
         if ($agencyID = agency('id')) {
@@ -195,7 +222,7 @@ if (!function_exists('layoutSettings')) {
                         ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
                 })
                 ->first();
-            Cache::put($user_page_blocks_cache_name, $results);
+            Cache::put($user_page_blocks_cache_name, $results, now()->addDay());
         }
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
@@ -209,7 +236,7 @@ if (!function_exists('layoutSettings')) {
         // Mapping layout settings using a mapper class
         $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
         $settings =  $layoutSettingMapper->toArray();
-        Cache::put("meta_layout_settings_" . slug(agency('title')), $settings);
+        Cache::put("meta_layout_settings_" . slug(agency('title')), $settings, now()->addDay());
         return $settings;
     }
 }
@@ -306,6 +333,7 @@ if (!function_exists('planUsagesMapper')) {
         } else {
             $team_used = User::filterByAgency()->count();
         }
+        $team_used = $team_used ? $team_used - 1 : $team_used; // Exclude the owner
 
         $team_used_percentage = 0;
         if ($team_size > 0 && $team_used) {
@@ -469,7 +497,7 @@ if (!function_exists('authUserDomainKey')) {
                 $domain = trim(str_replace($protocols, "", $agency->custom_domain));
             }
             $key = str_replace([":", "."], "-", $domain);
-            Cache::put("domain_key_" . $user->id, $key);
+            Cache::put("domain_key_" . $user->id, $key, now()->addDay());
             return $key;
         }
         return clientDomainKey();
@@ -514,11 +542,11 @@ if (!function_exists('agency')) {
                 $agency = Cache::get("agency_" . $cache_key);
             } else {
                 if (isDevEnv()) {
-                    $agency = Agency::with('countryDetails')->first();
+                    $agency = Agency::with(['countryDetails', 'agencyValues'])->first();
                 } else {
-                    $agency = Agency::with('countryDetails')->filterByDomain()->first();
+                    $agency = Agency::with(['countryDetails', 'agencyValues'])->filterByDomain()->first();
                 }
-                Cache::put("agency_" . $cache_key, $agency);
+                Cache::put("agency_" . $cache_key, $agency, now()->addDay());
             }
             if (!$agency) {
                 return null;
@@ -540,7 +568,7 @@ if (!function_exists('agencyPaymentMethods')) {
             $methodSlugs = Cache::get($default_gateway_method_conset_cache_name);
         } else {
             $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
-            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs ?? []);
+            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs ?? [], now()->addDay());
         }
         if ($methodSlugs) {
             $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_" . implode('_', $methodSlugs);
@@ -548,7 +576,7 @@ if (!function_exists('agencyPaymentMethods')) {
                 $gatewayMethod = Cache::get($gateway_method_by_method_slug_cache_name);
             } else {
                 $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
-                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod ?? []);
+                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod ?? [], now()->addDay());
             }
         }
         return $gatewayMethod ? $gatewayMethod : [];
@@ -568,9 +596,9 @@ if (!function_exists('userAgency')) {
             // if(Cache::has("agency_".$cache_key)){
             //     $agency = Cache::get("agency_".$cache_key);
             // }else{
-            $agency = Agency::find(auth()->user()->agency_id);
+            $agency = Agency::with('agencyValues')->find(auth()->user()->agency_id);
             //     if($agency && optional($agency)->is_configured){
-            //         Cache::put("agency_".$cache_key, $agency);
+            //         Cache::put("agency_".$cache_key, $agency, now()->addDay());
             //     }
             // }
             if (!$agency) {
@@ -687,11 +715,20 @@ if (!function_exists('nextBill')) {
             'next_bill_date' => $nextBillDate
         ];
     }
+}
 
-    if (!function_exists('roundOff')) {
-        function roundOff($field = 0): float
-        {
-            return (float)number_format((float)$field, 2, '.', '');
+if (!function_exists('roundOff')) {
+    function roundOff($field = 0, $agency = null): float
+    {
+//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        if (is_null($agency)) {
+            $agency = userAgency() ? userAgency() : agency();
+        }
+
+        if ($agency->getValue("round_off_discount") == 1) {
+            return ceil($field);
+        } else {
+            return (float) number_format((float) $field, 2, '.', '');
         }
     }
 }
@@ -706,3 +743,20 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
+
+if (!function_exists('clearCacheByKey')) {
+    function clearCacheByKey($key,$isAgencyCache=false)
+    {
+        if (Cache::has($key)) {
+            Cache::forget($key);
+            if($isAgencyCache){
+                $cache_key = "agency_" . authUserDomainKey();
+                if (Cache::has($cache_key)) {
+                    Cache::forget($cache_key);
+                }
+            }
+        }
+    }
+}
+
+

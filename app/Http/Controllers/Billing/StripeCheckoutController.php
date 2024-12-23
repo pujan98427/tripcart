@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Models\Payment;
 use App\Models\PaymentPlan;
 use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
@@ -161,10 +162,13 @@ class StripeCheckoutController extends Controller
         $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
         $customerID = $checkoutSession->customer;
         $customer = $this->stripe->customers->retrieve($customerID);
+        $plan = PaymentPlan::find($customer->metadata->plan_id);
 
         $session = [
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
-            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency)
+            'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
+            'plan_id' => sha1(auth()->user()->agency_id),
+            'plan_name' => $plan->title.' - '.(str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
 
         $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);

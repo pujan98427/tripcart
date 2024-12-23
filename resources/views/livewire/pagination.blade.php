@@ -4,7 +4,7 @@
             @if ($paginator->onFirstPage())
                 <a
                     aria-label="link"
-                    class="bg-base-20 rounded-lg text-tc_xs font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 opacity-50" disabled>
+                    class="bg-base-20 rounded text-tc_xs font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 opacity-50" disabled>
             <span class="inline-block mr-3 ">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10.6668 6.00001H1.3335M1.3335 6.00001L6.00016 10.6667M1.3335 6.00001L6.00016 1.33334"
@@ -16,7 +16,7 @@
             @else
                 <a wire:click="previousPage"
                     aria-label="link"
-                    class="bg-base-20 rounded-lg text-tc_xs cursor-pointer font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
+                    class="bg-base-20 rounded text-tc_xs cursor-pointer font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
             <span class="inline-block mr-3 ">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10.6668 6.00001H1.3335M1.3335 6.00001L6.00016 10.6667M1.3335 6.00001L6.00016 1.33334"
@@ -42,12 +42,12 @@
                             @if ($page == $paginator->currentPage())
                                 <span aria-current="page">
                                         <span
-                                            class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]  px-4 py-2 relative inline-flex items-center  rounded-lg  text-tc_xs font-medium  cursor-default leading-5">{{ $page }}</span>
+                                            class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]  px-4 py-2 relative inline-flex items-center  rounded  text-tc_xs font-medium  cursor-default leading-5">{{ $page }}</span>
                                     </span>
                             @else
                                 <a wire:click="gotoPage({{ $page }})"
                                     aria-label="link"
-                                    class="cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] relative inline-flex items-center rounded-lg  px-4 py-2  text-tc_xs font-medium   leading-5 focus:z-10 focus:outline-none focus:ring     transition ease-in-out duration-150"
+                                    class="cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] relative inline-flex items-center rounded  px-4 py-2  text-tc_xs font-medium   leading-5 focus:z-10 focus:outline-none focus:ring     transition ease-in-out duration-150"
                                    title="{{ __('Go to page :page', ['page' => $page]) }}">
                                     {{ $page }}
                                 </a>

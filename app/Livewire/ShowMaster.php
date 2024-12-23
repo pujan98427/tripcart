@@ -62,7 +62,7 @@ class ShowMaster extends Component
             $globalSetting = Cache::get($agency_global_setting_cache_name);
         }else{
             $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
-            Cache::put($agency_global_setting_cache_name, $globalSetting);
+            Cache::put($agency_global_setting_cache_name, $globalSetting, now()->addDay());
         }   
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
@@ -156,7 +156,7 @@ class ShowMaster extends Component
         if ((File::exists(public_path('fonts/' . $domain))) && (File::exists(public_path('fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css")))) {
             $filePath = 'fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css";
             $formattedFilePath = $this->getFormattedFilePath($filePath);
-            Cache::put($cacheKey, $formattedFilePath);
+            Cache::put($cacheKey, $formattedFilePath, now()->addDay());
             return $formattedFilePath;
         } else {
             $fontFamilyVariants = "";

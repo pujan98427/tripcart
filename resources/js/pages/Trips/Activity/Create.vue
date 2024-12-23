@@ -353,7 +353,7 @@ const saveNote = (note) => {
                                             </label>
                                         </div>
                                     </div>
-                                  <div class="border-t activities-editor border-base-20 mt-4 pt-6 min-h-[220]">
+                                  <div class="border-t activities-editor border-base-20 mt-4 pt-6 ">
                                     <Editor
                                       :note="formData.description"
                                       @save-note="saveNote"
@@ -388,7 +388,7 @@ const saveNote = (note) => {
                                             </div>
                                             <div class="mt-1" v-if="!selectedImage">
                                                 <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                    class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                     @click="$refs.featuredImage.openDialog()">
                                                     <span class="inline-block text-center text-primary-100">
                                                         <UploadSvg />
@@ -507,7 +507,7 @@ const saveNote = (note) => {
 </style>
 <style>
 .activities-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 50px !important;
 }
 </style>
 

@@ -38,6 +38,7 @@ export type Profile = {
     is_default_password: boolean | null;
     session_id: string | null;
     plansAndUsages: PlansAndUsages;
+    agencies: Agency[];
 };
 
 export type PlansAndUsages = {
@@ -93,6 +94,7 @@ export type Agency = {
     domain?: string | null;
     has_custom_domain?: boolean | null;
     custom_domain?: string | null;
+    full_domain?: string | null;
     country_id?: number | null;
     currency?: string | null;
     address1?: string | null;
@@ -103,6 +105,7 @@ export type Agency = {
     phone_code?: string | null;
     phone_number?: string | null;
     country?: Country | null;
+    language?: Language | null;
     website_info?: WebsiteInfo | null;
     site_password?: string | null;
     accept_deposit_payment?: boolean | null;
@@ -129,6 +132,12 @@ export type Country = {
     currency_symbol: string | null;
     tld: string | null;
     native: string | null;
+    flag_emoji: string | null;
+};
+
+export type Language = {
+    id: number | null;
+    name: string | null;
     flag_emoji: string | null;
 };
 

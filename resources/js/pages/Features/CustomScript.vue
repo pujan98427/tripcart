@@ -80,7 +80,7 @@ async function addCustomScripts() {
                                 >
                                 <textarea
                                     v-model="custom_script.header"
-                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in head tag">
                                 
                                 </textarea>
@@ -93,7 +93,7 @@ async function addCustomScripts() {
                                 >
                                 <textarea
                                     v-model="custom_script.body"
-                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
                                 </textarea>
@@ -106,7 +106,7 @@ async function addCustomScripts() {
                                 >
                                 <textarea
                                     v-model="custom_script.footer"
-                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
                                 </textarea>

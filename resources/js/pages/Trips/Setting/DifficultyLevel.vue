@@ -197,7 +197,7 @@ const cancelDelete = (): void => {
                                         <span class="align-middle">Level </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        class="px-6 py-3 w-[251px] border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Icon
                                     </th>
@@ -293,7 +293,7 @@ const cancelDelete = (): void => {
                                                 v-model="
                                                     difficultyLevel.description
                                                 "
-                                                class="w-full border p-2"
+                                                class="w-full border py-2.5 px-4 [field-sizing:content] rounded"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
@@ -318,7 +318,7 @@ const cancelDelete = (): void => {
                                                 >
                                                     <DeleteSvg />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                     >
                                                         <span
                                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"

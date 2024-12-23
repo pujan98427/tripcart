@@ -9,6 +9,7 @@ class TripCacheService
     public static function clearCacheByTrip($trip)
     {
         $trip_by_slug_cache_name             = "trip_by_slug_{$trip->slug}_".authUserDomainKey();
+        $trip_by_preview_slug_cache_name     = "trip_by_preview_slug_{$trip->slug}_".authUserDomainKey();
         $related_trips_cache_name            = "related_trips_{$trip->slug}_".authUserDomainKey();
         $user_trip_info_cache_name           = "user_trip_info_{$trip->id}";
         $agency_trip_durations_cache_name    = "agency_trip_durations_".userAgency('id');
@@ -20,6 +21,7 @@ class TripCacheService
         $agency_trip_price_cache_name        = "agency_trip_price_{$trip->agency_id}";
 
         self::clearCacheByKey($trip_by_slug_cache_name);
+        self::clearCacheByKey($trip_by_preview_slug_cache_name);
         self::clearCacheByKey($related_trips_cache_name);
         self::clearCacheByKey($user_trip_info_cache_name);
         self::clearCacheByKey($agency_trip_durations_cache_name);

@@ -3,7 +3,7 @@ import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { ref } from "vue";
 //admin as default selector
-const ACSelector = ref<string>("admin");
+const ACSelector = ref<string>("customer");
 const ActiveMailType = ref<string>("");
 interface PropsInterface {
     'id' :number,
@@ -28,11 +28,11 @@ const props = defineProps({
 });
 // Define the tab navigation options
 const ACNavigation = [
-    {
-        label: "Admin",
-        value: "admin",
-        // file: Notification,
-    },
+    // {
+    //     label: "Admin",
+    //     value: "admin",
+    //     // file: Notification,
+    // },
     {
         label: "Customers",
         value: "customer",

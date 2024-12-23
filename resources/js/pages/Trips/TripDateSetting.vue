@@ -875,7 +875,7 @@ const dayNight = ref([
                         :key="index"
                     >
                         <div
-                            class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                            class="border border-base-30 flex-1 shadow-1 rounded p-5"
                         >
                             <Accordion>
                                 <template #AccodionTitle>
@@ -1078,11 +1078,12 @@ const dayNight = ref([
                                                     "
                                                 />
                                             </div>
-
+<!--                                            <div-->
+<!--                                                v-if="-->
+<!--                                                    price.isSellingPriceChanged-->
+<!--                                                "-->
+<!--                                            >-->
                                             <div
-                                                v-if="
-                                                    price.isSellingPriceChanged
-                                                "
                                             >
                                                 <div>
                                                     <div
@@ -1688,7 +1689,7 @@ const dayNight = ref([
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
-           
+
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div class="max-w-[527px] flex gap-5">

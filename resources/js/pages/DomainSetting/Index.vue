@@ -132,8 +132,10 @@ async function SaveCustomDomain() {
                         Custom Domain
                     </h2>
                     <p class="text-base-70 text-sm mt-1">
-                        Your site receives a free Tripcart subdomain by default.
-                        You can enhance branding by adding your own domain.
+                        When your website setup is complete and you’re ready to go live, add your custom domain here! 
+                        After adding it, DNS propagation may take up to 24–48 hours to complete. 
+                        During this time, your site will not be accessible, and your new domain may take a little while to fully connect. 
+                        Don’t worry - this is normal, and your site will be live soon!
                     </p>
                     <div class="border-t border-base-20 my-6"></div>
                     <div class="space-y-6">
@@ -170,7 +172,7 @@ async function SaveCustomDomain() {
                                             authStore.user.agency.session_id
                                         "
                                         target="_blank"
-                                        class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
+                                        class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r"
                                     >
                                         Preview
                                         <span>
@@ -194,8 +196,6 @@ async function SaveCustomDomain() {
                                         "
                                         v-if="!toggleSubDomainAction"
                                     >
-                                        <!-- @click=" agencyData.has_sub_domain =
-                                        !agencyData.has_sub_domain " -->
                                         <EditSvg />
                                     </span>
                                 </transition>
@@ -430,7 +430,9 @@ async function SaveCustomDomain() {
                                     Instructions
                                 </label>
                                 <p class="text-base-80 mt-4 pl-9">
-                                    Add your cname record to the following:
+                                    To complete your custom domain setup, add the CNAME provided below to your domain’s DNS settings. 
+                                    Need help? Check out our <a href="https://docs.tripcart.com/article/custom-domain/" target="_blank" class="inline-block relative group hover:text-primary-100 cursor-pointer" rel="no-follow">setup guide</a> for a step-by-step tutorial. 
+                                    If you run into any issues, reach out via chat or email - we’re here to help!
                                 </p>
                                 <div class="flex gap-6 mt-4 pl-9">
                                     <div class="basis-[120px]">
@@ -438,6 +440,12 @@ async function SaveCustomDomain() {
                                             >Type</span
                                         >
                                         <p class="mt-3 text-base-80">CNAME</p>
+                                    </div>
+                                    <div class="basis-[120px]">
+                                        <span for="" class="font-semibold"
+                                            >Host</span
+                                        >
+                                        <p class="mt-3 text-base-80">@</p>
                                     </div>
                                     <div class="">
                                         <span for="" class="font-semibold"

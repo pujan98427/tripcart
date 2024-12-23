@@ -190,7 +190,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b w-[180px] text-left border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Uploads
                                     </th>
@@ -200,13 +200,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                             >Title
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
-                                                </span>
+                                               
                                             </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b  text-center border-base-20 text-base-70 font-medium text-sm"
+                                        class="px-6 py-3 border-b whitespace-nowrap text-center border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Price
                                         <span v-if="currency.length > 0"
@@ -255,13 +253,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 </div>
                                     </td>
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 whitespace-nowrap  relative font-medium text-[14px] text-base-100 text-left align-middle"
                                         >
                                                 <textarea
                                                     placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none  font-medium pt-5 "
+                                                    class="XtraTitle  min-w-[200px] py-2.5 px-4 rounded shadow-1  border border-base-30   [field-sizing:content] "
                                                     v-model="service.title"
-                                                    v-autoResize
+                                                  
                                                 ></textarea>
                                             <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
                                             <ValidationError
@@ -273,10 +271,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     "
                                             />
                                         </td>
-                                        <td class="px-6 py-4 text-sm">
-                                            <input
-                                                type="text"
-                                                class="openInput   text-center "
+                                        <td class="px-6 py-4 w-[155px] text-center text-[14px]">
+                                            <Input
+                                                type="text-center font-medium !w-24 "
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -292,14 +289,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </td>
 
 
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                 
                                                  placeholder="Description here"
                                                     v-model="
                                                         service.description
                                                     "
-                                                    class="w-full openInput"
+                                                    class=" py-2.5 px-4 w-full rounded shadow-1 min-w-[300px] border border-base-30  [field-sizing:content]"
                                                 ></textarea>
                                             <ValidationError
                                                 :errors="
@@ -320,7 +317,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 >
                                                     <DeleteSvg />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                     >
                                                         <span
                                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"

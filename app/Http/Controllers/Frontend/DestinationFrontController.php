@@ -11,6 +11,7 @@ use App\Models\Agency;
 use App\Models\DifficultyLevel;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
+use App\Models\Translation;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Traits\AgencyHomePage;
@@ -39,9 +40,14 @@ class DestinationFrontController extends Controller
         $site_url               = "$agencyDomainURL/$seo->destination";
         $homeUrl                = $this->useAgencyHomePage($agency);
         $breadcrumb_settings    = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $breadcrumbs            = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Destinations'],
+            ['url' => '#', 'label' => $translations['Destinations'] ?? 'Destinations'],
         ];
         $destination_cache_name = "destinations_list_" . clientDomainKey();
         if (Cache::has($destination_cache_name)) {
@@ -88,7 +94,7 @@ class DestinationFrontController extends Controller
                 ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption', 'galleries.width', 'galleries.height')
                 ->get();
             $formatted_destinations = new DestinationIndexCollection($destinations);
-            Cache::put($destination_cache_name, $formatted_destinations->resolve());
+            Cache::put($destination_cache_name, $formatted_destinations->resolve(), now()->addDay());
 
             return view('frontend.destinations.index', [
                 'destinations'        => $formatted_destinations->resolve(),
@@ -140,12 +146,17 @@ class DestinationFrontController extends Controller
         //search trips based on the filter parameters
         $url                 = env('HOSTING_DOMAIN_URL');
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         if ($destination_url === $seo->destination) {
             if (Cache::has($destintation_slug)) {
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -153,10 +164,10 @@ class DestinationFrontController extends Controller
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
                     ['url' => "#", 'label' => $destination->name],
                 ];
-                Cache::put($destination->slug, $destination);
+                Cache::put($destination->slug, $destination, now()->addDay());
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -166,7 +177,7 @@ class DestinationFrontController extends Controller
                 $activity    = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -174,10 +185,10 @@ class DestinationFrontController extends Controller
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
                     ['url' => "#", 'label' => $activity->name],
                 ];
-                Cache::put($activity->slug, $activity);
+                Cache::put($activity->slug, $activity, now()->addDay());
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -202,6 +213,11 @@ class DestinationFrontController extends Controller
         $activities = TripActivity::where('agency_id', $agency->id)->withCount('trips')->get();
         //all difficulty level in filter
         $difficulty_levels = DifficultyLevel::where('agency_id', $agency->id)->withCount('trips')->get();
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         //search trips based on the filter parameters
         $url                 = env('HOSTING_DOMAIN_URL');
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -210,7 +226,7 @@ class DestinationFrontController extends Controller
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -218,10 +234,10 @@ class DestinationFrontController extends Controller
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => $translations['Destinations']],
                     ['url' => "#", 'label' => $destination->name],
                 ];
-                Cache::put($destination->slug, $destination);
+                Cache::put($destination->slug, $destination, now()->addDay());
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);
@@ -231,7 +247,7 @@ class DestinationFrontController extends Controller
                 $activity    = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -239,10 +255,10 @@ class DestinationFrontController extends Controller
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => $translations['Activities']],
                     ['url' => "#", 'label' => $activity->name],
                 ];
-                Cache::put($activity->slug, $activity);
+                Cache::put($activity->slug, $activity, now()->addDay());
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
                 abort(404);

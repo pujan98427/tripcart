@@ -7,15 +7,23 @@ import LockSvg from "@/svgs/LockSvg.vue";
 import Input from "./Input.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import { createToaster } from "@/toast";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const useOnBoarding = useOnBoardingStore();
 
+const store = useAccountStore();
+const toast = createToaster();
+const allCacheLoading = ref(false);
+const cloudflareCacheLoading = ref(false);
+const siteCacheLoading = ref(false);
 function showDropdown() {
     if (expandDropdown.value) {
         expandDropdown.value = false;
@@ -41,12 +49,64 @@ function copyToClipboard() {
     navigator.clipboard.writeText(inputText.value);
 }
 function nextWizard() {
-    useOnBoarding.completeOnboarding(); 
+    useOnBoarding.completeOnboarding();
 }
 const skipWizard = () => {
     useOnBoarding.isAsideMenuOnboarding = false;  // Skip asidemenu onboarding
     localStorage.setItem("showOnboardingModal", String(false));
 };
+
+
+async function clearAllCache() {
+    try {
+        allCacheLoading.value = true;
+        const response = await store.allCacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        allCacheLoading.value = false;
+    } finally {
+        allCacheLoading.value = false;
+    }
+}
+
+async function clearSiteCache() {
+    try {
+        siteCacheLoading.value = true;
+        const response = await store.cacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        siteCacheLoading.value = false;
+    } finally {
+        siteCacheLoading.value = false;
+    }
+}
+
+async function clearCloudflareCache() {
+    try {
+        cloudflareCacheLoading.value = true;
+        const response = await store.purgeCloudflareCache();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        cloudflareCacheLoading.value = false;
+    } finally {
+        cloudflareCacheLoading.value = false;
+    }
+}
 </script>
 
 <template>
@@ -59,7 +119,8 @@ const skipWizard = () => {
             @click.prevent="showDropdown"
         >
             <div
-                class="text-sm w-[250px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium no-border [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                class="text-sm w-[185px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                :class="expandDropdown? 'border-primary-100 border shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'no-border'"
             >
                 <span class="">
                     <svg
@@ -115,11 +176,11 @@ const skipWizard = () => {
             <DropdownCard
                 v-if="expandDropdown"
                 id="website-list"
-                class="min-w-[250px] top-[calc(100%_+_11px)] !py-0 -right-5"
-                :pointedArrow="true"
+                class="min-w-[250px] top-[calc(100%_+_5px)] !py-0 left-2/4 -translate-x-2/4"
+                :pointedArrow="false"
                 @outside="outsideClicked"
             >
-                <div class="m-2">
+                <div class="m-3">
                     <a
                         :href="
                             authStore.user?.agency_domain +
@@ -155,12 +216,20 @@ const skipWizard = () => {
                             <CopySvg />
                         </span>
                     </div>
-                    <!-- <a
-                        href="#"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
-                    >
-                        {{ authStore.user?.agency?.site_password }}
-                    </a> -->
+                    <div class=" my-3"></div>
+                    <span class="text-xs font-medium text-base-50">PURGE CACHE</span>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="siteCacheLoading" @click="clearSiteCache">
+                        <SpinnerSvg1 v-if="siteCacheLoading" class="mr-1 mt-0.5" /> Site Cache
+                    </button>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="cloudflareCacheLoading" @click="clearCloudflareCache">
+                        <SpinnerSvg1 v-if="cloudflareCacheLoading" class="mr-1 mt-0.5" /> Cloudflare Cache
+                    </button>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]" @click="clearAllCache" :disabled="allCacheLoading">
+                        <SpinnerSvg1 v-if="allCacheLoading" class="mr-1 mt-0.5" /> Clear All Cache
+                    </button>
                 </div>
             </DropdownCard>
         </transition>
