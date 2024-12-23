@@ -221,11 +221,11 @@
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-                        <h2
+                        <h1
                             class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
                         >
                             {!! $layout_settings[1]->value !!}
-                        </h2>
+                        </h1>
                     @endif
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
@@ -278,7 +278,7 @@
                         @endforeach
                     @endforeach
 
-                    <x-select type="Destinations" :options="$destinations" />
+                    <x-select :type="$translations['Destinations']" :options="$destinations" />
                 </div>
                 <div
                     class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
@@ -295,7 +295,7 @@
                         <?php $activities[$activity["name"]] = $activity["slug"]; ?>
                     @endforeach
 
-                    <x-select type="Activities" :options="$activities" />
+                    <x-select :type="$translations['Activities']" :options="$activities" />
                 </div>
 
                 <div
@@ -349,11 +349,11 @@
                                             class="flex gap-1 items-center justify-between mt-4 font-semibold"
                                         >
                                             <span
-                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="minPrice"
                                             ></span>
                                             <span
-                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="maxPrice"
                                             ></span>
                                         </div>
@@ -416,11 +416,11 @@
                                             class="flex gap-1 items-center justify-between mt-4 font-semibold"
                                         >
                                             <span
-                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="startDuration"
                                             ></span>
                                             <span
-                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="endDuration"
                                             ></span>
                                         </div>
@@ -439,13 +439,13 @@
                     >
                         <x-svgs.CalenderCheckSvg />
                     </span>
-                    <x-select type="Choose a date" :options="$dateLists" />
+                    <x-select :type="$translations['Choose a Date']" :options="$dateLists" />
                 </div>
 
                 <div class="flex items-center search-item basis-[57px]">
                     <a
                         id="searchButton"
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded"
                         href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . "?destination=" : "/" }}"
                         aria-label="link"
                     >
@@ -494,7 +494,7 @@
     function budgetComponent() {
         return {
             open: false,
-            budgetLable: 'Budget',
+            budgetLable: "{{ $translations['Budget'] }}",
             minPrice: 0,
             maxPrice: 4000,
             toggle() {
@@ -547,7 +547,7 @@
     function durationComponent() {
         return {
             open: false,
-            durationLable: 'Duration',
+            durationLable: "{{ $translations['Duration'] }}",
             startDuration: 0,
             endDuration: 15,
             toggle() {
@@ -598,27 +598,27 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('selected', function (event) {
-            if (event.detail.type === 'Duration') {
+            if (event.detail.type === "{{ $translations['Duration'] }}") {
                 const data = JSON.parse(event.detail.value);
                 startDuration = data[0];
                 endDuration = data[1];
                 generateUrl();
             }
-            if (event.detail.type === 'Budget') {
+            if (event.detail.type === "{{ $translations['Budget'] }}") {
                 const data = JSON.parse(event.detail.value);
                 minPrice = data[0];
                 maxPrice = data[1];
                 generateUrl();
             }
-            if (event.detail.type === 'Activities') {
+            if (event.detail.type === "{{ $translations['Activities'] }}") {
                 filterActivity = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === 'Destinations') {
+            if (event.detail.type === "{{ $translations['Destinations'] }}") {
                 filterDestination = event.detail.value;
                 generateUrl();
             }
-            if (event.detail.type === 'Choose a date') {
+            if (event.detail.type === "{{ $translations['Choose a Date'] }}") {
                 date = event.detail.value;
                 generateUrl();
             }

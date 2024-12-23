@@ -478,7 +478,7 @@ const previewUrl = computed(() => {
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                class="rounded p-4 cursor-pointer text-center border border-dark w-full"
                                                 @click.prevent="
                                                     $refs.categoryImage.openDialog()
                                                 "
@@ -624,6 +624,6 @@ const previewUrl = computed(() => {
 </style>
 <style>
 .category-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 50px !important;
 }
 </style>

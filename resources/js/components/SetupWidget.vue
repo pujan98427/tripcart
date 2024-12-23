@@ -178,7 +178,7 @@ const checkPayment = async () => {
                 class="group"
                     v-for="(step, stepIdx) in steps"
                     :key="step.name"
-                    :class="[stepIdx !== steps.length - 1 ? 'pb-10' : '', 'relative']"
+                    :class="[stepIdx !== steps.length - 1 ? 'pb-6' : '', 'relative']"
                 >
                     <div
                         v-if="stepIdx !== steps.length - 1"

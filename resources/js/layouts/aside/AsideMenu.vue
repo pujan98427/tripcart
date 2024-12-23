@@ -6,6 +6,8 @@ import {
     watch,
     shallowRef,
     onBeforeMount,
+    onUnmounted,
+    onMounted,
 } from "vue";
 import { useRoute } from "vue-router";
 import BookingSvg from "@/svgs/BookingSvg.vue";
@@ -22,16 +24,44 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import { switchAgency } from "@/services/auth";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store";
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
+import FileSvg from "@/svgs/FileSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
 const route = useRoute();
 const activeSubmenus = ref({});
+const agenciesToggler = ref(false);
 const useOnBoarding = useOnBoardingStore();
+const authStore = useAuthStore();
+const accountStore = useAccountStore();
+const switch_agency_submitting = ref(false);
+const add_agency_submitting = ref(false);
+const { redirectIfAuthenticated } = useAuthHelper();
+const agencies = ref([]);
+const userAgency = ref("");
 
 const onboardingAside = ref(
-    localStorage.getItem("showOnboardingModal") == "true" ? true : false
+    localStorage.getItem("showOnboardingModal") == "true" ? true : false,
 );
+
+function AgencyToggler() {
+    agenciesToggler.value = !agenciesToggler.value;
+}
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".agencies-toggler") &&
+        !event.target.closest(".agency-toggle-button")
+    ) {
+        agenciesToggler.value = false;
+    }
+};
 
 const handleOnboardingAsideChange = (value) => {
     onboardingAside.value = value;
@@ -63,7 +93,8 @@ const allMenuItems = [
                 icon: true,
                 to: { name: "tour-listing" },
                 title: "Create Tours",
-                description: "Add and edit the details of all your tours. You can include itineraries, maps, FAQs, difficulty levels, extra services, and room settings. You can also add activities and destinations to use as tags in your tour info.",
+                description:
+                    "Add and edit the details of all your tours. You can include itineraries, maps, FAQs, difficulty levels, extra services, and room settings. You can also add activities and destinations to use as tags in your tour info.",
                 onboarding: true,
             },
             {
@@ -177,6 +208,12 @@ const allMenuItems = [
         to: { name: "booking-report" },
         activeRoutes: ["single-booking-report"],
     },
+    {
+        type: "LEVEL_1",
+        label: "Leads",
+        icon: FileSvg,
+        to: { name: "leads" },
+    },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
@@ -220,7 +257,8 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "editor" },
                 title: "Website Builder",
-                description: "A drag-and-drop interface to visually create your website. Access a variety of customization settings and configure your site's SEO settings. You also get access to a predefined library of layouts for every section of your website. You can edit the contents of these layouts as you see fit or add additional blocks to your website.",
+                description:
+                    "A drag-and-drop interface to visually create your website. Access a variety of customization settings and configure your site's SEO settings. You also get access to a predefined library of layouts for every section of your website. You can edit the contents of these layouts as you see fit or add additional blocks to your website.",
                 onboarding: true,
             },
             {
@@ -237,7 +275,8 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "custom-domain" },
                 title: "Custom Domain",
-                description: "You can edit this subdomain to your preferred name. You also have the option to add your own domain with a few clicks.",
+                description:
+                    "You can edit this subdomain to your preferred name. You also have the option to add your own domain with a few clicks.",
                 onboarding: true,
             },
             {
@@ -246,6 +285,12 @@ const allMenuItems = [
                 to: { name: "seo" },
                 title: "SEO",
                 description: "Manage SEO settings",
+                onboarding: false,
+            },
+            {
+                label: "Translation",
+                icon: false,
+                to: { name: "translation" },
                 onboarding: false,
             },
         ],
@@ -267,7 +312,8 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "payment-gateways" },
                 title: "Payment Gateways",
-                description: "Integrate popular payment gateways like PayPal and Stripe on your website. You can also request the gateway you prefer or choose the option to receive payments later. Add a default gateway, terms & conditions, and a privacy policy. Also, add an option to show booking fees.",
+                description:
+                    "Integrate popular payment gateways like PayPal and Stripe on your website. You can also request the gateway you prefer or choose the option to receive payments later. Add a default gateway, terms & conditions, and a privacy policy. Also, add an option to show booking fees.",
                 onboarding: true,
             },
             {
@@ -297,6 +343,7 @@ const allMenuItems = [
                 description: "Manage tools and features",
                 onboarding: false,
             },
+            
         ],
     },
     {
@@ -305,7 +352,8 @@ const allMenuItems = [
         icon: EmailOutlineSvg,
         to: { name: "notifications" },
         title: "Email Notifications",
-        description: "Send custom confirmation, payment pending, and reminder emails automatically to customers and admins. You can use Tripcart's SMTP or configure your own. Provide the SMTP host, port, username, and password. Customize emails with custom headers and footers.",
+        description:
+            "Send custom confirmation, payment pending, and reminder emails automatically to customers and admins. You can use Tripcart's SMTP or configure your own. Provide the SMTP host, port, username, and password. Customize emails with custom headers and footers.",
         onboarding: true,
     },
     { type: "DIVIDER", label: "" },
@@ -315,7 +363,8 @@ const allMenuItems = [
         icon: UserCircleSvg,
         to: { name: "personal-info" },
         title: "Account Settings",
-        description: "Upload a profile picture, username, email, bio, and up to 5 popular social media links. You can select from various time zones to match your location. You also get the option for account deletion.",
+        description:
+            "Upload a profile picture, username, email, bio, and up to 5 popular social media links. You can select from various time zones to match your location. You also get the option for account deletion.",
         onboarding: true,
     },
 ];
@@ -388,12 +437,12 @@ const currentOnboardingItem = computed(() => {
 });
 const nextWizard = () => {
     useOnBoarding.clickNext();
-    setActiveSubmenus(); 
+    setActiveSubmenus();
 };
 
 const previousWizard = () => {
     useOnBoarding.clickPrevious();
-    setActiveSubmenus(); 
+    setActiveSubmenus();
 };
 
 watch(route, setActiveSubmenus, { immediate: true });
@@ -401,11 +450,42 @@ watch(route, setActiveSubmenus, { immediate: true });
 const getArrowRotationClass = (item) =>
     activeSubmenus.value[item.label] ? "rotate-0" : "rotate-180";
 
+const setAgencies = () => {
+    agencies.value = authStore.user.agencies;
+    userAgency.value = authStore.user.agency;
+};
+
+const switchUserAgency = async (agency, index) => {
+    switch_agency_submitting.value = index;
+    const payload = {
+        agency_id: agency.id,
+    };
+    const response = await switchAgency(payload);
+    switch_agency_submitting.value = false;
+    window.location.href = "/dashboard";
+};
+
+const addNewAgency = async () => {
+    add_agency_submitting.value = true;
+    const payload = {};
+    const response = await switchAgency(payload);
+    await authStore.fetchUser();
+    accountStore.companyProfile = {};
+    redirectIfAuthenticated();
+    add_agency_submitting.value = false;
+};
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+});
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
+
 onBeforeMount(() => {
     initializeMenuItems();
     setActiveSubmenus();
+    setAgencies();
 });
-
 </script>
 
 <template>
@@ -421,8 +501,8 @@ onBeforeMount(() => {
             :class="onboardingAside ? '' : 'overflow-y-auto'"
         >
             <ul
-                class="pb-10 d-menu-list text-sm mx-4 space-y-[2px]"
-                :class="onboardingAside ? 'py-12' : ' py-24'"
+                class="pb-20 d-menu-list text-sm mx-4 space-y-[2px]"
+                :class="onboardingAside ? 'py-12' : ' pt-24 '"
             >
                 <template v-for="(item, index) in menuItems" :key="index">
                     <!-- DIVIDER -->
@@ -468,7 +548,10 @@ onBeforeMount(() => {
                             </span>
                         </router-link>
                         <OnboardingToolTip
-                            v-if="item === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
+                            v-if="
+                                (item === currentOnboardingItem) &
+                                useOnBoarding.isAsideMenuOnboarding
+                            "
                             :previous="useOnBoarding.showPrevious"
                             :next="useOnBoarding.showNext"
                             :title="item.title"
@@ -544,7 +627,11 @@ onBeforeMount(() => {
                                         }}</span>
                                     </router-link>
                                     <OnboardingToolTip
-                                        v-if="submenu === currentOnboardingItem & useOnBoarding.isAsideMenuOnboarding"
+                                        v-if="
+                                            (submenu ===
+                                                currentOnboardingItem) &
+                                            useOnBoarding.isAsideMenuOnboarding
+                                        "
                                         :previous="previousWizard"
                                         :next="nextWizard"
                                         :title="submenu.title"
@@ -560,6 +647,76 @@ onBeforeMount(() => {
                         </ul>
                     </li>
                 </template>
+                <li class="group relative">
+                    <div
+                        @click="agenciesToggler = !agenciesToggler"
+                        class="fixed agency-toggle-button bottom-0 w-[240px] z-[9999999] bg-[#EEF4F9] border-t border-base-30 cursor-pointer font-semibold text-base-70 hyphen"
+                    >
+                        <span
+                            class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 mt-1 mb-2 px-3 hover:text-primary-100 hover:bg-primary-20 group"
+                        >
+                            <span class="inline-flex items-center gap-3">
+                                <span
+                                    class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
+                                >
+                                    <LayoutAltSvg />
+                                </span>
+                                <span class="layout-menuitem-text"
+                                    >Choose Workspace</span
+                                >
+                            </span>
+                            <span
+                                class="text-base-50 rotate-90 group-hover:text-primary-100 transition-transform duration-300"
+                            >
+                                <ChevronDownSvg />
+                            </span>
+                        </span>
+                    </div>
+                    <ul
+                        v-if="agenciesToggler"
+                        class="fixed agencies-toggler w-[250px] transition-all duration-300 ease-linear bottom-2 p-1 [box-shadow:_0px_8px_24px_0px_rgba(16,_24,_40,_0.10)] bg-white rounded-lg left-[260px]"
+                    >
+                        <li class="mb-1">
+                            <span
+                                class="block text-base-50 pt-2.5 px-3 text-[12px] font-medium"
+                            >
+                                WORKSPACE
+                            </span>
+                        </li>
+                        <li
+                            v-for="(agency, index) in agencies"
+                            :key="agency.id"
+                        >
+                            <a
+                                href="#"
+                                @click.prevent="switchUserAgency(agency, index)"
+                                :class="
+                                    userAgency?.id === agency.id
+                                        ? 'bg-[#F8F8FA]'
+                                        : ''
+                                "
+                                class="flex items-center gap-4 transition-all font-medium duration-300 rounded ease-in-out py-3 px-3 hover:bg-[#F8F8FA]"
+                            >
+                                <spinner-svg1
+                                    v-if="switch_agency_submitting === index"
+                                    class="mt-0.5"
+                                />{{ agency.title }}
+                            </a>
+                        </li>
+                        <li class="border-t border-base-30">
+                            <button
+                                @click.prevent="addNewAgency"
+                                class="inline-flex block transition-all duration-300 font-medium rounded ease-in-out py-3 px-3 text-primary-100 underline underline-offset-4 hover:underline-offset-[6px]"
+                            >
+                                <SpinnerSvg1
+                                    v-if="add_agency_submitting"
+                                    class="mt-0.5 mr-1"
+                                />
+                                Create New
+                            </button>
+                        </li>
+                    </ul>
+                </li>
             </ul>
         </div>
     </aside>

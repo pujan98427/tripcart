@@ -21,7 +21,7 @@ defineEmits(['update:icon']);
         :options="solidIcons"
         v-model="selectedIcon"
         clearable
-        select-on-tab  
+        select-on-tab
         class="iconList"
         @input="$emit('update:icon', $event.target.value)"
     >
@@ -42,7 +42,7 @@ defineEmits(['update:icon']);
 </template>
 <style lang="scss" >
 .iconList .vs__dropdown-toggle{
-    --vs-border-radius:8px;
+    --vs-border-radius:4px;
 }
 .iconList .vs__selected{
      --vs-selected-color:#4A5578;

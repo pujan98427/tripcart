@@ -15,6 +15,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\EmailIntegrationController;
+use App\Http\Controllers\EmailLogController;
 use App\Http\Controllers\EmailNotificationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
@@ -24,6 +25,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GlobalSettingController;
+use App\Http\Controllers\LeadController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
@@ -75,6 +77,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/countries', [\App\Http\Controllers\CountryController::class, 'getCountries']); // tested
 Route::get('/timezones', [\App\Http\Controllers\CountryController::class, 'getTimezones']); // tested
+Route::get('/languages', [\App\Http\Controllers\CountryController::class, 'getLanguages']); // tested
 Route::post('/upload-file', [FileController::class, 'upload']);
 Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
@@ -116,6 +119,10 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
         Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
         Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
+        Route::get('current-language', [AuthController::class, 'getCurrentLanguage']);
+        Route::post('store-language', [AuthController::class, 'storeCurrentLanguage']);
+        Route::get('translation-text', [AuthController::class, 'getTranslationText']);
+        Route::post('store-translation', [AuthController::class, 'storeCurrentTranslation']);
     });
 
     /**
@@ -146,6 +153,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
+    Route::post('switch-agency', [AgencyController::class, 'switchAgency']);
 
     /**
      * Navigation APIs
@@ -320,6 +328,11 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
 
     /**
+     * Leads APIs
+     */
+    Route::get('leads/custom-forms', [LeadController::class, 'getCustomForms']);
+    Route::apiResource('leads', LeadController::class);
+    /**
      * Page Builder APIs
      */
     Route::middleware("can:manage_pages")->group(function () {
@@ -388,6 +401,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
         Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
+        Route::get('/logs', [EmailLogController::class, 'index']);
+        Route::get('/logs/{email_log_id}/resend', [EmailLogController::class, 'resendEmail']);
     });
 
     /**

@@ -216,6 +216,22 @@ let routes = [
         },
     },
     {
+        path: "/leads",
+        name: "leads",
+        component: importPageFromDir("Leads", "Index"),
+        meta: {
+            title: "Leads",
+        },
+    },
+    {
+        path: "/translation",
+        name: "translation",
+        component: importPageFromDir("Translation", "Index"),
+        meta: {
+            title: "Translation",
+        },
+    },
+    {
         path: "/payment-unsuccessful",
         name: "payment-unsuccessful",
         component: importPage("PaymentUnsuccessful"),
@@ -339,16 +355,7 @@ let routes = [
     },
     {
         path: "/:pathMatch(.*)*",
-        redirect: "/not-found",
-    },
-    {
-        name: "not-found",
-        path: "/not-found",
-        component: () => import("@/pages/Errors/404.vue"),
-        meta: {
-            title: "404 - Not Found",
-            auth: false,
-        },
+        name: "NotFound",
     },
     {
         name: "forbidden",
@@ -357,6 +364,15 @@ let routes = [
         meta: {
             title: "403 - Forbidden",
             auth: false,
+        },
+    },
+    {
+        path: "/my-agencies",
+        name: "my-agencies",
+        component: importPageFromDir("Agency", "MyAgencies"),
+        meta: {
+            title: "Agencies",
+            auth: true,
         },
     },
 ];

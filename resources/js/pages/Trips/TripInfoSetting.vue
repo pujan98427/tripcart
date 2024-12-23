@@ -333,7 +333,7 @@ const globalInfos = ref([
                                 <IconList
                                     class="twelve-cols"
                                     v-model="newInfo.icon"
-                                    style="--vs-border-radius: 8px"
+                                    style="--vs-border-radius: 4px"
                                 />
                                 <ValidationError
                                     :errors="infoValidationErrors.icon"

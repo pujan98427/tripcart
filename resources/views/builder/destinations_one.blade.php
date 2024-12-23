@@ -88,7 +88,7 @@
                                 class="[rgb(var(--base-color-80))] mt-2 dest-description"
                             >
                                 {{ $destination->trips_count }}
-                                tour{{ $destination->trips_count > 1 ? "s" : "" }}
+                                {{ $destination->trips_count > 1 ? $translations['tours'] : $translations['tour'] }}
                             </p>
                         </div>
                         <div

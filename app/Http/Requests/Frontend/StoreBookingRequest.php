@@ -26,7 +26,7 @@ class StoreBookingRequest extends FormRequest
     {
         return [
             'amount'                            => ['required', 'numeric', 'min:0'],
-            'discount'                          => ['numeric', 'numeric', 'min:0'],
+            'discount'                          => ['required', 'numeric', 'min:0'],
             'category'                          => ['required', 'array', 'min:1'],
             'category.*.category'               => ['required', 'numeric'],
             'category.*.price'                  => ['required', 'numeric', 'min:0'],

@@ -7,6 +7,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
+use App\Http\View\Composers\TranslationComposer;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
@@ -44,6 +45,10 @@ class AppServiceProvider extends ServiceProvider
             '*', // This means the composer will be applied to all views
             CustomScriptComposer::class
         );
+        View::composer(
+            '*', // This means the composer will be applied to all views
+            TranslationComposer::class
+        );
     }
 
     /**
@@ -51,7 +56,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function ensureStorageDirectoriesExist()
     {
-        $paths = ['logs','framework/cache','framework/sessions','framework/testing','framework/views'];
+        $paths = ['logs','framework/cache','framework/sessions','framework/testing','framework/views', 'app/public'];
         foreach($paths as $path){
             $permDir = storage_path($path);
             if (!File::exists($permDir)) {

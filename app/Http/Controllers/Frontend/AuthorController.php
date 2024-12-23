@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
+use App\Models\Translation;
 use App\Models\User;
 use App\Services\GalleryService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 class AuthorController extends Controller
 {
@@ -32,6 +34,11 @@ class AuthorController extends Controller
         $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        if ($agency ) {
+            $translations = Cache::get('agencyTranslations_' . $agency->id);
+        }else{
+            $translations = Translation::pluck('english','keywords')->toArray();
+        }
         $breadcrumbs = [
             [
                 'url'   => $home_page_url,
@@ -39,7 +46,7 @@ class AuthorController extends Controller
             ],
             [
                 'url'   => route("agency.blog"),
-                'label' => "Blog",
+                'label' => $translations['Blog'] ?? 'Blog',
             ],
             [
                 'url'   => "#",
@@ -53,7 +60,7 @@ class AuthorController extends Controller
             ->paginate(config('travel-sass.search_per_page'));
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
-            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            $post->blocks = is_array($description) ? ($description["blocks"] ?? []) : [];
             //            remove html tags and get first 55 characters for short description
             $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 120)) ;
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;

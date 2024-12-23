@@ -123,7 +123,7 @@ trait CheckoutTraits
 
     public function isTripPriceGroupDiscountApplicable($datePrice, $tripPrice): bool
     {
-        if (($datePrice->groupDiscounts->count() == 0) && ($datePrice->selling_price == $tripPrice->selling_price)) {
+        if (($datePrice->groupDiscounts->count() == 0) && ($datePrice && isset($datePrice->sellingPrice)  && $datePrice->selling_price == $tripPrice->selling_price)) {
             return true;
         }
         return false;

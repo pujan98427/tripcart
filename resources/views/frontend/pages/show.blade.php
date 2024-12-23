@@ -145,6 +145,22 @@
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" class="hidden" name="blocks"
                   hidden>{{ $page->description ?? '' }}</textarea>
+{{--        pageable section for leads store purpose--}}
+        @foreach($customFormIds as $customFormId)
+            <input
+                type="hidden"
+                name="pageable_id"
+                form="CustomForm{{$customFormId}}"
+                value="{{ $pageable["id"] }}"
+            />
+            <input
+                type="hidden"
+                name="pageable_type"
+                form="CustomForm{{$customFormId}}"
+                value="{{ $pageable["type"] }}"
+            />
+        @endforeach
+
     </div>
 @endsection
 

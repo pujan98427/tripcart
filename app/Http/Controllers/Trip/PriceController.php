@@ -62,34 +62,34 @@ class PriceController extends Controller
                     continue;
                 }
 
-                if ($price['crossedPrice'] <= $price['sellingPrice']) {
+                if (!empty($price['crossedPrice']) && ($price['crossedPrice'] <= $price['sellingPrice'])) {
                     return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
                 }
 
                 $tripPrice = TripPrice::create([
-                    'trip_id' => $trip->id,
+                    'trip_id'                => $trip->id,
                     'trip_price_category_id' => $categoryArray[$price['for']],
-                    'is_default' => $categoryDefaultValue[$price['for']],
-                    'selling_price' => $price['sellingPrice'],
-                    'selling_type' => $price['sellingType'],
-                    'crossed_price' => $price['crossedPrice'],
-                    'min_pax' => $price['minPax'],
-                    'max_pax' => $price['maxPax'],
-                    'has_group_discount' => $price['groupDiscountEnabled']
+                    'is_default'             => $categoryDefaultValue[$price['for']],
+                    'selling_price'          => $price['sellingPrice'],
+                    'selling_type'           => $price['sellingType'],
+                    'crossed_price'          => $price['crossedPrice'],
+                    'min_pax'                => $price['minPax'],
+                    'max_pax'                => $price['maxPax'],
+                    'has_group_discount'     => $price['groupDiscountEnabled']
                 ]);
 
 
                 // check if the trip has date and create one if it doesn't
                 if ($trip->dates()->count() === 0) {
                     $trip->dates()->create([
-                        'slug' => Str::random(),
-                        'starting_at' => now(),
-                        'total_pax' => null,
-                        'cutoff_time' => 2,
-                        'cutoff_type' => 'day',
+                        'slug'           => Str::random(),
+                        'starting_at'    => now(),
+                        'total_pax'      => null,
+                        'cutoff_time'    => 2,
+                        'cutoff_type'    => 'day',
                         'repeat_enabled' => true,
-                        'repeats' => json_encode([
-                            'in' => 'daily',
+                        'repeats'        => json_encode([
+                            'in'   => 'daily',
                             'when' => []
                         ]),
                         'repeat_ends_at' => null
@@ -108,12 +108,12 @@ class PriceController extends Controller
                         // Checking if the current category exists in the trip_date_prices table and if not create a new entry
                         if (!in_array($categoryArray[$price['for']], $tripDatePriceCategoryIds)) {
                             TripDatePrice::create([
-                                'trip_date_id' => $tripDateId,
+                                'trip_date_id'           => $tripDateId,
                                 'trip_price_category_id' => $categoryArray[$price['for']],
-                                'selling_price' => $price['sellingPrice'],
-                                'selling_type' => $price['sellingType'],
-                                'crossed_price' => $price['crossedPrice'],
-                                'has_group_discount' => $price['groupDiscountEnabled']
+                                'selling_price'          => $price['sellingPrice'],
+                                'selling_type'           => $price['sellingType'],
+                                'crossed_price'          => $price['crossedPrice'],
+                                'has_group_discount'     => $price['groupDiscountEnabled']
                             ]);
                         }
                     }
@@ -123,10 +123,10 @@ class PriceController extends Controller
                     foreach ($price['discounts'] as $discount) {
                         TripGroupDiscount::create([
                             'discountable_type' => TripPrice::class,
-                            'discountable_id' => $tripPrice->id,
-                            'min_person' => $discount['min'],
-                            'max_person' => $discount['max'],
-                            'price' => $discount['amount']
+                            'discountable_id'   => $tripPrice->id,
+                            'min_person'        => $discount['min'],
+                            'max_person'        => $discount['max'],
+                            'price'             => $discount['amount']
                         ]);
                     }
                 }
@@ -144,7 +144,6 @@ class PriceController extends Controller
             DB::commit();
         }catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
 

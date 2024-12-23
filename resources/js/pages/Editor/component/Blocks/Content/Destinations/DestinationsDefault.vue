@@ -217,7 +217,7 @@ const getDestinationsData = async () => {
                                         props.layout_settings[4] &&
                                         props.layout_settings[4].value
                                     "
-                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                     >{{ props.layout_settings[4].value }}</a
                                 >
@@ -290,7 +290,7 @@ const getDestinationsData = async () => {
                                 class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void(0);"
                                     >{{ props.layout_settings[4].value }}</a
                                 >
@@ -307,7 +307,7 @@ const getDestinationsData = async () => {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                 "
-                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&
