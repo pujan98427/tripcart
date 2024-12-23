@@ -129,4 +129,9 @@ class Booking extends Model
     {
         return $this->belongsTo(User::class, 'manually_completed_by');
     }
+
+    public function agency()
+    {
+        return $this->belongsTo(Agency::class);
+    }
 }

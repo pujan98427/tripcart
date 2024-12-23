@@ -79,7 +79,7 @@
                                     <span
                                         class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                     >
-                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% Off
+                                        {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}% {{ $translations['Off'] }}
                                     </span>
                                 </div>
                             @endif
@@ -136,7 +136,7 @@
                                                     </svg>
                                                 </span>
                                                 <span>
-                                                    @if ($trip->defaultPrice !== null)
+                                                    @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
                                                         <del
                                                             class="text-tc_xs text-alert-red block crossed-price"
                                                         >
@@ -183,14 +183,14 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        Duration
+                                                        {{ $translations['Duration'] }}:
                                                     </span>
                                                     @if($trip->type=='single day')
                                                         {{ $trip->hours?"$trip->hours hrs":"" }}
                                                         {{ $trip->minutes?"$trip->minutes min":"" }}
                                                     @else
                                                         {{ $trip->duration_value_day }}
-                                                        {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                        {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                                     @endif
                                                 </span>
                                             </span>
@@ -224,7 +224,7 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        Grade
+                                                        {{ $translations['grade'] }}
                                                     </span>
                                                     {{ $trip->difficultyLevel->title }}
                                                 </span>
@@ -246,7 +246,7 @@
                     link="true"
                     href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
                     outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
-                    class="py-3.5 px-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all section-btn"
+                    class="py-3.5 px-6 inline-block group relative w-full overflow-hidden  font-medium transition-all section-btn"
                 >
                     {{ $layout_settings[4]->value }}
                 </x-button>

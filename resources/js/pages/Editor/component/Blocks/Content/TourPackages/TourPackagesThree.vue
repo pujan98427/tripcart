@@ -26,6 +26,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const tripsData = ref([]);
 const showDummyData = ref(true);
 const currency = ref(null);
+const roundOffDiscount = ref(0);
 const defaultLayoutSettings = ref([
     {
         type: "text",
@@ -184,6 +185,7 @@ const getTripsData = async () => {
         });
         tripsData.value = response.data.trips;
         currency.value = response.data.currency;
+        roundOffDiscount.value = response.data.roundOffDiscount;
         tripsData.value.forEach((trip) => {
             trip.showMoreDestination = false;
         });
@@ -395,7 +397,7 @@ function showMoreDestinations(index) {
                                     >
                                 </span>
                                 <a
-                                    class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                    class="inline-block text-tc_sm group rounded font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                     href="javascript:void(0);"
                                     >View Details</a
                                 >
@@ -440,22 +442,28 @@ function showMoreDestinations(index) {
                                 "
                             >
                                 <span
+                                    v-if="roundOffDiscount == 1"
                                     >{{
-                                        // Math.ceil(
-                                        //     ((trip.default_price.crossed_price -
-                                        //         trip.default_price
-                                        //             .selling_price) *
-                                        //         100) /
-                                        //         trip.default_price
-                                        //             .crossed_price,
-                                        // )
-                                            parseFloat(Number(((trip.default_price.crossed_price -
-                                                        trip.default_price
-                                                            .selling_price) *
-                                                    100) /
+                                        Math.ceil(
+                                            ((trip.default_price.crossed_price -
                                                 trip.default_price
-                                                    .crossed_price).toFixed(2))
-                                    }}</span>% Off
+                                                    .selling_price) *
+                                                100) /
+                                                trip.default_price
+                                                    .crossed_price,
+                                        )
+                                    }}% Off</span>
+
+                                <span
+                                    v-else
+                                >{{
+                                        parseFloat(Number(((trip.default_price.crossed_price -
+                                                    trip.default_price
+                                                        .selling_price) *
+                                                100) /
+                                            trip.default_price
+                                                .crossed_price).toFixed(2))
+                                    }}% Off</span>
                             </span>
                         </figure>
                         <div
@@ -664,7 +672,7 @@ function showMoreDestinations(index) {
                                     >
                                 </span>
                                 <a
-                                    class="inline-block text-tc_sm whitespace-nowrap group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                    class="inline-block text-tc_sm whitespace-nowrap group rounded font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                     href="javascript:void(0);"
                                     >View Details</a
                                 >
@@ -680,7 +688,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[4] &&
                         props.layout_settings[4].value
                     "
-                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[0] &&

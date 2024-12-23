@@ -39,7 +39,7 @@ const elementId = Math.random().toString(36).slice(2);
         />
         <label
             :for="elementId"
-            class="inline-block py-2  rounded-md text-base-50 cursor-pointer text-base-200 text-sm font-semibold peer-checked:border-primary-100 peer-checked:text-primary-500 bg-white border border-base-30 peer-checked:text-primary-100 hover:text-primary-500 shadow-1 hover:border-primary-100 hover:text-primary-100 transition-all duration-300 ease-in-out"
+            class="inline-block py-2  rounded text-base-50 cursor-pointer text-base-200 text-sm font-semibold peer-checked:border-primary-100 peer-checked:text-primary-500 bg-white border border-base-30 peer-checked:text-primary-100 hover:text-primary-500 shadow-1 hover:border-primary-100 hover:text-primary-100 transition-all duration-300 ease-in-out"
             :class="px_6? 'px-6':'px-3'"
             >
             <slot></slot>

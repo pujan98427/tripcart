@@ -1,10 +1,12 @@
+@use "sass:color";
+@use "sass:map";
 
-  //convert hex to rgb
+// Convert hex to RGB
 @function toRGB($color) {
-    @return "#{red($color)},#{green($color)},#{blue($color)}";
+    @return "#{color.channel($color, 'red')},#{color.channel($color, 'green')},#{color.channel($color, 'blue')}";
 }
 
-  // primary colors
+// Primary colors
 $primary-color-1  : #F2F7FC;
 $primary-color-10 : toRGB($primary-color-1);
 $primary-color-2  : #DCEAFC;
@@ -26,7 +28,7 @@ $primary-color-90 : toRGB($primary-color-9);
 $primary-color-010 : #2A85FF;
 $primary-color-100: toRGB($primary-color-010);
 
-  // base colors
+// Base colors
 $base-color-1  : #F9F9FB;
 $base-color-10 : toRGB($base-color-1);
 $base-color-2  : #EFF1F5;
@@ -48,65 +50,65 @@ $base-color-90 : toRGB($base-color-9);
 $base-color-010 : #111322;
 $base-color-100: toRGB($base-color-010);
 
-  // other colors
-  $light-grey     : #F9F9FB;
-  $light-grey-color : toRGB($light-grey);
-  $gray-50  : #F9FAFB;
-  $gray-50-color : toRGB($gray-50);
-  $dark  : #F9FAFB;
-  $dark-color : toRGB($dark);
-  $alert-green  : #12B76A;
-  $alert-green-color : toRGB($alert-green);
-  $alert-red  : #E93D3D;
-  $alert-red-color : toRGB($alert-red);
-  $alert-yellow  : #F79009;
-  $alert-yellow-color : toRGB($alert-yellow);
-  $alert-error  : #F04438;
-  $alert-error-color : toRGB($alert-error);
-  $white  : #ffff;
-  $white-color : toRGB($white);
+// Other colors
+$light-grey     : #F9F9FB;
+$light-grey-color : toRGB($light-grey);
+$gray-50  : #F9FAFB;
+$gray-50-color : toRGB($gray-50);
+$dark  : #F9FAFB;
+$dark-color : toRGB($dark);
+$alert-green  : #12B76A;
+$alert-green-color : toRGB($alert-green);
+$alert-red  : #E93D3D;
+$alert-red-color : toRGB($alert-red);
+$alert-yellow  : #F79009;
+$alert-yellow-color : toRGB($alert-yellow);
+$alert-error  : #F04438;
+$alert-error-color : toRGB($alert-error);
+$white  : #FFFF;
+$white-color : toRGB($white);
 
-
+// Initialize $theme-colors
 $theme-colors: ();
 
-$theme-colors: map-merge(
+// Merge color definitions into $theme-colors
+$theme-colors: map.merge(
+    $theme-colors,
     (
-          //primary color
-        'primary-color-10' : $primary-color-10,
-        'primary-color-20' : $primary-color-20,
-        'primary-color-30' : $primary-color-30,
-        'primary-color-40' : $primary-color-40,
-        'primary-color-50' : $primary-color-50,
-        'primary-color-60' : $primary-color-60,
-        'primary-color-70' : $primary-color-70,
-        'primary-color-80' : $primary-color-80,
-        'primary-color-90' : $primary-color-90,
+        // Primary colors
+        'primary-color-10': $primary-color-10,
+        'primary-color-20': $primary-color-20,
+        'primary-color-30': $primary-color-30,
+        'primary-color-40': $primary-color-40,
+        'primary-color-50': $primary-color-50,
+        'primary-color-60': $primary-color-60,
+        'primary-color-70': $primary-color-70,
+        'primary-color-80': $primary-color-80,
+        'primary-color-90': $primary-color-90,
         'primary-color-100': $primary-color-100,
-            //base color
-        'base-color-10' : $base-color-10,
-        'base-color-20' : $base-color-20,
-        'base-color-30' : $base-color-30,
-        'base-color-40' : $base-color-40,
-        'base-color-50' : $base-color-50,
-        'base-color-60' : $base-color-60,
-        'base-color-70' : $base-color-70,
-        'base-color-80' : $base-color-80,
-        'base-color-90' : $base-color-90,
+
+        // Base colors
+        'base-color-10': $base-color-10,
+        'base-color-20': $base-color-20,
+        'base-color-30': $base-color-30,
+        'base-color-40': $base-color-40,
+        'base-color-50': $base-color-50,
+        'base-color-60': $base-color-60,
+        'base-color-70': $base-color-70,
+        'base-color-80': $base-color-80,
+        'base-color-90': $base-color-90,
         'base-color-100': $base-color-100,
 
-        //other color
-        'light-grey-color' : $light-grey-color,
-        'gray-50-color' : $gray-50-color,
-        'dark-color' : $dark-color,
-        'alert-green-color' : $alert-green-color,
-        'alert-red-color' : $alert-red-color,
-        'alert-yellow-color' : $alert-yellow-color,
-        'alert-error-color' : $alert-error-color,
-        'white-color' : $white-color,
-     
-    ),
-    $theme-colors
-
+        // Other colors
+        'light-grey-color': $light-grey-color,
+        'gray-50-color': $gray-50-color,
+        'dark-color': $dark-color,
+        'alert-green-color': $alert-green-color,
+        'alert-red-color': $alert-red-color,
+        'alert-yellow-color': $alert-yellow-color,
+        'alert-error-color': $alert-error-color,
+        'white-color': $white-color,
+    )
 );
 
   // generate color in root

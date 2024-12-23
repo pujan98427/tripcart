@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Post;
+namespace Tests\Feature;
 
 use App\Models\PostCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;

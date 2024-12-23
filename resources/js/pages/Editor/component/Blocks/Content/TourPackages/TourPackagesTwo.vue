@@ -27,6 +27,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const tripsData = ref([]);
 const showDummyData = ref(true);
 const currency = ref(null);
+const roundOffDiscount = ref(0);
 const defaultLayoutSettings = ref([
     {
         type: "text",
@@ -184,6 +185,7 @@ const getTripsData = async () => {
         });
         tripsData.value = response.data.trips;
         currency.value = response.data.currency;
+        roundOffDiscount.value = response.data.roundOffDiscount;
         tripsData.value.forEach((trip) => {
             trip.showMoreDestination = false;
         });
@@ -255,6 +257,7 @@ function showMoreDestinations(index) {
                             >
                                 <p
                                     class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px] text-[rgb(var(--white-color))] py-[8px] bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]"
+
                                 >
                                     20% Off
                                 </p>
@@ -385,7 +388,7 @@ function showMoreDestinations(index) {
                             <div class="">
                                 <a
                                     href="#"
-                                    class="inline-block group rounded-lg block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
+                                    class="inline-block group rounded block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
                                 >
                                     View Details
                                 </a>
@@ -448,23 +451,29 @@ function showMoreDestinations(index) {
                                 "
                             >
                                 <p
+                                    v-if="roundOffDiscount == 1"
                                     class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px] text-[rgb(var(--white-color))] py-[8px] bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))] tour-badge"
                                 >
                                     {{
-                                        // Math.ceil(
-                                        //     ((trip.default_price.crossed_price -
-                                        //         trip.default_price
-                                        //             .selling_price) *
-                                        //         100) /
-                                        //         trip.default_price
-                                        //             .crossed_price,
-                                        // )
-                                            parseFloat(Number(((trip.default_price.crossed_price -
-                                                        trip.default_price
-                                                            .selling_price) *
-                                                    100) /
+                                        Math.ceil(((trip.default_price.crossed_price -
                                                 trip.default_price
-                                                    .crossed_price).toFixed(2))
+                                                    .selling_price) *
+                                                100) /
+                                                trip.default_price
+                                                    .crossed_price)
+                                    }}% Off
+                                </p>
+                                <p
+                                    v-else
+                                    class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[75px] py-3 text-[rgb(var(--white-color))]  bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))] tour-badge"
+                                >
+                                    {{
+                                        parseFloat(Number(((trip.default_price.crossed_price -
+                                                    trip.default_price
+                                                        .selling_price) *
+                                                100) /
+                                            trip.default_price
+                                                .crossed_price).toFixed(2))
                                     }}% Off
                                 </p>
                             </div>
@@ -651,7 +660,7 @@ function showMoreDestinations(index) {
                             <div class="">
                                 <a
                                     href="#"
-                                    class="inline-block group rounded-lg text-tc_sm block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
+                                    class="group rounded text-tc_sm block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn"
                                 >
                                     View Details
                                 </a>
@@ -669,7 +678,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[4] &&
                         props.layout_settings[4].value
                     "
-                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded font-medium transition-all py-3.5 px-6 section-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[0] &&

@@ -3,7 +3,7 @@
         <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-6">
             <h3 class="text-tc_xl">{{ $extraService->title }}</h3>
             <select
-                class="sass-ui max-sm:w-full text-tc_xs border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-10 rounded-xl"
+                class="sass-ui max-sm:w-full text-tc_xs border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-10 rounded"
                 wire:change="selectedItems($event.target.value)"
             >
                 @foreach ($extra_service_items as $item)
@@ -59,7 +59,7 @@
                 value="0"
                 wire:model="quantity"
                 type="number"
-                class="max-w-32 sm:max-w-none rounded-xl sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4 extra-service-quantity"
+                class="max-w-32 sm:max-w-none rounded sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4 extra-service-quantity"
                 wire:change="updateQuantity"
                 min="0"
                 max="100"

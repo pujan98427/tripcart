@@ -64,3 +64,6 @@ export async function oAuthLogin(provider) {
     return await Api().get(`/oauth/${provider}`);
 }
 
+export async function switchAgency(payload) {
+    return await Api().post("/switch-agency", payload);
+}
