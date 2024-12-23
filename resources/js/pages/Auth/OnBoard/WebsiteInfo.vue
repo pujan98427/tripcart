@@ -307,4 +307,7 @@ const validationError = ref<ErrorInterface>({});
     outline: 1px solid #0ab451;
     box-shadow: none !important;
 }
+.onboarding .vs__dropdown-menu {
+    max-height: 266px;
+}
 </style>
