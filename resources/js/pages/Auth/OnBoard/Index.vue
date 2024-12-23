@@ -137,7 +137,7 @@ onUnmounted(() => {
             </span>
         </div>
 
-        <div class="flex item-center overflow-auto flex-1">
+        <div class="flex item-center flex-1">
             <div class="sm:px-8 py-12 max-w-[594px] w-full m-auto">
                 <router-view />
             </div>
