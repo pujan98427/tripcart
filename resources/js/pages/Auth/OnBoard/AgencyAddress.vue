@@ -189,7 +189,7 @@ async function getCountryCode(e = null, value = null) {
                                 v-model="formData.phone_code"
                                 type="text"
                                 name="hs-leading-icon"
-                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm openInput focus:border-secondary-100"
+                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded text-sm openInput focus:border-secondary-100"
                                 placeholder="Code"
                                 @keyup="getCountryCode"
                                 @keydown="getCountryCode"
