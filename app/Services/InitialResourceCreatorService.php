@@ -12,6 +12,7 @@ use App\Models\EmailSequenceGlobal;
 use App\Models\GatewayMethodConset;
 use App\Models\Page;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Models\TripInfo;
 use App\Repositories\PageLayoutRepository;
 use Carbon\Carbon;
@@ -349,6 +350,15 @@ class InitialResourceCreatorService
                     'gateway_methods'         => [],
                     'is_default'              => true,
                     'terms_condition_page_id' => $pageId,
+                ]
+            );
+            PaymentLabel::updateOrCreate(
+                [
+                    'payment_gateway_id' => $paymentGateway->id,
+                    'agency_id' => $agency->id,
+                ],
+                [
+                    'payment_label' => $paymentGateway->name,
                 ]
             );
         }
