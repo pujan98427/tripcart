@@ -95,6 +95,7 @@ Route::get('/verify-new-email/{id}', [AuthController::class, 'verifyNewEmail'])
 Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
+    Route::post('/clear-all-cache', [CacheController::class, 'cacheAllClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);

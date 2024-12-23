@@ -397,7 +397,7 @@ const updateSortType = () => {
                     >Mailer:</label
                 >
                 <span class="text-sm text-base-80 font-medium">
-                    TripCart</span
+                    Tripcart</span
                 >
             </div>
         </div>
