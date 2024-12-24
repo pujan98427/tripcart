@@ -37,17 +37,23 @@ class PaymentController extends Controller
         private readonly UserPaymentGatewayCredentialService $credentialService
     ) {}
 
-    public function fail(Booking $booking): View
+    public function fail(Booking $booking = null): View
     {
+        // check if the payment is failed from our server or the external payment gateways
+        \Log::info("Fail page");
         $navigations = agency()->navigationMenuProvider();
-        $booking->travellers()->delete();
-        $booking->bookkeepings()->delete();
-        $booking->delete();
+        if($booking){
+            \Log::info("Fail page with booking data");
+            $booking->travellers()->delete();
+            $booking->bookkeepings()->delete();
+            $booking->delete();
+        }
         return view('frontend.payment.fail', ['home' => route('agency.home'), 'navigations' => $navigations]);
     }
 
     public function cancel(Request $request, $paymentId): View
     {
+        \Log::info("Cancel page");
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
@@ -71,10 +77,10 @@ class PaymentController extends Controller
             }
         }
         $navigations = agency()->navigationMenuProvider();
-        $booking = Booking::where('id', $payment->booking->id)->first();
-        $booking->travellers()->delete();
-        $booking->bookkeepings()->delete();
-        $booking->delete();
+        // $booking = Booking::where('id', $payment->booking->id)->first();
+        // $booking->travellers()->delete();
+        // $booking->bookkeepings()->delete();
+        // $booking->delete();
 
         return view('frontend.payment.cancel', [
             'payment' => $payment,
@@ -87,118 +93,131 @@ class PaymentController extends Controller
   
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
+        // Add try catch and if catch is reached, that is the issue of our server and if not, then booking needs to be created and not be deleted
+
+        \Log::info("Success Page");
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
+        \Log::info($payment->paymentGateway->name);
         $agency = agency();
         if(!$paymentDetail && isset($payment->booking->trip->slug)){
+            \Log::info("Success Page no payment detail and payment slug");
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
         $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
-
-        if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail', ['booking' => $booking]));
-        }
-        $bankDetails = null;
-        if ($paymentDetail->paymentGateway->name == 'Bank Transfer') {
-            $paymentGateways = $this->credentialService->getPaymentGateways();
-            $paymentGateway = $paymentGateways->where('type', PaymentGatewayType::BANK_TRANSFER->value)->first();
-            if ($paymentGateway) {
-                $credential_data = $paymentGateway->userCredentials->first();
-                $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
+        try{
+            if (!$paymentDetail) {
+                \Log::info("Success Page no payment detail only");
+                return redirect()->to(route('payments.fail'));
             }
-        }
-
-        //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
-        $paymentGatewayType = $paymentDetail->paymentGateway->type;
-
-        if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
-            $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
-        }
-
-        $travellerSumAmount = 0;
-        $extraServiceSumAmount = 0;
-        $bookingFeeAmount = 0;
-        $showBookingFee = false;
-        $bookingFeeLabel = null;
-        $bookingFeeTooltip = null;
-        $tripRoomSumAmount = 0;
-        $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount, &$tripRoomSumAmount) {
-            if ($b->accountable_type === TripPriceCategory::class) {
-                $travellerSumAmount += $b->quantity * $b->base_price;
-            }
-
-            if ($b->accountable_type === ExtraServiceItem::class) {
-                $extraServiceSumAmount +=  $b->quantity * $b->base_price;
-            }
-            if ($b->accountable_type === TripRoomSetting::class) {
-                $tripRoomSumAmount +=  $b->quantity * $b->base_price;
-            }
-        });
-
-        $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
-        $bookingFee = $agency->bookingfee;
-        if ($bookingFee && $bookingFee->show_booking_fee == true) {
-            $showBookingFee = true;
-            $bookingFeeLabel = $bookingFee->booking_fee_label;
-            $bookingFeeAmount = ceil((int)$booking->booking_fee);
-            $bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
-        }
-        $endsOn = Carbon::parse($booking->starts_at);
-
-        if (strtolower($trip->duration_type) === 'day') {
-            $endsOn->addDays($trip->duration_value_day - 1);
-        } else {
-            $endsOn->addHours($trip->duration_value_day - 1);
-        }
-
-        if (!$booking) {
-            return redirect()->to(route('payments.fail', ['booking' => $booking]));
-        }
-
-        $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
-
-        $currency = $agency->currency;
-        $navigations = $agency->navigationMenuProvider();
-
-        // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
-        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        Cache::forget($trip_date_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
-
-        if ($paymentDetail) {
-            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
-
-            // Updating the booked seats count of the trip for specific date
-            if($booking->is_payment_settled || $booking->paid_amount > 0){
-                $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
-                if(!$isSameTransaction){
-                    BookingService::bookingCount($booking);
+            $bankDetails = null;
+            if ($paymentDetail->paymentGateway->name == 'Bank Transfer') {
+                $paymentGateways = $this->credentialService->getPaymentGateways();
+                $paymentGateway = $paymentGateways->where('type', PaymentGatewayType::BANK_TRANSFER->value)->first();
+                if ($paymentGateway) {
+                    $credential_data = $paymentGateway->userCredentials->first();
+                    $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
                 }
             }
-            return view('frontend.payment.success', [
-                'payment'          => $paymentDetail,
-                'booking'          => $booking,
-                'paymentProcessor' => $paymentProcessor->name,
-                'endsOn'           => $endsOn,
-                'trip'             => $trip,
-                'travellerSum'     => $travellerSumAmount,
-                'extraServiceSum'  => $extraServiceSumAmount,
-                'showBookingFee'   => $showBookingFee,
-                'bookingFeeLabel'  => $bookingFeeLabel,
-                'bookingFeeAmount' => $bookingFeeAmount,
-                'bookingFeeTooltip' => $bookingFeeTooltip,
-                'tripRoomPrice'    => $tripRoomSumAmount,
-                'currency'         => $currency,
-                'navigations'      => $navigations,
-                'bankDetails'      => $bankDetails
-            ]);
+
+            //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
+            $paymentGatewayType = $paymentDetail->paymentGateway->type;
+
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
+                $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
+            }
+
+            $travellerSumAmount = 0;
+            $extraServiceSumAmount = 0;
+            $bookingFeeAmount = 0;
+            $showBookingFee = false;
+            $bookingFeeLabel = null;
+            $bookingFeeTooltip = null;
+            $tripRoomSumAmount = 0;
+            $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount, &$tripRoomSumAmount) {
+                if ($b->accountable_type === TripPriceCategory::class) {
+                    $travellerSumAmount += $b->quantity * $b->base_price;
+                }
+
+                if ($b->accountable_type === ExtraServiceItem::class) {
+                    $extraServiceSumAmount +=  $b->quantity * $b->base_price;
+                }
+                if ($b->accountable_type === TripRoomSetting::class) {
+                    $tripRoomSumAmount +=  $b->quantity * $b->base_price;
+                }
+            });
+
+            $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
+            $bookingFee = $agency->bookingfee;
+            if ($bookingFee && $bookingFee->show_booking_fee == true) {
+                $showBookingFee = true;
+                $bookingFeeLabel = $bookingFee->booking_fee_label;
+                $bookingFeeAmount = ceil((int)$booking->booking_fee);
+                $bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
+            }
+            $endsOn = Carbon::parse($booking->starts_at);
+
+            if (strtolower($trip->duration_type) === 'day') {
+                $endsOn->addDays($trip->duration_value_day - 1);
+            } else {
+                $endsOn->addHours($trip->duration_value_day - 1);
+            }
+
+            if (!$booking) {
+                \Log::info("Success Page no booking");
+                return redirect()->to(route('payments.fail'));
+            }
+
+            $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
+
+            $currency = $agency->currency;
+            $navigations = $agency->navigationMenuProvider();
+
+            // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
+            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
+            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
+            Cache::forget($trip_date_service_cache_name);
+            Cache::forget($trip_next_departure_service_cache_name);
+
+            if ($paymentDetail) {
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+
+                // Updating the booked seats count of the trip for specific date
+                if($booking->is_payment_settled || $booking->paid_amount > 0){
+                    $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
+                    if(!$isSameTransaction){
+                        BookingService::bookingCount($booking);
+                    }
+                }
+                \Log::info("Success Page totally success");
+                return view('frontend.payment.success', [
+                    'payment'          => $paymentDetail,
+                    'booking'          => $booking,
+                    'paymentProcessor' => $paymentProcessor->name,
+                    'endsOn'           => $endsOn,
+                    'trip'             => $trip,
+                    'travellerSum'     => $travellerSumAmount,
+                    'extraServiceSum'  => $extraServiceSumAmount,
+                    'showBookingFee'   => $showBookingFee,
+                    'bookingFeeLabel'  => $bookingFeeLabel,
+                    'bookingFeeAmount' => $bookingFeeAmount,
+                    'bookingFeeTooltip' => $bookingFeeTooltip,
+                    'tripRoomPrice'    => $tripRoomSumAmount,
+                    'currency'         => $currency,
+                    'navigations'      => $navigations,
+                    'bankDetails'      => $bankDetails
+                ]);
+            }
+            \Log::info("Success Page no payment detail");
+            return redirect()->to(route('payments.fail'));
+        } catch(\Exception $e){
+            \Log::error("Error in success page", ['error' => $e->getMessage()]);
+            return redirect()->to(route('payments.fail', ['booking' => $booking]));
         }
-        return redirect()->to(route('payments.fail', ['booking' => $booking]));
     }
 
     private function decodePaymentId($paymentId)
