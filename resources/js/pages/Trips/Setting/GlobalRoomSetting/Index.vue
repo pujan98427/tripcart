@@ -379,7 +379,7 @@ const cancelDelete = (): void => {
                                     class="py-2.5 px-6 mt-10"
                                     @button-clicked="toggleModal()"
                                 >
-                                    Save & Continue
+                                    Save
                                 </Button>
                             </div>
                         </Modal>
