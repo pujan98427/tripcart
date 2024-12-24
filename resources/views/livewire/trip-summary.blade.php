@@ -47,7 +47,7 @@ x-ref="tripDetails"
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="space-y-1.5">
         @if($trip['type']=="single day")
-        @if($trip->hours || $trip->minutes)
+            @if($trip->hours || $trip->minutes)
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}</span>
@@ -71,6 +71,7 @@ x-ref="tripDetails"
             </div>
             @endif
         @else
+        @if($trip->duration_value_day)
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>
                 @if (strtolower($trip->duration_type) === "day")
@@ -87,6 +88,7 @@ x-ref="tripDetails"
                     </span>
                 @endif
             </div>
+        @endif
 
             <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{$translations['Starts on']}}:</label>
