@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserEmailRequest;
 use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
@@ -91,6 +92,28 @@ class AuthController extends Controller
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
+
+    public function changeVerificationEmail(UserEmailRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $user = auth()->user();
+            if (!$user) {
+                return ApiResponse::error([], 'The specified user could not be found.', 404);
+            }
+            $user->update(['email' => $request->email]);
+            // Send verification email notification
+            if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail) {
+                $user->sendEmailVerificationNotification();
+            }
+            DB::commit();
+            return ApiResponse::success([], 'A verification email has been sent to the new address. Please check your inbox.', 200);
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], 'An error occurred while updating the email address. Please try again later.', 500);
+        }
+    }
+
 
     public function changeSitePassword(Request $request): JsonResponse
     {

@@ -106,6 +106,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      */
     Route::prefix('auth')->group(function () {
         Route::post('site-password-change', [AuthController::class, 'changeSitePassword']);
+        Route::post('verification-email/update', [AuthController::class, 'changeVerificationEmail']);
         Route::post('password-change', [AuthController::class, 'changePassword']);
         Route::post('check-username', [AuthController::class, 'checkUsername']);
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
