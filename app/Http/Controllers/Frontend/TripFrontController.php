@@ -479,25 +479,25 @@ class TripFrontController extends Controller
     }
 
 
-    private function getTripInfo($type, $trip)
+    private function getTripInfo($type, $trip, $type_slug)
     {
-        switch ($type) {
-            case 'Duration':
+        switch (true) {
+            case $type =='Duration'     || $type_slug == 'duration':
                 return $trip->duration_value_day.' '.$trip->duration_type.($trip->duration_value_day > 1 ? 's' : '');
                 break;
-            case 'Age Range':
+            case $type == 'Age Range'   || $type_slug == 'age-range':
                 return $trip->age_range;
                 break;
-            case 'Destination':
+            case $type == 'Destination' || $type_slug == 'destination':
                 return $trip->destinations->pluck('name')->toArray();
                 break;
-            case 'Activities':
+            case $type == 'Activities'  || $type_slug == 'activities':
                 return $trip->activities->pluck('name')->toArray();
                 break;
-            case 'Difficulty':
+            case $type == 'Difficulty'   || $type_slug == 'difficulty':
                 return $trip->difficultyLevel ? $trip->difficultyLevel->title : null;
                 break;
-            case 'Group Size':
+            case $type == 'Group Size' || $type_slug == 'group-size':
                 return count($trip->prices) ? [
                     $trip->prices->first()->min_pax, $trip->prices->first()->max_pax ?: 'Unlimited'
                 ] : null;
@@ -572,7 +572,7 @@ class TripFrontController extends Controller
             'type'        => $item->type,
             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
             'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-            'value'       => $value ?: $this->getTripInfo($item->name, $trip),
+            'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url),
         ];
     }
