@@ -133,7 +133,7 @@ onBeforeMount(async () => {
                             <ArticleLoader :editor="true" v-if="loader" />
                             <div
                                 v-if="loadEditor"
-                                class="mic-editor rounded-lg border w-full border-base-30"
+                                class="mic-editor rounded-lg border w-full border-base-30 misc-editor"
                             >
                                 <Editor
                                     :tools="{
@@ -322,7 +322,7 @@ onBeforeMount(async () => {
     </Layout>
 </template>
 <style>
-.ce-toolbar__plus {
+.misc-editor .ce-toolbar__plus {
     display: none;
 }
 .mic-editor .codex-editor__redactor {

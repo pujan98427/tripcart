@@ -56,7 +56,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function ensureStorageDirectoriesExist()
     {
-        $paths = ['logs','framework/cache','framework/sessions','framework/testing','framework/views', 'app/public'];
+        $paths = ['logs','framework/cache','framework/sessions','framework/testing','framework/views','app/public'];
         foreach($paths as $path){
             $permDir = storage_path($path);
             if (!File::exists($permDir)) {

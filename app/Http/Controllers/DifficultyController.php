@@ -23,17 +23,17 @@ class DifficultyController extends Controller
     {
         $agency = userAgency();
         $difficulty_levels = $request->validated();
-        foreach ($difficulty_levels['difficulty_levels'] as $key => $difficulty_level) {
-            $difficulty_level = DifficultyLevel::updateOrCreate([
-                'slug' => $difficulty_level['slug'],
+        foreach ($difficulty_levels['difficulty_levels'] as $difficulty_level) {
+            DifficultyLevel::updateOrCreate([
+                'slug'      => $difficulty_level['slug'],
                 'agency_id' => $agency->id
             ], [
-                'title' => $difficulty_level['title'],
-                'slug' => $difficulty_level['slug'] ?: Str::slug($difficulty_level['title']),
-                'icon' => $difficulty_level['icon']['IconName'],
+                'title'       => $difficulty_level['title'],
+                'slug'        => $difficulty_level['slug'] ?: Str::slug($difficulty_level['title']),
+                'icon'        => $difficulty_level['icon']['IconName'],
                 'description' => $difficulty_level['description'],
-                'user_id' => auth()->user()->id,
-                'agency_id' => $agency->id,
+                'user_id'     => auth()->user()->id,
+                'agency_id'   => $agency->id,
             ]);
         }
         return ApiResponse::created('Created successfully');

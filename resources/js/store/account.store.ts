@@ -9,6 +9,7 @@ import { Country, Timezone, Language } from "../services/other/types";
 import {
     addAgencyUsers,
     cacheClear,
+    allCacheClear,
     checkSubdomain,
     checkUsername,
     deleteAgencyProfile,
@@ -118,6 +119,9 @@ export const useAccountStore = defineStore("account", {
         },
         async cacheClear() {
             return await cacheClear();
+        },
+        async allCacheClear() {
+            return await allCacheClear();
         },
         async dispatchCheckSubdomainAvailability(payload) {
             return await checkSubdomain(payload);
