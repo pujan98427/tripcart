@@ -848,7 +848,7 @@
                                                 <div class="relative md:max-w-[321px] w-full">
                                                     @if ($trip->galleries->count() > 0)
                                                         <div id="carouselExampleCaptions{{ $trip->id }}"
-                                                            class="relative slider-wrapper group z-[1] overflow-hidden"
+                                                            class="relative slider-wrapper group z-[1] "
                                                             data-te-carousel-init data-te-ride="false">
                                                             <!--Carousel indicators-->
                                                             @if ($trip->galleries->count() > 1)
@@ -868,13 +868,13 @@
 
                                                             <!--Carousel items-->
                                                             <div
-                                                                class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
+                                                                class="relative w-full  after:clear-both after:block after:content-['']">
                                                                 @foreach ($trip->galleries as $image)
                                                                     <div class="relative rounded-2xl float-left -mr-[100%] w-full !transform-none {{ $loop->index > 0 ? 'opacity-0' : '' }} transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
                                                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
                                                                         data-te-carousel-fade data-te-carousel-item>
                                                                         <figure
-                                                                            class="overflow-hidden rounded-2xl pt-[81%] w-full h-full">
+                                                                            class=" rounded-2xl pt-[81%] w-full h-full">
                                                                             @if ((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img loading="lazy"
                                                                                     src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
@@ -893,11 +893,12 @@
                                                                     </div>
                                                                 @endforeach
                                                             </div>
+                                                           
 
                                                             @if ($trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="prev">
@@ -912,7 +913,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="next">
@@ -937,21 +938,24 @@
                                                     @endif
 
                                                     @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
+                                                    <span
+                                                        class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
+                                                        before:-top-[5px] before:left-0 before:absolute before:-z-[1] before:block before:border-[4px] before:rounded-l-[30px] before:border-[#B44828] before:box-content
+                                                        ">
+                                                        <span class="bg-[#FF754C] w-[7px] h-2 absolute  top-[-2px] left-0
+                                                        before:absolute before:top-[-3px] before:left-0  before:z-[2]  before:w-[7px] before:h-[5px] before:rounded-l-[20px] before:bg-[#B44828] before:box-content
+                                                        "></span>
                                                         <span
-                                                            class="z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]">
+                                                            class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                             <span
-                                                                class="-top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
-                                                            <span
-                                                                class="bg-[#FF754C] max-w-[85px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
-                                                                <span
-                                                                    x-text="
-                                                                        calculateSavingPercentage(
-                                                                            {{ $trip->defaultPrice->crossed_price }},
-                                                                            {{ $trip->defaultPrice->selling_price }},
-                                                                        )
-                                                                    "></span>% {{ $translations['Off'] }}
-                                                            </span>
+                                                                x-text="
+                                                                    calculateSavingPercentage(
+                                                                        {{ $trip->defaultPrice->crossed_price }},
+                                                                        {{ $trip->defaultPrice->selling_price }},
+                                                                    )
+                                                                "></span>% {{ $translations['Off'] }}
                                                         </span>
+                                                    </span>
                                                     @endif
                                                 </div>
 
