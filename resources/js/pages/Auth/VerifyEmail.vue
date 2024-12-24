@@ -21,6 +21,9 @@ const toast = createToaster();
 
 onMounted(async () => {
     await redirectIfAuthenticated();
+    if(!authStore?.user?.email){
+        authStore.fetchUser()
+    }
 });
 
 const resendVerificationEmail = async () => {
@@ -88,7 +91,7 @@ const modifyVerificationEmail = async () => {
                     <div class="relative mt-8">
                         <Input
                             type="text"
-                            placeholder="subdomain"
+                            placeholder="email"
                             class="w-full"
                             v-model="authStore.user.email"
                             :disabled="!updateMode"
