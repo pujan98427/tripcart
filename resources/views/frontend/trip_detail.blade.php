@@ -255,6 +255,7 @@
                 </div>
             </div>
         </div>
+        @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
         <div
             class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
         >
@@ -274,6 +275,7 @@
                     </strong>
                 </div>
                 @endif
+                @if ($dates && count($dates['dates']) > 0)
                 <div class="">
                     @if($tripType == 'single day')
                         @if($preview==true)
@@ -313,9 +315,10 @@
                         @endif
                     --}}
                 </div>
+                @endif
             </div>
         </div>
-
+        @endif
         @if ($inquiryFormInfo)
             <div
                 class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
