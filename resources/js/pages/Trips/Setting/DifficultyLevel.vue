@@ -59,10 +59,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
 }
 
 onMounted(() => {
-    fetchDifficulyLevels();
+    fetchDifficultyLevels();
 });
 
-const fetchDifficulyLevels = async (): void => {
+const fetchDifficultyLevels = async (): void => {
     try {
         const response = await getDifficultyLevel();
         difficultyLevelDatas.value = response.data.data;
@@ -85,18 +85,27 @@ const deleteDifficultyLevel = async (index, slug = null): void => {
         }
     }
 };
+
+const saving = ref(false);
+
 const storeDifficultyLevel = async (): void => {
+    if (saving.value) return; // Prevent multiple clicks
+    saving.value = true;
     try {
         difficultyError.value = [];
         await saveDifficultyLevel({
             difficulty_levels: difficultyLevelDatas.value,
         });
+        fetchDifficultyLevels();
         toast.success("Saved successfully");
     } catch (error) {
         difficultyError.value = error.response.data.errors;
         toast.error("Error while storing Difficulty Level");
+    } finally {
+        saving.value = false;
     }
 };
+
 const addDifficultyLevel = (): void => {
     difficultyLevelDatas.value.push({
         title: "",
@@ -357,7 +366,7 @@ const cancelDelete = (): void => {
                         Add Difficulty Level
                     </ButtonOutline>
                     <div class="border-t border-base-20 my-6"></div>
-                    <Button classes="py-[7px] px-6" @click="storeDifficultyLevel">
+                    <Button :disabled="saving" classes="py-[7px] px-6" @click="storeDifficultyLevel">
                         Save
                     </Button>
                 </div>

@@ -401,7 +401,7 @@ function closeModal() {
                             >Page:</label
                             >
                             <p class="text-sm  text-base-80 font-medium">
-                                {{  viewLead.page }}
+                                {{  viewLead.page_title }}
                             </p>
                         </div>
                     </div>
