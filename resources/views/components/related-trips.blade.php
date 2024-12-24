@@ -23,7 +23,7 @@
                         >
                             <img
                                 loading="lazy"
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                src="{{ DIRECTORY_SEPARATOR . $trip->defaultImage->image->full_path }}"
                                 class="rounded-t-2xl w-full h-full object-cover"
                                 alt="{{ $trip->defaultImage->image->alt_text }}"
                                 width="{{ $trip->defaultImage->image->width }}"

@@ -53,7 +53,7 @@
                                         @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
                                             <img
                                                 loading="lazy"
-                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? $post->galleries->first()->mobile_thumbnail : $post->featured_image }}"
+                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
                                                 width="100%"
                                                 class="rounded-t-2xl w-full h-full object-cover"
                                                 alt="{{ $post->defaultImage->image->alt_text }}"
@@ -62,7 +62,7 @@
                                             />
                                         @else
                                             <img
-                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? $post->galleries->first()->mobile_thumbnail : $post->featured_image }}"
+                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
                                                 width="100%"
                                                 class="rounded-t-2xl w-full h-full object-cover"
                                                 alt="{{ $post->defaultImage->image->alt_text }}"

@@ -69,8 +69,7 @@ class TripResource extends JsonResource
                     'images'        => $item->galleries ? $item->galleries->map(function ($gallery) {
                         return [
                             'id'            => $gallery->id,
-                            'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image,
-                                $this->user_id) : null,
+                            'image'         => $gallery->image ? GalleryService::getFullStorageImagePath($gallery->full_path) : null,
                             'image_title'   => $gallery->title,
                             'image_caption' => $gallery->caption,
                             'image_width'   => $gallery->width,
@@ -102,8 +101,7 @@ class TripResource extends JsonResource
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
-                'map_image' => $mapGallery ? GalleryService::getFullImagePathWithUser($mapGallery->image,
-                    $this->user_id) : null
+                'map_image' => $mapGallery ? GalleryService::getFullStorageImagePath($mapGallery->full_path) : null
             ] : null,
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,
@@ -123,7 +121,7 @@ class TripResource extends JsonResource
             if(data_get($item, 'pivot.thumbnail_path')){
                 $thumbnail_image = App::Environment() === 'local' ? asset($item->pivot->thumbnail_path) : secure_asset($item->pivot->thumbnail_path);
             } else if($item->image){
-                $thumbnail_image = GalleryService::getFullImagePathWithUser($item->image, $user_id);
+                $thumbnail_image = GalleryService::getFullStorageImagePath($item->full_path);
             }
 
             $mobileThumbnail = null;
@@ -132,7 +130,7 @@ class TripResource extends JsonResource
             }
             return [
                 'id'            => $item->id,
-                'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
+                'image'         => $item->image ? GalleryService::getFullStorageImagePath($item->full_path) : null,
                 'image_title'   => $item->title,
                 'image_caption' => $item->caption,
                 'image_width'   => $item->width,
@@ -146,7 +144,7 @@ class TripResource extends JsonResource
             foreach ($itinerary->galleries as $gallery) {
                 $itinerary_gallery->push([
                     'id'            => $gallery->id,
-                    'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
+                    'image'         => $gallery->image ? GalleryService::getFullStorageImagePath($gallery->full_path) : null,
                     'image_title'   => $gallery->title,
                     'image_caption' => $gallery->caption,
                     'image_width'   => $gallery->width,
