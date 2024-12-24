@@ -58,7 +58,7 @@ class TripSingleResource extends JsonResource
                         'caption' => $image->caption,
                         'width' => $image->width,
                         'height' => $image->height,
-                        'path' => GalleryService::getFullImagePath($image->image),
+                        'path' => GalleryService::getFullStorageImagePath($image->full_path),
                         'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
                     ];
                 })

@@ -26,7 +26,7 @@ class GalleryResource extends JsonResource
             'height' => $this->height,
             'size' => $this->size,
             'created_at' => Carbon::parse($this->created_at)->format('j F, Y'),
-            'path' => GalleryService::getFullImagePath($image),
+            'path' => GalleryService::getFullStorageImagePath($this->full_path),
             'blur_hash' => $this->blur_hash,
             // 'thumbnail' => $this->thumbnail ? asset($this->thumbnail) : GalleryService::getFullImagePath($image),
             'thumbnail' => GalleryService::getFullImagePath($image),
