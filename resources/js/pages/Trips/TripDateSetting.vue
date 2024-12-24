@@ -1148,7 +1148,7 @@ const dayNight = ref([
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
                                                     Create group discount for
-                                                    the changed price
+                                                    the selected date
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="
