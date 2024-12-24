@@ -167,6 +167,11 @@ function datePricingGenerator(): Array<T> {
 }
 
 function createDate(date: string): void {
+    if(useTrip.pricing.length == 0){
+        toast.warning("Please add price first");
+        localDate.value = "";
+        return;
+    }
     const selectedDate = __formatLocalDate(date);
 
     const searchIfTheDateIsAlreadySelected = dates.value.filter(
@@ -1143,7 +1148,7 @@ const dayNight = ref([
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
                                                     Create group discount for
-                                                    the changed price
+                                                    the selected date
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="
