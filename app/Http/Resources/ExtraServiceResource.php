@@ -19,6 +19,7 @@ class ExtraServiceResource extends JsonResource
             'extra_service_items' => $this->extra_service_items->transform(function ($item) {
                 $defaultImage = $item->defaultImage;
                 $image = optional(optional($defaultImage)->image)->image;
+                $image_full_path = optional(optional($defaultImage)->image)->full_path;
                 $gallery_id = optional(optional($defaultImage)->image)->id;
                 return array_merge(
                     [
@@ -27,7 +28,7 @@ class ExtraServiceResource extends JsonResource
                         'price' => $item->price
                     ],
                     [
-                        'image' => $image ? GalleryService::getFullImagePath($image) : null,
+                        'image' => $image ? GalleryService::getFullStorageImagePath($image_full_path) : null,
                         'gallery_id' => $gallery_id,
                         'image_id' => optional($defaultImage)->id,
                     ]

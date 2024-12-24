@@ -244,8 +244,7 @@ class PageController extends Controller
                 ->limit(6)
                 ->get()
                 ->map(function ($post) use ($agency) {
-                    $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image,
-                        $agency->user_id) : null;
+                    $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
 
                     return $post;
                 });
