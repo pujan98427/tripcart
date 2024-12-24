@@ -252,7 +252,7 @@ const updateTranslation = useDebounceFn(async (keyword) => {
                                 <div class="border border-base-30 rounded-lg">
                                     <EmptyCase
                                             v-if="untranslated.data.length < 1"
-                                            title="No keywords found"
+                                            title="No translations found"
                                         >
                                     </EmptyCase>
                                     <div
@@ -305,7 +305,7 @@ const updateTranslation = useDebounceFn(async (keyword) => {
                                 <div class="border border-base-30 rounded-lg">
                                     <EmptyCase
                                             v-if="translated.data.length < 1"
-                                            title="No keywords found"
+                                            title="No translations found"
                                         >
                                     </EmptyCase>
                                     <div

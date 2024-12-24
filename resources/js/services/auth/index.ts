@@ -52,6 +52,9 @@ export async function sendVerificationEmail() {
         baseURL: "/",
     });
 }
+export async function updateVerificationEmail(email='') {
+    return await Api().post(`/auth/verification-email/update`,{email:email});
+}
 
 export async function oAuthLogin(provider) {
     await axios({
