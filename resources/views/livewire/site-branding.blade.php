@@ -34,7 +34,7 @@
                         <a
                             class="{{ $sticky_menu ? "text-base-100" : "text-[rgb(var(--siteTitleColor))]" }} leading-none font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
                             aria-label="link"
-                            href="{{ $location }}"
+                            href="{{ trailSlash($location) }}"
                         >
                             {{ $site_title }}
                         </a>
