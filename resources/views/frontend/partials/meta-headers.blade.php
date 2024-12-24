@@ -183,7 +183,7 @@
 @endif
 
 @if ($canonical_url)
-    <meta property="og:url" content="{{ secureURL($canonical_url) }}" />
+    <meta property="og:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
 @endif
 
 @if ($siteName)
@@ -213,7 +213,7 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta property="twitter:url" content="{{ secureURL($canonical_url) }}" />
+<meta property="twitter:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
 @if ($twitterCard)
     <meta property="twitter:card" content="{{ $twitterCard }}" />
 @endif
@@ -276,11 +276,11 @@
 
 <!-- Canonical Link Tag -->
 @if ($canonical_url)
-    <link rel="canonical" href="{{ secureURL($canonical_url) }}" />
+    <link rel="canonical" href="{{ trailSlash(secureURL($canonical_url)) }}" />
     <link
         rel="alternate"
         hreflang="x-default"
-        href="{{ secureURL($canonical_url) }}"
+        href="{{ trailSlash(secureURL($canonical_url)) }}"
     />
 @endif
 
