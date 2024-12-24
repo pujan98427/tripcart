@@ -22,7 +22,7 @@ class ActivityIndexResource extends JsonResource
             "slug" => $this->slug,
             "user_id" => $this->user_id,
             'trips_count' => $this->trips->count(),
-            'image' => $firstGallery ? GalleryService::getFullImagePathWithUser($firstGallery->image, $this->user_id) : null,
+            'image' => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'image_title' => $firstGallery ? $firstGallery->title : null,
             'image_caption' => $firstGallery ? $firstGallery->caption : null,
             'image_width' => $firstGallery ? $firstGallery->width : '427',

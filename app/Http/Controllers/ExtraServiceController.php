@@ -80,9 +80,10 @@ class ExtraServiceController extends Controller
                 $extraService->extra_service_items->transform(function ($item) {
                     $defaultImage = $item->defaultImage;
                     $image = optional(optional($defaultImage)->image)->image;
+                    $image_full_path = optional(optional($defaultImage)->image)->full_path;
                     $gallery_id = optional(optional($defaultImage)->image)->id;
                     return array_merge($item->toArray(), [
-                        'image' => $image ? GalleryService::getFullImagePath($image) : null,
+                        'image' => $image ? GalleryService::getFullStorageImagePath($image_full_path) : null,
                         'gallery_id' => $gallery_id,
                         'image_id' => optional($defaultImage)->id,
                     ]);

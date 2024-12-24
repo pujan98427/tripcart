@@ -23,7 +23,7 @@ class PostResource extends JsonResource
             'title'            => $this->title,
             'slug'             => $this->slug,
             'focus_keywords'   => $this->focus_keywords,
-            'image'            => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image'            => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'image_id'         => $firstGallery ? $firstGallery->id : null,
             'status'           => (bool)$this->status,
             'published'        => (bool)$this->published,

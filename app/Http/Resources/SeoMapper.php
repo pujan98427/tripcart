@@ -80,7 +80,7 @@ class SeoMapper
                 "alt_text" => $gallery->alt_text ?? '',
                 "width"    => $gallery->width ?? 0,
                 "height"   => $gallery->height ?? 0,
-                'image'    => GalleryService::getFullImagePathWithUser($gallery->image, $gallery->user_id),
+                'image'    => GalleryService::getFullStorageImagePath($gallery->full_path),
             ];
         })->toArray();
     }

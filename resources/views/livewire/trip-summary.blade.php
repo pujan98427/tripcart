@@ -26,7 +26,7 @@ x-ref="tripDetails"
                     <img
                         class="rounded-2xl w-full h-full object-cover"
                         loading="lazy"
-                        src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                        src="{{ DIRECTORY_SEPARATOR . $trip->defaultImage->image->full_path }}"
                         height="100px"
                         width="100px"
                         alt="{{ $trip->defaultImage->image->title }}"
