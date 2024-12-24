@@ -47,10 +47,12 @@ x-ref="tripDetails"
         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
         <div class="space-y-1.5">
         @if($trip['type']=="single day")
+        @if($trip->hours || $trip->minutes)
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">{{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}</span>
             </div>
+            @endif
 
             <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Date'] }}:</label>
@@ -59,13 +61,15 @@ x-ref="tripDetails"
                     {{ \Carbon\Carbon::parse($params['on'])->format('Y') }} ({{ $translations[\Carbon\Carbon::parse($params['on'])->format('D')] }})
                 </span>
             </div>
-
+          
+            @if(isset($params['time']) && $params['time'])
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
                 <span class="flex-1 font-semibold text-[rgb(var(--base-color-100))]">
                 {{ isset($params['time']) && $params['time'] ? Carbon\Carbon::parse($params['time'])->format('h:i A') : '-' }}
                 </span>
             </div>
+            @endif
         @else
             <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                 <label class="max-w-[130px] w-full" for="">{{ $translations['Duration'] }}:</label>

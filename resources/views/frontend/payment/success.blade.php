@@ -420,6 +420,7 @@
                                     </strong>
                                 @endif
                             </div>
+                            @if($trip->hours || $trip->minutes)
                             <div class="">
                                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
                                     <x-svgs.ArrowCircleRightSvg />
@@ -431,12 +432,14 @@
                                     {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
                                 </strong>
                             </div>
+                            @endif
                             @if($booking->bookingDate && $booking->bookingDate->time)
                                 <div class="">
                                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
                                 </div>
+                               
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">{{ $translations['Time'] }}:</span>
                                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}</strong>
