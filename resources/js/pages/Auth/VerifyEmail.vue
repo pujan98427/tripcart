@@ -5,7 +5,10 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
-import { sendVerificationEmail, updateVerificationEmail } from "@/services/auth";
+import {
+    sendVerificationEmail,
+    updateVerificationEmail,
+} from "@/services/auth";
 import { useAuthStore } from "@/store/useAuthStore";
 import Input from "@/components/Input.vue";
 
@@ -20,39 +23,48 @@ onMounted(async () => {
     await redirectIfAuthenticated();
 });
 
-
 const resendVerificationEmail = async () => {
-    try{
+    try {
         isResendLoading.value = true;
         const response = await sendVerificationEmail();
-        if(response.status === 202){
-            toast.success("An email for verification has been sent to you. Check your email.");
+        if (response.status === 202) {
+            toast.success(
+                "An email for verification has been sent to you. Check your email.",
+            );
         }
-    }catch (error){
+    } catch (error) {
         toast.error("Error while sending verification email.");
-    }finally{
+    } finally {
         isResendLoading.value = false;
     }
 };
 
 const modifyVerificationEmail = async () => {
-    try{
-        if(updateMode.value){
-            isUpdateLoading.value = true
-            const response = await updateVerificationEmail(authStore?.user?.email??'');
-            if(response?.data?.status=="success"){
-                toast.success(response?.data?.message??"An email for verification has been sent to you. Check your email.");
-                updateMode.value =! updateMode.value;
+    try {
+        if (updateMode.value) {
+            isUpdateLoading.value = true;
+            const response = await updateVerificationEmail(
+                authStore?.user?.email ?? "",
+            );
+            if (response?.data?.status == "success") {
+                toast.success(
+                    response?.data?.message ??
+                        "An email for verification has been sent to you. Check your email.",
+                );
+                updateMode.value = !updateMode.value;
             }
-        }else{
-            updateMode.value =! updateMode.value;
-        }        
-    }catch (error){
-        toast.error(error?.response?.data?.message??"Error while sending verification email.");
-    }finally{
+        } else {
+            updateMode.value = !updateMode.value;
+        }
+    } catch (error) {
+        toast.error(
+            error?.response?.data?.message ??
+                "Error while sending verification email.",
+        );
+    } finally {
         isUpdateLoading.value = false;
     }
-}
+};
 </script>
 <template>
     <AuthContainer>
@@ -69,30 +81,34 @@ const modifyVerificationEmail = async () => {
                     </p>
                     <p class="mt-3">
                         <span
-                        >If you don’t receive an email within an hour,
+                            >If you don’t receive an email within an hour,
                             please reach out</span
                         >
                     </p>
-                    <div
-                                class="relative  mt-8"
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="subdomain"
-                                    class="w-full"
-                                    v-model="authStore.user.email"
-                                    :disabled="!updateMode"
-                                />
-                                <Button class="rounded-l-[0] !py-[11px] absolute top-2/4 -translate-y-2/4 right-0" @click="modifyVerificationEmail" :disabled="isUpdateLoading">{{ updateMode?'Save':'Update' }}</Button>                            
-                            </div>
+                    <div class="relative mt-8">
+                        <Input
+                            type="text"
+                            placeholder="subdomain"
+                            class="w-full"
+                            v-model="authStore.user.email"
+                            :disabled="!updateMode"
+                        />
+                        <Button
+                            @click="modifyVerificationEmail"
+                            :loading="isUpdateLoading"
+                            :disabled="isResendLoading || isUpdateLoading"
+                            classes=" px-6 flex items-center !py-[11px]  absolute top-2/4 -translate-y-2/4 right-0  rounded-l-[0]  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
+                        >
+                            {{ updateMode ? "Save" : "Update" }}
+                        </Button>
+                    </div>
                     <p class="mt-6">
-
-                        
                         <button
-                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
-                            :disabled="isResendLoading"
+                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
+                            :disabled="isResendLoading || isUpdateLoading"
                             @click="resendVerificationEmail"
-                        >Resend verification link
+                        >
+                            Resend verification link
                         </button>
                     </p>
                 </div>
