@@ -1,7 +1,7 @@
  <div class=" text-tc_xs   block breadcrumb">
     @foreach($breadcrumbs as $breadcrumb)
         @if($breadcrumb['url'] && $breadcrumb['url'] != '#')
-            <span class="inline-block align-middle">
+            <span class="inline-block first-letter:uppercase align-middle">
                 <a class="hover:text-[rgb(var(--primary-color-100))]  label" href="{{ $breadcrumb['url'] }}" aria-label="{{ $breadcrumb['label'] }}">
                     {{ $breadcrumb['label'] }}
                 </a>
@@ -19,7 +19,7 @@
                 @endif
             @endif
         @else
-            <span class="inline-block align-middle font-medium  label text-[rgb(var(--base-color-100))]">
+            <span class="inline-block align-middle font-medium first-letter:uppercase  label text-[rgb(var(--base-color-100))]">
                 <span>{{ $breadcrumb['label'] }}</span>
             </span>
         @endif
