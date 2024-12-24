@@ -90,7 +90,7 @@
                     <img
                         class="rounded-2xl  align-top w-full h-full object-cover"
                         loading="lazy"
-                        src="{{ Storage::url( DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $image->image) }}"
+                        src="{{ DIRECTORY_SEPARATOR . $image->full_path }}"
                         width="321" height="250" alt="gallery image">
                 @endforeach
             </div>

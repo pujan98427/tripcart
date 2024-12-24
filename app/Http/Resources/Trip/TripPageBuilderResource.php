@@ -18,7 +18,7 @@ class TripPageBuilderResource extends JsonResource
             'minutes' => $this->minutes,
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,
-            'default_image'=>$this->defaultImage?GalleryService::getFullImagePath($this->defaultImage->image->image):null,
+            'default_image'=>$this->defaultImage?GalleryService::getFullStorageImagePath($this->defaultImage->image->full_path):null,
             'default_price'=>$this->defaultPrice,
             'difficulty_level'=>$this->difficultyLevel,
             'activities'=>$this->activities->pluck('name')->toArray(),
