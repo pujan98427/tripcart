@@ -421,6 +421,7 @@ class TripFrontController extends Controller
                     }
                 }
                 return view('frontend.trip_detail', [
+                    'agency'              => $agency,
                     'pageable'            => $pageable,
                     'seo'                 => $seo,
                     'faq_schemas'         => $faq_schemas,
@@ -508,17 +509,17 @@ class TripFrontController extends Controller
         }
     }
 
-    private function getTripInfoLink($type, $trip, $seo, $home_page_url)
+    private function getTripInfoLink($type, $trip, $seo, $home_page_url, $type_slug)
     {
-        return match ($type) {
-            'Destination' => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
+        return match (true) {
+            ($type == 'Destination' || $type_slug == 'destination') => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
                 return $destination->url;
 //                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
             }),
-            'Activities' => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
+            ($type == 'Activities' || $type_slug == 'activities') => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
                 return $home_page_url.'/'.$seo->activity.'/'.$activity->slug.'/';
             }),
-            'Difficulty' => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
+            ($type == 'Difficulty' || $type_slug == 'difficulty') => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
             default => '#',
         };
     }
@@ -573,7 +574,7 @@ class TripFrontController extends Controller
             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
             'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
-            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url),
+            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];
     }
 
