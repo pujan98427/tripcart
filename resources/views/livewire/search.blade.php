@@ -1029,7 +1029,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="md:max-w-[211px] w-full">
+                                                <div class="md:max-w-[215px] w-full">
                                                     @if ($trip->defaultPrice)
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
