@@ -274,7 +274,7 @@
                                     <img
                                         loading="lazy"
                                         @if(count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail)
-                                            src="{{ $post->galleries->first()->mobile_thumbnail }}"
+                                            src="{{ asset($post->galleries->first()->mobile_thumbnail) }}"
                                         @else
                                             src="{{ $post->featured_image }}"
                                         @endif

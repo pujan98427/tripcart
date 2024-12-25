@@ -33,7 +33,7 @@
                                 @if($activity->defaultImage->image->mobile_thumbnail)
                                     src="{{$activity->defaultImage->image->mobile_thumbnail}}"
                                 @else
-                                    src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                    src="{{ DIRECTORY_SEPARATOR . $activity->defaultImage->image->full_path }}"
                                 @endif
                                 alt="{{ $activity->defaultImage->image->alt_text }}"
                                 width="{{ $activity->defaultImage->image->width }}"

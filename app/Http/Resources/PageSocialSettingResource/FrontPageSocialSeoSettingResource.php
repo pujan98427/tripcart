@@ -21,7 +21,7 @@ class FrontPageSocialSeoSettingResource extends JsonResource
             'type' => $this->type,
             'title' => $this->title,
             'description' => $this->description,
-            'image' => $firstGallery ? GalleryService::getFullImagePathWithUser($firstGallery->image,$this->seoable->user_id) : null,
+            'image' => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }

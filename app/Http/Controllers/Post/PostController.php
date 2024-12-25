@@ -250,7 +250,7 @@ class PostController extends Controller
             $post->blocks = is_array($description) ? $description["blocks"] : [];
             //            remove html tags and get first 210 characters for short description
             $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 210)) ;
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, auth()->user()->id) : null;
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
 
             return $post;
         });
