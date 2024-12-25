@@ -711,10 +711,12 @@ const selectedEditorTools = getAllTools();
                             type="text"
                             @keyup="checkSlugAvailability($event.target.value)"
                         />
-                        <div class="text-base-50 mt-1 text-sm ">
-                            <span>{{ `${authStore.user.agency_domain}/${
+                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''">
+                            <a target="_blank" :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
-                            }/${generalTrip.slug}/ `}}</span>
+                            }/${generalTrip.slug}/`">{{ `${authStore.user.agency_domain}/${
+                                seoData.trip ?? ''
+                            }/${generalTrip.slug}/ `}}</a>
                              <PreviewLink :url="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"  class="align-text-bottom"/>
