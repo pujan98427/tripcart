@@ -421,6 +421,7 @@ class TripFrontController extends Controller
                     }
                 }
                 return view('frontend.trip_detail', [
+                    'agency'              => $agency,
                     'pageable'            => $pageable,
                     'seo'                 => $seo,
                     'faq_schemas'         => $faq_schemas,

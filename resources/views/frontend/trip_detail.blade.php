@@ -157,6 +157,7 @@
                                 :itineraries="$itineraries"
                                 :durationType="$durationType"
                                 :galleries="$galleries"
+                                :agency="$agency"
                             />
                         </section>
                     @endif

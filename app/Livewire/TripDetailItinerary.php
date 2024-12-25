@@ -15,14 +15,14 @@ class TripDetailItinerary extends Component
     public $itinerary_toggle = 0;
 
 
-    public function mount($itineraries, $tripItineraryTitle, $durationType, $galleries, $tripType): void
+    public function mount($itineraries, $tripItineraryTitle, $durationType, $galleries, $tripType, $agency): void
     {
         $this->itineraries        = $itineraries;
         $this->tripType           = $tripType;
         $this->tripItineraryTitle = $tripItineraryTitle;
         $this->durationType       = $durationType;
         $this->galleries          = $galleries;
-        $this->itinerary_toggle   = agency()->getValue('itinerary_toggle');
+        $this->itinerary_toggle   = $agency->agencyValues()->where("key", "itinerary_toggle")->first()->value ?? 0;
         $this->expandItinerary   = $this->itinerary_toggle == 1 ? true : false; 
     }
 
