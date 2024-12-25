@@ -371,12 +371,13 @@ class AgencyController extends Controller
         $inquiryForm = $this->getForm(TripInquiryForm::class);
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
-        $roundOffDiscount = AgencyValue::query()
-            ->where('agency_id', userAgency('id'))
-            ->where('key', 'round_off_discount')
-            ->first()->value ?? 0;
-
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount], 'Form data fetched successfully');
+        // $roundOffDiscount = AgencyValue::query()
+        //     ->where('agency_id', userAgency('id'))
+        //     ->where('key', 'round_off_discount')
+        //     ->first()->value ?? 0;
+        $itineraryToggle = userAgency()->getValue("itinerary_toggle") ?? 0;
+        $roundOffDiscount = userAgency()->getValue("round_off_discount") ?? 0;
+        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
     }
 
     private function getForm($formClass)
@@ -408,6 +409,12 @@ class AgencyController extends Controller
                     ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
                     ['value' => ($request->roundOffDiscount ?? false)]
                 );
+                 //            update itinerary toggle
+            AgencyValue::query()
+            ->updateOrCreate(
+                ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
+                ['value' => ($request->itineraryToggle ?? false)]
+            );
 
             //            clear all cache
             Cache::clear();

@@ -29,6 +29,7 @@ const customForms = ref([]);
 const inquiryForm = ref({});
 const soldOutForm = ref({});
 const roundOffDiscount = ref(1);
+const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
 
@@ -50,6 +51,7 @@ async function fetchInquiryForm() {
         if (response) {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
+            itineraryToggle.value = response.data.data?.itineraryToggle;
             const inquiryData = response.data.data?.inquiryForm.form;
             if (inquiryData) {
                 inquiryForm.value = {
@@ -88,6 +90,7 @@ async function submitForm() {
             soldOutForm: soldOutForm.value,
             sold_out_button_label: soldOutButtonLabel.value,
             roundOffDiscount: roundOffDiscount.value,
+            itineraryToggle: itineraryToggle.value,
         });
         if (response) {
             toast.success("Saved!");
@@ -306,6 +309,54 @@ onBeforeMount(async () => {
                                 </span>
                                 </fieldset>
 
+                            </div>
+                        </div>
+                        <div class="border-t border-base-30 pb-2"></div>
+                        <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[200px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    for="email_address"
+                                >Itinerary Display</label
+                                >
+                            </div>
+                            <div class="basis-1/2 ">
+                                <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
+                                <span class="block flex-1">
+                                    <input
+                                        id="itinerary_collapsed"
+                                        name="itinerary-toggle"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="0"
+                                        v-model="itineraryToggle"
+                                    />
+                                    <label
+                                        for="itinerary_collapsed"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                    Collapsed
+                                    </label>
+                                </span>
+                                    <span class="block flex-1">
+                                    <input
+                                        id="itinerary_expanded"
+                                        name="itinerary-toggle"
+                                        class="hidden peer"
+                                        type="radio"
+                                        :value="1"
+                                        v-model="itineraryToggle"
+                                    />
+                                    <label
+                                        for="itinerary_expanded"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                    Expanded
+                                    </label>
+                                </span>
+                                </fieldset>
                             </div>
                         </div>
                         <Button type="submit" classes="py-[11px] px-6 ">
