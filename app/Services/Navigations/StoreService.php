@@ -46,8 +46,13 @@ class StoreService
                         'initial_slug'         => $item['link'],
                         'has_children'         => $hasChildren > 0,
                         'is_collection'        => $isCollection,
-                        'custom_link'          => isset($item['custom_link']) ? (strpos($item['custom_link'],
-                            'http') === false ? 'http://'.$item['custom_link'] : $item['custom_link']) : null
+                        'custom_link'          => isset($item['custom_link']) 
+                                                    ? ($item['custom_link'] === '#'
+                                                        ? '#'
+                                                        : (filter_var($item['custom_link'], FILTER_VALIDATE_URL) 
+                                                            ? $item['custom_link'] 
+                                                            : 'http://' . $item['custom_link']))
+                                                    : null,
                     ],
                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                 )
@@ -73,8 +78,13 @@ class StoreService
                                 'initial_slug'         => $secondMenu['link'],
                                 'has_children'         => $hasChildren > 0,
                                 'is_collection'        => $isCollection,
-                                'custom_link'          => isset($secondMenu['custom_link']) ? (strpos($secondMenu['custom_link'],
-                                    'http') === false ? 'http://'.$secondMenu['custom_link'] : $secondMenu['custom_link']) : null
+                                'custom_link'          => isset($secondMenu['custom_link']) 
+                                                            ? ($secondMenu['custom_link'] === '#'
+                                                                ? '#'
+                                                                : (filter_var($secondMenu['custom_link'], FILTER_VALIDATE_URL) 
+                                                                    ? $secondMenu['custom_link'] 
+                                                                    : 'http://' . $secondMenu['custom_link']))
+                                                            : null,
                             ],
                             $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                         )
@@ -103,8 +113,13 @@ class StoreService
                                         'initial_slug'         => $lastMenu['link'],
                                         'has_children'         => $hasChildren > 0,
                                         'is_collection'        => $isCollection,
-                                        'custom_link'          => isset($lastMenu['custom_link']) ? (strpos($lastMenu['custom_link'],
-                                            'http') === false ? 'http://'.$lastMenu['custom_link'] : $lastMenu['custom_link']) : null
+                                        'custom_link'          => isset($lastMenu['custom_link']) 
+                                                                    ? ($lastMenu['custom_link'] === '#'
+                                                                        ? '#'
+                                                                        : (filter_var($lastMenu['custom_link'], FILTER_VALIDATE_URL) 
+                                                                            ? $lastMenu['custom_link'] 
+                                                                            : 'http://' . $lastMenu['custom_link']))
+                                                                    : null,
                                     ],
                                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null,
                                         $item['link'])
