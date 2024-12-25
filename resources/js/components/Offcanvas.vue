@@ -21,7 +21,7 @@ const emits = defineEmits<{
         class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-0"
     >
         <div
-            class="max-w-[384px] w-screen pointer-events-auto small-scroll mt-[82px] shadow-14 overflow-y-auto"
+            class="max-w-[384px] w-screen pointer-events-auto small-scroll mt-[58px] shadow-14 overflow-y-auto"
         >
             <div class="bg-white pb-9 h-full">
                 <div
