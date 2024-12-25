@@ -49,7 +49,6 @@ class GlobalTripInfoController extends Controller
                     'infoable_type' => CustomTripInfo::class,
                     'trip_id' => $tripId
                 ], [
-                    'value' => $info['value'],
                     'order' => $key
                 ]);
             }
