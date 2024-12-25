@@ -44,7 +44,7 @@ class Footer extends Component
         $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:false;
         //convert background color from hex to rgb
         $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'74, 85, 120';
-        $this->location = agencyDomainURL();
+        $this->location = $agency->title;
     }
 
     public function render()
