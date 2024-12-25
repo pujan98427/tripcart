@@ -199,7 +199,7 @@
 
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
                         <section
-                            id="reviews"
+                            id="tripcart-review"
                             class="lg:mb-16 mb-8 scroll-mt-16"
                         >
                             <livewire:trip-review

@@ -5,7 +5,7 @@
             @foreach ($navigations as $navigation)
                 <li>
                     <a
-                        href="{{ $navigation['link'] }}"
+                        href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                         aria-label="link"
                         class="hover:text-[rgb(var(--primary-color-100))]"
                         >{{ $navigation['name'] }}
