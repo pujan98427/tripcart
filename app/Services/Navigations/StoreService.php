@@ -50,8 +50,10 @@ class StoreService
                                                     ? ($item['custom_link'] === '#'
                                                         ? '#'
                                                         : (filter_var($item['custom_link'], FILTER_VALIDATE_URL) 
-                                                            ? $item['custom_link'] 
-                                                            : 'http://' . $item['custom_link']))
+                                                            ? (preg_match('/^http:\/\//', $item['custom_link']) 
+                                                            ? 'https://' . substr($item['custom_link'], 7)  // Replace http:// with https://
+                                                            : $item['custom_link'])
+                                                        : 'https://' . $item['custom_link']))
                                                     : null,
                     ],
                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
@@ -82,8 +84,10 @@ class StoreService
                                                             ? ($secondMenu['custom_link'] === '#'
                                                                 ? '#'
                                                                 : (filter_var($secondMenu['custom_link'], FILTER_VALIDATE_URL) 
-                                                                    ? $secondMenu['custom_link'] 
-                                                                    : 'http://' . $secondMenu['custom_link']))
+                                                                    ? (preg_match('/^http:\/\//', $secondMenu['custom_link']) 
+                                                                    ? 'https://' . substr($secondMenu['custom_link'], 7)  // Replace http:// with https://
+                                                                    : $secondMenu['custom_link'])
+                                                                : 'https://' . $secondMenu['custom_link']))
                                                             : null,
                             ],
                             $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
@@ -117,8 +121,10 @@ class StoreService
                                                                     ? ($lastMenu['custom_link'] === '#'
                                                                         ? '#'
                                                                         : (filter_var($lastMenu['custom_link'], FILTER_VALIDATE_URL) 
-                                                                            ? $lastMenu['custom_link'] 
-                                                                            : 'http://' . $lastMenu['custom_link']))
+                                                                            ? (preg_match('/^http:\/\//', $lastMenu['custom_link']) 
+                                                                            ? 'https://' . substr($lastMenu['custom_link'], 7)  // Replace http:// with https://
+                                                                            : $lastMenu['custom_link'])
+                                                                        : 'https://' . $lastMenu['custom_link']))
                                                                     : null,
                                     ],
                                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null,
