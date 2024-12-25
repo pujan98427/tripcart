@@ -155,7 +155,7 @@ class TripFrontController extends Controller
                 } else {
                     $savedInfos = UserTripInfo::with("infoable")->where('trip_id',
                         $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                        if ($item->infoable) {
+                        if ($item->infoable && $item->infoable->status) {
                             return $this->getCustomizedTripInfoArr($item->infoable, $item->value, $trip, $seo,
                                 $home_page_url);
                         }
