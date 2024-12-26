@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserEmailRequest;
 use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
@@ -91,6 +92,28 @@ class AuthController extends Controller
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
+
+    public function changeVerificationEmail(UserEmailRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $user = auth()->user();
+            if (!$user) {
+                return ApiResponse::error([], 'The specified user could not be found.', 404);
+            }
+            $user->update(['email' => $request->email]);
+            // Send verification email notification
+            if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail) {
+                $user->sendEmailVerificationNotification();
+            }
+            DB::commit();
+            return ApiResponse::success([], 'A verification email has been sent to the new address. Please check your inbox.', 200);
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], 'An error occurred while updating the email address. Please try again later.', 500);
+        }
+    }
+
 
     public function changeSitePassword(Request $request): JsonResponse
     {
@@ -714,7 +737,7 @@ class AuthController extends Controller
             if ($translations) {
                 $agencyTranslations = $agency->translations()->where('language_id', $agency->language_id)->get();
                 if ($agencyTranslations->count() < 1) {
-                    foreach ($translations as $key=>$translation) {
+                    foreach ($translations as $key => $translation) {
                         $agency->translations()->updateOrCreate([
                             'agency_id' => $agency->id,
                             'language_id' => $agency->language_id,
@@ -730,9 +753,18 @@ class AuthController extends Controller
              */
             clearCacheByKey("agencyTranslations_$agency->id", true);
             return ApiResponse::success([], 'Saved!', 200);
-        }else{
+        } else {
             return ApiResponse::error([], 'Invalid langauage selected', 422);
         }
+    }
+
+    public function getGuestPassword()
+    {
+        $agency = agency();
+        if ($agency->has_site_password) {
+            return view('guest-password');
+        }
+        return redirect()->intended('/');
     }
 
     public function setGuestPassword(Request $request)
@@ -789,10 +821,11 @@ class AuthController extends Controller
         return redirect('/')->with('success', 'New email address verified successfully!');
     }
 
-    public function getTranslationText(Request $request){
+    public function getTranslationText(Request $request)
+    {
         $agency = userAgency();
         $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-            $query->where(['agency_id'=>$agency->id,'language_id'=>$agency->language_id]);
+            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
         }])->where('keywords', 'like', "%$request->search%")->get();
         $translated = [];
         $untranslated = [];
@@ -824,7 +857,7 @@ class AuthController extends Controller
      * @param int $currentPage
      * @param int $perPage
      * @return LengthAwarePaginator
-    */
+     */
     protected function paginateCollection(Collection $collection, $currentPage, $perPage)
     {
         $currentPageItems = $collection->forPage($currentPage, $perPage);
@@ -864,10 +897,11 @@ class AuthController extends Controller
         ];
     }
 
-    public function storeCurrentTranslation(Request $request){
+    public function storeCurrentTranslation(Request $request)
+    {
         $agency = userAgency();
         $translation = $request->translation;
-        $translation = Translation::where('keywords',$request->keyword)->first();
+        $translation = Translation::where('keywords', $request->keyword)->first();
         if ($translation) {
             $agency->translations()->updateOrCreate([
                 'agency_id' => $agency->id,

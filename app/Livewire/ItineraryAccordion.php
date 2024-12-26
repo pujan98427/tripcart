@@ -34,9 +34,9 @@ class ItineraryAccordion extends Component
         $this->images_count      = $images_count;
         $this->meals             = $meals;
         $this->accommodation     = $accommodation;
-        $this->activeAccordion   = true;
+        $this->activeAccordion   = $activeAccordion;
         $this->durationType      = $durationType;
-        $this->tripType      = $tripType;
+        $this->tripType          = $tripType;
         $this->galleries         = $galleries;
     }
 

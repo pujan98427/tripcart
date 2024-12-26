@@ -29,8 +29,8 @@ class ExtraServiceItem extends Component
             $this->item = $defaultItem;
             $this->activeItem = $defaultItem;
             if ($this->activeItem->defaultImage) {
-                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
-                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+                $image_path = optional(optional($this->activeItem->defaultImage)->image)->full_path;
+                $this->activeItem->image = GalleryService::getFullStorageImagePath($image_path);
             }else{
                 $this->activeItem->image = null;
             }
@@ -55,8 +55,8 @@ class ExtraServiceItem extends Component
         $this->item = json_decode($item);
         $this->activeItem = ModelsExtraServiceItem::where('id',$this->item->id)->first();
         if ($this->activeItem->defaultImage) {
-            $image = optional(optional($this->activeItem->defaultImage)->image)->image;
-            $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+            $image_path = optional(optional($this->activeItem->defaultImage)->image)->full_path;
+            $this->activeItem->image = GalleryService::getFullStorageImagePath($image_path);
         }else{
             $this->activeItem->image = null;
         }
@@ -71,16 +71,16 @@ class ExtraServiceItem extends Component
         if (gettype($this->item) == 'array') {
             $this->activeItem = ModelsExtraServiceItem::where('id',$this->item['id'])->first();
             if ($this->activeItem->defaultImage) {
-                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
-                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+                $image_path = optional(optional($this->activeItem->defaultImage)->image)->full_path;
+                $this->activeItem->image = GalleryService::getFullStorageImagePath($image_path);
             }else{
                 $this->activeItem->image = null;
             }
         }else{
             $this->activeItem = ModelsExtraServiceItem::where('id',$this->item->id)->first();
             if ($this->activeItem->defaultImage) {
-                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
-                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+                $image_path = optional(optional($this->activeItem->defaultImage)->image)->full_path;
+                $this->activeItem->image = GalleryService::getFullStorageImagePath($image_path);
             }else{
                 $this->activeItem->image = null;
             }

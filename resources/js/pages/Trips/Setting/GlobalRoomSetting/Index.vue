@@ -358,6 +358,7 @@ const cancelDelete = (): void => {
                         <Modal
                             v-if="AccommodationModal"
                             :sticky="true"
+                            :maxHeight="'h-auto'"
                             :title="currentRoom.room_type"
                             @close-modal="
                                 AccommodationModal = !AccommodationModal
@@ -391,7 +392,7 @@ const cancelDelete = (): void => {
 </template>
 <style>
 .accommodation-editor .codex-editor__redactor {
-    padding-bottom: 200px !important;
+    padding-bottom: 30px !important;
 }
 
 .accommodation-editor .ce-popover {

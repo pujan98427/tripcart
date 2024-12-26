@@ -22,7 +22,7 @@ class DestinationIndexResource extends JsonResource
             'user_id' => $this->user_id,
             'parent_destination' => $this->parent_destination,
             'trips_count' => $this->trips_count,
-            'image' => $this->image ? GalleryService::getFullImagePathWithUser($this->image, $this->user_id) : null,
+            'image' => $this->image ? GalleryService::getFullStorageImagePath($this->full_path) : null,
             'image_title' => $this->image_title,
             'image_caption' => $this->image_caption
         ];

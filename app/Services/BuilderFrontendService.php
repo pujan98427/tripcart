@@ -58,7 +58,7 @@ class BuilderFrontendService
             if($gallery->mobile_thumbnail && Agent::isMobile()){
                 $featuredImage = self::getImageSrcBasedOnEnv($gallery->mobile_thumbnail);
             }else{
-                $featuredImage = GalleryService::getFullImagePathWithUser($gallery->image, $userId);
+                $featuredImage = GalleryService::getFullStorageImagePath($gallery->full_path);
             }
         }
         return $featuredImage;

@@ -30,6 +30,7 @@ import {
     updatePassword,
     updateProfile,
     updateSitePassword,
+    toggleSitePassword
 } from "../services/account";
 import { getCountries, getTimezones, getLanguages } from "../services/other";
 
@@ -147,11 +148,14 @@ export const useAccountStore = defineStore("account", {
         async dispatchStoreCurrentLanguage(formData) {
             return await storeCurrentLanguage(formData);
         },
-        async dispatchGetTranslationText(translated_page,untranslated_page,filter) {
-            return await getTranslationText(translated_page,untranslated_page,filter);
+        async dispatchGetTranslationText(translated_page, untranslated_page, filter) {
+            return await getTranslationText(translated_page, untranslated_page, filter);
         },
         async dispatchStoreTranslation(formData) {
             return await storeTranslation(formData);
+        },
+        async dispatchToggleSitePassword(formData) {
+            return await toggleSitePassword(formData);
         },
     },
 });

@@ -22,7 +22,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
         $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
         $schedule->job(new SendIncompletePaymentEmailsJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
-        $schedule->command('send:trial-notifications')->dailyAt('01:00');
+        // $schedule->command('send:trial-notifications')->dailyAt('01:00');
         $schedule->command('send:usages-notifications')->dailyAt('01:30');
     }
 

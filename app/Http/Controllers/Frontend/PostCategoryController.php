@@ -37,7 +37,7 @@ class PostCategoryController extends Controller
         }
 //        $category->description    = json_decode($category->description, true);
 //        $category->description    = ($category->description['blocks'][0]['data']['text']) ?? '';
-        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullStorageImagePath($category->galleries->first()->full_path) : null;
 
         $navigations         = $agency->navigationMenuProvider();
         $seo                 = $agency->user->seo;
@@ -80,7 +80,7 @@ class PostCategoryController extends Controller
             $post->blocks = is_array($description) ? $description["blocks"] : [];
 //            remove html tags and get first 55 characters for short description
             $post->short_description = strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55));
-            $post->featured_image    = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
+            $post->featured_image    = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
 
             return $post;
         });

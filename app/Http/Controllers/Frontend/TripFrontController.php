@@ -155,7 +155,7 @@ class TripFrontController extends Controller
                 } else {
                     $savedInfos = UserTripInfo::with("infoable")->where('trip_id',
                         $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                        if ($item->infoable) {
+                        if ($item->infoable && $item->infoable->status) {
                             return $this->getCustomizedTripInfoArr($item->infoable, $item->value, $trip, $seo,
                                 $home_page_url);
                         }
@@ -421,6 +421,7 @@ class TripFrontController extends Controller
                     }
                 }
                 return view('frontend.trip_detail', [
+                    'agency'              => $agency,
                     'pageable'            => $pageable,
                     'seo'                 => $seo,
                     'faq_schemas'         => $faq_schemas,
@@ -479,25 +480,25 @@ class TripFrontController extends Controller
     }
 
 
-    private function getTripInfo($type, $trip)
+    private function getTripInfo($type, $trip, $type_slug)
     {
-        switch ($type) {
-            case 'Duration':
+        switch (true) {
+            case $type =='Duration'     || $type_slug == 'duration':
                 return $trip->duration_value_day.' '.$trip->duration_type.($trip->duration_value_day > 1 ? 's' : '');
                 break;
-            case 'Age Range':
+            case $type == 'Age Range'   || $type_slug == 'age-range':
                 return $trip->age_range;
                 break;
-            case 'Destination':
+            case $type == 'Destination' || $type_slug == 'destination':
                 return $trip->destinations->pluck('name')->toArray();
                 break;
-            case 'Activities':
+            case $type == 'Activities'  || $type_slug == 'activities':
                 return $trip->activities->pluck('name')->toArray();
                 break;
-            case 'Difficulty':
+            case $type == 'Difficulty'   || $type_slug == 'difficulty':
                 return $trip->difficultyLevel ? $trip->difficultyLevel->title : null;
                 break;
-            case 'Group Size':
+            case $type == 'Group Size' || $type_slug == 'group-size':
                 return count($trip->prices) ? [
                     $trip->prices->first()->min_pax, $trip->prices->first()->max_pax ?: 'Unlimited'
                 ] : null;
@@ -508,17 +509,17 @@ class TripFrontController extends Controller
         }
     }
 
-    private function getTripInfoLink($type, $trip, $seo, $home_page_url)
+    private function getTripInfoLink($type, $trip, $seo, $home_page_url, $type_slug)
     {
-        return match ($type) {
-            'Destination' => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
+        return match (true) {
+            ($type == 'Destination' || $type_slug == 'destination') => $trip->destinations->map(function ($destination) use ($seo, $home_page_url) {
                 return $destination->url;
 //                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
             }),
-            'Activities' => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
+            ($type == 'Activities' || $type_slug == 'activities') => $trip->activities->map(function ($activity) use ($seo, $home_page_url) {
                 return $home_page_url.'/'.$seo->activity.'/'.$activity->slug.'/';
             }),
-            'Difficulty' => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
+            ($type == 'Difficulty' || $type_slug == 'difficulty') => $trip->difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) : '#',
             default => '#',
         };
     }
@@ -572,8 +573,8 @@ class TripFrontController extends Controller
             'type'        => $item->type,
             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
             'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-            'value'       => $value ?: $this->getTripInfo($item->name, $trip),
-            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url),
+            'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
+            'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];
     }
 

@@ -23,7 +23,7 @@ class PageSocialSeoSettingResource extends JsonResource
             'type' => $this->type,
             'title' => $this->title,
             'description' => $this->description,
-            'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image' => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }

@@ -28,6 +28,11 @@ class GalleryService
         return asset('storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $imageName);
     }
 
+    public static function getFullStorageImagePath(string $imageName): string
+    {
+        return asset($imageName);
+    }
+
     public static function getFullImagePathWithUser(string $imageName, $userId): string
     {
         $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $imageName);
