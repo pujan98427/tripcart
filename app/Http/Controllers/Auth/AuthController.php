@@ -740,9 +740,8 @@ class AuthController extends Controller
         $agency = agency();
         if ($agency->has_site_password) {
             return view('guest-password');
-        } else {
-            return redirect()->intended('/');
         }
+        return redirect()->intended('/');
     }
 
     public function setGuestPassword(Request $request)

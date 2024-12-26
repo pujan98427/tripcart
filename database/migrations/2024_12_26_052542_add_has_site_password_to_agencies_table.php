@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('agencies', function (Blueprint $table) {
-            $table->boolean('has_site_password')->after('site_password')->default(true);
+            $table->boolean('has_site_password')->after('site_password')->default(false);
         });
     }
 
