@@ -32,7 +32,7 @@ class UpdatePaymentStatusJob implements ShouldQueue
             $bookNowPayLaterGatewayId = $bookNowPayLaterGateway->id;
             $incompletePayments = Payment::whereNotIn('status',['completed', 'pending'])
             ->whereNot('payment_gateway_id', $bookNowPayLaterGatewayId)
-            ->where('created_at', '<', now()->subMinutes(10))
+            ->where('created_at', '<=', now()->subMinutes(10))
             ->get();
             
             foreach ($incompletePayments as $payment) {

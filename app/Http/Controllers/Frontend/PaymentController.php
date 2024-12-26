@@ -89,7 +89,6 @@ class PaymentController extends Controller
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        Log::info($payment->paymentGateway->name);
         $agency = agency();
         if(!$paymentDetail && isset($payment->booking->trip->slug)){
             return redirect(route('trip.detail', $payment->booking->trip->slug));
