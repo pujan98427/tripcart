@@ -22,6 +22,8 @@ import {
     checkDomainConnection,
 } from "@/services/domain";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
