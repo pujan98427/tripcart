@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -48,6 +49,15 @@ class DashboardController extends Controller
 
 //            get array of year to date bookings
             $data = $this->getDashboardBookingsRevenues("year_to_date", $bookings) + $data;
+
+            //Admin notification
+            $data["admin_notification"] = DB::table("admin_notifications")
+                ->where("status", true)
+                ->first();
+
+            if ($data["admin_notification"]) {
+                $data["admin_notification"]->description = json_decode($data["admin_notification"]->description);
+            }
 
             return ApiResponse::success($data, 'success', 200);
         } catch (Exception $exception) {
