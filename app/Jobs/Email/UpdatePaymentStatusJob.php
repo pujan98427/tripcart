@@ -34,7 +34,6 @@ class UpdatePaymentStatusJob implements ShouldQueue
             ->whereNot('payment_gateway_id', $bookNowPayLaterGatewayId)
             ->where('created_at', '<', now()->subMinutes(10))
             ->get();
-            // cancelled status is also being updated as pending
             
             foreach ($incompletePayments as $payment) {
                 $payment->update(['status' => 'pending']);

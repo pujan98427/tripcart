@@ -72,9 +72,10 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     {
         $bookNowPayLaterGatewayId = PaymentGateway::where('name', 'Book Now & Pay Later')->value('id');
 
-        return Payment::where('status', 'pending')
+        return Payment::with(['booking', 'booking.agency', 'booking.agency.user', 'paymentGateway'])
+            ->where('status', 'pending')
             ->whereNot('payment_gateway_id', $bookNowPayLaterGatewayId)
-            ->where('created_at', '<=', now()->subMinutes(1)) // update to 10 after testing
+            ->where('created_at', '<=', now()->subMinutes(10))
             ->where('is_abandon_cart_email_sent', false)
             ->orderBy('created_at', 'ASC')
             ->get();
@@ -89,11 +90,11 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail, $agencyId): void
     {
         // Retrieving data required to create sequence entry
-        $booking = Booking::where('id', $payment->booking_id)->first();
-        $agency = Agency::where('id', $agencyId)->first();
-        $user = User::where('id', $agency->user_id)->first();
-        $paymentGateway = PaymentGateway::where('id', $payment->payment_gateway_id)->first();
-        $trip = Trip::where('id', $booking->trip_id)->first(['duration_type', 'duration_value_day', 'name', 'type', 'hours', 'minutes', 'created_at']);
+        $booking = $payment->booking;
+        $agency = $booking->agency;
+        $user = $agency->user;
+        $paymentGateway = $payment->paymentGateway;
+        $trip = $booking->trip;
         $endsOn = Carbon::parse($booking->starts_at);
         if (strtolower($trip->duration_type) === 'day') {
             $endsOn->addDays($trip->duration_value_day - 1);
@@ -144,7 +145,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 'sequence_email_id' => $agencyAbandonCartEmail->id,
                 'is_pending' => true,
                 'is_executed' => false,
-                'execute_at' => now()->addMinutes(1), // set to 10 after testing
+                'execute_at' => now()->addMinutes(10),
             ]);
             ProcessExecuteEmailJob::dispatch($sequenceEntry);
         } catch(\Exception $e) {
