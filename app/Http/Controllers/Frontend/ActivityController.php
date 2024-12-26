@@ -10,7 +10,6 @@ use App\Models\PageSocialSeoSetting;
 use App\Models\Translation;
 use App\Models\TripActivity;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class ActivityController extends Controller
 {
@@ -27,32 +26,12 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        if ($agency) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
-        }
+        $translations = Translation::pluck('english','keywords')->toArray();
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],
         ];
-        $activity_cache_name = "activities_list_" . clientDomainKey();
-        if (Cache::has($activity_cache_name)) {
-            $activities = Cache::get($activity_cache_name);
-            return view(
-                'frontend.activities.index',
-                [
-                    'page_title'          => $page_title,
-                    'page_description'    => $page_description,
-                    'activities'          => $activities,
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders" => $this->seoMetaHeaders()
-                ]
-            );
-        } else {
+        
             $activities           = TripActivity::query()
                 ->where('agency_id', $agency->id)
                 ->with([
@@ -62,7 +41,6 @@ class ActivityController extends Controller
                     }
                 ])->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
-            Cache::put($activity_cache_name, $formatted_activities->resolve(), now()->addDay());
             return view(
                 'frontend.activities.index',
                 [
@@ -76,7 +54,7 @@ class ActivityController extends Controller
                     "seoMataHeaders" => $this->seoMetaHeaders()
                 ]
             );
-        }
+        
     }
 
     public function seoMetaHeaders()

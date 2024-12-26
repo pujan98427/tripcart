@@ -13,7 +13,6 @@ use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -133,12 +132,6 @@ class DateController extends Controller
                     ]
                 );
             }
-
-            // Removed the cache of trip dates and next departure
-            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-            Cache::forget($trip_date_service_cache_name);
-            Cache::forget($trip_next_departure_service_cache_name);
             DB::commit();
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
         }catch(\Exception $e){
@@ -176,7 +169,6 @@ class DateController extends Controller
 
             $date->delete();
             DB::commit();
-            \App\Services\Cache\TripCacheService::clearCacheByTrip($trip);
         } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error(message: 'Failed to delete');

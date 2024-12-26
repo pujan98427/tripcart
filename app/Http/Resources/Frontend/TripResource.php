@@ -8,7 +8,6 @@ use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Cache;
 class TripResource extends JsonResource
 {
     /**
@@ -40,18 +39,12 @@ class TripResource extends JsonResource
             });
         }
 
-        $trip_date_service_cache_name = "trip_date_service_{$this->id}";
-        if (Cache::has($trip_date_service_cache_name)) {
-            $trip_date_service = Cache::get($trip_date_service_cache_name);
-        }else{
             $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                                     ->setBufferTime($this->buffer_time)
                                     ->setTripSlug($this->slug)
                                     ->queryDomain($this->agency_id)
                                     ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                                     ->dates($this->id) : '';
-            Cache::put($trip_date_service_cache_name, $trip_date_service, now()->addDay());
-        }
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
             'type'               => $this->type,

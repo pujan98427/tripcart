@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CustomFormRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
-use App\Jobs\GenerateSitemap;
 use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
@@ -26,8 +25,6 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -147,11 +144,7 @@ class PageController extends Controller
             ->where('agency_id', $agency->id)
             ->wherePublished(!$isPreview)
             ->first();
-        if ($agency ) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
-        }
+        $translations = Translation::pluck('english','keywords')->toArray();
         if ($page) {
             if ($page->parent) {
                 if ($parentSlug !== $page->parent->slug) {

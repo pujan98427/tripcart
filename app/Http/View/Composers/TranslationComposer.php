@@ -2,7 +2,6 @@
 
 namespace App\Http\View\Composers;
 
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use App\Models\Translation;
 
@@ -18,9 +17,6 @@ class TranslationComposer
     {
         $agencyTranslations = [];
         if ($agency = agency()) {
-            if (Cache::has('agencyTranslations_' . $agency->id)) {
-                $agencyTranslations = Cache::get('agencyTranslations_' . $agency->id);
-            }else{
                 $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                     $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
                 }])->get();
@@ -30,9 +26,6 @@ class TranslationComposer
                     // Use translated_value if present, otherwise fallback to the keyword
                     return [$translation->keywords => $translatedValue ?? $translation->keywords];
                 })->toArray();
-                //store the above data in cache
-                Cache::put('agencyTranslations_' . $agency->id, $agencyTranslations, now()->addDay());
-            }
         }
         //check if agencyTranslation is empty array or not
         if (empty($agencyTranslations)) {

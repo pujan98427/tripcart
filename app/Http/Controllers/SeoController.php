@@ -9,7 +9,6 @@ use App\Models\Seo;
 use App\Models\SeoPageType;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Cache;
 
 class SeoController extends Controller
 {
@@ -47,9 +46,6 @@ class SeoController extends Controller
         ]);
 
         $domain = auth()->user()->agency->domain;
-        Cache::forget($domain . '__default_navigation');
-        Cache::forget($domain . '__default_of_many_menu');
-
         return ApiResponse::created("Updated successfully", 200);
     }
 

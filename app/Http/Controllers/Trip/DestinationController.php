@@ -14,8 +14,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -42,8 +40,6 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
-        Cache::forget("destinations_list_" . authUserDomainKey());
-
         return ApiResponse::success([
             'label'        => $destination->name,
             'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
@@ -80,9 +76,6 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
-        Cache::forget("destinations_list_" . authUserDomainKey());
-        Cache::forget($destination->slug);
-
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
@@ -95,8 +88,6 @@ class DestinationController extends Controller
                 ['galleryable_type', TripDestination::class],
             ])->delete();
             $destination->delete();
-            Cache::forget("destinations_list_" . authUserDomainKey());
-            Cache::forget($destination->slug);
         }
 
         return ApiResponse::noContent();
@@ -133,7 +124,6 @@ class DestinationController extends Controller
         if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-        Cache::forget("destinations_list_" . authUserDomainKey());
         ApiResponse::noContent();
     }
 
@@ -142,10 +132,6 @@ class DestinationController extends Controller
         $agency = userAgency();
 
         TripDestination::where('agency_id', $agency->id)->whereIn('slug', $request->destination_slugs)->delete();
-        Cache::forget("destinations_list_" . authUserDomainKey());
-        foreach ($request->destination_slugs as $destination_slug) {
-            Cache::forget($destination_slug);
-        }
         ApiResponse::noContent();
     }
 

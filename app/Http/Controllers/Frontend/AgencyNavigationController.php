@@ -14,7 +14,6 @@ use Illuminate\support\Str;
 use App\Services\Navigations\StoreService as NavigationStoreService;
 use App\Services\Navigations\ShowService as NavigationShowService;
 use App\Services\Navigations\FormatService as NavigationFormatService;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class AgencyNavigationController extends Controller
@@ -92,8 +91,6 @@ class AgencyNavigationController extends Controller
 
             DB::commit();
 
-            Cache::forget($agency->domain . '__default_of_many_menu');
-
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
@@ -149,9 +146,6 @@ class AgencyNavigationController extends Controller
 
         $nav->menus()->delete();
         $nav->delete();
-
-        Cache::forget($agency->domain . '__default_of_many_menu');
-
         return response()->json([], 204);
     }
 

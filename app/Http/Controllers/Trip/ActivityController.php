@@ -14,7 +14,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -56,8 +55,6 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
-        Cache::forget("activities_list_" . authUserDomainKey());
-
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
@@ -101,9 +98,6 @@ class ActivityController extends Controller
             GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
-        Cache::forget("activities_list_" . authUserDomainKey());
-        Cache::forget($activity->slug);
-
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 
@@ -117,8 +111,6 @@ class ActivityController extends Controller
             ])->delete();
 
             $activity->delete();
-            Cache::forget($activity->slug);
-            Cache::forget("activities_list_" . authUserDomainKey());
         }
         return ApiResponse::noContent(200);
     }
@@ -129,8 +121,6 @@ class ActivityController extends Controller
         if ($galleryableId = TripActivity::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripActivity::class);
         }
-        Cache::forget("activities_list_" . authUserDomainKey());
-
         ApiResponse::noContent(200);
     }
 
@@ -138,10 +128,6 @@ class ActivityController extends Controller
     {
         $agency = userAgency();
         TripActivity::where('agency_id', $agency->id)->whereIn('slug', $request->activity_slugs)->delete();
-        Cache::forget("activities_list_" . authUserDomainKey());
-        foreach ($request->activity_slugs as $activity_slug) {
-            Cache::forget($activity_slug);
-        }
         ApiResponse::noContent(200);
     }
 

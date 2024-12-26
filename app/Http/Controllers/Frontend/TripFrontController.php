@@ -7,7 +7,6 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
-use App\Models\BlogPage;
 use App\Models\CustomForm;
 use App\Models\CustomTripInfo;
 use App\Models\Translation;
@@ -22,9 +21,7 @@ use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\URL;
 
 class TripFrontController extends Controller
 {
@@ -43,28 +40,16 @@ class TripFrontController extends Controller
         }
         $trip_url                       = $isPreview ? explode('/', $request->path())[1] : explode('/',
             $request->path())[0];
-        $agency_default_menu_cache_name = "agency_default_menu_".clientDomainKey();
-        if (Cache::has($agency_default_menu_cache_name)) {
-            $agency = Cache::get($agency_default_menu_cache_name);
-        } else {
-            $agency = Agency::with([
-                "defaultOfManyMenu" => fn($q) => $q->with([
-                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-                ]), "seo"
-            ])->filterByDomain()->first();
-            Cache::put($agency_default_menu_cache_name, $agency, now()->addDay());
-        }
+        $agency = Agency::with([
+            "defaultOfManyMenu" => fn($q) => $q->with([
+                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ]), "seo"
+        ])->filterByDomain()->first();
         /*
          * Trip Highlight
          */
         $highlight                 = null;
-        $trip_highlight_cache_name = "trip_highlight_".clientDomainKey();
-        if (Cache::has($trip_highlight_cache_name)) {
-            $highlightData = Cache::get($trip_highlight_cache_name);
-        } else {
-            $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
-            Cache::put($trip_highlight_cache_name, $highlightData, now()->addDay());
-        }
+        $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
 
         if ($highlightData) {
             $highlight = $highlightData->description;
@@ -72,26 +57,13 @@ class TripFrontController extends Controller
       
         $seo      = $agency->seo;
         $currency = $agency->currency;
-        $cacheKey = $agency->domain . '_currency_code';
-        if(Cache::has($cacheKey)){
-            $currency_code = Cache::get($cacheKey);
-        } else {
-            $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
-        }
+        $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
         if ($trip_url === $seo->trip) {
-            if($isPreview){
-                $trip_by_slug_cache_name = "trip_by_preview_slug_{$slug}_".clientDomainKey();
-            }else{
-                $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
-            }
-            if (!($trip = Cache::get($trip_by_slug_cache_name))) {
-                $trip = Trip::with([
-                    "seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries',
-                    'itineraries.galleries', "map.galleries", "include_excludes",
-                    'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'
-                ])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', !$isPreview)->first();
-                Cache::put($trip_by_slug_cache_name, $trip);
-            }
+            $trip = Trip::with([
+                "seoSetting", "seoSocialSetting.galleries", "faqs.faqable", "faqs.faq", 'galleries', 'itineraries',
+                'itineraries.galleries', "map.galleries", "include_excludes",
+                'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'
+            ])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', !$isPreview)->first();
 
             if ($trip) {
                 $pageable = [
@@ -130,11 +102,7 @@ class TripFrontController extends Controller
                     'enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator
                 ];
                 $home_page_url       = $this->useAgencyHomePage($agency);
-                if ($agency ) {
-                    $translations = Cache::get('agencyTranslations_' . $agency->id);
-                }else{
-                    $translations = Translation::pluck('english','keywords')->toArray();
-                }
+                $translations = Translation::pluck('english','keywords')->toArray();
                 $breadcrumbs = [
                     [
                         'url'   => $home_page_url,
@@ -149,10 +117,6 @@ class TripFrontController extends Controller
                         'label' => "$trip->name"
                     ]
                 ];
-                $user_trip_info_cache_name = "user_trip_info_{$trip->id}";
-                if (Cache::has($user_trip_info_cache_name)) {
-                    $savedInfos = Cache::get($user_trip_info_cache_name);
-                } else {
                     $savedInfos = UserTripInfo::with("infoable")->where('trip_id',
                         $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                         if ($item->infoable && $item->infoable->status) {
@@ -171,13 +135,7 @@ class TripFrontController extends Controller
                             return $this->getCustomizedTripInfoArr($item, $item->value, $trip, $seo, $home_page_url);
                         });
                     }
-                    Cache::put($user_trip_info_cache_name, $savedInfos, now()->addDay());
-                }
-
-                $related_trips_cache_name = "related_trips_{$slug}_".clientDomainKey();
-                if (Cache::has($related_trips_cache_name)) {
-                    $related_trips = Cache::get($related_trips_cache_name);
-                } else {
+                
                     $related_trips    = Trip::query()
                         ->with(['destinations', 'defaultImage.image', 'defaultPrice', 'difficultyLevel'])
                         ->where([
@@ -192,19 +150,6 @@ class TripFrontController extends Controller
                         ->limit(6)
                         ->orderBy('created_at', 'desc')
                         ->get();
-                    $relatedTripSlugs = collect($related_trips)->pluck('slug')->toArray();
-                    foreach ($relatedTripSlugs as $relatesSlug) {
-                        $relates_to_trips_cache_name = "relates_to_{$relatesSlug}_trips_".clientDomainKey();
-                        $relates_to_trips            = [];
-                        if (Cache::has($relates_to_trips_cache_name)) {
-                            $relates_to_trips = Cache::get($relates_to_trips_cache_name);
-                        }
-                        array_push($relates_to_trips, $slug);
-                        $relates_to_trips=array_unique($relates_to_trips);
-                        Cache::put($relates_to_trips_cache_name, $relates_to_trips, now()->addDay());
-                    }
-                    Cache::put($related_trips_cache_name, $related_trips, now()->addDay());
-                }
 
                 $trip = (new TripResource($trip))->resolve();
                 // Get the data for the inquiry form and sold out form
@@ -234,11 +179,6 @@ class TripFrontController extends Controller
                 if ($review = $agency->review) {
                     $review_label = $review->review_label;
                     if ($review && $review->show_tripadvisor_review) {
-                        //check if the tripadvisor reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
-                        $tripadvisor_reviews_cache_name = "tripadvisor_reviews_".clientDomainKey();
-                        if (Cache::has($tripadvisor_reviews_cache_name)) {
-                            $tripadvisor_reviews = Cache::get($tripadvisor_reviews_cache_name);
-                        } else {
                             $review_data = ReviewRetrivalService::fetchTripadvisorReviews($review->tripadvisor_business_url,
                                 $review->rapid_api_key);
                             //get average rating from the reviews
@@ -284,9 +224,7 @@ class TripFrontController extends Controller
                                     'average_rating' => round($average_rating, 1),
                                     'rating_schemas' => $rating_schemas_tripadvisor
                                 ];
-                                Cache::put($tripadvisor_reviews_cache_name, $tripadvisor_reviews, now()->addDay());
                             }
-                        }
                         if ($tripadvisor_reviews) {
                             $review_count   += $tripadvisor_reviews['review_count'];
                             $best_rating    = $tripadvisor_reviews['best_rating'];
@@ -296,11 +234,6 @@ class TripFrontController extends Controller
                         }
                     }
                     if ($review && $review->show_google_review) {
-                        //check if the google reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
-                        $google_reviews_cache_name = "google_reviews_".clientDomainKey();
-                        if (Cache::has($google_reviews_cache_name)) {
-                            $google_reviews = Cache::get($google_reviews_cache_name);
-                        } else {
                             $review_data = ReviewRetrivalService::fetchGoogleReviews($review->google_place_id,
                                 $review->rapid_api_key);
                             if (isset($review_data['data'])) {
@@ -344,8 +277,6 @@ class TripFrontController extends Controller
                                     'average_rating' => round($average_rating, 1),
                                     'rating_schemas' => $rating_schemas_google
                                 ];
-                                Cache::put($google_reviews_cache_name, $google_reviews, now()->addDay());
-                            }
                         }
                         if ($google_reviews) {
                             $review_count   += $google_reviews['review_count'];
@@ -356,11 +287,6 @@ class TripFrontController extends Controller
                         }
                     }
                     if ($review && $review->show_trustpilot_review) {
-                        //check if the trustpilot reviews are stored in cache or not, if yes retrieve from cache else retrieve from api and then store in cache
-                        $trustpilot_reviews_cache_name = "trustpilot_reviews_".clientDomainKey();
-                        if (Cache::has($trustpilot_reviews_cache_name)) {
-                            $trustpilot_reviews = Cache::get($trustpilot_reviews_cache_name);
-                        } else {
                             $review_data = ReviewRetrivalService::fetchTrustPilotReviews($review->trustpilot_business_url,
                                 $review->rapid_api_key);
                             //average rating for trust pilot
@@ -408,8 +334,6 @@ class TripFrontController extends Controller
                                     'average_rating' => round($average_rating, 1),
                                     'rating_schemas' => $rating_schemas_trustpilot
                                 ];
-                                Cache::put($trustpilot_reviews_cache_name, $trustpilot_reviews, now()->addDay());
-                            }
                         }
                         if ($trustpilot_reviews) {
                             $review_count   += $trustpilot_reviews['review_count'];
@@ -582,12 +506,7 @@ class TripFrontController extends Controller
     {
         $formId   = null;
         $formInfo = [];
-        if (Cache::has($cacheName)) {
-            $formData = Cache::get($cacheName);
-        } else {
-            $formData = $className::filterByAgency()->first();
-            Cache::put($cacheName, $formData??[], now()->addDay());
-        }
+        $formData = $className::filterByAgency()->first();
         if ($formData) {
             $customForm = $this->formService->showClient($formData);
             // Sending the custom form id to the frontend

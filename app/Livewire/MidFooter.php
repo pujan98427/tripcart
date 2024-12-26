@@ -7,7 +7,6 @@ use App\Models\UserPageBlock;
 use App\Models\AgencyNavigation;
 use Illuminate\Support\Facades\Blade;
 use App\Services\Navigations\ShowService as NavigationShowService;
-use Illuminate\Support\Facades\Cache;
 class MidFooter extends Component
 {
     public $layout_settings;
@@ -35,10 +34,6 @@ class MidFooter extends Component
     public function mount()
     {
         $agency = agency();
-        $user_block_header_cache_name = "user_block_header_{$agency->id}";
-        if (Cache::has($user_block_header_cache_name)) {
-            $headerPageBlock = Cache::get($user_block_header_cache_name);
-        }else{
             $headerPageBlock = UserPageBlock::query()
                 ->with('blockLayout')
                 ->where('agency_id', $agency->id)
@@ -46,8 +41,6 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%header%');
                 })
                 ->first();
-            Cache::put($user_block_header_cache_name, $headerPageBlock, now()->addDay());
-        }   
         $headerSiteLogo = null;
         $this->social_icons = null;
         $this->social_icon_urls = null;
@@ -61,10 +54,6 @@ class MidFooter extends Component
                 $this->social_icon_urls = $header_layout_settings && $header_layout_settings[10]->url?$header_layout_settings[10]->url:[];
             }
         }
-        $user_block_mid_footer_cache_name = "user_block_mid_footer_{$agency->id}";
-        if (Cache::has($user_block_mid_footer_cache_name)) {
-            $userPageBlock = Cache::get($user_block_mid_footer_cache_name);
-        }else{
             $userPageBlock = $agency ? UserPageBlock::query()
                 ->with('blockLayout')
                 ->where('agency_id', $agency->id)
@@ -72,8 +61,6 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%mid_footer%');
                 })
                 ->first() : null;
-            Cache::put($user_block_mid_footer_cache_name, $userPageBlock, now()->addDay());
-        }   
         
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;

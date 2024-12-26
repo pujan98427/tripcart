@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchActivity;
-use App\Services\Cache\AgencyCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -70,14 +69,5 @@ class TripActivity extends Model
     public function defaultImage(): MorphOne
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            AgencyCacheService::clearCacheByActivity($model);
-        });
-        static::deleted(function ($model) {
-            AgencyCacheService::clearCacheByActivity($model);
-        });
     }
 }

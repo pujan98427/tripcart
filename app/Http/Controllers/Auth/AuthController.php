@@ -26,7 +26,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -271,14 +270,6 @@ class AuthController extends Controller
                 if (blank($agencyData->site_password)) {
                     $agencyData->site_password = \Illuminate\Support\Str::random(6);
                     $agencyData->save();
-
-                    /**
-                     * Clear agency cache
-                     */
-                    $cache_key = "agency_" . authUserDomainKey();
-                    if (Cache::has($cache_key)) {
-                        Cache::forget($cache_key);
-                    }
                 }
 
                 $agency = new AgencyResource($agencyData);
@@ -307,12 +298,6 @@ class AuthController extends Controller
             $agency->country_id = $request->country_id;
             $agency->zipcode = $request->zipcode;
             $agency->save();
-
-            /*
-             * Clear agency cache
-             */
-            $agency_cache_name = "agency_" . authUserDomainKey();
-            Cache::forget($agency_cache_name);
 
             DB::commit();
             return ApiResponse::success([], 'Agency profile updated successfully.', 200);
@@ -747,11 +732,7 @@ class AuthController extends Controller
                         ]);
                     }
                 }
-            }
-            /**
-             * Clear agency cache
-             */
-            clearCacheByKey("agencyTranslations_$agency->id", true);
+            }            
             return ApiResponse::success([], 'Saved!', 200);
         }else{
             return ApiResponse::error([], 'Invalid langauage selected', 422);
@@ -900,10 +881,6 @@ class AuthController extends Controller
                 'translated_value' => $request->translated_value,
             ]);
         }
-        /**
-         * Clear agency cache
-         */
-        clearCacheByKey("agencyTranslations_$agency->id", true);
         return ApiResponse::success([], 'Saved!', 200);
     }
 }

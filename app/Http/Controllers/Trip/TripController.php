@@ -27,13 +27,9 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Enum;
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
@@ -509,13 +505,6 @@ class TripController extends Controller
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
         ]);
-
-        /**
-         * Clear agency cache
-         */
-        $agency_cache_name = "agency_" . authUserDomainKey();
-        Cache::forget($agency_cache_name);
-
         return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }
 }

@@ -11,7 +11,6 @@ use App\Models\Bookkeeping;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -180,11 +179,7 @@ class BookingService extends SetterService
         $cacheKey = $agency->domain . '_currency_code';
 
         $requiredFormattedCurrencyCode = 'usd';
-        if(Cache::has($cacheKey)){
-            $requiredFormattedCurrencyCode = Cache::get($cacheKey);
-        }else{
-            $requiredFormattedCurrencyCode = self::getCodeBasedOnSymbol($currencySymbol);
-        }
+        $requiredFormattedCurrencyCode = self::getCodeBasedOnSymbol($currencySymbol);
         return $isCodeInUpperCase ? strtoupper($requiredFormattedCurrencyCode) : $requiredFormattedCurrencyCode;
     }
 
@@ -203,11 +198,6 @@ class BookingService extends SetterService
         }
         $domain = auth()->check() ? userAgency('domain') : agency('domain');
         $cacheKey = $domain . '_currency_code';
-        // Updating cache data
-        if(Cache::has($cacheKey)){
-            Cache::forget($cacheKey);
-        }
-        Cache::put($cacheKey, $currencyCode, now()->addDay());
         return $currencyCode;
     }
 

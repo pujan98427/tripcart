@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\Translation;
-use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 
 class DepartureAvailability extends Component
@@ -34,11 +33,7 @@ class DepartureAvailability extends Component
         $this->isPreview = $isPreview;
         $this->inquiryFormInfo = $inquiryFormInfo;
         $this->soldOutFormInfo = $soldOutFormInfo;
-        if ($agency = agency()) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
-        }
+        $translations = Translation::pluck('english','keywords')->toArray();
         foreach ($this->dates['selectors'] as &$selector) {
             $date_explode = explode(' ', $selector['label']);
             $selector['translated_label'] = $translations[$date_explode[0]] . ' ' . $date_explode[1];
