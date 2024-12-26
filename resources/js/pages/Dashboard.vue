@@ -20,6 +20,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import { login } from "@/services/auth";
+import AlertBox from "@/components/AlertBox.vue";
 
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -28,6 +29,7 @@ const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
+const noticeModal = ref(true);
 
 const filters = ref({
     booking_chart: "",
@@ -129,6 +131,10 @@ async function handleDateFilter(date, type) {
         }
     }
 }
+function closeModal(){
+    
+    noticeModal.value = false;
+}
 </script>
 
 <template>
@@ -138,6 +144,11 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
+                    <AlertBox v-if="noticeModal" crossButton="true" class="mb-6" notice="true" @closeModal="closeModal()" >
+                        <template #title>
+                            Dear Admin!
+                        </template>
+                        New features are rolling out soon, including enhanced analytics and booking tools! Scheduled server maintenance on Jan 06, 2024 from 11:00 AM to 1:00 PM UTC, may cause brief interruptions. Thank you for your patience!</AlertBox>
                     <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                         v-if="authStore.user?.is_subscribed === false"
