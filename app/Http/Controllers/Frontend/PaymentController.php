@@ -39,11 +39,8 @@ class PaymentController extends Controller
 
     public function fail(Booking $booking = null): View
     {
-        // check if the payment is failed from our server or the external payment gateways
-        \Log::info("Fail page");
         $navigations = agency()->navigationMenuProvider();
         if($booking){
-            \Log::info("Fail page with booking data");
             $booking->travellers()->delete();
             $booking->bookkeepings()->delete();
             $booking->delete();
@@ -53,7 +50,6 @@ class PaymentController extends Controller
 
     public function cancel(Request $request, $paymentId): View
     {
-        \Log::info("Cancel page");
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::where('id', $paymentId)->firstOrFail();
 
@@ -77,10 +73,6 @@ class PaymentController extends Controller
             }
         }
         $navigations = agency()->navigationMenuProvider();
-        // $booking = Booking::where('id', $payment->booking->id)->first();
-        // $booking->travellers()->delete();
-        // $booking->bookkeepings()->delete();
-        // $booking->delete();
 
         return view('frontend.payment.cancel', [
             'payment' => $payment,
@@ -93,17 +85,13 @@ class PaymentController extends Controller
   
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
-        // Add try catch and if catch is reached, that is the issue of our server and if not, then booking needs to be created and not be deleted
-
-        \Log::info("Success Page");
         $paymentId = $this->decodePaymentId($paymentId);
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        \Log::info($payment->paymentGateway->name);
+        Log::info($payment->paymentGateway->name);
         $agency = agency();
         if(!$paymentDetail && isset($payment->booking->trip->slug)){
-            \Log::info("Success Page no payment detail and payment slug");
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
         $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
@@ -111,7 +99,6 @@ class PaymentController extends Controller
             ->first();
         try{
             if (!$paymentDetail) {
-                \Log::info("Success Page no payment detail only");
                 return redirect()->to(route('payments.fail'));
             }
             $bankDetails = null;
@@ -168,7 +155,6 @@ class PaymentController extends Controller
             }
 
             if (!$booking) {
-                \Log::info("Success Page no booking");
                 return redirect()->to(route('payments.fail'));
             }
 
@@ -193,7 +179,6 @@ class PaymentController extends Controller
                         BookingService::bookingCount($booking);
                     }
                 }
-                \Log::info("Success Page totally success");
                 return view('frontend.payment.success', [
                     'payment'          => $paymentDetail,
                     'booking'          => $booking,
@@ -212,10 +197,9 @@ class PaymentController extends Controller
                     'bankDetails'      => $bankDetails
                 ]);
             }
-            \Log::info("Success Page no payment detail");
             return redirect()->to(route('payments.fail'));
         } catch(\Exception $e){
-            \Log::error("Error in success page", ['error' => $e->getMessage()]);
+            Log::error("Error in success page", ['error' => $e->getMessage()]);
             return redirect()->to(route('payments.fail', ['booking' => $booking]));
         }
     }
