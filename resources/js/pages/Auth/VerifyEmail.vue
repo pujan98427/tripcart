@@ -5,44 +5,78 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
-import { sendVerificationEmail } from "@/services/auth";
+import {
+    sendVerificationEmail,
+    updateVerificationEmail,
+} from "@/services/auth";
+import { useAuthStore } from "@/store/useAuthStore";
+import Input from "@/components/Input.vue";
 
+const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
-const showResendButton = ref(true);
+const isResendLoading = ref(false);
+const isUpdateLoading = ref(false);
+const updateMode = ref(false);
 const toast = createToaster();
 
 onMounted(async () => {
     await redirectIfAuthenticated();
+    if(!authStore?.user?.email){
+        authStore.fetchUser()
+    }
 });
 
-
 const resendVerificationEmail = async () => {
-    try{
+    try {
+        isResendLoading.value = true;
         const response = await sendVerificationEmail();
-        if(response.status === 202){
-            toast.success("An email for verification has been sent to you. Check your email.");
+        if (response.status === 202) {
+            toast.success(
+                "An email for verification has been sent to you. Check your email.",
+            );
         }
-    }catch (error){
+    } catch (error) {
         toast.error("Error while sending verification email.");
+    } finally {
+        isResendLoading.value = false;
     }
 };
 
-function resendEmailVerification() {
-    showResendButton.value = false;
-    resendVerificationEmail();
-    setTimeout(() => {
-        showResendButton.value = true;
-    }, 60000);
-}
+const modifyVerificationEmail = async () => {
+    try {
+        if (updateMode.value) {
+            isUpdateLoading.value = true;
+            const response = await updateVerificationEmail(
+                authStore?.user?.email ?? "",
+            );
+            if (response?.data?.status == "success") {
+                toast.success(
+                    response?.data?.message ??
+                        "An email for verification has been sent to you. Check your email.",
+                );
+                updateMode.value = !updateMode.value;
+            }
+        } else {
+            updateMode.value = !updateMode.value;
+        }
+    } catch (error) {
+        toast.error(
+            error?.response?.data?.message ??
+                "Error while sending verification email.",
+        );
+    } finally {
+        isUpdateLoading.value = false;
+    }
+};
 </script>
 <template>
     <AuthContainer>
-        <Card title="" sub-title="" class="text-center">
+        <Card title="" sub-title="" class="text-center justify-center">
             <div class="">
-                <h2 class="text-3xl text-center mb-6">
+                <h2 class="text-3xl text-left mb-6">
                     Please confirm your e-mail
                 </h2>
-                <div class="text-center">
+                <div class="text-left">
                     <p>
                         Before continuing, we need to verify your email address.
                         Please check your inbox including spam/ junk folder for
@@ -50,21 +84,35 @@ function resendEmailVerification() {
                     </p>
                     <p class="mt-3">
                         <span
-                        >If you don’t receive an email within an hour,
+                            >If you don’t receive an email within an hour,
                             please reach out</span
                         >
                     </p>
-                    <p v-if="showResendButton" class="mt-8">
+                    <div class="relative mt-8">
+                        <Input
+                            type="text"
+                            placeholder="email"
+                            class="w-full"
+                            v-model="authStore.user.email"
+                            :disabled="!updateMode"
+                        />
                         <Button
-                            classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
-                            @click="resendEmailVerification"
-                        >Resend verification link
+                            @click="modifyVerificationEmail"
+                            :loading="isUpdateLoading"
+                            :disabled="isResendLoading || isUpdateLoading"
+                            classes=" px-6 flex items-center !py-[11px]  absolute top-2/4 -translate-y-2/4 right-0  rounded-l-[0]  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
+                        >
+                            {{ updateMode ? "Save" : "Update" }}
                         </Button>
-                    </p>
-                    <p v-else class="mt-8">
-                        <Button classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100" disabled
-                        >Resend verification link
-                        </Button>
+                    </div>
+                    <p class="mt-6">
+                        <button
+                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
+                            :disabled="isResendLoading || isUpdateLoading"
+                            @click="resendVerificationEmail"
+                        >
+                            Resend verification link
+                        </button>
                     </p>
                 </div>
             </div>

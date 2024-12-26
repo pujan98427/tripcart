@@ -47,7 +47,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
                 'sender_name',
                 'sender_email'
             ])->where('agency_id', $entry->agency_id)->first();
-            if ($mailIntegration && $mailIntegration->integration_type == 'other') {
+            if ($mailIntegration && $mailIntegration->integration_type == 'custom') {
                 $email_used_percentage = 0;
             } else {
                 $usages = agencyUsages($entry->agency_id);

@@ -95,8 +95,8 @@ export async function storeCurrentLanguage(formData) {
     return await Api().post("/auth/store-language", formData);
 }
 
-export async function getTranslationText(translated_page,untranslated_page, filter) {
-    return await Api().get("/auth/translation-text?translated_page=" + translated_page + "&untranslated_page=" + untranslated_page+ "&perPage=" + filter.perPage + "&search=" + filter.search);
+export async function getTranslationText(translated_page, untranslated_page, filter) {
+    return await Api().get("/auth/translation-text?translated_page=" + translated_page + "&untranslated_page=" + untranslated_page + "&perPage=" + filter.perPage + "&search=" + filter.search);
 }
 
 export async function storeTranslation(formData) {
@@ -105,4 +105,8 @@ export async function storeTranslation(formData) {
 
 export async function storeOnboarding() {
     return await Api().post("/auth/store-onboarding");
+}
+
+export async function toggleSitePassword(payload) {
+    return await Api().post("/toggle-site-password", payload);
 }
