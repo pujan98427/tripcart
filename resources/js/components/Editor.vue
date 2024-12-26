@@ -15,6 +15,7 @@ interface PropsInterface {
     autofocus?: boolean;
     galleryImageTool?: boolean;
     pasteWithoutFormatting?: boolean;
+    readonly ?: boolean;
 }
 const props = withDefaults(defineProps<PropsInterface>(), {
     placeholder: "Type text or paste a link",
@@ -23,6 +24,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     autofocus: false,
     galleryImageTool: false,
     pasteWithoutFormatting: false,
+    readonly: false,
 });
 const notes = ref(props.note);
 const editorId = props?.note?.time
@@ -50,6 +52,7 @@ onMounted(() => {
             data: notes.value,
             defaultBlock: props.defaultBlock,
             autofocus: props.autofocus,
+            readOnly: props.readonly,
             onReady: () => {
                 isLoading.value = false; // Update loading state
                 editorInstance.value = editor;
