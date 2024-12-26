@@ -412,7 +412,7 @@ class AgencyController extends Controller
             //            clear all cache
             Cache::clear();
 
-            $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
+            $trip_highlight_cache_name = "trip_highlight_" . authUserDomainKey();
             Cache::put($trip_highlight_cache_name, $highlight->refresh(), now()->addDay());
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
@@ -479,5 +479,25 @@ class AgencyController extends Controller
             return ApiResponse::success([], 'Agency switched successfully');
         }
         return ApiResponse::error([], 'Agency not found');
+    }
+
+    public function toggleSitePassword(Request $request)
+    {
+        $request->validate([
+            'has_site_password' => 'boolean|required'
+        ]);
+
+        try {
+            $agency = userAgency();
+            $agency->has_site_password = $request->has_site_password ? 1 : 0;
+            $agency->save();
+
+            // Clear agency cache
+            $cache_key = "agency_" . authUserDomainKey();
+            Cache::forget($cache_key);
+            return ApiResponse::success([], 'Saved');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
     }
 }
