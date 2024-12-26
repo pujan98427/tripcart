@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DropdownCard from "./DropdownCard.vue";
-import { getCurrentInstance, ref } from "vue";
+import { getCurrentInstance, onMounted, ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import LockSvg from "@/svgs/LockSvg.vue";
@@ -125,6 +125,9 @@ const toggleSitePassword = async () => {
         toast.error(error?.response?.data?.message);
     }
 };
+onMounted(() => {
+    hasSitePassword.value = authStore.user?.agency?.has_site_password;
+});
 </script>
 
 <template>
@@ -226,7 +229,10 @@ const toggleSitePassword = async () => {
                     </div>
                     <div
                         class="flex mt-2"
-                        v-if="authStore.user?.agency?.site_password"
+                        v-if="
+                            authStore.user?.agency?.site_password &&
+                            hasSitePassword
+                        "
                     >
                         <span class="relative">
                             <span class="absolute top-2.5 left-2 text-base-50"

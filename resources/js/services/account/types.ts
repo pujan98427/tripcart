@@ -108,6 +108,7 @@ export type Agency = {
     language?: Language | null;
     website_info?: WebsiteInfo | null;
     site_password?: string | null;
+    has_site_password?: boolean | null;
     accept_deposit_payment?: boolean | null;
     deposit_type?: string | null;
     deposit_value?: string | null;
