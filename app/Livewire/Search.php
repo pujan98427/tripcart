@@ -166,6 +166,9 @@ class Search extends Component
             if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
                abort(404);
             }
+            if (!$destination) {
+                abort(404);
+            }
 
             if (data_get($destination, 'parent_id') === null) {
                 $this->parentFilterDestinations[] = $destination->id;
