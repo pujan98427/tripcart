@@ -56,19 +56,12 @@ class CacheService
         if (!$this->exists($key)) {
             return null;
         }
-
-        $type = Redis::type($key); // Retrieve the type of the key
-        $ttl = $this->ttl($key);   // Get TTL in seconds
-        $value = $this->get($key); // Get the value of the key
-
         return [
             'key' => $key,
-            'type' => $type,
-            'value' => $value,
-            'ttl' => $ttl,
+            'value' => $this->get($key), // Get the value of the key
+            'ttl' => $this->ttl($key),   // Get TTL in seconds
         ];
     }
-
 
     /**
      * Get the Time-to-Live (TTL) of a key in seconds.
@@ -102,5 +95,39 @@ class CacheService
     public function exists(string $key): bool
     {
         return Redis::exists($key) > 0;
+    }
+
+
+    /**
+     * Retrieve Redis server information.
+     *
+     * @param string|null $key The section of Redis information to retrieve (e.g., 'memory').
+     *                          If null, retrieves all server information.
+     * @return array|string An associative array containing the requested Redis server details,
+     *                      or an error message if the key is invalid.
+     */
+    public function getRedisMemoryInfo(string $key = null)
+    {
+        if (!$key) {
+            return Redis::info();
+        }
+        $validKeys = ['Server', 'Clients', 'Memory', 'Persistence', 'Stats', 'Replication', 'CPU', 'Modules', 'Cluster', 'Keyspace'];
+
+        // Check if the provided key is valid
+        if ($key && !in_array($key, $validKeys, true)) {
+            return "Invalid key provided. Valid keys are: " . implode(', ', $validKeys);
+        }
+
+        // Fetch Redis info based on whether a specific key is provided or not
+        $info = Redis::info($key);
+
+        // If a specific key was provided, return the corresponding section
+        if ($key) {
+            // Return the section data if the key exists, otherwise return an empty array
+            return isset($info[$key]) ? $info[$key] : [];
+        }
+
+        // If no key is provided, return all Redis server information
+        return $info;
     }
 }

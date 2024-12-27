@@ -19,23 +19,13 @@ class RedisController extends Controller
     {
         // Set a value
         $this->cacheService->set('example_key', 'example_value', 3600);
-
-        // Get a value
-        $value = $this->cacheService->get('example_key');
-
-        // Check TTL
-        $ttl = $this->cacheService->ttl('example_key');
-
-        // Check existence
-        $exists = $this->cacheService->exists('example_key');
-
         // Delete a key
-        $this->cacheService->delete('example_key');
-
+        // $this->cacheService->delete('example_key');
+        // return $this->cacheService->getRedisMemoryInfo('Keyspace');
         return response()->json([
-            'value' => $value,
-            'ttl' => $ttl,
-            'exists' => $exists
+            'value' => $this->cacheService->get('example_key'),
+            'ttl' => $this->cacheService->ttl('example_key'),
+            'exists' => $this->cacheService->exists('example_key')
         ]);
     }
 }
