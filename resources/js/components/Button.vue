@@ -69,8 +69,9 @@ const emitElseSubmit = (): void => {
     <a v-if="props.link"
        :href="props.href"
        target="_blank"
+       rel="noopener noreferrer nofollow"
        class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
-        :class="classes"
+       :class="classes"
 >
     <slot></slot>
 </a>
