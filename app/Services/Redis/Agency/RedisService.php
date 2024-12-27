@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Services\Redis\Agency;
+
 use App\Services\Redis\RedisService as AgencyRedisService;
 
 class RedisService extends AgencyRedisService
@@ -14,7 +16,7 @@ class RedisService extends AgencyRedisService
      */
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return parent::set($key, $value, $ttl);
+        return parent::set($this->serviceKey($key), $value, $ttl);
     }
 
     /**
@@ -25,7 +27,7 @@ class RedisService extends AgencyRedisService
      */
     public function get(string $key)
     {
-        return parent::get($key);
+        return parent::get($this->serviceKey($key));
     }
 
     /**
@@ -36,28 +38,39 @@ class RedisService extends AgencyRedisService
      */
     public function delete(string $key): int
     {
-        return parent::delete($key);
+        return parent::delete($this->serviceKey($key));
     }
 
     /**
-     * Get the Time-to-Live (TTL) of a key in seconds for Client.
+     * Get the Time-to-Live (TTL) of a key in seconds for Agency.
      *
      * @param string $key The key to check the TTL for.
      * @return int|null TTL in seconds, or null if the key does not have an expiration.
      */
     public function ttl(string $key): ?int
     {
-        return parent::ttl($key);
+        return parent::ttl($this->serviceKey($key));
     }
 
     /**
-     * Retrieve detailed information about a key in Redis for Client.
+     * Retrieve detailed information about a key in Redis for Agency.
      *
      * @param string $key The key to retrieve information for.
      * @return array|null An associative array with key information or null if the key does not exist.
      */
     public function getInfo(string $key): ?array
     {
-        return parent::getInfo($key);
+        return parent::getInfo($this->serviceKey($key));
+    }
+
+    /**
+     * Get the agency-specific domain key prefix.
+     *
+     * @param string $key The key to prepend the prefix to.
+     * @return string The key with the agency domain prefix.
+     */
+    public function serviceKey(string $key): string
+    {
+        return authUserDomainKey() . $key;
     }
 }

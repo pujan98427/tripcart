@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Redis;
 
 use App\Http\Controllers\Controller;
-use App\Services\Redis\RedisService;
+// use App\Services\Redis\RedisService;
+// use App\Services\Redis\Client\RedisService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\Request;
 
 class RedisController extends Controller

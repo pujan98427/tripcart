@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Services\Redis\Client;
 use App\Services\Redis\RedisService as ClientRedisService;
 
 class RedisService extends ClientRedisService
@@ -14,7 +15,7 @@ class RedisService extends ClientRedisService
      */
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return parent::set($key, $value, $ttl);
+        return parent::set($this->serviceKey($key), $value, $ttl);
     }
 
     /**
@@ -25,7 +26,7 @@ class RedisService extends ClientRedisService
      */
     public function get(string $key)
     {
-        return parent::get($key);
+        return parent::get($this->serviceKey($key));
     }
 
     /**
@@ -36,7 +37,7 @@ class RedisService extends ClientRedisService
      */
     public function delete(string $key): int
     {
-        return parent::delete($key);
+        return parent::delete($this->serviceKey($key));
     }
 
     /**
@@ -47,9 +48,9 @@ class RedisService extends ClientRedisService
      */
     public function ttl(string $key): ?int
     {
-        return parent::ttl($key);
+        return parent::ttl($this->serviceKey($key));
     }
-    
+
     /**
      * Retrieve detailed information about a key in Redis for Client.
      *
@@ -58,6 +59,17 @@ class RedisService extends ClientRedisService
      */
     public function getInfo(string $key): ?array
     {
-        return parent::getInfo($key);
+        return parent::getInfo($this->serviceKey($key));
+    }
+
+    /**
+     * Get the client-specific domain key prefix.
+     *
+     * @param string $key The key to prepend the prefix to.
+     * @return string The key with the client domain prefix.
+     */
+    public function serviceKey(string $key): string
+    {
+        return clientDomainKey() . $key;
     }
 }
