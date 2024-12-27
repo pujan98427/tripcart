@@ -38,4 +38,26 @@ class RedisService extends ClientRedisService
     {
         return parent::delete($key);
     }
+
+    /**
+     * Get the Time-to-Live (TTL) of a key in seconds for Client.
+     *
+     * @param string $key The key to check the TTL for.
+     * @return int|null TTL in seconds, or null if the key does not have an expiration.
+     */
+    public function ttl(string $key): ?int
+    {
+        return parent::ttl($key);
+    }
+    
+    /**
+     * Retrieve detailed information about a key in Redis for Client.
+     *
+     * @param string $key The key to retrieve information for.
+     * @return array|null An associative array with key information or null if the key does not exist.
+     */
+    public function getInfo(string $key): ?array
+    {
+        return parent::getInfo($key);
+    }
 }
