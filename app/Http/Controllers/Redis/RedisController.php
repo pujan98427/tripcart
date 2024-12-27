@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Redis;
 
 use App\Http\Controllers\Controller;
-use App\Services\Redis\ServiceManager;
+use App\Services\Redis\RedisService;
 use Illuminate\Http\Request;
 
 class RedisController extends Controller
 {
     protected $redisService;
 
-    public function __construct(ServiceManager $redisService)
+    public function __construct(RedisService $redisService)
     {
         $this->redisService = $redisService;
     }

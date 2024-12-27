@@ -458,7 +458,7 @@ if (!function_exists('clientDomainKey')) {
     function clientDomainKey()
     {
         $protocols = str_replace(["http://", "https://"], "", hostOrigin());
-        return str_replace([":", "."], "-", $protocols);
+        return str_replace([":", "."], "", $protocols);
     }
 }
 
@@ -477,7 +477,7 @@ if (!function_exists('authUserDomainKey')) {
                 $protocols = array("http://", "https://");
                 $domain = trim(str_replace($protocols, "", $agency->custom_domain));
             }
-            $key = str_replace([":", "."], "-", $domain);
+            $key = str_replace([":", "."], "", $domain);
             return $key;
         }
         return clientDomainKey();
