@@ -11,6 +11,8 @@ interface ButtonProps {
     disabled?: boolean;
     primaryOutline?: boolean;
     loading?: boolean;
+    link?: boolean;
+    href?: string;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -22,6 +24,8 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     primaryOutline: false,
     disabled: false,
     loading: false,
+    link:false,
+    href:'',
 });
 
 const classes = computed<string>(() => {
@@ -61,7 +65,17 @@ const emitElseSubmit = (): void => {
 </script>
 
 <template>
-    <button
+
+    <a v-if="props.link"
+       :href="props.href"
+       target="_blank"
+       class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
+        :class="classes"
+>
+    <slot></slot>
+</a>
+
+    <button v-else
         :type="props.buttonType"
         class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
         :class="classes"
@@ -71,4 +85,5 @@ const emitElseSubmit = (): void => {
         <span class="inline-block mr-1" v-if="loading"><SpinnerSvg1 /> </span>
         <slot></slot>
     </button>
+
 </template>

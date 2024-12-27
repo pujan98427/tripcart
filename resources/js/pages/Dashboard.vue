@@ -161,6 +161,11 @@ function closeModal(){
                         :cross-button="adminNotification.dismissible === 1"
                         class="mb-6"
                         :notice="true"
+                        :action-button="true"
+                        :is-button-link="true"
+                        :action-button-label="adminNotification.button_label"
+                        :action-button-href="adminNotification.button_link"
+
                         @close-modal="closeModal()
                     ">
                         <template #title>
@@ -170,8 +175,8 @@ function closeModal(){
                     </AlertBox>
                     </transition>
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                         v-if="authStore.user?.is_subscribed === false"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">
