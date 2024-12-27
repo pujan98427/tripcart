@@ -40,7 +40,7 @@ class EmailLogResource extends JsonResource
             'subject' => $this->subject,
             'body' => $this->body,
             'status' => $status,
-            'fromEmail' => "notifications@4611886.brevosend.com",
+            'fromEmail' => "notifications@ontripcart.com",
             'fromName' => $emailIntegration->sender_name,
             'toName' => $toName,
             'toEmail' => $toEmail,
