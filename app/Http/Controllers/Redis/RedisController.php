@@ -18,11 +18,12 @@ class RedisController extends Controller
     public function example()
     {
         return $this->cacheService->ping();
+        // return $this->cacheService->getClusterInfo();
         // Set a value
         $this->cacheService->set('example_key', 'example_value', 3600);
         // Delete a key
         // $this->cacheService->delete('example_key');
-        // return $this->cacheService->getRedisMemoryInfo('Keyspace');
+        // return $this->cacheService->getRedisInfo('Keyspace');
         return response()->json([
             'value' => $this->cacheService->get('example_key'),
             'ttl' => $this->cacheService->ttl('example_key'),

@@ -123,7 +123,7 @@ class CacheService
      * @return array|string An associative array containing the requested Redis server details,
      *                      or an error message if the key is invalid.
      */
-    public function getRedisMemoryInfo(string $key = null)
+    public function getRedisInfo(string $key = null)
     {
         if (!$key) {
             return Redis::info();
@@ -146,6 +146,21 @@ class CacheService
 
         // If no key is provided, return all Redis server information
         return $info;
+    }
+    /**
+     * Retrieve information about the Redis cluster.
+     *
+     * @return array|string Returns an associative array containing cluster information or an error message.
+     */
+    public function getClusterInfo()
+    {
+        try {
+            // Execute the 'CLUSTER INFO' command
+            return Redis::cluster('INFO');
+        } catch (\Exception $e) {
+            // Handle any exceptions that might occur (e.g., Redis connection issues)
+            return 'Error retrieving cluster info: ' . $e->getMessage();
+        }
     }
 
     /**
