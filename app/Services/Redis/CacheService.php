@@ -45,6 +45,30 @@ class CacheService
         return $this->get($key);
     }
 
+    /**
+     * Retrieve detailed information about a key in Redis.
+     *
+     * @param string $key The key to retrieve information for.
+     * @return array|null An associative array with key information or null if the key does not exist.
+     */
+    public function getInfo(string $key): ?array
+    {
+        if (!$this->exists($key)) {
+            return null;
+        }
+
+        $type = Redis::type($key); // Retrieve the type of the key
+        $ttl = $this->ttl($key);   // Get TTL in seconds
+        $value = $this->get($key); // Get the value of the key
+
+        return [
+            'key' => $key,
+            'type' => $type,
+            'value' => $value,
+            'ttl' => $ttl,
+        ];
+    }
+
 
     /**
      * Get the Time-to-Live (TTL) of a key in seconds.
