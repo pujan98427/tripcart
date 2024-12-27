@@ -120,34 +120,36 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
 
         try{
-            $sequenceEntry = SequenceEntry::create([
-                'agency_id' => $booking->agency_id,
-                'user_id' => $agency->user_id,
-                'resourceable_type' => Booking::class,
-                'resourceable_id' => $payment->booking_id,
-                'customer_details' => json_encode(
-                        [
-                            'name' => $agencyAbandonCartEmail->type=='admin'?$user->name:$booking->travellers->first()->full_name,
-                            'email' => $agencyAbandonCartEmail->type=='admin'?$user->email:$booking->travellers->first()->email
-                        ]
-                    ),
-                'booking_info' => json_encode(
-                        [
-                            'payment_processor' => $paymentGateway->name??null,
-                            'ends_on' => $endsOn??null,
-                            'trip' => $trip??null,
-                            'traveller_sum_amount' => $travellerSumAmount??null,
-                            'extra_service_sum_amount' => $extraServiceSumAmount??null,
-                            'trip_room_sum_amount' => $tripRoomSumAmount??null,
-                            'currency' => $agency->currency??null
-                        ]
-                    ),
-                'sequence_email_id' => $agencyAbandonCartEmail->id,
-                'is_pending' => true,
-                'is_executed' => false,
-                'execute_at' => now()->addMinutes(10),
-            ]);
+            if(isset($booking) && isset($agency) && isset($user) && isset($paymentGateway) && isset($trip) &&isset($endsOn) && isset($travellerSumAmount) && isset($extraServiceSumAmount) && isset($tripRoomSumAmount)){
+                $sequenceEntry = SequenceEntry::create([
+                    'agency_id' => $booking->agency_id,
+                    'user_id' => $agency->user_id,
+                    'resourceable_type' => Booking::class,
+                    'resourceable_id' => $payment->booking_id,
+                    'customer_details' => json_encode(
+                            [
+                                'name' => $agencyAbandonCartEmail->type=='admin'?$user->name:$booking->travellers->first()->full_name,
+                                'email' => $agencyAbandonCartEmail->type=='admin'?$user->email:$booking->travellers->first()->email
+                            ]
+                        ),
+                    'booking_info' => json_encode(
+                            [
+                                'payment_processor' => $paymentGateway->name??null,
+                                'ends_on' => $endsOn??null,
+                                'trip' => $trip??null,
+                                'traveller_sum_amount' => $travellerSumAmount??null,
+                                'extra_service_sum_amount' => $extraServiceSumAmount??null,
+                                'trip_room_sum_amount' => $tripRoomSumAmount??null,
+                                'currency' => $agency->currency??null
+                            ]
+                        ),
+                    'sequence_email_id' => $agencyAbandonCartEmail->id,
+                    'is_pending' => true,
+                    'is_executed' => false,
+                    'execute_at' => now()->addMinutes(10),
+                ]);                
             ProcessExecuteEmailJob::dispatch($sequenceEntry);
+            }
         } catch(\Exception $e) {
             \Log::error($e->getMessage());
         }
