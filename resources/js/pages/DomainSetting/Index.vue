@@ -315,12 +315,17 @@ async function SaveCustomDomain() {
                                     leave-to-class="transform opacity-0 scale-95"
                                 >
                                     <span
+                                        v-if="!authStore.user.has_subscription"
+                                    >
+                                        <EditSvg />
+                                    </span>
+                                    <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
                                         @click="
                                             toggleCustomDomainAction =
                                                 !toggleCustomDomainAction
                                         "
-                                        v-if="!toggleCustomDomainAction"
+                                        v-else-if="!toggleCustomDomainAction"
                                     >
                                         <EditSvg />
                                     </span>

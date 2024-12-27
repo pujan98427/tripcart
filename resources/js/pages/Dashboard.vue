@@ -20,6 +20,9 @@ import { useAuthStore } from "@/store/useAuthStore";
 import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import { login } from "@/services/auth";
+import AlertBox from "@/components/AlertBox.vue";
+import Editor from "@/components/Editor.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -28,6 +31,8 @@ const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
+const noticeModal = ref(false);
+const adminNotification = ref({});
 
 const filters = ref({
     booking_chart: "",
@@ -67,6 +72,8 @@ const fetchData = async () => {
         chartRevenueLabels.value = records.value.chart_labels;
         chartBookings.value = records.value.chart_bookings;
         chartRevenues.value = records.value.chart_revenues;
+        adminNotification.value = records.value.admin_notification;
+        noticeModal.value = !!adminNotification.value;
     } catch (error) {
         // console.error(error);
     }
@@ -129,6 +136,9 @@ async function handleDateFilter(date, type) {
         }
     }
 }
+function closeModal(){
+    noticeModal.value = false;
+}
 </script>
 
 <template>
@@ -138,9 +148,35 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
+                    <AlertBox
+                        v-if="noticeModal"
+                        :cross-button="adminNotification.dismissible === 1"
+                        class="mb-6"
+                        :notice="true"
+                        :action-button="true"
+                        :is-button-link="true"
+                        :action-button-label="adminNotification.button_label"
+                        :action-button-href="adminNotification.button_link"
+
+                        @close-modal="closeModal()
+                    ">
+                        <template #title>
+                            {{ adminNotification.title}}!
+                        </template>
+                        <EditorjsRender :blocks="adminNotification.description.blocks" />
+                    </AlertBox>
+                    </transition>
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                         v-if="authStore.user?.is_subscribed === false"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">

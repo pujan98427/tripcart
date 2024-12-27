@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DropdownCard from "./DropdownCard.vue";
-import { getCurrentInstance, ref } from "vue";
+import { getCurrentInstance, onMounted, ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import LockSvg from "@/svgs/LockSvg.vue";
@@ -125,6 +125,9 @@ const toggleSitePassword = async () => {
         toast.error(error?.response?.data?.message);
     }
 };
+onMounted(() => {
+    hasSitePassword.value = authStore.user?.agency?.has_site_password;
+});
 </script>
 
 <template>
@@ -137,12 +140,8 @@ const toggleSitePassword = async () => {
             @click.prevent="showDropdown"
         >
             <div
-                class="text-sm w-[185px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
-                :class="
-                    expandDropdown
-                        ? 'border-primary-100 border shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]'
-                        : 'no-border'
-                "
+                class="text-sm w-[185px]  px-6 py-[11px] text-white border inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                :class="expandDropdown? 'border-primary-100  shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'border-transparent shadow-[0px_0px_0px_4px_rgba(255,_255,_255,_0)]'"
             >
                 <span class="">
                     <svg
@@ -226,7 +225,10 @@ const toggleSitePassword = async () => {
                     </div>
                     <div
                         class="flex mt-2"
-                        v-if="authStore.user?.agency?.site_password"
+                        v-if="
+                            authStore.user?.agency?.site_password &&
+                            hasSitePassword
+                        "
                     >
                         <span class="relative">
                             <span class="absolute top-2.5 left-2 text-base-50"
