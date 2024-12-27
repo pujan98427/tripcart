@@ -4,7 +4,7 @@ namespace App\Services\Redis;
 
 use Illuminate\Support\Facades\Redis;
 
-class CacheService
+class ServiceManager
 {
     /**
      * Ping the Redis server to check the connection status.

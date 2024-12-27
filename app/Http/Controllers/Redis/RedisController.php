@@ -3,31 +3,31 @@
 namespace App\Http\Controllers\Redis;
 
 use App\Http\Controllers\Controller;
-use App\Services\Redis\CacheService;
+use App\Services\Redis\ServiceManager;
 use Illuminate\Http\Request;
 
 class RedisController extends Controller
 {
-    protected $cacheService;
+    protected $redisService;
 
-    public function __construct(CacheService $cacheService)
+    public function __construct(ServiceManager $redisService)
     {
-        $this->cacheService = $cacheService;
+        $this->redisService = $redisService;
     }
 
     public function example()
     {
-        return $this->cacheService->ping();
-        // return $this->cacheService->getClusterInfo();
+        return $this->redisService->ping();
+        // return $this->redisService->getClusterInfo();
         // Set a value
-        $this->cacheService->set('example_key', 'example_value', 3600);
+        $this->redisService->set('example_key', 'example_value', 3600);
         // Delete a key
-        // $this->cacheService->delete('example_key');
-        // return $this->cacheService->getRedisInfo('Keyspace');
+        // $this->redisService->delete('example_key');
+        // return $this->redisService->getRedisInfo('Keyspace');
         return response()->json([
-            'value' => $this->cacheService->get('example_key'),
-            'ttl' => $this->cacheService->ttl('example_key'),
-            'exists' => $this->cacheService->exists('example_key')
+            'value' => $this->redisService->get('example_key'),
+            'ttl' => $this->redisService->ttl('example_key'),
+            'exists' => $this->redisService->exists('example_key')
         ]);
     }
 }
