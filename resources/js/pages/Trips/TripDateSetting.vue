@@ -1083,12 +1083,10 @@ const dayNight = ref([
                                                     "
                                                 />
                                             </div>
-<!--                                            <div-->
-<!--                                                v-if="-->
-<!--                                                    price.isSellingPriceChanged-->
-<!--                                                "-->
-<!--                                            >-->
                                             <div
+                                                v-if="
+                                                    price.isSellingPriceChanged
+                                                "
                                             >
                                                 <div>
                                                     <div
@@ -1147,8 +1145,7 @@ const dayNight = ref([
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
-                                                    Create group discount for
-                                                    the selected date
+                                                    Create group discount for the changed price
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="

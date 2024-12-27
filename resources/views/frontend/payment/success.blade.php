@@ -112,7 +112,7 @@
                                             >
                                                 {{ $keeping->accountable->label }}:
                                                 {{ $keeping->quantity }} x
-                                                {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
+                                                {{ $currency }}{{ $keeping->base_price }}
                                                 @if ($booking->discount > 0)
                                                     {{--
                                                         <span class="text-alert-green block">
@@ -123,14 +123,14 @@
                                                     <span
                                                         class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
                                                     >
-                                                        {{  roundOff((($keeping->discount_amount / $keeping->base_price) * 100)) }}% {{ $translations['Off'] }}
+                                                        {{  roundOff((($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100)) }}% {{ $translations['Off'] }}
                                                     </span>
                                                 @endif
                                             </span>
                                             <strong
                                                 class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
                                             >
-                                                {{ $currency }}{{ ($keeping->base_price - $keeping->discount_amount) * $keeping->quantity }}
+                                                {{ $currency }}{{ ($keeping->base_price) * $keeping->quantity }}
                                             </strong>
                                         </div>
                                     @endif
