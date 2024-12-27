@@ -7,6 +7,23 @@ use Illuminate\Support\Facades\Redis;
 class CacheService
 {
     /**
+     * Ping the Redis server to check the connection status.
+     *
+     * @return string Returns 'PONG' if the server is reachable, or an error message if the ping fails.
+     */
+    public function ping()
+    {
+        try {
+            // Send PING command to Redis and return the response
+            return Redis::ping();
+        } catch (\Exception $e) {
+            // Handle any exceptions that might occur (e.g., Redis connection errors)
+            return 'Error pinging Redis: ' . $e->getMessage();
+        }
+    }
+
+
+    /**
      * Store a value in Redis with an optional expiration time.
      *
      * @param string $key The key under which the value is stored.
@@ -129,5 +146,60 @@ class CacheService
 
         // If no key is provided, return all Redis server information
         return $info;
+    }
+
+    /**
+     * Retrieve the list of ACL users and their permissions, excluding password hashes.
+     *
+     * @return array|string An associative array containing ACL users and their permissions,
+     *                      or an error message if the ACL command fails.
+     */
+    public function getAclUserPermissions()
+    {
+        try {
+            // Run the ACL LIST command to get all ACL users
+            $aclList = Redis::command('ACL', ['LIST']);
+
+            // If the ACL list is empty or null, return an appropriate message
+            if (empty($aclList)) {
+                return "No ACL users found.";
+            }
+
+            // Initialize an array to store user-permission pairs
+            $userPermissions = [];
+
+            // Loop through each ACL entry and extract user and their permissions
+            foreach ($aclList as $entry) {
+                // Split the ACL entry by space
+                $parts = explode(' ', $entry);
+
+                // Check if the entry is valid and contains the necessary parts
+                if (isset($parts[1]) && $parts[0] === 'user') {
+                    // Extract the user
+                    $user = $parts[1];
+
+                    // Filter out password hashes (anything starting with #)
+                    $filteredParts = array_filter($parts, function ($part) {
+                        return strpos($part, '#') !== 0; // Exclude items starting with '#'
+                    });
+
+                    // Remove the 'user' and user name from the filtered array
+                    array_shift($filteredParts); // Remove 'user'
+                    array_shift($filteredParts); // Remove user name
+
+                    // Join the remaining parts (permissions) back into a string
+                    $permissions = implode(' ', $filteredParts);
+
+                    // Store the user and their permissions
+                    $userPermissions[$user] = $permissions;
+                }
+            }
+
+            // Return the user-permission pairs
+            return $userPermissions;
+        } catch (\Exception $e) {
+            // Handle any exceptions that might occur (e.g., Redis connection errors)
+            return "Error retrieving ACL list: " . $e->getMessage();
+        }
     }
 }

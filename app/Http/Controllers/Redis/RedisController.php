@@ -21,6 +21,7 @@ class RedisController extends Controller
         $this->cacheService->set('example_key', 'example_value', 3600);
         // Delete a key
         // $this->cacheService->delete('example_key');
+        return $this->cacheService->ping();
         // return $this->cacheService->getRedisMemoryInfo('Keyspace');
         return response()->json([
             'value' => $this->cacheService->get('example_key'),
