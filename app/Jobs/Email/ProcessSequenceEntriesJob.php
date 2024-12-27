@@ -74,6 +74,14 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                 $time = DelayDateTimeService::timestamp($time)
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
+            }else{
+                if ($sequence->name=="Payment Pending" || $sequence->name=="Abandon Cart") {
+                    $create_sequence = false;
+                }else{
+                    $time = DelayDateTimeService::timestamp($time)
+                        ->specifyTime(1)
+                        ->generate('minute');
+                }
             }
             if ($create_sequence) {
                 $sequenceEntry = SequenceEntry::create([
