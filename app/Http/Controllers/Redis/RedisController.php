@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Redis;
 
 use App\Http\Controllers\Controller;
-use App\Services\CacheService;
+use App\Services\Redis\CacheService;
 use Illuminate\Http\Request;
 
 class RedisController extends Controller

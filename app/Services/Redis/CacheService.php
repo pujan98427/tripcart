@@ -1,68 +1,68 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Redis;
 
 use Illuminate\Support\Facades\Redis;
 
 class CacheService
 {
     /**
-     * Set a value in Redis with an optional expiration time.
+     * Store a value in Redis with an optional expiration time.
      *
-     * @param string $key
-     * @param mixed $value
-     * @param int|null $ttl Time-to-live in seconds (optional)
-     * @return bool
+     * @param string $key The key under which the value is stored.
+     * @param mixed $value The value to store.
+     * @param int|null $ttl Optional expiration time in seconds.
+     * @return bool True if the operation was successful, false otherwise.
      */
-    public function set(string $key, $value, int $ttl = null): bool
+    public function set(string $key, $value, ?int $ttl = null): bool
     {
-        if ($ttl) {
-            return Redis::setex($key, $ttl, $value);
-        }
-        return Redis::set($key, $value);
+        $response = $ttl
+            ? Redis::setex($key, $ttl, $value)
+            : Redis::set($key, $value);
+
+        return (string)$response === 'OK';
     }
 
     /**
-     * Get a value from Redis.
+     * Retrieve a value from Redis by its key, checking if the key exists.
      *
-     * @param string $key
-     * @return mixed|null
+     * @param string $key The key to retrieve the value for.
+     * @return mixed|null The value stored in Redis, or null if the key does not exist.
      */
     public function get(string $key)
     {
-        return Redis::get($key);
-    }
-    /**
-     * Check if a key exists in Redis and return its value if it does.
-     *
-     * @param string $key
-     * @return mixed|null
-     */
-    public function getIfExists(string $key)
-    {
-        if ($this->exists($key)) {
-            return $this->get($key);
-        }
-        return null;
+        return $this->exists($key) ? Redis::get($key) : null;
     }
 
     /**
-     * Check the Time-to-Live (TTL) of a key.
+     * Alias for the `get` method.
      *
-     * @param string $key
-     * @return int|null
+     * @param string $key The key to check and retrieve.
+     * @return mixed|null The value if the key exists, or null otherwise.
+     */
+    public function getIfExists(string $key)
+    {
+        return $this->get($key);
+    }
+
+
+    /**
+     * Get the Time-to-Live (TTL) of a key in seconds.
+     *
+     * @param string $key The key to check the TTL for.
+     * @return int|null TTL in seconds, or null if the key does not have an expiration.
      */
     public function ttl(string $key): ?int
     {
         $ttl = Redis::ttl($key);
-        return $ttl >= 0 ? $ttl : null; // Return null if the key does not have an expiration.
+        return $ttl >= 0 ? $ttl : null;
     }
 
     /**
-     * Delete a key from Redis.
+     * Remove a key from Redis.
      *
-     * @param string $key
-     * @return int The number of keys deleted (0 or 1).
+     * @param string $key The key to delete.
+     * @return int The number of keys deleted (0 if the key does not exist, 1 if deleted).
      */
     public function delete(string $key): int
     {
@@ -72,8 +72,8 @@ class CacheService
     /**
      * Check if a key exists in Redis.
      *
-     * @param string $key
-     * @return bool
+     * @param string $key The key to check for existence.
+     * @return bool True if the key exists, false otherwise.
      */
     public function exists(string $key): bool
     {
