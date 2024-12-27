@@ -239,7 +239,11 @@ class AgencyController extends Controller
             $agency = userAgency();
 
             if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
-                $request->custom_domain = 'https://' . $request->custom_domain;
+                $request->merge(['custom_domain' => 'https://' . $request->input('custom_domain')]);
+            }
+
+            if ($request->custom_domain && preg_match('/\/$/', $request->custom_domain)) {
+                $request->merge(['custom_domain' => rtrim($request->input('custom_domain'), "/")]);
             }
             $this->validate($request, [
                 'subdomain' => [
