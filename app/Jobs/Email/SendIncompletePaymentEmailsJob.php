@@ -161,6 +161,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
         $agencyAbandonCartEmail = EmailSequenceEmail::where('agency_id', $agencyId)
                 ->whereIn('name', ['Abandon Cart', 'Payment Pending'])
                 ->where('type', $emailType)
+                ->where('is_active', 1)
                 ->first();
         if ($agencyAbandonCartEmail) {
             $sequenceEntry = SequenceEntry::where('resourceable_type', Booking::class)
