@@ -239,7 +239,11 @@ class AgencyController extends Controller
             $agency = userAgency();
 
             if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
-                $request->custom_domain = 'https://' . $request->custom_domain;
+                $request->merge(['custom_domain' => 'https://' . $request->input('custom_domain')]);
+            }
+
+            if ($request->custom_domain && preg_match('/\/$/', $request->custom_domain)) {
+                $request->merge(['custom_domain' => rtrim($request->input('custom_domain'), "/")]);
             }
             $this->validate($request, [
                 'subdomain' => [
@@ -256,13 +260,13 @@ class AgencyController extends Controller
              * Notify admin if custom domain is requested
              */
             if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
-                CheckDomainStatus::dispatch($agency, $request->custom_domain)->delay(now()->addMinutes(30));
-                Notification::route('mail', config('mail.admin_email'))
-                    ->notify(
-                        new CustomDomainRequestMail(
-                            $request->custom_domain
-                        )
-                    );
+                // CheckDomainStatus::dispatch($agency, $request->custom_domain)->delay(now()->addMinutes(30));
+                // Notification::route('mail', config('mail.admin_email'))
+                //     ->notify(
+                //         new CustomDomainRequestMail(
+                //             $request->custom_domain
+                //         )
+                //     );
             }
             /**
              * Update domain
