@@ -19,9 +19,7 @@ import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
-import { login } from "@/services/auth";
 import AlertBox from "@/components/AlertBox.vue";
-import Editor from "@/components/Editor.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 
 const { onEvent } = useEventBus();
@@ -74,6 +72,9 @@ const fetchData = async () => {
         chartRevenues.value = records.value.chart_revenues;
         adminNotification.value = records.value.admin_notification;
         noticeModal.value = !!adminNotification.value;
+        if (localStorage.getItem("noticeDismissed") === "yes") {
+            noticeModal.value = false;
+        }
     } catch (error) {
         // console.error(error);
     }
@@ -138,6 +139,7 @@ async function handleDateFilter(date, type) {
 }
 function closeModal(){
     noticeModal.value = false;
+    localStorage.setItem("noticeDismissed", "yes");
 }
 </script>
 
