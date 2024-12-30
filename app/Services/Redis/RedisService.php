@@ -2,6 +2,7 @@
 
 namespace App\Services\Redis;
 
+use App\Utilities\CacheableModel;
 use Illuminate\Support\Facades\Redis;
 
 class RedisService
@@ -65,7 +66,7 @@ class RedisService
 
         // Attempt to decode JSON if applicable
         $decoded = json_decode($value, true);
-        return (json_last_error() === JSON_ERROR_NONE) ? $decoded : $value;
+        return (json_last_error() === JSON_ERROR_NONE) ? new CacheableModel($decoded) : $value;
     }
 
     /**

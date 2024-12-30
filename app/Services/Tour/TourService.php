@@ -24,6 +24,11 @@ class TourService
                 $query->with('groupDiscounts');
             },
             'cutOfDetail',
+            'destinations',
+            'activities',
+            'difficultyLevel',
+            'defaultImage.image',
+            'defaultPrice'
         ]);
     }
 
