@@ -83,7 +83,7 @@
                     id: "{{ $session['plan_id'] }}",
                     item_name: "{{ $session['plan_name'] }}",
                     currency: "USD",
-                    price: "{{ $session['amount'] }}",
+                    price: "{{ str_replace('$', '', $session['amount']) }}",
                     quantity: 1
                 }
             ]
