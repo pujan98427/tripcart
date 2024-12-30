@@ -23,7 +23,7 @@ class TourCacheService
      */
     public function updateCache(Trip $tour)
     {
-        Log::info($tour);
+        $this->redisService->set('tour', $tour);
     }
 
     /**

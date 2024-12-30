@@ -30,6 +30,18 @@ class RedisService
      */
     public function set(string $key, $value, ?int $ttl = null): bool
     {
+        // If the value is null or empty, remove the key from the cache
+        if (is_null($value) || $value === '' || (is_array($value) && empty($value)) || (is_object($value) && empty((array)$value))) {
+            $this->delete($key);
+            return false;
+        }
+
+        // Encode only if the value is an object or an array
+        if (is_object($value) || is_array($value)) {
+            $value = json_encode($value);
+        }
+
+        // Set the value with or without TTL
         $response = $ttl
             ? Redis::setex($key, $ttl, $value)
             : Redis::set($key, $value);
@@ -45,7 +57,15 @@ class RedisService
      */
     public function get(string $key)
     {
-        return $this->exists($key) ? Redis::get($key) : null;
+        if (!$this->exists($key)) {
+            return null;
+        }
+
+        $value = Redis::get($key);
+
+        // Attempt to decode JSON if applicable
+        $decoded = json_decode($value, true);
+        return (json_last_error() === JSON_ERROR_NONE) ? $decoded : $value;
     }
 
     /**
