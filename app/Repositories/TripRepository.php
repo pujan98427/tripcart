@@ -25,6 +25,7 @@ class TripRepository
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->whereHas('defaultPrice', fn($query) => $query->whereColumn('crossed_price','>', 'selling_price'))
@@ -37,6 +38,7 @@ class TripRepository
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->limit($no_of_trips)
@@ -49,6 +51,7 @@ class TripRepository
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->whereIn('id', $tripIds)
