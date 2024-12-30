@@ -11,7 +11,6 @@ trait CheckoutTraits
     {
         $this->travellerSubtotal = 0;
         $this->travellerDiscount = 0;
-
         foreach ($this->initialPriceForReference as $index => $price) {
             $category = $price['category'];
             $initialPrice = (int) $price['initial_selling_price'];
@@ -123,7 +122,7 @@ trait CheckoutTraits
 
     public function isTripPriceGroupDiscountApplicable($datePrice, $tripPrice): bool
     {
-        if (($datePrice->groupDiscounts->count() == 0) && ($datePrice && isset($datePrice->sellingPrice)  && $datePrice->selling_price == $tripPrice->selling_price)) {
+        if (($datePrice->groupDiscounts->count() == 0) && ($datePrice && isset($datePrice->selling_price) && $datePrice->selling_price == $tripPrice->selling_price)) {
             return true;
         }
         return false;

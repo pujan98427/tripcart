@@ -478,15 +478,17 @@ let categoryToObject = {};
 
 onMounted(async() => {
     useTrip.fetchCategories();
+    useTrip.priceCategories.forEach(
+        (category) => (categoryToObject[category.slug] = category.name),
+    );
+
     await getCurrencies();
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
     }
-    useTrip.priceCategories.forEach(
-        (category) => (categoryToObject[category.slug] = category.name),
-    );
+
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
