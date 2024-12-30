@@ -87,6 +87,9 @@ class RedisService
      */
     public function delete(string $key): int
     {
+        if (!$this->exists($key)) {
+            return false;
+        }
         return Redis::del($key);
     }
 
