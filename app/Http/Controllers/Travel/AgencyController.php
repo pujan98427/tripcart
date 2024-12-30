@@ -225,7 +225,11 @@ class AgencyController extends Controller
             $agency = userAgency();
 
             if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
-                $request->custom_domain = 'https://' . $request->custom_domain;
+                $request->merge(['custom_domain' => 'https://' . $request->input('custom_domain')]);
+            }
+
+            if ($request->custom_domain && preg_match('/\/$/', $request->custom_domain)) {
+                $request->merge(['custom_domain' => rtrim($request->input('custom_domain'), "/")]);
             }
             $this->validate($request, [
                 'subdomain' => [
@@ -454,5 +458,25 @@ class AgencyController extends Controller
             return ApiResponse::success([], 'Agency switched successfully');
         }
         return ApiResponse::error([], 'Agency not found');
+    }
+
+    public function toggleSitePassword(Request $request)
+    {
+        $request->validate([
+            'has_site_password' => 'boolean|required'
+        ]);
+
+        try {
+            $agency = userAgency();
+            $agency->has_site_password = $request->has_site_password ? 1 : 0;
+            $agency->save();
+
+            // Clear agency cache
+            $cache_key = "agency_" . authUserDomainKey();
+            Cache::forget($cache_key);
+            return ApiResponse::success([], 'Saved');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
     }
 }

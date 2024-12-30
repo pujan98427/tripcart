@@ -205,7 +205,7 @@ function toggleContentEditable() {
         </div>
 
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink :url="tripUrl" :darkColor="true" />
+            <PreviewLink :url="tripUrl" :darkColor="true" v-if="useTrip.generalTrip.name !==''" />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"

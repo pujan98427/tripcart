@@ -722,7 +722,7 @@ class AuthController extends Controller
             if ($translations) {
                 $agencyTranslations = $agency->translations()->where('language_id', $agency->language_id)->get();
                 if ($agencyTranslations->count() < 1) {
-                    foreach ($translations as $key=>$translation) {
+                    foreach ($translations as $key => $translation) {
                         $agency->translations()->updateOrCreate([
                             'agency_id' => $agency->id,
                             'language_id' => $agency->language_id,
@@ -734,9 +734,18 @@ class AuthController extends Controller
                 }
             }            
             return ApiResponse::success([], 'Saved!', 200);
-        }else{
+        } else {
             return ApiResponse::error([], 'Invalid langauage selected', 422);
         }
+    }
+
+    public function getGuestPassword()
+    {
+        $agency = agency();
+        if ($agency->has_site_password) {
+            return view('guest-password');
+        }
+        return redirect()->intended('/');
     }
 
     public function setGuestPassword(Request $request)
@@ -793,10 +802,11 @@ class AuthController extends Controller
         return redirect('/')->with('success', 'New email address verified successfully!');
     }
 
-    public function getTranslationText(Request $request){
+    public function getTranslationText(Request $request)
+    {
         $agency = userAgency();
         $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-            $query->where(['agency_id'=>$agency->id,'language_id'=>$agency->language_id]);
+            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
         }])->where('keywords', 'like', "%$request->search%")->get();
         $translated = [];
         $untranslated = [];
@@ -828,7 +838,7 @@ class AuthController extends Controller
      * @param int $currentPage
      * @param int $perPage
      * @return LengthAwarePaginator
-    */
+     */
     protected function paginateCollection(Collection $collection, $currentPage, $perPage)
     {
         $currentPageItems = $collection->forPage($currentPage, $perPage);
@@ -868,10 +878,11 @@ class AuthController extends Controller
         ];
     }
 
-    public function storeCurrentTranslation(Request $request){
+    public function storeCurrentTranslation(Request $request)
+    {
         $agency = userAgency();
         $translation = $request->translation;
-        $translation = Translation::where('keywords',$request->keyword)->first();
+        $translation = Translation::where('keywords', $request->keyword)->first();
         if ($translation) {
             $agency->translations()->updateOrCreate([
                 'agency_id' => $agency->id,

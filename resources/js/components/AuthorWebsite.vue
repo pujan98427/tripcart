@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DropdownCard from "./DropdownCard.vue";
-import { getCurrentInstance, ref } from "vue";
+import { getCurrentInstance, onMounted, ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import LockSvg from "@/svgs/LockSvg.vue";
@@ -13,6 +13,7 @@ import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
 import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store.ts";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
@@ -24,6 +25,8 @@ const toast = createToaster();
 const allCacheLoading = ref(false);
 const cloudflareCacheLoading = ref(false);
 const siteCacheLoading = ref(false);
+const hasSitePassword = ref(false);
+
 function showDropdown() {
     if (expandDropdown.value) {
         expandDropdown.value = false;
@@ -52,10 +55,9 @@ function nextWizard() {
     useOnBoarding.completeOnboarding();
 }
 const skipWizard = () => {
-    useOnBoarding.isAsideMenuOnboarding = false;  // Skip asidemenu onboarding
+    useOnBoarding.isAsideMenuOnboarding = false; // Skip aside menu onboarding
     localStorage.setItem("showOnboardingModal", String(false));
 };
-
 
 async function clearAllCache() {
     try {
@@ -107,6 +109,25 @@ async function clearCloudflareCache() {
         cloudflareCacheLoading.value = false;
     }
 }
+
+const toggleSitePassword = async () => {
+    try {
+        const formData = {
+            has_site_password: hasSitePassword.value,
+        };
+        const response = await store.dispatchToggleSitePassword(formData);
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+    }
+};
+onMounted(() => {
+    hasSitePassword.value = authStore.user?.agency?.has_site_password;
+});
 </script>
 
 <template>
@@ -119,8 +140,8 @@ async function clearCloudflareCache() {
             @click.prevent="showDropdown"
         >
             <div
-                class="text-sm w-[185px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
-                :class="expandDropdown? 'border-primary-100 border shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'no-border'"
+                class="text-sm w-[185px]  px-6 py-[11px] text-white border inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                :class="expandDropdown? 'border-primary-100  shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'border-transparent shadow-[0px_0px_0px_4px_rgba(255,_255,_255,_0)]'"
             >
                 <span class="">
                     <svg
@@ -155,14 +176,14 @@ async function clearCloudflareCache() {
             </div>
         </button>
         <OnboardingToolTip
-        v-if="useOnBoarding.isAuthorWebsiteOnboarding"
-        :dropdown="true"
+            v-if="useOnBoarding.isAuthorWebsiteOnboarding"
+            :dropdown="true"
             :previous="false"
             :next="useOnBoarding.showNext"
             :title="'Visit Website'"
             :description="'Take a peek at your live website and let others see it too with shareable passwords.'"
             @nextClick="nextWizard"
-             @onboardingAsideChange="skipWizard"
+            @onboardingAsideChange="skipWizard"
         />
         <!-- drop down -->
         <transition
@@ -193,9 +214,21 @@ async function clearCloudflareCache() {
                         <span class=""> <ExternalLinkSvg /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
+                    <div class="flex items-center justify-between mt-3">
+                        <label for="" class="text-sm font-medium"
+                            >Site Protection</label
+                        >
+                        <SwitchToggle
+                            v-model="hasSitePassword"
+                            @update:model-value="toggleSitePassword"
+                        />
+                    </div>
                     <div
                         class="flex mt-2"
-                        v-if="authStore.user?.agency?.site_password"
+                        v-if="
+                            authStore.user?.agency?.site_password &&
+                            hasSitePassword
+                        "
                     >
                         <span class="relative">
                             <span class="absolute top-2.5 left-2 text-base-50"
@@ -216,19 +249,46 @@ async function clearCloudflareCache() {
                             <CopySvg />
                         </span>
                     </div>
-                    <div class=" my-3"></div>
-                    <span class="text-xs font-medium text-base-50">PURGE CACHE</span>
+
+                    <div class="my-3"></div>
+                    <span class="text-xs font-medium text-base-50"
+                        >PURGE CACHE</span
+                    >
                     <div class="border-t border-base-20 my-2"></div>
-                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="siteCacheLoading" @click="clearSiteCache">
-                        <SpinnerSvg1 v-if="siteCacheLoading" class="mr-1 mt-0.5" /> Site Cache
+                    <button
+                        class="inline-flex text-sm font-medium hover:text-primary-100"
+                        :disabled="siteCacheLoading"
+                        @click="clearSiteCache"
+                    >
+                        <SpinnerSvg1
+                            v-if="siteCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Site Cache
                     </button>
                     <div class="border-t border-base-20 my-2"></div>
-                    <button class="inline-flex text-sm  font-medium hover:text-primary-100" :disabled="cloudflareCacheLoading" @click="clearCloudflareCache">
-                        <SpinnerSvg1 v-if="cloudflareCacheLoading" class="mr-1 mt-0.5" /> Cloudflare Cache
+                    <button
+                        class="inline-flex text-sm font-medium hover:text-primary-100"
+                        :disabled="cloudflareCacheLoading"
+                        @click="clearCloudflareCache"
+                    >
+                        <SpinnerSvg1
+                            v-if="cloudflareCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Cloudflare Cache
                     </button>
                     <div class="border-t border-base-20 my-2"></div>
-                    <button class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]" @click="clearAllCache" :disabled="allCacheLoading">
-                        <SpinnerSvg1 v-if="allCacheLoading" class="mr-1 mt-0.5" /> Clear All Cache
+                    <button
+                        class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                        @click="clearAllCache"
+                        :disabled="allCacheLoading"
+                    >
+                        <SpinnerSvg1
+                            v-if="allCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Clear All Cache
                     </button>
                 </div>
             </DropdownCard>

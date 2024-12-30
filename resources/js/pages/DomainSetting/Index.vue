@@ -22,6 +22,8 @@ import {
     checkDomainConnection,
 } from "@/services/domain";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
@@ -129,17 +131,46 @@ async function SaveCustomDomain() {
         <AsideMenu />
         <main class="pl-[282px] h-full custom-domain">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <h2 class="text-3xl text-base-90 leading-[1.5]">
-                    Custom Domain
-                </h2>
-                <p class="text-base-70 text-sm mt-1">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-3xl text-base-90 leading-[1.5]">
+                        Custom Domain
+                    </h2>
+                    <div
+                        class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                    >
+                        <a
+                            href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                        >
+                            <span class="text-alert-red">
+                                <YoutubeSvg />
+                            </span>
+                            Video Tutorial
+                        </a>
+                        <a
+                            href="https://docs.tripcart.com/article/custom-domain/"
+                            rel="noopener noreferrer nofollow"
+                            target="_blank"
+                            class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
+                        >
+                            <span class="text-base-50">
+                                <FileSvg />
+                            </span>
+                            Documentation
+                        </a>
+                    </div>
+                </div>
+                <div class="border-t border-base-30 my-2"></div>
+                <Subdued class="text-base-70 text-sm">
                     When your website setup is complete and you’re ready to go
                     live, add your custom domain here! After adding it, DNS
                     propagation may take up to 24–48 hours to complete. During
                     this time, your site will not be accessible, and your new
                     domain may take a little while to fully connect. Don’t worry
                     - this is normal, and your site will be live soon!
-                </p>
+                </Subdued>
                 <div class="border-t border-base-20 my-6"></div>
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
@@ -284,12 +315,17 @@ async function SaveCustomDomain() {
                                     leave-to-class="transform opacity-0 scale-95"
                                 >
                                     <span
+                                        v-if="!authStore.user.has_subscription"
+                                    >
+                                        <EditSvg />
+                                    </span>
+                                    <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
                                         @click="
                                             toggleCustomDomainAction =
                                                 !toggleCustomDomainAction
                                         "
-                                        v-if="!toggleCustomDomainAction"
+                                        v-else-if="!toggleCustomDomainAction"
                                     >
                                         <EditSvg />
                                     </span>
