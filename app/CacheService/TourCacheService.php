@@ -26,18 +26,37 @@ class TourCacheService
      */
     public function updateCache(Trip $tour)
     {
+        $this->redisService->set($tour->slug, $tour);
         $tourDetails = $this->tourService->tripDetail($tour);
         if ($tourDetails) {
-            $this->redisService->set($tour->slug, $tourDetails);
+            $this->separateRelations($tourDetails);
             $this->pagable($tour);
             $this->seoMetaHeader($tourDetails);
             $this->faqSchemas($tourDetails);
-            $this->relatedTours($tourDetails);
+            $this->relatedTours($tour);
         } else {
             $this->resetCache($tour->slug);
         }
     }
 
+    public function separateRelations($tour)
+    {
+        $this->redisService->set("$tour->slug-seo-setting", $tour->seoSetting);
+        $this->redisService->set("$tour->slug-seo-social-setting", $tour->seoSocialSetting);
+        $this->redisService->set("$tour->slug-faqs", $tour->faqs);
+        $this->redisService->set("$tour->slug-galleries", $tour->galleries);
+        $this->redisService->set("$tour->slug-map", $tour->map);
+        $this->redisService->set("$tour->slug-itineraries", $tour->itineraries);
+        $this->redisService->set("$tour->slug-include-excludes", $tour->include_excludes);
+        $this->redisService->set("$tour->slug-prices", $tour->prices);
+        $this->redisService->set("$tour->slug-cut-of-detail", $tour->cutOfDetail);
+        $this->redisService->set("$tour->slug-destinations", $tour->destinations);
+        $this->redisService->set("$tour->slug-activities", $tour->activities);
+        $this->redisService->set("$tour->slug-difficulty-level", $tour->difficultyLevel);
+        $this->redisService->set("$tour->slug-default-image", $tour->defaultImage);
+        $this->redisService->set("$tour->slug-default-price", $tour->defaultPrice);
+    }
+    
     public function pagable(Trip $tour)
     {
         $pagable = $this->tourService->pagable($tour);
