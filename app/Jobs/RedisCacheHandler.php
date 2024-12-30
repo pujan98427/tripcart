@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Jobs;
+
+use App\CacheService\TourCacheService;
+use App\Models\Trip;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+
+class RedisCacheHandler
+{
+    use Dispatchable, InteractsWithQueue, SerializesModels;
+
+    public $modelClass;
+    public $identifier;
+
+    /**
+     * Create a new job instance.
+     *
+     * @param string $modelClass The model class (e.g., App\Models\Tour).
+     * @param mixed $identifier ID or slug to identify the record.
+     */
+    public function __construct(string $modelClass, $identifier)
+    {
+        $this->modelClass = $modelClass;
+        $this->identifier = $identifier;
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+        try {
+            // Check if the model class exists
+            if (!class_exists($this->modelClass)) {
+                Log::error("Model class {$this->modelClass} does not exist.");
+                return;
+            }
+
+            $modelInstance = $this->modelClass::where(
+                is_numeric($this->identifier) ? 'id' : 'slug',
+                $this->identifier
+            )->first();
+
+            if (!$modelInstance) {
+                Log::warning("No record found for {$this->modelClass} with identifier {$this->identifier}.");
+                return;
+            }
+
+            // Handle specific logic for each model
+            switch ($this->modelClass) {
+                case Trip::class:
+                    $this->updateTourRedisCache($modelInstance);
+                    break;
+                default:
+                    Log::info("No Redis cache logic defined for {$this->modelClass}.");
+            }
+        } catch (\Exception $e) {
+            Log::error("Error in RedisCacheHandler job: " . $e->getMessage());
+        }
+    }
+
+    /**
+     * Update Redis cache for the Tour model.
+     *
+     * @param \App\Models\Tour $tour
+     */
+    protected function updateTourRedisCache($tour)
+    {
+        $service = new TourCacheService();
+        $service->updateCache($tour);
+    }
+}

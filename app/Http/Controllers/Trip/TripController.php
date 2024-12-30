@@ -11,6 +11,7 @@ use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripRoomSettingResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\DifficultyLevel;
 use App\Models\ExtraService;
 use App\Models\Gallery;
@@ -180,6 +181,7 @@ class TripController extends Controller
                 JSON_THROW_ON_ERROR
             );
             $trip->update($validatedData);
+            (new RedisCacheHandler(Trip::class, $trip->id))->handle();
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
