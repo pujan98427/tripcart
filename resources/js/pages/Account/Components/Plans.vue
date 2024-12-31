@@ -62,6 +62,11 @@ const CheckoutTo = (url) => {
     window.dataLayer.push({
         event: "begin_checkout",
         ecommerce: {
+            currency: "USD",
+            value: (isYearlyPlan.value
+                ? plan_info.annual_charge
+                : plan_info.monthly_charge)+".00",
+            transaction_id: "T-"+useAuth.user._agency_key,
             items: [
                 {
                     id: useAuth.user._agency_key,
