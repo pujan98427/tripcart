@@ -15,6 +15,7 @@ import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { trainCase } from "change-case";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
@@ -62,6 +63,11 @@ const CheckoutTo = (url) => {
     window.dataLayer.push({
         event: "begin_checkout",
         ecommerce: {
+            currency: "USD",
+            value: (isYearlyPlan.value
+                ? plan_info.annual_charge
+                : plan_info.monthly_charge)+".00",
+            transaction_id: "T-"+useAuth.user._agency_key,
             items: [
                 {
                     id: useAuth.user._agency_key,
