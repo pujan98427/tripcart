@@ -15,7 +15,6 @@ import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import { trainCase } from "change-case";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
