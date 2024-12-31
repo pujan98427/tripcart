@@ -28,11 +28,9 @@ class TourCacheService
     public function updateCache(Trip $tour)
     {
         $tourDetails = $this->tourService->tripDetail($tour);
-
-        $trip = (new TripResource($tourDetails))->resolve();
-        $this->redisService->set($tour->slug, ['data' => $trip]);
-
         if ($tourDetails) {
+            $trip = (new TripResource($tourDetails))->resolve();
+            $this->redisService->set($tour->slug, ['data' => $trip]);
             $this->separateRelations($tourDetails);
             $this->pagable($tour);
             $this->seoMetaHeader($tourDetails);

@@ -47,11 +47,17 @@ class TripResource extends JsonResource
                                     ->dates($this->id) : '';
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
+            'id'               => $this->id,
+            'name'               => $this->name,
+            'slug'               => $this->slug,
             'type'               => $this->type,
+            'duration_type' => $this->duration_type,
+            'duration_value_day' => $this->duration_value_day,
             'hours'              => $this->hours,
             'minutes'            => $this->minutes,
             'title'              => $title,
             'description'        => $this->description,
+            'age_range'        => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
                 return [
