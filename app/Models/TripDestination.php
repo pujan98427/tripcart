@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchDestination;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +17,7 @@ use Illuminate\Routing\Pipeline;
 
 class TripDestination extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
 
     protected $fillable = [
         'agency_id',

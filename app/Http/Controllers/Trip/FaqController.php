@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\FaqRequest;
-use App\Jobs\RedisCacheHandler;
 use App\Models\Faq;
 use App\Models\Trip;
 use App\Models\TripFaq;
@@ -83,7 +82,6 @@ class FaqController extends Controller
             $trip->faq_section_title = $request->title;
             $trip->is_published = booleanValToNum($request->is_published);
             $trip->save();
-            (new RedisCacheHandler(Trip::class, $trip->id))->handle();
             DB::commit();
 
             return ApiResponse::created('Created successfully');

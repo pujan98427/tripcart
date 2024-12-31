@@ -1,8 +1,6 @@
 <?php
 
 namespace App\Traits;
-
-use App\Jobs\RedisCacheHandler;
 use App\Jobs\RedisModelCacheHandler;
 
 trait Cacheable

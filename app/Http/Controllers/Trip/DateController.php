@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
 use App\Http\Resources\Trip\DateResource;
-use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -133,8 +132,6 @@ class DateController extends Controller
                     ]
                 );
             }
-
-            (new RedisCacheHandler(Trip::class, $trip->id))->handle();
             DB::commit();
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
         } catch (\Exception $e) {

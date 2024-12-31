@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\CacheService\TourCacheService;
+use App\CacheService\TripCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
@@ -37,10 +37,10 @@ class TripFrontController extends Controller
      * TripFrontController constructor.
      *
      * @param CustomFormService $formService
-     * @param TourCacheService $tourCacheService
+     * @param TripCacheService $tourCacheService
      * @param RedisService $redisService
      */
-    public function __construct(CustomFormService $formService, TourCacheService $tourCacheService, RedisService $redisService)
+    public function __construct(CustomFormService $formService, TripCacheService $tourCacheService, RedisService $redisService)
     {
         $this->formService = $formService;
         $this->tourCacheService = $tourCacheService;

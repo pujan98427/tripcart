@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ActivityRequest;
 use App\Http\Resources\Trip\ActivityResource;
-use App\Jobs\RedisCacheHandler;
 use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;

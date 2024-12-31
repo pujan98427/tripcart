@@ -10,7 +10,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\GlobalInfoRequest;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Trip\GlobalTripInfoResource;
-use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 
 class GlobalTripInfoController extends Controller
@@ -55,7 +54,6 @@ class GlobalTripInfoController extends Controller
                 ]);
             }
         }
-        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
     }
     /**
      * Update the specified resource in storage.
