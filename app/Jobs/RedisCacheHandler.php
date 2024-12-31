@@ -2,9 +2,11 @@
 
 namespace App\Jobs;
 
+use App\CacheService\TripActivityCacheService;
 use App\CacheService\DestinationCacheService;
 use App\CacheService\TourCacheService;
 use App\Models\Trip;
+use App\Models\TripActivity;
 use App\Models\TripDestination;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -15,8 +17,8 @@ class RedisCacheHandler
 {
     use Dispatchable, InteractsWithQueue, SerializesModels;
 
-    public $modelClass;
-    public $identifier;
+    public string $modelClass;
+    public mixed $identifier;
 
     /**
      * Create a new job instance.
@@ -24,7 +26,7 @@ class RedisCacheHandler
      * @param string $modelClass The model class (e.g., App\Models\Tour).
      * @param mixed $identifier ID or slug to identify the record.
      */
-    public function __construct(string $modelClass, $identifier)
+    public function __construct(string $modelClass, mixed $identifier)
     {
         $this->modelClass = $modelClass;
         $this->identifier = $identifier;
@@ -59,6 +61,9 @@ class RedisCacheHandler
                 case Trip::class:
                     $this->updateTourRedisCache($modelInstance);
                     break;
+                case TripActivity::class:
+                    $this->updateActivityRedisCache($modelInstance);
+                    break;
                 case TripDestination::class:
                     $this->updateDestinationRedisCache($modelInstance);
                     break;
@@ -79,6 +84,17 @@ class RedisCacheHandler
     {
         $service = new TourCacheService();
         $service->updateCache($tour);
+    }
+
+    /**
+     * Update Redis cache for the activity model.
+     *
+     * @param  TripActivity  $activity
+     */
+    protected function updateActivityRedisCache(TripActivity $activity): void
+    {
+        $service = new TripActivityCacheService();
+        $service->updateCache($activity);
     }
 
     /**
