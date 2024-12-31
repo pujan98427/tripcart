@@ -2,7 +2,7 @@
 
 namespace App\Jobs;
 
-use App\CacheService\ActivityCacheService;
+use App\CacheService\TripActivityCacheService;
 use App\CacheService\DestinationCacheService;
 use App\CacheService\TourCacheService;
 use App\Models\Trip;
@@ -93,7 +93,7 @@ class RedisCacheHandler
      */
     protected function updateActivityRedisCache(TripActivity $activity): void
     {
-        $service = new ActivityCacheService();
+        $service = new TripActivityCacheService();
         $service->updateCache($activity);
     }
 

@@ -7,7 +7,7 @@ use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\TripActivity;
 
-class ActivityService
+class TripActivityService
 {
     public function loadRelations(TripActivity $tripActivity): TripActivity
     {

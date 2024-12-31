@@ -57,9 +57,6 @@ class ActivityController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
 
-//        make the activity cacheable
-        (new RedisCacheHandler(TripActivity::class, $activity->id))->handle();
-
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
