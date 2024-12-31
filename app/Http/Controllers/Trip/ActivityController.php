@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ActivityRequest;
 use App\Http\Resources\Trip\ActivityResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;
@@ -55,6 +56,10 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
+
+//        make the activity cacheable
+        (new RedisCacheHandler(TripActivity::class, $activity->id))->handle();
+
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
