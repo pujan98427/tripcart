@@ -64,8 +64,8 @@ const CheckoutTo = (url) => {
         ecommerce: {
             currency: "USD",
             value: (isYearlyPlan.value
-                ? plan_info.annual_charge
-                : plan_info.monthly_charge)+".00",
+                ? parseFloat(plan_info.annual_charge)
+                : parseFloat(plan_info.monthly_charge)),
             transaction_id: "T-"+useAuth.user._agency_key,
             items: [
                 {
