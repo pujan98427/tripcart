@@ -59,7 +59,6 @@ class DestinationFrontController extends Controller
             $seoMataHeaders = $this->seoMetaHeaders();
             $this->redisService->set('destination-list-seo-meta-headers', $seoMataHeaders);
             $seoMataHeaders = $this->redisService->get('destination-list-seo-meta-headers');
-            $seoMataHeaders = json_decode(json_encode($seoMataHeaders), true);
         }
             if(!$formatted_destinations){
                 $destinations = DB::table('trip_destinations')
@@ -96,7 +95,7 @@ class DestinationFrontController extends Controller
                 $formatted_destinations = $this->redisService->get('destination-list');
             }
             return view('frontend.destinations.index', [
-                'destinations'        => json_decode(json_encode($formatted_destinations), true),
+                'destinations'        => $formatted_destinations,
                 'page_title'          => $destinationSeoDetail->title ?? null,
                 'page_description'    => $destinationSeoDetail->description ?? null,
                 'breadcrumbs'         => $breadcrumbs,
