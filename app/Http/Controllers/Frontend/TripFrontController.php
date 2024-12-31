@@ -153,10 +153,8 @@ class TripFrontController extends Controller
 
                 $trip = (new TripResource($trip))->resolve();
                 // Get the data for the inquiry form and sold out form
-                $inquiryFormData = $this->getFormDataAndId(TripInquiryForm::class,
-                    "trip_inquiry_form_".clientDomainKey());
-                $soldOutFormData = $this->getFormDataAndId(TripSoldOutForm::class,
-                    "trip_sold_out_form_".clientDomainKey());
+                $inquiryFormData = $this->getFormDataAndId(TripInquiryForm::class);
+                $soldOutFormData = $this->getFormDataAndId(TripSoldOutForm::class);
                 $formId          = $inquiryFormData['formId'];
                 $inquiryFormInfo = $inquiryFormData['formInfo'];
                 $soldOutFormId   = $soldOutFormData['formId'];
@@ -502,7 +500,7 @@ class TripFrontController extends Controller
         ];
     }
 
-    public function getFormDataAndId($className, $cacheName)
+    public function getFormDataAndId($className)
     {
         $formId   = null;
         $formInfo = [];
