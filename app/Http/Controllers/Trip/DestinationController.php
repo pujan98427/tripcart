@@ -78,6 +78,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
+        (new RedisCacheHandler(TripDestination::class, $destination->id))->handle();
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 

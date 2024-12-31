@@ -17,18 +17,8 @@ class DestinationService
             'trips',
             'parentDestination',
             'childDestinations',
-            'parentTripsCount',
-            'tripsCount',
             'defaultImage.image',
         ]);
-    }
-
-    public function pagable(TripDestination $destination)
-    {
-        return [
-            'id'   => $destination->id,
-            'type' => TripDestination::class
-        ];
     }
 
     public function seoMetaHeader($destination)
