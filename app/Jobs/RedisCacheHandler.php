@@ -68,7 +68,7 @@ class RedisCacheHandler
     /**
      * Update Redis cache for the Tour model.
      *
-     * @param \App\Models\Tour $tour
+     * @param \App\Models\Trip $tour
      */
     protected function updateTourRedisCache($tour)
     {
