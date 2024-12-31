@@ -43,6 +43,8 @@ class TourCacheService
 
     public function separateRelations($tour)
     {
+        // $des = $tour->destinations;
+        // dd($des->url);
         $this->redisService->set("$tour->slug-seo-setting", $tour->seoSetting);
         $this->redisService->set("$tour->slug-seo-social-setting", $tour->seoSocialSetting);
         $this->redisService->set("$tour->slug-faqs", $tour->faqs);

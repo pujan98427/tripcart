@@ -78,14 +78,15 @@ class TripFrontController extends Controller
         $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
         if ($trip_url === $seo->trip) {
             $trip = $this->redisService->get($slug);
-            if(!$trip){
+            if (!$trip) {
                 $tour = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
                 $this->tourCacheService->updateCache($tour);
                 $trip = $this->redisService->get($slug);
-            }            
+            }
 
             if ($trip) {
                 $trip = $trip['data'];
+                // dd($trip);
                 $pageable = $this->redisService->get("$slug-pagable");
                 $seoMataHeaders = $this->redisService->get("$slug-seo-meta-header");
                 $faq_schemas = $this->redisService->get("$slug-faq-schemas");
@@ -422,19 +423,19 @@ class TripFrontController extends Controller
                 return $trip['age_range'];
                 break;
             case $type == 'Destination' || $type_slug == 'destination':
-                $destinations=$this->redisService->get("$trip[slug]-destinations");
+                $destinations = $this->redisService->get("$trip[slug]-destinations");
                 return collect($destinations)->pluck('name')->toArray();
                 break;
             case $type == 'Activities'  || $type_slug == 'activities':
-                $activities=$this->redisService->get("$trip[slug]-activities");
+                $activities = $this->redisService->get("$trip[slug]-activities");
                 return collect($activities)->pluck('name')->toArray();
                 break;
             case $type == 'Difficulty'   || $type_slug == 'difficulty':
-                $difficultyLevel=$this->redisService->get("$trip[slug]-difficulty-level");
+                $difficultyLevel = $this->redisService->get("$trip[slug]-difficulty-level");
                 return $difficultyLevel ? $difficultyLevel['title'] : null;
                 break;
             case $type == 'Group Size' || $type_slug == 'group-size':
-                $prices=$this->redisService->get("$trip[slug]-prices");
+                $prices = $this->redisService->get("$trip[slug]-prices");
                 return collect($prices)->count() ? [
                     $prices[0]['min_pax'],
                     $prices[0]['max_pax'] ?: 'Unlimited'
@@ -448,13 +449,13 @@ class TripFrontController extends Controller
 
     private function getTripInfoLink($type, $trip, $seo, $home_page_url, $type_slug)
     {
-        $destinations=$this->redisService->get("$trip[slug]-destinations");
-        $activities=$this->redisService->get("$trip[slug]-activities");
-        $difficultyLevel=$this->redisService->get("$trip[slug]-difficulty-level");
+        $destinations = $this->redisService->get("$trip[slug]-destinations");
+        $activities = $this->redisService->get("$trip[slug]-activities");
+        $difficultyLevel = $this->redisService->get("$trip[slug]-difficulty-level");
         return match (true) {
             ($type == 'Destination' || $type_slug == 'destination') => collect($destinations)->map(function ($destination) use ($seo, $home_page_url) {
-                return $destination->url??'';
-                //                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
+                return $destination['url'];
+                // return $home_page_url . '/' . $seo->destination . '/' . $destination['slug'] . '/';
             }),
             ($type == 'Activities' || $type_slug == 'activities') => collect($activities)->map(function ($activity) use ($seo, $home_page_url) {
                 return "$home_page_url/$seo->activity/$activity[slug]/";
@@ -515,8 +516,8 @@ class TripFrontController extends Controller
             'slug'        => $item->slug,
             'placeholder' => $item->placeholder,
             'type'        => $item->type,
-            'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-            'icon'        => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
+            'tooltip'     => $item->name == 'Difficulty' ? (array_key_exists('difficulty_level', $trip) ? $trip['difficulty_level'] : null) : null,
+            'icon'        => $item->name == 'Difficulty' ? (array_key_exists('difficulty_level', $trip) ? $trip['difficulty_level']['icon'] : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];
