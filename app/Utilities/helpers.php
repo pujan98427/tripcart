@@ -457,8 +457,9 @@ if (!function_exists('domain')) {
 if (!function_exists('clientDomainKey')) {
     function clientDomainKey()
     {
-        $protocols = str_replace(["http://", "https://"], "", hostOrigin());
-        return str_replace([":", "."], "", $protocols);
+        $hostingDomain = str_replace(["http://", "https://"], "", env('HOSTING_DOMAIN'));
+        $clientDomain = str_replace(["http://", "https://", $hostingDomain], "", hostOrigin());
+        return str_replace([":", "."], "", $clientDomain);
     }
 }
 
@@ -472,7 +473,7 @@ if (!function_exists('authUserDomainKey')) {
             }
             $domain = "";
             if ((int)$agency->has_custom_domain == 0) {
-                $domain = trim($agency->domain . "." . env('HOSTING_DOMAIN_URL'));
+                $domain = trim($agency->domain);
             } else {
                 $protocols = array("http://", "https://");
                 $domain = trim(str_replace($protocols, "", $agency->custom_domain));

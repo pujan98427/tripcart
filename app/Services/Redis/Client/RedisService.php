@@ -2,7 +2,7 @@
 
 namespace App\Services\Redis\Client;
 use App\Services\Redis\RedisService as ClientRedisService;
-
+use Illuminate\Support\Str;
 class RedisService extends ClientRedisService
 {
     /**
@@ -70,6 +70,7 @@ class RedisService extends ClientRedisService
      */
     public function serviceKey(string $key): string
     {
-        return clientDomainKey() . $key;
+        $key = clientDomainKey() .'_'. $key;
+        return Str::snake(str_replace('-', '_', $key));
     }
 }

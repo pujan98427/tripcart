@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Services\Redis\Agency;
-
+use Illuminate\Support\Str;
 use App\Services\Redis\RedisService as AgencyRedisService;
 
 class RedisService extends AgencyRedisService
@@ -71,6 +71,7 @@ class RedisService extends AgencyRedisService
      */
     public function serviceKey(string $key): string
     {
-        return authUserDomainKey() . $key;
+        $key = authUserDomainKey() .'_'. $key;
+        return Str::snake(str_replace('-', '_', $key));
     }
 }

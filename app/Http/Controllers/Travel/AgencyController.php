@@ -116,7 +116,6 @@ class AgencyController extends Controller
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
-        $cache_key = clientDomainKey();
         return ApiResponse::created('Website info saved successfully');
     }
     public function storeAgencyAddress(Request $request)
@@ -157,7 +156,6 @@ class AgencyController extends Controller
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
         }
-        $cache_key = clientDomainKey();
         return ApiResponse::created('Agency address saved successfully');
     }
 
@@ -470,10 +468,6 @@ class AgencyController extends Controller
             $agency = userAgency();
             $agency->has_site_password = $request->has_site_password ? 1 : 0;
             $agency->save();
-
-            // Clear agency cache
-            $cache_key = "agency_" . authUserDomainKey();
-            Cache::forget($cache_key);
             return ApiResponse::success([], 'Saved');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
