@@ -19,6 +19,7 @@ class RedisController extends Controller
 
     public function example()
     {
+        return $this->redisService->get('everest_base_camp_trek1');
         return $this->redisService->ping();
         // return $this->redisService->getClusterInfo();
         // Set a value
