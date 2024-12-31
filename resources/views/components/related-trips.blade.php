@@ -10,24 +10,24 @@
 @endif
 
 <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px] mt-8">
-    @foreach ($trips as $trip)
+    @foreach ($trips as $index=>$trip)
         <div
             class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
         >
             <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                 <div class="relative aspect-[4/3] overflow-hidden">
-                    @if ($trip->defaultImage)
+                    @if ($trip['default_image'])
                         <a
-                            href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                            href='{{ trailSlash("/$seoTripSlug/$trip[slug]") }}'
                             aria-label="link"
                         >
                             <img
                                 loading="lazy"
-                                src="{{ DIRECTORY_SEPARATOR . $trip->defaultImage->image->full_path }}"
+                                src="{{ DIRECTORY_SEPARATOR . $trip['default_image']['image']['full_path'] }}"
                                 class="rounded-t-2xl w-full h-full object-cover"
-                                alt="{{ $trip->defaultImage->image->alt_text }}"
-                                width="{{ $trip->defaultImage->image->width }}"
-                                height="{{ $trip->defaultImage->image->height }}"
+                                alt="{{ $trip['default_image']['image']['alt_text'] }}"
+                                width="{{ $trip['default_image']['image']['width'] }}"
+                                height="{{ $trip['default_image']['image']['height'] }}"
                             />
                         </a>
                     @else
@@ -42,12 +42,12 @@
                         class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
                     ></div>
                 </div>
-                @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
+                @if ($trip['default_price'] && $trip['default_price']['crossed_price'] && $trip['default_price']['selling_price'])
                     <span
                         class="bg-[#FF754C] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[#FF754C] before:[filter:brightness(0.8)] tour-badge"
                     >
                         <span>
-                            {{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price)}}% {{ $translations['Off'] }}
+                            {{ roundOff((($trip['default_price']['crossed_price'] - $trip['default_price']['selling_price']) * 100) / $trip['default_price']['crossed_price'])}}% {{ $translations['Off'] }}
                         </span>
                     </span>
                 @endif
@@ -58,28 +58,28 @@
                 <div class="inline-flex items-center">
                     <x-destinations-comma-separated
                         :showLabel="false"
-                        :destinations="$trip->destinations"
+                        :destinations="$trip['destinations']"
                         :seoDestinationSlug="$seoDestinationSlug"
-                        :tripId="$trip->id"
+                        :tripId="$trip['id']"
                         :showMore="false"
                         :class="'text-tc_sm'"
-                        :key="'destinations-' . $trip->destinations"
+                        :key="'destinations-' . $index"
                     />
                 </div>
                 <h3 class="text-tc_2xl mt-2 tour-title">
                     <a
                         class="hover:text-[rgb(var(--primary-color-100))]"
                         aria-label="link"
-                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
+                        href='{{ trailSlash("/$seoTripSlug/$trip[slug]") }}'
                     >
-                        {{ $trip->name }}
+                        {{ $trip['name'] }}
                     </a>
                 </h3>
                 <div class="mt-6">
                     <ul
                         class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                     >
-                        @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
+                        @if ($trip['duration_value_day'] || ($trip['type']=='single day' && ($trip['hours'] || $trip['minutes'])))
                             <li
                                 class="inline-flex text-tc_sm items-center flex-nowrap"
                             >
@@ -114,18 +114,18 @@
                                             </defs>
                                         </svg>
                                     </span>
-                                    @if($trip->type=='single day')
-                                        {{ $trip->hours?"$trip->hours hrs":"" }}
-                                        {{ $trip->minutes?"$trip->minutes min":"" }}
+                                    @if($trip['type']=='single day')
+                                        {{ $trip['hours']?"$trip[hours] hrs":"" }}
+                                        {{ $trip['minutes']?"$trip[minutes] min":"" }}
                                     @else
-                                        {{ $trip->duration_value_day }}
-                                        {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
+                                        {{ $trip['duration_value_day'] }}
+                                        {{ $trip['duration_value_day'] > 1 ? $translations['Days'] : $translations['Day'] }}
                                     @endif
                                 </span>
                             </li>
                         @endif
 
-                        @if ($trip->defaultPrice && $trip->defaultPrice->max_pax)
+                        @if ($trip['default_price'] && $trip['default_price']['max_pax'])
                             <li
                                 class="inline-flex text-tc_sm items-center flex-nowrap"
                             >
@@ -149,13 +149,13 @@
                                             />
                                         </svg>
                                     </span>
-                                    {{ $trip->defaultPrice->max_pax }}
-                                    {{ $trip->defaultPrice->max_pax > 0 ? $translations['People'] : $translations['Person'] }}
+                                    {{ $trip['default_price']['max_pax'] }}
+                                    {{ $trip['default_price']['max_pax'] > 0 ? $translations['People'] : $translations['Person'] }}
                                 </span>
                             </li>
                         @endif
 
-                        @if ($trip->difficultyLevel)
+                        @if ($trip['difficulty_level'])
                             <li
                                 class="inline-flex text-tc_sm items-center flex-nowrap"
                             >
@@ -179,7 +179,7 @@
                                             />
                                         </svg>
                                     </span>
-                                    {{ $trip->difficultyLevel->title }}
+                                    {{ $trip['difficulty_level']['title'] }}
                                 </span>
                             </li>
                         @endif
@@ -187,26 +187,26 @@
                 </div>
                 <div class="border-t border-base-30 my-6"></div>
                 <div class="flex items-center flex-wrap justify-between gap-4">
-                    @if ($trip->defaultPrice !== null)
+                    @if ($trip['default_price'])
                         <span
                             class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
                         >
-                            @if($trip->defaultPrice->crossed_price)
+                            @if($trip['default_price']['crossed_price'])
                                 <del
                                     class="text-tc_sm text-alert-red crossed-price"
                                 >
-                                    {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
+                                    {{ $currency }}{{ $trip['default_price']['crossed_price'] }}
                                 </del>
                             @endif
                             <strong class="text-tc_4xl selling-price">
-                                {{ $currency }}{{ $trip->defaultPrice->selling_price }}
+                                {{ $currency }}{{ $trip['default_price']['selling_price'] }}
                             </strong>
                         </span>
                     @endif
 
                     <x-button
                         link="true"
-                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                        href='{{ trailSlash("/$seoTripSlug/$trip[slug]") }}'
                         class="whitespace-nowrap inline-block px-6 py-3.5 text-center tour-btn"
                     >
                         {{ $translations['View Details'] }}

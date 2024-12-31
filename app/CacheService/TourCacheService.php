@@ -79,8 +79,8 @@ class TourCacheService
 
     public function relatedTours($tour)
     {
-        $faqSchemas = $this->tourService->relatedTours($tour);
-        $this->redisService->set("$tour->slug-related-tours", $faqSchemas);
+        $relatedTours = $this->tourService->relatedTours($tour);
+        $this->redisService->set("$tour->slug-related-tours", $relatedTours);
     }
 
     public function resetCache($slug)

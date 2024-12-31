@@ -27,6 +27,7 @@ class TripDestination extends Model
         'user_id',
         'parent_id',
     ];
+    protected $appends = ['url'];
 
     public function getRouteKeyName(): string
     {

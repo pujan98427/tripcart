@@ -54,7 +54,7 @@
 
     if (issetVal($seoMataHeaders["socialMetaHeaders"] ?? "")) {
         foreach ($seoMataHeaders["socialMetaHeaders"] as $key => $social) {
-            if ($social["type"]->value == "facebook") {
+            if ($social["type"] == "facebook") {
                 $ogTitle = $social["title"];
                 $ogDescription = $social["description"];
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
@@ -65,7 +65,7 @@
                     $ogImageWidth = $social["galleries"][0]["width"];
                     $ogImageHeight = $social["galleries"][0]["height"];
                 }
-            } elseif ($social["type"]->value == "twitter") {
+            } elseif ($social["type"] == "twitter") {
                 $twitterTitle = $social["title"];
                 $twitterDescription = $social["description"];
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
