@@ -83,7 +83,7 @@
                 currency: "USD",
                 items: [
                     {
-                        id: "{{ $session['plan_id'] }}",
+                        item_id: "{{ $session['plan_id'] }}",
                         item_name: "{{ $session['plan_name'] }}",
                         currency: "USD",
                         price: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
