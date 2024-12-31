@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\IncludeExcludeRequest;
 use App\Http\Resources\Trip\IncludeExcludeSingleResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 use App\Models\TripIncludeExclude;
 use App\Response\ApiResponse;
@@ -42,18 +43,18 @@ class IncludeExcludeController extends Controller
             'excludes_title' => $request->excludes_title,
             'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
         ]);
-        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        $trip->update(['is_published' => booleanValToNum($request->is_published)]);
+        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
         return ApiResponse::created('Created successfully');
     }
 
     public function getTripIncludeExclude(string $tripSlug): JsonResponse
     {
-
         if (!$trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first()) {
             return ApiResponse::error([], 'Trip not found');
         }
 
-        if(!$includes_excludes = $trip->include_excludes()->first()){
+        if (!$includes_excludes = $trip->include_excludes()->first()) {
             return ApiResponse::success([
                 'includes_excludes' => null
             ]);

@@ -732,7 +732,7 @@ class AuthController extends Controller
                         ]);
                     }
                 }
-            }            
+            }
             return ApiResponse::success([], 'Saved!', 200);
         } else {
             return ApiResponse::error([], 'Invalid langauage selected', 422);

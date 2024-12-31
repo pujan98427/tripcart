@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\GlobalInfoRequest;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Trip\GlobalTripInfoResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 
 class GlobalTripInfoController extends Controller
@@ -29,6 +30,7 @@ class GlobalTripInfoController extends Controller
     public function store(GlobalInfoRequest $request)
     {
         $agencyTripIds = Trip::where('agency_id', userAgency('id'))->pluck('id');
+        dd($agencyTripIds);
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
             $slug = $info['slug'] ?: Str::slug($info['name']);
@@ -53,6 +55,7 @@ class GlobalTripInfoController extends Controller
                 ]);
             }
         }
+        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
     }
     /**
      * Update the specified resource in storage.
@@ -91,5 +94,4 @@ class GlobalTripInfoController extends Controller
 
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
-
 }

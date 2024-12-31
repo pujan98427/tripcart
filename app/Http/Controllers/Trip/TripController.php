@@ -337,6 +337,8 @@ class TripController extends Controller
                 'other_info'   => $request->other_info,
                 'is_published' => booleanValToNum($request->is_published)
             ])->save();
+
+            (new RedisCacheHandler(Trip::class, $trip->id))->handle();
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');
@@ -468,6 +470,8 @@ class TripController extends Controller
                 'status'       => $room['status'],
             ]);
         }
+
+        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
     }
 
     private function canAddDepositPayment()

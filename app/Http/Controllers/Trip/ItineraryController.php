@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripItinerary;
@@ -111,7 +112,10 @@ class ItineraryController extends Controller
             ApiResponse::error([], 'Tour not found');
         }
 
-        $trip->update(['itinerary_title' => $request->itinerary_title,'is_published'=>booleanValToNum($request->is_published)]);
+        $trip->update(['itinerary_title' => $request->itinerary_title, 'is_published' => booleanValToNum($request->is_published)]);
+
+        // Update cache
+        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }

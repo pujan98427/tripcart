@@ -122,4 +122,24 @@ class RedisService
         $ttl = Redis::ttl($key);
         return $ttl >= 0 ? $ttl : null;
     }
+
+    public function hashGet($key, $hashField = null)
+    {
+        return Redis::hget($key, $hashField);
+    }
+
+    public function hashSet($key, $value, $hashField = null)
+    {
+        return Redis::hset($key, $hashField, $value);
+    }
+
+    public function setMultiple(array $payload)
+    {
+        return Redis::mset($payload);
+    }
+
+    public function getMultiple(array $keys)
+    {
+        return Redis::mget($keys);
+    }
 }
