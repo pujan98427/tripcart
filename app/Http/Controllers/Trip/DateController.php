@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
 use App\Http\Resources\Trip\DateResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -23,7 +24,7 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts','dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
+        $trip = Trip::with(['dates.prices.groupDiscounts', 'dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
@@ -33,7 +34,7 @@ class DateController extends Controller
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        try{
+        try {
             DB::beginTransaction();
             $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
@@ -132,9 +133,11 @@ class DateController extends Controller
                     ]
                 );
             }
+
+            (new RedisCacheHandler(Trip::class, $trip->id))->handle();
             DB::commit();
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             DB::rollBack();
         }
     }

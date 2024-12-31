@@ -28,6 +28,7 @@ class TourCacheService
     {
         $this->redisService->set($tour->slug, $tour);
         $tourDetails = $this->tourService->tripDetail($tour);
+
         if ($tourDetails) {
             $this->separateRelations($tourDetails);
             $this->pagable($tour);
@@ -56,7 +57,7 @@ class TourCacheService
         $this->redisService->set("$tour->slug-default-image", $tour->defaultImage);
         $this->redisService->set("$tour->slug-default-price", $tour->defaultPrice);
     }
-    
+
     public function pagable(Trip $tour)
     {
         $pagable = $this->tourService->pagable($tour);
@@ -68,13 +69,13 @@ class TourCacheService
         $seoMetaHeader = $this->tourService->seoMetaHeader($tour);
         $this->redisService->set("$tour->slug-seo-meta-header", $seoMetaHeader);
     }
-    
+
     public function faqSchemas($tour)
     {
         $faqSchemas = $this->tourService->faqSchemas($tour);
         $this->redisService->set("$tour->slug-faq-schemas", $faqSchemas);
     }
-    
+
     public function relatedTours($tour)
     {
         $faqSchemas = $this->tourService->relatedTours($tour);

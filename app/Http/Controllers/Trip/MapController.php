@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\MapRequest;
 use App\Http\Resources\Trip\TripMapSingleResource;
+use App\Jobs\RedisCacheHandler;
 use App\Models\Trip;
 use App\Models\TripMap;
 use App\Response\ApiResponse;
@@ -33,7 +34,10 @@ class MapController extends Controller
                 ]);
             }
         }
-        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        $trip->update(['is_published' => booleanValToNum($request->is_published)]);
+
+        (new RedisCacheHandler(Trip::class, $trip->id))->handle();
+
         return ApiResponse::created('Created successfully');
     }
 
