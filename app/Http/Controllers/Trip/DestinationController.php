@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use App\Jobs\RedisCacheHandler;
 use Symfony\Component\HttpFoundation\Response;
 
 class DestinationController extends Controller
@@ -40,6 +41,7 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
+        (new RedisCacheHandler(TripDestination::class, $destination->id))->handle();
         return ApiResponse::success([
             'label'        => $destination->name,
             'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
@@ -76,6 +78,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
+        (new RedisCacheHandler(TripDestination::class, $destination->id))->handle();
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
