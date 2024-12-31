@@ -2,8 +2,10 @@
 
 namespace App\Jobs;
 
+use App\CacheService\DestinationCacheService;
 use App\CacheService\TourCacheService;
 use App\Models\Trip;
+use App\Models\TripDestination;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -57,6 +59,9 @@ class RedisCacheHandler
                 case Trip::class:
                     $this->updateTourRedisCache($modelInstance);
                     break;
+                case TripDestination::class:
+                    $this->updateDestinationRedisCache($modelInstance);
+                    break;
                 default:
                     Log::info("No Redis cache logic defined for {$this->modelClass}.");
             }
@@ -66,13 +71,24 @@ class RedisCacheHandler
     }
 
     /**
-     * Update Redis cache for the Tour model.
+     * Update Redis cache for the Trip model.
      *
-     * @param \App\Models\Tour $tour
+     * @param \App\Models\Trip $tour
      */
     protected function updateTourRedisCache($tour)
     {
         $service = new TourCacheService();
         $service->updateCache($tour);
+    }
+
+    /**
+     * Update Redis cache for the TripDestination model.
+     *
+     * @param \App\Models\TripDestination $tour
+     */
+    protected function updateDestinationRedisCache($destination)
+    {
+        $service = new DestinationCacheService();
+        $service->updateCache($destination);
     }
 }
