@@ -28,6 +28,8 @@ class TripDestination extends Model
         'parent_id',
     ];
 
+    protected $appends = ['url'];
+
     public function getRouteKeyName(): string
     {
         return 'slug';
@@ -37,16 +39,16 @@ class TripDestination extends Model
     {
         $search_destination = request()->has('search_destination') ? request()->input('search_destination') : '';
         $destinations = TripDestination::query()
-            ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
-            ->with(['galleries', 'childDestinations'=>function($query) use($search_destination){
-                $query->where(function($query) use($search_destination){
+            ->select(['id', 'name', 'slug', 'description', 'is_active', 'created_at', 'parent_id'])
+            ->with(['galleries', 'childDestinations' => function ($query) use ($search_destination) {
+                $query->where(function ($query) use ($search_destination) {
                     $query->orWhere('name', 'like', "%$search_destination%");
                 });
-            }, 'childDestinations.galleries','parentDestination'])
+            }, 'childDestinations.galleries', 'parentDestination'])
             ->withCount('trips')
             ->where('agency_id', userAgency('id'))
             ->where('parent_id', null)
-            ->orderBy('created_at','asc');
+            ->orderBy('created_at', 'asc');
 
         return app(Pipeline::class)
             ->send($destinations)
@@ -55,12 +57,11 @@ class TripDestination extends Model
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));
-
     }
 
-//    get dynamic url for destination when destination has parent destination
-//    public function getDynamicUrlAttribute()
-// if destination has parent destination then return route child_destination.index else return route destination.index
+    //    get dynamic url for destination when destination has parent destination
+    //    public function getDynamicUrlAttribute()
+    // if destination has parent destination then return route child_destination.index else return route destination.index
     public function getUrlAttribute()
     {
         if ($this->parent_id) {
@@ -94,29 +95,31 @@ class TripDestination extends Model
 
     public function parentTripsCount(): Attribute
     {
-        return new Attribute(get: fn() => TripDestinationTrip::query()
-            ->where('trip_destination_id', $this->id)
-            ->whereNotIn(
-                'trip_id',
-                TripDestinationTrip::query()
-                    ->select(['trip_id'])
-                    ->whereIn('trip_destination_id', $this->childDestinations->pluck('id')->toArray())
-                    ->groupBy('trip_id')
-                    ->pluck('trip_id')
-                    ->toArray()
-            )
-            ->count()
+        return new Attribute(
+            get: fn() => TripDestinationTrip::query()
+                ->where('trip_destination_id', $this->id)
+                ->whereNotIn(
+                    'trip_id',
+                    TripDestinationTrip::query()
+                        ->select(['trip_id'])
+                        ->whereIn('trip_destination_id', $this->childDestinations->pluck('id')->toArray())
+                        ->groupBy('trip_id')
+                        ->pluck('trip_id')
+                        ->toArray()
+                )
+                ->count()
 
         );
     }
 
     public function tripsCount(): Attribute
     {
-        return new Attribute(get: fn() => TripDestinationTrip::query()
-            ->where('trip_destination_id', $this->id)
-            ->orWhereIn('trip_destination_id', $this->childDestinations->pluck('id')->toArray())
-            ->distinct('trip_id')
-            ->count('trip_id')
+        return new Attribute(
+            get: fn() => TripDestinationTrip::query()
+                ->where('trip_destination_id', $this->id)
+                ->orWhereIn('trip_destination_id', $this->childDestinations->pluck('id')->toArray())
+                ->distinct('trip_id')
+                ->count('trip_id')
         );
     }
 
