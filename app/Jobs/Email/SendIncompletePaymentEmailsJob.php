@@ -19,11 +19,13 @@ use Carbon\Carbon;
 use App\Models\Agency;
 use App\Models\User;
 use App\Models\Trip;
+use App\Models\EmailIntegration;
+use App\Models\EmailLog;
 use App\Models\Bookkeeping;
 use App\Models\TripPriceCategory;
 use App\Models\ExtraServiceItem;
 use App\Models\TripRoomSetting;
-
+use App\Services\Email\EmailTemplateFormattingService;
 
 class SendIncompletePaymentEmailsJob implements ShouldQueue
 {
@@ -87,7 +89,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      * @param Payment $payment
      * @param EmailSequenceEmail $agencyAbandonCartEmail
      */
-    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail, $agencyId): void
+    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail, $agencyId)
     {
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
@@ -147,10 +149,12 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                     'is_pending' => true,
                     'is_executed' => false,
                     'execute_at' => now()->addMinutes(10),
-                ]);                
-            ProcessExecuteEmailJob::dispatch($sequenceEntry);
+                ]);
+                ProcessExecuteEmailJob::dispatch($sequenceEntry);
+                return $sequenceEntry;
             }
         } catch(\Exception $e) {
+            return null;
             \Log::error($e->getMessage());
         }
 
@@ -174,7 +178,27 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 // Dispatch the job to process the sequence entry
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
             } else {
-                $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail, $agencyId);
+                $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail, $agencyId);
+            }
+
+            // Save the entry to email logs for Tripcart mailer
+            if($sequenceEntry){
+                $agency = Agency::where('id', $agencyId)->first();
+                $user = $agency->user;
+                $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
+                if($emailIntegration && $emailIntegration->integration_type == 'custom'){
+                    $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
+                        $sequenceEntry,
+                        $user,
+                    );
+                    EmailLog::create([
+                        'agency_id' => $user->agency_id,
+                        'email_sequence_email_id' => $agencyAbandonCartEmail->id,
+                        'sequence_entry_id' => $sequenceEntry->id,
+                        'subject' => $formattedEmailContent['formattedSubject'],
+                        'body' => $formattedEmailContent['formattedBody'],
+                    ]);
+                }  
             }
         }
     }
