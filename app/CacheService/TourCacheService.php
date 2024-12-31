@@ -2,6 +2,7 @@
 
 namespace App\CacheService;
 
+use App\Http\Resources\Frontend\TripResource;
 use App\Models\Trip;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
@@ -26,8 +27,10 @@ class TourCacheService
      */
     public function updateCache(Trip $tour)
     {
-        $this->redisService->set($tour->slug, $tour);
         $tourDetails = $this->tourService->tripDetail($tour);
+
+        $trip = (new TripResource($tourDetails))->resolve();
+        $this->redisService->set($tour->slug, ['data' => $trip]);
 
         if ($tourDetails) {
             $this->separateRelations($tourDetails);

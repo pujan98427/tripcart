@@ -20,6 +20,7 @@ class RedisController extends Controller
 
     public function example()
     {
+        return $this->redisService->get('himalayan_adventure_trek');
         // $redis = Redis::connection('redis');
         // dd($redis);
         // return $this->redisService->ping();
