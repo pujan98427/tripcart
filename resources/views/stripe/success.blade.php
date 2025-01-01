@@ -80,10 +80,10 @@
             ecommerce: {
                 currency: "USD",
                 value: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
-                transaction_id: "T-{{ $session['plan_id'] }}",
+                transaction_id: "T_{{ $session['plan_id'] }}",
                 items: [
                     {
-                        id: "{{ $session['plan_id'] }}",
+                        item_id: "{{ $session['plan_id'] }}",
                         item_name: "{{ $session['plan_name'] }}",
                         currency: "USD",
                         price: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
