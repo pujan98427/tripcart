@@ -28,7 +28,6 @@ class TripDestination extends Model
         'user_id',
         'parent_id',
     ];
-    protected $appends = ['url'];
 
     protected $appends = ['url'];
 
