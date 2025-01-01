@@ -6,13 +6,16 @@ namespace App\ComponentBuilder;
 
 use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
+use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Blade;
 
 class TourPackages extends ComponentBuilder
 {
+
     public function __construct(
         private readonly TripRepository $tripRepository,
+        private readonly RedisService $redisService,
         private readonly int $userId
     ) {
     }
@@ -33,17 +36,22 @@ class TourPackages extends ComponentBuilder
         if ($layout_settings && $layout_settings[2]) {
             $count = (int)$layout_settings[2]->value;
         }
+        //cache to retrieve
         if ($layout_settings && $layout_settings[3]) {
             $trips = [];
-            if ($layout_settings[3]->value=='tours_on_discount') {
-                $trips = $this->tripRepository->getTrips($this->userId,$count,'tours_on_discount');
-            }elseif ($layout_settings[3]->value=='latest_tours') {
-                $trips = $this->tripRepository->getTrips($this->userId,$count);
-            }else {
-                if($layout_settings[3]->trips_id && count($layout_settings[3]->trips_id) > 0){
-                    $trip_ids = Arr::pluck($layout_settings[3]->trips_id, 'id');
-                    $trips = $this->tripRepository->getTrips($this->userId,$count,'custom',$trip_ids);
+            $trips = $this->redisService->get('homepage-tour-list');
+            if (!$trips) {
+                if ($layout_settings[3]->value=='tours_on_discount') {
+                    $trips = $this->tripRepository->getTrips($this->userId,$count,'tours_on_discount');
+                }elseif ($layout_settings[3]->value=='latest_tours') {
+                    $trips = $this->tripRepository->getTrips($this->userId,$count);
+                }else {
+                    if($layout_settings[3]->trips_id && count($layout_settings[3]->trips_id) > 0){
+                        $trip_ids = Arr::pluck($layout_settings[3]->trips_id, 'id');
+                        $trips = $this->tripRepository->getTrips($this->userId,$count,'custom',$trip_ids);
+                    }
                 }
+                $this->redisService->set('homepage-tour-list', $trips, 60);
             }
         }
         else {
