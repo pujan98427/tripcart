@@ -78,9 +78,9 @@
         window.dataLayer.push({
             event: "purchase",
             ecommerce: {
-                currency: "USD",
-                value: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
                 transaction_id: "T_{{ $session['plan_id'] }}",
+                value: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
+                currency: "USD",
                 items: [
                     {
                         item_id: "{{ $session['plan_id'] }}",
