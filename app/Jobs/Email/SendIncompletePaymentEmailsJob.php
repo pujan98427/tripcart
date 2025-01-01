@@ -185,7 +185,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
-                $agency = Agency::where('id', $agencyId)->first();
+                $agency = Agency::with('user')->where('id', $agencyId)->first();
                 $user = $agency->user;
                 $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
                 if($emailIntegration && $emailIntegration->integration_type == 'custom'){
