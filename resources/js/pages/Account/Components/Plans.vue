@@ -64,7 +64,7 @@ const CheckoutTo = (url) => {
         ecommerce: {
             items: [
                 {
-                    id: useAuth.user._agency_key,
+                    item_id: useAuth.user._agency_key,
                     item_name: plan_info.name+ " - " + (isYearlyPlan.value?"Yearly":"Monthly"),
                     currency: "USD",
                     price: (isYearlyPlan.value
