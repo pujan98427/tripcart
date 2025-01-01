@@ -93,7 +93,7 @@
                             @endif
                         </div>
                     </div>
-                    @if ($tripType!='single day' && ($meals->count() > 0 || $accommodation))
+                    @if ($tripType!='single day' && (count($meals) > 0 || $accommodation))
                         <div
                                 class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl mt-6"
                         >
@@ -121,7 +121,7 @@
                                 </div>
                             @endif
 
-                            @if ($meals->count() > 0)
+                            @if (count($meals) > 0)
                                 <div
                                         class="flex items-center text-tc_sm gap-4 md:gap-6"
                                 >

@@ -3,12 +3,11 @@
 namespace App\CacheService;
 
 use App\Http\Resources\Frontend\TripResource;
-use App\Models\Trip;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use Illuminate\Support\Facades\Log;
 
-class TourCacheService
+class TripCacheService extends BaseCacheService
 {
     protected $redisService;
     protected $tourService;
@@ -22,10 +21,10 @@ class TourCacheService
     /**
      * Update the Redis cache for a given tour.
      *
-     * @param Trip $tour
+     * @param $tour
      * @return void
      */
-    public function updateCache(Trip $tour)
+    public function updateCache($tour): void
     {
         $tourDetails = $this->tourService->tripDetail($tour);
         if ($tourDetails) {
@@ -36,12 +35,10 @@ class TourCacheService
             $this->seoMetaHeader($tourDetails);
             $this->faqSchemas($tourDetails);
             $this->relatedTours($tour);
-        } else {
-            $this->resetCache($tour->slug);
         }
     }
 
-    public function separateRelations($tour)
+    public function separateRelations($tour): void
     {
         // $des = $tour->destinations;
         // dd($des->url);
@@ -61,32 +58,32 @@ class TourCacheService
         $this->redisService->set("$tour->slug-default-price", $tour->defaultPrice);
     }
 
-    public function pagable(Trip $tour)
+    public function pagable($tour): void
     {
         $pagable = $this->tourService->pagable($tour);
         $this->redisService->set("$tour->slug-pagable", $pagable);
     }
 
-    public function seoMetaHeader($tour)
+    public function seoMetaHeader($tour): void
     {
         $seoMetaHeader = $this->tourService->seoMetaHeader($tour);
         $this->redisService->set("$tour->slug-seo-meta-header", $seoMetaHeader);
     }
 
-    public function faqSchemas($tour)
+    public function faqSchemas($tour): void
     {
         $faqSchemas = $this->tourService->faqSchemas($tour);
         $this->redisService->set("$tour->slug-faq-schemas", $faqSchemas);
     }
 
-    public function relatedTours($tour)
+    public function relatedTours($tour): void
     {
-        $faqSchemas = $this->tourService->relatedTours($tour);
-        $this->redisService->set("$tour->slug-related-tours", $faqSchemas);
+        $relatedTours = $this->tourService->relatedTours($tour);
+        $this->redisService->set("$tour->slug-related-tours", $relatedTours);
     }
 
-    public function resetCache($slug)
+    public function resetCache($tour): void
     {
-        $this->redisService->delete($slug);
+        
     }
 }

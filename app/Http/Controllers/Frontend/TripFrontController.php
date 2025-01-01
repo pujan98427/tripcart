@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\CacheService\TourCacheService;
+use App\CacheService\TripCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
@@ -37,10 +37,10 @@ class TripFrontController extends Controller
      * TripFrontController constructor.
      *
      * @param CustomFormService $formService
-     * @param TourCacheService $tourCacheService
+     * @param TripCacheService $tourCacheService
      * @param RedisService $redisService
      */
-    public function __construct(CustomFormService $formService, TourCacheService $tourCacheService, RedisService $redisService)
+    public function __construct(CustomFormService $formService, TripCacheService $tourCacheService, RedisService $redisService)
     {
         $this->formService = $formService;
         $this->tourCacheService = $tourCacheService;
@@ -139,22 +139,8 @@ class TripFrontController extends Controller
                     });
                 }
 
-                $related_trips    = Trip::query()
-                    ->with(['destinations', 'defaultImage.image', 'defaultPrice', 'difficultyLevel'])
-                    ->where([
-                        'initial_factory' => false,
-                        'is_active'       => true,
-                        'agency_id'       => $agency->id,
-                    ])
-                    ->whereHas('destinations', function ($query) use ($trip) {
-                        $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
-                    })
-                    ->whereNotIn('id', [$trip->id])
-                    ->limit(6)
-                    ->orderBy('created_at', 'desc')
-                    ->get();
+                $related_trips = $this->redisService->get("$slug-related-tours");
 
-                $trip = (new TripResource($trip))->resolve();
                 // Get the data for the inquiry form and sold out form
                 $inquiryFormData = $this->getFormDataAndId(TripInquiryForm::class);
                 $soldOutFormData = $this->getFormDataAndId(TripSoldOutForm::class);
@@ -454,8 +440,8 @@ class TripFrontController extends Controller
         $difficultyLevel = $this->redisService->get("$trip[slug]-difficulty-level");
         return match (true) {
             ($type == 'Destination' || $type_slug == 'destination') => collect($destinations)->map(function ($destination) use ($seo, $home_page_url) {
-                return $destination['url'];
-                // return $home_page_url . '/' . $seo->destination . '/' . $destination['slug'] . '/';
+                return $destination['url']??'';
+                //                    return $home_page_url . '/' . $seo->destination . '/' . $destination->slug . '/';
             }),
             ($type == 'Activities' || $type_slug == 'activities') => collect($activities)->map(function ($activity) use ($seo, $home_page_url) {
                 return "$home_page_url/$seo->activity/$activity[slug]/";
@@ -511,13 +497,14 @@ class TripFrontController extends Controller
      */
     function getCustomizedTripInfoArr($item, $value, mixed $trip, $seo, string $home_page_url): array
     {
+        $difficultyLevel=$this->redisService->get("$trip[slug]-difficulty-level");
         return [
             'name'        => $item->name,
             'slug'        => $item->slug,
             'placeholder' => $item->placeholder,
             'type'        => $item->type,
-            'tooltip'     => $item->name == 'Difficulty' ? (array_key_exists('difficulty_level', $trip) ? $trip['difficulty_level'] : null) : null,
-            'icon'        => $item->name == 'Difficulty' ? (array_key_exists('difficulty_level', $trip) ? $trip['difficulty_level']['icon'] : null) : $item->icon,
+            'tooltip'     => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel['description'] : null) : null,
+            'icon'        => $item->name == 'Difficulty' ? ($difficultyLevel ? $difficultyLevel['icon'] : null) : $item->icon,
             'value'       => $value ?: $this->getTripInfo($item->name, $trip, $item->slug),
             'link'        => $this->getTripInfoLink($item->name, $trip, $seo, $home_page_url, $item->slug),
         ];

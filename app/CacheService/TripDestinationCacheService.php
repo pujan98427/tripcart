@@ -6,13 +6,11 @@ use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\SeoMapper;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
-use App\Models\TripDestination;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Destination\DestinationService;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
-class DestinationCacheService
+class TripDestinationCacheService
 {
     protected $redisService;
     protected $destinationService;
@@ -26,10 +24,10 @@ class DestinationCacheService
     /**
      * Update the Redis cache for a given destination.
      *
-     * @param TripDestination $destination
+     * @param $destination
      * @return void
      */
-    public function updateCache(TripDestination $destination)
+    public function updateCache($destination): void
     {
         $this->redisService->set($destination->slug, $destination);
         $destinationDetails = $this->destinationService->destinationDetail($destination);
@@ -39,13 +37,10 @@ class DestinationCacheService
             //update listing page cache also
             $this->separateListRelations($destination);
             $this->seoMetaHeadersList();
-
-        } else {
-            $this->resetCache($destination->slug);
         }
     }
 
-    public function separateRelations($destination)
+    public function separateRelations($destination): void
     {
         $this->redisService->set("$destination->slug-seo-setting", $destination->seoSetting);
         $this->redisService->set("$destination->slug-seo-social-setting", $destination->seoSocialSetting);
@@ -58,7 +53,7 @@ class DestinationCacheService
         $this->redisService->set("$destination->slug-default-image", $destination->defaultImage);
     }
 
-    public function separateListRelations($destination)
+    public function separateListRelations($destination): void
     {
         $destinations = DB::table('trip_destinations')
             ->where('trip_destinations.agency_id', $destination->agency_id)
@@ -93,10 +88,10 @@ class DestinationCacheService
         $this->redisService->set("destination-list", $formatted_destinations);
     }
 
-    public function seoMetaHeadersList()
+    public function seoMetaHeadersList(): void
     {
         $seoMetaHeaders = [];
-        $seoMetaHeader = PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()?: new \stdClass();
+        $seoMetaHeader = PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first() ?: new \stdClass();
         $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
         if ($socialSettings) {
             $seoMetaHeader->socialSettings = $socialSettings;
@@ -106,14 +101,11 @@ class DestinationCacheService
         $this->redisService->set("destination-list-seo-meta-headers", $seoMetaHeaders);
     }
 
-    public function seoMetaHeader($destination)
+    public function seoMetaHeader($destination): void
     {
         $seoMetaHeader = $this->destinationService->seoMetaHeader($destination);
         $this->redisService->set("$destination->slug-seo-meta-header", $seoMetaHeader);
     }
 
-    public function resetCache($slug)
-    {
-        $this->redisService->delete($slug);
-    }
+    public function resetCache($destination): void {}
 }

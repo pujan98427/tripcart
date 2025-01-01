@@ -507,20 +507,6 @@
                         class="border-b border-[rgb(var(--base-color-30))] mb-6"
                     ></div>
 
-                    <!-- <div class="px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Select a Package:
-                        </label>
-                        <select
-                            class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-md"
-                        >
-                            <option>Budget Package</option>
-                            <option>Luxurious Package</option>
-                        </select>
-                    </div> -->
-
                     <div class="mt-6 px-8">
 
                         <div class="">
