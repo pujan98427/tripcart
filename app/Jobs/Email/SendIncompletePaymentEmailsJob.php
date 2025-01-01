@@ -62,7 +62,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     /**
      * Retrieve payments that need processing.
      *
-     * @param int $lastProcessedPaymentEmailId
      * @return Collection
      */
     private function getPaymentEmailsToProcess(): Collection
