@@ -46,26 +46,26 @@
                         <div>
                             <figure class="aspect-[4/3] overflow-hidden">
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    href="{{ route("page.show", ["slug" => $post["slug"]]) }}/"
                                     aria-label="link"
                                 >
-                                    @if ($post->featured_image)
+                                    @if ($post["featured_image"])
                                         @if((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 2))
                                             <img
                                                 loading="lazy"
-                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
+                                                src="{{ $post && $post["galleries"] && count($post["galleries"]) > 0 && $post["galleries"][0] && $post["galleries"][0]["mobile_thumbnail"] ? asset($post["galleries"][0]["mobile_thumbnail"]) : $post["featured_image"] }}"
                                                 width="100%"
                                                 class="rounded-t-2xl w-full h-full object-cover"
-                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                alt="{{ $post["defaultImage"]->image->alt_text }}"
                                                 width="425"
                                                 height="319"
                                             />
                                         @else
                                             <img
-                                                src="{{ $post && $post->galleries && count($post->galleries) > 0 && $post->galleries->first() && $post->galleries->first()->mobile_thumbnail ? asset($post->galleries->first()->mobile_thumbnail) : $post->featured_image }}"
+                                                src="{{ $post && $post["galleries"] && count($post["galleries"]) > 0 && $post["galleries"][0] && $post["galleries"][0]["mobile_thumbnail"] ? asset($post["galleries"][0]["mobile_thumbnail"]) : $post["featured_image"] }}"
                                                 width="100%"
                                                 class="rounded-t-2xl w-full h-full object-cover"
-                                                alt="{{ $post->defaultImage->image->alt_text }}"
+                                                alt="{{ $post["defaultImage"]->image->alt_text }}"
                                                 width="425"
                                                 height="319"
                                             />
@@ -96,43 +96,43 @@
                                 class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl"
                             >
                                 <div class="flex items-center flex-wrap gap-2">
-                                    @foreach ($post->postCategories as $postCategory)
-                                        @if ($postCategory->parent_id)
+                                    @foreach ($post["post_categories"] as $postCategory)
+                                        @if ($postCategory["parent_id"])
                                             <a
-                                                href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/"
+                                                href="{{ route("child_category.index", ["parentSlug" => $postCategory["parent_post_category"]["slug"], "slug" => $postCategory["slug"]]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                                 aria-label="link"
                                             >
-                                                {{ $postCategory->title }}
+                                                {{ $postCategory["title"] }}
                                             </a>
                                         @else
                                             <a
-                                                href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
+                                                href="{{ route("category.index", ["slug" => $postCategory["slug"]]) }}/"
                                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                                 aria-label="link"
                                             >
-                                                {{ $postCategory->title }}
+                                                {{ $postCategory["title"] }}
                                             </a>
                                         @endif
                                     @endforeach
                                 </div>
                                 <h2 class="text-tc_lg mt-4">
                                     <a
-                                        href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                        href="{{ route("page.show", ["slug" => $post["slug"]]) }}/"
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         aria-label="link"
                                     >
-                                        {{ $post->title }}
+                                        {{ $post["title"] }}
                                     </a>
                                 </h2>
-                                @if ($post->short_description)
+                                @if ($post["short_description"])
                                     <p class="mt-2">
-                                        {!! $post->short_description !!}...
+                                        {!! $post["short_description"] !!}...
                                     </p>
                                 @endif
 
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    href="{{ route("page.show", ["slug" => $post["slug"]]) }}/"
                                     class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
                                     aria-label="link"
                                 >

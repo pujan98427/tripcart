@@ -4,10 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\TripActivityCacheService;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ActivityIndexResource;
-use App\Http\Resources\SeoMapper;
-use App\Models\PageSeoSetting;
-use App\Models\PageSocialSeoSetting;
 use App\Models\Translation;
 use App\Models\TripActivity;
 use App\Services\Redis\Client\RedisService;
