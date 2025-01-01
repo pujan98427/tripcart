@@ -11,11 +11,21 @@ class TripActivityCacheService extends BaseCacheService
 {
     protected RedisService $redisService;
     protected TripActivityService $activityService;
-
+    protected $model = TripActivity::class;
     public function __construct()
     {
         $this->redisService    = new RedisService();
         $this->activityService = new TripActivityService();
+        $this->setClassName();
+    }
+
+    protected function setClassName(): void
+    {
+        $modelName = class_basename($this->model);
+        $className = $modelName . 'CacheService';
+        if (get_class($this) !== "App\\CacheService\\$className") {
+            throw new \Exception("Class name must be $className");
+        }
     }
 
     /**
