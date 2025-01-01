@@ -2,19 +2,32 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\CacheService\PostCacheService;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
 use App\Models\Translation;
 use App\Services\BuilderFrontendService;
+use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class PostController extends Controller
 {
     use AgencyHomePage;
+
+    private PostCacheService $postCacheService;
+    private RedisService $redisService;
+
+    public function __construct(PostCacheService $postCacheService, RedisService $redisService)
+    {
+        $this->postCacheService = $postCacheService;
+        $this->redisService     = $redisService;
+    }
+
     public function blog(Request $request): View|RedirectResponse
     {
         $agency = Agency::with([
@@ -22,16 +35,16 @@ class PostController extends Controller
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
-        if (is_null($agency)){
+        if (is_null($agency)) {
             $agency = agency();
         }
-        $domain = $agency->domain;
-        $navigations = $agency->navigationMenuProvider();
-        $seo = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage($agency);
+        $domain              = $agency->domain;
+        $navigations         = $agency->navigationMenuProvider();
+        $seo                 = $agency->user->seo;
+        $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations = Translation::pluck('english','keywords')->toArray();
-        $breadcrumbs = [
+        $translations        = Translation::pluck('english', 'keywords')->toArray();
+        $breadcrumbs         = [
             [
                 'url'   => $home_page_url,
                 'label' => $seo->homepage_label ?: 'Home',
@@ -42,20 +55,34 @@ class PostController extends Controller
             ],
         ];
 
-        $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
-            ->where('agency_id', $agency->id)
-            ->wherePublished(true)
-            ->latest()
-            ->paginate(config('travel-sass.search_per_page'));
-        $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
-            $description = json_decode($post->description, true);
-            $post->blocks = is_array($description) ? ($description["blocks"]?? [] ) : [];
-            //            remove html tags and get first 55 characters for short description
-            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 120)) ;
-            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(), $agency->user_id) : null;
-            return $post;
-        });
+        // Check if paginated posts listing is cached
+        $paginatedCachedPosts = $this->redisService->get('paginated_posts');
+        $posts = $this->redisService->get('posts_'.($request->page ?? 1));
+        if (!$paginatedCachedPosts || !$posts) {
+            $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
+                ->where('agency_id', $agency->id)
+                ->wherePublished(true)
+                ->latest()
+                ->paginate(config('travel-sass.search_per_page'));
+            $this->postCacheService->updateCache($paginated_posts->first());
+        } else {
+            $paginated_posts = new LengthAwarePaginator($paginatedCachedPosts["data"], $paginatedCachedPosts["total"],
+                $paginatedCachedPosts["per_page"], $paginatedCachedPosts["current_page"], [
+                    'path'  => $paginatedCachedPosts["path"],
+                    'query' => [
+                        'page' => $paginatedCachedPosts["current_page"],
+                    ],
+                ]);
+        }
+        $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
 
-        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
+        // Fetch cached galleries and post categories for each post
+        foreach ($posts as $index => $post) {
+            $post["galleries"]       = $this->redisService->get("{$post['slug']}-galleries") ?? [];
+            $post["post_categories"] = $this->redisService->get("{$post['slug']}-post-categories") ?? [];
+            $posts[$index]           = $post;
+        }
+        return view('livewire.blogs',
+            compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 }

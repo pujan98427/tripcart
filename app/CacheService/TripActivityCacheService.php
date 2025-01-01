@@ -6,26 +6,19 @@ use App\Http\Resources\ActivityIndexResource;
 use App\Models\TripActivity;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TripActivityService;
+use App\Traits\ValidatesClassName;
 
 class TripActivityCacheService extends BaseCacheService
 {
+    use ValidatesClassName;
     protected RedisService $redisService;
     protected TripActivityService $activityService;
-    protected $model = TripActivity::class;
+    protected string $model = TripActivity::class;
     public function __construct()
     {
+        parent::__construct();
         $this->redisService    = new RedisService();
         $this->activityService = new TripActivityService();
-        $this->setClassName();
-    }
-
-    protected function setClassName(): void
-    {
-        $modelName = class_basename($this->model);
-        $className = $modelName . 'CacheService';
-        if (get_class($this) !== "App\\CacheService\\$className") {
-            throw new \Exception("Class name must be $className");
-        }
     }
 
     /**

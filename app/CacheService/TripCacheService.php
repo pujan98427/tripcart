@@ -5,15 +5,18 @@ namespace App\CacheService;
 use App\Http\Resources\Frontend\TripResource;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
+use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\Log;
 
 class TripCacheService extends BaseCacheService
 {
+    use ValidatesClassName;
     protected $redisService;
     protected $tourService;
 
     public function __construct()
     {
+        parent::__construct();
         $this->redisService = new RedisService();
         $this->tourService = new TourService();
     }
@@ -84,6 +87,6 @@ class TripCacheService extends BaseCacheService
 
     public function resetCache($tour): void
     {
-        
+
     }
 }
