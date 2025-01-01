@@ -8,7 +8,7 @@ use App\Models\TripDestination;
 
 class DestinationService
 {
-    public function destinationDetail(TripDestination $destination)
+    public function destinationDetail(TripDestination $destination)  :TripDestination
     {
         return $destination->load([
             'seoSetting',

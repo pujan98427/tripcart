@@ -10,10 +10,10 @@ use App\Services\Redis\Agency\RedisService;
 use App\Services\Destination\DestinationService;
 use Illuminate\Support\Facades\DB;
 
-class TripDestinationCacheService
+class TripDestinationCacheService extends BaseCacheService
 {
-    protected $redisService;
-    protected $destinationService;
+    protected RedisService $redisService;
+    protected DestinationService $destinationService;
 
     public function __construct()
     {
@@ -107,5 +107,23 @@ class TripDestinationCacheService
         $this->redisService->set("$destination->slug-seo-meta-header", $seoMetaHeader);
     }
 
-    public function resetCache($destination): void {}
+    public function resetCache($destination): void {
+        $this->redisService->delete($destination->slug);
+        $this->redisService->delete("$destination->slug-seo-setting");
+        $this->redisService->delete("$destination->slug-seo-social-setting");
+        $this->redisService->delete("$destination->slug-galleries");
+        $this->redisService->delete("$destination->slug-trips");
+        $this->redisService->delete("$destination->slug-parent-destination");
+        $this->redisService->delete("$destination->slug-child-destinations");
+        $this->redisService->delete("$destination->slug-parent-trips-count");
+        $this->redisService->delete("$destination->slug-trips-count");
+        $this->redisService->delete("$destination->slug-default-image");
+        $this->redisService->delete("destination-list");
+        $this->redisService->delete("destination-list-seo-meta-headers");
+        $this->redisService->delete("$destination->slug-seo-meta-header");
+
+        $this->seoMetaHeader($destination);
+        $this->separateListRelations($destination);
+        $this->seoMetaHeadersList();
+    }
 }
