@@ -26,6 +26,7 @@ use App\Models\TripPriceCategory;
 use App\Models\ExtraServiceItem;
 use App\Models\TripRoomSetting;
 use App\Services\Email\EmailTemplateFormattingService;
+use Illuminate\Support\Facades\Log;
 
 class SendIncompletePaymentEmailsJob implements ShouldQueue
 {
@@ -39,6 +40,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
         try{
 
+            Log::info("Send abandon cart job entered");
             // Retrieve payments to process
             $payments = $this->getPaymentEmailsToProcess();
 
@@ -47,19 +49,18 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 return;
             }
 
-            $maxPaymentId = $payments->max('id');
+            Log::info("Incomplete payments found");
 
             foreach ($payments as $payment) {
-
-                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id');
+                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id'); //18
                 // Create sequence entry for admin and customer both along with sending email to them for abandon cart
-                $adminEmail = $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
-                $customerEmail = $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
+                $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
+                $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
 
                 $this->updatePaymentTable($payment);
             }
         } catch(\Exception $e) {
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
     }
@@ -89,7 +90,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      * @param Payment $payment
      * @param EmailSequenceEmail $agencyAbandonCartEmail
      */
-    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail, $agencyId)
+    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail)
     {
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
@@ -123,6 +124,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
         try{
             if(isset($booking) && isset($agency) && isset($user) && isset($paymentGateway) && isset($trip) &&isset($endsOn) && isset($travellerSumAmount) && isset($extraServiceSumAmount) && isset($tripRoomSumAmount)){
+                Log::info('Initiated sequence entry creation');
                 $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $booking->agency_id,
                     'user_id' => $agency->user_id,
@@ -155,7 +157,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
         } catch(\Exception $e) {
             return null;
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
     }
@@ -178,7 +180,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 // Dispatch the job to process the sequence entry
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
             } else {
-                $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail, $agencyId);
+                $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail);
             }
 
             // Save the entry to email logs for Tripcart mailer
@@ -199,6 +201,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                         'body' => $formattedEmailContent['formattedBody'],
                     ]);
                 }  
+                Log::info("Email Log created");
             }
         }
     }
