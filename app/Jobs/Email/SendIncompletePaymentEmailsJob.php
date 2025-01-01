@@ -7,7 +7,6 @@ use App\Models\EmailSequenceEmail;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
-use App\Models\ConsoleEventStatus;
 use App\Jobs\Email\ProcessExecuteEmailJob;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -18,7 +17,6 @@ use Illuminate\Support\Collection;
 use Carbon\Carbon;
 use App\Models\Agency;
 use App\Models\User;
-use App\Models\Trip;
 use App\Models\EmailIntegration;
 use App\Models\EmailLog;
 use App\Models\Bookkeeping;
@@ -39,8 +37,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     {
 
         try{
-
-            Log::info("Send abandon cart job entered");
             // Retrieve payments to process
             $payments = $this->getPaymentEmailsToProcess();
 
@@ -48,8 +44,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             if ($payments->isEmpty()) {
                 return;
             }
-
-            Log::info("Incomplete payments found");
 
             foreach ($payments as $payment) {
                 $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id'); //18
@@ -124,7 +118,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
         try{
             if(isset($booking) && isset($agency) && isset($user) && isset($paymentGateway) && isset($trip) &&isset($endsOn) && isset($travellerSumAmount) && isset($extraServiceSumAmount) && isset($tripRoomSumAmount)){
-                Log::info('Initiated sequence entry creation');
                 $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $booking->agency_id,
                     'user_id' => $agency->user_id,
@@ -185,8 +178,8 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
 
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
-                $agency = Agency::with('user')->where('id', $agencyId)->first();
-                $user = $agency->user;
+                $agency = Agency::where('id', $agencyId)->first();
+                $user = User::where('id', $agency->user_id)->first();
                 $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
                 if($emailIntegration && $emailIntegration->integration_type == 'custom'){
                     $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
@@ -201,7 +194,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                         'body' => $formattedEmailContent['formattedBody'],
                     ]);
                 }  
-                Log::info("Email Log created");
             }
         }
     }
