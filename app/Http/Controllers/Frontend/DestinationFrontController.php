@@ -95,7 +95,7 @@ class DestinationFrontController extends Controller
                 $formatted_destinations = $this->redisService->get('destination-list');
             }
             return view('frontend.destinations.index', [
-                'destinations'        => $formatted_destinations,
+                'destinations'        => $formatted_destinations->resolve(),
                 'page_title'          => $destinationSeoDetail->title ?? null,
                 'page_description'    => $destinationSeoDetail->description ?? null,
                 'breadcrumbs'         => $breadcrumbs,
