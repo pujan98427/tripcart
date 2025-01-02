@@ -96,7 +96,6 @@ class TripCacheService extends BaseCacheService
         $customTripInfo = $this->tourService->customTripInfo($tour);
         $this->redisService->set("$tour->slug-custom-trip-info", $customTripInfo);
     }
-
     public function resetCache($tour): void
     {
 
