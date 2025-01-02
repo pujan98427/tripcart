@@ -36,7 +36,7 @@
             @endif
 
             <div
-                class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+                class="container-1320 mx-auto flex flex-wrap trip-post-wrapper justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
             >
                 @foreach ($trips as $trip)
                     <div
@@ -99,7 +99,7 @@
                             <h3 class="text-tc_lg mt-2 tour-title">
                                 <a
                                     class="hover:text-[rgba(var(--primary-color-100),1)]"
-                                    aria-label="link"
+                                    aria-label="{{ $trip->name }}"
                                     href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 >
                                     {{ $trip->name }}
@@ -110,11 +110,11 @@
                             ></div>
                             <div class="">
                                 <ul
-                                    class="flex items-center flex-wrap gap-4 md:gap-7"
+                                    class="flex items-center trip-meta flex-wrap gap-4 md:gap-7"
                                 >
                                     @if ($trip->defaultPrice)
                                         <li
-                                            class="inline-flex items-center flex-nowrap"
+                                            class="inline-flex items-center price flex-nowrap"
                                         >
                                             <span
                                                 class="inline-flex items-center gap-2"
@@ -158,7 +158,7 @@
 
                                     @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                         <li
-                                            class="inline-flex items-center flex-nowrap"
+                                            class="inline-flex items-center duration flex-nowrap"
                                         >
                                             <span
                                                 class="inline-flex items-center gap-2"
@@ -199,7 +199,7 @@
 
                                     @if ($trip->difficultyLevel)
                                         <li
-                                            class="inline-flex items-center flex-nowrap"
+                                            class="inline-flex items-center difficulty flex-nowrap"
                                         >
                                             <span
                                                 class="inline-flex items-center gap-2"
@@ -239,7 +239,7 @@
             </div>
         </div>
         <div
-            class="mt-8 md:mt-14 px-4 text-center max-w-[326px] w-full mx-auto"
+            class="mt-8 md:mt-14 cta-button-wrapper px-4 text-center max-w-[326px] w-full mx-auto"
         >
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 <x-button

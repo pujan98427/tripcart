@@ -35,7 +35,7 @@
         @endif
 
         <div
-            class="container-1320 mx-auto flex flex-wrap justify-center gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
+            class="container-1320 mx-auto flex trip-post-wrapper flex-wrap justify-center gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
         >
             @foreach ($trips as $trip)
                 <div
@@ -73,7 +73,7 @@
                             />
                         @endif
 
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                        <div class="absolute bottom-0 trip-price left-0 right-0 p-4">
                             <span
                                 class="inline-flex items-end flex-wrap gap-2 flex-1 text-[rgb(var(--white-color))]"
                             >
@@ -117,7 +117,7 @@
                         <h3 class="text-tc_lg mt-2 tour-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                aria-label="link"
+                                aria-label="{{ $trip->name }}"
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
@@ -129,10 +129,10 @@
                             >
                             @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex duration text-tc_sm items-center flex-nowrap"
                                     >
                                         <span
-                                            class="inline-flex items-center gap-2 duration"
+                                            class="inline-flex items-center gap-2 "
                                         >
                                             <span class="icon">
                                                 <svg
@@ -179,7 +179,7 @@
 
                                 @if ($trip->defaultPrice && $trip->defaultPrice->max_pax)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm price items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
@@ -209,7 +209,7 @@
 
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm difficulty items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
@@ -242,7 +242,7 @@
                             <x-button
                                 link="true"
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
-                                class="py-3.5 px-6 block group relative w-full overflow-hidden text-center rounded-lg font-medium transition-all tour-btn"
+                                class="py-3.5 px-6 block group relative w-full overflow-hidden text-center  font-medium transition-all tour-btn"
                             >
                                 {{ $translations['View Details'] }}
                             </x-button>
@@ -252,7 +252,7 @@
             @endforeach
         </div>
         <div
-            class="mt-8 px-4 md:mt-14 text-center max-w-[326px] w-full mx-auto"
+            class="mt-8 px-4 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto"
         >
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 <x-button

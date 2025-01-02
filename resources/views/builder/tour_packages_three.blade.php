@@ -35,7 +35,7 @@
         @endif
 
         <div
-            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto flex flex-wrap trip-post-wrapper justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
             @foreach ($trips as $trip)
                 <div
@@ -100,7 +100,7 @@
                         <h3 class="text-tc_lg mt-2 tour-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                aria-label="link"
+                                aria-label="{{ $trip->name }}"
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
@@ -112,10 +112,10 @@
                             >
                             @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm duration items-center flex-nowrap"
                                     >
                                         <span
-                                            class="inline-flex items-center gap-2 duration"
+                                            class="inline-flex items-center gap-2 "
                                         >
                                             <span class="icon">
                                                 <svg
@@ -162,7 +162,7 @@
 
                                 @if ($trip->defaultPrice && $trip->defaultPrice->max_pax)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm price items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
@@ -192,7 +192,7 @@
 
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm difficulty items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
@@ -224,7 +224,7 @@
                         <div class="flex items-center flex-wrap justify-between gap-4">
                             @if ($trip->defaultPrice !== null)
                                 <span
-                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
+                                    class="inline-flex items-start price gap-2 flex-wrap max-w-[210px]"
                                 >
                                     @if ($trip->defaultPrice->crossed_price !== null)
                                         <del
@@ -252,7 +252,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+        <div class="mt-8 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto">
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 <x-button
                     link="true"
