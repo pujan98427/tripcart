@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\CacheService\TranslationCacheService;
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CustomFormRequest;
@@ -37,7 +38,8 @@ class PageController extends Controller
     use AgencyHomePage;
 
     public function __construct(private readonly UserPageBlockService $userPageBlockService, 
-                                private readonly RedisService $redisService)
+                                private readonly RedisService $redisService,
+                                private readonly TranslationCacheService $translationService)
     {
     }
 
@@ -148,23 +150,7 @@ class PageController extends Controller
             ->first();
         $translations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
-            $agencyTranslations = [];
-            if ($agency) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
-            }
-            $this->redisService->set('translations', $agencyTranslations);
+            $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
         if ($page) {

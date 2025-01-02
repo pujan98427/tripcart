@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
@@ -23,10 +24,12 @@ class DestinationFrontController extends Controller
 {
     use AgencyHomePage;
     protected $redisService;
+    protected $translationService;
 
     public function __construct()
     {
         $this->redisService = new RedisService();
+        $this->translationService = new TranslationCacheService();
     }
 
     public function index(Request $request)
@@ -50,23 +53,7 @@ class DestinationFrontController extends Controller
         
         $translations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
-            $agencyTranslations = [];
-            if ($agency) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
-            }
-            $this->redisService->set('translations', $agencyTranslations);
+            $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
         $breadcrumbs            = [
@@ -163,23 +150,7 @@ class DestinationFrontController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
-            $agencyTranslations = [];
-            if ($agency) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
-            }
-            $this->redisService->set('translations', $agencyTranslations);
+            $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
         if ($destination_url === $seo->destination) {
@@ -229,23 +200,7 @@ class DestinationFrontController extends Controller
         
         $translations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
-            $agencyTranslations = [];
-            if ($agency) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
-            }
-            $this->redisService->set('translations', $agencyTranslations);
+            $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
