@@ -19,7 +19,7 @@ class RedisService extends ClientRedisService
 
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return cache()->put($this->serviceKey($key), $value, $ttl);
+        return parent::set($this->serviceKey($key), $value, $ttl);
     }
 
     /**
@@ -32,7 +32,7 @@ class RedisService extends ClientRedisService
      */
     public function get(string $key): mixed
     {
-        return cache()->get($this->serviceKey($key));
+        return parent::get($this->serviceKey($key));
     }
 
     /**

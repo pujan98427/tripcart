@@ -19,8 +19,7 @@ class RedisService extends AgencyRedisService
 
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-//        set using laravel cache facade
-        return cache()->put($this->serviceKey($key), $value, $ttl);
+        return parent::set($this->serviceKey($key), $value, $ttl);
     }
 
 
@@ -34,8 +33,7 @@ class RedisService extends AgencyRedisService
      */
     public function get(string $key): mixed
     {
-//        get using laravel cache facade
-        return cache()->get($this->serviceKey($key));
+        return parent::get($this->serviceKey($key));
     }
 
     /**

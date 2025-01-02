@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Services\AgencyNavigationLinksService;
 use App\Traits\AgencyHomePage;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,7 @@ use Illuminate\Support\Collection;
 
 class Agency extends Model
 {
-    use HasFactory, AgencyHomePage, SoftDeletes;
+    use HasFactory, AgencyHomePage, SoftDeletes, Cacheable;
 
     protected $table = 'agencies';
 

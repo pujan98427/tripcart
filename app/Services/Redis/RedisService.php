@@ -3,6 +3,7 @@
 namespace App\Services\Redis;
 
 use Illuminate\Support\Facades\Redis;
+use Illuminate\Support\Facades\Cache;
 
 class RedisService
 {
@@ -21,33 +22,27 @@ class RedisService
     }
 
     /**
-     * Store a value in Redis with an optional expiration time.
+     * Store a value in the cache with an optional expiration time.
      *
-     * @param string $key The key under which the value is stored.
-     * @param mixed $value The value to store.
-     * @param int|null $ttl Optional expiration time in seconds.
-     * @return bool True if the operation was successful, false otherwise.
+     * @param string $key
+     * @param mixed $value
+     * @param int|null $ttl TTL in seconds. Defaults to 1 day (86400 seconds) if not provided.
+     * @return bool
      */
     public function set(string $key, $value, ?int $ttl = null): bool
     {
+        // Default TTL to 1 day (86400 seconds) if not provided
+        $ttl = $ttl ?? 86400;
+
         // If the value is null or empty, remove the key from the cache
         if (is_null($value) || $value === '' || (is_array($value) && empty($value)) || (is_object($value) && empty((array)$value))) {
             $this->delete($key);
             return false;
         }
 
-        // Encode only if the value is an object or an array
-        if (is_object($value) || is_array($value)) {
-            $value = json_encode($value);
-        }
-
-        // Set the value with or without TTL
-        $response = $ttl
-            ? Redis::setex($key, $ttl, $value)
-            : Redis::set($key, $value);
-
-        return (string)$response === 'OK';
+        return Cache::put($key, $value, $ttl);
     }
+
 
     /**
      * Retrieve a value from Redis by its key.
@@ -60,12 +55,7 @@ class RedisService
         if (!$this->exists($key)) {
             return null;
         }
-
-        $value = Redis::get($key);
-
-        // Attempt to decode JSON if applicable
-        $decoded = json_decode($value, true);
-        return (json_last_error() === JSON_ERROR_NONE) ? $decoded : $value;
+        return Cache::get($key);
     }
 
     /**
@@ -76,7 +66,7 @@ class RedisService
      */
     public function exists(string $key): bool
     {
-        return Redis::exists($key) > 0;
+        return Cache::has($key);
     }
 
     /**
@@ -90,7 +80,7 @@ class RedisService
         if (!$this->exists($key)) {
             return false;
         }
-        return Redis::del($key);
+        return Cache::forget($key);
     }
 
     /**
@@ -121,25 +111,5 @@ class RedisService
     {
         $ttl = Redis::ttl($key);
         return $ttl >= 0 ? $ttl : null;
-    }
-
-    public function hashGet($key, $hashField = null)
-    {
-        return Redis::hget($key, $hashField);
-    }
-
-    public function hashSet($key, $value, $hashField = null)
-    {
-        return Redis::hset($key, $hashField, $value);
-    }
-
-    public function setMultiple(array $payload)
-    {
-        return Redis::mset($payload);
-    }
-
-    public function getMultiple(array $keys)
-    {
-        return Redis::mget($keys);
     }
 }
