@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\Translation;
 use App\Models\User;
 use App\Services\GalleryService;
+use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,12 @@ use Illuminate\View\View;
 class AuthorController extends Controller
 {
     use AgencyHomePage;
+    protected $redisService;
+
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
 
     public function index(Request $request): View|RedirectResponse
     {
@@ -33,7 +40,27 @@ class AuthorController extends Controller
         $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations = Translation::pluck('english','keywords')->toArray();
+        $translations = $this->redisService->get('translations');
+        if (empty($agencyTranslations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $this->redisService->set('translations', $agencyTranslations);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs = [
             [
                 'url'   => $home_page_url,

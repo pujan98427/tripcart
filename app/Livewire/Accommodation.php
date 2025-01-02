@@ -6,6 +6,7 @@ use App\Models\Translation;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
+use App\Services\Redis\Client\RedisService;
 
 class Accommodation extends Component
 {
@@ -29,7 +30,28 @@ class Accommodation extends Component
     public function mount(Collection $tripRooms, string $currency, $oldData): void
     {
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
-        $translations = Translation::pluck('english','keywords')->toArray();
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($agencyTranslations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
 
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) use ($oldTripRooms) {
@@ -82,7 +104,28 @@ class Accommodation extends Component
     #[On('update-traveller-count')]
     public function updateTravellerCount(string $type, mixed $id = null): void
     {
-        $translations = Translation::pluck('english','keywords')->toArray();
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($agencyTranslations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity']                 = 0;
             $tripRoom['travellers_count']         = 0;

@@ -124,16 +124,27 @@ if (!function_exists('generateMonthlyArray')) {
         // Loop through each month from start to end date
         while ($startDate <= $endDate) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
-            if ($agency = agency()) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $translations = $translations->mapWithKeys(function ($translation) {
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }else{
-                $translations = Translation::pluck('english','keywords')->toArray();
+            $redisService = new ClientRedisService;
+            $translations = $redisService->get('translations');
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = [];
+                if ($agency = agency()) {
+                        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                        }])->get();
+                        $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                            // Check if agencyTranslations exists and has a translated_value
+                            $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                            // Use translated_value if present, otherwise fallback to the keyword
+                            return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                        })->toArray();
+                }
+                //check if agencyTranslation is empty array or not
+                if (empty($agencyTranslations)) {
+                    $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                }
+                $redisService->set('translations', $agencyTranslations);
+                $translations = $redisService->get('translations');
             }
             $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'

@@ -21,6 +21,7 @@ use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Client\RedisService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
@@ -35,7 +36,8 @@ class PageController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly UserPageBlockService $userPageBlockService)
+    public function __construct(private readonly UserPageBlockService $userPageBlockService, 
+                                private readonly RedisService $redisService)
     {
     }
 
@@ -144,7 +146,27 @@ class PageController extends Controller
             ->where('agency_id', $agency->id)
             ->wherePublished(!$isPreview)
             ->first();
-        $translations = Translation::pluck('english','keywords')->toArray();
+        $translations = $this->redisService->get('translations');
+        if (empty($agencyTranslations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $this->redisService->set('translations', $agencyTranslations);
+            $translations = $this->redisService->get('translations');
+        }
         if ($page) {
             if ($page->parent) {
                 if ($parentSlug !== $page->parent->slug) {
