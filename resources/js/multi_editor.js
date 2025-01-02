@@ -1,72 +1,75 @@
 import EditorJS from "@editorjs/editorjs";
-import Header from "@editorjs/header";
-import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
-import RawTool from "@editorjs/raw";
-import Quote from "@editorjs/quote";
-import Table from "@editorjs/table";
-import Checklist from "@editorjs/checklist";
-import NestedList from "@editorjs/nested-list";
-import Embed from "@editorjs/embed";
-import GalleryImage from "./editorjs/GalleryImage";
-import List from "@editorjs/list";
-import Marker from "@editorjs/marker";
-import Alert from "editorjs-alert";
-import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
-function initializeEditor(editorId, blocksId) {
+// Define an object mapping block types to their corresponding dynamic import functions
+const blocksUsed = {
+    header: () => import("@editorjs/header"),
+    delimiter: () => import("@editorjs/delimiter"),
+    link: () => import("@editorjs/link"),
+    raw: () => import("@editorjs/raw"),
+    quote: () => import("@editorjs/quote"),
+    table: () => import("@editorjs/table"),
+    checklist: () => import("@editorjs/checklist"),
+    image: () => import("./editorjs/GalleryImage"),
+    nestedList: () => import("@editorjs/nested-list"),
+    list: () => import("@editorjs/list"),
+    unorderedList: () => import("@editorjs/list"),
+    embed: () => import("@editorjs/embed"),
+    alert: () => import("editorjs-alert"),
+    iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
+    marker: () => import("@editorjs/marker")
+};
+
+// Function to fetch and configure tools dynamically based on the block names used in the editor
+async function getBlockConfig(blockNames) {
+    const result = {};
+    for (const blockName of blockNames) {
+        if (blocksUsed[blockName]) {
+            // Import the componnets dynamically
+            const module = await blocksUsed[blockName]();
+            // need to do similar work as in editor.js for the result
+            result[blockName] = {
+                class: module.default || module,
+                config: null
+            };
+        }
+    }
+    return result;
+}
+
+// Function to initialize an individual EditorJS instance
+async function initializeEditor(editorId, blocksId) {
     const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
+
+    const blockTypes = data.blocks.map(block => block.type);
+    const uniqueBlockTypes = [...new Set(blockTypes)];
+    const tools = await getBlockConfig(uniqueBlockTypes);
 
     return new EditorJS({
         holder: editorId,
         readOnly: true,
         data: data,
-        tools: {
-            header: Header,
-            delimiter: Delimiter,
-            link: LinkTool,
-            raw: RawTool,
-            quote: Quote,
-            table: {
-                class: Table,
-                inlineToolbar: true,
-            },
-            checklist: Checklist,
-            image: { class: GalleryImage, config: { readOnly: true } },
-            nestedList: NestedList,
-            list: {
-                class: List,
-                inlineToolbar: true,
-                config: {
-                    defaultStyle: "unordered",
-                },
-            },
-            unorderedList: {class: List,inlineToolbar: true},
-            embed: Embed,
-            alert: Alert,
-            iframe: Iframe,
-            Marker: {
-                class: Marker,
-                shortcut: 'CMD+SHIFT+M',
-            },
-        }
+        tools: tools
     });
 }
 
-function initializeEditors(editors) {
+// Function to initialize multiple EditorJS instances for a set of editors
+async function initializeEditors(editors) {
     const editorInstances = {};
 
-    editors.forEach((editor, index) => {
+    for (const [index, editor] of editors.entries()) {
         if (document.getElementById(editor.editorId) != null) {
-            editorInstances[`editor${index + 1}`] = initializeEditor(editor.editorId, editor.blocksId);
+            editorInstances[`editor${index + 1}`] = await initializeEditor(editor.editorId, editor.blocksId);
         }
-    });
+    }
 
     return editorInstances;
 }
 
-
-window.addEventListener("DOMContentLoaded", () => {
+// Add an event listener to initialize editors when the DOM content is fully loaded
+window.addEventListener("DOMContentLoaded", async () => {
+    // Fetch the list of editors from a global `window.editors` variable
     const editors = window.editors || [];
-    window.editorInstances = initializeEditors(editors);
+
+    // Initialize all editors and store their instances in a global `window.editorInstances` variable
+    window.editorInstances = await initializeEditors(editors);
 });
