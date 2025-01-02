@@ -9,30 +9,23 @@ use App\Models\PageSocialSeoSetting;
 use App\Models\TripDestination;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Destination\DestinationService;
+use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\DB;
 
 class TripDestinationCacheService extends BaseCacheService
 {
+    use ValidatesClassName;
     protected RedisService $redisService;
     protected DestinationService $destinationService;
     protected $model = TripDestination::class;
 
     public function __construct()
     {
+        parent::__construct();
         $this->redisService = new RedisService();
         $this->destinationService = new DestinationService();
-        $this->setClassName();
     }
 
-
-    protected function setClassName(): void
-    {
-        $modelName = class_basename($this->model);
-        $className = $modelName . 'CacheService';
-        if (get_class($this) !== "App\\CacheService\\$className") {
-            throw new \Exception("Class name must be $className");
-        }
-    }
     /**
      * Update the Redis cache for a given destination.
      *
