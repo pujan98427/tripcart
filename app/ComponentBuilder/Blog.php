@@ -32,8 +32,8 @@ class Blog extends ComponentBuilder
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         if ($pageToRender) {
             $count = $pageToRender=='blog_default'?3:5;
-            $paginated_posts = $this->redisService->get('homepage-post-list');
-            if (!$paginated_posts) {
+            $posts = $this->redisService->get('homepage-post-list');
+            if (!$posts) {
                 if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                         ->where('agency_id', $agencyId)
@@ -72,6 +72,7 @@ class Blog extends ComponentBuilder
                     return $post;
                 });
                 $this->redisService->set('homepage-post-list', $posts, 60);
+                $posts = $this->redisService->get('homepage-post-list');
             }
             $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
             return Blade::render('builder.' . $pageToRender,
