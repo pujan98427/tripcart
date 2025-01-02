@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-
+use App\Services\Redis\Client\RedisService as ClientRedisService;
+use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 /**
  * Generate the throttle key.
  *
@@ -518,11 +519,16 @@ if (!function_exists('agency')) {
     function agency($field = '')
     {
         if (!app()->runningInConsole()) {
+            $redisService = new ClientRedisService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
                 if (isDevEnv()) {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->first();
+                    $redisService->set('agency', Agency::first());
                 } else {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->filterByDomain()->first();
+                    $redisService->set('agency', Agency::filterByDomain()->first());
                 }
+                $agency = $redisService->get('agency');
+            }
             if (!$agency) {
                 return null;
             }
@@ -551,11 +557,15 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (auth()->check()) {
-            if ($field == 'id') {
-                return auth()->user()->agency_id;
+            $redisService = new ClientRedisService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
+                if ($field == 'id') {
+                    return auth()->user()->agency_id;
+                }
+                $redisService->set('agency', Agency::find(auth()->user()->agency_id));
+                $agency = $redisService->get('agency');
             }
-            $agency = [];
-            $agency = Agency::with('agencyValues')->find(auth()->user()->agency_id);
             if (!$agency) {
                 return null;
             }

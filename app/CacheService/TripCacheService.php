@@ -3,6 +3,7 @@
 namespace App\CacheService;
 
 use App\Http\Resources\Frontend\TripResource;
+use App\Models\Trip;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Traits\ValidatesClassName;
@@ -13,6 +14,7 @@ class TripCacheService extends BaseCacheService
     use ValidatesClassName;
     protected $redisService;
     protected $tourService;
+    protected $model = Trip::class;
 
     public function __construct()
     {
@@ -32,7 +34,7 @@ class TripCacheService extends BaseCacheService
         $tourDetails = $this->tourService->tripDetail($tour);
         if ($tourDetails) {
             $trip = (new TripResource($tourDetails))->resolve();
-            $this->redisService->set($tour->slug, ['data' => $trip]);
+            $this->redisService->set($tour->slug, $trip);
             $this->separateRelations($tourDetails);
             $this->pagable($tour);
             $this->seoMetaHeader($tourDetails);
@@ -43,8 +45,6 @@ class TripCacheService extends BaseCacheService
 
     public function separateRelations($tour): void
     {
-        // $des = $tour->destinations;
-        // dd($des->url);
         $this->redisService->set("$tour->slug-seo-setting", $tour->seoSetting);
         $this->redisService->set("$tour->slug-seo-social-setting", $tour->seoSocialSetting);
         $this->redisService->set("$tour->slug-faqs", $tour->faqs);
