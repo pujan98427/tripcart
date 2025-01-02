@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\CacheService\BlogPageCacheService;
+use App\CacheService\PostCacheService;
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CustomFormRequest;
@@ -21,6 +23,7 @@ use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Client\RedisService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
@@ -35,8 +38,11 @@ class PageController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly UserPageBlockService $userPageBlockService)
+    private RedisService $redisService;
+
+    public function __construct(private readonly UserPageBlockService $userPageBlockService, RedisService $redisService)
     {
+        $this->redisService = $redisService;
     }
 
     public function index(Request $request): View|RedirectResponse
@@ -138,14 +144,24 @@ class PageController extends Controller
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $isPreview           = explode('/', $request->path())[0] == "preview";
-        $page                = BlogPage::query()
-            ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
-            ->whereSlug($slug)
-            ->where('agency_id', $agency->id)
-            ->wherePublished(!$isPreview)
-            ->first();
-        $translations = Translation::pluck('english','keywords')->toArray();
-        if ($page) {
+
+        $blogPageCacheService = new BlogPageCacheService();
+        $page = $this->redisService->get($slug);
+        if (!$page) {
+            $page = BlogPage::query()
+                ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
+                ->whereSlug($slug)
+                ->where('agency_id', $agency->id)
+                ->wherePublished(!$isPreview)
+                ->first();
+            if ($page) {
+                $blogPageCacheService->cacheSingleBlogPage($page);
+                $page = $this->redisService->get($slug);
+            }
+        }
+
+        $translations = Translation::pluck('english', 'keywords')->toArray();
+        if ($page && get_class($page) == BlogPage::class) {
             if ($page->parent) {
                 if ($parentSlug !== $page->parent->slug) {
                     abort(404);
@@ -174,13 +190,7 @@ class PageController extends Controller
                 \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(),
                 $agency->user_id) : null;
-            $seoMataHeaders       = [];
-            $seoMataHeader        = $page->seoSetting ?: new \stdClass();
-            if ($page->seoSocialSetting) {
-                $seoMataHeader->socialSettings = $page->seoSocialSetting;
-                $mapper                        = new SeoMapper();
-                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
-            }
+            $seoMataHeaders       = $page->seoMetaHeaders;
 
             $pageable = [
                 'id'   => $page->id,
@@ -201,46 +211,26 @@ class PageController extends Controller
                 ]
             );
         } else {
-            $post = Post::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,parent_id,title,slug"])
-                ->whereSlug($slug)
-                ->where('agency_id', $agency->id)
-                ->wherePublished(!$isPreview)
-                ->first();
+            $postCacheService = new PostCacheService();
+            $post             = $this->redisService->get($slug);
+            if (!$post) {
+                $post = Post::query()
+                    ->where('agency_id', $agency->id)
+                    ->wherePublished(true)
+                    ->whereSlug($slug)
+                    ->first();
+                $postCacheService->cacheSinglePost($post);
+                $post = $this->redisService->get($slug);
+            }
 
             if (!$post || !is_null($parentSlug)) {
                 abort(404);
             }
 
-            $previousPost = Post::query()
-                ->wherePublished(true)
-                ->where('agency_id', $agency->id)
-                ->where("created_at", "<", $post->created_at)
-                ->latest("created_at")
-                ->first();
-
-            $nextPost = Post::query()
-                ->wherePublished(true)
-                ->where('agency_id', $agency->id)
-                ->where("created_at", ">", $post->created_at)
-                ->oldest("created_at")
-                ->first();
-
-            $relatedPosts = Post::query()
-                ->wherePublished(true)
-                ->where('agency_id', $agency->id)
-                ->withWhereHas('postCategories', function ($q) use ($post) {
-                    $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
-                })
-                ->where('posts.id', '!=', $post->id)
-                ->latest('created_at')
-                ->limit(6)
-                ->get()
-                ->map(function ($post) use ($agency) {
-                    $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
-
-                    return $post;
-                });
+            $previousPost   = $post->previousPost;
+            $nextPost       = $post->nextPost;
+            $relatedPosts   = $post->relatedPosts;
+            $seoMataHeaders = $post->seoMetaHeaders;
 
 
             $breadcrumbs = [
@@ -248,14 +238,6 @@ class PageController extends Controller
                 ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
                 ['url' => '#', 'label' => $post->title],
             ];
-
-            $seoMataHeaders = [];
-            $seoMataHeader  = $post->seoSetting ?: new \stdClass();
-            if ($post->seoSocialSetting) {
-                $seoMataHeader->socialSettings = $post->seoSocialSetting;
-                $mapper                        = new SeoMapper();
-                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
-            }
 
             $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description,
                 \agency("id"), true));
@@ -304,7 +286,7 @@ class PageController extends Controller
             ->pluck("label", "slug");
 
         // Extract known fields
-        $leadData         = $request->only(['name', 'email', 'custom_form_id', 'pageable_id', 'pageable_type']);
+        $leadData = $request->only(['name', 'email', 'custom_form_id', 'pageable_id', 'pageable_type']);
 
         // Extract other fields
         $otherDetails = $request->except(['name', 'email', 'custom_form_id', '_token', 'pageable_id', 'pageable_type']);
@@ -322,7 +304,8 @@ class PageController extends Controller
 
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
-                EmailContentFormattingService::sendMail($customFormSetting, $request->except(['pageable_id', 'pageable_type']), $agency,
+                EmailContentFormattingService::sendMail($customFormSetting,
+                    $request->except(['pageable_id', 'pageable_type']), $agency,
                     $customFormFields);
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));

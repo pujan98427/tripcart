@@ -11,7 +11,6 @@ use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class PostController extends Controller
@@ -66,20 +65,9 @@ class PostController extends Controller
             $this->postCacheService->updateCache($paginated_posts->first());
         } else {
             $paginated_posts = $paginatedCachedPosts;
-//            $paginated_posts = new LengthAwarePaginator($paginatedCachedPosts["data"], $paginatedCachedPosts["total"],
-//                $paginatedCachedPosts["per_page"], $paginatedCachedPosts["current_page"], [
-//                    'path'  => $paginatedCachedPosts["path"],
-//                    'page' => $paginatedCachedPosts["current_page"],
-//                ]);
         }
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
-//dd($posts);
-        // Fetch cached galleries and post categories for each post
-        foreach ($posts as $index => $post) {
-            $post["galleries"]       = $this->redisService->get("{$post['slug']}-galleries") ?? [];
-            $post["post_categories"] = $this->redisService->get("{$post['slug']}-post-categories") ?? [];
-            $posts[$index]           = $post;
-        }
+
         return view('livewire.blogs',
             compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
