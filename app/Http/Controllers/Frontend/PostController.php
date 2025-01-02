@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\PostCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
@@ -19,11 +20,13 @@ class PostController extends Controller
 
     private PostCacheService $postCacheService;
     private RedisService $redisService;
+    private TranslationCacheService $translationService;
 
-    public function __construct(PostCacheService $postCacheService, RedisService $redisService)
+    public function __construct(PostCacheService $postCacheService, RedisService $redisService, TranslationCacheService $translationService)
     {
-        $this->postCacheService = $postCacheService;
-        $this->redisService     = $redisService;
+        $this->postCacheService   = $postCacheService;
+        $this->redisService       = $redisService;
+        $this->translationService = $translationService;
     }
 
     public function blog(Request $request): View|RedirectResponse
@@ -37,11 +40,14 @@ class PostController extends Controller
             $agency = agency();
         }
         $domain              = $agency->domain;
-        $navigations         = $agency->navigationMenuProvider();
         $seo                 = $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = Translation::pluck('english', 'keywords')->toArray();
+        $translations        = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs         = [
             [
                 'url'   => $home_page_url,
@@ -69,6 +75,6 @@ class PostController extends Controller
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
 
         return view('livewire.blogs',
-            compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
+            compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\PostCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
@@ -18,6 +19,14 @@ use Illuminate\View\View;
 class AuthorController extends Controller
 {
     use AgencyHomePage;
+    protected $redisService;
+    protected $translationService;
+
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+        $this->translationService = new TranslationCacheService();
+    }
 
     private RedisService $redisService;
     private PostCacheService $postCacheService;
@@ -41,12 +50,16 @@ class AuthorController extends Controller
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
-        $navigations         = $agency->navigationMenuProvider();
-        $seo                 = $agency->user->seo;
-        $home_page_url       = $this->useAgencyHomePage($agency);
+
+        $seo = $agency->user->seo;
+        $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = Translation::pluck('english', 'keywords')->toArray();
-        $breadcrumbs         = [
+        $translations = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
+        $breadcrumbs = [
             [
                 'url'   => $home_page_url,
                 'label' => $seo->homepage_label ?: 'Home',
@@ -83,7 +96,6 @@ class AuthorController extends Controller
             return $post;
         });
 
-        return view('livewire.author_posts',
-            compact('navigations', 'breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
+        return view('livewire.author_posts', compact('breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
     }
 }

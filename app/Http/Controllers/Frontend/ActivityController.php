@@ -7,17 +7,20 @@ use App\Http\Controllers\Controller;
 use App\Models\Translation;
 use App\Models\TripActivity;
 use App\Services\Redis\Client\RedisService;
+use App\CacheService\TranslationCacheService;
 use Illuminate\Http\Request;
 
 class ActivityController extends Controller
 {
     protected TripActivityCacheService $activityCacheService;
     private RedisService $redisService;
+    private TranslationCacheService $translationService;
 
-    public function __construct(TripActivityCacheService $activityCacheService, RedisService $redisService)
+    public function __construct(TripActivityCacheService $activityCacheService, RedisService $redisService, TranslationCacheService $translationService)
     {
         $this->activityCacheService = $activityCacheService;
         $this->redisService         = $redisService;
+        $this->translationService         = $translationService;
     }
 
     public function index(Request $request)
@@ -33,7 +36,11 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = Translation::pluck('english', 'keywords')->toArray();
+        $translations        = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],
@@ -65,7 +72,6 @@ class ActivityController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'site_url'            => $site_url,
-                'navigations'         => $agency->navigationMenuProvider(),
                 "seoMataHeaders"      => $seoMetaHeaders ?? [],
             ]
         );

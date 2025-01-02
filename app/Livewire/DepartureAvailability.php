@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Translation;
+use App\Services\Redis\Client\RedisService;
 use Livewire\Component;
 
 class DepartureAvailability extends Component
@@ -33,7 +34,28 @@ class DepartureAvailability extends Component
         $this->isPreview = $isPreview;
         $this->inquiryFormInfo = $inquiryFormInfo;
         $this->soldOutFormInfo = $soldOutFormInfo;
-        $translations = Translation::pluck('english','keywords')->toArray();
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
         foreach ($this->dates['selectors'] as &$selector) {
             $date_explode = explode(' ', $selector['label']);
             $selector['translated_label'] = $translations[$date_explode[0]] . ' ' . $date_explode[1];

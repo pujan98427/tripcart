@@ -31,7 +31,7 @@
 @endsection
 
 @section("content")
-    @livewire("header", ["navigations" => $navigations])
+    @livewire("header")
 
     <div class="">
         <div

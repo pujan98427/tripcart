@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-
+use App\Services\Redis\Client\RedisService as ClientRedisService;
+use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 /**
  * Generate the throttle key.
  *
@@ -123,16 +124,27 @@ if (!function_exists('generateMonthlyArray')) {
         // Loop through each month from start to end date
         while ($startDate <= $endDate) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
-            if ($agency = agency()) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $translations = $translations->mapWithKeys(function ($translation) {
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }else{
-                $translations = Translation::pluck('english','keywords')->toArray();
+            $redisService = new ClientRedisService;
+            $translations = $redisService->get('translations');
+            if (empty($translations)) {
+                $agencyTranslations = [];
+                if ($agency = agency()) {
+                        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                        }])->get();
+                        $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                            // Check if agencyTranslations exists and has a translated_value
+                            $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                            // Use translated_value if present, otherwise fallback to the keyword
+                            return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                        })->toArray();
+                }
+                //check if agencyTranslation is empty array or not
+                if (empty($agencyTranslations)) {
+                    $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                }
+                $redisService->set('translations', $agencyTranslations);
+                $translations = $redisService->get('translations');
             }
             $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
@@ -518,11 +530,16 @@ if (!function_exists('agency')) {
     function agency($field = '')
     {
         if (!app()->runningInConsole()) {
+            $redisService = new ClientRedisService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
                 if (isDevEnv()) {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->first();
+                    $redisService->set('agency', Agency::first());
                 } else {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->filterByDomain()->first();
+                    $redisService->set('agency', Agency::filterByDomain()->first());
                 }
+                $agency = $redisService->get('agency');
+            }
             if (!$agency) {
                 return null;
             }
@@ -551,11 +568,15 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (auth()->check()) {
-            if ($field == 'id') {
-                return auth()->user()->agency_id;
+            $redisService = new ClientRedisService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
+                if ($field == 'id') {
+                    return auth()->user()->agency_id;
+                }
+                $redisService->set('agency', Agency::find(auth()->user()->agency_id));
+                $agency = $redisService->get('agency');
             }
-            $agency = [];
-            $agency = Agency::with('agencyValues')->find(auth()->user()->agency_id);
             if (!$agency) {
                 return null;
             }

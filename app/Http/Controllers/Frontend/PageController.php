@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\BlogPageCacheService;
 use App\CacheService\PostCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CustomFormRequest;
@@ -39,8 +40,9 @@ class PageController extends Controller
     use AgencyHomePage;
 
     private RedisService $redisService;
-
-    public function __construct(private readonly UserPageBlockService $userPageBlockService, RedisService $redisService)
+    public function __construct(private readonly UserPageBlockService $userPageBlockService, 
+                                private readonly RedisService $redisService,
+                                private readonly TranslationCacheService $translationService)
     {
         $this->redisService = $redisService;
     }
@@ -110,14 +112,13 @@ class PageController extends Controller
             return Redirect::to(env('APP_URL'));
         }
 
-        $navigations = $agency->navigationMenuProvider();
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain                 = $agency->domain;
         $seoMataHeaders         = $this->seoMetaHeaders();
         $agencyTitle            = $agency->title;
         return view('organization.home_builder',
-            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
+            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
     }
 
     public function seoMetaHeaders()
@@ -144,7 +145,6 @@ class PageController extends Controller
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $isPreview           = explode('/', $request->path())[0] == "preview";
-
         $blogPageCacheService = new BlogPageCacheService();
         $page = $this->redisService->get($slug);
         if (!$page) {
@@ -160,7 +160,11 @@ class PageController extends Controller
             }
         }
 
-        $translations = Translation::pluck('english', 'keywords')->toArray();
+        $translations = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
         if ($page && get_class($page) == BlogPage::class) {
             if ($page->parent) {
                 if ($parentSlug !== $page->parent->slug) {
@@ -206,7 +210,6 @@ class PageController extends Controller
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
                     'seoMataHeaders'      => $seoMataHeaders,
                 ]
             );
@@ -269,7 +272,6 @@ class PageController extends Controller
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'domain'              => $domain,
-                    'navigations'         => $agency->navigationMenuProvider(),
                     'seoMataHeaders'      => $seoMataHeaders,
                     'customFormIds'       => $customFormIds,
                 ]

@@ -37,7 +37,7 @@ class Activities extends ComponentBuilder
             else {
                 $activities = $this->activityRepository->getActivities($this->userId);
             }
-            $this->redisService->set('homepage-activities-list', $activities, 60);
+            $this->redisService->set('homepage-activities-list', $activities);
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
