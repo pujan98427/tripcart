@@ -6,6 +6,8 @@ use App\CacheService\AgencyCacheService;
 use App\CacheService\TranslationCacheService;
 use App\CacheService\TripCacheService;
 use App\CacheService\TripHighlightCacheService;
+use App\CacheService\TripInquiryFormCacheService;
+use App\CacheService\TripSoldOutFormCacheService;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Frontend\TripResource;
 use App\Services\Redis\Client\RedisService;
@@ -32,6 +34,8 @@ class TripFrontController extends Controller
     protected $redisService;
     protected $tripHighlight;
     protected $translationService;
+    protected $inquiryFormService;
+    protected $soldOutFormService;
 
     /**
      * TripFrontController constructor.
@@ -42,8 +46,10 @@ class TripFrontController extends Controller
      * @param RedisService $redisService
      * @param TripHighlightCacheService $tripHighlight
      * @param TranslationCacheService $translationService
+     * @param TripInquiryFormCacheService $inquiryFormService
+     * @param TripSoldOutFormCacheService $soldOutFormService
      */
-    public function __construct(CustomFormService $formService, AgencyCacheService $agencyService, TripCacheService $tourCacheService, RedisService $redisService, TripHighlightCacheService $tripHighlight, TranslationCacheService $translationService)
+    public function __construct(CustomFormService $formService, AgencyCacheService $agencyService, TripCacheService $tourCacheService, RedisService $redisService, TripHighlightCacheService $tripHighlight, TranslationCacheService $translationService, TripInquiryFormCacheService $inquiryFormService, TripSoldOutFormCacheService $soldOutFormService)
     {
         $this->formService = $formService;
         $this->agencyService = $agencyService;
@@ -51,6 +57,8 @@ class TripFrontController extends Controller
         $this->redisService = $redisService;
         $this->tripHighlight = $tripHighlight;
         $this->translationService = $translationService;
+        $this->inquiryFormService = $inquiryFormService;
+        $this->soldOutFormService = $soldOutFormService;
     }
 
     public function tripDetail(Request $request, $slug)
@@ -120,8 +128,8 @@ class TripFrontController extends Controller
                 }
                 $related_trips = $this->redisService->get("$slug-related-tours");
                 // Get the data for the inquiry form and sold out form
-                $inquiryFormData = $this->getFormDataAndId(TripInquiryForm::class);
-                $soldOutFormData = $this->getFormDataAndId(TripSoldOutForm::class);
+                $inquiryFormData = $this->redisService->get("trip-inquiry-form")??$this->tripInquiryForm();
+                $soldOutFormData = $this->redisService->get("trip-sold-out-form")??$this->soldOutForm();
                 $formId          = $inquiryFormData['formId'];
                 $inquiryFormInfo = $inquiryFormData['formInfo'];
                 $soldOutFormId   = $soldOutFormData['formId'];
@@ -196,60 +204,21 @@ class TripFrontController extends Controller
         }
     }
 
-    public function apiTest()
-    {
-        $trip = Trip::query()
-            ->with([
-                'galleries',
-                'itineraries.galleries',
-                'include_excludes',
-                'map',
-                'map.galleries',
-                'prices' => fn($query) => $query->with('groupDiscounts')
-            ])
-            ->where('agency_id', agency('id'))
-            ->whereSlug('trip-to-ebc')
-            ->whereIsActive(1)
-            ->whereInitialFactory(0)
-            ->first();
-
-        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
-            return [
-                //                'name'        => $item->title,
-                'name'        => $item->infoable->name,
-                'placeholder' => $item->infoable->placeholder,
-                'type'        => $item->infoable->type,
-                'icon'        => $item->infoable->icon,
-                'value'       => $item->value
-            ];
-        });
-
-        return new TripResource($trip);
-    }
-
     public function search()
     {
         return view('frontend.trip_search');
     }
 
-    public function getFormDataAndId($className)
+    public function tripInquiryForm()
     {
-        $formId   = null;
-        $formInfo = [];
-        $formData = $className::filterByAgency()->first();
-        if ($formData) {
-            $customForm = $this->formService->showClient($formData);
-            // Sending the custom form id to the frontend
-            $customFormData = CustomForm::with('fields')->find($formData->custom_form_id);
-            $formId         = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? $customFormData->id : null;
-            if ($customForm) {
-                $formInfo = $customForm;
-            }
-        }
-
-        return [
-            'formInfo' => $formInfo,
-            'formId'   => $formId
-        ];
+        $formData = TripInquiryForm::filterByAgency()->first();
+        $this->inquiryFormService->updateCache($formData);
+        return $this->redisService->get("trip-inquiry-form");
+    }
+    public function soldOutForm()
+    {
+        $formData = TripSoldOutForm::filterByAgency()->first();
+        $this->soldOutFormService->updateCache($formData);
+        return $this->redisService->get("trip-sold-out-form");
     }
 }
