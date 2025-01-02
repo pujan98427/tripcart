@@ -95,7 +95,7 @@ class TripFrontController extends Controller
                     $faq_schemas = $this->redisService->get("$slug-faq-schemas");
 
                     $translations = $this->redisService->get('translations');
-                    if (empty($agencyTranslations)) {
+                    if (!$translations) {
                         $this->translationService->setCache($agency);
                         $translations = $this->redisService->get('translations');
                     }
