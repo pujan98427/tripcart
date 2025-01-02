@@ -54,7 +54,7 @@
                                         @if($trip->defaultImage->thumbnail_path)
                                             src="{{$trip->defaultImage->thumbnail_path}}"
                                         @else
-                                            src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                        src={{ asset($trip->defaultImage->image->full_path) }}
                                         @endif
                                         class="rounded-t-2xl w-full aspect-[4/3] h-full object-cover"
                                         alt="{{ $trip->defaultImage->image->alt_text }}"
