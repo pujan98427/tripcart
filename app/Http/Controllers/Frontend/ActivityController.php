@@ -33,7 +33,27 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = Translation::pluck('english', 'keywords')->toArray();
+        $translations        = $this->redisService->get('translations');
+        if (empty($agencyTranslations)) {
+            $agencyTranslations = [];
+            if ($agency) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $this->redisService->set('translations', $agencyTranslations);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],

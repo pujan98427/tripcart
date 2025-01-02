@@ -9,7 +9,7 @@ class TranslationService
     public function loadRelations()
     {
         $agencyTranslations = [];
-        if ($agency = agency()) {
+        if ($agency = userAgency()) {
                 $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                     $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
                 }])->get();

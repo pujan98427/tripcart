@@ -149,7 +149,7 @@ class PageController extends Controller
         $translations = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
             $agencyTranslations = [];
-            if ($agency = agency()) {
+            if ($agency) {
                     $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
                         $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
                     }])->get();
