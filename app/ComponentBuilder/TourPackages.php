@@ -57,7 +57,7 @@ class TourPackages extends ComponentBuilder
             else {
                 $trips = $this->tripRepository->getTrips($this->userId,$count);
             }
-            $this->redisService->set('homepage-tour-list', $trips, 60);
+            $this->redisService->set('homepage-tour-list', $trips);
             $trips = $this->redisService->get('homepage-tour-list');
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');

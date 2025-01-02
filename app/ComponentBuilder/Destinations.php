@@ -36,7 +36,7 @@ class Destinations extends ComponentBuilder
             else {
                 $destinations = $this->destinationRepository->getDestinations($this->userId);
             }
-            $this->redisService->set('homepage-destination-list', $destinations, 60);
+            $this->redisService->set('homepage-destination-list', $destinations);
         }
         $longImageIndex = [1];
         for ($i = 1; $i < ((count($destinations)/4)*2+1); $i++) {

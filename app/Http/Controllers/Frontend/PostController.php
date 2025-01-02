@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\PostCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
@@ -20,11 +21,13 @@ class PostController extends Controller
 
     private PostCacheService $postCacheService;
     private RedisService $redisService;
+    private TranslationCacheService $translationService;
 
-    public function __construct(PostCacheService $postCacheService, RedisService $redisService)
+    public function __construct(PostCacheService $postCacheService, RedisService $redisService, TranslationCacheService $translationService)
     {
-        $this->postCacheService = $postCacheService;
-        $this->redisService     = $redisService;
+        $this->postCacheService   = $postCacheService;
+        $this->redisService       = $redisService;
+        $this->translationService = $translationService;
     }
 
     public function blog(Request $request): View|RedirectResponse
@@ -44,23 +47,7 @@ class PostController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations        = $this->redisService->get('translations');
         if (empty($agencyTranslations)) {
-            $agencyTranslations = [];
-            if ($agency) {
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                        // Check if agencyTranslations exists and has a translated_value
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        // Use translated_value if present, otherwise fallback to the keyword
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-            }
-            //check if agencyTranslation is empty array or not
-            if (empty($agencyTranslations)) {
-                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
-            }
-            $this->redisService->set('translations', $agencyTranslations);
+            $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
         $breadcrumbs         = [
