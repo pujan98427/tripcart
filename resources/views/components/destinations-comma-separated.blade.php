@@ -2,9 +2,9 @@
 
 <div class="flex max-[767px]:justify-between md:items-baseline  dest-list {{$class}} "  x-data="{showMoreData: false}"  x-cloak>
     @if ($showLabel)
-        <strong class="font-semibold   flex-[0_0_110px] ">{{ $translations['Destinations'] }}:</strong>
+        <strong class="font-semibold title  flex-[0_0_110px] ">{{ $translations['Destinations'] }}:</strong>
     @endif
-    <div    id="destinations-show-less-{{$tripId}}" x-show="!showMoreData" >
+    <div id="destinations-show-less-{{$tripId}}" class="dest-list-wrapper" x-show="!showMoreData" >
         @foreach ($destinations->slice(0,2) as $destination)
             <a href='{{ trailSlash($destination->url) }}' aria-label="link"  class=" hover:text-[rgb(var(--primary-color-100))]">
                 {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
@@ -22,7 +22,7 @@
         @endif
     </div>
 
-    <div  id="destinations-show-more-{{$tripId}}" x-show='showMoreData'
+    <div  id="destinations-show-more-{{$tripId}}" class="dest-list-wrapper" x-show='showMoreData'
     >
         @foreach ($destinations as $destination)
             <a href='{{ trailSlash($destination->url) }}' aria-label="link"   class=" hover:text-[rgb(var(--primary-color-100))]">
