@@ -44,8 +44,8 @@ class PostCacheService extends BaseCacheService
      */
     public function cacheSinglePost($model): void
     {
-        $this->redisService->set($model->slug, $model);
         $model = $this->postService->loadRelations($model);
+        $this->redisService->set($model->slug, $model);
         $this->separateRelations($model);
     }
 
@@ -63,7 +63,7 @@ class PostCacheService extends BaseCacheService
             ->latest()
             ->paginate(config('travel-sass.search_per_page'));
 
-        $this->redisService->set('paginated_posts', $paginated_posts);
+        $this->redisService->set('paginated_posts_'.(request('page') ?? 1), $paginated_posts);
         $posts = collect($paginated_posts->items())->map(function ($post) {
             $description  = json_decode($post->description, true);
             $post->blocks = is_array($description) ? ($description["blocks"] ?? []) : [];

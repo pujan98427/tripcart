@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
 use App\Models\Translation;
-use App\Services\BuilderFrontendService;
 use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
@@ -56,7 +55,7 @@ class PostController extends Controller
         ];
 
         // Check if paginated posts listing is cached
-        $paginatedCachedPosts = $this->redisService->get('paginated_posts');
+        $paginatedCachedPosts = $this->redisService->get('paginated_posts_'.(request('page') ?? 1));
         $posts = $this->redisService->get('posts_'.($request->page ?? 1));
         if (!$paginatedCachedPosts || !$posts) {
             $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
@@ -66,16 +65,15 @@ class PostController extends Controller
                 ->paginate(config('travel-sass.search_per_page'));
             $this->postCacheService->updateCache($paginated_posts->first());
         } else {
-            $paginated_posts = new LengthAwarePaginator($paginatedCachedPosts["data"], $paginatedCachedPosts["total"],
-                $paginatedCachedPosts["per_page"], $paginatedCachedPosts["current_page"], [
-                    'path'  => $paginatedCachedPosts["path"],
-                    'query' => [
-                        'page' => $paginatedCachedPosts["current_page"],
-                    ],
-                ]);
+            $paginated_posts = $paginatedCachedPosts;
+//            $paginated_posts = new LengthAwarePaginator($paginatedCachedPosts["data"], $paginatedCachedPosts["total"],
+//                $paginatedCachedPosts["per_page"], $paginatedCachedPosts["current_page"], [
+//                    'path'  => $paginatedCachedPosts["path"],
+//                    'page' => $paginatedCachedPosts["current_page"],
+//                ]);
         }
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
-
+//dd($posts);
         // Fetch cached galleries and post categories for each post
         foreach ($posts as $index => $post) {
             $post["galleries"]       = $this->redisService->get("{$post['slug']}-galleries") ?? [];

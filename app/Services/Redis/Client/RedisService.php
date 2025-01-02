@@ -3,6 +3,9 @@
 namespace App\Services\Redis\Client;
 use App\Services\Redis\RedisService as ClientRedisService;
 use Illuminate\Support\Str;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
+
 class RedisService extends ClientRedisService
 {
     /**
@@ -13,20 +16,23 @@ class RedisService extends ClientRedisService
      * @param int|null $ttl Optional expiration time in seconds.
      * @return bool True if the operation was successful, false otherwise.
      */
+
     public function set(string $key, $value, ?int $ttl = null): bool
     {
-        return parent::set($this->serviceKey($key), $value, $ttl);
+        return cache()->put($this->serviceKey($key), $value, $ttl);
     }
 
     /**
      * Retrieve a value from Redis for Client by its key.
      *
-     * @param string $key The key to retrieve the value for.
+     * @param  string  $key  The key to retrieve the value for.
      * @return mixed|null The value stored in Redis, or null if the key does not exist.
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
      */
-    public function get(string $key)
+    public function get(string $key): mixed
     {
-        return parent::get($this->serviceKey($key));
+        return cache()->get($this->serviceKey($key));
     }
 
     /**
