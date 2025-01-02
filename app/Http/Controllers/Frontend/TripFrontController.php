@@ -9,18 +9,13 @@ use App\CacheService\TripHighlightCacheService;
 use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Frontend\TripResource;
 use App\Services\Redis\Client\RedisService;
-use App\Models\CustomForm;
 use App\Models\Trip;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
-use App\Models\UserTripInfo;
 use App\Services\Form\CustomFormService;
-use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 
