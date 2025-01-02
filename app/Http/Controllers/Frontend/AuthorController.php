@@ -34,11 +34,7 @@ class AuthorController extends Controller
         if (!$author) {
             abort(404);
         }
-        $agency = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
-            ]),
-        ])->filterByDomain()->first();
+        $agency = agency();
         $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
