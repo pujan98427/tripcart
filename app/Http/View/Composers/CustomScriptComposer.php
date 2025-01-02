@@ -20,6 +20,13 @@ class CustomScriptComposer
         $customHeaders = $redisService->get('custom-script');
         if (!$customHeaders) {
             $customHeaders = Feature::select('custom_scripts_header', 'custom_scripts_body', 'custom_scripts_footer')->where(['agency_id' => agency('id'), 'is_custom_script_enabled' => true])->first();
+            if (!$customHeaders) {
+                $customHeaders = (object) [
+                    'custom_scripts_header' => '',
+                    'custom_scripts_body' => '',
+                    'custom_scripts_footer' => ''
+                ];
+            }
             $redisService->set('custom-script', $customHeaders);
         }
         $view->with('customHeaders', $customHeaders ?? []);
