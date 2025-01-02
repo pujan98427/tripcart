@@ -40,6 +40,8 @@ class TripCacheService extends BaseCacheService
             $this->seoMetaHeader($tourDetails);
             $this->faqSchemas($tourDetails);
             $this->relatedTours($tour);
+            $this->userTripInfo($tour);
+            $this->customTripInfo($tour);
         }
     }
 
@@ -83,6 +85,16 @@ class TripCacheService extends BaseCacheService
     {
         $relatedTours = $this->tourService->relatedTours($tour);
         $this->redisService->set("$tour->slug-related-tours", $relatedTours);
+    }
+    public function userTripInfo($tour): void
+    {        
+        $userTripInfo = $this->tourService->userTripInfo($tour);
+        $this->redisService->set("$tour->slug-user-trip-info", $userTripInfo);
+    }
+    public function customTripInfo($tour): void
+    {        
+        $customTripInfo = $this->tourService->customTripInfo($tour);
+        $this->redisService->set("$tour->slug-custom-trip-info", $customTripInfo);
     }
 
     public function resetCache($tour): void
