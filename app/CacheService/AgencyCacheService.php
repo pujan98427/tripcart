@@ -5,11 +5,12 @@ namespace App\CacheService;
 use App\Models\Agency;
 use App\Services\Redis\Agency\RedisService;
 use App\Traits\ValidatesClassName;
-use Illuminate\Support\Facades\Log;
+use App\Services\Booking\BookingService;
+use App\Traits\AgencyHomePage;
 
 class AgencyCacheService extends BaseCacheService
 {
-    use ValidatesClassName;
+    use ValidatesClassName, AgencyHomePage;
     protected $redisService;
     protected $model = Agency::class;
 
@@ -29,8 +30,18 @@ class AgencyCacheService extends BaseCacheService
     {
         $agency = $agency->load(['countryDetails', 'agencyValues', "defaultOfManyMenu" => fn($q) => $q->with([
             'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-        ]), "seo"]);
+        ]), "seo", "feature"]);
         $this->redisService->set('agency', $agency);
+        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $this->redisService->set('currency', $agency->currency);
+        $this->redisService->set('currency-code', $currencyCode);
+        $this->redisService->set('seo', $agency->seo);
+        $this->redisService->set('breadcrumb-settings', [
+            'enabled' => $agency->seo->is_breadcrumb_enabled,
+            'separator' => $agency->seo->breadcrumb_separator
+        ]);
+        $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
+        $this->redisService->set('feature', $agency->feature);
     }
 
     public function resetCache($agency): void {}

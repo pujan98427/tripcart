@@ -3,11 +3,9 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\TripCacheService;
+use App\CacheService\TripHighlightCacheService;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\Frontend\TripResource;
-use App\Http\Resources\SeoMapper;
-use App\Models\Agency;
 use App\Services\Redis\Client\RedisService;
 use App\Models\CustomForm;
 use App\Models\CustomTripInfo;
@@ -17,15 +15,12 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
 use App\Models\UserTripInfo;
-use App\Services\Booking\BookingService;
 use App\Services\Form\CustomFormService;
 use App\Services\ReviewRetrivalService;
 use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\URL;
 
 class TripFrontController extends Controller
 {
@@ -34,6 +29,7 @@ class TripFrontController extends Controller
     protected $formService;
     protected $tourCacheService;
     protected $redisService;
+    protected $tripHighlight;
 
     /**
      * TripFrontController constructor.
@@ -41,12 +37,14 @@ class TripFrontController extends Controller
      * @param CustomFormService $formService
      * @param TripCacheService $tourCacheService
      * @param RedisService $redisService
+     * @param TripHighlightCacheService $tripHighlight
      */
-    public function __construct(CustomFormService $formService, TripCacheService $tourCacheService, RedisService $redisService)
+    public function __construct(CustomFormService $formService, TripCacheService $tourCacheService, RedisService $redisService, TripHighlightCacheService $tripHighlight)
     {
         $this->formService = $formService;
         $this->tourCacheService = $tourCacheService;
         $this->redisService = $redisService;
+        $this->tripHighlight = $tripHighlight;
     }
 
     public function tripDetail(Request $request, $slug)
@@ -55,20 +53,21 @@ class TripFrontController extends Controller
         if (session()->has('payment-success-trip')) {
             session()->forget('payment-success-trip');
         }
-        $trip_url                       = $isPreview ? explode('/', $request->path())[1] : explode(
-            '/',
-            $request->path()
-        )[0];
+        $trip_url = $isPreview ? explode('/', $request->path())[1] : explode('/', $request->path())[0];
         $agency = agency();
-        $highlight                 = null;
-        $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
+        $highlight = null;
+        $highlightData = $this->redisService->get("trip-highlight");
+        if (!$highlightData) {
+            $this->tripHighlight->updateCache(TripHighlight::where('agency_id', $agency->id)->first());
+            $highlightData = $this->redisService->get("trip-highlight");
+        }
         if ($highlightData) {
             $highlight = $highlightData->description;
         }
 
-        $seo      = $agency->seo;
-        $currency = $agency->currency;
-        $currency_code = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $seo = $this->redisService->get('seo');
+        $currency = $this->redisService->get('currency');
+        $currencyCode = $this->redisService->get('currency-code');
 
         if ($trip_url === $seo->trip) {
             // if($isPreview){
@@ -78,22 +77,16 @@ class TripFrontController extends Controller
             // }
             $trip = $this->redisService->get($slug);
             if (!$trip) {
-                $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
-                $this->tourCacheService->updateCache($trip);
+                $this->tourCacheService->updateCache(Trip::where('agency_id', $agency->id)->whereSlug($slug)->first());
                 $trip = $this->redisService->get($slug);
             }
 
             if ($trip) {
-                $pageable = $this->redisService->get("$slug-pagable");
-                $seoMataHeaders = $this->redisService->get("$slug-seo-meta-header");
-
+                $pagable = $this->redisService->get("$slug-pagable");
+                $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
                 $faq_schemas = $this->redisService->get("$slug-faq-schemas");
-
-                $breadcrumb_settings = [
-                    'enabled' => $seo->is_breadcrumb_enabled,
-                    'separator' => $seo->breadcrumb_separator
-                ];
-                $home_page_url       = $this->useAgencyHomePage($agency);
+                $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                $home_page_url = $this->redisService->get("home-page-url");
                 $translations = Translation::pluck('english', 'keywords')->toArray();
                 $breadcrumbs = [
                     [
@@ -109,29 +102,10 @@ class TripFrontController extends Controller
                         'label' => $trip['name']
                     ]
                 ];
-                $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip['id'])->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                    if ($item->infoable && $item->infoable->status) {
-                        return $this->getCustomizedTripInfoArr(
-                            $item->infoable,
-                            $item->value,
-                            $trip,
-                            $seo,
-                            $home_page_url
-                        );
-                    }
-                });
+                $savedInfos = $this->redisService->get("$slug-user-trip-info");
 
-                if (count($savedInfos) < 1) {
-                    $savedInfos = CustomTripInfo::where(
-                        'agency_id',
-                        $agency->id
-                    )->whereStatus(true)->orderBy('order')->get()->map(function ($item) use (
-                        $trip,
-                        $seo,
-                        $home_page_url
-                    ) {
-                        return $this->getCustomizedTripInfoArr($item, $item->value, $trip, $seo, $home_page_url);
-                    });
+                if ($savedInfos && count($savedInfos) < 1) {
+                    $savedInfos = $this->redisService->get("$slug-custom-trip-info");
                 }
                 $related_trips = $this->redisService->get("$slug-related-tours");
                 // Get the data for the inquiry form and sold out form
@@ -143,7 +117,7 @@ class TripFrontController extends Controller
                 $soldOutFormInfo = $soldOutFormData['formInfo'];
 
                 // Getting the site key of recaptcha
-                $feature = $agency->feature;
+                $feature = $this->redisService->get("feature");
                 $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
 
                 $review_label        = null;
@@ -337,13 +311,13 @@ class TripFrontController extends Controller
                 }
                 return view('frontend.trip_detail', [
                     'agency'              => $agency,
-                    'pageable'            => $pageable,
+                    'pageable'            => $pagable,
                     'seo'                 => $seo,
                     'faq_schemas'         => $faq_schemas,
                     'itineraries'         => $trip['itineraries'],
                     //                    'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
+                    'breadcrumb_settings' => $breadcrumbSettings,
                     'tripType'            => $trip['type'],
                     'hours'               => $trip['hours'],
                     'minutes'             => $trip['minutes'],
@@ -365,10 +339,10 @@ class TripFrontController extends Controller
                     'cutOfDetail'         => $trip['cutOfDetail'],
                     'groupDiscounts'      => $trip['groupDiscounts'],
                     'currency'            => $currency,
-                    'currency_code'       => strtoupper($currency_code),
+                    'currency_code'       => strtoupper($currencyCode),
                     'highlight'           => $highlight,
                     'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders"      => $seoMataHeaders,
+                    "seoMataHeaders"      => $seoMetaHeaders,
                     "inquiryFormInfo"     => $inquiryFormInfo,
                     "related_trips"       => $related_trips,
                     "formId"              => $formId,
