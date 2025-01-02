@@ -29,11 +29,14 @@ class TranslationCacheService extends BaseCacheService
      */
     public function updateCache($translation): void
     {
-        //cache activity details
         $translation_data = $this->translationService->loadRelations();
         $this->redisService->set('translations', $translation_data);
     }
-
+    public function setCache($agency = null): void
+    {
+        $translation_data = $this->translationService->loadRelations($agency);
+        $this->redisService->set('translations', $translation_data);
+    }
     public function resetCache($translation): void
     {
         $this->redisService->delete('translations');
