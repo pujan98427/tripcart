@@ -44,8 +44,8 @@ class PostCacheService extends BaseCacheService
      */
     public function cacheSinglePost($model): void
     {
-        $this->redisService->set($model->slug, $model);
         $model = $this->postService->loadRelations($model);
+        $this->redisService->set($model->slug, $model);
         $this->separateRelations($model);
     }
 
