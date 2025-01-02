@@ -39,6 +39,10 @@ const props = defineProps({
         type: String,
         required: false,
     },
+    seoTripData: {
+        type: String,
+        required: false,
+    },
     currentComponent: {
         type: String,
         required: true,
@@ -203,9 +207,8 @@ function toggleContentEditable() {
                 </button>
             </div>
         </div>
-
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink :url="tripUrl" :darkColor="true" v-if="useTrip.generalTrip.name !==''" />
+            <PreviewLink :url="tripUrl" :darkColor="true" v-if="useTrip.generalTrip.name !=='' && props.seoTripData !=='' "  />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
