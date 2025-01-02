@@ -59,6 +59,9 @@ class TripFrontController extends Controller
     public function tripDetail(Request $request, $slug)
     {
         $isPreview = explode('/', $request->path())[0] == "preview";
+        if ($isPreview && !session()->has('guest_session_id')) {
+            abort(404);
+        }
         if (session()->has('payment-success-trip')) {
             session()->forget('payment-success-trip');
         }
@@ -79,11 +82,6 @@ class TripFrontController extends Controller
         $currencyCode = $this->redisService->get('currency-code');
 
         if ($trip_url === $seo->trip) {
-            // if($isPreview){
-            //     $trip_by_slug_cache_name = "trip_by_preview_slug_{$slug}_".clientDomainKey();
-            // }else{
-            //     $trip_by_slug_cache_name = "trip_by_slug_{$slug}_".clientDomainKey();
-            // }
             $trip = $this->redisService->get($slug);
             if (!$trip) {
                 $this->tourCacheService->updateCache(Trip::where('agency_id', $agency->id)->whereSlug($slug)->first());
@@ -91,112 +89,111 @@ class TripFrontController extends Controller
             }
 
             if ($trip) {
-                $pagable = $this->redisService->get("$slug-pagable");
-                $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
-                $faq_schemas = $this->redisService->get("$slug-faq-schemas");
+                if ((bool) $trip['is_published'] == !$isPreview) {
+                    $pagable = $this->redisService->get("$slug-pagable");
+                    $seoMetaHeaders = $this->redisService->get("$slug-seo-meta-header");
+                    $faq_schemas = $this->redisService->get("$slug-faq-schemas");
 
-                $translations = $this->redisService->get('translations');
-                if (empty($agencyTranslations)) {
-                    $this->translationService->setCache($agency);
                     $translations = $this->redisService->get('translations');
-                }
-                $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
-                $home_page_url = $this->redisService->get("home-page-url");
-                $breadcrumbs = [
-                    [
-                        'url'   => $home_page_url,
-                        'label' => $seo->homepage_label ?: 'Home'
-                    ],
-                    [
-                        'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                        'label' => $translations['tour'] ?? 'Tour'
-                    ],
-                    [
-                        'url'   => null,
-                        'label' => $trip['name']
-                    ]
-                ];
-                $savedInfos = $this->redisService->get("$slug-user-trip-info");
+                    if (empty($agencyTranslations)) {
+                        $this->translationService->setCache($agency);
+                        $translations = $this->redisService->get('translations');
+                    }
+                    $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
+                    $home_page_url = $this->redisService->get("home-page-url");
+                    $breadcrumbs = [
+                        [
+                            'url'   => $home_page_url,
+                            'label' => $seo->homepage_label ?: 'Home'
+                        ],
+                        [
+                            'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
+                            'label' => $translations['tour'] ?? 'Tour'
+                        ],
+                        [
+                            'url'   => null,
+                            'label' => $trip['name']
+                        ]
+                    ];
+                    $savedInfos = $this->redisService->get("$slug-user-trip-info");
 
-                if ($savedInfos && count($savedInfos) < 1) {
-                    $savedInfos = $this->redisService->get("$slug-custom-trip-info");
-                }
-                $related_trips = $this->redisService->get("$slug-related-tours");
-                // Get the data for the inquiry form and sold out form
-                $inquiryFormData = $this->redisService->get("trip-inquiry-form")??$this->tripInquiryForm();
-                $soldOutFormData = $this->redisService->get("trip-sold-out-form")??$this->soldOutForm();
-                $formId          = $inquiryFormData['formId'];
-                $inquiryFormInfo = $inquiryFormData['formInfo'];
-                $soldOutFormId   = $soldOutFormData['formId'];
-                $soldOutFormInfo = $soldOutFormData['formInfo'];
+                    if ($savedInfos && count($savedInfos) < 1) {
+                        $savedInfos = $this->redisService->get("$slug-custom-trip-info");
+                    }
+                    $related_trips = $this->redisService->get("$slug-related-tours");
+                    // Get the data for the inquiry form and sold out form
+                    $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
+                    $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
+                    $formId          = $inquiryFormData['formId'];
+                    $inquiryFormInfo = $inquiryFormData['formInfo'];
+                    $soldOutFormId   = $soldOutFormData['formId'];
+                    $soldOutFormInfo = $soldOutFormData['formInfo'];
 
-                // Getting the site key of recaptcha
-                $feature = $this->redisService->get("feature");
-                $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+                    // Getting the site key of recaptcha
+                    $feature = $this->redisService->get("feature");
+                    $siteKey = $feature && $feature->is_reCaptcha_enabled && $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
 
-                $reviews = $this->redisService->get("reviews");
-                if (!$reviews) {
-                    $this->agencyService->updateReviewCache($agency);
                     $reviews = $this->redisService->get("reviews");
-                }
+                    if (!$reviews) {
+                        $this->agencyService->updateReviewCache($agency);
+                        $reviews = $this->redisService->get("reviews");
+                    }
 
-                return view('frontend.trip_detail', [
-                    'agency'              => $agency,
-                    'pageable'            => $pagable,
-                    'seo'                 => $seo,
-                    'faq_schemas'         => $faq_schemas,
-                    'itineraries'         => $trip['itineraries'],
-                    //                    'decodedtripDescription' => $decodedDescription,
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumbSettings,
-                    'tripType'            => $trip['type'],
-                    'hours'               => $trip['hours'],
-                    'minutes'             => $trip['minutes'],
-                    'tripTitle'           => $trip['title'],
-                    'durationType'        => $trip['duration_type'],
-                    'itinerary_title'     => $trip['itinerary_title'],
-                    'tripDescription'     => $trip['description'],
-                    'tripInfos'           => $savedInfos,
-                    'pricing'             => $trip['pricing'],
-                    'galleries'           => $trip['galleries'],
-                    'slide_galleries'     => $trip['slide_galleries'],
-                    'hasIncludeExcludes'  => $trip['hasIncludeExcludes'],
-                    'includeExcludes'     => $trip['includeExcludes'],
-                    'map'                 => $trip['map'],
-                    'faq_section_title'   => $trip['faq_section_title'],
-                    'faqs'                => $trip['faqs'],
-                    'other_info'          => $trip['other_info'],
-                    'dates'               => $trip['dates'],
-                    'cutOfDetail'         => $trip['cutOfDetail'],
-                    'groupDiscounts'      => $trip['groupDiscounts'],
-                    'currency'            => $currency,
-                    'currency_code'       => strtoupper($currencyCode),
-                    'highlight'           => $highlight,
-                    'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders"      => $seoMetaHeaders,
-                    "inquiryFormInfo"     => $inquiryFormInfo,
-                    "related_trips"       => $related_trips,
-                    "formId"              => $formId,
-                    "tripadvisor_reviews" => $reviews['tripadvisor_reviews'],
-                    "google_reviews"      => $reviews['google_reviews'],
-                    "trustpilot_reviews"  => $reviews['trustpilot_reviews'],
-                    "review_label"        => $reviews['review_label'],
-                    "review_count"        => $reviews['review_count'],
-                    "rating_value"        => $reviews['rating_value'],
-                    "best_rating"         => $reviews['best_rating'],
-                    "worst_rating"        => $reviews['worst_rating'],
-                    "rating_schemas"      => $reviews['rating_schemas'],
-                    "soldOutFormInfo"     => $soldOutFormInfo,
-                    "soldOutFormId"       => $soldOutFormId,
-                    "siteKey"             => $siteKey,
-                    "preview"             => $isPreview,
-                ]);
-            } else {
-                abort(404);
+                    return view('frontend.trip_detail', [
+                        'agency'              => $agency,
+                        'pageable'            => $pagable,
+                        'seo'                 => $seo,
+                        'faq_schemas'         => $faq_schemas,
+                        'itineraries'         => $trip['itineraries'],
+                        //                    'decodedtripDescription' => $decodedDescription,
+                        'breadcrumbs'         => $breadcrumbs,
+                        'breadcrumb_settings' => $breadcrumbSettings,
+                        'tripType'            => $trip['type'],
+                        'hours'               => $trip['hours'],
+                        'minutes'             => $trip['minutes'],
+                        'tripTitle'           => $trip['title'],
+                        'durationType'        => $trip['duration_type'],
+                        'itinerary_title'     => $trip['itinerary_title'],
+                        'tripDescription'     => $trip['description'],
+                        'tripInfos'           => $savedInfos,
+                        'pricing'             => $trip['pricing'],
+                        'galleries'           => $trip['galleries'],
+                        'slide_galleries'     => $trip['slide_galleries'],
+                        'hasIncludeExcludes'  => $trip['hasIncludeExcludes'],
+                        'includeExcludes'     => $trip['includeExcludes'],
+                        'map'                 => $trip['map'],
+                        'faq_section_title'   => $trip['faq_section_title'],
+                        'faqs'                => $trip['faqs'],
+                        'other_info'          => $trip['other_info'],
+                        'dates'               => $trip['dates'],
+                        'cutOfDetail'         => $trip['cutOfDetail'],
+                        'groupDiscounts'      => $trip['groupDiscounts'],
+                        'currency'            => $currency,
+                        'currency_code'       => strtoupper($currencyCode),
+                        'highlight'           => $highlight,
+                        'navigations'         => $agency->navigationMenuProvider(),
+                        "seoMataHeaders"      => $seoMetaHeaders,
+                        "inquiryFormInfo"     => $inquiryFormInfo,
+                        "related_trips"       => $related_trips,
+                        "formId"              => $formId,
+                        "tripadvisor_reviews" => $reviews['tripadvisor_reviews'],
+                        "google_reviews"      => $reviews['google_reviews'],
+                        "trustpilot_reviews"  => $reviews['trustpilot_reviews'],
+                        "review_label"        => $reviews['review_label'],
+                        "review_count"        => $reviews['review_count'],
+                        "rating_value"        => $reviews['rating_value'],
+                        "best_rating"         => $reviews['best_rating'],
+                        "worst_rating"        => $reviews['worst_rating'],
+                        "rating_schemas"      => $reviews['rating_schemas'],
+                        "soldOutFormInfo"     => $soldOutFormInfo,
+                        "soldOutFormId"       => $soldOutFormId,
+                        "siteKey"             => $siteKey,
+                        "preview"             => $isPreview,
+                    ]);
+                }
             }
-        } else {
-            abort(404);
         }
+        abort(404);
     }
 
     public function search()
