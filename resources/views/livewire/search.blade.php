@@ -80,7 +80,7 @@
 
 <div>
     <div class="border-b border-[rgb(var(--base-color-30))]">
-        @livewire('header', ['navigations' => $navigations])
+        @livewire('header')
     </div>
     <div class="">
         <div class="container-1320 mx-auto">

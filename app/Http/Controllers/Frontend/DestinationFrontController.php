@@ -52,7 +52,7 @@ class DestinationFrontController extends Controller
         $breadcrumb_settings    = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         
         $translations = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -108,7 +108,6 @@ class DestinationFrontController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => $homeUrl . '/' . $seo->destination,
-                'navigations'         => $agency->navigationMenuProvider(),
                 "seoMataHeaders"      => $seoMataHeaders
             ]);
     }
@@ -149,7 +148,7 @@ class DestinationFrontController extends Controller
         $difficulty_levels = DifficultyLevel::where('agency_id', $agency->id)->withCount('trips')->get();
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -199,7 +198,7 @@ class DestinationFrontController extends Controller
         $difficulty_levels = DifficultyLevel::where('agency_id', $agency->id)->withCount('trips')->get();
         
         $translations = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }

@@ -37,7 +37,7 @@ class ActivityController extends Controller
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations        = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -72,7 +72,6 @@ class ActivityController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'site_url'            => $site_url,
-                'navigations'         => $agency->navigationMenuProvider(),
                 "seoMataHeaders"      => $seoMetaHeaders ?? [],
             ]
         );

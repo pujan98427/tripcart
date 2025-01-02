@@ -108,14 +108,13 @@ class PageController extends Controller
             return Redirect::to(env('APP_URL'));
         }
 
-        $navigations = $agency->navigationMenuProvider();
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain                 = $agency->domain;
         $seoMataHeaders         = $this->seoMetaHeaders();
         $agencyTitle            = $agency->title;
         return view('organization.home_builder',
-            compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
+            compact('domain', 'renderedHtmlComponents', 'seoMataHeaders', 'agencyTitle'));
     }
 
     public function seoMetaHeaders()
@@ -149,7 +148,7 @@ class PageController extends Controller
             ->wherePublished(!$isPreview)
             ->first();
         $translations = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -204,7 +203,6 @@ class PageController extends Controller
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
                     'seoMataHeaders'      => $seoMataHeaders,
                 ]
             );
@@ -295,7 +293,6 @@ class PageController extends Controller
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'domain'              => $domain,
-                    'navigations'         => $agency->navigationMenuProvider(),
                     'seoMataHeaders'      => $seoMataHeaders,
                     'customFormIds'       => $customFormIds,
                 ]

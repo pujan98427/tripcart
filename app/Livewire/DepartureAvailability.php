@@ -36,7 +36,7 @@ class DepartureAvailability extends Component
         $this->soldOutFormInfo = $soldOutFormInfo;
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
                     $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {

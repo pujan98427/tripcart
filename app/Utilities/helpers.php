@@ -126,7 +126,7 @@ if (!function_exists('generateMonthlyArray')) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
             $redisService = new ClientRedisService;
             $translations = $redisService->get('translations');
-            if (empty($agencyTranslations)) {
+            if (empty($translations)) {
                 $agencyTranslations = [];
                 if ($agency = agency()) {
                         $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {

@@ -169,7 +169,6 @@ class TripFrontController extends Controller
                     'currency'            => $currency,
                     'currency_code'       => strtoupper($currencyCode),
                     'highlight'           => $highlight,
-                    'navigations'         => $agency->navigationMenuProvider(),
                     "seoMataHeaders"      => $seoMetaHeaders,
                     "inquiryFormInfo"     => $inquiryFormInfo,
                     "related_trips"       => $related_trips,

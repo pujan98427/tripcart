@@ -32,7 +32,7 @@ class Accommodation extends Component
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
                     $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
@@ -106,7 +106,7 @@ class Accommodation extends Component
     {
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $agencyTranslations = [];
             if ($agency = agency()) {
                     $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {

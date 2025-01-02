@@ -41,12 +41,11 @@ class PostController extends Controller
             $agency = agency();
         }
         $domain              = $agency->domain;
-        $navigations         = $agency->navigationMenuProvider();
         $seo                 = $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations        = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -88,6 +87,6 @@ class PostController extends Controller
             $posts[$index]           = $post;
         }
         return view('livewire.blogs',
-            compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
+            compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 }

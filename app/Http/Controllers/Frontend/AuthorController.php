@@ -39,12 +39,11 @@ class AuthorController extends Controller
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
-        $navigations = $agency->navigationMenuProvider();
         $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $translations = $this->redisService->get('translations');
-        if (empty($agencyTranslations)) {
+        if (empty($translations)) {
             $this->translationService->setCache($agency);
             $translations = $this->redisService->get('translations');
         }
@@ -77,6 +76,6 @@ class AuthorController extends Controller
             return $post;
         });
 
-        return view('livewire.author_posts', compact('navigations', 'breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
+        return view('livewire.author_posts', compact('breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
     }
 }

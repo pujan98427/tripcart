@@ -66,7 +66,6 @@ class Search extends Component
     public $showAllActivityFilters = false;
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
-    public $navigations = [];
     public $params = [];
 
     public function mount(): void
@@ -127,7 +126,6 @@ class Search extends Component
         }
 
 
-        $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;
 
         $this->userId = $agency->user->id;

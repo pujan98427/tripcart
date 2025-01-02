@@ -56,7 +56,7 @@
     </style>
 @endpush
 @section("content")
-    @livewire("header", ["navigations" => $navigations])
+    @livewire("header")
 
     {{-- Image gallery Section --}}
 

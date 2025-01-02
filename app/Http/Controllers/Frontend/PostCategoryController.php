@@ -39,7 +39,6 @@ class PostCategoryController extends Controller
 //        $category->description    = ($category->description['blocks'][0]['data']['text']) ?? '';
         $category->featured_image = $category->galleries->count() ? GalleryService::getFullStorageImagePath($category->galleries->first()->full_path) : null;
 
-        $navigations         = $agency->navigationMenuProvider();
         $seo                 = $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -85,6 +84,6 @@ class PostCategoryController extends Controller
             return $post;
         });
 
-        return view('livewire.post_categories', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'category', 'posts', 'paginated_posts'));
+        return view('livewire.post_categories', compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'category', 'posts', 'paginated_posts'));
     }
 }
