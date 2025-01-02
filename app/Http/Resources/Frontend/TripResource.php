@@ -111,6 +111,7 @@ class TripResource extends JsonResource
             'cutOfDetail'        => $this->cutOfDetail,
             'dates'              => $trip_date_service,
             'difficulty_level'   => $this->difficultyLevel,
+            'is_published'   => $this->is_published,
         ];
     }
 
