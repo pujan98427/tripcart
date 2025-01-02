@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\QueryFilters\SearchPost;
 use App\QueryFilters\SearchPostCategory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
