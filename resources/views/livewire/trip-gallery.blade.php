@@ -5,7 +5,7 @@
         >
             @foreach ($slide_galleries as $index => $gallery)
                 <a
-                    class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] single-image {{ $index >= 5 ? "hidden" : "" }}"
+                    class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] main-image {{ $index >= 5 ? "hidden" : "" }}"
                     aria-label="link"
                     data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}"
