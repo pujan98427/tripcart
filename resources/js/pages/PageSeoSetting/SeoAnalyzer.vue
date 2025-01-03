@@ -421,7 +421,7 @@ const mapTripDetails = (data) => {
 const mapBlocks = (blocks) => {
     return blocks
         ? blocks.map((block) => {
-              if (!block) return;
+              if (block === undefined) return;
               if (block.type === "nestedList") {
                   return {
                       id: "list-" + Math.floor(Math.random() * 10000),
