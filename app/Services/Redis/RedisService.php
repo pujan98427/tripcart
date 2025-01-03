@@ -82,10 +82,11 @@ class RedisService
         }
         return Cache::forget($key);
     }
-    
+
     public function flushAll(string $pattern): int
     {
-        Redis::select(1);
+//        Redis::select(1);
+        Redis::select(config('database.redis.cache.database', 1));
         $cursor = 0;
         $keys = [];
 
