@@ -254,5 +254,14 @@ class AgencyCacheService extends BaseCacheService
             ]
         );
     }
-    public function resetCache($agency): void {}
+    public function resetCache($agency): void {
+        $this->redisService->delete('agency');
+        $this->redisService->delete('currency');
+        $this->redisService->delete('currency-code');
+        $this->redisService->delete('seo');
+        $this->redisService->delete('breadcrumb-settings');
+        $this->redisService->delete('home-page-url');
+        $this->redisService->delete('feature');
+        $this->redisService->delete('reviews');
+    }
 }

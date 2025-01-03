@@ -98,6 +98,26 @@ class TripCacheService extends BaseCacheService
     }
     public function resetCache($tour): void
     {
-
+        $this->redisService->delete($tour->slug);
+        $this->redisService->delete("$tour->slug-seo-setting");
+        $this->redisService->delete("$tour->slug-seo-social-setting");
+        $this->redisService->delete("$tour->slug-faqs");
+        $this->redisService->delete("$tour->slug-galleries");
+        $this->redisService->delete("$tour->slug-map");
+        $this->redisService->delete("$tour->slug-itineraries");
+        $this->redisService->delete("$tour->slug-include-excludes");
+        $this->redisService->delete("$tour->slug-prices");
+        $this->redisService->delete("$tour->slug-cut-of-detail");
+        $this->redisService->delete("$tour->slug-destinations");
+        $this->redisService->delete("$tour->slug-activities");
+        $this->redisService->delete("$tour->slug-difficulty-level");
+        $this->redisService->delete("$tour->slug-default-image");
+        $this->redisService->delete("$tour->slug-default-price");
+        $this->redisService->delete("$tour->slug-pagable");
+        $this->redisService->delete("$tour->slug-seo-meta-header");
+        $this->redisService->delete("$tour->slug-faq-schemas");
+        $this->redisService->delete("$tour->slug-related-tours");
+        $this->redisService->delete("$tour->slug-user-trip-info");
+        $this->redisService->delete("$tour->slug-custom-trip-info");
     }
 }

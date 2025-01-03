@@ -33,5 +33,8 @@ class SeoCacheService extends BaseCacheService
         ]);
     }
 
-    public function resetCache($seo): void {}
+    public function resetCache($seo): void {
+        $this->redisService->delete('seo');
+        $this->redisService->delete('breadcrumb-settings');
+    }
 }

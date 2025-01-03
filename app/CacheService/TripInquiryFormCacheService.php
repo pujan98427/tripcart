@@ -46,5 +46,7 @@ class TripInquiryFormCacheService extends BaseCacheService
         ]);
     }
 
-    public function resetCache($form): void {}
+    public function resetCache($form): void {
+        $this->redisService->delete('trip-inquiry-form');
+    }
 }

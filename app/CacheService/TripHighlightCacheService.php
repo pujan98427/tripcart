@@ -32,6 +32,6 @@ class TripHighlightCacheService extends BaseCacheService
 
     public function resetCache($highlight): void
     {
-
+        $this->redisService->delete('trip-highlight');
     }
 }
