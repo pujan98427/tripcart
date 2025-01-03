@@ -214,8 +214,10 @@ class PageController extends Controller
                     ->wherePublished(true)
                     ->whereSlug($slug)
                     ->first();
-                $postCacheService->cacheSinglePost($post);
-                $post = $this->redisService->get($slug);
+                if ($post) {
+                    $postCacheService->cacheSinglePost($post);
+                    $post = $this->redisService->get($slug);
+                }
             }
 
             if (!$post || !is_null($parentSlug)) {
