@@ -45,10 +45,16 @@ class PriceController extends Controller
         })
             ->all();
 
-        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug', 'is_default'])->mapWithKeys(function ($category) {
-            return [$category->slug => $category->is_default];
-        })
-            ->all();
+//        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug', 'is_default'])->mapWithKeys(function ($category) {
+//            return [$category->slug => $category->is_default];
+//        })
+//            ->all();
+
+        $categoryDefaultValue = TripPriceCategory::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('is_default', 1)
+            ->first();
+
 
         try {
             DB::beginTransaction();
@@ -65,11 +71,10 @@ class PriceController extends Controller
                 if (!empty($price['crossedPrice']) && ($price['crossedPrice'] <= $price['sellingPrice'])) {
                     return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
                 }
-
                 $tripPrice = TripPrice::create([
                     'trip_id'                => $trip->id,
                     'trip_price_category_id' => $categoryArray[$price['for']],
-                    'is_default'             => $categoryDefaultValue[$price['for']],
+                    'is_default'             => $categoryDefaultValue->slug === $price['for'],
                     'selling_price'          => $price['sellingPrice'],
                     'selling_type'           => $price['sellingType'],
                     'crossed_price'          => $price['crossedPrice'],
