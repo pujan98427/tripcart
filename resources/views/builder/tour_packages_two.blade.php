@@ -54,7 +54,7 @@
                                     width="{{ $trip->defaultImage->image->width }}"
                                     height="{{ $trip->defaultImage->image->height }}"
                                     @if($trip->defaultImage->thumbnail_path)
-                                        src="{{$trip->defaultImage->thumbnail_path}}"
+                                        src="{{asset($trip->defaultImage->thumbnail_path)}}"
                                     @else
                                     src={{ asset($trip->defaultImage->image->full_path) }}
                                     @endif

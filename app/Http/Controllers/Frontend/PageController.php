@@ -98,11 +98,7 @@ class PageController extends Controller
         }
 
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
-        $agency = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
-            ]),
-        ])->filterByDomain()->first();
+        $agency = agency();
 
         if (!$agency) {
             return Redirect::to(env('APP_URL'));
@@ -218,8 +214,10 @@ class PageController extends Controller
                     ->wherePublished(true)
                     ->whereSlug($slug)
                     ->first();
-                $postCacheService->cacheSinglePost($post);
-                $post = $this->redisService->get($slug);
+                if ($post) {
+                    $postCacheService->cacheSinglePost($post);
+                    $post = $this->redisService->get($slug);
+                }
             }
 
             if (!$post || !is_null($parentSlug)) {

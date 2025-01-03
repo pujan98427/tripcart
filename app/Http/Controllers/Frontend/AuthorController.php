@@ -20,21 +20,14 @@ class AuthorController extends Controller
 {
     use AgencyHomePage;
     protected $redisService;
+    protected $postCacheService;
     protected $translationService;
 
-    public function __construct()
-    {
-        $this->redisService = new RedisService();
-        $this->translationService = new TranslationCacheService();
-    }
-
-    private RedisService $redisService;
-    private PostCacheService $postCacheService;
-
-    public function __construct(RedisService $redisService, PostCacheService $postCacheService)
+    public function __construct(RedisService $redisService, PostCacheService $postCacheService, TranslationCacheService $translationService)
     {
         $this->redisService     = $redisService;
         $this->postCacheService = $postCacheService;
+        $this->translationService = new TranslationCacheService();
     }
 
     public function index(Request $request): View|RedirectResponse

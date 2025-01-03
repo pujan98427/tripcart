@@ -24,6 +24,7 @@ use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -36,6 +37,7 @@ class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
+        private readonly RedisService $redisService,
     ) {}
 
     public function index(Request $request)
@@ -180,6 +182,7 @@ class TripController extends Controller
                 JSON_THROW_ON_ERROR
             );
             $trip->update($validatedData);
+            $this->redisService->delete('homepage-tour-list');
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
@@ -203,7 +206,7 @@ class TripController extends Controller
     public function destroy(string $slug): JsonResponse
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
-
+        $this->redisService->delete('homepage-tour-list');
         $trip->forceDelete();
 
         return ApiResponse::noContent();
@@ -257,6 +260,7 @@ class TripController extends Controller
     public function deleteSelectedTrips(Request $request): JsonResponse
     {
         Trip::where('agency_id', userAgency('id'))->whereIn('slug', $request->trip_slugs)->forceDelete();
+        $this->redisService->delete('homepage-tour-list');
 
         return ApiResponse::noContent();
     }
@@ -351,7 +355,7 @@ class TripController extends Controller
 
         $trip->is_active = 1;
         $trip->save();
-
+        $this->redisService->delete('homepage-tour-list');
         return ApiResponse::noContent();
     }
 
@@ -365,7 +369,7 @@ class TripController extends Controller
 
         $trip->is_active = 0;
         $trip->save();
-
+        $this->redisService->delete('homepage-tour-list');
         return ApiResponse::noContent();
     }
 

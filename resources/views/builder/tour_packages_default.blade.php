@@ -52,7 +52,7 @@
                                     <img
                                         loading="lazy"
                                         @if($trip->defaultImage->thumbnail_path)
-                                            src="{{$trip->defaultImage->thumbnail_path}}"
+                                            src="{{asset($trip->defaultImage->thumbnail_path)}}"
                                         @else
                                         src={{ asset($trip->defaultImage->image->full_path) }}
                                         @endif
