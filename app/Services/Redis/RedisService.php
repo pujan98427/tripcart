@@ -94,10 +94,8 @@ class RedisService
             list($cursor, $foundKeys) = Redis::scan($cursor, 'match', $prefix);
             $keys = array_merge($keys, $foundKeys);
         } while ($cursor != 0);
-        // dd($keys);
         foreach ($keys as $key) {
-            // $this->delete(Str::afterLast($key, '_cache_:'));
-            Redis::del($key);
+            Cache::forget(Str::afterLast($key, '_cache_:'));
         }
         return count($keys);
     }

@@ -75,7 +75,8 @@ class RedisService extends AgencyRedisService
      */
     public function flushAll(string $key=null): int
     {
-        return parent::flushAll($this->serviceKey($key??'*'));
+        $key = $key?$this->serviceKey($key):authUserDomainKey().'*';
+        return parent::flushAll($key);
     }
     /**
      * Get the agency-specific domain key prefix.
