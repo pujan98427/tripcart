@@ -17,7 +17,7 @@ const blocksUsed = {
         return {
             default: class CustomEditorJSEmbed extends Embed.default {
                 render() {
-                    this.element = Embed.prototype.render.call(this);
+                    this.element = Embed.default.prototype.render.call(this);
 
                     if (!this.data.caption) {
                         this.element.removeChild(this.element.lastChild);
@@ -37,42 +37,42 @@ const blocksUsed = {
 function getModuleValues(module, blockName) {
     let values = null;
     switch (blockName) {
-        case "table":
-            values = {
-                class: module.default || module,
-                inlineToolbar: true,
-            };
-            break;
+    case "table":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+        };
+        break;
         
-        case "image":
-            values = {
-                class: module.default || module,
-                config: { readOnly: true },
-            };
-            break;
+    case "image":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
+        };
+        break;
         
-        case "marker":
-            values = {
-                class: module.default || module,
-                shortcut: "CMD+SHIFT+M",
-            };
-            break;
+    case "marker":
+        values = {
+            class: module.default || module,
+            shortcut: "CMD+SHIFT+M",
+        };
+        break;
         
-        case "list":
-            values = {
-                class: module.default || module,
-                inlineToolbar: true,
-                config: {
-                    defaultStyle: "unordered",
-                },
-            };
-            break;
+    case "list":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+            config: {
+                defaultStyle: "unordered",
+            },
+        };
+        break;
         
-        default:
-            values = {
-                class: module.default || module,
-            };
-            break;
+    default:
+        values = {
+            class: module.default || module,
+        };
+        break;
     }
     return values;
 }
@@ -84,10 +84,6 @@ async function getBlockConfig(blockNames) {
         if (blocksUsed[blockName]) {
             // Import the componnets dynamically
             const module = await blocksUsed[blockName]();
-            // result[blockName] = {
-            //     class: module.default || module,
-            //     config: null,
-            // };
             result[blockName] = getModuleValues(module, blockName);
         }
     }
@@ -106,14 +102,14 @@ async function initializeEditor(blocks = {}) {
         dataBlock = blocks;
     }
 
+    // Get the different block types used in the overall editor
     const blockTypes = dataBlock.blocks.map((block) => block.type);
-    
+
+    // Get only unique block types from used components
     const uniqueBlockTypes = [...new Set(blockTypes)];
     
+    // Get the used tools dynamically in required format 
     const tools = await getBlockConfig(uniqueBlockTypes);
-
-    console.log(tools);
-
 
     window.editor = new EditorJS({
         holder: "editorjs",
