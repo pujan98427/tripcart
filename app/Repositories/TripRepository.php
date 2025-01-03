@@ -21,10 +21,11 @@ class TripRepository
         //return trip with default image and is_active and show trips having discount if trip_filter value is based on discount otherwise having tripIds if present
         if ($trip_filter=='tours_on_discount') {
             return Trip::query()
-                ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                ->with(['destinations', 'defaultImage','defaultImage.image','defaultPrice','difficultyLevel'])
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->whereHas('defaultPrice', fn($query) => $query->whereColumn('crossed_price','>', 'selling_price'))
@@ -33,10 +34,11 @@ class TripRepository
                 ->get();
         }elseif ($trip_filter=='latest_tours') {
             return Trip::query()
-                ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                ->with(['destinations', 'defaultImage','defaultImage.image','defaultPrice','difficultyLevel'])
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->limit($no_of_trips)
@@ -45,10 +47,11 @@ class TripRepository
         }
         else{
             return Trip::query()
-                ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                ->with(['destinations', 'defaultImage','defaultImage.image','defaultPrice','difficultyLevel'])
                 ->where([
                     'initial_factory' => false,
                     'is_active' => true,
+                    'is_published' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
                 ->whereIn('id', $tripIds)

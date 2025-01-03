@@ -10,6 +10,7 @@ use App\Models\TripActivity;
 use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -21,6 +22,7 @@ class ActivityController extends Controller
 {
     public function __construct(
         private readonly ActivityRepository $activityRepository,
+        private readonly RedisService $redisService,
     ) {}
 
     public function index(Request $request): AnonymousResourceCollection
@@ -55,7 +57,7 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
-
+        $this->redisService->delete('homepage-activities-list');
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
@@ -99,6 +101,7 @@ class ActivityController extends Controller
             GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
+        $this->redisService->delete('homepage-activities-list');
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 
@@ -110,6 +113,7 @@ class ActivityController extends Controller
                 ['galleryable_id', $activity->id],
                 ['galleryable_type', TripActivity::class],
             ])->delete();
+            $this->redisService->delete('homepage-activities-list');
 
             $activity->delete();
         }
@@ -129,6 +133,7 @@ class ActivityController extends Controller
     {
         $agency = userAgency();
         TripActivity::where('agency_id', $agency->id)->whereIn('slug', $request->activity_slugs)->delete();
+        $this->redisService->delete('homepage-activities-list');
         ApiResponse::noContent(200);
     }
 

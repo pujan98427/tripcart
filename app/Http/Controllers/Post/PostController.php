@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Response\ApiResponse;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -22,6 +23,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
+    protected RedisService $redisService;
+
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
 
     public function index(): AnonymousResourceCollection
     {
@@ -47,6 +54,7 @@ class PostController extends Controller
                 GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
             }
             DB::commit();
+            $this->redisService->delete('homepage-post-list');
             return ApiResponse::success([
                 'id'    => $post->id,
                 'label' => $post->title,
@@ -91,6 +99,7 @@ class PostController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);
         }
         $post->update($validatedData);
+        $this->redisService->delete('homepage-post-list');
 
         return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
     }
@@ -102,6 +111,7 @@ class PostController extends Controller
                 ['galleryable_id', $post->id],
                 ['galleryable_type', Post::class],
             ])->delete();
+            $this->redisService->delete('homepage-post-list');
 
             $post->delete();
         }
@@ -121,6 +131,7 @@ class PostController extends Controller
     {
         $agency = userAgency();
         Post::where('agency_id', $agency->id)->whereIn('slug', $request->post_slugs)->delete();
+        $this->redisService->delete('homepage-post-list');
         ApiResponse::noContent();
     }
 

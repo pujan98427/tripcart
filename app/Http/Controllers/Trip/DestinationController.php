@@ -10,6 +10,7 @@ use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -21,6 +22,7 @@ class DestinationController extends Controller
 {
     public function __construct(
         private readonly DestinationRepository $destinationRepository,
+        private readonly RedisService $redisService,
     )
     {
     }
@@ -40,6 +42,7 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
+        $this->redisService->delete('homepage-destination-list');
         return ApiResponse::success([
             'label'        => $destination->name,
             'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
@@ -76,6 +79,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
+        $this->redisService->delete('homepage-destination-list');
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
@@ -87,6 +91,7 @@ class DestinationController extends Controller
                 ['galleryable_id', $destination->id],
                 ['galleryable_type', TripDestination::class],
             ])->delete();
+            $this->redisService->delete('homepage-destination-list');
             $destination->delete();
         }
 
@@ -124,6 +129,7 @@ class DestinationController extends Controller
         if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
+        $this->redisService->delete('homepage-destination-list');
         ApiResponse::noContent();
     }
 
