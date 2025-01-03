@@ -4,7 +4,7 @@ namespace App\Services\Redis;
 
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Cache;
-
+use Illuminate\Support\Str;
 class RedisService
 {
     /**
@@ -82,6 +82,25 @@ class RedisService
         }
         return Cache::forget($key);
     }
+    
+    public function flushAll(string $pattern): int
+    {
+        Redis::select(1);
+        $cursor = 0;
+        $keys = [];
+
+        $prefix = env('REDIS_PREFIX').slug(env('APP_NAME'))."_cache_:$pattern";
+        do {
+            list($cursor, $foundKeys) = Redis::connection()->scan($cursor, 'match', $prefix);
+            $keys = array_merge($keys, $foundKeys);
+        } while ($cursor != 0);
+        foreach ($keys as $key) {
+            // $this->delete(Str::afterLast($key, '_cache_:'));
+            Redis::del($key);
+        }
+        return count($keys);
+    }
+
 
     /**
      * Retrieve detailed information about a key in Redis.
