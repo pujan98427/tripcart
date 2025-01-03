@@ -367,10 +367,11 @@ async function SaveCustomDomain() {
                         <PaymentUpgradeAlert
                             :padding="true"
                             :margin="'mt-14'"
+                            button-label="Select a Plan"
                             v-if="!authStore.user.has_subscription"
-                            >Custom domain feature is only available for
-                            subscribed users. Upgrade your plan to use this
-                            feature.</PaymentUpgradeAlert
+                            >Custom domain feature is available for subscribed
+                            users only. Please upgrade to a paid plan to enable
+                            this feature.</PaymentUpgradeAlert
                         >
                     </div>
                     <div
