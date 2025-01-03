@@ -34,6 +34,7 @@ const blocksUsed = {
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
 };
 
+// Getting tools in formatted way 
 function getModuleValues(module, blockName) {
     let values = null;
     switch (blockName) {

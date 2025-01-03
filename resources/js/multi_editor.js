@@ -19,6 +19,7 @@ const blocksUsed = {
     marker: () => import("@editorjs/marker"),
 };
 
+// Getting tools in formatted way
 function getModuleValues(module, blockName) {
     let values = null;
     switch (blockName) {
