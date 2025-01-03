@@ -5,7 +5,7 @@ const blocksUsed = {
     header: () => import("@editorjs/header"),
     delimiter: () => import("@editorjs/delimiter"),
     link: () => import("@editorjs/link"),
-    raw: () => import("@editorjs/raw"),
+    RawTool: () => import("@editorjs/raw"),
     quote: () => import("@editorjs/quote"),
     table: () => import("@editorjs/table"),
     checklist: () => import("@editorjs/checklist"),
@@ -16,8 +16,51 @@ const blocksUsed = {
     embed: () => import("@editorjs/embed"),
     alert: () => import("editorjs-alert"),
     iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
-    marker: () => import("@editorjs/marker")
+    marker: () => import("@editorjs/marker"),
 };
+
+function getModuleValues(module, blockName) {
+    let values = null;
+    switch (blockName) {
+    case "table":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+        };
+        break;
+
+    case "image":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
+        };
+        break;
+
+    case "marker":
+        values = {
+            class: module.default || module,
+            shortcut: "CMD+SHIFT+M",
+        };
+        break;
+
+    case "list":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+            config: {
+                defaultStyle: "unordered",
+            },
+        };
+        break;
+
+    default:
+        values = {
+            class: module.default || module,
+        };
+        break;
+    }
+    return values;
+}
 
 // Function to fetch and configure tools dynamically based on the block names used in the editor
 async function getBlockConfig(blockNames) {
@@ -26,11 +69,7 @@ async function getBlockConfig(blockNames) {
         if (blocksUsed[blockName]) {
             // Import the componnets dynamically
             const module = await blocksUsed[blockName]();
-            // need to do similar work as in editor.js for the result
-            result[blockName] = {
-                class: module.default || module,
-                config: null
-            };
+            result[blockName] = getModuleValues(module, blockName);
         }
     }
     return result;
@@ -38,17 +77,24 @@ async function getBlockConfig(blockNames) {
 
 // Function to initialize an individual EditorJS instance
 async function initializeEditor(editorId, blocksId) {
-    const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
+    const data = JSON.parse(
+        document.getElementById(blocksId).value.replace("&quot;", "") || "{}",
+    );
 
-    const blockTypes = data.blocks.map(block => block.type);
+    // Get the different block types used in the overall editor
+    const blockTypes = data.blocks.map((block) => block.type);
+
+    // Get only unique block types from used components
     const uniqueBlockTypes = [...new Set(blockTypes)];
+
+    // Get the used tools dynamically in required format
     const tools = await getBlockConfig(uniqueBlockTypes);
 
     return new EditorJS({
         holder: editorId,
         readOnly: true,
         data: data,
-        tools: tools
+        tools: tools,
     });
 }
 
@@ -58,7 +104,10 @@ async function initializeEditors(editors) {
 
     for (const [index, editor] of editors.entries()) {
         if (document.getElementById(editor.editorId) != null) {
-            editorInstances[`editor${index + 1}`] = await initializeEditor(editor.editorId, editor.blocksId);
+            editorInstances[`editor${index + 1}`] = await initializeEditor(
+                editor.editorId,
+                editor.blocksId,
+            );
         }
     }
 
