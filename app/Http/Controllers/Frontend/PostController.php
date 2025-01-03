@@ -12,7 +12,6 @@ use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class PostController extends Controller
