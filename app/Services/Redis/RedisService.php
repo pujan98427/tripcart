@@ -91,9 +91,10 @@ class RedisService
 
         $prefix = env('REDIS_PREFIX').slug(env('APP_NAME'))."_cache_:$pattern";
         do {
-            list($cursor, $foundKeys) = Redis::connection()->scan($cursor, 'match', $prefix);
+            list($cursor, $foundKeys) = Redis::scan($cursor, 'match', $prefix);
             $keys = array_merge($keys, $foundKeys);
         } while ($cursor != 0);
+        // dd($keys);
         foreach ($keys as $key) {
             // $this->delete(Str::afterLast($key, '_cache_:'));
             Redis::del($key);
