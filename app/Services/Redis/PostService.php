@@ -20,27 +20,20 @@ class PostService
                             $q->select(['id', 'title', 'slug']);
                         }
                     ]);
-            }
+            },
+            "seoSetting",
+            "seoSocialSetting",
+            "author"
         ]);
     }
 
 
-    public function seoMetaHeader()
+    public function seoMetaHeader(Post $post)
     {
         $seoMataHeaders = [];
-        $seoMataHeader  = PageSeoSetting::filterByAgency()
-            ->filterByActivity()
-            ->whereNull('seoable_id')
-            ->first() ?: new \stdClass();
-
-        $socialSettings = PageSocialSeoSetting::with('galleries')
-            ->filterByAgency()
-            ->filterByActivity()
-            ->whereNull('seoable_id')
-            ->get();
-
-        if ($socialSettings) {
-            $seoMataHeader->socialSettings = $socialSettings;
+        $seoMataHeader  = $post->seoSetting ?: new \stdClass();
+        if ($post->seoSocialSetting) {
+            $seoMataHeader->socialSettings = $post->seoSocialSetting;
             $mapper                        = new SeoMapper();
             $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }

@@ -71,7 +71,7 @@ class Blog extends ComponentBuilder
                     $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
                     return $post;
                 });
-                $this->redisService->set('homepage-post-list', $posts, 60);
+                $this->redisService->set('homepage-post-list', $posts);
                 $posts = $this->redisService->get('homepage-post-list');
             }
             $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));

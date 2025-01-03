@@ -4,6 +4,7 @@ namespace App\Http\View\Composers;
 
 use App\Models\Feature;
 use Illuminate\View\View;
+use App\Services\Redis\Client\RedisService;
 
 class CustomScriptComposer
 {
@@ -15,10 +16,19 @@ class CustomScriptComposer
      */
     public function compose(View $view)
     {
-        if ($agency = agency()) {
-            $customHeaders = Feature::select('custom_scripts_header', 'custom_scripts_body', 'custom_scripts_footer')->where(['agency_id' => $agency->id, 'is_custom_script_enabled' => true])->first() ?? "";            
+        $redisService = new RedisService;
+        $customHeaders = $redisService->get('custom-script');
+        if (!$customHeaders) {
+            $customHeaders = Feature::select('custom_scripts_header', 'custom_scripts_body', 'custom_scripts_footer')->where(['agency_id' => agency('id'), 'is_custom_script_enabled' => true])->first();
+            if (!$customHeaders) {
+                $customHeaders = (object) [
+                    'custom_scripts_header' => '',
+                    'custom_scripts_body' => '',
+                    'custom_scripts_footer' => ''
+                ];
+            }
+            $redisService->set('custom-script', $customHeaders);
         }
-        // Share the data with the view
         $view->with('customHeaders', $customHeaders ?? []);
     }
 }

@@ -82,8 +82,6 @@ class PostController extends Controller
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
 
-        $post->update($validatedData);
-
         if ($request->has("post_category_id")) {
             $post->postCategories()->sync($request["post_category_id"]);
         }
@@ -92,6 +90,7 @@ class PostController extends Controller
             GalleryService::removeAllGalleryAssociations($post->id, Post::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);
         }
+        $post->update($validatedData);
 
         return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
     }

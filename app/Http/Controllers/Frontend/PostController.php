@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\CacheService\PostCacheService;
+use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
@@ -11,7 +12,6 @@ use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class PostController extends Controller
@@ -20,11 +20,13 @@ class PostController extends Controller
 
     private PostCacheService $postCacheService;
     private RedisService $redisService;
+    private TranslationCacheService $translationService;
 
-    public function __construct(PostCacheService $postCacheService, RedisService $redisService)
+    public function __construct(PostCacheService $postCacheService, RedisService $redisService, TranslationCacheService $translationService)
     {
-        $this->postCacheService = $postCacheService;
-        $this->redisService     = $redisService;
+        $this->postCacheService   = $postCacheService;
+        $this->redisService       = $redisService;
+        $this->translationService = $translationService;
     }
 
     public function blog(Request $request): View|RedirectResponse
@@ -38,11 +40,14 @@ class PostController extends Controller
             $agency = agency();
         }
         $domain              = $agency->domain;
-        $navigations         = $agency->navigationMenuProvider();
         $seo                 = $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $translations        = Translation::pluck('english', 'keywords')->toArray();
+        $translations        = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs         = [
             [
                 'url'   => $home_page_url,
@@ -66,21 +71,9 @@ class PostController extends Controller
             $this->postCacheService->updateCache($paginated_posts->first());
         } else {
             $paginated_posts = $paginatedCachedPosts;
-//            $paginated_posts = new LengthAwarePaginator($paginatedCachedPosts["data"], $paginatedCachedPosts["total"],
-//                $paginatedCachedPosts["per_page"], $paginatedCachedPosts["current_page"], [
-//                    'path'  => $paginatedCachedPosts["path"],
-//                    'page' => $paginatedCachedPosts["current_page"],
-//                ]);
         }
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
-//dd($posts);
-        // Fetch cached galleries and post categories for each post
-        foreach ($posts as $index => $post) {
-            $post["galleries"]       = $this->redisService->get("{$post['slug']}-galleries") ?? [];
-            $post["post_categories"] = $this->redisService->get("{$post['slug']}-post-categories") ?? [];
-            $posts[$index]           = $post;
-        }
         return view('livewire.blogs',
-            compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
+            compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 }

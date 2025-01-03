@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 // use App\Services\Redis\RedisService;
 // use App\Services\Redis\Client\RedisService;
 use App\Services\Redis\Agency\RedisService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Redis;
 
 class RedisController extends Controller
 {
@@ -20,7 +18,7 @@ class RedisController extends Controller
 
     public function example()
     {
-        return $this->redisService->get('agency');
+        return $this->redisService->get('custom-script');
         // $redis = Redis::connection('redis');
         // dd($redis);
         // return $this->redisService->ping();
