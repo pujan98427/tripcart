@@ -34,11 +34,7 @@ class DestinationFrontController extends Controller
 
     public function index(Request $request)
     {
-        $agency               = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ])
-        ])->filterByDomain()->first();
+        $agency               = agency();
 
         $seo                  = $agency->seo ?? $agency->user->seo;
         $destinationSeoDetail = $seo->seoDetails()

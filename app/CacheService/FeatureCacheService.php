@@ -26,8 +26,12 @@ class FeatureCacheService extends BaseCacheService
      */
     public function updateCache($feature): void
     {
+        $this->resetCache($feature);
         $this->redisService->set('feature', $feature);
     }
 
-    public function resetCache($feature): void {}
+    public function resetCache($feature): void {
+        $this->redisService->delete('feature');
+        $this->redisService->delete('custom-script');
+    }
 }

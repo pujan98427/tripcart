@@ -1,5 +1,6 @@
 <?php
 
+use App\CacheService\AgencyCacheService;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
@@ -531,12 +532,13 @@ if (!function_exists('agency')) {
     {
         if (!app()->runningInConsole()) {
             $redisService = new ClientRedisService;
+            $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
             if(!$agency){
                 if (isDevEnv()) {
-                    $redisService->set('agency', Agency::first());
+                    $cacheService->updateCache(Agency::first());
                 } else {
-                    $redisService->set('agency', Agency::filterByDomain()->first());
+                    $cacheService->updateCache(Agency::filterByDomain()->first());
                 }
                 $agency = $redisService->get('agency');
             }
@@ -568,13 +570,14 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (auth()->check()) {
-            $redisService = new ClientRedisService;
+            $redisService = new AgencyRedisService;
+            $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
             if(!$agency){
                 if ($field == 'id') {
                     return auth()->user()->agency_id;
                 }
-                $redisService->set('agency', Agency::find(auth()->user()->agency_id));
+                $cacheService->updateCache(Agency::find(auth()->user()->agency_id));
                 $agency = $redisService->get('agency');
             }
             if (!$agency) {

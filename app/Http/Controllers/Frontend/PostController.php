@@ -73,7 +73,6 @@ class PostController extends Controller
             $paginated_posts = $paginatedCachedPosts;
         }
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
-
         return view('livewire.blogs',
             compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
