@@ -19,11 +19,9 @@ use App\Models\Lead;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
-use App\Models\Translation;
 use App\Services\BuilderFrontendService;
 use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
-use App\Services\GalleryService;
 use App\Services\Redis\Client\RedisService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
@@ -39,12 +37,10 @@ class PageController extends Controller
 {
     use AgencyHomePage;
 
-    private RedisService $redisService;
-    public function __construct(private readonly UserPageBlockService $userPageBlockService, 
+    public function __construct(private readonly UserPageBlockService $userPageBlockService,
                                 private readonly RedisService $redisService,
                                 private readonly TranslationCacheService $translationService)
     {
-        $this->redisService = $redisService;
     }
 
     public function index(Request $request): View|RedirectResponse
