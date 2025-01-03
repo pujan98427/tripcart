@@ -18,11 +18,11 @@ class DomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
+        $agency = agency();
         if (isDevEnv()) {
-            return agency()?$next($request):Redirect::to(env('APP_URL'));
+            return $agency?$next($request):Redirect::to(env('APP_URL'));
         }
         $available_domains = [];
-        $agency = Agency::select('domain', 'custom_domain')->filterByDomain()->first();
         if ($agency) {
             if ($agency->domain && !empty($agency->domain)) {
                 array_push($available_domains, trim($agency->domain));
