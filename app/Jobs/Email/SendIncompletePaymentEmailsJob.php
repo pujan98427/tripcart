@@ -7,7 +7,6 @@ use App\Models\EmailSequenceEmail;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
-use App\Models\ConsoleEventStatus;
 use App\Jobs\Email\ProcessExecuteEmailJob;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -18,7 +17,6 @@ use Illuminate\Support\Collection;
 use Carbon\Carbon;
 use App\Models\Agency;
 use App\Models\User;
-use App\Models\Trip;
 use App\Models\EmailIntegration;
 use App\Models\EmailLog;
 use App\Models\Bookkeeping;
@@ -26,6 +24,7 @@ use App\Models\TripPriceCategory;
 use App\Models\ExtraServiceItem;
 use App\Models\TripRoomSetting;
 use App\Services\Email\EmailTemplateFormattingService;
+use Illuminate\Support\Facades\Log;
 
 class SendIncompletePaymentEmailsJob implements ShouldQueue
 {
@@ -38,7 +37,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     {
 
         try{
-
             // Retrieve payments to process
             $payments = $this->getPaymentEmailsToProcess();
 
@@ -47,19 +45,16 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 return;
             }
 
-            $maxPaymentId = $payments->max('id');
-
             foreach ($payments as $payment) {
-
-                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id');
+                $agencyId = Booking::where('id', $payment->booking_id)->value('agency_id'); //18
                 // Create sequence entry for admin and customer both along with sending email to them for abandon cart
-                $adminEmail = $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
-                $customerEmail = $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
+                $this->createSequenceEntryAndSendEmail($payment, 'admin', $agencyId);
+                $this->createSequenceEntryAndSendEmail($payment, 'customer', $agencyId);
 
                 $this->updatePaymentTable($payment);
             }
         } catch(\Exception $e) {
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
     }
@@ -67,7 +62,6 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
     /**
      * Retrieve payments that need processing.
      *
-     * @param int $lastProcessedPaymentEmailId
      * @return Collection
      */
     private function getPaymentEmailsToProcess(): Collection
@@ -89,7 +83,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
      * @param Payment $payment
      * @param EmailSequenceEmail $agencyAbandonCartEmail
      */
-    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail, $agencyId)
+    private function createNewSequenceEntry(Payment $payment, EmailSequenceEmail $agencyAbandonCartEmail)
     {
         // Retrieving data required to create sequence entry
         $booking = $payment->booking;
@@ -155,7 +149,7 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
             }
         } catch(\Exception $e) {
             return null;
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
     }
@@ -178,13 +172,13 @@ class SendIncompletePaymentEmailsJob implements ShouldQueue
                 // Dispatch the job to process the sequence entry
                 ProcessExecuteEmailJob::dispatch($sequenceEntry);
             } else {
-                $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail, $agencyId);
+                $sequenceEntry = $this->createNewSequenceEntry($payment, $agencyAbandonCartEmail);
             }
 
             // Save the entry to email logs for Tripcart mailer
             if($sequenceEntry){
                 $agency = Agency::where('id', $agencyId)->first();
-                $user = $agency->user;
+                $user = User::where('id', $agency->user_id)->first();
                 $emailIntegration = EmailIntegration::where('agency_id', $user->agency_id)->first();
                 if($emailIntegration && $emailIntegration->integration_type == 'custom'){
                     $formattedEmailContent = EmailTemplateFormattingService::getFormattedEmailContent(
