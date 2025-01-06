@@ -280,7 +280,7 @@ class CheckoutController extends Controller
             $request->booking_fee,
             $depositAmount,
             $date->id,
-            $request->customerNote
+            $request->customerNote ?? null
         );
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
