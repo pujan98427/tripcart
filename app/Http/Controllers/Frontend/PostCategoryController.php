@@ -87,7 +87,7 @@ class PostCategoryController extends Controller
 
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description  = json_decode($post->description, true);
-            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            $post->blocks = isset($description) && is_array($description) && isset($description["blocks"]) ? $description["blocks"] : [];
             if($post->blocks){
                 $post->short_description = strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55));
                 $post->featured_image    = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
