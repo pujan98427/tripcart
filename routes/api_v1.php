@@ -10,6 +10,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
@@ -463,5 +464,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::post('/', [ReviewController::class, 'store']);
+    });
+
+    /**
+     * Coupon APIs
+     */
+    Route::prefix('coupon')->group(function () {
+        Route::get('/list', [CouponController::class, 'index']);
+        Route::post('/save', [CouponController::class, 'store']);
+        Route::get('check-coupon-unique/{coupon}', [CouponController::class, 'checkUniqueCoupon']);
+        Route::get('list-tours', [CouponController::class, 'listTours']);
     });
 });
