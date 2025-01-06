@@ -208,7 +208,7 @@ class TourService
         $difficultyLevel = $this->redisService->get("$trip[slug]-difficulty-level");
         return match (true) {
             ($type == 'Destination' || $type_slug == 'destination') => $destinations->map(function ($destination) use ($seo, $home_page_url) {
-                return $destination->url;
+                return $this->getDestinationUrl($destination);
             }),
             ($type == 'Activities' || $type_slug == 'activities') => $activities->map(function ($activity) use ($seo, $home_page_url) {
                 return $home_page_url . '/' . $seo->activity . '/' . $activity->slug . '/';
@@ -216,5 +216,16 @@ class TourService
             ($type == 'Difficulty' || $type_slug == 'difficulty') => $difficultyLevel ? url($home_page_url . '/' . $seo->trip) . '?' . http_build_query(['difficulty' => $difficultyLevel->slug]) : '#',
             default => '#',
         };
+    }
+
+    public function getDestinationUrl($destination)
+    {
+        $seo = $this->redisService->get("seo");
+        $seoDestination = data_get($seo, 'destination');
+        if ($destination->parent_id) {
+            $destinationSlug = $destination->parentDestination->slug;
+            return "/$seoDestination/$destinationSlug/$destination->slug";
+        }
+        return "/$seoDestination/$destination->slug";
     }
 }

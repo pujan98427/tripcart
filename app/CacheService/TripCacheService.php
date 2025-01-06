@@ -31,17 +31,22 @@ class TripCacheService extends BaseCacheService
      */
     public function updateCache($tour): void
     {
-        $tourDetails = $this->tourService->tripDetail($tour);
-        if ($tourDetails) {
-            $trip = (new TripResource($tourDetails))->resolve();
-            $this->redisService->set($tour->slug, $trip);
-            $this->separateRelations($tourDetails);
-            $this->pagable($tour);
-            $this->seoMetaHeader($tourDetails);
-            $this->faqSchemas($tourDetails);
-            $this->relatedTours($tour);
-            $this->userTripInfo($tour);
-            $this->customTripInfo($tour);
+
+        try {
+            $tourDetails = $this->tourService->tripDetail($tour);
+            if ($tourDetails) {
+                $trip = (new TripResource($tourDetails))->resolve();
+                $this->redisService->set($tour->slug, $trip);
+                $this->separateRelations($tourDetails);
+                $this->pagable($tour);
+                $this->seoMetaHeader($tourDetails);
+                $this->faqSchemas($tourDetails);
+                $this->relatedTours($tour);
+                $this->userTripInfo($tour);
+                $this->customTripInfo($tour);
+            }
+        } catch (\Exception $e) {
+            $this->resetCache($tour);
         }
     }
 
@@ -87,12 +92,12 @@ class TripCacheService extends BaseCacheService
         $this->redisService->set("$tour->slug-related-tours", $relatedTours);
     }
     public function userTripInfo($tour): void
-    {        
+    {
         $userTripInfo = $this->tourService->userTripInfo($tour);
         $this->redisService->set("$tour->slug-user-trip-info", $userTripInfo);
     }
     public function customTripInfo($tour): void
-    {        
+    {
         $customTripInfo = $this->tourService->customTripInfo($tour);
         $this->redisService->set("$tour->slug-custom-trip-info", $customTripInfo);
     }
