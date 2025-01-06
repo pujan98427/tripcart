@@ -13,7 +13,7 @@ class TripInfo extends Component
 
     public function mount($tripInfos, $tripType, $hours='', $minutes=''): void
     {
-        if (is_array($tripInfos) && count($tripInfos) > 0) {
+        if (isset($tripInfos) && $tripInfos && $tripInfos->count() > 0) {
             $iconList = file_get_contents(public_path('icons/icons.json'));
             $icons = json_decode($iconList, true);
             $this->tripInfos = $tripInfos->map(function($info) use($icons) {
