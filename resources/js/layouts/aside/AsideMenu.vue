@@ -214,6 +214,12 @@ const allMenuItems = [
         icon: FileSvg,
         to: { name: "leads" },
     },
+    {
+        type: "LEVEL_1",
+        label: "Coupons",
+        icon: FileSvg,
+        to: { name: "coupons" },
+    },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
@@ -343,7 +349,6 @@ const allMenuItems = [
                 description: "Manage tools and features",
                 onboarding: false,
             },
-            
         ],
     },
     {

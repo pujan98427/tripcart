@@ -11,6 +11,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import TableLoader from "@/components/TableLoader.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
+import { RouterLink } from "vue-router";
 
 const loading = ref(false);
 const emptyMessage = ref({
@@ -51,15 +52,15 @@ onMounted(() => {});
                                 </template>
                             </v-select>
                             <SearchField class="max-w-[280px] w-full h-full" />
-                            <Button
+                            <RouterLink
+                                :to="{ path: 'create-coupon' }"
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"
-                                @click="addNewCoupon"
                             >
                                 <span class="inline-flex">
                                     <AddSvg />
                                 </span>
                                 Add Coupon
-                            </Button>
+                            </RouterLink>
                         </div>
                     </div>
                     <div v-if="loading" class="-mt-6">
@@ -207,12 +208,18 @@ onMounted(() => {});
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap text-base-70"
                                         >
-                                            <span class="line-clamp-2 [&_*]:inline [&_*]:px-1">Dec 1, 2024</span>
+                                            <span
+                                                class="line-clamp-2 [&_*]:inline [&_*]:px-1"
+                                                >Dec 1, 2024</span
+                                            >
                                         </td>
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap text-base-70"
                                         >
-                                            <span class="line-clamp-2 [&_*]:inline [&_*]:px-1">Dec 1, 2024</span>
+                                            <span
+                                                class="line-clamp-2 [&_*]:inline [&_*]:px-1"
+                                                >Dec 1, 2024</span
+                                            >
                                         </td>
                                     </tr>
                                 </tbody>
