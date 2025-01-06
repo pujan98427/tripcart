@@ -54,6 +54,7 @@ const booking = ref<Booking>({
         group_discounts: {}
     },
     note: "",
+    customer_note: "",
     status: "",
     mark_complete: false,
     date: {
@@ -143,6 +144,7 @@ interface Booking {
         group_discounts: object;
     };
     note: string;
+    customer_note: string,
     status: string;
     mark_complete: boolean;
     date: {
@@ -1067,6 +1069,19 @@ const markAsComplete = (): void => {
                                         This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}
                                     </AlertBox>
 
+                                    <div class="space-y-4 mt-12" v-if="booking.customer_note">
+                                        <label class="font-semibold text-xl"
+                                        >Customer Notes
+                                        </label>
+                                        <textarea
+                                            v-autoResize
+                                            rows="2"
+                                            readonly="true"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                                            :value="booking.customer_note"
+                                        ></textarea>
+                                    </div>
+                                    
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
                                         >Notes
