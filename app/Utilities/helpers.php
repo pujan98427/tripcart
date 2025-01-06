@@ -264,6 +264,7 @@ if (!function_exists('agencyUsages')) {
     function agencyUsages($agencyID = null)
     {
         try {
+            \Log::info($agencyID);
             $current_subscription = currentSubscription($agencyID);
             if ($current_subscription) {
                 return planUsagesMapper($current_subscription, $agencyID);
