@@ -180,6 +180,7 @@ class PaymentController extends Controller
                     BookingService::bookingCount($booking);
                 }
             }
+            
             return view('frontend.payment.success', [
                 'payment'          => $paymentDetail,
                 'booking'          => $booking,
@@ -195,7 +196,8 @@ class PaymentController extends Controller
                 'tripRoomPrice'    => $tripRoomSumAmount,
                 'currency'         => $currency,
                 'navigations'      => $navigations,
-                'bankDetails'      => $bankDetails
+                'bankDetails'      => $bankDetails,
+                'customerNote'     => $booking->customer_note,
             ]);
         }
         return redirect()->to(route('payments.fail', ['booking' => $booking]));
