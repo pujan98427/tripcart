@@ -195,6 +195,16 @@
                 </div>
                 <hr class="my-6"></hr>
             @endforeach
+            @if($booking->customer_note)
+                <div class="">
+                    <div class="border-b border-base-30 my-4"></div>
+                    <h3 class="text-tc_xl text-base-100 leading-[1.5] mb-4">
+                        Additional Notes
+                    </h3>
+                    <div class="border-b border-base-30 my-4"></div>
+                    <p class="mt-6">{{ $booking->customer_note }}</p>
+                </div>
+            @endif
             <div class="text-center">
                 <img class="" src="{{ asset('/images/newsletter-image.png') }}" alt="">
                 <strong class="  text-center block mt-2"> Have questions or need assistance?</strong>
