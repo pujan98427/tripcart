@@ -245,6 +245,7 @@ if (!function_exists('isExceeded')) {
     function isExceeded($feature = '',$agencyId= null)
     {
         if ($feature) {
+            \Log::info($agencyId."exceeded");
             $usages = agencyUsages($agencyId);
             switch (strtolower(trim($feature))) {
                 case 'storage':
@@ -264,7 +265,7 @@ if (!function_exists('agencyUsages')) {
     function agencyUsages($agencyID = null)
     {
         try {
-            \Log::info($agencyID);
+            \Log::info($agencyID."usages");
             $current_subscription = currentSubscription($agencyID);
             if ($current_subscription) {
                 return planUsagesMapper($current_subscription, $agencyID);
