@@ -58,6 +58,7 @@ interface PricingInterface {
     crossedPrice?: number;
     minPax: number;
     maxPax?: number;
+    groupDiscountType?: "group_range_discount" | "group_size_discount";
     groupDiscountEnabled: boolean;
     discounts: Array<DiscountInterface>;
 }
@@ -69,6 +70,7 @@ interface PriceErrorInterface {
     crossedPrice?: string[];
     minPax?: string[];
     maxPax?: string[];
+    groupDiscountType?: string[];
     groupDiscountEnabled?: string[];
     discounts?: Array<{
         min?: Array<string>;
@@ -132,6 +134,7 @@ function populatePriceAndDiscount(): void {
             crossedPrice: null,
             minPax: 1,
             maxPax: null,
+            groupDiscountType: "group_range_discount",
             groupDiscountEnabled: false,
             discounts: [],
         });
@@ -164,6 +167,7 @@ async function fetchPriceCategory(): void {
                     crossedPrice: null,
                     minPax: 1,
                     maxPax: null,
+                    groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
                     discounts: [],
                 });
@@ -606,7 +610,59 @@ function errorMessage(
                                 </div>
                             </div>
                             <!-- field -->
-                            <div>
+
+                            <!-- field  -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="email_address"
+                                    >Group Options</label
+                                    >
+                                </div>
+                                <div class="flex-1">
+                                    <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
+                                <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_${price.for}_group_range_discount`"
+                                        :name="`group_discount_type_${price.for}`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_range_discount"
+                                        v-model="price.groupDiscountType"
+                                    />
+                                    <label
+                                        :for="`group_discount_type_${price.for}_group_range_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Discount
+                                    </label>
+                                </span>
+                                        <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_${price.for}_group_size_discount`"
+                                        :name="`group_discount_type_${price.for}`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_size_discount"
+                                        v-model="price.groupDiscountType"
+                                    />
+                                    <label
+                                        :for="`group_discount_type_${price.for}_group_size_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Size
+                                    </label>
+                                </span>
+                                    </fieldset>
+
+                                </div>
+                            </div>
+                            <!-- field  -->
+
+                            <div v-if="price.groupDiscountType === 'group_range_discount'">
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
@@ -639,7 +695,7 @@ function errorMessage(
                                     </div>
                                 </div>
                             </div>
-                            <div v-if="price.groupDiscountEnabled">
+                            <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'">
                                 <div class="border-b border-base-30 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
                                     Group discount for selling price -
