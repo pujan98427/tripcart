@@ -246,7 +246,6 @@ if (!function_exists('isExceeded')) {
     {
         if ($feature) {
             $usages = agencyUsages($agencyID);
-            \Log::info($usages);
             switch (strtolower(trim($feature))) {
                 case 'storage':
                     if (isset($usages['storage_used_percentage'])) {
