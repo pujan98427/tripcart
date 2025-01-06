@@ -13,12 +13,14 @@ class TripActivityCacheService extends BaseCacheService
     use ValidatesClassName;
     protected RedisService $redisService;
     protected TripActivityService $activityService;
+    protected TripCacheService $tripCacheService;
     protected string $model = TripActivity::class;
     public function __construct()
     {
         parent::__construct();
         $this->redisService    = new RedisService();
         $this->activityService = new TripActivityService();
+        $this->tripCacheService = new TripCacheService();
     }
 
     /**
@@ -37,6 +39,7 @@ class TripActivityCacheService extends BaseCacheService
         //cache activity list also
         $this->cacheActivityList($activity);
         $this->seoMetaHeader();
+        $this->updateAssociatedTrip($relations->trips??[]);
     }
 
     public function separateRelations($activity): void
@@ -64,6 +67,12 @@ class TripActivityCacheService extends BaseCacheService
             ])->get();
         $formatted_activities = ActivityIndexResource::collection($activities);
         $this->redisService->set('activities_listing', $formatted_activities);
+    }
+
+    public function updateAssociatedTrip($trips = []){
+        foreach($trips as $trip){
+            $this->tripCacheService->updateCache($trip);
+        }
     }
 
     public function resetCache($activity): void

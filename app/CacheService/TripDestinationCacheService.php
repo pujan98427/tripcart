@@ -11,12 +11,14 @@ use App\Services\Redis\Agency\RedisService;
 use App\Services\Destination\DestinationService;
 use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class TripDestinationCacheService extends BaseCacheService
 {
     use ValidatesClassName;
     protected RedisService $redisService;
     protected DestinationService $destinationService;
+    protected TripCacheService $tripCacheService;
     protected $model = TripDestination::class;
 
     public function __construct()
@@ -24,6 +26,7 @@ class TripDestinationCacheService extends BaseCacheService
         parent::__construct();
         $this->redisService = new RedisService();
         $this->destinationService = new DestinationService();
+        $this->tripCacheService = new TripCacheService();
     }
 
     /**
@@ -42,6 +45,7 @@ class TripDestinationCacheService extends BaseCacheService
             //update listing page cache also
             $this->separateListRelations($destination);
             $this->seoMetaHeadersList();
+            $this->updateAssociatedTrip($destinationDetails->trips??[]);
         }
     }
 
@@ -111,7 +115,11 @@ class TripDestinationCacheService extends BaseCacheService
         $seoMetaHeader = $this->destinationService->seoMetaHeader($destination);
         $this->redisService->set("$destination->slug-seo-meta-header", $seoMetaHeader);
     }
-
+    public function updateAssociatedTrip($trips = []){
+        foreach($trips as $trip){
+            $this->tripCacheService->updateCache($trip);
+        }
+    }
     public function resetCache($destination): void {
         $this->redisService->delete($destination->slug);
         $this->redisService->delete("$destination->slug-seo-setting");
@@ -130,5 +138,5 @@ class TripDestinationCacheService extends BaseCacheService
         $this->seoMetaHeader($destination);
         $this->separateListRelations($destination);
         $this->seoMetaHeadersList();
-    }
+    }    
 }
