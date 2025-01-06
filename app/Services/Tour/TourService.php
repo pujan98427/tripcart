@@ -8,10 +8,12 @@ use App\Models\Trip;
 use App\Models\UserTripInfo;
 use App\Models\CustomTripInfo;
 use App\Services\Redis\Agency\RedisService;
+use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\Log;
 
 class TourService
 {
-
+    use AgencyHomePage;
     protected $redisService;
 
     public function __construct()
@@ -108,6 +110,10 @@ class TourService
     {
         $seo = $this->redisService->get('seo');
         $home_page_url = $this->redisService->get("home-page-url");
+        if(!$home_page_url){
+            $this->redisService->set('home-page-url', $this->useAgencyHomePage($tour->agency));
+            $home_page_url = $this->redisService->get("home-page-url");
+        }
         return UserTripInfo::with("infoable")->where('trip_id', $tour->id)->orderBy('order')->get()->map(function ($item) use ($tour, $seo, $home_page_url) {
             if ($item->infoable && $item->infoable->status) {
                 return $this->getCustomizedTripInfoArr(
@@ -125,6 +131,10 @@ class TourService
     {
         $seo = $this->redisService->get('seo');
         $home_page_url = $this->redisService->get("home-page-url");
+        if(!$home_page_url){
+            $this->redisService->set('home-page-url', $this->useAgencyHomePage($tour->agency));
+            $home_page_url = $this->redisService->get("home-page-url");
+        }
         return CustomTripInfo::where('agency_id', $tour->agency_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use (
             $tour,
             $seo,

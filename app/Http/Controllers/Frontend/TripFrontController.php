@@ -101,6 +101,10 @@ class TripFrontController extends Controller
                     }
                     $breadcrumbSettings = $this->redisService->get("breadcrumb-settings");
                     $home_page_url = $this->redisService->get("home-page-url");
+                    if(!$home_page_url){
+                        $this->redisService->set('home-page-url', $this->useAgencyHomePage($agency));
+                        $home_page_url = $this->redisService->get("home-page-url");
+                    }
                     $breadcrumbs = [
                         [
                             'url'   => $home_page_url,
