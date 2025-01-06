@@ -375,6 +375,15 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: "/coupons",
+        name: "coupons",
+        component: importPageFromDir("Coupons", "Index"),
+        meta: {
+            title: "Coupons",
+            auth: true,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];
