@@ -5,13 +5,32 @@ import { useEventBus } from "@/eventBus";
 import SiteBranding from "@/components/SiteBranding.vue";
 import FeaturedIconSvg from "@/svgs/FeaturedIconSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
+import { createToaster } from "@/toast";
 import LocationSvg from "@/svgs/LocationSvg.vue";
-
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import {logoutSession} from "@/services/auth";
+import { useRouter } from "vue-router";
+const toast = createToaster();
+const router = useRouter();
+const isFlushLoading = ref(false);
 const { redirectIfAuthenticated } = useAuthHelper();
 const disabled = ref(true);
 const { onEvent, offEvent } = useEventBus();
 const getRouterLinkTo = (routeName) => {
     return disabled.value == true ? null : { name: routeName };
+};
+
+const logOut = async () => {
+    try {
+        isFlushLoading.value = true;
+        await logoutSession();
+        localStorage.clear();
+        await router.push({name: "login"});
+    } catch (error) {
+        toast.error("Error while flushing authenticated user data.");
+    } finally {
+        isFlushLoading.value = false;
+    }
 };
 
 onMounted(async () => {
@@ -135,6 +154,11 @@ onUnmounted(() => {
                     />
                 </svg>
             </span>
+            <div class="flex items-center text-base-100 mt-6">
+                <a class="hover:text-primary-100 cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+                    <ArrowLeftSvg />
+                </a>
+            </div>
         </div>
 
         <div class="flex item-center flex-1">

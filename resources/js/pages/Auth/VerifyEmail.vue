@@ -5,19 +5,23 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import {
+    logoutSession,
     sendVerificationEmail,
     updateVerificationEmail,
 } from "@/services/auth";
 import { useAuthStore } from "@/store/useAuthStore";
 import Input from "@/components/Input.vue";
-
+import { useRouter } from "vue-router";
 const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
 const isResendLoading = ref(false);
+const isFlushLoading = ref(false);
 const isUpdateLoading = ref(false);
 const updateMode = ref(false);
 const toast = createToaster();
+const router = useRouter();
 
 onMounted(async () => {
     await redirectIfAuthenticated();
@@ -39,6 +43,19 @@ const resendVerificationEmail = async () => {
         toast.error("Error while sending verification email.");
     } finally {
         isResendLoading.value = false;
+    }
+};
+
+const logOut = async () => {
+    try {
+        isFlushLoading.value = true;
+        await logoutSession();
+        localStorage.clear();
+        await router.push({name: "login"});
+    } catch (error) {
+        toast.error("Error while flushing authenticated user data.");
+    } finally {
+        isFlushLoading.value = false;
     }
 };
 
@@ -105,15 +122,18 @@ const modifyVerificationEmail = async () => {
                             {{ updateMode ? "Save" : "Update" }}
                         </Button>
                     </div>
-                    <p class="mt-6">
+                    <div class="flex w-full text-base-100 mt-6">
+                        <button class="hover:text-primary-100 cursor-pointer mr-5" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+                            <ArrowLeftSvg />
+                        </button>
                         <button
-                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
+                            class="underline-offset-4 font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
                             :disabled="isResendLoading || isUpdateLoading"
                             @click="resendVerificationEmail"
                         >
                             Resend verification link
                         </button>
-                    </p>
+                    </div>
                 </div>
             </div>
         </Card>
