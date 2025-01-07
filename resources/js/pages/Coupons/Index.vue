@@ -11,7 +11,8 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import TableLoader from "@/components/TableLoader.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
-import { RouterLink } from "vue-router";
+import { useRouter } from "vue-router";
+const router = useRouter();
 
 const loading = ref(false);
 const emptyMessage = ref({
@@ -19,7 +20,9 @@ const emptyMessage = ref({
 });
 
 function addNewCoupon() {
-    console.log("Add new coupon");
+    router.push({
+        name: "create-coupons",
+    });
 }
 
 onMounted(() => {});
@@ -52,15 +55,15 @@ onMounted(() => {});
                                 </template>
                             </v-select>
                             <SearchField class="max-w-[280px] w-full h-full" />
-                            <RouterLink
-                                :to="{ path: 'create-coupon' }"
+                            <Button
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"
+                                @click="addNewCoupon"
                             >
                                 <span class="inline-flex">
                                     <AddSvg />
                                 </span>
                                 Add Coupon
-                            </RouterLink>
+                            </Button>
                         </div>
                     </div>
                     <div v-if="loading" class="-mt-6">
