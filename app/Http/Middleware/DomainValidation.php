@@ -5,10 +5,8 @@ namespace App\Http\Middleware;
 use App\Models\Agency;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Support\Facades\Route;
 
 class DomainValidation
 {
@@ -20,34 +18,25 @@ class DomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
+        $agency = agency();
         if (isDevEnv()) {
-            return agency()?$next($request):Redirect::to(env('APP_URL'));
+            return $agency?$next($request):Redirect::to(env('APP_URL'));
         }
         $available_domains = [];
-        if (Cache::has('available_domains')) {
-            $available_domains = Cache::get('available_domains');
-        }
-
-        if (in_array($domain, $available_domains)) {
+        if ($agency) {
+            if ($agency->domain && !empty($agency->domain)) {
+                array_push($available_domains, trim($agency->domain));
+            }
+            if ($agency->custom_domain && !empty($agency->custom_domain)) {
+                $protocols = array("http://", "https://");
+                $custom_domain = str_replace($protocols, "", $agency->custom_domain);
+                array_push($available_domains, trim($custom_domain));
+            }
             return $next($request);
-        } else {
-            $agency = Agency::select('domain', 'custom_domain')->filterByDomain()->first();
-            if ($agency) {
-                if ($agency->domain && !empty($agency->domain)) {
-                    array_push($available_domains, trim($agency->domain));
-                }
-                if ($agency->custom_domain && !empty($agency->custom_domain)) {
-                    $protocols = array("http://", "https://");
-                    $custom_domain = str_replace($protocols, "", $agency->custom_domain);
-                    array_push($available_domains, trim($custom_domain));
-                }
-                Cache::put('available_domains', $available_domains, now()->addDay());
-                return $next($request);
-            }
-            if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
-                return Redirect::to('/login');
-            }
-            abort(404);
         }
+        if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
+            return Redirect::to('/login');
+        }
+        abort(404);
     }
 }

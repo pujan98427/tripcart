@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class DownloadFontService
@@ -70,13 +69,6 @@ class DownloadFontService
             mkdir(dirname($cssFilePath), 0777, true);
         }
         file_put_contents($cssFilePath, $updatedCss);
-
-        // Putting the fonts file in cache
-        $cacheKey = $domain . '-' . $type . '-font';
-        if(Cache::has($cacheKey)){
-            Cache::forget($cacheKey);
-        }
-        Cache::put($cacheKey, $cssFilePath, now()->addDay());
         return true;
     }
 

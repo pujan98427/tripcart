@@ -2,10 +2,8 @@
 
 namespace App\Livewire;
 
-use App\Models\Agency;
 use App\Models\GlobalSetting;
 use Livewire\Component;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Jenssegers\Agent\Facades\Agent;
 
@@ -57,13 +55,7 @@ class ShowMaster extends Component
 
     public function mount(){
         $agency = agency();
-        $agency_global_setting_cache_name = "agency_global_setting_{$agency->id}";
-        if (Cache::has($agency_global_setting_cache_name)) {
-            $globalSetting = Cache::get($agency_global_setting_cache_name);
-        }else{
-            $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
-            Cache::put($agency_global_setting_cache_name, $globalSetting, now()->addDay());
-        }   
+        $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
@@ -145,18 +137,9 @@ class ShowMaster extends Component
         $fontFamilyLower =str_replace(' ', '-', strtolower($fontFamilyOnly));
 
         $domain = agency('domain');
-        $cacheKey = $domain . '-' . $fontType . '-font';
-
-        // Getting filepath from cache if present 
-        if(Cache::has($cacheKey)){
-            $filePath = Cache::get($cacheKey);
-            return $this->getFormattedFilePath($filePath);
-        }
-
         if ((File::exists(public_path('fonts/' . $domain))) && (File::exists(public_path('fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css")))) {
             $filePath = 'fonts/' . $domain . "/{$fontType}-$fontFamilyLower.css";
             $formattedFilePath = $this->getFormattedFilePath($filePath);
-            Cache::put($cacheKey, $formattedFilePath, now()->addDay());
             return $formattedFilePath;
         } else {
             $fontFamilyVariants = "";

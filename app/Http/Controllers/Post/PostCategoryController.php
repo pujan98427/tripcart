@@ -4,20 +4,15 @@ namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Post\PostCategoryRequest;
-use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Post\PostCategoryResource;
-use App\Http\Resources\Trip\DestinationResource;
 use App\Models\Galleryable;
 use App\Models\PostCategory;
-use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostCategoryController extends Controller
@@ -42,7 +37,6 @@ class PostCategoryController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $postCategory->id, PostCategory::class);
         }
-        Cache::forget("post_category_list_" . authUserDomainKey());
         return ApiResponse::success([
             'label' => $postCategory->name,
             'id' => $postCategory->id,
@@ -115,9 +109,6 @@ class PostCategoryController extends Controller
     public function deleteSelectedPostCategories(Request $request): void
     {
         PostCategory::where('agency_id', userAgency('id'))->whereIn('slug', $request->post_category_slugs)->delete();
-//        foreach ($request->post_category_slugs as $post_category_slug) {
-//            Cache::forget($post_category_slug);
-//        }
         ApiResponse::noContent();
     }
 

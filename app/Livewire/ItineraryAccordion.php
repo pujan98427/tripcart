@@ -11,7 +11,7 @@ class ItineraryAccordion extends Component
     public $title = '';
     public $description = '';
     public $day = '';
-    public $images = '';
+    public $images = [];
     public $images_count = 0;
     public $meals = '';
     public $accommodation = '';
@@ -29,7 +29,7 @@ class ItineraryAccordion extends Component
         $this->title             = $title;
         $this->description       = $description;
         $this->day               = $day;
-        $this->images            = $images ? $images->slice(0,3) : null;
+        $this->images            = $images ? $images->slice(0,3) : [];
         $this->slide_images      = $images;
         $this->images_count      = $images_count;
         $this->meals             = $meals;

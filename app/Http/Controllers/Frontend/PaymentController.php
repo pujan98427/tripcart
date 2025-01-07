@@ -23,7 +23,6 @@ use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -161,12 +160,6 @@ class PaymentController extends Controller
 
             $currency = $agency->currency;
             $navigations = $agency->navigationMenuProvider();
-
-            // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
-            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-            Cache::forget($trip_date_service_cache_name);
-            Cache::forget($trip_next_departure_service_cache_name);
 
             if ($paymentDetail) {
                 ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
