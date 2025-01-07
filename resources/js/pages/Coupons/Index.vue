@@ -17,6 +17,8 @@ import { getCoupons } from "@/services/Coupon";
 import { CouponList } from "@/services/Coupon/type";
 import { watch } from "vue";
 import { useDebounceFn } from "@vueuse/core";
+import { useRouter } from "vue-router";
+const router = useRouter();
 
 const loading = ref(false);
 const filter = ref({
@@ -36,6 +38,11 @@ const getCouponList = async () => {
     couponList.value = response.data;
     loading.value = false;
 };
+function addNewCoupon() {
+    router.push({
+        name: "create-coupon",
+    });
+}
 
 const copyToClipboard = (text: string, index: number): void => {
     navigator.clipboard
@@ -94,19 +101,21 @@ watch(
                                     <span></span>
                                 </template>
                             </v-select>
+
                             <SearchField
                                 v-model="filter.search"
                                 class="max-w-[280px] w-full h-full"
                             />
-                            <RouterLink
-                                :to="{ path: 'create-coupon' }"
+
+                            <Button
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"
+                                @click="addNewCoupon"
                             >
                                 <span class="inline-flex">
                                     <AddSvg />
                                 </span>
                                 Add Coupon
-                            </RouterLink>
+                            </Button>
                         </div>
                     </div>
                     <div v-if="loading" class="-mt-6">

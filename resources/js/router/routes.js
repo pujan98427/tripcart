@@ -386,7 +386,7 @@ let routes = [
     },
     {
         path: "/coupons/create",
-        name: "create-coupons",
+        name: "create-coupon",
         component: importPageFromDir("Coupons", "Create"),
         meta: {
             title: "Create Coupon",
