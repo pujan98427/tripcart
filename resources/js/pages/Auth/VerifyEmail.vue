@@ -6,6 +6,7 @@ import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import ReverseLeftSvg from "@/svgs/ReverseLeftSvg.vue";
 import {
     logoutSession,
     sendVerificationEmail,
@@ -114,16 +115,22 @@ const modifyVerificationEmail = async () => {
                             {{ updateMode ? "Save" : "Update" }}
                         </Button>
                     </div>
-                    <div class="flex w-full text-base-100 mt-6">
-                        <button class="hover:text-primary-100 cursor-pointer mr-5" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
-                            <ArrowLeftSvg />
+                    <div class="flex justify-between w-full text-base-100 mt-6">
+                        <button class="flex items-center gap-2 hover:text-secondary-100 text-sm cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+                            <span class="p-[10px] rounded-lg bg-[#F1F1F1]">
+                                <ArrowLeftSvg />
+                            </span>
+                            Back
                         </button>
                         <button
-                            class="underline-offset-4 font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
+                            class=" group font-medium text-sm text-secondary-100 hover:text-secondary-100/90"
                             :disabled="isResendLoading || isUpdateLoading"
                             @click="resendVerificationEmail"
-                        >
-                            Resend verification link
+                        >    
+                            <div class="relative flex items-center gap-[6px] after:content-[''] after:absolute after:bottom-[0px] after:left-0 after:w-full after:h-[1px] after:bg-secondary-100 after:transition-all group-hover:after:bottom-[-2px]">
+                                <ReverseLeftSvg />
+                                Resend verification link
+                            </div>
                         </button>
                     </div>
                 </div>

@@ -154,10 +154,11 @@ onUnmounted(() => {
                     />
                 </svg>
             </span>
-            <div class="flex items-center text-base-100 mt-6">
-                <a class="hover:text-primary-100 cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+            <div class="absolute left-6 bottom-4">
+                <button class="flex items-center gap-2 p-2 font-medium text-sm hover:text-secondary-100 cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
                     <ArrowLeftSvg />
-                </a>
+                    Back to Dashboard
+                </button>
             </div>
         </div>
 
