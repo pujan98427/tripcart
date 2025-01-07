@@ -70,15 +70,11 @@ const pageUrl = computed(() => {
     const parentSlugValue = parentSlug.value;
 
     if (parentSlugValue) {
-        return `${agency_domain}/${parentSlugValue}/${slug}/`;
+        return published?`${agency_domain}/${parentSlugValue}/${slug}/`:`${agency_domain}/preview/${parentSlugValue}/${slug}/`;
     }
-
     if (slug) {
-        return published
-            ? `${agency_domain}/${slug}/`
-            : `${agency_domain}/preview/${slug}/`;
+        return published? `${agency_domain}/${slug}/`: `${agency_domain}/preview/${slug}/`;
     }
-
     return `${agency_domain}/`;
 });
 
