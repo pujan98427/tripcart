@@ -95,15 +95,7 @@ const modifyVerificationEmail = async () => {
                 </h2>
                 <div class="text-left">
                     <p>
-                        Before continuing, we need to verify your email address.
-                        Please check your inbox including spam/ junk folder for
-                        a confirmation link.
-                    </p>
-                    <p class="mt-3">
-                        <span
-                            >If you don’t receive an email within an hour,
-                            please reach out</span
-                        >
+                        Please verify your email address. Check your inbox for a confirmation email. If you don’t see it, look in your spam or junk folder.
                     </p>
                     <div class="relative mt-8">
                         <Input
