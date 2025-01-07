@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusType;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,6 +13,8 @@ use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
 {
+    use Cacheable;
+    
     protected $fillable = [
         'user_id',
         'agency_id',
