@@ -38,28 +38,20 @@ const logOut = async () => {
     }
 };
 const back = async () => {
-    if (agencies?.value?.length) {
-        if (agencies.value.length === 1) {
-            try {
-                const response = await switchAgency({ agency_id: agencies.value[0].id });
-                if (response) {
-                    window.location.href = '/dashboard';
-                } else {
-                    console.error("Switch agency failed. Reloading page as fallback.");
-                    window.location.reload();
-                }
-            } catch (error) {
-                console.error("Error during switchAgency:", error);
-                window.location.reload();
+    if(agencies?.value?.length){
+        if(agencies.value.length==1){
+            const response = await switchAgency({agency_id:agencies.value[0].id});
+            if (response) {
+                window.location.href = '/dashboard';
             }
-        } else {
+            window.location.reload();
+        }else{
             return router.push({ name: "my-agencies" });
         }
-    } else {
+    }else{
         logOut();
     }
 };
-
 
 onMounted(async () => {
     redirectIfAuthenticated();
