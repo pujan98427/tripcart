@@ -478,15 +478,17 @@ let categoryToObject = {};
 
 onMounted(async() => {
     useTrip.fetchCategories();
+    useTrip.priceCategories.forEach(
+        (category) => (categoryToObject[category.slug] = category.name),
+    );
+
     await getCurrencies();
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
     }
-    useTrip.priceCategories.forEach(
-        (category) => (categoryToObject[category.slug] = category.name),
-    );
+
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
@@ -1083,12 +1085,10 @@ const dayNight = ref([
                                                     "
                                                 />
                                             </div>
-<!--                                            <div-->
-<!--                                                v-if="-->
-<!--                                                    price.isSellingPriceChanged-->
-<!--                                                "-->
-<!--                                            >-->
                                             <div
+                                                v-if="
+                                                    price.isSellingPriceChanged
+                                                "
                                             >
                                                 <div>
                                                     <div
@@ -1147,8 +1147,7 @@ const dayNight = ref([
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
-                                                    Create group discount for
-                                                    the selected date
+                                                    Create group discount for the changed price
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="

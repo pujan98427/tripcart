@@ -81,7 +81,7 @@ class PaymentController extends Controller
             'navigations' => $navigations
         ]);
     }
-  
+
     public function success(Request $request,  $paymentId): View|RedirectResponse
     {
         $paymentId = $this->decodePaymentId($paymentId);

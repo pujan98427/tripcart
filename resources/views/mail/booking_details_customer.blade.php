@@ -11,15 +11,15 @@
                 <p class="flex">
                     <span class="block text-base-70 text-sm mt-1 w-2/4">
                     {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
-                    {{ $currency }}{{ $keeping->base_price - $keeping->discount_amount }}
+                    {{ $currency }}{{ $keeping->base_price }}
                         @if ($booking->discount > 0)
                             <span class="text-alert-green block">
-                            {{ roundOff((($keeping->discount_amount / $keeping->base_price) * 100), $booking->agency) }}% Off
+                            {{ roundOff((($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100), $booking->agency) }}% Off
                         </span>
                         @endif
                     </span>
                     <strong class="text-base-100 w-2/4 text-right">
-                        {{ $currency }}{{ ($keeping->base_price - $keeping->discount_amount) * $keeping->quantity }}
+                        {{ $currency }}{{ ($keeping->base_price) * $keeping->quantity }}
                     </strong>
                 </p>
             @endif

@@ -76,7 +76,7 @@ class Booking extends Model
 
     public function incompletedPayment(): HasOne
     {
-        return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
+        return $this->hasOne(Payment::class)->whereIn('status', [PaymentStatusType::PENDING, PaymentStatusType::CANCELED]);
     }
 
     public function bookingDate(): HasOne

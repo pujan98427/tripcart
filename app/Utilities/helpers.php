@@ -239,10 +239,10 @@ if (!function_exists('layoutSettings')) {
 }
 
 if (!function_exists('isExceeded')) {
-    function isExceeded($feature = '')
+    function isExceeded($feature = '',$agencyID= null)
     {
         if ($feature) {
-            $usages = agencyUsages();
+            $usages = agencyUsages($agencyID);
             switch (strtolower(trim($feature))) {
                 case 'storage':
                     if (isset($usages['storage_used_percentage'])) {
