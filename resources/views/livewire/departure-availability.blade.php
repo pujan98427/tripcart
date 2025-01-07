@@ -229,12 +229,11 @@
                                                     </span>
                                                 </template>
                                                 <template x-if="(date.available != 0 || date.available == null) && date.seatsBooked != 0">
-                                                    <span>
+                                                    <span class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap bg-alert-green text-white">
                                                         <span
-                                                        class="block font-semibold"
                                                         x-text="date.seatsBooked"
                                                         ></span>
-                                                        <span class="block text-[rgb(var(--base-color-100))]">Seats Booked</span>
+                                                        <span>{{ $translations['Booked'] }}</span>
                                                     </span>
                                                 </template>
                                                 <template x-if="date.available == 0">
