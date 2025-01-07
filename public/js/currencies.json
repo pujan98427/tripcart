@@ -588,5 +588,10 @@
     "label": "Zimbabwean Dollar",
     "symbol": "ZWL$",
     "code": "zwl"
+    },
+    {
+        "label": "Bermudian Dollar",
+        "symbol": "BMD$",
+        "code": "bmd"
     }
 ]
