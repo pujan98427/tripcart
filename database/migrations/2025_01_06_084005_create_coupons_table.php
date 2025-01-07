@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CouponStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('code')->unique();
             $table->string('value');
-            $table->string('value_type')->comment('fixed, percentage');
+            $table->enum('value_type', ['fixed', 'percentage'])->default('fixed')->comment('fixed, percentage');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
             $table->integer('usage_limit')->nullable();
@@ -25,11 +26,11 @@ return new class extends Migration
             $table->integer('usage_count_per_user')->default(0);
             $table->json('required_tours')->nullable();
             $table->json('excluded_tours')->nullable();
-            $table->boolean('status')->default(1)->comment('0: Inactive, 1: Active', '2: Expired');
+            $table->enum('status', CouponStatus::toArray())->default(CouponStatus::ACTIVE->value)->comment('active, inactive, expired');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('agency_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('agency_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->softDeletes();
             $table->timestamps();
         });

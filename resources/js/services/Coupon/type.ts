@@ -1,0 +1,45 @@
+export type CouponList = {
+    data: coupon[],
+    links: {
+        first: string,
+        last: string,
+        prev: string,
+        next: string,
+    },
+    meta: {
+        current_page: number,
+        from: number,
+        last_page: number,
+        links: Array<{ url: string, label: string, active: boolean }>,
+        path: string,
+        per_page: number,
+        to: number,
+        total: number,
+    },
+};
+
+export type coupon = {
+    id: number,
+    title: string,
+    code: string,
+    value: number,
+    value_type: string,
+    start_date: string,
+    end_date: string,
+    usage_limit: number,
+    usage_limit_per_user: number,
+    usage_count: number,
+    usage_count_per_user: number,
+    required_tours: Array<number>,
+    excluded_tours: Array<number>,
+    status: string,
+    created_by: number,
+    updated_by: number,
+    deleted_by: number,
+    agency_id: number,
+    deleted_at: string,
+    created_at: string,
+    updated_at: string,
+    currency: string,
+}
+

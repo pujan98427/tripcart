@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Coupon\CreateCouponRequest;
+use App\Http\Resources\Coupon\CouponResource;
 use App\Models\Coupon;
 use App\Models\Trip;
 use App\Response\ApiResponse;
@@ -12,9 +13,7 @@ class CouponController extends Controller
 {
     public function index()
     {
-        $perPage = request()->get('per_page', 10);
-        $coupons = Coupon::latest()->paginate($perPage);
-        return view('admin.coupons.index', compact('coupons'));
+        return CouponResource::collection(Coupon::filteredList());
     }
 
     public function store(CreateCouponRequest $request)

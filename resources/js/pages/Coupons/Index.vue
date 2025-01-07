@@ -3,6 +3,7 @@ import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import Layout from "@/layouts/Layout.vue";
 import SearchField from "@/components/SearchField.vue";
@@ -12,17 +13,62 @@ import "vue-select/dist/vue-select.css";
 import TableLoader from "@/components/TableLoader.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import { RouterLink } from "vue-router";
+import { getCoupons } from "@/services/Coupon";
+import { CouponList } from "@/services/Coupon/type";
+import { watch } from "vue";
+import { useDebounceFn } from "@vueuse/core";
 
 const loading = ref(false);
+const filter = ref({
+    status: "",
+    search: "",
+    page: 1,
+});
+const couponList = ref<CouponList>(<CouponList>{});
 const emptyMessage = ref({
     title: "No Coupons available",
 });
+const copied = ref(null);
 
-function addNewCoupon() {
-    console.log("Add new coupon");
-}
+const getCouponList = async () => {
+    loading.value = true;
+    const response = await getCoupons(filter.value);
+    couponList.value = response.data;
+    loading.value = false;
+};
 
-onMounted(() => {});
+const copyToClipboard = (text: string, index: number): void => {
+    navigator.clipboard
+        .writeText(text)
+        .then(() => {
+            copied.value = index;
+            setTimeout(() => {
+                copied.value = null;
+            }, 2000);
+        })
+        .catch((err) => {
+            console.error("Failed to copy text: ", err);
+        });
+};
+
+const filterOptions = [
+    { value: "active", label: "Active" },
+    { value: "inactive", label: "Inactive" },
+    { value: "expired", label: "Expired" },
+];
+const debounceFn = useDebounceFn(() => {
+    getCouponList();
+}, 500);
+onMounted(() => {
+    getCouponList();
+});
+watch(
+    filter,
+    () => {
+        debounceFn();
+    },
+    { deep: true },
+);
 </script>
 
 <template>
@@ -35,23 +81,23 @@ onMounted(() => {});
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Coupons</h1>
-                            <span
-                                class="text-[12px] inline-block text-white bg-alert-green font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                            >
-                                0
-                            </span>
                         </div>
                         <div class="flex gap-2">
                             <v-select
+                                :options="filterOptions"
                                 :clearable="false"
                                 class="w-[220px] text-sm"
                                 placeholder="Select Filter"
+                                v-model="filter.status"
                             >
                                 <template #no-options>
                                     <span></span>
                                 </template>
                             </v-select>
-                            <SearchField class="max-w-[280px] w-full h-full" />
+                            <SearchField
+                                v-model="filter.search"
+                                class="max-w-[280px] w-full h-full"
+                            />
                             <RouterLink
                                 :to="{ path: 'create-coupon' }"
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"
@@ -97,15 +143,13 @@ onMounted(() => {});
                                                     >
                                                     </label>
                                                 </span>
-                                                <span
-                                                    class="inline-flex items-center gap-1"
-                                                >
+                                                <span class="inline-flex gap-1">
                                                     Name
                                                 </span>
                                             </div>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Status
                                         </th>
@@ -115,22 +159,22 @@ onMounted(() => {});
                                             Code
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Amount
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Uses
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Start Date
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             End Date
                                         </th>
@@ -138,17 +182,17 @@ onMounted(() => {});
                                 </thead>
                                 <tbody class="w-full">
                                     <tr
+                                        v-for="(
+                                            coupon, index
+                                        ) in couponList.data"
+                                        :key="coupon.id"
                                         class="rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[255px] relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <div
-                                                class="flex items-center gap-4"
-                                            >
-                                                <span
-                                                    class="inline-flex items-center"
-                                                >
+                                            <div class="flex gap-4">
+                                                <span class="inline-flex">
                                                     <input
                                                         id="checkAllCoupons"
                                                         class="hidden select-all-checkbox"
@@ -160,65 +204,100 @@ onMounted(() => {});
                                                     >
                                                     </label>
                                                 </span>
-                                                <span
-                                                    class="inline-flex items-center gap-1"
-                                                >
-                                                    Name
+                                                <span class="inline-flex gap-1">
+                                                    {{ coupon.title }}
                                                 </span>
                                             </div>
                                         </td>
-                                        <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
-                                        >
+                                        <td class="px-6 py-4 whitespace-nowrap">
                                             <span
+                                                v-if="
+                                                    coupon.status === 'active'
+                                                "
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                                 >Active</span
                                             >
-                                            <!-- <span
+                                            <span
+                                                v-if="
+                                                    coupon.status === 'expired'
+                                                "
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
                                                 >Expired</span
                                             >
                                             <span
+                                                v-if="
+                                                    coupon.status === 'inactive'
+                                                "
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-[#5D6B98] bg-[#EFF1F5]"
                                                 >Inactive</span
-                                            > -->
+                                            >
                                         </td>
                                         <td
                                             class="max-[1024px]:whitespace-nowrap tablet-md:w-[192px] text-sm whitespace-nowrap bg-base-10 text-left text-base-70"
                                         >
                                             <button
-                                                class="px-6 py-4 flex items-center gap-8"
+                                                class="px-6 py-4 flex gap-8"
                                             >
-                                                SUMMER2024
+                                                {{ coupon.code }}
                                                 <span class="inline-flex">
-                                                    <CopySvg />
+                                                    <CopySvg
+                                                        v-if="copied !== index"
+                                                        @click.prevent="
+                                                            copyToClipboard(
+                                                                coupon.code,
+                                                                index,
+                                                            )
+                                                        "
+                                                    />
+                                                    <span
+                                                        v-else
+                                                        class="text-alert-green"
+                                                        ><CheckedSvg />
+                                                    </span>
                                                 </span>
                                             </button>
                                         </td>
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap text-base-70"
+                                            class="px-6 py-4 whitespace-nowrap text-base-70"
                                         >
-                                            <span>20.00%</span>
+                                            <span>
+                                                {{
+                                                    coupon.value_type ===
+                                                    "fixed"
+                                                        ? coupon.currency
+                                                        : ""
+                                                }}{{ coupon.value
+                                                }}{{
+                                                    coupon.value_type ===
+                                                    "percentage"
+                                                        ? "%"
+                                                        : ""
+                                                }}
+                                            </span>
                                         </td>
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap text-base-70"
-                                        >
-                                            <span>45/100</span>
-                                        </td>
-                                        <td
-                                            class="px-6 py-4 text-center whitespace-nowrap text-base-70"
+                                            class="px-6 py-4 whitespace-nowrap text-base-70"
                                         >
                                             <span
-                                                class="line-clamp-2 [&_*]:inline [&_*]:px-1"
-                                                >Dec 1, 2024</span
+                                                >{{ coupon.usage_count }}/{{
+                                                    coupon.usage_limit
+                                                }}</span
                                             >
                                         </td>
                                         <td
-                                            class="px-6 py-4 text-center whitespace-nowrap text-base-70"
+                                            class="px-6 py-4 whitespace-nowrap text-base-70"
                                         >
                                             <span
                                                 class="line-clamp-2 [&_*]:inline [&_*]:px-1"
-                                                >Dec 1, 2024</span
+                                                >{{ coupon.start_date }}</span
+                                            >
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap text-base-70"
+                                        >
+                                            <span
+                                                class="line-clamp-2 [&_*]:inline [&_*]:px-1"
+                                                >{{ coupon.end_date }}</span
                                             >
                                         </td>
                                     </tr>

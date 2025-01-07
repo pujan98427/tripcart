@@ -1,7 +1,7 @@
 import Api from "@/services/Api";
 
-export async function getCoupons(filter) {
-    return await Api().get("/coupon/list", filter);
+export async function getCoupons(payload) {
+    return await Api().get(`/coupon/list?status=${payload.status?.value}&page=${payload.page}&search_coupon=${payload.search}`);
 }
 
 export async function saveCoupon(payload) {
