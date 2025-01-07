@@ -30,8 +30,8 @@ class BookingCacheService extends BaseCacheService
     public function updateCache($model): void
     {
         $bookingTrip = $model->load('trip');
-        if($trip = $bookingTrip->trip){
-            $this->tripCacheService->updateCache($trip);
+        if ($bookingTrip->manually_completed_at && $bookingTrip->trip) {
+            $this->tripCacheService->updateCache($bookingTrip->trip);
         }
     }
 
@@ -44,7 +44,7 @@ class BookingCacheService extends BaseCacheService
     public function resetCache($model): void
     {
         $bookingTrip = $model->load('trip');
-        if($trip = $bookingTrip->trip){
+        if ($trip = $bookingTrip->trip) {
             $this->tripCacheService->resetCache($trip);
         }
     }
