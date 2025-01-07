@@ -45,8 +45,10 @@ const { emitEvent, onEvent, offEvent } = useEventBus();
  */
 
 interface DiscountInterface {
-    min: number;
+    min?: number;
     max?: number;
+    group_name?: string;
+    group_size?: number;
     amount: number;
 }
 
@@ -462,8 +464,8 @@ function errorMessage(
                                                     booking. It is shown
                                                     alongside the Crossed Price
                                                     to highlight the
-                                                    savings.</ToolTip
-                                                >
+                                                    savings.
+                                                </ToolTip>
                                             </span>
                                         </label>
                                     </div>
@@ -662,7 +664,7 @@ function errorMessage(
                             </div>
                             <!-- field  -->
 
-                            <div v-if="price.groupDiscountType === 'group_range_discount'">
+                            <div>
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
@@ -672,15 +674,15 @@ function errorMessage(
                                         <label
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t("group_discount") }}</label
+                                            {{ price.groupDiscountType === 'group_range_discount' ? 'Group Discount' : 'Group Size' }}</label
                                         >
                                         <span
                                             class="inline-block text-base-50 hoverElement relative cursor-pointer"
                                         >
                                             <!-- <HelpToolSvg /> -->
                                             <ToolTip>{{
-                                                t("group_discount_info")
-                                            }}</ToolTip>
+                                                    t("group_discount_info")
+                                                }}</ToolTip>
                                         </span>
                                     </div>
                                     <div
@@ -695,6 +697,8 @@ function errorMessage(
                                     </div>
                                 </div>
                             </div>
+
+                            <!--group range discount-->
                             <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'">
                                 <div class="border-b border-base-30 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
@@ -785,9 +789,59 @@ function errorMessage(
                                 </div>
                             </div>
                             <the-derived-group-discount
-                                v-if="price.groupDiscountEnabled"
+                                v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'"
                                 :price-index="index"
                             />
+                            <!--end group range discount-->
+
+
+                            <!--group size discount-->
+                            <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_size_discount'">
+                                <div class="max-w-[527px] mt-6">
+                                    <table class="w-full border-collapse">
+                                        <thead>
+                                        <tr class="text-sm font-semibold text-base-100 text-left">
+                                            <th class="p-2">Group Name</th>
+                                            <th class="p-2">Group Size</th>
+                                            <th class="p-2">Price/Person</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr v-for="(discount, discountIndex) in price.discounts" :key="discountIndex">
+                                            <td class="p-2">
+                                                <Input
+                                                    v-model="discount.group_name"
+                                                    type="text"
+                                                    tabindex="-1"
+                                                    placeholder="Solo Traveller"
+                                                />
+                                            </td>
+                                            <td class="p-2">
+                                                <Input
+                                                    v-model="discount.group_size"
+                                                    type="number"
+                                                    min="0"
+                                                    placeholder="3"
+                                                    @update:model-value="updateDiscounts(index, discountIndex)"
+                                                    v-numericOnly
+                                                />
+                                            </td>
+                                            <td class="p-2">
+                                                <Input
+                                                    v-model="discount.amount"
+                                                    type="number"
+                                                    min="0"
+                                                    @update:model-value="validateGroupDiscount(index, discountIndex)"
+                                                    v-numericOnly
+                                                />
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <!--end group range discount-->
                         </div>
                     </div>
                 </div>

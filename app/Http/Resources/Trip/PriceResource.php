@@ -6,7 +6,7 @@ use App\Models\TripPriceCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PriceResurce extends JsonResource
+class PriceResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -27,7 +27,8 @@ class PriceResurce extends JsonResource
                 'maxPax'               => $this->max_pax,
                 'groupDiscountType'    => $this->group_discount_type ?? "group_range_discount",
                 'groupDiscountEnabled' => $this->has_group_discount === 1,
-                'discounts'            => GroupDiscountResource::collection($this->groupDiscounts)
+                'discounts' => GroupDiscountResource::collection($this->groupDiscounts)
+                    ->additional(['groupDiscountType' =>  "group_range_discount"])
             ];
         } else {
             return [];

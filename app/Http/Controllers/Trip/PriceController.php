@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
-use App\Http\Resources\Trip\PriceResurce;
+use App\Http\Resources\Trip\PriceResource;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -26,7 +26,7 @@ class PriceController extends Controller
             return ApiResponse::error(message: 'Tour not found');
         }
 
-        return PriceResurce::collection($trip->prices);
+        return PriceResource::collection($trip->prices);
     }
 
     public function store(string $slug, PriceStoreRequest $request): JsonResponse
