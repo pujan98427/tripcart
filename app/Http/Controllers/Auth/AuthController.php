@@ -645,7 +645,8 @@ class AuthController extends Controller
 
     public function AgencyUsages(): JsonResponse
     {
-        $usages = agencyUsages();
+        $agency = userAgency();
+        $usages = agencyUsages($agency->id);
         if ($usages) {
             return ApiResponse::success($usages, "Agency Usages", 200);
         }
