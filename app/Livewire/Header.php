@@ -2,14 +2,13 @@
 
 namespace App\Livewire;
 
-use App\Models\Agency;
-use App\Models\GlobalSetting;
+use App\CacheService\HeaderCacheService;
 use App\Models\AgencyNavigation;
 use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Redis\Client\RedisService;
 use Livewire\Component;
-use Illuminate\Support\Facades\Cache;
 class Header extends Component
 {
 
@@ -52,13 +51,9 @@ class Header extends Component
     public $componentIndex;
     public $customcss;
 
-    public function mount($navigations): void
+    public function mount(): void
     {
         $agency = agency();
-        $user_block_live_header_cache_name = "user_block_live_header_{$agency->id}";
-        if (Cache::has($user_block_live_header_cache_name)) {
-            $userPageBlock = Cache::get($user_block_live_header_cache_name);
-        }else{
             $userPageBlock = UserPageBlock::query()
                 ->with('blockLayout')
                 ->where('agency_id', $agency->id)
@@ -66,8 +61,6 @@ class Header extends Component
                     $query->where('identifier','like', '%header%');
                 })
                 ->first();
-            Cache::put($user_block_live_header_cache_name, $userPageBlock, now()->addDay());
-        }   
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'header_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
@@ -108,24 +101,12 @@ class Header extends Component
             $this->buttonTextColor = $style_settings && $style_settings[12] && $style_settings[12]->value? $this->hexToRgb($style_settings[12]->value) :'255, 255, 255';
             $this->customcss = $style_settings && $style_settings[13] ? $style_settings[13] : null;
         }
-        $this->navigations = $navigations;
-        if ($this->menu_id === 'default' || $this->menu_id===null) {
-            $this->navigations = $navigations;
-        }else{
-            $menu = AgencyNavigation::with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ])
-                ->where('slug', $this->menu_id)
-                ->where('agency_id', $agency->id)
-                ->first(['title', 'id']);
-            
-            if ($menu) {
-                $showService = new NavigationShowService($menu->menus);
-                $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
-                $this->navigations = $slugs;
-            }else{
-                $this->navigations = $navigations;
-            }
+        $redisService = new RedisService();
+        $this->navigations = $redisService->get('navigation');
+        if (!$this->navigations) {
+            $headerCacheService = new HeaderCacheService();
+            $headerCacheService->setCache($agency, $this->menu_id);
+            $this->navigations = $redisService->get('navigation');
         }
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'104812')));
     }

@@ -378,3 +378,7 @@ input.simple-checkbox {
 .cdx-block[contenteditable="false"]:empty {
     @apply hidden;
 }
+body .footer-credit + a{
+    display:  inline-flex !important;
+   
+}

@@ -8,7 +8,7 @@ use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Cache;
+
 class TripResource extends JsonResource
 {
     /**
@@ -18,9 +18,9 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        if($this->type=="single day"){
+        if ($this->type == "single day") {
             $title     = $this->name;
-        }else{
+        } else {
             $title     = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
         }
         $pricing   = $this->prices->where('is_default', 1)->first();
@@ -40,25 +40,25 @@ class TripResource extends JsonResource
             });
         }
 
-        $trip_date_service_cache_name = "trip_date_service_{$this->id}";
-        if (Cache::has($trip_date_service_cache_name)) {
-            $trip_date_service = Cache::get($trip_date_service_cache_name);
-        }else{
-            $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
-                                    ->setBufferTime($this->buffer_time)
-                                    ->setTripSlug($this->slug)
-                                    ->queryDomain($this->agency_id)
-                                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                                    ->dates($this->id) : '';
-            Cache::put($trip_date_service_cache_name, $trip_date_service, now()->addDay());
-        }
+        $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            ->setBufferTime($this->buffer_time)
+            ->setTripSlug($this->slug)
+            ->queryDomain($this->agency_id)
+            ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+            ->dates($this->id) : '';
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
+            'id'               => $this->id,
+            'name'               => $this->name,
+            'slug'               => $this->slug,
             'type'               => $this->type,
+            'duration_type' => $this->duration_type,
+            'duration_value_day' => $this->duration_value_day,
             'hours'              => $this->hours,
             'minutes'            => $this->minutes,
             'title'              => $title,
             'description'        => $this->description,
+            'age_range'        => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
                 return [
@@ -109,7 +109,9 @@ class TripResource extends JsonResource
             'duration_type'      => $this->duration_type,
             'groupDiscounts'     => $groupDiscounts,
             'cutOfDetail'        => $this->cutOfDetail,
-            'dates'              => $trip_date_service
+            'dates'              => $trip_date_service,
+            'difficulty_level'   => $this->difficultyLevel,
+            'is_published'   => $this->is_published,
         ];
     }
 
@@ -118,14 +120,14 @@ class TripResource extends JsonResource
         $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
 
             $thumbnail_image = null;
-            if(data_get($item, 'pivot.thumbnail_path')){
+            if (data_get($item, 'pivot.thumbnail_path')) {
                 $thumbnail_image = App::Environment() === 'local' ? asset($item->pivot->thumbnail_path) : secure_asset($item->pivot->thumbnail_path);
-            } else if($item->image){
+            } else if ($item->image) {
                 $thumbnail_image = GalleryService::getFullStorageImagePath($item->full_path);
             }
 
             $mobileThumbnail = null;
-            if($item->mobile_thumbnail){
+            if ($item->mobile_thumbnail) {
                 $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($item->mobile_thumbnail);
             }
             return [

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Services\Cache\TripCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,14 +34,5 @@ class CustomTripInfo extends Model
     public function tripinfo(): MorphOne
     {
         return $this->morphOne(UserTripInfo::class, 'infoable');
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByCustomTripInfo($model);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByCustomTripInfo($model);
-        });
     }
 }

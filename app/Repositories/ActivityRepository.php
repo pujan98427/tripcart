@@ -19,7 +19,7 @@ class ActivityRepository
     {
         //return trip activity with default image and is_active having activityIds if present
         return TripActivity::query()
-            ->with(['defaultImage'])
+            ->with(['defaultImage','defaultImage.image','trips'])
             ->withCount('trips')
             ->where([
                 'is_active' => true,

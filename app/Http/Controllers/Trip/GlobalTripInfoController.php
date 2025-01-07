@@ -29,6 +29,7 @@ class GlobalTripInfoController extends Controller
     public function store(GlobalInfoRequest $request)
     {
         $agencyTripIds = Trip::where('agency_id', userAgency('id'))->pluck('id');
+        dd($agencyTripIds);
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
             $slug = $info['slug'] ?: Str::slug($info['name']);
@@ -91,5 +92,4 @@ class GlobalTripInfoController extends Controller
 
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
-
 }

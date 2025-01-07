@@ -80,7 +80,7 @@
 
 <div>
     <div class="border-b border-[rgb(var(--base-color-30))]">
-        @livewire('header', ['navigations' => $navigations])
+        @livewire('header')
     </div>
     <div class="">
         <div class="container-1320 mx-auto">
@@ -137,11 +137,11 @@
                                         <div
                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                             <span
-                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                class="py-1 px-2 least-duration border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                 {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
                                             </span>
                                             <span
-                                                class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                class="py-1 border max-duration px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                 {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
                                             </span>
                                         </div>
@@ -169,7 +169,7 @@
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeDate ? '' : 'hide'">
-                                <ul class="mt-4 space-y-6">
+                                <ul class="mt-4 date-list-wrapper space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
                                             <label class="inline-flex gap-3 items-center" for="{{ $month['date'] }}">
@@ -223,10 +223,10 @@
 
                                     <div class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
                                         <span
-                                            class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                            class="py-1 px-2 least-price border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                             {{ $filterPrices ? (int) $filterPrices[0] : $minPrice }}
                                         </span>
-                                        <span class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                        <span class="py-1 max-price border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                             {{ $filterPrices ? (int) $filterPrices[1] : $maxPrice }}
                                         </span>
                                     </div>
@@ -254,7 +254,7 @@
                             </div>
                             <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeDestination ? '' : 'hide'">
-                                <div class="mt-4 space-y-6">
+                                <div class="mt-4 space-y-6 destination-list">
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
                                             <div class="flex items-center justify-between">
@@ -329,7 +329,7 @@
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeActivities ? '' : 'hide'">
-                                <div class="mt-4 space-y-6">
+                                <div class="mt-4 space-y-6 activity-list">
                                     @php
                                         $activityLimit = 0;
                                     @endphp
@@ -417,7 +417,7 @@
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeDifficulty ? '' : 'hide'">
-                                <div class="mt-4 space-y-6">
+                                <div class="mt-4 space-y-6 difficulty-list">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
@@ -532,11 +532,11 @@
                                                             <div
                                                                 class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                                                 <span
-                                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                    class="py-1 least-duration px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                     {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
                                                                 </span>
                                                                 <span
-                                                                    class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                    class="py-1 border max-duration px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                     {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
                                                                 </span>
                                                             </div>
@@ -573,11 +573,11 @@
                                                         <div
                                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
                                                             <span
-                                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                class="py-1 px-2 least-price border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                 {{ $filterPrices ? (int) $filterPrices[0] : 0 }}
                                                             </span>
                                                             <span
-                                                                class="py-1 border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                                class="py-1 border max-price px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
                                                                 {{ $filterPrices ? (int) $filterPrices[1] : $maxPrice }}
                                                             </span>
                                                         </div>
@@ -608,7 +608,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeDestination ? '' : 'hide'">
-                                                    <div class="mt-4 space-y-6">
+                                                    <div class="mt-4 space-y-6 destination-list">
                                                         @if (count($destinations))
                                                             @foreach ($destinations as $destination)
                                                                 <div class="flex items-center justify-between">
@@ -694,7 +694,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeActivities ? '' : 'hide'">
-                                                    <div class="mt-4 space-y-6">
+                                                    <div class="mt-4 space-y-6 activities-list">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
                                                                 <div class="inline-flex items-center">
@@ -745,7 +745,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeDate ? '' : 'hide'">
-                                                    <ul class="mt-4 space-y-6">
+                                                    <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
                                                                 <input type="radio" wire:model.live="filterDates" name="payment_type"
@@ -783,7 +783,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeDifficulty ? '' : 'hide'">
-                                                    <div class="mt-4 space-y-6">
+                                                    <div class="mt-4 space-y-6 difficulty-list">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
                                                                 <div class="inline-flex items-center">
@@ -818,7 +818,7 @@
 
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
-                                    class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
+                                    class="sass-ui trip-filter text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         {{ $translations['Latest'] }}
@@ -874,17 +874,17 @@
                                                                         {{ $loop->index < 1 ? 'data-te-carousel-active' : '' }}
                                                                         data-te-carousel-fade data-te-carousel-item>
                                                                         <figure
-                                                                            class=" rounded-2xl pt-[81%] w-full h-full">
+                                                                            class=" rounded-2xl pt-[81%] w-full h-full img-wrapper">
                                                                             @if ((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img loading="lazy"
                                                                                     src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"
-                                                                                    class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                    class="rounded-2xl top-0 thumbnail left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
                                                                                     height="{{ $image->height }}" />
                                                                             @else
                                                                                 <img src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"
-                                                                                    class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
                                                                                     height="{{ $image->height }}" />
@@ -962,7 +962,7 @@
                                                 <div class="md:max-w-[340px] flex-1">
                                                     <h2 class="text-tc_2xl tour-title">
                                                         <a href="{{ "/$seoTripSlug/$trip->slug/" }}"
-                                                            aria-label="link"
+                                                            aria-label="{{ $trip->name }}"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">
                                                             {{ $trip->name }}
                                                         </a>
@@ -975,7 +975,7 @@
                                                             <x-single-editor-description :content="$trip->description" />
                                                         @endif
                                                     </div>
-                                                    <div class="space-y-2 mt-4">
+                                                    <div class="space-y-2 mt-4 trip-meta">
                                                         @if ($trip->destinations->count() > 0)
                                                             <x-destinations-comma-separated :showLabel="true"
                                                                 :destinations="$trip->destinations" :$seoDestinationSlug :tripId="$trip->id"
@@ -989,14 +989,14 @@
                                                         @endif
 
                                                         @if ($trip->difficultyLevel)
-                                                            <div class="flex max-[767px]:justify-between">
+                                                            <div class="flex max-[767px]:justify-between difficulty-wrapper">
                                                                 <strong
-                                                                    class="font-semibold flex-[0_0_110px] text-tc_xs">
+                                                                    class="font-semibold flex-[0_0_110px] title text-tc_xs">
                                                                     {{ $translations['Difficulty'] }}:
                                                                 </strong>
 
-                                                                <span class="inline-flex gap-2 text-tc_xs">
-                                                                    <a href='{{url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug])}}' aria-label="link" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
+                                                                <span class="inline-flex difficulty-level gap-2 text-tc_xs">
+                                                                    <a href='{{url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug])}}' aria-label="{{ $trip->difficultyLevel->title }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
                                                                         {{ $trip->difficultyLevel->title }}</a>
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
@@ -1017,11 +1017,11 @@
                                                         @endif
 
                                                         @if ($trip->age_range)
-                                                            <div class="flex max-[767px]:justify-between text-tc_xs">
-                                                                <strong class="font-semibold flex-[0_0_110px]">
+                                                            <div class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
+                                                                <strong class="font-semibold title flex-[0_0_110px]">
                                                                     {{ $translations['Age Range'] }}:
                                                                 </strong>
-                                                                <span>
+                                                                <span class="age-range">
                                                                     {{ implode('-', $trip->age_range) }}
                                                                     {{ $translations['years'] }}
                                                                 </span>
@@ -1034,22 +1034,22 @@
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
 
-                                                                <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
+                                                                <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
                                                                      {{ $translations['Price/day'] }}
                                                                 </p>
-                                                                <strong class="text-tc_sm text-[rgb(var(--base-color-100))]">
+                                                                <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                         {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="mt-2 text-tc_xs text-[rgb(var(--base-color-100))]">
+                                                                <p class="mt-2 text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
                                                                     @else
                                                                         {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
                                                                     @endif
                                                                 </p>
-                                                                <strong class="font-semibold text-tc_sm">
+                                                                <strong class="font-semibold actual-duration text-tc_sm">
                                                                     @if($trip->type=="single day")
                                                                         {{ $trip->hours ? "$trip->hours hrs":""}}
                                                                         {{ $trip->minutes ? "$trip->minutes min":""}}
@@ -1059,9 +1059,9 @@
                                                                 </strong>
                                                             </div>
 
-                                                            <div class="md:max-w-[100px] md:w-full md:text-right">
+                                                            <div class="md:max-w-[100px] price-info md:w-full md:text-right">
                                                                 @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xs text-[rgb(var(--base-color-100))]">
+                                                                    <p class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
                                                                          {{ $translations['From'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
@@ -1070,13 +1070,13 @@
                                                                         </del>
                                                                     </p>
                                                                 @endif
-                                                                <strong class="text-tc_xl text-[rgb(var(--base-color-100))]">
+                                                                <strong class="text-tc_xl price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
                                                                 @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xxs font-medium text-[rgb(var(--base-color-100))]">
+                                                                    <p class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
                                                                          {{ $translations['You save'] }}
                                                                         @if ($trip->defaultPrice !== null)
                                                                             {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
@@ -1088,7 +1088,7 @@
                                                         </div>
                                                     @endif
 
-                                                    <x-button class="mt-4 block py-2.5 tour-btn text-center"
+                                                    <x-button class="mt-4 block view-detail py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
                                                         {{ $translations['View Details'] }}
                                                     </x-button>
@@ -1097,12 +1097,12 @@
                                                     @endphp
 
                                                     @if ($nextDepartures && !empty($nextDepartures))
-                                                        <div class="mt-2">
+                                                        <div class="mt-2 next-departure">
                                                             <span
                                                                 class="text-tc_xs leading-[1.71] text-[rgb(var(--base-color-100))]">
                                                                 {{ $translations['Next Departures'] }}
                                                             </span>
-                                                            <ul class="list-none">
+                                                            <ul class="list-none departure-list">
                                                                 @foreach ($nextDepartures as $nextDeparture)
                                                                     <li class="text-tc_xs leading-[1.71] pl-1.5">
                                                                         <span

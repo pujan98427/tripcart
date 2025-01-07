@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchBlogPage;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +14,7 @@ use Illuminate\Routing\Pipeline;
 
 class BlogPage extends Model
 {
-    use HasFactory;
+    use HasFactory,Cacheable;
     protected $guarded = ["id"];
     protected $casts = [
         'focus_keywords' => 'array',

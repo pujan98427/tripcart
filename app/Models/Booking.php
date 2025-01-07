@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusType;
-use App\Services\Cache\TripCacheService;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -13,6 +13,8 @@ use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
 {
+    use Cacheable;
+    
     protected $fillable = [
         'user_id',
         'agency_id',
@@ -113,16 +115,6 @@ class Booking extends Model
             return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
         }
         return 'Pending';
-    }
-
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
     }
 
     public function manuallyCompletedByUser(): BelongsTo

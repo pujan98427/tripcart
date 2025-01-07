@@ -198,8 +198,14 @@ class ShowService
                     });
 
                 foreach ($ids as $id) {
+                    $blogpage = BlogPage::whereId($id)->first();
+                    $blog_page_parent = $blogpage->parent_id;
+                    $parent_slug = null;
+                    if (($blog_page_parent != null)) {
+                        $parent_slug = BlogPage::whereId($blog_page_parent)->first()->slug;
+                    }
                     if ($id) {
-                            $this->slugged[md5(BlogPage::class . '-' . $id)] = '/' . $this->linkResolver($pages, $id);
+                            $this->slugged[md5(BlogPage::class . '-' . $id)] = '/'.($parent_slug?$parent_slug.'/':'' ). $this->linkResolver($pages, $id);
                         } else {
                             $this->slugged[md5(BlogPage::class . '-' . $id)] = '#';
                         }

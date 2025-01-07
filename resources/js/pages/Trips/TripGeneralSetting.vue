@@ -711,7 +711,7 @@ const selectedEditorTools = getAllTools();
                             type="text"
                             @keyup="checkSlugAvailability($event.target.value)"
                         />
-                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''">
+                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''&& seoData.trip ">
                             <a target="_blank" :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`">{{ `${authStore.user.agency_domain}/${

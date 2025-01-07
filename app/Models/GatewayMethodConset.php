@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Services\Cache\GatewayCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -27,14 +26,5 @@ class GatewayMethodConset extends Model
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', agency('id'));
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            GatewayCacheService::clearCacheByGatewayMethod($model);
-        });
-        static::deleted(function ($model) {
-            GatewayCacheService::clearCacheByGatewayMethod($model);
-        });
     }
 }
