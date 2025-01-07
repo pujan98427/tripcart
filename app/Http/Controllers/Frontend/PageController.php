@@ -137,6 +137,9 @@ class PageController extends Controller
         $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $isPreview           = explode('/', $request->path())[0] == "preview";
+        if ($isPreview && !session()->has('guest_session_id')) {
+            abort(404);
+        }
         $blogPageCacheService = new BlogPageCacheService();
         $page = $this->redisService->get($slug);
         if (!$page) {
@@ -144,7 +147,6 @@ class PageController extends Controller
                 ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
-                ->wherePublished(!$isPreview)
                 ->first();
             if ($page) {
                 $blogPageCacheService->cacheSingleBlogPage($page);
@@ -158,60 +160,61 @@ class PageController extends Controller
             $translations = $this->redisService->get('translations');
         }
         if ($page && get_class($page) == BlogPage::class) {
-            if ($page->parent) {
-                if ($parentSlug !== $page->parent->slug) {
-                    abort(404);
+            if ((bool) $page['published'] == !$isPreview) {
+                if ($page->parent) {
+                    if ($parentSlug !== $page->parent->slug) {
+                        abort(404);
+                    }
+                    $breadcrumbs = [
+                        ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                        ['url' => route("page.show", [$page->parent->slug]), 'label' => $page->parent->title],
+                        ['url' => '#', 'label' => $page->title],
+                    ];
+                } else {
+                    $breadcrumbs = [
+                        ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                        ['url' => '#', 'label' => $page->title],
+                    ];
                 }
-                $breadcrumbs = [
-                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => route("page.show", [$page->parent->slug]), 'label' => $page->parent->title],
-                    ['url' => '#', 'label' => $page->title],
+
+                $customFormIds = [];
+                if (!empty($description = json_decode($page->description, true))) {
+                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                        return $block["data"]["customFormId"];
+                    });
+                    $customFormIds = $formIds->toArray();
+                }
+
+                $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
+                    \agency("id"), true));
+                $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(),
+                    $agency->user_id) : null;
+                $seoMataHeaders       = $page->seoMetaHeaders;
+
+                $pageable = [
+                    'id'   => $page->id,
+                    'type' => BlogPage::class,
                 ];
-            } else {
-                $breadcrumbs = [
-                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => '#', 'label' => $page->title],
-                ];
+
+                return view(
+                    'frontend.pages.show',
+                    [
+                        'pageable'            => $pageable,
+                        'page'                => new PageResource($page, true),
+                        'customFormIds'       => $customFormIds,
+                        'breadcrumbs'         => $breadcrumbs,
+                        'breadcrumb_settings' => $breadcrumb_settings,
+                        'site_url'            => $site_url,
+                        'seoMataHeaders'      => $seoMataHeaders,
+                    ]
+                );
             }
-
-            $customFormIds = [];
-            if (!empty($description = json_decode($page->description, true))) {
-                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
-                    return $block["data"]["customFormId"];
-                });
-                $customFormIds = $formIds->toArray();
-            }
-
-            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description,
-                \agency("id"), true));
-            $page->featured_image = $page->galleries->count() ? BuilderFrontendService::getFeaturedImage($page->galleries->first(),
-                $agency->user_id) : null;
-            $seoMataHeaders       = $page->seoMetaHeaders;
-
-            $pageable = [
-                'id'   => $page->id,
-                'type' => BlogPage::class,
-            ];
-
-            return view(
-                'frontend.pages.show',
-                [
-                    'pageable'            => $pageable,
-                    'page'                => new PageResource($page, true),
-                    'customFormIds'       => $customFormIds,
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'seoMataHeaders'      => $seoMataHeaders,
-                ]
-            );
         } else {
             $postCacheService = new PostCacheService();
             $post             = $this->redisService->get($slug);
             if (!$post) {
                 $post = Post::query()
                     ->where('agency_id', $agency->id)
-                    ->wherePublished(true)
                     ->whereSlug($slug)
                     ->first();
                 if ($post) {
@@ -223,54 +226,56 @@ class PageController extends Controller
             if (!$post || !is_null($parentSlug)) {
                 abort(404);
             }
+            if ((bool) $post['published'] == !$isPreview) {
+                $previousPost   = $post->previousPost;
+                $nextPost       = $post->nextPost;
+                $relatedPosts   = $post->relatedPosts;
+                $seoMataHeaders = $post->seoMetaHeaders;
 
-            $previousPost   = $post->previousPost;
-            $nextPost       = $post->nextPost;
-            $relatedPosts   = $post->relatedPosts;
-            $seoMataHeaders = $post->seoMetaHeaders;
 
+                $breadcrumbs = [
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
+                    ['url' => '#', 'label' => $post->title],
+                ];
 
-            $breadcrumbs = [
-                ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => route("agency.blog"), 'label' => $seo->post_label ?: $translations['Blog']],
-                ['url' => '#', 'label' => $post->title],
-            ];
+                $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description,
+                    \agency("id"), true));
+                $customFormIds     = [];
+                if (!empty($description = json_decode($post->description, true))) {
+                    $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                        return $block["data"]["customFormId"];
+                    });
+                    $customFormIds = $formIds->toArray();
+                }
+                $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(),
+                    $agency->user_id) : null;
 
-            $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description,
-                \agency("id"), true));
-            $customFormIds     = [];
-            if (!empty($description = json_decode($post->description, true))) {
-                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
-                    return $block["data"]["customFormId"];
-                });
-                $customFormIds = $formIds->toArray();
+                $pageable = [
+                    'id'   => $post->id,
+                    'type' => Post::class,
+                ];
+
+                return view(
+                    'frontend.posts.show',
+                    [
+                        'pageable'            => $pageable,
+                        'seo'                 => $seo,
+                        'post'                => $post,
+                        'previous_post'       => $previousPost,
+                        'next_post'           => $nextPost,
+                        'related_posts'       => $relatedPosts,
+                        'breadcrumbs'         => $breadcrumbs,
+                        'breadcrumb_settings' => $breadcrumb_settings,
+                        'site_url'            => $site_url,
+                        'domain'              => $domain,
+                        'seoMataHeaders'      => $seoMataHeaders,
+                        'customFormIds'       => $customFormIds,
+                    ]
+                );
             }
-            $post->featured_image = $post->galleries->count() ? BuilderFrontendService::getFeaturedImage($post->galleries->first(),
-                $agency->user_id) : null;
-
-            $pageable = [
-                'id'   => $post->id,
-                'type' => Post::class,
-            ];
-
-            return view(
-                'frontend.posts.show',
-                [
-                    'pageable'            => $pageable,
-                    'seo'                 => $seo,
-                    'post'                => $post,
-                    'previous_post'       => $previousPost,
-                    'next_post'           => $nextPost,
-                    'related_posts'       => $relatedPosts,
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'domain'              => $domain,
-                    'seoMataHeaders'      => $seoMataHeaders,
-                    'customFormIds'       => $customFormIds,
-                ]
-            );
         }
+        abort(404);
     }
 
     public function pageForm(CustomFormRequest $request)
