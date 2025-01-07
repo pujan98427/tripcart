@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, computed, onUnmounted, ref } from "vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import { useEventBus } from "@/eventBus";
 import SiteBranding from "@/components/SiteBranding.vue";
 import FeaturedIconSvg from "@/svgs/FeaturedIconSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore";
 import { createToaster } from "@/toast";
 import LocationSvg from "@/svgs/LocationSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import {logoutSession} from "@/services/auth";
+import {logoutSession, switchAgency} from "@/services/auth";
 import { useRouter } from "vue-router";
+
+const authStore = useAuthStore();
 const toast = createToaster();
 const router = useRouter();
 const isFlushLoading = ref(false);
@@ -19,7 +22,9 @@ const { onEvent, offEvent } = useEventBus();
 const getRouterLinkTo = (routeName) => {
     return disabled.value == true ? null : { name: routeName };
 };
-
+const agencies = computed(() => {
+    return authStore?.user?.agencies??[];
+});
 const logOut = async () => {
     try {
         isFlushLoading.value = true;
@@ -30,6 +35,17 @@ const logOut = async () => {
         toast.error("Error while flushing authenticated user data.");
     } finally {
         isFlushLoading.value = false;
+    }
+};
+const back = async () => {
+    if(agencies?.value?.length){
+        if(agencies.value.length==1){
+            await switchAgency({agency_id:agencies.value[0].id});
+            window.location.href = '/dashboard';
+        }
+        return router.push({ name: "my-agencies" });
+    }else{
+        logOut();
     }
 };
 
@@ -155,9 +171,8 @@ onUnmounted(() => {
                 </svg>
             </span>
             <div class="absolute left-6 bottom-4">
-                <button class="flex items-center gap-2 p-2 font-medium text-sm hover:text-secondary-100 cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
-                    <ArrowLeftSvg />
-                    Back to Dashboard
+                <button class="flex items-center gap-2 p-2 font-medium text-sm hover:text-secondary-100 cursor-pointer" @click="back" :loading="isFlushLoading" :disabled="isFlushLoading">
+                    <ArrowLeftSvg /> {{ agencies.length?'Back to Dashboard':'Back' }}
                 </button>
             </div>
         </div>
