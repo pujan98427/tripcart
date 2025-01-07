@@ -42,8 +42,9 @@ const back = async () => {
         if(agencies.value.length==1){
             await switchAgency({agency_id:agencies.value[0].id});
             window.location.href = '/dashboard';
+        }else{
+            return router.push({ name: "my-agencies" });
         }
-        return router.push({ name: "my-agencies" });
     }else{
         logOut();
     }
