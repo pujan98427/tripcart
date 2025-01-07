@@ -21,7 +21,7 @@ const emptyMessage = ref({
 
 function addNewCoupon() {
     router.push({
-        name: "create-coupons",
+        name: "create-coupon",
     });
 }
 
