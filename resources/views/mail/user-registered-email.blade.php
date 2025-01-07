@@ -6,14 +6,11 @@
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
                     <p>
-                        Hello
+                        Hi
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        Welcome to {{config('app.name' ?? 'Tripcart')}}! We're excited to have you join our community of travel enthusiasts and professionals.
-                    </div>
-                    <div class="mt-4">
-                        To complete your registration and activate your account, please verify your email address by clicking the link below:
+                        Welcome to {{config('app.name' ?? 'Tripcart')}}! Please verify your email to complete your registration and activate your account:
                     </div>
                     <div class="mt-4">
                         <a href="{{ $url ?? '' }}" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
@@ -21,10 +18,7 @@
                         </a>
                     </div>
                     <div class="mt-4">
-                        This link will be valid for 24 hours. After this period, you will need to request a new verification link.
-                    </div>
-                    <div class="mt-4">
-                        If you have any questions or need assistance, our support team is here to help. Reach out to us at support@tripcart.com.
+                        This link is valid for 24 hours. Need help? Contact us at {{config('travel-sass.support_email')}}.
                     </div>
                     <div class="mt-8">
                         Best regards,
