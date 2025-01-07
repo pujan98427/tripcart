@@ -213,7 +213,7 @@ class BookingService extends SetterService
             ->value('booking_count') ?? 0;
     }
 
-    public static function getAvailablePax($trip, $tripDate, $startingDate)
+    public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
         $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
         $totalPax = $tripDate->total_pax;
@@ -234,6 +234,13 @@ class BookingService extends SetterService
             $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
         }
 
-        return $availabilityCount;
+        if($getBookedCount){
+            return [
+                'availableSeats' => $availabilityCount,
+                'bookedSeats'    => $bookingsCount,
+            ];
+        }else{
+            return $availabilityCount;
+        }
     }
 }
