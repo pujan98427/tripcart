@@ -490,17 +490,6 @@ onBeforeMount(async () => {
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                     >
                                         Status
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class="!z-[99999]"
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                            >
-                                            </ToolTip>
-                                        </span>
                                     </label>
                                 </div>
                                 <div
