@@ -70,7 +70,8 @@ class AgencyNavigationController extends Controller
 
         $showService = new NavigationShowService($menu->menus);
 
-        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+        $agency = userAgency();
+        $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
 
         return response()->json([
             'name' => $menu->title,
@@ -110,7 +111,8 @@ class AgencyNavigationController extends Controller
 
     public function navigation()
     {
-        $seo = auth()->user()->seo;
+        $agency = userAgency();
+        $seo = $agency->seo;
 
         $linkService = new AgencyNavigationLinksService();
 
@@ -181,9 +183,8 @@ class AgencyNavigationController extends Controller
             ->first(['title', 'id']);
         if ($menu) {
             $showService = new NavigationFormatService($menu->menus);
-
-            $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
-
+            $agency = userAgency();
+            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
             return response()->json($slugs, 200);
         }else{
             return response()->json([], 200);
