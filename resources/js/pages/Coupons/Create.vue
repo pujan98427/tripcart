@@ -361,10 +361,10 @@ onBeforeMount(async () => {
                                     <vue-date-picker
                                         v-model="coupon.start_date"
                                         :min-date="new Date()"
-                                        placeholder="Select starting date..."
+                                        placeholder="Select Date"
                                         :enable-time-picker="false"
                                         class="w-full max-w-[320px] text-sm"
-                                        format="yyyy-MM-dd"
+                                        format="MMM d, yyyy"
                                     />
                                     <ValidationError
                                         :errors="validationErrors.start_date"
@@ -400,10 +400,10 @@ onBeforeMount(async () => {
                                     <vue-date-picker
                                         v-model="coupon.end_date"
                                         :min-date="new Date()"
-                                        placeholder="Select starting date..."
+                                        placeholder="Select Date"
                                         :enable-time-picker="false"
                                         class="w-full max-w-[320px] text-sm"
-                                        format="yyyy-MM-dd"
+                                        format="MMM d, yyyy"
                                     />
                                     <ValidationError
                                         :errors="validationErrors.end_date"
@@ -420,7 +420,7 @@ onBeforeMount(async () => {
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                         for="coupon_max_amount"
                                     >
-                                        Maximum Amount
+                                        Minimum Amount
                                         <span
                                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
@@ -490,7 +490,7 @@ onBeforeMount(async () => {
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                     >
                                         Status
-                                        <!-- <span
+                                        <span
                                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
                                             <HelpToolSvg />
@@ -499,14 +499,8 @@ onBeforeMount(async () => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
                                             </ToolTip>
-                                        </span> -->
+                                        </span>
                                     </label>
                                 </div>
                                 <div

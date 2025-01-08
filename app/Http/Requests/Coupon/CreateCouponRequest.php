@@ -27,8 +27,8 @@ class CreateCouponRequest extends FormRequest
             'code' => 'required',
             'value' => 'required',
             'value_type' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
+            'start_date' => 'nullable',
+            'end_date' => 'nullable',
         ];
     }
 

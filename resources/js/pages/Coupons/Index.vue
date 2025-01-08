@@ -357,7 +357,7 @@ watch(
                                                     "fixed"
                                                         ? coupon.currency
                                                         : ""
-                                                }}{{ coupon.value
+                                                }}{{ coupon.value.toFixed(2)
                                                 }}{{
                                                     coupon.value_type ===
                                                     "percentage"
