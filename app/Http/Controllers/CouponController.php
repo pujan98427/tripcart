@@ -51,10 +51,11 @@ class CouponController extends Controller
         }
     }
 
-    public function listTours()
+    public function getCreateMeta()
     {
         $agency = userAgency();
-        $tours = Trip::select('id', 'name')->where('status', 1)->where('agency_id', $agency->id)->get();
-        return response()->json($tours);
+        $currency = $agency->currency;
+        $tours = Trip::select('id', 'name')->where('agency_id', $agency->id)->get();
+        return response()->json(['currency' => $currency, 'tours' => $tours]);
     }
 }

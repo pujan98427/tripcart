@@ -19,6 +19,7 @@ import { watch } from "vue";
 import { useDebounceFn } from "@vueuse/core";
 import { useRouter } from "vue-router";
 const router = useRouter();
+const checkedCoupons = ref([]);
 
 const loading = ref(false);
 const filter = ref({
@@ -203,9 +204,14 @@ watch(
                                             <div class="flex gap-4">
                                                 <span class="inline-flex">
                                                     <input
+                                                        :disabled="
+                                                            !coupon.usage_count
+                                                        "
                                                         id="checkAllCoupons"
                                                         class="hidden select-all-checkbox"
                                                         type="checkbox"
+                                                        :value="coupon.id"
+                                                        v-model="checkedCoupons"
                                                     />
                                                     <label
                                                         for="checkAllCoupons"

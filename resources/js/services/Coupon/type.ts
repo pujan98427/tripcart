@@ -1,5 +1,5 @@
 export type CouponList = {
-    data: coupon[],
+    data: Coupon[],
     links: {
         first: string,
         last: string,
@@ -18,7 +18,7 @@ export type CouponList = {
     },
 };
 
-export type coupon = {
+export type Coupon = {
     id: number,
     title: string,
     code: string,

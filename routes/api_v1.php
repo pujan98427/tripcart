@@ -473,6 +473,6 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/list', [CouponController::class, 'index']);
         Route::post('/save', [CouponController::class, 'store']);
         Route::get('check-coupon-unique/{coupon}', [CouponController::class, 'checkUniqueCoupon']);
-        Route::get('list-tours', [CouponController::class, 'listTours']);
+        Route::get('get-create-meta', [CouponController::class, 'getCreateMeta']);
     });
 });

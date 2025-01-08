@@ -11,3 +11,7 @@ export async function saveCoupon(payload) {
 export async function checkUniqueCode(couponCode) {
     return await Api().get(`/check-coupon-unique/${couponCode}`);
 }
+
+export async function getCreateMeta() {
+    return await Api().get(`/coupon/get-create-meta`);
+}

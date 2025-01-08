@@ -13,12 +13,38 @@ import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
 import { onMounted } from "vue";
 import "vue-select/dist/vue-select.css";
+import { Coupon } from "@/services/Coupon/type";
+import { ref } from "vue";
+import { getCreateMeta } from "@/services/Coupon";
+
+const coupon = ref<Coupon>(<Coupon>{
+    value_type: "percentage",
+});
+const tours = ref([]);
+const currency = ref("");
 
 function createCoupon() {
-    console.log("Create Coupon");
+    console.log(coupon.value);
 }
 
-onMounted(() => {});
+const formatCode = (e: InputEvent): void => {
+    const input = e.target as HTMLInputElement;
+    if (input) {
+        const formattedValue = input.value.toUpperCase().replace(/\s+/g, "");
+        input.value = formattedValue;
+        coupon.value.code = formattedValue;
+    }
+};
+
+const getCreateMetaData = async () => {
+    const response = await getCreateMeta();
+    tours.value = response.data.tours;
+    currency.value = response.data.currency;
+};
+
+onMounted(() => {
+    getCreateMetaData();
+});
 </script>
 
 <template>
@@ -55,10 +81,6 @@ onMounted(() => {});
                                             >
                                                 Lorem ipsum dolor sit amet,
                                                 consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -69,6 +91,7 @@ onMounted(() => {});
                                         class="w-full"
                                         placeholder="Coupon name"
                                         type="string"
+                                        v-model="coupon.title"
                                     />
                                 </div>
                             </div>
@@ -108,6 +131,8 @@ onMounted(() => {});
                                         class="w-full"
                                         placeholder="Code"
                                         type="string"
+                                        v-model="coupon.code"
+                                        @input.prevent="formatCode"
                                     />
                                 </div>
                             </div>
@@ -147,16 +172,18 @@ onMounted(() => {});
                                             id="coupon_amount"
                                             class="w-full"
                                             placeholder="Amount"
-                                            type="string"
+                                            type="number"
+                                            v-model="coupon.value"
                                         />
                                     </div>
                                     <SelectField
                                         :lists="[
-                                            { slug: 'percentage', title: '%' },
-                                            { slug: 'fixed', title: 'USD' },
+                                            { value: 'percentage', label: '%' },
+                                            { value: 'fixed', label: currency },
                                         ]"
-                                        valueKey="slug"
-                                        nameKey="title"
+                                        valueKey="value"
+                                        nameKey="label"
+                                        v-model="coupon.value_type"
                                         class="w-full max-w-[100px]"
                                     />
                                 </div>
@@ -192,9 +219,14 @@ onMounted(() => {});
                                 </div>
                                 <div class="flex-1">
                                     <v-select
+                                        :options="tours"
                                         :clearable="false"
                                         class="max-w-[512px] text-sm"
                                         placeholder="Select Tours"
+                                        multiple
+                                        v-model="coupon.required_tours"
+                                        label="name"
+                                        value="id"
                                     >
                                         <template #no-options>
                                             <span></span>
@@ -236,6 +268,11 @@ onMounted(() => {});
                                         :clearable="false"
                                         class="max-w-[512px] text-sm"
                                         placeholder="Select Tours"
+                                        multiple
+                                        v-model="coupon.excluded_tours"
+                                        label="name"
+                                        value="id"
+                                        :options="tours"
                                     >
                                         <template #no-options>
                                             <span></span>
@@ -274,6 +311,7 @@ onMounted(() => {});
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
                                     <vue-date-picker
+                                        v-model="coupon.start_date"
                                         :min-date="new Date()"
                                         placeholder="Select starting date..."
                                         :enable-time-picker="false"
@@ -313,6 +351,7 @@ onMounted(() => {});
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
                                     <vue-date-picker
+                                        v-model="coupon.end_date"
                                         :min-date="new Date()"
                                         placeholder="Select starting date..."
                                         :enable-time-picker="false"
@@ -355,7 +394,7 @@ onMounted(() => {});
                                     <Input
                                         id="coupon_max_amount"
                                         class="w-full"
-                                        type="string"
+                                        type="number"
                                     />
                                 </div>
                             </div>
@@ -393,7 +432,8 @@ onMounted(() => {});
                                     <Input
                                         id="coupon_max_uses"
                                         class="w-full"
-                                        type="string"
+                                        type="number"
+                                        v-model="coupon.usage_limit"
                                     />
                                 </div>
                             </div>
@@ -435,12 +475,14 @@ onMounted(() => {});
                                         class="gap-3 font-semibold"
                                         label="Active"
                                         checked
+                                        v-model="coupon.status"
                                     ></RadioToggle>
                                     <RadioToggle
                                         name="coupon_status"
                                         value="inactive"
                                         class="gap-3 font-semibold"
                                         label="Inactive"
+                                        v-model="coupon.status"
                                     ></RadioToggle>
                                 </div>
                             </div>
