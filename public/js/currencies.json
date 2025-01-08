@@ -588,5 +588,10 @@
     "label": "Zimbabwean Dollar",
     "symbol": "ZWL$",
     "code": "zwl"
+    },
+    {
+    "label": "Papua New Guinean kina",
+    "symbol": "K",
+    "code": "pgk"
     }
 ]
