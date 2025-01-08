@@ -216,6 +216,14 @@ let routes = [
         },
     },
     {
+        path: "/custom/payment",
+        name: "custom-payment",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        },
+    },
+    {
         path: "/leads",
         name: "leads",
         component: importPageFromDir("Leads", "Index"),
