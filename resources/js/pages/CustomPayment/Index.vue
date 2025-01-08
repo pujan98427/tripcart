@@ -37,7 +37,7 @@ function addCustomPayment() {
 
 function toggleDeleteModal() {
     show_delete_modal.value = !show_delete_modal.value;
-};
+}
 
 function confirmDelete() {
     show_delete_modal.value = false;
@@ -231,7 +231,7 @@ onMounted(() => {
                                                     >
                                                     <span
                                                         v-if="false"
-                                                        class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
+                                                        class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-yellow bg-[#F790091A]"
                                                         >Pending</span
                                                     >
                                                 </td>
@@ -255,7 +255,9 @@ onMounted(() => {
                                                         </router-link>
                                                         <button
                                                             class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                            @click="toggleDeleteModal"
+                                                            @click="
+                                                                toggleDeleteModal
+                                                            "
                                                         >
                                                             <DeleteSvg />
                                                             <span
