@@ -165,7 +165,7 @@ onMounted(() => {
                                             appear
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                             >
                                                 <td
                                                     class="px-6 py-4 w-[200px] max-[1024px]:whitespace-nowrap tablet-md:w-[264px] relative font-medium text-sm text-base-100 text-left align-middle"
