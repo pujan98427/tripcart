@@ -44,26 +44,19 @@ class TripInfoController extends Controller
         $index = 1;
         foreach ($request->infos as $info) {
             if(isset($info['trip_info'])){
-                UserTripInfo::updateOrCreate([
-                    'trip_id' => $trip->id,
-                    'infoable_id' => $info['trip_info']['id'],
-                    'infoable_type' => CustomTripInfo::class,
-                ], [
-                    'order' => $index,
-                    'value' => $info['value']
-                ]);
-                $index++;
+                $infoable_id = $info['trip_info']['id'];
             }else {
-                UserTripInfo::updateOrCreate([
-                    'trip_id' => $trip->id,
-                    'infoable_id' => $info['id'],
-                    'infoable_type' => CustomTripInfo::class,
-                ], [
-                    'order' => $index,
-                    'value' => $info['value']
-                ]);
-                $index++;
+                $infoable_id = $info['id'];
             }
+            UserTripInfo::updateOrCreate([
+                'trip_id' => $trip->id,
+                'infoable_id' => $infoable_id,
+                'infoable_type' => CustomTripInfo::class,
+            ], [
+                'order' => $index,
+                'value' => $info['value']
+            ]);
+            $index++;
         }
         $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
         return ApiResponse::created('Created successfully');
