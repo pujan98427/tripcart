@@ -169,7 +169,7 @@
                                                         </label>
                                                     </span>
 
-                                                    @if ($paymentGateway->name == 'Stripe')
+                                                    @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
                                                         <img loading="lazy" width="125" height="125" class="max-h-125"
                                                             src="{{ asset('images/payment/payByCard.png') }}"
                                                             alt="stripe image" />
@@ -191,6 +191,7 @@
                                                     @if (
                                                         $paymentGateway->name != 'Stripe' &&
                                                             $paymentGateway->name != 'Nabil Bank' &&
+                                                            $paymentGateway->name != 'Authorize.Net' &&
                                                             $paymentGateway->name != 'Cybersource')
                                                         <img loading="lazy" width="32" height="32" class="max-h-32"
                                                             src="{{ asset($paymentGateway['icon']) }}"
@@ -240,7 +241,10 @@
                                     @endif
 
                                     <div class="mt-6 booking-button">
-                                        <x-button class="py-3 w-full px-4">
+                                        <x-button class="py-3 w-full px-4" id="paymentButton">
+                                            {{ $translations['Book Now'] }}
+                                        </x-button>
+                                        <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="29VN9gxtk" data-clientkey="6Eev25k3zpW2zXT96X6SHk854h553PgbYTPjxUuL9e7X9MTNxkqFa3L5QV7jzrgY" data-acceptuiformbtntxt="Submit" data-acceptuiformheadertxt="Card information" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                     </div>
@@ -261,6 +265,7 @@
 @endsection
 
 @push('scripts')
+    <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" id="authorizenet-acceptui-js"></script>
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
         document
@@ -420,6 +425,13 @@
             let type = document.querySelector(
                 'input[name="payment_type"]:checked',
             ).value;
+            if (type=='authorize_net') {
+                document.querySelector('#paymentButton').style.display = 'none';
+                document.querySelector('#AcceptUI').style.display = 'block';
+            } else {
+                document.querySelector('#AcceptUI').style.display = 'none';
+                document.querySelector('#paymentButton').style.display = 'block';
+            }
             Livewire.dispatch('change-payment-method', {
                 type: type,
             });
