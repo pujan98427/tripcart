@@ -228,7 +228,7 @@ function copyToClipboard() {
                                             type="text"
                                         />
                                         <div
-                                            class="absolute top-1/2 transform -translate-y-1/2 right-1 max-w-[64px] w-full"
+                                            class="absolute top-1/2 transform -translate-y-1/2 right-1 max-w-[70px] w-full"
                                         >
                                             <SelectField
                                                 :lists="[
