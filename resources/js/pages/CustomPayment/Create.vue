@@ -9,6 +9,25 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
+import SelectField from "@/components/SelectField.vue";
+import Button from "@/components/Button.vue";
+import PreviewLink from "@/components/PreviewLink.vue";
+import { ref } from "vue";
+import { CheckIcon } from "@heroicons/vue/20/solid";
+
+const isCopied = ref(false);
+
+function copyToClipboard() {
+    const inputText = document.getElementById("custom_payment_link");
+
+    inputText.select();
+    inputText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(inputText.value);
+    isCopied.value = true;
+    setTimeout(() => {
+        isCopied.value = false;
+    }, 3000);
+}
 </script>
 
 <template>
@@ -22,7 +41,7 @@ import "@vuepic/vue-datepicker/dist/main.css";
                         <h1 class="text-3xl">Custom Payment</h1>
                     </div>
                 </div>
-                <div class="max-w-[1200px] pt-6 px-8 bg-white mx-auto">
+                <div class="max-w-[1200px] py-6 px-8 bg-white mx-auto">
                     <form>
                         <div class="border-b border-base-20 pb-8 mb-8">
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -195,6 +214,49 @@ import "@vuepic/vue-datepicker/dist/main.css";
                                 >
                                     <label
                                         class="text-sm font-semibold text-base-100"
+                                        for="custom_payment_time"
+                                    >
+                                        Time
+                                    </label>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="max-w-[152px] relative">
+                                        <Input
+                                            id="custom_payment_time"
+                                            class="w-full pr-[90px]"
+                                            placeholder="00:00"
+                                            type="text"
+                                        />
+                                        <div
+                                            class="absolute top-1/2 transform -translate-y-1/2 right-1 max-w-[64px] w-full"
+                                        >
+                                            <SelectField
+                                                :lists="[
+                                                    {
+                                                        value: 'am',
+                                                        label: 'AM',
+                                                    },
+                                                    {
+                                                        value: 'pm',
+                                                        label: 'PM',
+                                                    },
+                                                ]"
+                                                valueKey="value"
+                                                nameKey="label"
+                                                class="time w-full custom-payment-time-listbox"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4 mt-5"
+                            >
+                                <div
+                                    class="basis-[200px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
                                     >
                                         Number of Travelers
                                     </label>
@@ -203,7 +265,7 @@ import "@vuepic/vue-datepicker/dist/main.css";
                                     <Input
                                         id="number_of_travelers"
                                         class="w-full"
-                                        type="string"
+                                        type="number"
                                     />
                                 </div>
                             </div>
@@ -256,8 +318,152 @@ import "@vuepic/vue-datepicker/dist/main.css";
                                     </fieldset>
                                 </div>
                             </div>
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4 mt-5"
+                            >
+                                <div
+                                    class="basis-[200px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="custom_payment_price"
+                                    >
+                                        Price
+                                    </label>
+                                </div>
+                                <div
+                                    class="flex items-center gap-1.5 max-w-[152px] pl-1 rounded border border-base-30"
+                                >
+                                    <span
+                                        class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                        >USD $</span
+                                    >
+                                    <Input
+                                        id="custom_payment_price"
+                                        class="w-full border-transparent"
+                                        type="text"
+                                    />
+                                </div>
+                            </div>
                         </div>
+                        <div class="border-b border-base-20 pb-8 mb-8">
+                            <h2
+                                class="text-xl font-semibold text-base-100 mb-4"
+                            >
+                                Lead Traveller Details
+                            </h2>
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[200px] inline-flex items-start gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                    >
+                                        Full Name
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="flex items-center flex-col tablet-md:flex-row gap-6"
+                                    >
+                                        <div>
+                                            <label
+                                                for="traveller_first_name"
+                                                class="text-base-80 text-xs mb-1.5"
+                                                >First Name</label
+                                            >
+                                            <Input
+                                                id="traveller_first_name"
+                                                class="w-full"
+                                                placeholder="Enter first name"
+                                                type="string"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                for="traveller_last_name"
+                                                class="text-base-80 text-xs mb-1.5"
+                                                >Last Name</label
+                                            >
+                                            <Input
+                                                id="traveller_last_name"
+                                                class="w-full"
+                                                placeholder="Enter last name"
+                                                type="string"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4 mt-5"
+                            >
+                                <div
+                                    class="basis-[200px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="traveller_email_address"
+                                    >
+                                        Email Address
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <Input
+                                        id="traveller_email_address"
+                                        class="w-full"
+                                        placeholder="Email address..."
+                                        type="string"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                        <Button button-type="submit" class="py-3 px-6">
+                            Create Payment Link
+                        </Button>
                     </form>
+                    <div
+                        class="relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
+                    >
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[200px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    for="payment_link"
+                                >
+                                    Payment Link
+                                </label>
+                            </div>
+                            <div class="flex-1">
+                                <div class="relative">
+                                    <Input
+                                        id="custom_payment_link"
+                                        class="w-full"
+                                        type="string"
+                                        readonly
+                                        value="https://www.example.com"
+                                    />
+                                    <div
+                                        class="flex absolute top-1/2 transform -translate-y-1/2 right-[14px]"
+                                    >
+                                        <PreviewLink :url="`#`" class="" />
+                                    </div>
+                                </div>
+                                <button
+                                    class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
+                                    @click="copyToClipboard"
+                                >
+                                    <CheckIcon
+                                        class="w-4 h-4 inline-block absolute top-1/2 transform -translate-y-1/2 left-0"
+                                        v-if="isCopied"
+                                    />
+                                    <span class="ml-0 transition-[margin]" :class="{'ml-6':isCopied}"> Click to Copy </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>
@@ -267,5 +473,13 @@ import "@vuepic/vue-datepicker/dist/main.css";
 <style>
 .custom-payment-editor .codex-editor__redactor {
     padding-bottom: 100px !important;
+}
+.custom-payment-time-listbox button {
+    padding: 2px 28px 2px 12px;
+    background-color: #eff1f5;
+    height: 36px;
+    border-color: transparent;
+    font-size: 13px;
+    font-weight: 500;
 }
 </style>
