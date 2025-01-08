@@ -31,7 +31,7 @@ class CustomTripInfoCacheService extends BaseCacheService
     {
         $customTripInfo = $model->load(['tripinfo.trip']);
         if ($trip = $customTripInfo->tripinfo?->trip) {
-            $this->tripCacheService->updateCache($trip);
+            $this->tripCacheService->resetCache($trip);
         }
     }
 
