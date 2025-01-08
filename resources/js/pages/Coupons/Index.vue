@@ -13,14 +13,17 @@ import "vue-select/dist/vue-select.css";
 import TableLoader from "@/components/TableLoader.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import { RouterLink } from "vue-router";
-import { getCoupons } from "@/services/Coupon";
+import { deleteMultipleCoupons, getCoupons } from "@/services/Coupon";
 import { CouponList } from "@/services/Coupon/type";
 import { watch } from "vue";
 import { useDebounceFn } from "@vueuse/core";
 import { useRouter } from "vue-router";
-const router = useRouter();
-const checkedCoupons = ref([]);
+import MultiDelete from "@/components/MultiDelete.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import { createToaster } from "@/toast";
 
+const router = useRouter();
+const toast = createToaster();
 const loading = ref(false);
 const filter = ref({
     status: "",
@@ -32,6 +35,11 @@ const emptyMessage = ref({
     title: "No Coupons available",
 });
 const copied = ref(null);
+const filterOptions = [
+    { value: "active", label: "Active" },
+    { value: "inactive", label: "Inactive" },
+    { value: "expired", label: "Expired" },
+];
 
 const getCouponList = async () => {
     loading.value = true;
@@ -39,11 +47,11 @@ const getCouponList = async () => {
     couponList.value = response.data;
     loading.value = false;
 };
-function addNewCoupon() {
+const addNewCoupon = () => {
     router.push({
         name: "create-coupon",
     });
-}
+};
 
 const copyToClipboard = (text: string, index: number): void => {
     navigator.clipboard
@@ -59,13 +67,53 @@ const copyToClipboard = (text: string, index: number): void => {
         });
 };
 
-const filterOptions = [
-    { value: "active", label: "Active" },
-    { value: "inactive", label: "Inactive" },
-    { value: "expired", label: "Expired" },
-];
-const debounceFn = useDebounceFn(() => {
-    getCouponList();
+// Multi Delete
+const isAllSelected = ref(false);
+const isAllChecked = ref(false);
+const checkedCoupons = ref([]);
+const showDeleteModal = ref(false);
+const deleteSubmitting = ref(false);
+const checkAllCoupons = () => {
+    isAllSelected.value = !isAllSelected.value;
+    if (isAllSelected.value) {
+        checkedCoupons.value = couponList.value.data
+            .filter((coupon) => coupon.usage_count < 1) // Filter out coupons that don't meet the condition
+            .map((coupon) => coupon.id); // Map to get only the IDs
+    } else {
+        checkedCoupons.value = [];
+    }
+};
+const toggleDeleteModal = (id) => {
+    showDeleteModal.value = !showDeleteModal.value;
+};
+const cancelDeleteSelected = () => {
+    checkedCoupons.value = [];
+    isAllSelected.value = false;
+};
+const confirmDelete = async () => {
+    try {
+        deleteSubmitting.value = true;
+        let formData;
+        if (checkedCoupons.value.length > 0) {
+            formData = { couponId: checkedCoupons.value };
+        }
+        const response = await deleteMultipleCoupons(formData);
+        if (response) {
+            showDeleteModal.value = false;
+            checkedCoupons.value = [];
+            isAllSelected.value = false;
+            toast.success(response.data.message);
+            await getCouponList();
+        }
+    } catch (e) {
+        toast.error(e.response.data.message);
+    } finally {
+        deleteSubmitting.value = false;
+    }
+};
+
+const debounceFn = useDebounceFn(async () => {
+    await getCouponList();
 }, 500);
 onMounted(() => {
     getCouponList();
@@ -92,11 +140,14 @@ watch(
                         </div>
                         <div class="flex gap-2">
                             <v-select
+                                :reduce="(item) => item.value"
                                 :options="filterOptions"
                                 :clearable="false"
                                 class="w-[220px] text-sm"
                                 placeholder="Select Filter"
                                 v-model="filter.status"
+                                item-value="value"
+                                item-text="label"
                             >
                                 <template #no-options>
                                     <span></span>
@@ -107,7 +158,6 @@ watch(
                                 v-model="filter.search"
                                 class="max-w-[280px] w-full h-full"
                             />
-
                             <Button
                                 classes="py-[11px] gap-2 inline-flex items-center px-6  text-sm"
                                 @click="addNewCoupon"
@@ -127,7 +177,7 @@ watch(
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
                             <EmptyCase
-                                v-if="false"
+                                v-if="couponList.data?.length < 1"
                                 :title="emptyMessage.title"
                             />
                             <table v-else class="w-full rounded-lg">
@@ -146,6 +196,9 @@ watch(
                                                         id="checkAllCoupons"
                                                         class="hidden select-all-checkbox"
                                                         type="checkbox"
+                                                        v-model="isAllSelected"
+                                                        :checked="isAllChecked"
+                                                        @click="checkAllCoupons"
                                                     />
                                                     <label
                                                         for="checkAllCoupons"
@@ -204,23 +257,48 @@ watch(
                                             <div class="flex gap-4">
                                                 <span class="inline-flex">
                                                     <input
-                                                        :disabled="
-                                                            !coupon.usage_count
+                                                        v-if="
+                                                            coupon.usage_count <
+                                                            1
                                                         "
-                                                        id="checkAllCoupons"
+                                                        :id="`checkCoupon-${coupon.id}`"
                                                         class="hidden select-all-checkbox"
                                                         type="checkbox"
                                                         :value="coupon.id"
                                                         v-model="checkedCoupons"
                                                     />
                                                     <label
-                                                        for="checkAllCoupons"
+                                                        disabled
+                                                        :for="`checkCoupon-${coupon.id}`"
                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     >
                                                     </label>
                                                 </span>
                                                 <span class="inline-flex gap-1">
-                                                    {{ coupon.title }}
+                                                    <template
+                                                        v-if="
+                                                            coupon.usage_count >
+                                                            0
+                                                        "
+                                                    >
+                                                        {{ coupon.title }}
+                                                    </template>
+                                                    <router-link
+                                                        align-middle
+                                                        hover:text-primary-100
+                                                        inline-block
+                                                        overflow-hidden
+                                                        v-else
+                                                        :to="{
+                                                            name: 'edit-coupon',
+                                                            params: {
+                                                                id: coupon.id,
+                                                            },
+                                                        }"
+                                                        class="text-base-100"
+                                                    >
+                                                        {{ coupon.title }}
+                                                    </router-link>
                                                 </span>
                                             </div>
                                         </td>
@@ -295,7 +373,7 @@ watch(
                                         >
                                             <span
                                                 >{{ coupon.usage_count }}/{{
-                                                    coupon.usage_limit
+                                                    coupon.usage_limit || "∞"
                                                 }}</span
                                             >
                                         </td>
@@ -304,7 +382,9 @@ watch(
                                         >
                                             <span
                                                 class="line-clamp-2 [&_*]:inline [&_*]:px-1"
-                                                >{{ coupon.start_date }}</span
+                                                >{{
+                                                    coupon.start_date_human
+                                                }}</span
                                             >
                                         </td>
                                         <td
@@ -312,7 +392,9 @@ watch(
                                         >
                                             <span
                                                 class="line-clamp-2 [&_*]:inline [&_*]:px-1"
-                                                >{{ coupon.end_date }}</span
+                                                >{{
+                                                    coupon.end_date_human
+                                                }}</span
                                             >
                                         </td>
                                     </tr>
@@ -323,5 +405,17 @@ watch(
                 </div>
             </section>
         </main>
+        <DeleteModal
+            :submitting="deleteSubmitting"
+            v-if="showDeleteModal"
+            @confirm-delete="confirmDelete"
+            @cancel-delete="showDeleteModal = false"
+        />
+        <MultiDelete
+            v-if="checkedCoupons.length > 0"
+            :image-ids="checkedCoupons"
+            @delete-clicked="toggleDeleteModal"
+            @delete-cancelled="cancelDeleteSelected"
+        ></MultiDelete>
     </Layout>
 </template>

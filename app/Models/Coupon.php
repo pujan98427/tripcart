@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchCoupon;
+use App\QueryFilters\SortBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Pipeline;
+use Ramsey\Collection\Sort;
 
 class Coupon extends Model
 {
@@ -14,12 +16,11 @@ class Coupon extends Model
     public static function filteredList()
     {
         $coupons = Coupon::query()
-            ->where('agency_id', userAgency('id'));
+            ->where('agency_id', userAgency('id'))->orderBy('created_at', 'asc');
 
-        // if (request()->has('status')) {
-        //     $coupons->where('status', request()->input('status'));
-        // }
-        // dd($coupons->get());
+        if (request()->has('status') and !blank(request()->input('status'))) {
+            $coupons->where('status', request()->input('status'));
+        }
         return app(Pipeline::class)
             ->send($coupons)
             ->through(
@@ -33,13 +34,8 @@ class Coupon extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function updatedByUser(): object
+    public function agency(): object
     {
-        return $this->belongsTo(User::class, 'updated_by');
-    }
-
-    public function deletedByUser(): object
-    {
-        return $this->belongsTo(User::class, 'deleted_by');
+        return $this->belongsTo(Agency::class);
     }
 }

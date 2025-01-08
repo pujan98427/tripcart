@@ -15,17 +15,45 @@ import { onMounted } from "vue";
 import "vue-select/dist/vue-select.css";
 import { Coupon } from "@/services/Coupon/type";
 import { ref } from "vue";
-import { getCreateMeta } from "@/services/Coupon";
+import { getCoupon, getCreateMeta, saveCoupon } from "@/services/Coupon";
+import ValidationError from "@/components/ValidationError.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { createToaster } from "@/toast";
+import { useRoute, useRouter } from "vue-router";
+import { onBeforeMount } from "vue";
 
 const coupon = ref<Coupon>(<Coupon>{
     value_type: "percentage",
 });
 const tours = ref([]);
 const currency = ref("");
+const submitting = ref(false);
+const toast = createToaster();
 
-function createCoupon() {
-    console.log(coupon.value);
-}
+const router = useRouter();
+const route = useRoute();
+
+const createCoupon = async () => {
+    try {
+        submitting.value = true;
+        const response = await saveCoupon(coupon.value);
+        if (response?.data?.status == "success") {
+            coupon.value = <Coupon>response.data.data;
+            toast.success(response?.data?.message);
+            await router.push({
+                name: "edit-coupon",
+                params: { id: response.data.data.id },
+            });
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error.response?.data?.message);
+        validationErrors.value = error.response?.data?.errors || {};
+    } finally {
+        submitting.value = false;
+    }
+};
 
 const formatCode = (e: InputEvent): void => {
     const input = e.target as HTMLInputElement;
@@ -42,8 +70,32 @@ const getCreateMetaData = async () => {
     currency.value = response.data.currency;
 };
 
+interface ValidationErrorsInterface {
+    title: Array<string>;
+    code: Array<string>;
+    end_date: Array<string>;
+    start_date: Array<string>;
+    usage_limit: Array<string>;
+    value: Array<string>;
+}
+const validationErrors = ref<ValidationErrorsInterface>({
+    title: [],
+    code: [],
+    end_date: [],
+    start_date: [],
+    usage_limit: [],
+    value: [],
+});
+
 onMounted(() => {
     getCreateMetaData();
+});
+
+onBeforeMount(async () => {
+    if (route.params.id) {
+        const response = await getCoupon(route.params.id);
+        coupon.value = response.data.data;
+    }
 });
 </script>
 
@@ -55,7 +107,9 @@ onMounted(() => {
             <section class="pl-[282px]">
                 <div class="border-b border-base-20">
                     <div class="max-w-[1200px] p-8 bg-white mx-auto">
-                        <h1 class="text-3xl">Add New Coupon</h1>
+                        <h1 class="text-3xl">
+                            {{ coupon.id ? "Update" : "Add New" }} Coupon
+                        </h1>
                     </div>
                 </div>
                 <div class="max-w-[1200px] p-8 bg-white mx-auto">
@@ -79,8 +133,9 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
+                                                Set a name for the coupon. This
+                                                is different from the unique
+                                                coupon code.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -92,6 +147,9 @@ onMounted(() => {
                                         placeholder="Coupon name"
                                         type="string"
                                         v-model="coupon.title"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.title"
                                     />
                                 </div>
                             </div>
@@ -115,12 +173,9 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                The unique code that customers
+                                                need to redeem the coupon (e.g.,
+                                                "SAVE20").
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -133,6 +188,9 @@ onMounted(() => {
                                         type="string"
                                         v-model="coupon.code"
                                         @input.prevent="formatCode"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.code"
                                     />
                                 </div>
                             </div>
@@ -156,12 +214,9 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the discount amount the
+                                                coupon will provide. (e.g.:
+                                                “10%” or “$10”)
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -187,6 +242,9 @@ onMounted(() => {
                                         class="w-full max-w-[100px]"
                                     />
                                 </div>
+                                <ValidationError
+                                    :errors="validationErrors.value"
+                                />
                             </div>
                             <div
                                 class="flex flex-col mt-6 tablet-md:flex-row gap-4"
@@ -207,12 +265,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the specific tours that the
+                                                coupon can be applied to.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -224,9 +278,10 @@ onMounted(() => {
                                         class="max-w-[512px] text-sm"
                                         placeholder="Select Tours"
                                         multiple
-                                        v-model="coupon.required_tours"
+                                        v-model="coupon.required_trips"
                                         label="name"
                                         value="id"
+                                        :reduce="(item) => item.id"
                                     >
                                         <template #no-options>
                                             <span></span>
@@ -253,12 +308,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the specific tours that the
+                                                coupon cannot be applied to.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -269,10 +320,11 @@ onMounted(() => {
                                         class="max-w-[512px] text-sm"
                                         placeholder="Select Tours"
                                         multiple
-                                        v-model="coupon.excluded_tours"
+                                        v-model="coupon.excluded_trips"
                                         label="name"
                                         value="id"
                                         :options="tours"
+                                        :reduce="(item) => item.id"
                                     >
                                         <template #no-options>
                                             <span></span>
@@ -299,12 +351,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the date for when the coupon
+                                                starts being valid.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -317,6 +365,9 @@ onMounted(() => {
                                         :enable-time-picker="false"
                                         class="w-full max-w-[320px] text-sm"
                                         format="yyyy-MM-dd"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.start_date"
                                     />
                                 </div>
                             </div>
@@ -339,12 +390,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the date for when the coupon
+                                                expires.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -357,6 +404,9 @@ onMounted(() => {
                                         :enable-time-picker="false"
                                         class="w-full max-w-[320px] text-sm"
                                         format="yyyy-MM-dd"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.end_date"
                                     />
                                 </div>
                             </div>
@@ -380,12 +430,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the minimum purchase amount
+                                                required to use the coupon.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -395,6 +441,7 @@ onMounted(() => {
                                         id="coupon_max_amount"
                                         class="w-full"
                                         type="number"
+                                        v-model="coupon.max_amount"
                                     />
                                 </div>
                             </div>
@@ -418,12 +465,8 @@ onMounted(() => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Lorem ipsum dolor sit amet,
-                                                consectetur adipiscing elit.
-                                                Vivamus hendrerit sagittis dui a
-                                                tempor. Nam lacinia bibendum
-                                                nisi, vitae auctor justo
-                                                consectetur eget.
+                                                Set the number of times the
+                                                coupon can be used.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -447,7 +490,7 @@ onMounted(() => {
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                     >
                                         Status
-                                        <span
+                                        <!-- <span
                                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                         >
                                             <HelpToolSvg />
@@ -463,7 +506,7 @@ onMounted(() => {
                                                 nisi, vitae auctor justo
                                                 consectetur eget.
                                             </ToolTip>
-                                        </span>
+                                        </span> -->
                                     </label>
                                 </div>
                                 <div
@@ -487,8 +530,15 @@ onMounted(() => {
                                 </div>
                             </div>
                         </div>
-                        <Button button-type="submit" class="py-3 px-6">
-                            Save
+                        <Button
+                            button-type="submit"
+                            class="py-3 px-6 inline-flex"
+                        >
+                            <SpinnerSvg1
+                                v-if="submitting"
+                                class="mr-1 mt-0.5"
+                            />
+                            {{ coupon.id ? "Update" : "Create" }}
                         </Button>
                     </form>
                 </div>

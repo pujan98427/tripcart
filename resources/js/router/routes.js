@@ -393,6 +393,14 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: "/coupons/edit/:id",
+        name: "edit-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Update Coupon",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];

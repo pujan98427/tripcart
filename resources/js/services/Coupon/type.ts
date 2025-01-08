@@ -19,27 +19,27 @@ export type CouponList = {
 };
 
 export type Coupon = {
-    id: number,
-    title: string,
-    code: string,
-    value: number,
-    value_type: string,
-    start_date: string,
-    end_date: string,
-    usage_limit: number,
-    usage_limit_per_user: number,
-    usage_count: number,
-    usage_count_per_user: number,
-    required_tours: Array<number>,
-    excluded_tours: Array<number>,
-    status: string,
-    created_by: number,
-    updated_by: number,
-    deleted_by: number,
-    agency_id: number,
-    deleted_at: string,
-    created_at: string,
-    updated_at: string,
-    currency: string,
-}
+    id: number;
+    title: string;
+    code: string;
+    value: number;
+    value_type: string;
+    required_trips?: string | null;
+    excluded_trips?: string | null;
+    start_date: string;
+    end_date: string;
+    start_date_human: string;
+    end_date_human: string;
+    is_expired: boolean;
+    usage_count: number;
+    usage_limit: number;
+    usage_limit_per_user: number;
+    max_amount?: number | null;
+    status: string;
+    created_at: string;
+    updated_at: string;
+    currency: string;
+    agency_id: number;
+    agency?: any;
+};
 

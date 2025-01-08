@@ -219,6 +219,7 @@ const allMenuItems = [
         label: "Coupons",
         icon: FileSvg,
         to: { name: "coupons" },
+        activeRoutes: ["create-coupon", "edit-coupon"],
     },
     { type: "DIVIDER", label: "" },
     {

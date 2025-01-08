@@ -11,7 +11,7 @@ class CreateCouponRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,7 @@ class CreateCouponRequest extends FormRequest
         return [
             'id' => 'nullable|exists:coupons|integer',
             'title' => 'required',
-            'code' => 'required|unique:coupons',
+            'code' => 'required',
             'value' => 'required',
             'value_type' => 'required',
             'start_date' => 'required',
@@ -39,8 +39,7 @@ class CreateCouponRequest extends FormRequest
             'id.integer' => 'Invalid coupon id.',
             'title.required' => 'Title is required.',
             'code.required' => 'Code is required.',
-            'code.unique' => 'Code already exists.',
-            'value.required' => 'Value is required.',
+            'value.required' => 'Amount is required.',
             'value_type.required' => 'Value type is required.',
             'start_date.required' => 'Start date is required.',
             'end_date.required' => 'End date is required.',
