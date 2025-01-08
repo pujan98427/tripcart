@@ -79,7 +79,8 @@ class PriceController extends Controller
                     'crossed_price'          => $price['crossedPrice'],
                     'min_pax'                => $price['minPax'],
                     'max_pax'                => $price['maxPax'],
-                    'has_group_discount'     => $price['groupDiscountEnabled']
+                    'has_group_discount'     => $price['groupDiscountEnabled'],
+                    'group_discount_type'    => $price['groupDiscountType']
                 ]);
 
 
@@ -124,13 +125,26 @@ class PriceController extends Controller
                     }
                 }
 
-                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
+                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0 && $price['groupDiscountType'] === 'group_range_discount') {
                     foreach ($price['discounts'] as $discount) {
                         TripGroupDiscount::create([
                             'discountable_type' => TripPrice::class,
                             'discountable_id'   => $tripPrice->id,
                             'min_person'        => $discount['min'],
                             'max_person'        => $discount['max'],
+                            'price'             => $discount['amount']
+                        ]);
+                    }
+                }
+
+                if ($price['groupDiscountEnabled'] && count($price['group_size_discounts']) > 0 && $price['groupDiscountType'] === 'group_size_discount') {
+                    foreach ($price['group_size_discounts'] as $discount) {
+                        TripGroupDiscount::create([
+                            'group_name'        => $discount['group_name'],
+                            'discountable_type' => TripPrice::class,
+                            'discountable_id'   => $tripPrice->id,
+                            'min_person'        => $discount['group_size'],
+                            'max_person'        => $discount['group_size'],
                             'price'             => $discount['amount']
                         ]);
                     }

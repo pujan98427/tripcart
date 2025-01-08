@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Enums\GroupDiscountType;
 use App\Models\TripPriceCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -17,6 +18,9 @@ class PriceResource extends JsonResource
     {
         // To get only active price categories data
         if ($this->provisionPriceCategory()->status) {
+            $isGroupRangeDiscountEnabled = $this->group_discount_type == GroupDiscountType::GROUP_RANGE_DISCOUNT->value && $this->has_group_discount === 1;
+            $isGroupSizeDiscountEnabled  = $this->group_discount_type == GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $this->has_group_discount === 1;
+
             return [
                 'name'                 => $this->provisionPriceCategory()->label,
                 'for'                  => $this->provisionPriceCategory()->slug,
@@ -25,10 +29,10 @@ class PriceResource extends JsonResource
                 'crossedPrice'         => $this->crossed_price,
                 'minPax'               => $this->min_pax,
                 'maxPax'               => $this->max_pax,
-                'groupDiscountType'    => $this->group_discount_type ?? "group_range_discount",
+                'groupDiscountType'    => $this->group_discount_type,
                 'groupDiscountEnabled' => $this->has_group_discount === 1,
-                'discounts' => GroupDiscountResource::collection($this->groupDiscounts)
-                    ->additional(['groupDiscountType' =>  "group_range_discount"])
+                'discounts'            => $isGroupRangeDiscountEnabled ? GroupDiscountResource::collection($this->groupDiscounts) : [],
+                'groupSizeDiscounts'   => $isGroupSizeDiscountEnabled ? GroupSizeDiscountResource::collection($this->groupDiscounts) : [],
             ];
         } else {
             return [];

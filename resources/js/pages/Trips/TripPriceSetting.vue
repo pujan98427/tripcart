@@ -29,6 +29,8 @@ import RadioToggle from "@/components/RadioToggle.vue";
 import { useAccountStore } from "@/store/account.store";
 import { getDepositAmount } from "@/services/trip";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const apiResource = apiResourceStatus();
 const toast = createToaster();
@@ -47,6 +49,10 @@ const { emitEvent, onEvent, offEvent } = useEventBus();
 interface DiscountInterface {
     min?: number;
     max?: number;
+    amount: number;
+}
+
+interface GroupSizeDiscountInterface {
     group_name?: string;
     group_size?: number;
     amount: number;
@@ -63,6 +69,7 @@ interface PricingInterface {
     groupDiscountType?: "group_range_discount" | "group_size_discount";
     groupDiscountEnabled: boolean;
     discounts: Array<DiscountInterface>;
+    groupSizeDiscounts: Array<GroupSizeDiscountInterface>;
 }
 
 interface PriceErrorInterface {
@@ -79,6 +86,11 @@ interface PriceErrorInterface {
         max?: Array<string>;
         amount?: Array<string>;
     }>;
+    groupSizeDiscounts?: Array<{
+        group_name?: Array<string>;
+        group_size?: Array<string>;
+        amount?: Array<string>;
+    }>;
     deposit_value?: Array<string>;
 }
 
@@ -92,6 +104,7 @@ const {
 }: {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
+
 const globalDepositValue = ref("");
 
 const getCurrencies = async () => {
@@ -139,6 +152,7 @@ function populatePriceAndDiscount(): void {
             groupDiscountType: "group_range_discount",
             groupDiscountEnabled: false,
             discounts: [],
+            groupSizeDiscounts: [],
         });
     });
 }
@@ -172,6 +186,7 @@ async function fetchPriceCategory(): void {
                     groupDiscountType: "group_range_discount",
                     groupDiscountEnabled: false,
                     discounts: [],
+                    groupSizeDiscounts: [],
                 });
             }
         });
@@ -392,16 +407,23 @@ function validateGroupDiscount(
     }
 }
 
-function populateDiscountField(pricingIndex: number | string): void {
-    if (pricing.value[pricingIndex].discounts.length) {
-        return;
+// add a row to group discounts array if it is empty and group discount is enabled
+function populateDiscountField(pricingIndex: number): void {
+    if (pricing.value[pricingIndex].discounts.length == 0) {
+        pricing.value[pricingIndex].discounts.push({
+            min: pricing.value[pricingIndex].minPax,
+            max: pricing.value[pricingIndex].maxPax,
+            amount: pricing.value[pricingIndex].sellingPrice,
+        });
     }
 
-    pricing.value[pricingIndex].discounts.push({
-        min: pricing.value[pricingIndex].minPax,
-        max: pricing.value[pricingIndex].maxPax,
-        amount: pricing.value[pricingIndex].sellingPrice,
-    });
+    if (pricing.value[pricingIndex].groupSizeDiscounts.length == 0) {
+        pricing.value[pricingIndex].groupSizeDiscounts.push({
+            group_name: "Solo Traveller",
+            group_size: 1,
+            amount: pricing.value[pricingIndex].sellingPrice,
+        });
+    }
 }
 
 /*
@@ -613,57 +635,7 @@ function errorMessage(
                             </div>
                             <!-- field -->
 
-                            <!-- field  -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        class="text-sm font-semibold text-base-100"
-                                        for="email_address"
-                                    >Group Options</label
-                                    >
-                                </div>
-                                <div class="flex-1">
-                                    <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_${price.for}_group_range_discount`"
-                                        :name="`group_discount_type_${price.for}`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_range_discount"
-                                        v-model="price.groupDiscountType"
-                                    />
-                                    <label
-                                        :for="`group_discount_type_${price.for}_group_range_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Discount
-                                    </label>
-                                </span>
-                                        <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_${price.for}_group_size_discount`"
-                                        :name="`group_discount_type_${price.for}`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_size_discount"
-                                        v-model="price.groupDiscountType"
-                                    />
-                                    <label
-                                        :for="`group_discount_type_${price.for}_group_size_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Size
-                                    </label>
-                                </span>
-                                    </fieldset>
-
-                                </div>
-                            </div>
-                            <!-- field  -->
-
+                            <!--toggle group discount-->
                             <div>
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
@@ -674,7 +646,7 @@ function errorMessage(
                                         <label
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ price.groupDiscountType === 'group_range_discount' ? 'Group Discount' : 'Group Size' }}</label
+                                            Group Discount</label
                                         >
                                         <span
                                             class="inline-block text-base-50 hoverElement relative cursor-pointer"
@@ -697,6 +669,64 @@ function errorMessage(
                                     </div>
                                 </div>
                             </div>
+                            <!--end toggle group discount-->
+
+                            <!-- field  -->
+                            <div v-if="price.groupDiscountEnabled" class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="email_address"
+                                    >Group Options</label
+                                    >
+                                </div>
+                                <div class="flex-1">
+                                    <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
+                                <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_${price.for}_group_range_discount`"
+                                        :name="`group_discount_type_${price.for}`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_range_discount"
+                                        v-model="price.groupDiscountType"
+                                        @update:model-value="
+                                                populateDiscountField(index)
+                                            "
+                                    />
+                                    <label
+                                        :for="`group_discount_type_${price.for}_group_range_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Discount
+                                    </label>
+                                </span>
+                                        <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_${price.for}_group_size_discount`"
+                                        :name="`group_discount_type_${price.for}`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_size_discount"
+                                        v-model="price.groupDiscountType"
+                                        @update:model-value="
+                                                populateDiscountField(index)
+                                            "
+                                    />
+                                    <label
+                                        :for="`group_discount_type_${price.for}_group_size_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Size
+                                    </label>
+                                </span>
+                                    </fieldset>
+
+                                </div>
+                            </div>
+                            <!-- field  -->
 
                             <!--group range discount-->
                             <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'">
@@ -807,7 +837,7 @@ function errorMessage(
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr v-for="(discount, discountIndex) in price.discounts" :key="discountIndex">
+                                        <tr v-for="(discount, discountIndex) in price.groupSizeDiscounts" :key="discountIndex">
                                             <td class="p-2">
                                                 <Input
                                                     v-model="discount.group_name"
@@ -815,6 +845,7 @@ function errorMessage(
                                                     tabindex="-1"
                                                     placeholder="Solo Traveller"
                                                 />
+                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`]" />
                                             </td>
                                             <td class="p-2">
                                                 <Input
@@ -822,22 +853,35 @@ function errorMessage(
                                                     type="number"
                                                     min="0"
                                                     placeholder="3"
-                                                    @update:model-value="updateDiscounts(index, discountIndex)"
                                                     v-numericOnly
                                                 />
+                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`]" />
                                             </td>
                                             <td class="p-2">
                                                 <Input
                                                     v-model="discount.amount"
                                                     type="number"
                                                     min="0"
-                                                    @update:model-value="validateGroupDiscount(index, discountIndex)"
                                                     v-numericOnly
                                                 />
+                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`]" />
                                             </td>
                                         </tr>
                                         </tbody>
                                     </table>
+                                    <ButtonOutline
+                                        class="mt-4"
+                                        @click="price.groupSizeDiscounts.push({
+                                            group_name: `Group ${price.groupSizeDiscounts.length + 1}`,
+                                            group_size: price.groupSizeDiscounts.length + 1,
+                                            amount: price.sellingPrice,
+                                        })"
+                                    >
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                                        Add More Options
+                                    </ButtonOutline>
                                 </div>
 
                             </div>

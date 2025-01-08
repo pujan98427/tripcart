@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('trip_prices', function (Blueprint $table) {
-            $table->string('group_discount_type')->nullable()->after('has_group_discount');
+            $table->string('group_discount_type')->default(\App\Enums\GroupDiscountType::GROUP_RANGE_DISCOUNT->value)->nullable()->after('has_group_discount');
         });
     }
 

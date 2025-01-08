@@ -18,6 +18,7 @@ class TripDatePrice extends Model
         'trip_price_category_id',
         'selling_price',
         'selling_type',
+        'group_discount_type',
         'crossed_price',
         'has_group_discount'
     ];

@@ -106,16 +106,30 @@ class DateController extends Controller
                         TripGroupDiscount::where('discountable_type', TripDatePrice::class)
                             ->where('discountable_id', $tripDatePrice->id)
                             ->delete();
+
                         foreach ($price['discounts'] as $discount) {
-                            TripGroupDiscount::create(
-                                [
-                                    'discountable_type' => TripDatePrice::class,
-                                    'discountable_id' => $tripDatePrice->id,
-                                    'min_person' => $discount['min'],
-                                    'max_person' => $discount['max'],
-                                    'price' => $discount['amount'],
-                                ]
-                            );
+                            if ($price["groupDiscountType"] == 'group_range_discount') {
+                                TripGroupDiscount::create(
+                                    [
+                                        'discountable_type' => TripDatePrice::class,
+                                        'discountable_id'   => $tripDatePrice->id,
+                                        'min_person'        => $discount['min'],
+                                        'max_person'        => $discount['max'],
+                                        'price'             => $discount['amount'],
+                                    ]
+                                );
+                            } else {
+                                TripGroupDiscount::create(
+                                    [
+                                        'group_name'        => $discount['group_name'],
+                                        'discountable_type' => TripDatePrice::class,
+                                        'discountable_id'   => $tripDatePrice->id,
+                                        'min_person'        => $discount['group_size'],
+                                        'max_person'        => $discount['group_size'],
+                                        'price'             => $discount['amount'],
+                                    ]
+                                );
+                            }
                         }
                     }
                 }

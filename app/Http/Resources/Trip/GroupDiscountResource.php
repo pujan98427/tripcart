@@ -14,18 +14,10 @@ class GroupDiscountResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        if (($this->additional['groupDiscountType'] ?? "group_range_discount")  === 'group_range_discount') {
-            return [
-                'min' => $this->min_person,
-                'max' => $this->max_person,
-                'amount' => $this->price
-            ];
-        }else{
-            return [
-                'group_name' => $this->group_name,
-                'group_size' => $this->min_person,
-                'amount' => $this->price
-            ];
-        }
+        return [
+            'min' => $this->min_person,
+            'max' => $this->max_person,
+            'amount' => $this->price
+        ];
     }
 }

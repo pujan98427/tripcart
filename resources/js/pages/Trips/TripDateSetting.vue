@@ -30,6 +30,8 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import MoonSvg from "@/svgs/MoonSvg.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const apiResource = apiResourceStatus();
 
@@ -149,7 +151,9 @@ function datePricingGenerator(): Array<T> {
                 sellingType: "per_person",
                 crossedPrice: null,
                 isSellingPriceChanged: false,
+                groupDiscountType: "group_range_discount",
                 discounts: [],
+                groupSizeDiscounts: [],
             };
         });
     }
@@ -161,14 +165,16 @@ function datePricingGenerator(): Array<T> {
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
             isSellingPriceChanged: false,
+            groupDiscountType: "group_range_discount",
             discounts: [],
+            groupSizeDiscounts: [],
         };
     });
 }
 
 function createDate(date: string): void {
     if(useTrip.pricing.length == 0){
-        toast.warning("You need to add price before adding the dates");
+        toast.warning("You need to add price before adding dates.");
         localDate.value = "";
         return;
     }
@@ -543,6 +549,14 @@ const discountModalTitle = ref<string>("Adult - Group Discount");
 const selectedDateIndex = ref<string | number>(0);
 const selectedPriceIndex = ref<string | number>(0);
 
+/**
+ * Opens the discount modal for a specific date and price category.
+ * Initializes the discount and group size discount arrays if they are empty.
+ *
+ * @param {string} category - The category of the discount.
+ * @param {string | number} dateIndex - The index of the date in the dates array.
+ * @param {string | number} priceIndex - The index of the price in the pricing array.
+ */
 function groupDiscountInDate(
     category: string,
     dateIndex: string | number,
@@ -558,6 +572,14 @@ function groupDiscountInDate(
             max: dates.value[dateIndex].totalPax,
             amount:
                 dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null,
+        });
+    }
+
+    if (!dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.length) {
+        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.push({
+            group_name: "Solo Traveller",
+            group_size: 1,
+            amount: dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null
         });
     }
 }
@@ -1168,6 +1190,10 @@ const dayNight = ref([
                                                 </p>
                                             </div>
                                             <ValidationError
+                                                v-if="datesError[`dates.${index}.pricing.${__index}.groupSizeDiscounts`]"
+                                                error="Please fix the errors on the form"
+                                            />
+                                            <ValidationError
                                                 :errors="
                                                     errorMessage(
                                                         index,
@@ -1697,70 +1723,176 @@ const dayNight = ref([
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
-
             @close-modal="showDiscountModel = !showDiscountModel"
         >
-            <div class="max-w-[527px] flex gap-5">
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+            <div>
+                <div class="flex flex-col tablet-md:flex-row gap-4 mb-7">
+                    <div
+                        class="basis-[248px] inline-flex items-center gap-1.5"
+                    >
                         <label
-                            for="email_address"
                             class="text-sm font-semibold text-base-100"
-                            >Number of {{ discountModalTitle }}</label
+                            for="email_address"
+                        >Group Options</label
                         >
                     </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex items-center"
-                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
+                    <div class="flex-1">
+                        <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
+                                <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_group_range_discount`"
+                                        :name="`group_discount_type`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_range_discount"
+                                        v-model="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType"
+                                    />
+                                    <label
+                                        :for="`group_discount_type_group_range_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Discount
+                                    </label>
+                                </span>
+                            <span class="block flex-1">
+                                    <input
+                                        :id="`group_discount_type_group_size_discount`"
+                                        :name="`group_discount_type`"
+                                        class="hidden peer"
+                                        type="radio"
+                                        value="group_size_discount"
+                                        v-model="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType"
+                                    />
+                                    <label
+                                        :for="`group_discount_type_group_size_discount`"
+                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                    >
+                                        Group Size
+                                    </label>
+                                </span>
+                        </fieldset>
+
+                    </div>
+                </div>
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_range_discount'" class="max-w-[527px] flex gap-5">
+                    <div class="">
+                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                            >Number of {{ discountModalTitle }}</label
+                            >
+                        </div>
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-center"
+                                v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="discountIndex"
-                        >
-                            <Input
-                                v-model="discount.min"
-                                type="number"
-                                min="0"
-                                readonly
-                                tabindex="-1"
-                            />
-                            <span class="text-black inline-block mx-3">
+                                :key="discountIndex"
+                            >
+                                <Input
+                                    v-model="discount.min"
+                                    type="number"
+                                    min="0"
+                                    readonly
+                                    tabindex="-1"
+                                />
+                                <span class="text-black inline-block mx-3">
                                 -
                             </span>
-                            <Input
-                                v-model="discount.max"
-                                type="number"
-                                min="0"
-                                placeholder="Unlimited"
-                                @update:model-value="
+                                <Input
+                                    v-model="discount.max"
+                                    type="number"
+                                    min="0"
+                                    placeholder="Unlimited"
+                                    @update:model-value="
                                     calculatePriceDiscount(discountIndex)
                                 "
-                                autofocus
-                            />
+                                    autofocus
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="">
+                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                            >Price/Person</label
+                            >
+                        </div>
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-center"
+                                v-for="(discount, discountIndex) in dates[selectedDateIndex]
+                                .pricing[selectedPriceIndex].discounts"
+                                :key="discountIndex"
+                            >
+                                <Input
+                                    v-model="discount.amount"
+                                    type="number"
+                                    min="0"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-100"
-                            >Price/Person</label
-                        >
-                    </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex items-center"
-                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
-                                .pricing[selectedPriceIndex].discounts"
-                            :key="discountIndex"
-                        >
-                            <Input
-                                v-model="discount.amount"
-                                type="number"
-                                min="0"
-                            />
-                        </div>
-                    </div>
+
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'" class="max-w-[527px] mt-6">
+                    <table class="w-full border-collapse">
+                        <thead>
+                        <tr class="text-sm font-semibold text-base-100 text-left">
+                            <th class="p-2">Group Name</th>
+                            <th class="p-2">Group Size</th>
+                            <th class="p-2">Price/Person</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts" :key="discountIndex">
+                            <td class="p-2">
+                                <Input
+                                    v-model="discount.group_name"
+                                    type="text"
+                                    tabindex="-1"
+                                    placeholder="Solo Traveller"
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_name`]" />
+                            </td>
+                            <td class="p-2">
+                                <Input
+                                    v-model="discount.group_size"
+                                    type="number"
+                                    min="0"
+                                    placeholder="3"
+                                    v-numericOnly
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_size`]" />
+                            </td>
+                            <td class="p-2">
+                                <Input
+                                    v-model="discount.amount"
+                                    type="number"
+                                    min="0"
+                                    v-numericOnly
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.amount`]" />
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <ButtonOutline
+                        class="mt-4"
+                        @click="dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.push({
+                                            group_name: `Group ${dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1}`,
+                                            group_size: dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1,
+                                            amount: dates[selectedDateIndex].pricing[selectedPriceIndex].sellingPrice,
+                                        })"
+                    >
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                        Add More Options
+                    </ButtonOutline>
                 </div>
             </div>
         </the-discount-modal>
