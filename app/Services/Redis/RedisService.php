@@ -2,9 +2,11 @@
 
 namespace App\Services\Redis;
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
+
 class RedisService
 {
     /**
@@ -15,7 +17,10 @@ class RedisService
     public function ping()
     {
         try {
-            return Redis::ping();
+            if (env('CACHE_DRIVER') == 'redis') {
+                return Redis::ping();
+            }
+            return NULL;
         } catch (\Exception $e) {
             return 'Error pinging Redis: ' . $e->getMessage();
         }
@@ -85,20 +90,25 @@ class RedisService
 
     public function flushAll(string $pattern): int
     {
-//        Redis::select(1);
-        Redis::select(config('database.redis.cache.database', 1));
-        $cursor = 0;
-        $keys = [];
+        if (env('CACHE_DRIVER') == 'redis') {
+            Redis::select(config('database.redis.cache.database', 1));
+            $cursor = 0;
+            $keys = [];
 
-        $prefix = env('REDIS_PREFIX').slug(env('APP_NAME'))."_cache_:$pattern";
-        do {
-            list($cursor, $foundKeys) = Redis::scan($cursor, 'match', $prefix);
-            $keys = array_merge($keys, $foundKeys);
-        } while ($cursor != 0);
-        foreach ($keys as $key) {
-            Cache::forget(Str::afterLast($key, '_cache_:'));
+            $prefix = env('REDIS_PREFIX') . slug(env('APP_NAME')) . "_cache_:$pattern";
+            do {
+                list($cursor, $foundKeys) = Redis::scan($cursor, 'match', $prefix);
+                $keys = array_merge($keys, $foundKeys);
+            } while ($cursor != 0);
+            foreach ($keys as $key) {
+                Cache::forget(Str::afterLast($key, '_cache_:'));
+            }
+            return count($keys);
+        } else {
+            Artisan::call('optimize:clear');
+            Artisan::call('cache:clear');
+            return true;
         }
-        return count($keys);
     }
 
 
@@ -128,7 +138,10 @@ class RedisService
      */
     public function ttl(string $key): ?int
     {
-        $ttl = Redis::ttl($key);
-        return $ttl >= 0 ? $ttl : null;
+        if (env('CACHE_DRIVER') == 'redis') {
+            $ttl = Redis::ttl($key);
+            return $ttl >= 0 ? $ttl : null;
+        }
+        return null;
     }
 }
