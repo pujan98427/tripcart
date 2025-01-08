@@ -3,6 +3,7 @@
 
 namespace App\Services\Booking;
 
+use App\CacheService\TripCacheService;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingDate;
@@ -129,6 +130,8 @@ class BookingService extends SetterService
                 'last_transaction' => sha1($booking->slug),
             ]);
         }
+        $tripService = new TripCacheService;
+        $tripService->updateCache($booking->trip);
     }
 
     /**
