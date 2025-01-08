@@ -14,12 +14,13 @@ import Button from "@/components/Button.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
 import { ref } from "vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
+import { customPayment } from "@/store/customPayment";
 
+const customPaymentService = customPayment();
 const isCopied = ref(false);
 
 function copyToClipboard() {
     const inputText = document.getElementById("custom_payment_link");
-
     inputText.select();
     inputText.setSelectionRange(0, 99999);
     navigator.clipboard.writeText(inputText.value);
@@ -58,45 +59,19 @@ function copyToClipboard() {
                                     <fieldset
                                         class="p-1 rounded flex items-center bg-base-20 space-x-1"
                                     >
-                                        <span class="block flex-1">
-                                            <input
-                                                id="payment_type_custom"
-                                                name="payment_type"
-                                                class="hidden peer"
-                                                type="radio"
-                                                value="custom"
-                                            />
+                                        <span class="block flex-1" v-for="(tab,tabIndex) in customPaymentService.paymentTabs" :key="tabIndex">
+                                            <input :id="tab.slug" name="payment_type" class="hidden peer" type="radio" :value="tab.slug" v-model="customPaymentService.currentTab"/>
                                             <label
-                                                for="payment_type_custom"
+                                                :for="tab.slug"
                                                 class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                             >
-                                                Custom Booking
+                                                {{tab.title}}
                                             </label>
-                                        </span>
-                                        <span class="block flex-1">
-                                            <input
-                                                id="payment_type_invoice"
-                                                name="payment_type"
-                                                class="hidden peer"
-                                                type="radio"
-                                                value="invoice"
-                                            />
-                                            <label
-                                                for="payment_type_invoice"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                            >
-                                                Invoice
-                                            </label>
-                                        </span>
+                                        </span>                                       
                                     </fieldset>
                                 </div>
                             </div>
-                            <AlertBox class="mt-5">
-                                With Custom Tours, tailor your trip by adjusting
-                                dates, activities, or accommodations. Choose
-                                between Custom Booking Payment or Invoice
-                                Payment for added convenience.
-                            </AlertBox>
+                            <AlertBox class="mt-5" v-if="customPaymentService.infoMessage">{{customPaymentService.infoMessage}}</AlertBox>
                             <div
                                 class="flex flex-col tablet-md:flex-row gap-4 mt-5"
                             >
@@ -111,7 +86,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <Input
+                                    <Input v-model="customPaymentService.formField.title"
                                         id="custom_payment_title"
                                         class="w-full"
                                         placeholder="Enter title here"
@@ -132,7 +107,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1 custom-payment-editor">
-                                    <Editor
+                                    <Editor v-model="customPaymentService.formField.description"
                                         :gallery-image-tool="true"
                                         :autofocus="true"
                                     />
@@ -151,7 +126,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <v-select
+                                    <v-select v-model="customPaymentService.formField.trip_id"
                                         :clearable="false"
                                         class="max-w-[512px] text-sm"
                                         placeholder="Select Tours"
@@ -175,7 +150,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <vue-date-picker
+                                    <vue-date-picker v-model="customPaymentService.formField.start_at"
                                         :min-date="new Date()"
                                         placeholder="Select Date"
                                         :enable-time-picker="false"
@@ -197,7 +172,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <vue-date-picker
+                                    <vue-date-picker v-model="customPaymentService.formField.end_at"
                                         :min-date="new Date()"
                                         placeholder="Select Date"
                                         :enable-time-picker="false"
@@ -221,7 +196,7 @@ function copyToClipboard() {
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <div class="max-w-[152px] relative">
-                                        <Input
+                                        <Input v-model="customPaymentService.timeSlot.time"
                                             id="custom_payment_time"
                                             class="w-full pr-[90px]"
                                             placeholder="00:00"
@@ -230,19 +205,10 @@ function copyToClipboard() {
                                         <div
                                             class="absolute top-1/2 transform -translate-y-1/2 right-1 max-w-[70px] w-full"
                                         >
-                                            <SelectField
-                                                :lists="[
-                                                    {
-                                                        value: 'am',
-                                                        label: 'AM',
-                                                    },
-                                                    {
-                                                        value: 'pm',
-                                                        label: 'PM',
-                                                    },
-                                                ]"
+                                            <SelectField v-model="customPaymentService.timeSlot.presenter"
+                                                :lists="customPaymentService.timeSlots"
                                                 valueKey="value"
-                                                nameKey="label"
+                                                nameKey="title"
                                                 class="time w-full custom-payment-time-listbox"
                                             />
                                         </div>
@@ -262,7 +228,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="max-w-[152px]">
-                                    <Input
+                                    <Input v-model="customPaymentService.formField.max_travelers"
                                         id="number_of_travelers"
                                         class="w-full"
                                         type="number"
@@ -285,34 +251,19 @@ function copyToClipboard() {
                                     <fieldset
                                         class="p-1 rounded flex items-center bg-base-20 space-x-1"
                                     >
-                                        <span class="block flex-1">
-                                            <input
-                                                id="payment_preference_group"
+                                        <span class="block flex-1" v-for="(preference,preferenceIndex) in customPaymentService.paymentPreferences" :key="preferenceIndex">
+                                            <input v-model="customPaymentService.formField.payment_type"
+                                                :id="preference.slug"
                                                 name="payment_preference"
                                                 class="hidden peer"
                                                 type="radio"
-                                                value="group"
+                                                :value="preference.value"
                                             />
                                             <label
-                                                for="payment_preference_group"
+                                                :for="preference.slug"
                                                 class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                             >
-                                                Group Payment
-                                            </label>
-                                        </span>
-                                        <span class="block flex-1">
-                                            <input
-                                                id="payment_preference_individual"
-                                                name="payment_preference"
-                                                class="hidden peer"
-                                                type="radio"
-                                                value="individual"
-                                            />
-                                            <label
-                                                for="payment_preference_individual"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                            >
-                                                Individual Payment
+                                                {{preference.title}}
                                             </label>
                                         </span>
                                     </fieldset>
@@ -338,7 +289,7 @@ function copyToClipboard() {
                                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                         >USD $</span
                                     >
-                                    <Input
+                                    <Input v-model="customPaymentService.formField.price"
                                         id="custom_payment_price"
                                         class="w-full border-transparent"
                                         type="text"
@@ -350,7 +301,7 @@ function copyToClipboard() {
                             <h2
                                 class="text-xl font-semibold text-base-100 mb-4"
                             >
-                                Lead Traveller Details
+                                Lead Traveler Details
                             </h2>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
@@ -368,12 +319,12 @@ function copyToClipboard() {
                                     >
                                         <div>
                                             <label
-                                                for="traveller_first_name"
+                                                for="traveler_first_name"
                                                 class="text-base-80 text-xs mb-1.5"
                                                 >First Name</label
                                             >
-                                            <Input
-                                                id="traveller_first_name"
+                                            <Input v-model="customPaymentService.formField.lead_traveler.first_name"
+                                                id="traveler_first_name"
                                                 class="w-full"
                                                 placeholder="Enter first name"
                                                 type="string"
@@ -381,12 +332,12 @@ function copyToClipboard() {
                                         </div>
                                         <div>
                                             <label
-                                                for="traveller_last_name"
+                                                for="traveler_last_name"
                                                 class="text-base-80 text-xs mb-1.5"
                                                 >Last Name</label
                                             >
-                                            <Input
-                                                id="traveller_last_name"
+                                            <Input v-model="customPaymentService.formField.lead_traveler.last_name"
+                                                id="traveler_last_name"
                                                 class="w-full"
                                                 placeholder="Enter last name"
                                                 type="string"
@@ -403,14 +354,14 @@ function copyToClipboard() {
                                 >
                                     <label
                                         class="text-sm font-semibold text-base-100"
-                                        for="traveller_email_address"
+                                        for="traveler_email_address"
                                     >
                                         Email Address
                                     </label>
                                 </div>
                                 <div class="flex-1">
-                                    <Input
-                                        id="traveller_email_address"
+                                    <Input v-model="customPaymentService.formField.lead_traveler.email"
+                                        id="traveler_email_address"
                                         class="w-full"
                                         placeholder="Email address..."
                                         type="string"
