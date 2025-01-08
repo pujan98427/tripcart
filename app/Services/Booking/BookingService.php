@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\TripBookingStatus;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Carbon\Carbon;
@@ -109,8 +110,7 @@ class BookingService extends SetterService
 
         if ($bookingStatus) {
             // Increment the booking count if a record exists
-            DB::table('trip_booking_status')
-                ->where([
+            TripBookingStatus::where([
                     'trip_id' => $booking->trip_id,
                     'trip_date_id' => $bookingDate->trip_date_id,
                 ])
@@ -121,7 +121,7 @@ class BookingService extends SetterService
                 ]);
         } else {
             // Create a new booking status record if none exists
-            DB::table('trip_booking_status')->insert([
+            TripBookingStatus::create([
                 'trip_id' => $booking->trip_id,
                 'trip_date_id' => $bookingDate->trip_date_id,
                 'booking_count' => $booking->travellers->count(),
