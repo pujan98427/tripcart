@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Frontend;
 
-use App\CacheService\TripCacheService;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
@@ -170,8 +169,6 @@ class PaymentController extends Controller
                     $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
                     if(!$isSameTransaction){
                         BookingService::bookingCount($booking);
-                        $tripService = new TripCacheService;
-                        $tripService->updateCache($booking->trip);
                     }
                 }
                 return view('frontend.payment.success', [
