@@ -203,17 +203,17 @@ const allMenuItems = [
     },
     {
         type: "LEVEL_1",
-        label: "Custom Payment",
-        icon: BookingSvg,
-        to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment"],
-    },
-    {
-        type: "LEVEL_1",
         label: "Booking",
         icon: BookingSvg,
         to: { name: "booking-report" },
         activeRoutes: ["single-booking-report"],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Custom Payment",
+        icon: BookingSvg,
+        to: { name: "custom-payment" },
+        activeRoutes: ["custom-payment"],
     },
     {
         type: "LEVEL_1",
