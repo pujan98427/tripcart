@@ -29,7 +29,6 @@ class GlobalTripInfoController extends Controller
     public function store(GlobalInfoRequest $request)
     {
         $agencyTripIds = Trip::where('agency_id', userAgency('id'))->pluck('id');
-        dd($agencyTripIds);
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
             $slug = $info['slug'] ?: Str::slug($info['name']);
