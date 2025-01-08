@@ -104,7 +104,8 @@ class AgencyNavigationController extends Controller
 
     public function navigation()
     {
-        $seo = auth()->user()->seo;
+        $agency = userAgency();
+        $seo = $agency->seo;
 
         $linkService = new AgencyNavigationLinksService();
 
