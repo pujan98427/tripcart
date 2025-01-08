@@ -3,12 +3,12 @@
 
 namespace App\Services\Booking;
 
+use App\CacheService\TripCacheService;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
-use App\Models\TripBookingStatus;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Carbon\Carbon;
@@ -110,7 +110,8 @@ class BookingService extends SetterService
 
         if ($bookingStatus) {
             // Increment the booking count if a record exists
-            TripBookingStatus::where([
+            DB::table('trip_booking_status')
+                ->where([
                     'trip_id' => $booking->trip_id,
                     'trip_date_id' => $bookingDate->trip_date_id,
                 ])
@@ -121,7 +122,7 @@ class BookingService extends SetterService
                 ]);
         } else {
             // Create a new booking status record if none exists
-            TripBookingStatus::create([
+            DB::table('trip_booking_status')->insert([
                 'trip_id' => $booking->trip_id,
                 'trip_date_id' => $bookingDate->trip_date_id,
                 'booking_count' => $booking->travellers->count(),
@@ -129,6 +130,9 @@ class BookingService extends SetterService
                 'last_transaction' => sha1($booking->slug),
             ]);
         }
+
+        $tourService  = new TripCacheService;
+        $tourService->resetCache($booking->trip);
     }
 
     /**
