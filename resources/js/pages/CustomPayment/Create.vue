@@ -107,7 +107,7 @@ function copyToClipboard() {
                                     </label>
                                 </div>
                                 <div class="flex-1 custom-payment-editor">
-                                    <Editor v-model="customPaymentService.formField.description"
+                                    <Editor :note="customPaymentService.formField.description" @save-note="customPaymentService.saveDescription"
                                         :gallery-image-tool="true"
                                         :autofocus="true"
                                     />
@@ -394,7 +394,7 @@ function copyToClipboard() {
                                         class="w-full"
                                         type="string"
                                         readonly
-                                        value="https://www.example.com"
+                                        :value="customPaymentService.paymentLink"
                                     />
                                     <div
                                         class="flex absolute top-1/2 transform -translate-y-1/2 right-[14px]"

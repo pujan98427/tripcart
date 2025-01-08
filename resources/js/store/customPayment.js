@@ -44,8 +44,12 @@ export const customPayment = defineStore("customPayment", () => {
             is_lead_traveler: true
         }
     });
+    const saveDescription = (description) => {
+        formField.value.description = description
+    }
     const paymentLink = computed(() => {
-        return formField.value.payment_flag;
+        return 'https://example.com';
+        // return formField.value.payment_flag;
     });
 
     watch(() => timeSlot.value, (newValue) => {
@@ -87,6 +91,7 @@ export const customPayment = defineStore("customPayment", () => {
         timeSlots,
         timeSlot,
         formField,
-        paymentLink
+        paymentLink,
+        saveDescription
     };
 });
