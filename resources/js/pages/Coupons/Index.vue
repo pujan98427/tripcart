@@ -52,7 +52,6 @@ const addNewCoupon = () => {
         name: "create-coupon",
     });
 };
-
 const copyToClipboard = (text: string, index: number): void => {
     navigator.clipboard
         .writeText(text)
@@ -304,21 +303,20 @@ watch(
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <span
-                                                v-if="
+                                                v-if="coupon.is_expired"
+                                                class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
+                                                >Expired</span
+                                            >
+                                            <span
+                                                v-else-if="
                                                     coupon.status === 'active'
                                                 "
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                                 >Active</span
                                             >
+
                                             <span
-                                                v-if="
-                                                    coupon.status === 'expired'
-                                                "
-                                                class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
-                                                >Expired</span
-                                            >
-                                            <span
-                                                v-if="
+                                                v-else-if="
                                                     coupon.status === 'inactive'
                                                 "
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-[#5D6B98] bg-[#EFF1F5]"

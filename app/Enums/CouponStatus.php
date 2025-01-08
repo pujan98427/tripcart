@@ -6,7 +6,6 @@ enum CouponStatus: string
 {
     case ACTIVE = 'active';
     case INACTIVE = 'inactive';
-    case Expired = 'expired';
 
     /**
      * Method provides backed values as an array

@@ -62,7 +62,7 @@ class CouponController extends Controller
         $coupon->usage_limit = $request->usage_limit;
         $coupon->required_trips = $request->required_trips ? json_encode($request->required_trips) : null;
         $coupon->excluded_trips = $request->excluded_trips ? json_encode($request->excluded_trips) : null;
-        $coupon->status = (bool)$request->status;
+        $coupon->status = $request->status;
         $coupon->max_amount = (int)$request->max_amount;
         $coupon->created_by = auth()->id();
         $coupon->agency_id = $agency->id;

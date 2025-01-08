@@ -25,7 +25,7 @@ return new class extends Migration
             $table->json('required_trips')->nullable();
             $table->json('excluded_trips')->nullable();
             $table->string('max_amount')->nullable();
-            $table->enum('status', CouponStatus::toArray())->default(CouponStatus::ACTIVE->value)->comment('active, inactive, expired');
+            $table->enum('status', CouponStatus::toArray())->default(CouponStatus::ACTIVE->value)->comment('active, inactive');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('agency_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
