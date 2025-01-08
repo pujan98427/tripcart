@@ -52,6 +52,18 @@ export async function sendVerificationEmail() {
         baseURL: "/",
     });
 }
+
+export async function logoutSession() {
+    await axios.get("/sanctum/csrf-cookie");
+    return await axios({
+        method: "post",
+        headers: {
+            Accept: "application/json",
+        },
+        url: "/logout",
+        baseURL: "/",
+    });
+}
 export async function updateVerificationEmail(email='') {
     return await Api().post(`/auth/verification-email/update`,{email:email});
 }
