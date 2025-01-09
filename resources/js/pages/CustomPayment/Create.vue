@@ -39,7 +39,7 @@ function copyToClipboard() {
             <AsideMenu />
             <section class="pl-[282px] overflow-x-hidden">
                 <div class="max-w-[1139px] mx-auto">
-                    <div class="flex items-center  pt-6">
+                    <div class="flex items-center pt-6">
                         <router-link
                             :to="{ name: 'custom-payment' }"
                             class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
@@ -234,40 +234,38 @@ function copyToClipboard() {
                                 >
                                     <label
                                         class="text-sm font-semibold text-base-100"
-                                        for="custom_payment_time"
                                     >
                                         Time
                                     </label>
                                 </div>
-                                <div class="flex items-center gap-1.5">
-                                    <div class="max-w-[152px] relative">
-                                        <Input
-                                            v-model="
-                                                customPaymentService.timeSlot
-                                                    .time
-                                            "
-                                            id="custom_payment_time"
-                                            class="w-full pr-[90px]"
-                                            placeholder="00:00"
-                                            type="text"
+                                <div
+                                    class="flex items-center min-w-[152px] rounded font-medium border px-1 border-base-30 h-11"
+                                >
+                                    <div>
+                                        <input
+                                            class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
+                                            type="number"
+                                            placeholder="--"
                                         />
-                                        <div
-                                            class="absolute top-1/2 transform -translate-y-1/2 right-1 max-w-[70px] w-full"
-                                        >
-                                            <SelectField
-                                                v-model="
-                                                    customPaymentService
-                                                        .timeSlot.presenter
-                                                "
-                                                :lists="
-                                                    customPaymentService.timeSlots
-                                                "
-                                                valueKey="value"
-                                                nameKey="title"
-                                                class="time w-full custom-payment-time-listbox"
-                                            />
-                                        </div>
+                                        <span class="">:</span>
+                                        <input
+                                            class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
+                                            type="number"
+                                            placeholder="--"
+                                        />
                                     </div>
+                                    <SelectField
+                                        v-model="
+                                            customPaymentService.timeSlot
+                                                .presenter
+                                        "
+                                        :lists="customPaymentService.timeSlots"
+                                        valueKey="value"
+                                        nameKey="title"
+                                        class="w-fit min-w-[64px]"
+                                        buttonClass="rounded-sm bg-[#eff1f5] text-base font-medium text-base-100 py-[6px] pl-3 pr-7 h-fit"
+                                        listClass="!w-fit"
+                                    />
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -287,7 +285,7 @@ function copyToClipboard() {
                                                 .max_travelers
                                         "
                                         id="number_of_travelers"
-                                        class="w-full"
+                                        class="w-full remove-spin-button"
                                         type="number"
                                     />
                                 </div>
@@ -518,15 +516,16 @@ function copyToClipboard() {
 .custom-payment-editor .codex-editor__redactor {
     padding-bottom: 30px !important;
 }
-.custom-payment-time-listbox button {
-    padding: 2px 28px 2px 12px;
-    background-color: #eff1f5;
-    height: 36px;
-    border-color: transparent;
-    font-size: 13px;
-    font-weight: 500;
+</style>
+
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
-.custom-payment-time-listbox ul {
-    width: fit-content;
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
 }
 </style>
