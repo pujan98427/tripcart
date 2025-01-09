@@ -46,6 +46,7 @@ class TripResource extends JsonResource
             ->queryDomain($this->agency_id)
             ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
             ->dates($this->id) : '';
+
         $mapGallery        = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
             'id'                 => $this->id,

@@ -33,14 +33,13 @@ class DateService extends RepeatDateService
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
 
-        $tripGroupDiscounts = TripPrice::query()
-                                ->where('trip_id', $id)
-                                ->pluck('has_group_discount')
-                                ->toArray();
-
-        $tripHasGroupDiscount = collect($tripGroupDiscounts)->contains(true);
+        $tripHasGroupDiscount = TripPrice::query()
+            ->where('trip_id', $id)
+            ->where('has_group_discount', true)
+            ->exists();
 
         $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
+        dd($expandedDate["Jan 2025"]);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -84,8 +83,13 @@ class DateService extends RepeatDateService
      */
     public static function queryDomain(int $agencyId): static
     {
+        if ($agency = agency()) {
+            parent::$agency = $agency;
+            return new static;
+        }
+
         $agency = Agency::where('id', $agencyId)
-            ->first(); 
+            ->first();
 
         parent::$agency = $agency;
 
@@ -112,7 +116,7 @@ class DateService extends RepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
+    private static function expandDatesOld(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 
@@ -155,5 +159,81 @@ class DateService extends RepeatDateService
         }
 
         return $sortingDate;
+    }
+
+    /**
+     * Expands and processes trip dates, handling both single and repeating dates
+     * while respecting buffer periods and group discounts.
+     *
+     * @param TripDate|Collection|null $dates Collection of trip dates to process
+     * @param bool $hasGroupDiscount Flag indicating if group discounts exist
+     * @return array Processed and sorted dates grouped by arrangement
+     */
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
+    {
+        // Early return if no dates provided
+        if (!$dates) {
+            return [];
+        }
+
+        // Calculate buffer date once
+        $bufferDate = static::$bufferDurationType === 'day'
+            ? now()->addDays(static::$bufferDuration)
+            : now()->addHours(static::$bufferDuration);
+        $bufferDateStart = $bufferDate->copy()->startOfDay();
+
+        // Initialize collection for expanded dates
+        $expandedDates = collect();
+
+        // Process each date
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount, $bufferDate) {
+            // Check for group discounts
+            if (!$hasGroupDiscount) {
+                $hasGroupDiscount = $date->prices->contains(function ($price) {
+                    return $price->groupDiscounts->isNotEmpty();
+                });
+            }
+
+            $dateProcessor = static::provisionDatePrice($date->id);
+
+            // Handle non-repeating dates
+            if (!$date->repeat_enabled) {
+                if (static::$bufferDuration === 0 || $date->starting_at->gte($bufferDate)) {
+                    $expandedDates->push(
+                        $dateProcessor->straightDate(
+                            $date->starting_at,
+                            $date->slug,
+                            $date->total_pax,
+                            $hasGroupDiscount
+                        )
+                    );
+                }
+                return;
+            }
+
+            // Handle repeating dates
+            $expandedDates->push(...$dateProcessor->repeatedDate($date, $hasGroupDiscount));
+        });
+
+        // Filter out dates before buffer period
+        $expandedDates = $expandedDates
+            ->filter(fn ($date) => Carbon::parse($date['start']['start_at'])
+                ->startOfDay()
+                ->gte($bufferDateStart));
+
+        // Process blocked dates
+        $blockDateService = new BlockDateService();
+        $expandedDates = $blockDateService
+            ->getUnBlockedDatesOnly($expandedDates, static::$tripSlug)
+            ->reject(null)
+            ->sortBy([
+                fn (array $a, array $b) => Carbon::parse($a['start']['date'])
+                    <=> Carbon::parse($b['start']['date'])
+            ]);
+
+        // Group dates by arrangement
+        return $expandedDates->groupBy('start.arrange')
+            ->map(fn ($group) => $group->values()->all())
+            ->all();
     }
 }
