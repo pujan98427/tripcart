@@ -4,25 +4,43 @@
             <h2 class="text-tc_4xl title">{{ $translations['Booking'] }}</h2>
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
-                    <div class="lg:grid grid-cols-6 gap-4 hidden mb-14">
-                        <template
-                            x-for="(item, index) in dates.selectors"
-                            :key="index"
-                        >
-                            <button
-                                x-on:click="toggleHandler(index)"
-                                :class="{
-                                    'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
-                                    'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
-                                }"
-                                class="items-center border rounded p-3 text-tc_sm font-medium single-date"
-                                :aria-current="item.current ? 'page' : ''"
+                    {{-- mb-14 --}}
+                    <div class="mb-8 ">
+                        <div class="lg:grid grid-cols-6 gap-4 hidden">
+                            <template
+                                x-for="(item, index) in dates.selectors"
+                                :key="index"
                             >
-                                <span x-text="item.translated_label"></span>
-                            </button>
-                        </template>
+                                <button
+                                    x-on:click="toggleHandler(index)"
+                                    :class="{
+                                        'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
+                                        'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
+                                    }"
+                                    class="items-center border rounded p-3 text-tc_sm font-medium single-date"
+                                    :aria-current="item.current ? 'page' : ''"
+                                >
+                                    <span x-text="item.translated_label"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <div class="mt-10 flex">
+                            <strong class="mr-4 text-tc_sm basis-[144px]">Select Group Size:</strong>
+                           
+                                <span class=" flex-1 flex flex-wrap gap-2">
+                                    <template
+                                    x-for="item in 8"
+                                  class="hidden"
+                                >
+                                    <span class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))] 
+                                    bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold">Solo Traveller</span>
+                                </template>
+                                </span>
+                        </div>
                     </div>
                 </template>
+                
+                
                 <select
                     class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
                     x-model="selectedIndex"
