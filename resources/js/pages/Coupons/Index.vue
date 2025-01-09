@@ -327,7 +327,7 @@ watch(
                                             class="max-[1024px]:whitespace-nowrap tablet-md:w-[192px] text-sm whitespace-nowrap bg-base-10 text-left text-base-70"
                                         >
                                             <button
-                                                class="px-6 py-4 flex gap-8"
+                                                class="flex items-center justify-between w-full px-6 py-4 gap-8"
                                             >
                                                 {{ coupon.code }}
                                                 <span class="inline-flex">
