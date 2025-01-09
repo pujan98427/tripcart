@@ -216,6 +216,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/upcoming-tours",
+        name: "upcoming-tours",
+        component: importPageFromDir("Booking", "UpcomingTours"),
+        meta: {
+            title: "Upcoming Tours",
+        },
+    },
+    {
         path: "/leads",
         name: "leads",
         component: importPageFromDir("Leads", "Index"),

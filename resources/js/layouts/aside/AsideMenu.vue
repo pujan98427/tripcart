@@ -202,11 +202,33 @@ const allMenuItems = [
         ],
     },
     {
-        type: "LEVEL_1",
+        type: "LEVEL_2",
         label: "Booking",
         icon: BookingSvg,
-        to: { name: "booking-report" },
-        activeRoutes: ["single-booking-report"],
+        permission: "travel_admin | manage_tours",
+        activeRoutes: [
+            "booking-report",
+            "single-booking-report",
+            "upcoming-tours"
+        ],
+        submenu: [
+            {
+                label: "All Bookings",
+                icon: false,
+                to: { name: "booking-report" },
+                title: "All Bookings",
+                description: "View all bookings",
+                onboarding: false,
+            },
+            {
+                label: "Upcoming Tours",
+                icon: false,
+                to: { name: "upcoming-tours" },
+                title: "Upcoming Tours",
+                description: "View upcoming tours",
+                onboarding: false,
+            },
+        ]
     },
     {
         type: "LEVEL_1",
