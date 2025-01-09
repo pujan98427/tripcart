@@ -144,6 +144,7 @@ function save(payload:any): void {
                 toast.error("Unable to save FAQ.");
             }
         });
+        useTrip.$resetLoading()
 }
 
 function arrange(): void {
@@ -206,6 +207,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false,is_emitable:false});
     }
+    useTrip.$resetLoading()
 });
 
 function deleteFaq(index: number | string): void {
