@@ -241,6 +241,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         savePricing({ is_toster: false });
     }
+    useTrip.$resetLoading()
 });
 
 const emits = defineEmits<{
@@ -297,6 +298,7 @@ function savePricing(payload: any): void {
             priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
         });
+        useTrip.$resetLoading()
 }
 
 /**

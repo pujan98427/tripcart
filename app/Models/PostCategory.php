@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\QueryFilters\SearchPost;
 use App\QueryFilters\SearchPostCategory;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,7 +12,7 @@ use Illuminate\Routing\Pipeline;
 
 class PostCategory extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
 
     protected $guarded = ["id"];
 

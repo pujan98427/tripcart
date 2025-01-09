@@ -2,11 +2,9 @@
 
 namespace App\Models;
 
-use App\Enums\DepositType;
 use App\Services\AgencyNavigationLinksService;
-use App\Services\Navigations\ShowService as NavigationShowService;
-use App\Services\Cache\AgencyCacheService;
 use App\Traits\AgencyHomePage;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,11 +12,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
 
 class Agency extends Model
 {
-    use HasFactory, AgencyHomePage, SoftDeletes;
+    use HasFactory, AgencyHomePage, SoftDeletes, Cacheable;
 
     protected $table = 'agencies';
 
@@ -79,70 +76,40 @@ class Agency extends Model
     public function navigationMenuProvider(): array | Collection
     {
         $linkService = new AgencyNavigationLinksService();
-
-        // if ($this->defaultOfManyMenu) {
-        /**
-         * * Cache will be cleared
-         * ? 1. SEO settings updated => [SeoController::class, 'update']:43
-         * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
-         */
-        //     return Cache::remember($this->domain . '__default_of_many_menu', config('travel-sass.cache_timing'), function () use ($linkService) {
-        //         $slugService = new NavigationShowService($this->defaultOfManyMenu->menus);
-
-        //         return $slugService->flatten()
-        //             ->group()
-        //             ->slugify($this->user_id)
-        //             ->menuForFrontend($linkService, $this->useAgencyHomePage($this));
-        //     });
-        // }
         $agencyID = auth()->check() ? userAgency('id') : agency('id');
-        $agency_seo_cache_name = "agency_seo_{$agencyID}";
-        if (Cache::has($agency_seo_cache_name)) {
-            $seo = Cache::get($agency_seo_cache_name);
-        }else{
-            $seo = Seo::where('agency_id', $agencyID)->first();
-            Cache::put($agency_seo_cache_name, $seo, now()->addDay());
-        }
-
-        /**
-         * * Cache will be cleared
-         * ? 1. SEO settings updated => [SeoController::class, 'update']:42
-         * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:128
-         */
-        return Cache::remember($this->domain . '__default_navigation', config('travel-sass.cache_timing'), function () use ($linkService, $seo) {
-            return [
-                [
-                    'name' => 'Home',
-                    'link' => '/',
-                    'links' => []
-                ],
-                [
-                    'name' => 'Tours',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->trip),
-                    'links' => []
-                ],
-                [
-                    'name' => 'Destinations',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->destination),
-                    'links' => []
-                ],
-                [
-                    'name' => 'Activities',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
-                    'links' => []
-                ],
-                [
-                    'name' => 'Blog',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
-                    'links' => []
-                ],
-                [
-                    'name' => 'Contact',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
-                    'links' => []
-                ]
-            ];
-        });
+        $seo = Seo::where('agency_id', $agencyID)->first();
+        return [
+            [
+                'name' => 'Home',
+                'link' => '/',
+                'links' => []
+            ],
+            [
+                'name' => 'Tours',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->trip),
+                'links' => []
+            ],
+            [
+                'name' => 'Destinations',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->destination),
+                'links' => []
+            ],
+            [
+                'name' => 'Activities',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
+                'links' => []
+            ],
+            [
+                'name' => 'Blog',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
+                'links' => []
+            ],
+            [
+                'name' => 'Contact',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
+                'links' => []
+            ]
+        ];
     }
 
     // Define the scope to handle both cases
@@ -301,17 +268,6 @@ class Agency extends Model
         return $this->agencyValues->where("key", $key)->first()->value ?? null;
     }
 
-
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            AgencyCacheService::clearCacheByAgency($model);
-        });
-        static::deleted(function ($model) {
-            AgencyCacheService::clearCacheByAgency($model);
-        });
-    }
-  
     public function emaillogs()
     {
         return $this->hasMany(EmailLog::class);

@@ -17,9 +17,11 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
     document.title = `Tripcart - ${to.meta.title}`;
-
+    const APP_URL = import.meta.env.VITE_APP_URL;
+    const currentURL = window.location.host;
+    const APP_URL_STRIPPED = APP_URL.replace(/^(https?:\/\/)/, '');
     if(to.name=='NotFound'){
-        window.location.href='/not-found'
+        window.location.href= APP_URL_STRIPPED==currentURL?'/login':'/not-found'
     }else{
         /**
          * Check if user is subscribed / trial remaining days

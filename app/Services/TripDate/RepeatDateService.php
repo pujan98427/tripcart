@@ -55,8 +55,10 @@ class RepeatDateService
         $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
 
-        // Get available pax for the date
-        $availabilityCount = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'));
+        // Get available and booked pax for the date
+        $bookingData = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true);
+        $availabilityCount = $bookingData['availableSeats'];
+        $bookingsCount = $bookingData['bookedSeats'];
 
         $timeSlots = [];
         $timeSlotStatus = [];
@@ -150,6 +152,7 @@ class RepeatDateService
             'price' => static::$datePrice,
             'datePriceDiscount' => static::$dateGroupDiscounts,
             'available' => $availabilityCount,
+            'seatsBooked' => $bookingsCount,
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
