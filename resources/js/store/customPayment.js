@@ -21,7 +21,8 @@ export const customPayment = defineStore("customPayment", () => {
         { title: 'PM', value: 'pm', is_default: false }
     ]);
     const timeSlot = ref({
-        time: '',
+        hour: '',
+        minute: '',
         presenter: 'am'
     });
     const formField = ref({
@@ -58,7 +59,8 @@ export const customPayment = defineStore("customPayment", () => {
 
     function $reset() {
         timeSlot.value = {
-            time: '',
+            hour: '',
+            minute: '',
             presenter: 'am'
         };
         formField.value = {
@@ -82,6 +84,57 @@ export const customPayment = defineStore("customPayment", () => {
             }
         };
     }
+
+    const validateTime = (flag = '') => {
+        const counter = timeSlot.value[flag];
+        const normalizedFlag = flag.toLowerCase().trim();
+
+        switch (normalizedFlag) {
+            case 'hour': {
+                let hour, presenter;
+                if (counter < 1) {
+                    hour = "01";
+                    presenter = 'am';
+                } else if (counter > 12 && counter <= 24) {
+                    hour = (counter - 12).toString().padStart(2, '0');
+                    presenter = 'pm';
+                } else {
+                    hour = (Math.min(counter, 12)).toString().padStart(2, '0');
+                    presenter = counter > 12 ? 'pm' : 'am';
+                }
+                timeSlot.value.hour = hour;
+                timeSlot.value.presenter = presenter;
+                break;
+            }
+            case 'minute': {
+                let minute;
+                if (counter < 0) {
+                    minute = "00";
+                } else if (counter > 59) {
+                    minute = "59";
+                } else {
+                    minute = counter.toString().padStart(2, '0');
+                }
+                timeSlot.value.minute = minute;
+                break;
+            }
+            default:
+                // No action for unsupported flags
+                break;
+        }
+    };
+
+
+    const convertTo24HourFormat = (timeStr) => {
+
+    }
+
+
+    const convertTo12HourFormat = (timeStr = '') => {
+
+    };
+
+
     return {
         currentTab,
         infoMessage,
@@ -92,6 +145,9 @@ export const customPayment = defineStore("customPayment", () => {
         timeSlot,
         formField,
         paymentLink,
-        saveDescription
+        saveDescription,
+        validateTime,
+        convertTo24HourFormat,
+        convertTo12HourFormat
     };
 });

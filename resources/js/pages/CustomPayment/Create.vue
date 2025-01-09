@@ -243,12 +243,20 @@ function copyToClipboard() {
                                 >
                                     <div>
                                         <input
+                                            v-model="
+                                                customPaymentService.timeSlot
+                                                    .hour
+                                            " @input="customPaymentService.validateTime('hour')"
                                             class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
                                             type="number"
                                             placeholder="--"
                                         />
                                         <span class="">:</span>
                                         <input
+                                            v-model="
+                                                customPaymentService.timeSlot
+                                                    .minute
+                                            " @input="customPaymentService.validateTime('minute')"
                                             class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
                                             type="number"
                                             placeholder="--"
