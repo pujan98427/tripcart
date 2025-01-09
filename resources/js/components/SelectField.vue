@@ -14,6 +14,8 @@ interface PropsInterface {
     nameKey: string;
     modelValue: string | boolean | object;
     time?:boolean;
+    buttonClass?: string;
+    listClass?: string;
 }
 const props = defineProps<PropsInterface>();
 
@@ -37,7 +39,7 @@ const selectedList = computed<string>(() => {
         <div class="relative">
             <ListboxButton
                 class="relative w-full cursor-default rounded  py-2.5 font-normal  text-left shadow-1 h-11   focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)]  sm:leading-6"
-                :class="time ? 'bg-primary-100 text-white rounded-l-[0] pl-2.5 pr-8 font-medium text-[15px]' : 'bg-white  border border-dark text-base-100 sm:text-sm pl-4 pr-10'"
+                :class="time ? 'bg-primary-100 text-white rounded-l-[0] pl-2.5 pr-8 font-medium text-[15px]' : buttonClass ? buttonClass : 'bg-white  border border-dark text-base-100 sm:text-sm pl-4 pr-10'"
             >
                 <span class="block truncate">{{ selectedList }}</span>
                 <span
@@ -58,6 +60,7 @@ const selectedList = computed<string>(() => {
             >
                 <ListboxOptions
                     class="absolute z-10 mt-1 max-h-60 small-scroll w-full overflow-auto rounded-lg bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+                    :class="['static-class', listClass]"
                 >
                     <ListboxOption
                         as="template"
