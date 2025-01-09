@@ -240,7 +240,7 @@ class TripSummary extends Component
                         $this->initialPriceForReference[] = [
                             'label'                 => $category->localized ?? $category->label,
                             'category'              => $category->id,
-                            'initial_selling_price' => $temp['selling_price'],
+                            'initial_selling_price' => $temp["crossed_price"] ?? $temp['selling_price'],
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
                             'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,

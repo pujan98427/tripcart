@@ -4,10 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
-use App\Models\Agency;
 use App\Models\TripActivity;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class ActivityFrontController extends Controller
 {
@@ -34,11 +32,7 @@ class ActivityFrontController extends Controller
         $agency = agency();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
-            if (Cache::has($activity_slug)) {
-                $activity = Cache::get($activity_slug);
-                return view('frontend.activities.show', compact('activity'));
-            } elseif ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', $agency->id)->first()) {
-                Cache::put($activity->slug, $activity, now()->addDay());
+            if ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', $agency->id)->first()) {
                 return view('frontend.activities.show', compact('activity'));
             } else {
                 abort(404);

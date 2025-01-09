@@ -62,19 +62,17 @@ class CustomFormService
             if ($form) {
                 $siteKey          = null;
                 $recaptchaVersion = null;
-                $feature          = Feature::where('agency_id', agency('id'))->first();
+                $feature          = Feature::where('agency_id', $form->agency_id)->first();
                 if ($feature && $feature->is_reCaptcha_enabled){
                     $siteKey          = $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
                     $recaptchaVersion = $feature->reCaptcha_version ? json_decode($feature->reCaptcha_version)->value : null;
                 }
-//                $mappedData = CustomFormResource::collection([$form])->resolve();
                 $formData = view('fields')
                     ->with('renderForFrontend',true)
                     ->with('customFormFields', $form->fields)
                     ->with('siteKey',$siteKey)
                     ->with('recaptchaVersion',$recaptchaVersion)
                     ->render();
-//                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
                 return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
             }
         } catch (\Exception $e) {

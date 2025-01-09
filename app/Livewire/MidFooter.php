@@ -2,12 +2,14 @@
 
 namespace App\Livewire;
 
+use App\CacheService\HeaderCacheService;
 use Livewire\Component;
 use App\Models\UserPageBlock;
 use App\Models\AgencyNavigation;
 use Illuminate\Support\Facades\Blade;
 use App\Services\Navigations\ShowService as NavigationShowService;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Redis\Client\RedisService;
+
 class MidFooter extends Component
 {
     public $layout_settings;
@@ -35,10 +37,6 @@ class MidFooter extends Component
     public function mount()
     {
         $agency = agency();
-        $user_block_header_cache_name = "user_block_header_{$agency->id}";
-        if (Cache::has($user_block_header_cache_name)) {
-            $headerPageBlock = Cache::get($user_block_header_cache_name);
-        }else{
             $headerPageBlock = UserPageBlock::query()
                 ->with('blockLayout')
                 ->where('agency_id', $agency->id)
@@ -46,8 +44,6 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%header%');
                 })
                 ->first();
-            Cache::put($user_block_header_cache_name, $headerPageBlock, now()->addDay());
-        }   
         $headerSiteLogo = null;
         $this->social_icons = null;
         $this->social_icon_urls = null;
@@ -61,10 +57,6 @@ class MidFooter extends Component
                 $this->social_icon_urls = $header_layout_settings && $header_layout_settings[10]->url?$header_layout_settings[10]->url:[];
             }
         }
-        $user_block_mid_footer_cache_name = "user_block_mid_footer_{$agency->id}";
-        if (Cache::has($user_block_mid_footer_cache_name)) {
-            $userPageBlock = Cache::get($user_block_mid_footer_cache_name);
-        }else{
             $userPageBlock = $agency ? UserPageBlock::query()
                 ->with('blockLayout')
                 ->where('agency_id', $agency->id)
@@ -72,8 +64,6 @@ class MidFooter extends Component
                     $query->where('identifier','like', '%mid_footer%');
                 })
                 ->first() : null;
-            Cache::put($user_block_mid_footer_cache_name, $userPageBlock, now()->addDay());
-        }   
         
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
@@ -185,20 +175,13 @@ class MidFooter extends Component
     }
     private function getMenuNavigations($menu_id,$agency)
     {
-        $menu = AgencyNavigation::with([
-            'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-        ])
-            ->where('slug', $menu_id)
-            ->where('agency_id', $agency->id)
-            ->first(['title', 'id']);
-        if ($menu) {
-            $showService = new NavigationShowService($menu->menus);
-            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
-            return $slugs;
-        }elseif ($menu_id=='default'){
-            return $agency->navigationMenuProvider();
-        }else{
-            return ;
+        $redisService = new RedisService();
+        $navigationMenus = $redisService->get("navigation-$menu_id");
+        if (!$navigationMenus) {
+            $headerCacheService = new HeaderCacheService();
+            $headerCacheService->setIndividualCache($agency, $menu_id);
+            $navigationMenus = $redisService->get("navigation-$menu_id");
         }
+        return $navigationMenus;
     }
 }

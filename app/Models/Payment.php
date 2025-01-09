@@ -13,7 +13,9 @@ class Payment extends Model
         'booking_id',
         'status',
         'token',
-        'session_id'
+        'session_id',
+        'is_abandon_cart_email_sent',
+        'abandon_cart_email_sent_at',
     ];
 
     protected $casts = [

@@ -7,7 +7,6 @@ use App\Http\Resources\BlockDateResource;
 use App\Models\BlockDate;
 use App\Models\Trip;
 use App\Response\ApiResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 
 class BlockDateController extends Controller
@@ -60,8 +59,6 @@ class BlockDateController extends Controller
             foreach($agencyTrips as $agencyTripId){
                 $trip_date_service_cache_name = "trip_date_service_" . $agencyTripId;
                 $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $agencyTripId;
-                Cache::forget($trip_date_service_cache_name);
-                Cache::forget($trip_next_departure_service_cache_name);
             }
         }
 

@@ -1,7 +1,7 @@
-<div>
+<div x-data="{enable_switch: @entangle('expandItinerary')}">
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
-        <div class="flex items-center gap-2 itinerary-btn" x-data="{enable_switch: false}">
+        <div class="flex items-center gap-2 itinerary-btn" >
             <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['Expand all'] }}</span>
             <button type="button"
                     @click="enable_switch = !enable_switch; $dispatch('state-show-all-itineraries', enable_switch)"

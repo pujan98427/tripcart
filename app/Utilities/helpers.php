@@ -1,5 +1,6 @@
 <?php
 
+use App\CacheService\AgencyCacheService;
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
@@ -10,13 +11,13 @@ use App\Models\SequenceEntry;
 use App\Models\Translation;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-
+use App\Services\Redis\Client\RedisService as ClientRedisService;
+use App\Services\Redis\Agency\RedisService as AgencyRedisService;
 /**
  * Generate the throttle key.
  *
@@ -124,21 +125,27 @@ if (!function_exists('generateMonthlyArray')) {
         // Loop through each month from start to end date
         while ($startDate <= $endDate) {
             $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
-            if ($agency = agency()) {
-                if (Cache::has('agencyTranslations_' . $agency->id)) {
-                    $translations = Cache::get('agencyTranslations_' . $agency->id);
-                }else{
-                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                    }])->get();
-                    $translations = $translations->mapWithKeys(function ($translation) {
-                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                    })->toArray();
-                    Cache::put('agencyTranslations_' . $agency->id, $translations, now()->addDay());
+            $redisService = new ClientRedisService;
+            $translations = $redisService->get('translations');
+            if (empty($translations)) {
+                $agencyTranslations = [];
+                if ($agency = agency()) {
+                        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                        }])->get();
+                        $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                            // Check if agencyTranslations exists and has a translated_value
+                            $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                            // Use translated_value if present, otherwise fallback to the keyword
+                            return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                        })->toArray();
                 }
-            }else{
-                $translations = Translation::pluck('english','keywords')->toArray();
+                //check if agencyTranslation is empty array or not
+                if (empty($agencyTranslations)) {
+                    $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                }
+                $redisService->set('translations', $agencyTranslations);
+                $translations = $redisService->get('translations');
             }
             $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
@@ -157,13 +164,9 @@ if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
     {
         $userID = $userID ?: auth()->id();
-        if (Cache::has("storage_location_$userID")) {
-            return Cache::get("storage_location_$userID");
-        }
         if ($userID) {
             $agencyID = User::find($userID)->agency_id;
             $storage_location = encode("agency-$agencyID-$origin");
-            Cache::put("storage_location_$userID", $storage_location, now()->addDay());
             return $storage_location;
         }
         if ($agencyID = agency('id')) {
@@ -207,10 +210,7 @@ if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
         $agencyID = agency('id');
-        $user_page_blocks_cache_name = "user_page_blocks_{$agencyID}";
-        if (Cache::has($user_page_blocks_cache_name)) {
-            $results = Cache::get($user_page_blocks_cache_name);
-        } else {
+        
             $results = DB::table('user_page_blocks')
                 ->where('agency_id', $agencyID)
                 ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -222,8 +222,6 @@ if (!function_exists('layoutSettings')) {
                         ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
                 })
                 ->first();
-            Cache::put($user_page_blocks_cache_name, $results, now()->addDay());
-        }
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -236,16 +234,15 @@ if (!function_exists('layoutSettings')) {
         // Mapping layout settings using a mapper class
         $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
         $settings =  $layoutSettingMapper->toArray();
-        Cache::put("meta_layout_settings_" . slug(agency('title')), $settings, now()->addDay());
         return $settings;
     }
 }
 
 if (!function_exists('isExceeded')) {
-    function isExceeded($feature = '')
+    function isExceeded($feature = '',$agencyID= null)
     {
         if ($feature) {
-            $usages = agencyUsages();
+            $usages = agencyUsages($agencyID);
             switch (strtolower(trim($feature))) {
                 case 'storage':
                     if (isset($usages['storage_used_percentage'])) {
@@ -473,8 +470,9 @@ if (!function_exists('domain')) {
 if (!function_exists('clientDomainKey')) {
     function clientDomainKey()
     {
-        $protocols = str_replace(["http://", "https://"], "", hostOrigin());
-        return str_replace([":", "."], "-", $protocols);
+        $hostingDomain = str_replace(["http://", "https://"], "", env('HOSTING_DOMAIN'));
+        $clientDomain = str_replace(["http://", "https://", $hostingDomain], "", hostOrigin());
+        return str_replace([":", "."], "", $clientDomain);
     }
 }
 
@@ -482,22 +480,18 @@ if (!function_exists('authUserDomainKey')) {
     function authUserDomainKey()
     {
         if (auth()->check() && $user = auth()->user()) {
-            if (Cache::has("domain_key_" . $user->id)) {
-                return Cache::get("domain_key_" . $user->id);
-            }
             $agency = Agency::select('has_custom_domain', 'domain', 'custom_domain')->find($user->agency_id);
             if (!$agency) {
                 return "domain_key_$user->id";
             }
             $domain = "";
             if ((int)$agency->has_custom_domain == 0) {
-                $domain = trim($agency->domain . "." . env('HOSTING_DOMAIN_URL'));
+                $domain = trim($agency->domain);
             } else {
                 $protocols = array("http://", "https://");
                 $domain = trim(str_replace($protocols, "", $agency->custom_domain));
             }
-            $key = str_replace([":", "."], "-", $domain);
-            Cache::put("domain_key_" . $user->id, $key, now()->addDay());
+            $key = str_replace([":", "."], "", $domain);
             return $key;
         }
         return clientDomainKey();
@@ -537,16 +531,16 @@ if (!function_exists('agency')) {
     function agency($field = '')
     {
         if (!app()->runningInConsole()) {
-            $cache_key = clientDomainKey();
-            if (Cache::has("agency_" . $cache_key)) {
-                $agency = Cache::get("agency_" . $cache_key);
-            } else {
+            $redisService = new ClientRedisService;
+            $cacheService = new AgencyCacheService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
                 if (isDevEnv()) {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->first();
+                    $cacheService->updateCache(Agency::first());
                 } else {
-                    $agency = Agency::with(['countryDetails', 'agencyValues'])->filterByDomain()->first();
+                    $cacheService->updateCache(Agency::filterByDomain()->first());
                 }
-                Cache::put("agency_" . $cache_key, $agency, now()->addDay());
+                $agency = $redisService->get('agency');
             }
             if (!$agency) {
                 return null;
@@ -563,21 +557,9 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         $gatewayMethod = [];
-        $default_gateway_method_conset_cache_name = "default_gateway_method_conset_" . clientDomainKey();
-        if (Cache::has($default_gateway_method_conset_cache_name)) {
-            $methodSlugs = Cache::get($default_gateway_method_conset_cache_name);
-        } else {
-            $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
-            Cache::put($default_gateway_method_conset_cache_name, $methodSlugs ?? [], now()->addDay());
-        }
+        $methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods;
         if ($methodSlugs) {
-            $gateway_method_by_method_slug_cache_name = "gateway_method_by_method_slug_" . implode('_', $methodSlugs);
-            if (Cache::has($gateway_method_by_method_slug_cache_name)) {
-                $gatewayMethod = Cache::get($gateway_method_by_method_slug_cache_name);
-            } else {
-                $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
-                Cache::put($gateway_method_by_method_slug_cache_name, $gatewayMethod ?? [], now()->addDay());
-            }
+            $gatewayMethod = GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
         return $gatewayMethod ? $gatewayMethod : [];
     }
@@ -588,19 +570,16 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (auth()->check()) {
-            if ($field == 'id') {
-                return auth()->user()->agency_id;
+            $redisService = new AgencyRedisService;
+            $cacheService = new AgencyCacheService;
+            $agency = $redisService->get('agency');
+            if(!$agency){
+                if ($field == 'id') {
+                    return auth()->user()->agency_id;
+                }
+                $cacheService->updateCache(Agency::find(auth()->user()->agency_id));
+                $agency = $redisService->get('agency');
             }
-            $cache_key = authUserDomainKey();
-            $agency = [];
-            // if(Cache::has("agency_".$cache_key)){
-            //     $agency = Cache::get("agency_".$cache_key);
-            // }else{
-            $agency = Agency::with('agencyValues')->find(auth()->user()->agency_id);
-            //     if($agency && optional($agency)->is_configured){
-            //         Cache::put("agency_".$cache_key, $agency, now()->addDay());
-            //     }
-            // }
             if (!$agency) {
                 return null;
             }
@@ -743,20 +722,4 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
-
-if (!function_exists('clearCacheByKey')) {
-    function clearCacheByKey($key,$isAgencyCache=false)
-    {
-        if (Cache::has($key)) {
-            Cache::forget($key);
-            if($isAgencyCache){
-                $cache_key = "agency_" . authUserDomainKey();
-                if (Cache::has($cache_key)) {
-                    Cache::forget($cache_key);
-                }
-            }
-        }
-    }
-}
-
 

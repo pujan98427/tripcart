@@ -10,12 +10,11 @@ use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -23,6 +22,7 @@ class DestinationController extends Controller
 {
     public function __construct(
         private readonly DestinationRepository $destinationRepository,
+        private readonly RedisService $redisService,
     )
     {
     }
@@ -42,8 +42,7 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
-        Cache::forget("destinations_list_" . authUserDomainKey());
-
+        $this->redisService->delete('homepage-destination-list');
         return ApiResponse::success([
             'label'        => $destination->name,
             'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
@@ -80,9 +79,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
-        Cache::forget("destinations_list_" . authUserDomainKey());
-        Cache::forget($destination->slug);
-
+        $this->redisService->delete('homepage-destination-list');
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
@@ -94,9 +91,8 @@ class DestinationController extends Controller
                 ['galleryable_id', $destination->id],
                 ['galleryable_type', TripDestination::class],
             ])->delete();
+            $this->redisService->delete('homepage-destination-list');
             $destination->delete();
-            Cache::forget("destinations_list_" . authUserDomainKey());
-            Cache::forget($destination->slug);
         }
 
         return ApiResponse::noContent();
@@ -133,7 +129,7 @@ class DestinationController extends Controller
         if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-        Cache::forget("destinations_list_" . authUserDomainKey());
+        $this->redisService->delete('homepage-destination-list');
         ApiResponse::noContent();
     }
 
@@ -142,10 +138,6 @@ class DestinationController extends Controller
         $agency = userAgency();
 
         TripDestination::where('agency_id', $agency->id)->whereIn('slug', $request->destination_slugs)->delete();
-        Cache::forget("destinations_list_" . authUserDomainKey());
-        foreach ($request->destination_slugs as $destination_slug) {
-            Cache::forget($destination_slug);
-        }
         ApiResponse::noContent();
     }
 

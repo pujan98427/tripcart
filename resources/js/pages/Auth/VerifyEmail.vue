@@ -5,67 +5,134 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
-import { sendVerificationEmail } from "@/services/auth";
-
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import ReverseLeftSvg from "@/svgs/ReverseLeftSvg.vue";
+import {
+    logoutSession,
+    sendVerificationEmail,
+    updateVerificationEmail,
+} from "@/services/auth";
+import { useAuthStore } from "@/store/useAuthStore";
+import Input from "@/components/Input.vue";
+import { useRouter } from "vue-router";
+const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
-const showResendButton = ref(true);
+const isResendLoading = ref(false);
+const isFlushLoading = ref(false);
+const isUpdateLoading = ref(false);
+const updateMode = ref(false);
 const toast = createToaster();
+const router = useRouter();
 
 onMounted(async () => {
     await redirectIfAuthenticated();
+    if(!authStore?.user?.email){
+        authStore.fetchUser()
+    }
 });
 
-
 const resendVerificationEmail = async () => {
-    try{
+    try {
+        isResendLoading.value = true;
         const response = await sendVerificationEmail();
-        if(response.status === 202){
-            toast.success("An email for verification has been sent to you. Check your email.");
+        if (response.status === 202) {
+            toast.success(
+                "An email for verification has been sent to you. Check your email.",
+            );
         }
-    }catch (error){
+    } catch (error) {
         toast.error("Error while sending verification email.");
+    } finally {
+        isResendLoading.value = false;
     }
 };
 
-function resendEmailVerification() {
-    showResendButton.value = false;
-    resendVerificationEmail();
-    setTimeout(() => {
-        showResendButton.value = true;
-    }, 60000);
-}
+const logOut = async () => {
+    try {
+        isFlushLoading.value = true;
+        await logoutSession();
+        localStorage.clear();
+        await router.push({name: "login"});
+    } catch (error) {
+        toast.error("Error while flushing authenticated user data.");
+    } finally {
+        isFlushLoading.value = false;
+    }
+};
+
+const modifyVerificationEmail = async () => {
+    try {
+        if (updateMode.value) {
+            isUpdateLoading.value = true;
+            const response = await updateVerificationEmail(
+                authStore?.user?.email ?? "",
+            );
+            if (response?.data?.status == "success") {
+                toast.success(
+                    response?.data?.message ??
+                        "An email for verification has been sent to you. Check your email.",
+                );
+                updateMode.value = !updateMode.value;
+            }
+        } else {
+            updateMode.value = !updateMode.value;
+        }
+    } catch (error) {
+        toast.error(
+            error?.response?.data?.message ??
+                "Error while sending verification email.",
+        );
+    } finally {
+        isUpdateLoading.value = false;
+    }
+};
 </script>
 <template>
     <AuthContainer>
-        <Card title="" sub-title="" class="text-center">
+        <Card title="" sub-title="" class="text-center justify-center">
             <div class="">
-                <h2 class="text-3xl text-center mb-6">
+                <h2 class="text-3xl text-left mb-6">
                     Please confirm your e-mail
                 </h2>
-                <div class="text-center">
+                <div class="text-left">
                     <p>
-                        Before continuing, we need to verify your email address.
-                        Please check your inbox including spam/ junk folder for
-                        a confirmation link.
+                        Please verify your email address. Check your inbox for a confirmation email. If you don’t see it, look in your spam or junk folder.
                     </p>
-                    <p class="mt-3">
-                        <span
-                        >If you don’t receive an email within an hour,
-                            please reach out</span
-                        >
-                    </p>
-                    <p v-if="showResendButton" class="mt-8">
+                    <div class="relative mt-8">
+                        <Input
+                            type="text"
+                            placeholder="email"
+                            class="w-full"
+                            v-model="authStore.user.email"
+                            :disabled="!updateMode"
+                        />
                         <Button
-                            classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
-                            @click="resendEmailVerification"
-                        >Resend verification link
+                            @click="modifyVerificationEmail"
+                            :loading="isUpdateLoading"
+                            :disabled="isResendLoading || isUpdateLoading"
+                            classes=" px-6 flex items-center !py-[11px]  absolute top-2/4 -translate-y-2/4 right-0  rounded-l-[0]  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
+                        >
+                            {{ updateMode ? "Save" : "Update" }}
                         </Button>
-                    </p>
-                    <p v-else class="mt-8">
-                        <Button classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100" disabled
-                        >Resend verification link
-                        </Button>
-                    </p>
+                    </div>
+                    <div class="flex justify-between w-full text-base-100 mt-6">
+                        <button class="flex items-center gap-2 hover:text-secondary-100 text-sm cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+                            <span class="p-[10px] rounded-lg bg-[#F1F1F1]">
+                                <ArrowLeftSvg />
+                            </span>
+                            Back
+                        </button>
+                        <button
+                            class=" group font-medium text-sm text-secondary-100 hover:text-secondary-100/90"
+                            :disabled="isResendLoading || isUpdateLoading"
+                            @click="resendVerificationEmail"
+                        >    
+                            <div class="relative flex items-center gap-[6px] after:content-[''] after:absolute after:bottom-[0px] after:left-0 after:w-full after:h-[1px] after:bg-secondary-100 after:transition-all group-hover:after:bottom-[-2px]">
+                                <ReverseLeftSvg />
+                                Resend verification link
+                            </div>
+                        </button>
+                    </div>
                 </div>
             </div>
         </Card>

@@ -12,17 +12,23 @@ use App\Models\User;
 use App\Response\ApiResponse;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
+    protected RedisService $redisService;
+
+    public function __construct()
+    {
+        $this->redisService = new RedisService();
+    }
 
     public function index(): AnonymousResourceCollection
     {
@@ -47,9 +53,8 @@ class PostController extends Controller
             if ($request->filled('gallery_id')) {
                 GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
             }
-            Cache::forget("posts_list_" . authUserDomainKey());
-
             DB::commit();
+            $this->redisService->delete('homepage-post-list');
             return ApiResponse::success([
                 'id'    => $post->id,
                 'label' => $post->title,
@@ -85,8 +90,6 @@ class PostController extends Controller
         $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
 
-        $post->update($validatedData);
-
         if ($request->has("post_category_id")) {
             $post->postCategories()->sync($request["post_category_id"]);
         }
@@ -95,6 +98,8 @@ class PostController extends Controller
             GalleryService::removeAllGalleryAssociations($post->id, Post::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);
         }
+        $post->update($validatedData);
+        $this->redisService->delete('homepage-post-list');
 
         return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
     }
@@ -106,6 +111,7 @@ class PostController extends Controller
                 ['galleryable_id', $post->id],
                 ['galleryable_type', Post::class],
             ])->delete();
+            $this->redisService->delete('homepage-post-list');
 
             $post->delete();
         }
@@ -118,8 +124,6 @@ class PostController extends Controller
         if ($galleryableId = Post::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
-        Cache::forget("posts_list_" . authUserDomainKey());
-
         ApiResponse::noContent();
     }
 
@@ -127,10 +131,7 @@ class PostController extends Controller
     {
         $agency = userAgency();
         Post::where('agency_id', $agency->id)->whereIn('slug', $request->post_slugs)->delete();
-        Cache::forget("posts_list_" . authUserDomainKey());
-        foreach ($request->post_slugs as $post_slug) {
-            Cache::forget($post_slug);
-        }
+        $this->redisService->delete('homepage-post-list');
         ApiResponse::noContent();
     }
 
