@@ -390,6 +390,8 @@ const updateTrip = async (payload: any): void => {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
+    }finally{
+        tripStore.$resetLoading()
     }
 };
 
@@ -643,6 +645,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }
+    tripStore.$resetLoading()
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {

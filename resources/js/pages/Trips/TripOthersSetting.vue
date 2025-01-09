@@ -36,6 +36,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         updateOtherInfo({is_toster:false});
     }
+    tripStore.$resetLoading()
 });
 
 const checkIfTripExists = async (slug = "") => {
@@ -85,6 +86,9 @@ const updateOtherInfo = async (payload:any) => {
     } catch (error) {
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})
         toast.error("Unable to save other info");
+    }
+    finally{
+        tripStore.$resetLoading()
     }
 };
 watch(

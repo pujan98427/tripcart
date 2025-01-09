@@ -131,7 +131,6 @@ class BookingService extends SetterService
                 'last_transaction' => sha1($booking->slug),
             ]);
         }
-
         $tourService  = new TripCacheService;
         $tourService->resetCache($booking->trip);
     }
