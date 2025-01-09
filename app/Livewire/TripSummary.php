@@ -342,4 +342,13 @@ class TripSummary extends Component
             $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
     }
+
+    /**
+     * Discount Coupon code
+     */
+    #[On('apply-discount-coupon')]
+    public function applyDiscountCoupon($coupon)
+    {
+        dd('sdf');
+    }
 }
