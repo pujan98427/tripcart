@@ -267,6 +267,27 @@
 @push('scripts')
     <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" id="authorizenet-acceptui-js"></script>
     <script>
+        window.anetResponseHandler = response => {
+            if (response.messages.resultCode === "Error") {
+                var i = 0;
+                while (i < response.messages.message.length) {
+                    alert(
+                        response.messages.message[i].code + ": " +
+                        response.messages.message[i].text
+                    );
+                    i = i + 1;
+                }
+            } else {
+                paymentFormUpdate(response.opaqueData);
+            }
+        }
+        function paymentFormUpdate(opaqueData) {
+            document.querySelector('#paymentButton').style.display = 'block';
+            document.querySelector('#AcceptUI').style.display = 'none';
+            document.getElementById('checkout-form').submit();
+        }
+    </script>
+    <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
         document
             .querySelector('.booking-button button[type=submit]')
