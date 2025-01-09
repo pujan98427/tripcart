@@ -18,6 +18,7 @@ import { ref } from "vue";
 import { getCoupon, getCreateMeta, saveCoupon } from "@/services/Coupon";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { onBeforeMount } from "vue";
@@ -106,15 +107,25 @@ onBeforeMount(async () => {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="border-b border-base-20">
-                    <div class="max-w-[1200px] p-8 bg-white mx-auto">
-                        <h1 class="text-3xl">
-                            {{ coupon.id ? "Update" : "Add New" }} Coupon
-                        </h1>
+                    <div class="max-w-[1200px] px-8 py-6 bg-white mx-auto">
+                        <div class="flex items-center">
+                            <router-link
+                                :to="{ name: 'coupons' }"
+                                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
+                                <ArrowLeftSvg />
+                            </router-link>
+                            <h1 class="text-3xl">
+                                {{ coupon.id ? "Update" : "Add New" }} Coupon
+                            </h1>
+                        </div>
                     </div>
                 </div>
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                <div class="max-w-[1200px] px-8 py-6 bg-white mx-auto">
                     <form @submit.prevent="createCoupon">
-                        <div class="border-b border-base-20 pb-8 mb-8">
+                        <div
+                            class="border-b border-base-20 pb-6 mb-8 space-y-6"
+                        >
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
@@ -153,9 +164,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -194,9 +203,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -221,34 +228,44 @@ onBeforeMount(async () => {
                                         </span>
                                     </label>
                                 </div>
-                                <div class="flex items-center gap-1.5">
+                                <div class="relative flex items-center gap-1.5">
                                     <div class="max-w-[200px] relative">
                                         <Input
                                             id="coupon_amount"
-                                            class="w-full"
+                                            class="w-full pr-20"
                                             placeholder="Amount"
                                             type="number"
                                             v-model="coupon.value"
                                         />
                                     </div>
-                                    <SelectField
-                                        :lists="[
-                                            { value: 'percentage', label: '%' },
-                                            { value: 'fixed', label: currency },
-                                        ]"
-                                        valueKey="value"
-                                        nameKey="label"
-                                        v-model="coupon.value_type"
-                                        class="w-full max-w-[100px]"
-                                    />
+                                    <div
+                                        class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10"
+                                    >
+                                        <SelectField
+                                            :lists="[
+                                                {
+                                                    value: 'percentage',
+                                                    label: '%',
+                                                },
+                                                {
+                                                    value: 'fixed',
+                                                    label: currency,
+                                                },
+                                            ]"
+                                            valueKey="value"
+                                            nameKey="label"
+                                            v-model="coupon.value_type"
+                                            class="w-fit min-w-[64px]"
+                                            buttonClass="rounded-sm bg-[#eff1f5] text-base font-medium text-base-100 py-[6px] pl-3 pr-7 h-fit"
+                                            listClass="!w-fit"
+                                        />
+                                    </div>
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.value"
                                 />
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -289,9 +306,7 @@ onBeforeMount(async () => {
                                     </v-select>
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -332,9 +347,7 @@ onBeforeMount(async () => {
                                     </v-select>
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -371,9 +384,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -410,9 +421,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -445,9 +454,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -480,9 +487,7 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4"
-                            >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
                                 >
@@ -513,15 +518,12 @@ onBeforeMount(async () => {
                                 </div>
                             </div>
                         </div>
-                        <Button
-                            button-type="submit"
-                            class="py-3 px-6 inline-flex"
-                        >
+                        <Button button-type="submit" class="inline-flex">
                             <SpinnerSvg1
                                 v-if="submitting"
                                 class="mr-1 mt-0.5"
                             />
-                            {{ coupon.id ? "Update" : "Create" }}
+                            {{ coupon.id ? "Update" : "Save" }}
                         </Button>
                     </form>
                 </div>
