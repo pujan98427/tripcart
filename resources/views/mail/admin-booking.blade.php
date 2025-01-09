@@ -196,5 +196,11 @@
                 <hr class="my-6"></hr>
             @endforeach
         </div>
+        @if($booking->customer_note)
+            <div class="mt-6">
+                <span class="[rgb(var(--base-color-80))] ">Additional Notes</span>
+                <strong class=" block mt-2">{{ $booking->customer_note }}</strong>
+            </div>
+        @endif
     </div>
 </x-mail::message>
