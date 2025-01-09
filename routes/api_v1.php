@@ -191,6 +191,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
+        Route::get('basic-list', [TripController::class, 'basicList']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);

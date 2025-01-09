@@ -12,13 +12,16 @@ import "@vuepic/vue-datepicker/dist/main.css";
 import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import { customPayment } from "@/store/customPayment";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const customPaymentService = customPayment();
 const isCopied = ref(false);
+onMounted(async() => {
+    await customPaymentService.fetchTours();
+});
 
 function copyToClipboard() {
     const inputText = document.getElementById("custom_payment_link");
@@ -49,7 +52,7 @@ function copyToClipboard() {
                         <h2 class="text-3xl">Custom Payment</h2>
                     </div>
                     <div class="border-b border-base-20 pt-6 mb-6"></div>
-                    <form>
+                    <form @submit.prevent="customPaymentService.createPaymentLink">
                         <div
                             class="border-b border-base-20 pb-8 mb-8 space-y-6"
                         >
@@ -120,7 +123,7 @@ function copyToClipboard() {
                                         id="custom_payment_title"
                                         class="w-full"
                                         placeholder="Enter title here"
-                                        type="string"
+                                        type="text" required
                                     />
                                 </div>
                             </div>
@@ -166,13 +169,15 @@ function copyToClipboard() {
                                 </div>
                                 <div class="flex-1">
                                     <v-select
+                                        :options="customPaymentService.trips"
+                                        label="name"
                                         v-model="
                                             customPaymentService.formField
-                                                .trip_id
+                                                .trip
                                         "
                                         :clearable="false"
                                         class="max-w-[512px] text-sm"
-                                        placeholder="Select Tours"
+                                        placeholder="Select Tours" required
                                     >
                                         <template #no-options>
                                             <span></span>
@@ -193,7 +198,7 @@ function copyToClipboard() {
                                 <div class="flex-1">
                                     <vue-date-picker
                                         v-model="
-                                            customPaymentService.formField
+                                            customPaymentService.dateSlot
                                                 .start_at
                                         "
                                         :min-date="new Date()"
@@ -217,7 +222,7 @@ function copyToClipboard() {
                                 <div class="flex-1">
                                     <vue-date-picker
                                         v-model="
-                                            customPaymentService.formField
+                                            customPaymentService.dateSlot
                                                 .end_at
                                         "
                                         :min-date="new Date()"
@@ -294,7 +299,7 @@ function copyToClipboard() {
                                         "
                                         id="number_of_travelers"
                                         class="w-full remove-spin-button"
-                                        type="number"
+                                        type="number" required
                                     />
                                 </div>
                             </div>
@@ -364,7 +369,7 @@ function copyToClipboard() {
                                         "
                                         id="custom_payment_price"
                                         class="w-full border-transparent"
-                                        type="text"
+                                        type="text" required
                                     />
                                 </div>
                             </div>
@@ -408,7 +413,7 @@ function copyToClipboard() {
                                                     id="traveler_first_name"
                                                     class="w-full"
                                                     placeholder="Enter first name"
-                                                    type="string"
+                                                    type="text"
                                                 />
                                             </div>
                                             <div>
@@ -427,7 +432,7 @@ function copyToClipboard() {
                                                     id="traveler_last_name"
                                                     class="w-full"
                                                     placeholder="Enter last name"
-                                                    type="string"
+                                                    type="text"
                                                 />
                                             </div>
                                         </div>
@@ -455,7 +460,7 @@ function copyToClipboard() {
                                             id="traveler_email_address"
                                             class="w-full"
                                             placeholder="Email address..."
-                                            type="string"
+                                            type="text"
                                         />
                                     </div>
                                 </div>
@@ -465,7 +470,7 @@ function copyToClipboard() {
                             Create Payment Link
                         </Button>
                     </form>
-                    <div
+                    <div v-if="customPaymentService.paymentLink"
                         class="relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
                     >
                         <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -484,7 +489,7 @@ function copyToClipboard() {
                                     <Input
                                         id="custom_payment_link"
                                         class="w-full"
-                                        type="string"
+                                        type="text"
                                         readonly
                                         :value="
                                             customPaymentService.paymentLink

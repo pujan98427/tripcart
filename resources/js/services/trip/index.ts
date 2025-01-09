@@ -1,6 +1,9 @@
 import Api from "../Api";
 
-// TRIP ACTIVITY
+export async function fetchBasicTours() {
+    return await Api().get("/trip/basic-list");
+}
+
 export async function createTripActivity(formData, config = null) {
     return await Api().post("/trip/activities", formData, config);
 }
