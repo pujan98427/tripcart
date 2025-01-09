@@ -38,4 +38,52 @@ class Coupon extends Model
     {
         return $this->belongsTo(Agency::class);
     }
+
+    public function isDateAvailable(): bool
+    {
+        return ($this->start_date > now() || $this->end_date < now());
+    }
+
+    public function isUsageLimitExceeded(): bool
+    {
+        return (!blank($this->usage_limit) and ($this->usage_count >= $this->usage_limit));
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === 'active';
+    }
+
+    public function isTripExcluded($trip): bool
+    {
+        if (!blank($this->required_trips) or !blank($this->excluded_trips)) {
+            $requiredTrips = json_decode($this->required_trips, true) ?? [];
+            $excludedTrips = json_decode($this->excluded_trips, true) ?? [];
+            if (!blank($requiredTrips) and !in_array($trip->id, $requiredTrips)) {
+                return true;
+            }
+            if (!blank($excludedTrips) and in_array($trip->id, $excludedTrips)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public function getDiscountValue($trip)
+    {
+        $value = 0;
+        if ($this->isDateAvailable() || $this->isUsageLimitExceeded() || !$this->isActive() || $this->isTripExcluded($trip)) {
+            return null;
+        }
+
+        if ($this->value_type === 'percentage') {
+            dd('here');
+            $value = $trip->price * ($this->value / 100);
+        }
+        if ($this->value_type === 'fixed') {
+            $value = $this->value;
+        }
+        return $value;
+    }
 }

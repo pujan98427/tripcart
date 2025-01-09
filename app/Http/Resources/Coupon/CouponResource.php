@@ -16,6 +16,7 @@ class CouponResource extends JsonResource
     public function toArray(Request $request): array
     {
         $isExpired = Carbon::now()->gt(Carbon::parse($this->end_date));
+        $agency = userAgency() ?? agency();
         return [
             'id' => $this->id,
             'title' => $this->title,
@@ -33,7 +34,7 @@ class CouponResource extends JsonResource
             'usage_limit' => $this->usage_limit,
             'max_amount' => $this->max_amount,
             'status' => $this->status,
-            'currency' => userAgency('currency'),
+            'currency' => $agency->currency,
             'agency_id' => $this->agency_id,
             'agency' => $this->whenLoaded('agency', $this->agency),
             'created_at' => $this->created_at,

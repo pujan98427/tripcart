@@ -130,9 +130,31 @@
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
         <div class="space-y-2">
-            <input type="text" name="" id=""
-                class="border border-[rgb(var(--base-color-30)] rounded-lg w-full p-3" />
-            <button>Apply</button>
+
+            {{-- Coupon discount --}}
+            @if ($selectedCoupon)
+                <?php $selectedCoupon = json_decode($selectedCoupon); ?>
+                <div class="bg-alert-green p-3">
+                    <p>{{ $selectedCoupon->title ?? '' }}</p>
+                    <p>
+                        @if ($selectedCoupon->value_type == 'fixed')
+                            {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                        @elseif($selectedCoupon->value_type == 'percentage')
+                            {{ $selectedCoupon->value ?? '' }}%
+                        @endif
+                        @if ($selectedCoupon->value_type == 'percentage')
+                            ({{ $couponDiscount }})
+                        @endif
+                    </p>
+                </div>
+                <a class="text-red-500" href="#" wire:click="removeCoupon">X</a>
+            @else
+                <input value="" type="text" name="" id=""
+                    class="border border-[rgb(var(--base-color-30)] rounded-lg w-full p-3" wire:model="couponCode" />
+                <button class="mt-2 p-2 bg-blue-500 text-white rounded-md"
+                    wire:click="applyDiscountCoupon">Apply</button>
+            @endif
+            {{-- Coupon discount end --}}
 
             <h4 class="text-tc_base">{{ $translations['Price Details'] }}</h4>
             <div class="space-y-1">
@@ -209,7 +231,8 @@
                                         </span>
 
                                         <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]"
-                                            form="checkout-form" value="{{ $tripRoom['global_room_setting_slug'] }}" />
+                                            form="checkout-form"
+                                            value="{{ $tripRoom['global_room_setting_slug'] }}" />
                                         <input type="hidden" name="trip_rooms[{{ $loop->index }}][price]"
                                             form="checkout-form" value="{{ $tripRoom['price'] }}" />
                                         <input type="hidden" name="trip_rooms[{{ $loop->index }}][quantity]"

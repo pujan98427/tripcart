@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
+use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
+use App\Models\Coupon;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -48,6 +50,9 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $couponCode = 'QUASDELECTUSNULLA';
+    public $selectedCoupon = null;
+    public $couponDiscount = 0;
 
     public function mount(
         Trip $trip,
@@ -346,9 +351,19 @@ class TripSummary extends Component
     /**
      * Discount Coupon code
      */
-    #[On('apply-discount-coupon')]
-    public function applyDiscountCoupon($coupon)
+    public function applyDiscountCoupon()
     {
-        dd('sdf');
+        $coupon = Coupon::where('code', $this->couponCode)->first();
+        $value = $coupon->getDiscountValue($this->trip);
+        $this->selectedCoupon = json_encode(new CouponResource($coupon));
+        $this->couponDiscount = $value;
+        $this->travellerDiscount = $this->travellerDiscount + $value;
+    }
+
+    public function removeCoupon()
+    {
+        $this->travellerDiscount = $this->travellerDiscount - $this->couponDiscount;
+        $this->selectedCoupon = null;
+        $this->couponDiscount = 0;
     }
 }
