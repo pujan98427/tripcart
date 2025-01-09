@@ -137,6 +137,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createTripExtraService({ is_toster: false });
     }
+    useTrip.$resetLoading()
 });
 
 const emits = defineEmits<{
@@ -471,6 +472,7 @@ const createTripExtraService = (payload: any) => {
                 });
             });
     }
+    useTrip.$resetLoading()
 };
 
 /*
