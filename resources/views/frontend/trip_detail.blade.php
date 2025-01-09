@@ -520,7 +520,62 @@
                             <option>Luxurious Package</option>
                         </select>
                     </div> -->
+                    <div class="px-8">
+                        <div class="flex items-center justify-between">
+                            <div class="">
+                                <label
+                                    class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
+                                >
+                                    Adult (16+ Years)
+                                    <span
+                                    class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative"
+                                >
+                                    <x-svgs.TooltipSvg />
+                                   
+    
+                                    <span
+                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px]  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                    <span
+                                        class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%]  border-transparent border-b-base-90"></span>
+                                    <span>
+                                        Ipsum tempus vehicula hendrerit libero tristique et platea vitae donec maecenas egestas.
+                                    </span>
+                                </span>
+                                </span>
+                                </label>
+                                <span class="text-tc_xs block ">from $45</span>
+                            </div>
+                            <div x-data="counterupdateCount()">
+                                <div class="flex items-center gap-3">
+                                    <!-- Decrease Button -->
+                                    <button
+                                        class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
+                                        @click="updateCount(count - 1)"
+                                    >
+                                        ―
+                                    </button>
+                            
+                                    <!-- Counter Display -->
+                                    <span
+                                        class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
+                                        x-text="count"
+                                        :class="{'scale-105': animating}"
+                                    ></span>
+                            
+                                    <!-- Increase Button -->
+                                    <button
+                                        class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                        @click="updateCount(count + 1)"
+                                    >
+                                    <span class="w-4 h-4 inline-flex items-center justify-center">
+                                        <x-svgs.AddSvg />
 
+                                    </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="mt-6 px-8">
 
                         <div class="">
@@ -751,6 +806,19 @@
                 },
             };
         }
+        function counterupdateCount() {
+        return {
+            count: 3, // Initial count
+            animating: false, // Animation state
+            updateCount(newCount) {
+                this.count = Math.max(0, newCount); // Prevent count from going below 0
+                this.animating = true; // Trigger animation
+                setTimeout(() => {
+                    this.animating = false;
+                }, 300);
+            }
+        };
+    }
     </script>
     @vite("resources/js/multi_editor.js")
 @endpush
