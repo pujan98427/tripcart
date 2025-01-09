@@ -3,10 +3,12 @@ import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { fetchBasicTours } from "@/services/trip";
+import { useAuthStore } from "@/store/useAuthStore";
 export const customPayment = defineStore("customPayment", () => {
     const toast = createToaster();
     const route = useRoute();
     const router = useRouter();
+    const authStore = useAuthStore();
     const trips = ref([]);
     const infoMessage = ref("With Custom Tours, tailor your trip by adjusting dates, activities, or accommodations. Choose between Custom Booking Payment or Invoice Payment for added convenience.");
     const paymentTabs = ref([
@@ -62,6 +64,9 @@ export const customPayment = defineStore("customPayment", () => {
         return '';
         return 'https://example.com/payments/random_alpha_numeric_characters';
         // return formField.value.payment_flag;
+    });
+    const currency = computed(() => {
+        return authStore?.user?.currency??"";
     });
 
     watch(
@@ -236,6 +241,7 @@ export const customPayment = defineStore("customPayment", () => {
     }
 
     return {
+        currency,
         trips,
         currentTab,
         infoMessage,

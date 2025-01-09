@@ -361,7 +361,7 @@ function copyToClipboard() {
                                 >
                                     <span
                                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >USD $</span
+                                        >{{customPaymentService.currency}}</span
                                     >
                                     <Input
                                         v-model="
