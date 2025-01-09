@@ -32,6 +32,7 @@ import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
+import PieChartSvg from "@/svgs/PieChartSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -211,9 +212,9 @@ const allMenuItems = [
     {
         type: "LEVEL_1",
         label: "Custom Payment",
-        icon: BookingSvg,
+        icon: PieChartSvg,
         to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment"],
+        activeRoutes: ["custom-payment-create"],
     },
     {
         type: "LEVEL_1",

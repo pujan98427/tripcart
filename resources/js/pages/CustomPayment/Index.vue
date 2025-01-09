@@ -62,7 +62,7 @@ onMounted(() => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Custom Payments</h1>
@@ -254,7 +254,7 @@ onMounted(() => {
                                                             </span>
                                                         </router-link>
                                                         <button
-                                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 toggleDeleteModal
                                                             "

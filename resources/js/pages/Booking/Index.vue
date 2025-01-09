@@ -94,7 +94,7 @@ function paginationData(pagination_param, page_no) {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
                         <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
