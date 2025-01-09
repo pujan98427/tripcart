@@ -1,6 +1,176 @@
-<script lang="ts">
+<script setup lang="ts">
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import Button from "@/components/Button.vue";
+import FilterSvg from "@/svgs/FilterSvg.vue";
+import { ref, onMounted } from "vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+import ClockSvg from "@/svgs/ClockSvg.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
+import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+
+const filterOptions = [
+    { value: "this-week", label: "This Week" },
+    { value: "next-15-days", label: "Next 15 Days" },
+    { value: "this-month", label: "This Month" },
+];
+const loading = ref(true);
+const emptyMessage = ref({
+    title: "You haven't created any tour yet.",
+});
+
+onMounted(() => {
+    setTimeout(() => {
+        loading.value = false;
+    }, 2000);
+});
 </script>
 
 <template>
-    hello
+    <Layout>
+        <Header />
+        <main>
+            <AsideMenu />
+            <section class="pl-[282px]">
+                <div class="max-w-[1169px] px-8 py-6 bg-white mx-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h1 class="text-3xl">Upcoming Tours</h1>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="flex items-center rounded border border-base-30"
+                            >
+                                <label
+                                    v-for="(option, index) in filterOptions"
+                                    :key="option.value"
+                                    class="flex-1 cursor-pointer border-r border-base-30 last:border-r-0"
+                                >
+                                    <input
+                                        type="radio"
+                                        value="option.value"
+                                        name="upcoming-tours-filter"
+                                        :checked="index === 0"
+                                        class="sr-only peer"
+                                    />
+                                    <span
+                                        class="block text-center py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                                    >
+                                        {{ option.label }}
+                                    </span>
+                                </label>
+                            </div>
+                            <Button
+                                :outline="true"
+                                class="flex items-center gap-2 py-2.5 pl-4 pr-6 text-sm font-semibold text-base-70"
+                            >
+                                <FilterSvg />
+                                Filters
+                            </Button>
+                        </div>
+                    </div>
+                    <transition name="slide-up" appear>
+                        <div v-if="loading" class="-mt-6">
+                            <TableLoader />
+                        </div>
+                        <div v-else>
+                            <EmptyCase
+                                v-if="false && !loading"
+                                :title="emptyMessage.title"
+                                class="border rounded-lg border-base-20"
+                            ></EmptyCase>
+                            <div
+                                class="small-v-scroll max-[1200px]:overflow-x-auto"
+                            >
+                                <div class="space-y-5">
+                                    <div
+                                        v-for="i in 5"
+                                        :key="i"
+                                        class="group flex justify-between items-center gap-6 w-fit tablet-lg:w-full rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
+                                    >
+                                        <div
+                                            class="text-center text-base-100 py-2 pr-6 border-r border-base-20 group-hover:text-primary-100 transition-colors"
+                                        >
+                                            <span
+                                                class="block text-sm font-medium"
+                                            >
+                                                Dec
+                                            </span>
+                                            <span
+                                                class="block text-5xl leading-[1.375] font-semibold"
+                                            >
+                                                28
+                                            </span>
+                                        </div>
+                                        <div class="space-y-1 py-2">
+                                            <div
+                                                class="flex items-center gap-2"
+                                            >
+                                                <span class="text-base-50">
+                                                    <ClockSvg class="w-4 h-4" />
+                                                </span>
+                                                <span
+                                                    class="text-sm text-base-80"
+                                                >
+                                                    10:00 AM
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="flex items-center gap-2"
+                                            >
+                                                <span class="text-base-50">
+                                                    <UserSvg class="w-4 h-4" />
+                                                </span>
+                                                <span
+                                                    class="text-sm text-base-80"
+                                                >
+                                                    12 Travellers
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex items-center gap-6 pr-6 max-[1200px]:min-w-96 max-w-[670px] py-2 border-r border-base-20"
+                                        >
+                                            <span
+                                                v-if="false"
+                                                class="align-middle basis-16 inline-block"
+                                            >
+                                                <img
+                                                    class="w-16 h-16 object-cover rounded-lg"
+                                                />
+                                                <PlaceholderSvg
+                                                    v-show="true"
+                                                    class="w-16 h-16 rounded-lg"
+                                                />
+                                            </span>
+                                            <span
+                                                v-else
+                                                class="align-middle basis-16 inline-block"
+                                            >
+                                                <PlaceholderSvg
+                                                    class="w-16 h-16 rounded-lg"
+                                                />
+                                            </span>
+                                            <h2 class="line-clamp-2">
+                                                Discover Nepal: Ancient
+                                                Heritage, Scenic Trails, and
+                                                Himalayan Views - 10 Days
+                                            </h2>
+                                        </div>
+                                        <div class="py-2">
+                                            <Button
+                                                :outline="true"
+                                                class="whitespace-nowrap text-primary-100 border-primary-100"
+                                                >View Details</Button
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </transition>
+                </div>
+            </section>
+        </main>
+    </Layout>
 </template>
