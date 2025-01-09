@@ -19,10 +19,11 @@ class RedisModelCacheHandler
      *
      * @param  mixed  $model  The model class (e.g., App\Models\Tour).
      */
-    public function __construct(mixed $model, bool $isDeleted = false)
+    public function __construct(mixed $model, bool $isDeleted = false, bool $isSlugChanged = false)
     {
-        $this->model     = $model;
-        $this->isDeleted = $isDeleted;
+        $this->model         = $model;
+        $this->isDeleted     = $isDeleted;
+        $this->isSlugChanged = $isSlugChanged;
     }
 
     /**
@@ -30,16 +31,19 @@ class RedisModelCacheHandler
      *
      * @return void
      */
-    public function handle()
+    public function handle($originalSlug = null): void
     {
         try {
             //get service base on model class
             $serviceClass = "App\CacheService\\".class_basename(get_class($this->model))."CacheService";
             $service      = new $serviceClass();
-
             if ($this->isDeleted) {
                 $service->resetCache($this->model);
             } else {
+                if ($this->isSlugChanged) {
+                    $originalModel = (clone $this->model)->setRawAttributes($this->model->getOriginal(), true);
+                    $service->resetCache($originalModel);
+                }
                 $service->updateCache($this->model);
             }
 
