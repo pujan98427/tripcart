@@ -245,3 +245,11 @@
         <div class="border-b border-base-30 my-6"></div>
     @endforeach
 </div>
+@if($booking->customer_note)
+    <div class="mt-6">
+        <span class="text-base-70">Additional Notes</span>
+        <strong class="block mt-2">
+            {{ $booking->customer_note }}
+        </strong>
+    </div>
+@endif
