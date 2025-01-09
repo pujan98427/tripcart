@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
 use App\Http\Resources\Trip\DateResource;
@@ -94,10 +95,11 @@ class DateController extends Controller
                             'trip_price_category_id' => $categoryArray[$price['for']],
                         ],
                         [
-                            'selling_price'      => $price['sellingPrice'],
-                            'selling_type'       => $price['sellingType'],
-                            'crossed_price'      => $price['crossedPrice'],
-                            'has_group_discount' => $price['isSellingPriceChanged'],
+                            'selling_price'       => $price['sellingPrice'],
+                            'selling_type'        => $price['sellingType'],
+                            'group_discount_type' => $price['groupDiscountType'],
+                            'crossed_price'       => $price['crossedPrice'],
+                            'has_group_discount'  => $price['isSellingPriceChanged'],
                         ]
                     );
 
@@ -108,7 +110,7 @@ class DateController extends Controller
                             ->delete();
 
                         foreach ($price['discounts'] as $discount) {
-                            if ($price["groupDiscountType"] == 'group_range_discount') {
+                            if ($price["groupDiscountType"] == GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
                                 TripGroupDiscount::create(
                                     [
                                         'discountable_type' => TripDatePrice::class,
@@ -118,7 +120,11 @@ class DateController extends Controller
                                         'price'             => $discount['amount'],
                                     ]
                                 );
-                            } else {
+                            }
+                        }
+
+                        foreach ($price['groupSizeDiscounts'] as $discount) {
+                            if ($price["groupDiscountType"] == GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
                                 TripGroupDiscount::create(
                                     [
                                         'group_name'        => $discount['group_name'],

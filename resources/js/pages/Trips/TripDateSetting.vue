@@ -1189,10 +1189,12 @@ const dayNight = ref([
                                                     >
                                                 </p>
                                             </div>
+<!--                                            show error message if there is any error message for groupSizeDiscounts-->
                                             <ValidationError
-                                                v-if="datesError[`dates.${index}.pricing.${__index}.groupSizeDiscounts`]"
-                                                error="Please fix the errors on the form"
+                                                v-if="Object.keys(datesError).some(key => key.startsWith(`dates.${index}.pricing.${__index}.groupSizeDiscounts`))"
+                                                error="Please fix the errors on the group size discount records"
                                             />
+
                                             <ValidationError
                                                 :errors="
                                                     errorMessage(
@@ -1726,9 +1728,9 @@ const dayNight = ref([
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div>
-                <div class="flex flex-col tablet-md:flex-row gap-4 mb-7">
+                <div class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4 mb-7">
                     <div
-                        class="basis-[248px] inline-flex items-center gap-1.5"
+                        class="basis-[207px] inline-flex items-center gap-1.5"
                     >
                         <label
                             class="text-sm font-semibold text-base-100"
@@ -1737,7 +1739,7 @@ const dayNight = ref([
                         >
                     </div>
                     <div class="flex-1">
-                        <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
+                        <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
                                         :id="`group_discount_type_group_range_discount`"
@@ -1774,7 +1776,7 @@ const dayNight = ref([
 
                     </div>
                 </div>
-                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_range_discount'" class="max-w-[527px] flex gap-5">
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_range_discount'" class=" flex gap-5">
                     <div class="">
                         <div class="inline-flex items-center gap-1.5 mb-1.5">
                             <label
@@ -1838,18 +1840,18 @@ const dayNight = ref([
                     </div>
                 </div>
 
-                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'" class="max-w-[527px] mt-6">
-                    <table class="w-full border-collapse">
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'" class=" text-left bg-white  border border-base-20 rounded-lg  mt-6">
+                    <table class="w-full rounded-lg">
                         <thead>
-                        <tr class="text-sm font-semibold text-base-100 text-left">
-                            <th class="p-2">Group Name</th>
-                            <th class="p-2">Group Size</th>
-                            <th class="p-2">Price/Person</th>
+                        <tr class="rounded-t-2xl bg-base-10">
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Name</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Size</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Price/Person</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts" :key="discountIndex">
-                            <td class="p-2">
+                        <tr v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts" :key="discountIndex" class="rounded-2xl border-b border-base-20 last:border-b-0">
+                            <td class="px-6 py-4 w-[287px]">
                                 <Input
                                     v-model="discount.group_name"
                                     type="text"
@@ -1858,7 +1860,7 @@ const dayNight = ref([
                                 />
                                 <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_name`]" />
                             </td>
-                            <td class="p-2">
+                            <td class="px-6 py-4">
                                 <Input
                                     v-model="discount.group_size"
                                     type="number"
@@ -1868,7 +1870,7 @@ const dayNight = ref([
                                 />
                                 <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_size`]" />
                             </td>
-                            <td class="p-2">
+                            <td class="px-6 py-4">
                                 <Input
                                     v-model="discount.amount"
                                     type="number"
@@ -1880,20 +1882,22 @@ const dayNight = ref([
                         </tr>
                         </tbody>
                     </table>
-                    <ButtonOutline
-                        class="mt-4"
-                        @click="dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.push({
+
+                </div>
+                <ButtonOutline v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'"
+                    class="mt-6"
+                    @click="dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.push({
                                             group_name: `Group ${dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1}`,
                                             group_size: dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1,
                                             amount: dates[selectedDateIndex].pricing[selectedPriceIndex].sellingPrice,
                                         })"
-                    >
+                >
                                         <span class="inline-flex">
                                             <AddSvg />
                                         </span>
-                        Add More Options
-                    </ButtonOutline>
-                </div>
+                    Add More Options
+                </ButtonOutline>
+                <div class="border-t border-base-20 pt-6 mt-6"></div>
             </div>
         </the-discount-modal>
         <DeleteModal

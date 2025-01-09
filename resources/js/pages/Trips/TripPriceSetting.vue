@@ -682,7 +682,7 @@ function errorMessage(
                                     >Group Options</label
                                     >
                                 </div>
-                                <div class="flex-1">
+                                <div class="flex-1 max-w-[500px]">
                                     <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
                                 <span class="block flex-1">
                                     <input
@@ -827,18 +827,23 @@ function errorMessage(
 
                             <!--group size discount-->
                             <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_size_discount'">
-                                <div class="max-w-[527px] mt-6">
-                                    <table class="w-full border-collapse">
+                                <div class="border-b border-base-30 my-4"></div>
+                                <p class="mt-4 text-sm text-base-70">
+                                    Group size discount for selling price -
+                                    {{ price.sellingPrice ?? 0 }}
+                                </p>
+                                <div class="max-w-[639px] text-left bg-white  border border-base-20 rounded-lg  mt-6">
+                                    <table class="w-full rounded-lg">
                                         <thead>
-                                        <tr class="text-sm font-semibold text-base-100 text-left">
-                                            <th class="p-2">Group Name</th>
-                                            <th class="p-2">Group Size</th>
-                                            <th class="p-2">Price/Person</th>
+                                        <tr class="rounded-t-2xl bg-base-10">
+                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Name</th>
+                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Size</th>
+                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Price/Person</th>
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr v-for="(discount, discountIndex) in price.groupSizeDiscounts" :key="discountIndex">
-                                            <td class="p-2">
+                                        <tr v-for="(discount, discountIndex) in price.groupSizeDiscounts" :key="discountIndex" class="rounded-2xl border-b border-base-20 last:border-b-0">
+                                            <td class="px-6 py-4 w-[287px]">
                                                 <Input
                                                     v-model="discount.group_name"
                                                     type="text"
@@ -847,7 +852,7 @@ function errorMessage(
                                                 />
                                                 <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`]" />
                                             </td>
-                                            <td class="p-2">
+                                            <td class="px-6 py-4 ">
                                                 <Input
                                                     v-model="discount.group_size"
                                                     type="number"
@@ -857,7 +862,7 @@ function errorMessage(
                                                 />
                                                 <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`]" />
                                             </td>
-                                            <td class="p-2">
+                                            <td class="px-6 py-4 ">
                                                 <Input
                                                     v-model="discount.amount"
                                                     type="number"
@@ -869,20 +874,21 @@ function errorMessage(
                                         </tr>
                                         </tbody>
                                     </table>
-                                    <ButtonOutline
-                                        class="mt-4"
-                                        @click="price.groupSizeDiscounts.push({
+                                </div>
+
+                                <ButtonOutline
+                                    class="mt-6"
+                                    @click="price.groupSizeDiscounts.push({
                                             group_name: `Group ${price.groupSizeDiscounts.length + 1}`,
                                             group_size: price.groupSizeDiscounts.length + 1,
                                             amount: price.sellingPrice,
                                         })"
-                                    >
+                                >
                                         <span class="inline-flex">
                                             <AddSvg />
                                         </span>
-                                        Add More Options
-                                    </ButtonOutline>
-                                </div>
+                                    Add More Options
+                                </ButtonOutline>
 
                             </div>
                             <!--end group range discount-->

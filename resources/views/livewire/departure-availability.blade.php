@@ -5,7 +5,7 @@
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
                     {{-- mb-14 --}}
-                    <div class="mb-8 ">
+                    <div class=" ">
                         <div class="lg:grid grid-cols-6 gap-4 hidden">
                             <template
                                 x-for="(item, index) in dates.selectors"
@@ -24,23 +24,11 @@
                                 </button>
                             </template>
                         </div>
-                        <div class="mt-10 flex">
-                            <strong class="mr-4 text-tc_sm basis-[144px]">Select Group Size:</strong>
-                           
-                                <span class=" flex-1 flex flex-wrap gap-2">
-                                    <template
-                                    x-for="item in 8"
-                                  class="hidden"
-                                >
-                                    <span class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))] 
-                                    bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold">Solo Traveller</span>
-                                </template>
-                                </span>
-                        </div>
+
                     </div>
                 </template>
-                
-                
+
+
                 <select
                     class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
                     x-model="selectedIndex"
@@ -57,6 +45,20 @@
                         ></option>
                     </template>
                 </select>
+                <div class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                    <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
+
+
+                <template
+                    x-for="item in 5"
+                    class="hidden"
+                    x-cloak
+                >
+                                <span class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]
+                                bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold">Solo Traveller</span>
+                </template>
+
+                </div>
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"

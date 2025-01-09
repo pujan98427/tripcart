@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Http\Resources\Trip\PriceResource;
@@ -125,7 +126,7 @@ class PriceController extends Controller
                     }
                 }
 
-                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0 && $price['groupDiscountType'] === 'group_range_discount') {
+                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0 && $price['groupDiscountType'] === GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
                     foreach ($price['discounts'] as $discount) {
                         TripGroupDiscount::create([
                             'discountable_type' => TripPrice::class,
@@ -137,8 +138,8 @@ class PriceController extends Controller
                     }
                 }
 
-                if ($price['groupDiscountEnabled'] && count($price['group_size_discounts']) > 0 && $price['groupDiscountType'] === 'group_size_discount') {
-                    foreach ($price['group_size_discounts'] as $discount) {
+                if ($price['groupDiscountEnabled'] && count($price['groupSizeDiscounts']) > 0 && $price['groupDiscountType'] === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+                    foreach ($price['groupSizeDiscounts'] as $discount) {
                         TripGroupDiscount::create([
                             'group_name'        => $discount['group_name'],
                             'discountable_type' => TripPrice::class,
