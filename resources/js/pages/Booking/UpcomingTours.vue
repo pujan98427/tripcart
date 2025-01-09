@@ -86,7 +86,7 @@ onMounted(() => {
                                     <li
                                         v-for="i in 5"
                                         :key="i"
-                                        class="group flex justify-between items-center gap-6 w-fit tablet-lg:w-full rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
+                                        class="group flex justify-between items-center gap-6 rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
                                         <div
                                             class="text-center text-base-100 py-2 pr-6 border-r min-w-[65px] border-base-20 group-hover:text-primary-100 transition-colors"
@@ -129,7 +129,7 @@ onMounted(() => {
                                             </div>
                                         </div>
                                         <div
-                                            class="flex items-center gap-6 pr-6 max-[1200px]:min-w-96 tablet-lg:min-w-[670px] py-2 border-r border-base-20"
+                                            class="flex items-center gap-6 pr-6 py-2 border-r max-[1200px]:min-w-96 border-base-20 flex-grow"
                                         >
                                             <span
                                                 v-if="false"
