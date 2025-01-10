@@ -47,7 +47,6 @@ function copyToClipboard() {
         isCopied.value = true;
         setTimeout(() => {
             isCopied.value = false;
-            console.log("Copied state reset");
         }, 3000);
     } else {
         console.error('Element with ID "custom_payment_link" not found.');
