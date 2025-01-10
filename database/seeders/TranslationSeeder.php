@@ -194,6 +194,8 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Friday', 'English' => 'Friday', 'Spanish' => 'Viernes', 'German' => 'Freitag', 'French' => 'Vendredi', 'Japanese' => '金曜日'),
                 array('string' => 'Saturday', 'English' => 'Saturday', 'Spanish' => 'Sábado', 'German' => 'Samstag', 'French' => 'Samedi', 'Japanese' => '土曜日'),
                 array('string'=>'Blog', 'English' => 'Blog', 'Spanish' => 'Blog', 'German' => 'Der Blog', 'French' => 'Blog', 'Japanese' => 'ブログ'),
+                array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
+                array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
             );
         foreach ($translations as $translation) {
             $create_translations = Translation::updateOrCreate(

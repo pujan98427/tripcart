@@ -285,7 +285,7 @@ class AgencyController extends Controller
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
                     $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
-                }
+                } 
 
                 $agency->cloudflare_zone_id = null;
                 $agency->save();

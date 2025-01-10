@@ -3,6 +3,7 @@
 
 namespace App\Services\Booking;
 
+use App\CacheService\TripCacheService;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingDate;
@@ -50,7 +51,7 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -67,7 +68,8 @@ class BookingService extends SetterService
             'deposit_amount'     => $depositAmount,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
-            'is_payment_settled' => 0
+            'is_payment_settled' => 0,
+            'customer_note'      => $customerNote,
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -129,6 +131,8 @@ class BookingService extends SetterService
                 'last_transaction' => sha1($booking->slug),
             ]);
         }
+        $tourService  = new TripCacheService;
+        $tourService->resetCache($booking->trip);
     }
 
     /**
@@ -213,7 +217,7 @@ class BookingService extends SetterService
             ->value('booking_count') ?? 0;
     }
 
-    public static function getAvailablePax($trip, $tripDate, $startingDate)
+    public static function getAvailablePax($trip, $tripDate, $startingDate, $getBookedCount = false)
     {
         $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
         $totalPax = $tripDate->total_pax;
@@ -234,6 +238,13 @@ class BookingService extends SetterService
             $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
         }
 
-        return $availabilityCount;
+        if($getBookedCount){
+            return [
+                'availableSeats' => $availabilityCount,
+                'bookedSeats'    => $bookingsCount,
+            ];
+        }else{
+            return $availabilityCount;
+        }
     }
 }

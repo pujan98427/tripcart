@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class TripItinerary extends Model
 {
-    use HasFactory, Sluggable;
+    use HasFactory, Sluggable, Cacheable;
 
     protected $table = 'trip_itineraries';
 

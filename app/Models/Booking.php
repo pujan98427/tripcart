@@ -34,7 +34,8 @@ class Booking extends Model
         'deposit_amount',
         'manually_completed',
         'manually_completed_by',
-        'manually_completed_at'
+        'manually_completed_at',
+        'customer_note'
     ];
 
     protected $casts = [

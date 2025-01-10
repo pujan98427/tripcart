@@ -5,19 +5,24 @@ import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { createToaster } from "@/toast";
 import useAuthHelper from "@/composables/useAuthHelper";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import ReverseLeftSvg from "@/svgs/ReverseLeftSvg.vue";
 import {
+    logoutSession,
     sendVerificationEmail,
     updateVerificationEmail,
 } from "@/services/auth";
 import { useAuthStore } from "@/store/useAuthStore";
 import Input from "@/components/Input.vue";
-
+import { useRouter } from "vue-router";
 const authStore = useAuthStore();
 const { redirectIfAuthenticated } = useAuthHelper();
 const isResendLoading = ref(false);
+const isFlushLoading = ref(false);
 const isUpdateLoading = ref(false);
 const updateMode = ref(false);
 const toast = createToaster();
+const router = useRouter();
 
 onMounted(async () => {
     await redirectIfAuthenticated();
@@ -39,6 +44,19 @@ const resendVerificationEmail = async () => {
         toast.error("Error while sending verification email.");
     } finally {
         isResendLoading.value = false;
+    }
+};
+
+const logOut = async () => {
+    try {
+        isFlushLoading.value = true;
+        await logoutSession();
+        localStorage.clear();
+        await router.push({name: "login"});
+    } catch (error) {
+        toast.error("Error while flushing authenticated user data.");
+    } finally {
+        isFlushLoading.value = false;
     }
 };
 
@@ -78,15 +96,7 @@ const modifyVerificationEmail = async () => {
                 </h2>
                 <div class="text-left">
                     <p>
-                        Before continuing, we need to verify your email address.
-                        Please check your inbox including spam/ junk folder for
-                        a confirmation link.
-                    </p>
-                    <p class="mt-3">
-                        <span
-                            >If you don’t receive an email within an hour,
-                            please reach out</span
-                        >
+                        Please verify your email address. Check your inbox for a confirmation email. If you don’t see it, look in your spam or junk folder.
                     </p>
                     <div class="relative mt-8">
                         <Input
@@ -105,15 +115,24 @@ const modifyVerificationEmail = async () => {
                             {{ updateMode ? "Save" : "Update" }}
                         </Button>
                     </div>
-                    <p class="mt-6">
+                    <div class="flex justify-between w-full text-base-100 mt-6">
+                        <button class="flex items-center gap-2 hover:text-secondary-100 text-sm cursor-pointer" @click="logOut" :loading="isFlushLoading" :disabled="isFlushLoading">
+                            <span class="p-[10px] rounded-lg bg-[#F1F1F1]">
+                                <ArrowLeftSvg />
+                            </span>
+                            Back
+                        </button>
                         <button
-                            class="underline-offset-4 w-full font-medium hover:underline-offset-[6px] underline text-secondary-100 hover:text-secondary-100/90"
+                            class=" group font-medium text-sm text-secondary-100 hover:text-secondary-100/90"
                             :disabled="isResendLoading || isUpdateLoading"
                             @click="resendVerificationEmail"
-                        >
-                            Resend verification link
+                        >    
+                            <div class="relative flex items-center gap-[6px] after:content-[''] after:absolute after:bottom-[0px] after:left-0 after:w-full after:h-[1px] after:bg-secondary-100 after:transition-all group-hover:after:bottom-[-2px]">
+                                <ReverseLeftSvg />
+                                Resend verification link
+                            </div>
                         </button>
-                    </p>
+                    </div>
                 </div>
             </div>
         </Card>

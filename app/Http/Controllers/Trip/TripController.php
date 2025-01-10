@@ -29,6 +29,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
@@ -104,25 +105,34 @@ class TripController extends Controller
             $validatedData['is_published'] = booleanValToNum($request->is_published);
             if ($request->has('destinations')) {
                 $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
-
-                $destinationIds = [];
-
-                foreach ($destinations as $destination) {
-                    $destiny = TripDestination::where('name', $destination)->where(
-                        'agency_id',
-                        userAgency('id')
-                    )->first();
-
-                    if (isset($destiny->id)) {
-                        $destinationIds[] = $destiny->id;
-                    } else {
-                        $newDestination   = TripDestinationTrip::firstOrCreate(
-                            ['trip_destination_id' => $destiny->id],
-                            ['trip_id' => $trip->id],
-                        );
-                        $destinationIds[] = $newDestination->id;
+                if(count($destinations)){
+                    $destinationIds = [];
+    
+                    foreach ($destinations as $destination) {
+                        $destiny = TripDestination::where('name', $destination)->where(
+                            'agency_id',
+                            userAgency('id')
+                        )->first();
+    
+                        if (isset($destiny->id)) {
+                            $destinationIds[] = $destiny->id;
+                        } else {
+                            $newDestination   = TripDestinationTrip::firstOrCreate(
+                                ['trip_destination_id' => $destiny->id],
+                                ['trip_id' => $trip->id],
+                            );
+                            $destinationIds[] = $newDestination->id;
+                        }
+                        $trip->destinations()->sync($destinationIds);
                     }
-                    $trip->destinations()->sync($destinationIds);
+                }else{
+                    $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
+                    foreach ($savedTripDestinationIds as $tripDestinationTripId) {
+                        TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where(
+                            'trip_id',
+                            $trip->id
+                        )->delete();
+                    }
                 }
             } else {
                 $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();

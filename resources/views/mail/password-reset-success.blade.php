@@ -21,7 +21,7 @@
                     </div>
                     <div class="mt-4">
                         If you encounter any issues or have any questions, feel free to contact our support team at
-                        support@tripcart.com. We are here to assist you.
+                        {{config('travel-sass.support_email')}}. We are here to assist you.
                     </div>
                     <div class="mt-4">
                         Thank you for choosing TripCart. We look forward to helping you create and manage your professional
