@@ -142,7 +142,6 @@ function datePricingGenerator(): Array<T> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
-
     if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
@@ -165,7 +164,7 @@ function datePricingGenerator(): Array<T> {
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
             isSellingPriceChanged: false,
-            groupDiscountType: "group_range_discount",
+            groupDiscountType: price?.groupDiscountType ?? "group_range_discount",
             discounts: [],
             groupSizeDiscounts: [],
         };
@@ -576,10 +575,10 @@ function groupDiscountInDate(
     }
 
     if (!dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.length) {
-        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.push({
-            group_name: "Solo Traveller",
-            group_size: 1,
-            amount: dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null
+        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts = useTrip.pricing[0]?.groupSizeDiscounts ?? [];
+    //     add is_active key to the groupSizeDiscounts
+        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.forEach((groupSizeDiscount) => {
+            groupSizeDiscount.is_active = false;
         });
     }
 }
@@ -1728,54 +1727,6 @@ const dayNight = ref([
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div>
-                <div class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4 mb-7">
-                    <div
-                        class="basis-[207px] inline-flex items-center gap-1.5"
-                    >
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >Group Options</label
-                        >
-                    </div>
-                    <div class="flex-1">
-                        <fieldset class=" p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_group_range_discount`"
-                                        :name="`group_discount_type`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_range_discount"
-                                        v-model="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType"
-                                    />
-                                    <label
-                                        :for="`group_discount_type_group_range_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Discount
-                                    </label>
-                                </span>
-                            <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_group_size_discount`"
-                                        :name="`group_discount_type`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_size_discount"
-                                        v-model="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType"
-                                    />
-                                    <label
-                                        :for="`group_discount_type_group_size_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Size
-                                    </label>
-                                </span>
-                        </fieldset>
-
-                    </div>
-                </div>
                 <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_range_discount'" class=" flex gap-5">
                     <div class="">
                         <div class="inline-flex items-center gap-1.5 mb-1.5">
@@ -1847,6 +1798,7 @@ const dayNight = ref([
                             <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Name</th>
                             <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Size</th>
                             <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Price/Person</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Action</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -1879,24 +1831,14 @@ const dayNight = ref([
                                 />
                                 <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.amount`]" />
                             </td>
+                            <td class="px-6 py-4">
+                                <SwitchToggle v-model="discount.is_active" />
+                            </td>
                         </tr>
                         </tbody>
                     </table>
 
                 </div>
-                <ButtonOutline v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'"
-                    class="mt-6"
-                    @click="dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.push({
-                                            group_name: `Group ${dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1}`,
-                                            group_size: dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts.length + 1,
-                                            amount: dates[selectedDateIndex].pricing[selectedPriceIndex].sellingPrice,
-                                        })"
-                >
-                                        <span class="inline-flex">
-                                            <AddSvg />
-                                        </span>
-                    Add More Options
-                </ButtonOutline>
                 <div class="border-t border-base-20 pt-6 mt-6"></div>
             </div>
         </the-discount-modal>

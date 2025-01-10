@@ -133,6 +133,7 @@ class DateController extends Controller
                                         'min_person'        => $discount['group_size'],
                                         'max_person'        => $discount['group_size'],
                                         'price'             => $discount['amount'],
+                                        'is_active'         => $discount['is_active'],
                                     ]
                                 );
                             }

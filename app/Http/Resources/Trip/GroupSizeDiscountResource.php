@@ -17,7 +17,8 @@ class GroupSizeDiscountResource extends JsonResource
         return [
             'group_name' => $this->group_name,
             'group_size' => $this->min_person,
-            'amount'     => $this->price
+            'amount'     => $this->price,
+            'is_active'  => $this->is_active
         ];
     }
 }

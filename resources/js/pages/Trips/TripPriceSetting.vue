@@ -672,7 +672,8 @@ function errorMessage(
                             <!--end toggle group discount-->
 
                             <!-- field  -->
-                            <div v-if="price.groupDiscountEnabled" class="flex flex-col tablet-md:flex-row gap-4">
+                            <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
+                            <div v-if="price.groupDiscountEnabled && index == 0" class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
                                 >

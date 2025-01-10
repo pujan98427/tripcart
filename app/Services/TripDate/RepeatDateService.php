@@ -263,13 +263,16 @@ class RepeatDateService
             $groupDiscountData = [];
             if ($price->trip_price_category_id == static::$defaultPriceCategoryId) {
                 foreach($price->groupDiscounts as $discount){
-                    $tempData = [
-                        'id' => $discount->discountable_id,
-                        'min_person' => $discount->min_person,
-                        'max_person' => $discount->max_person,
-                        'price' => $discount->price,
-                    ];
-                    $groupDiscountData[] = $tempData;
+                    if ($discount->is_active){
+                        $tempData = [
+                            'id'         => $discount->discountable_id,
+                            'min_person' => $discount->min_person,
+                            'max_person' => $discount->max_person,
+                            'price'      => $discount->price,
+                            'group_name' => $discount->group_name,
+                        ];
+                        $groupDiscountData[] = $tempData;
+                    }
                 }
             }
             return $groupDiscountData;

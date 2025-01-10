@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('trip_group_discounts', function (Blueprint $table) {
             $table->string('group_name')->nullable()->after('id');
+            $table->boolean('is_active')->default(true)->after('price');
         });
     }
 
@@ -23,6 +24,7 @@ return new class extends Migration
     {
         Schema::table('trip_group_discounts', function (Blueprint $table) {
             $table->dropColumn('group_name');
+            $table->dropColumn('is_active');
         });
     }
 };

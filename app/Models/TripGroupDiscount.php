@@ -18,7 +18,8 @@ class TripGroupDiscount extends Model
         'discountable_id',
         'min_person',
         'max_person',
-        'price'
+        'price',
+        'is_active'
     ];
 
     public function discountable(): MorphTo

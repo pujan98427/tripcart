@@ -39,7 +39,6 @@ class DateService extends RepeatDateService
             ->exists();
 
         $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
-        dd($expandedDate["Jan 2025"]);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -205,7 +204,7 @@ class DateService extends RepeatDateService
                             $date->slug,
                             $date->total_pax,
                             $hasGroupDiscount
-                        )
+                        ),
                     );
                 }
                 return;
@@ -230,7 +229,6 @@ class DateService extends RepeatDateService
                 fn (array $a, array $b) => Carbon::parse($a['start']['date'])
                     <=> Carbon::parse($b['start']['date'])
             ]);
-
         // Group dates by arrangement
         return $expandedDates->groupBy('start.arrange')
             ->map(fn ($group) => $group->values()->all())

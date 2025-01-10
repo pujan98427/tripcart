@@ -47,17 +47,14 @@
                 </select>
                 <div class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
                     <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
-
-
                 <template
-                    x-for="item in 5"
+                    x-for="item in groupSizeTitles"
                     class="hidden"
                     x-cloak
                 >
-                                <span class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]
-                                bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold">Solo Traveller</span>
+                    <span x-text="item" class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]
+                    bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
                 </template>
-
                 </div>
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
@@ -319,6 +316,7 @@
         return {
             pricing: @json($pricing),
             dates: @json($dates),
+            groupSizeTitles: @json($groupSizeTitles),
             groupDiscounts: @json($groupDiscounts),
             currency: @json($currency),
             // bookingButtonSelfClass: 'block',
@@ -329,13 +327,13 @@
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
             },
-            toggleHandler(index) {
+            toggleHandler(index) { //for desktop
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
             },
-            selectHandler() {
+            selectHandler() { //for mobile
                 if (this.prevIndex !== null) {
                     this.dates.selectors[this.prevIndex].current = false;
                 }

@@ -29,12 +29,15 @@ class TripResource extends JsonResource
         $groupDiscounts = [];
         if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
             $groupDiscounts = $this->prices->flatMap(function ($price) {
-                return $price->groupDiscounts->map(function ($groupDiscount) {
+                return $price->groupDiscounts
+                    ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                    ->map(function ($groupDiscount) {
                     return [
                         'id'         => $groupDiscount->discountable_id,
                         'min_person' => $groupDiscount->min_person,
                         'max_person' => $groupDiscount->max_person,
                         'price'      => $groupDiscount->price,
+                        'group_name' => $groupDiscount->group_name,
                     ];
                 });
             });
@@ -47,7 +50,8 @@ class TripResource extends JsonResource
             ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
             ->dates($this->id) : '';
 
-        $mapGallery        = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
+        $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
+        $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
             'id'                 => $this->id,
             'name'               => $this->name,
@@ -110,6 +114,7 @@ class TripResource extends JsonResource
             'groupDiscounts'     => $groupDiscounts,
             'cutOfDetail'        => $this->cutOfDetail,
             'dates'              => $trip_date_service,
+            'group_size_titles'  => $trip_group_size_titles,
             'difficulty_level'   => $this->difficultyLevel,
             'is_published'       => $this->is_published,
         ];

@@ -119,6 +119,7 @@ class PriceController extends Controller
                                 'selling_price'          => $price['sellingPrice'],
                                 'selling_type'           => $price['sellingType'],
                                 'crossed_price'          => $price['crossedPrice'],
+                                'group_discount_type'    => $price['groupDiscountType'],
 //                                'has_group_discount'     => $price['groupDiscountEnabled'],
                                 'has_group_discount'     => false
                             ]);

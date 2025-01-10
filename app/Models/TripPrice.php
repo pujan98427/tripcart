@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\GroupDiscountType;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,5 +41,10 @@ class TripPrice extends Model
     public function Trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function groupSizeTitles()
+    {
+        return $this->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ? $this->groupDiscounts->pluck('group_name')->toArray() : [];
     }
 }
