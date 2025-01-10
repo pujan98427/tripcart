@@ -44,6 +44,9 @@ class CouponController extends Controller
             }
         }
 
+        /**
+         * Check if coupon is used in any booking
+         */
         if ($request->id) {
             $coupon = Coupon::findOrFail($request->id);
             if ($coupon->usage_count > 0) {
@@ -53,6 +56,17 @@ class CouponController extends Controller
             $coupon = new Coupon();
         }
 
+        /**
+         * Ensure no ID is in both arrays
+         * Remove common IDs from excluded_trips to prioritize required_trips
+         */
+        $requiredTrips = $request->required_trips ? array_unique($request->required_trips) : [];
+        $excludedTrips = $request->excluded_trips ? array_unique($request->excluded_trips) : [];
+        $commonTrips = array_intersect($requiredTrips, $excludedTrips);
+        if (!empty($commonTrips)) {
+            $excludedTrips = array_diff($excludedTrips, $commonTrips);
+        }
+
         $coupon->title = $request->title;
         $coupon->code = $request->code;
         $coupon->value = $request->value;
@@ -60,8 +74,8 @@ class CouponController extends Controller
         $coupon->start_date = !blank($request->start_date) ? Carbon::parse($request->start_date)->format('Y-m-d H:i:s') : null;
         $coupon->end_date = !blank($request->end_date) ? Carbon::parse($request->end_date)->format('Y-m-d H:i:s') : null;
         $coupon->usage_limit = $request->usage_limit;
-        $coupon->required_trips = $request->required_trips ? json_encode($request->required_trips) : null;
-        $coupon->excluded_trips = $request->excluded_trips ? json_encode($request->excluded_trips) : null;
+        $coupon->required_trips = !blank($requiredTrips) ? json_encode($requiredTrips) : null;
+        $coupon->excluded_trips = !blank($excludedTrips) ? json_encode($excludedTrips) : null;
         $coupon->status = $request->status;
         $coupon->max_amount = (int)$request->max_amount;
         $coupon->created_by = auth()->id();

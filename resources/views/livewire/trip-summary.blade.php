@@ -160,8 +160,6 @@
             <div class="space-y-1">
                 <label
                     class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $translations['Traveller(s)'] }}:</label>
-
-
                 <label class=" block align-middle w-full leading-[1.5] space-y-1" for="">
                     @foreach ($initialPriceForReference as $price)
                         @if ($travellerDetail[$price['category']] > 0)
@@ -325,6 +323,21 @@
                 <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
             @endif
         </div>
+
+        {{-- Discount Coupon --}}
+        @if ($couponDiscount)
+            <p>Discount: -
+                @if ($selectedCoupon->value_type == 'fixed')
+                    {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                @elseif($selectedCoupon->value_type == 'percentage')
+                    {{ $selectedCoupon->value ?? '' }}%
+                @endif
+                @if ($selectedCoupon->value_type == 'percentage')
+                    ({{ $couponDiscount }})
+                @endif
+            </p>
+        @endif
+
         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
         <div class="flex r justify-between gap-4">
             <label class="text-tc_sm text-[rgb(var(--base-color-100))] font-semibold"

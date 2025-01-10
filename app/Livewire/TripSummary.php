@@ -362,8 +362,14 @@ class TripSummary extends Component
 
     public function removeCoupon()
     {
-        $this->travellerDiscount = $this->travellerDiscount - $this->couponDiscount;
+        // Ensure the travellerDiscount is reduced by the couponDiscount value
+        $this->travellerDiscount -= $this->couponDiscount;
+
+        // Reset coupon-related variables
         $this->selectedCoupon = null;
         $this->couponDiscount = 0;
+
+        // Recalculate total values to ensure no discrepancy
+        $this->generateSubtotalAndDiscount();
     }
 }
