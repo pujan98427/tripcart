@@ -150,7 +150,7 @@ onMounted(() => {
                                                     <UserSvg class="w-4 h-4" />
                                                 </span>
                                                 <span
-                                                    class="text-sm text-base-80"
+                                                    class="text-sm leading-6 text-base-80"
                                                 >
                                                     12 Travellers
                                                 </span>
@@ -180,7 +180,7 @@ onMounted(() => {
                                                 />
                                             </span>
                                             <h2
-                                                class="line-clamp-2 text-lg text-base-100"
+                                                class="line-clamp-2 text-lg text-base-100 leading-7"
                                             >
                                                 Discover Nepal: Ancient
                                                 Heritage, Scenic Trails, and
