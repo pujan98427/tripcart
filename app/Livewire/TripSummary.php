@@ -18,6 +18,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Session;
 
 class TripSummary extends Component
@@ -53,7 +54,7 @@ class TripSummary extends Component
     public $couponCode = '';
     public $selectedCoupon = null;
     public $couponDiscount = 0;
-    public $couponAlertMessage = '';
+    public $couponAlertMessage = null;
 
     public function mount(
         Trip $trip,
@@ -129,12 +130,14 @@ class TripSummary extends Component
             $this->travellerDetail[$id] += 1;
             $this->calculateGroupDiscount($id);
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
             return;
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
             $this->calculateGroupDiscount($id);
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
         }
     }
 
@@ -359,17 +362,34 @@ class TripSummary extends Component
      */
     public function applyDiscountCoupon()
     {
-        $coupon = Coupon::where('code', $this->couponCode)->first();
-        $value = $coupon->getDiscountValue($this->trip);
-        if ($value) {
-            $this->selectedCoupon = json_encode(new CouponResource($coupon));
-            if ($coupon->value_type === 'percentage') {
-                $this->couponDiscount = $this->travellerTotalPrice * ($value / 100);
-            } else {
-                $this->couponDiscount = $value;
+        try {
+            if (empty($this->couponCode)) {
+                return;
             }
-            $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
-        } else {
+            $this->couponCode = strtoupper($this->couponCode);
+            $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
+            $value = $coupon->getDiscountValue($this->trip);
+
+            if ($value) {
+                $this->selectedCoupon = json_encode(new CouponResource($coupon));
+
+                if ($coupon->value_type === 'percentage') {
+                    $discount = $this->travellerTotalPrice * ($value / 100);
+                } else {
+                    $discount = $value;
+                }
+
+                /**
+                 * Add coupon discount to travellerDiscount
+                 */
+                $this->couponDiscount = $discount;
+                $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
+
+                $this->couponAlertMessage = null;
+            } else {
+                $this->couponAlertMessage = 'Invalid coupon code';
+            }
+        } catch (ModelNotFoundException $e) {
             $this->couponAlertMessage = 'Invalid coupon code';
         }
     }
