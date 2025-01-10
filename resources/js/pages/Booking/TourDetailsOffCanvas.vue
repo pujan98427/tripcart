@@ -20,7 +20,7 @@ console.log(props.tourId);
 
 <template>
     <Offcanvas title="Tour Details" @close="emits('close')">
-        <div class="px-4 mt-4 space-y-3">
+        <div class="px-4 my-4 space-y-3 bg-white">
             <div class="space-y-4 pb-4 border-b border-base-20">
                 <span v-if="false" class="w-full rounded-lg overflow-hidden">
                     <img class="w-full object-cover" />

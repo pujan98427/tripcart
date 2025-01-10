@@ -179,13 +179,14 @@ onMounted(() => {
                                                     class="w-16 h-16 rounded-lg"
                                                 />
                                             </span>
-                                            <h2
-                                                class="line-clamp-2 text-lg text-base-100 leading-7"
+                                            <router-link
+                                                :to="`#`"
+                                                class="line-clamp-2 text-lg font-semibold hover:text-primary-100 leading-7"
                                             >
                                                 Discover Nepal: Ancient
                                                 Heritage, Scenic Trails, and
                                                 Himalayan Views - 10 Days
-                                            </h2>
+                                            </router-link>
                                         </div>
                                         <div class="py-2">
                                             <Button
