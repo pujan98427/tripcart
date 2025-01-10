@@ -343,7 +343,7 @@ watch(
                                                     <span
                                                         v-else
                                                         class="text-alert-green"
-                                                        ><CheckedSvg />
+                                                        ><CheckedSvg class="w-5 h-5"/>
                                                     </span>
                                                 </span>
                                             </button>
