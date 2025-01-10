@@ -13,7 +13,6 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -45,10 +44,16 @@ class PriceController extends Controller
         })
             ->all();
 
-        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug', 'is_default'])->mapWithKeys(function ($category) {
-            return [$category->slug => $category->is_default];
-        })
-            ->all();
+//        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug', 'is_default'])->mapWithKeys(function ($category) {
+//            return [$category->slug => $category->is_default];
+//        })
+//            ->all();
+
+        $categoryDefaultValue = TripPriceCategory::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('is_default', 1)
+            ->first();
+
 
         try {
             DB::beginTransaction();
@@ -65,11 +70,10 @@ class PriceController extends Controller
                 if (!empty($price['crossedPrice']) && ($price['crossedPrice'] <= $price['sellingPrice'])) {
                     return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
                 }
-
                 $tripPrice = TripPrice::create([
                     'trip_id'                => $trip->id,
                     'trip_price_category_id' => $categoryArray[$price['for']],
-                    'is_default'             => $categoryDefaultValue[$price['for']],
+                    'is_default'             => $categoryDefaultValue->slug === $price['for'],
                     'selling_price'          => $price['sellingPrice'],
                     'selling_type'           => $price['sellingType'],
                     'crossed_price'          => $price['crossedPrice'],
@@ -140,18 +144,11 @@ class PriceController extends Controller
             $trip->deposit_type = $request->deposit_type;
             $trip->deposit_value = $request->deposit_value;
             $trip->save();
-
             DB::commit();
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
-
-        // Removed the cache of trip dates and next departure
-        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        Cache::forget($trip_date_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
 
         return ApiResponse::created('Tour price and discount created');
     }

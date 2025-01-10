@@ -4,10 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Response\ApiResponse;
 use App\Services\CloudFlare;
-use Illuminate\Support\Facades\Artisan;
+use App\Services\Redis\Agency\RedisService;
 
 class CacheController extends Controller
 {
+    protected $redisService;
+
+    /**
+     * TripFrontController constructor.
+     *
+     * @param RedisService $redisService
+     */
+    public function __construct()
+    {
+        $this->redisService = new RedisService;
+    }
+
     public function purgeCache()
     {
         try {
@@ -22,7 +34,7 @@ class CacheController extends Controller
     public function cacheClear()
     {
         try {
-            Artisan::call('cache:clear');
+            $this->redisService->flushAll();
             return ApiResponse::success([],'Cache cleared successfully.');
         }catch (\Exception $e){
             return ApiResponse::error([], 'Failed to clear cache.');

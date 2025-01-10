@@ -19,11 +19,13 @@ class GuestSession
         /**
          * sessionId is the hash of the site_password
          * Set session id if request has a session ID and it matches the site password
+         * If agency has site password, then check for session ID else proceed with the request
          */
+        $agency = agency();
         if ($request->has('sessionId') && !in_array("payments", $request->segments())) {
-            if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
+            if (Hash::check($agency->site_password, $request->get('sessionId'))) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
-                if($request->has('agencyKey')){
+                if ($request->has('agencyKey')) {
                     session(['agencyKey' => $request->agencyKey]);
                 }
                 /**
@@ -32,19 +34,21 @@ class GuestSession
                 $redirectUrl = $request->url();
                 $queryParams = $request->query();
                 unset($queryParams['sessionId']);
-                if($request->has('agencyKey')){
+                if ($request->has('agencyKey')) {
                     unset($queryParams['agencyKey']);
                 }
                 $query = http_build_query($queryParams);
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
+
+
         /**
          * adminSessionId is the hash of the site_password for the admin
          * Set session id if request has a session ID and it matches the site password
          */
         if ($request->has('adminSessionId')) {
-            if ($request->get('adminSessionId')=== sha1(agency()->site_password??"admin")) {
+            if ($request->get('adminSessionId') === sha1(agency()->site_password ?? "admin")) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
                 /**
                  * Remove Session ID from the URL
@@ -56,8 +60,11 @@ class GuestSession
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
+
         /**
          * Extract the host from the URL
+         * Check if the host is a subdomain of the base domains
+         * Redirect to password page if agency does not have custom domain and the guest is not authenticated using a session ID
          */
         $host = $request->getHost();
         $baseDomains = ['ontripcart.com', 'tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site'];
@@ -65,27 +72,16 @@ class GuestSession
         /**
          * Allow access for localhost or authenticated users
          */
-        if (in_array($host, ['localhost', '127.0.0.1']) || auth()->check() || !env('SITE_PROTECT')) {
-            return $next($request);
-        }
-
-        /**
-         * Check if the host is a subdomain of the base domains
-         */
-        foreach ($baseDomains as $baseDomain) {
-            if ($host !== $baseDomain && str_ends_with($host, '.' . $baseDomain)) {
-
-                /**
-                 * Redirect to password page if the guest is not authenticated using a session ID
-                 */
-                if (!$request->session()->has('guest_session_id')) {
-                    return redirect()->route('password.page')->with('subdomain', $host);
+        if ($agency->has_site_password) {
+            if (!in_array($host, ['localhost', '127.0.0.1']) && !auth()->check() && env('SITE_PROTECT')) {
+                foreach ($baseDomains as $baseDomain) {
+                    if ($host !== $baseDomain && str_ends_with($host, '.' . $baseDomain)) {
+                        if (!$request->session()->has('guest_session_id')) {
+                            return redirect()->route('password.page')->with('subdomain', $host);
+                        }
+                        break;
+                    }
                 }
-
-                /**
-                 * No need to check further if a match is found
-                 */
-                break;
             }
         }
 

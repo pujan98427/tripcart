@@ -30,7 +30,7 @@
 @endsection
 
 @section('content')
-    @livewire('header', ['navigations' => $navigations])
+    @livewire('header')
     <div class="">
         <div class="bg-cover bg-center bg-no-repeat"
             style="background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 69.03%), url('https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62')">

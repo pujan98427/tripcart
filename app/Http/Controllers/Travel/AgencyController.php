@@ -6,18 +6,13 @@ use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Http\Resources\InquiryFormResource;
-use App\Http\Resources\MyAgencyResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
-use App\Models\BlogPage;
 use App\Models\CustomForm;
-use App\Models\Seo;
-use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
 use App\Services\Booking\BookingService;
-use App\Services\Cache\AgencyCacheService;
 use App\Services\CloudFlare;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,7 +21,6 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
@@ -35,8 +29,6 @@ use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
-
-use function PHPUnit\Framework\isEmpty;
 
 class AgencyController extends Controller
 {
@@ -124,8 +116,6 @@ class AgencyController extends Controller
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
-        $cache_key = clientDomainKey();
-        Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Website info saved successfully');
     }
     public function storeAgencyAddress(Request $request)
@@ -166,8 +156,6 @@ class AgencyController extends Controller
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
         }
-        $cache_key = clientDomainKey();
-        Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');
     }
 
@@ -200,10 +188,6 @@ class AgencyController extends Controller
         // Updating the currency code in cache
         BookingService::getCodeBasedOnSymbol($request->currency);
 
-        $cache_key = "agency_" . authUserDomainKey();
-        if (Cache::has($cache_key)) {
-            Cache::forget($cache_key);
-        }
         return ApiResponse::success([], "Saved Successfully");
     }
 
@@ -239,7 +223,11 @@ class AgencyController extends Controller
             $agency = userAgency();
 
             if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
-                $request->custom_domain = 'https://' . $request->custom_domain;
+                $request->merge(['custom_domain' => 'https://' . $request->input('custom_domain')]);
+            }
+
+            if ($request->custom_domain && preg_match('/\/$/', $request->custom_domain)) {
+                $request->merge(['custom_domain' => rtrim($request->input('custom_domain'), "/")]);
             }
             $this->validate($request, [
                 'subdomain' => [
@@ -297,17 +285,11 @@ class AgencyController extends Controller
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
                     $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
-                }
+                } 
 
                 $agency->cloudflare_zone_id = null;
                 $agency->save();
             }
-
-            /**
-             * Clear cache
-             */
-            Cache::forget($agency->domain . '__default_navigation');
-            Cache::forget($agency->domain . '__default_of_many_menu');
             /**
              * Throttle the request only if successful
              */
@@ -371,12 +353,13 @@ class AgencyController extends Controller
         $inquiryForm = $this->getForm(TripInquiryForm::class);
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
-        $roundOffDiscount = AgencyValue::query()
-            ->where('agency_id', userAgency('id'))
-            ->where('key', 'round_off_discount')
-            ->first()->value ?? 0;
-
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount], 'Form data fetched successfully');
+        // $roundOffDiscount = AgencyValue::query()
+        //     ->where('agency_id', userAgency('id'))
+        //     ->where('key', 'round_off_discount')
+        //     ->first()->value ?? 0;
+        $itineraryToggle = userAgency()->getValue("itinerary_toggle") ?? 0;
+        $roundOffDiscount = userAgency()->getValue("round_off_discount") ?? 0;
+        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
     }
 
     private function getForm($formClass)
@@ -408,12 +391,12 @@ class AgencyController extends Controller
                     ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
                     ['value' => ($request->roundOffDiscount ?? false)]
                 );
-
-            //            clear all cache
-            Cache::clear();
-
-            $trip_highlight_cache_name = "trip_highlight_".authUserDomainKey();
-            Cache::put($trip_highlight_cache_name, $highlight->refresh(), now()->addDay());
+                 //            update itinerary toggle
+            AgencyValue::query()
+            ->updateOrCreate(
+                ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
+                ['value' => ($request->itineraryToggle ?? false)]
+            );
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
@@ -428,16 +411,10 @@ class AgencyController extends Controller
                 ['agency_id' => $agencyId],
                 ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
             );
-            if ($form) {
-                Cache::put($formCacheName, $form, now()->addDay());
-            } else {
-                Cache::forget($formCacheName);
-            }
         } else {
             $form = $className::where('agency_id', $agencyId)->first();
             if ($form) {
                 $form->delete();
-                Cache::forget($formCacheName);
             }
         }
     }
@@ -479,5 +456,21 @@ class AgencyController extends Controller
             return ApiResponse::success([], 'Agency switched successfully');
         }
         return ApiResponse::error([], 'Agency not found');
+    }
+
+    public function toggleSitePassword(Request $request)
+    {
+        $request->validate([
+            'has_site_password' => 'boolean|required'
+        ]);
+
+        try {
+            $agency = userAgency();
+            $agency->has_site_password = $request->has_site_password ? 1 : 0;
+            $agency->save();
+            return ApiResponse::success([], 'Saved');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
     }
 }

@@ -51,7 +51,7 @@ class BuilderFrontendService
      * $userId is the agency's user id
      * It returns the featured image of post and page in blog listing, single post and single page
      */
-    public static function getFeaturedImage($gallery, $userId): ?string
+    public static function getFeaturedImage($gallery, $userId = null): ?string
     {
         $featuredImage = null;
         if($gallery && $gallery->image){

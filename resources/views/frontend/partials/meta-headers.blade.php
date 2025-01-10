@@ -145,7 +145,7 @@
     }
 @endphp
 
-<!-- Title and Description Meta Tags -->
+    <!-- Title and Description Meta Tags -->
 @section("title") {{ $title }} @endsection
 
 <meta name="title" content="{{ $title }}" />
@@ -342,17 +342,17 @@
                                 "name": "{{ $title }}"
                             }
                         },
-                        @if(isset($pricing) && isset($currency_code))
-                        {
-                            "@type": "Product",
-                            "name": "{{ $title }}",
+            @if(isset($pricing) && isset($currency_code))
+                {
+                    "@type": "Product",
+                    "name": "{{ $title }}",
                             "description": "{{ $description }}",
                             "image": "{{ $ogImage?secureURL($ogImage):'' }}",
                             "brand": {
                                 "@type": "Brand",
                                 "name": "{{ $siteName }}"
                             },
-                            "offers": {    
+                            "offers": {
                                 "@type": "Offer",
                                 "url": "{{ secureURL($canonical_url) }}",
                                 "priceCurrency": "{{ $currency_code }}",
@@ -372,43 +372,43 @@
                                 "worstRating": "{{ $worst_rating }}",
                                 "reviewCount": "{{ $review_count }}"
                             }
-                            @if(isset($rating_schemas) && count($rating_schemas))
-                                ,
-                                "review": @json($rating_schemas)
-                            @endif
-                        }
-                        @endif
-                        @if(isset($faq_schemas) && count($faq_schemas))
-                        ,
-                        {
-                            "@type": "FAQPage",
-                            "mainEntity": @json($faq_schemas)
-                        }
-                        @endif
-                        @if ($ogImage)
-                        ,
-                        {
-                            "@type": "ImageObject",
-                            "url": "{{ secureURL($ogImage) }}",
+                @if(isset($rating_schemas) && count($rating_schemas))
+                    ,
+                    "review": @json($rating_schemas)
+                @endif
+                }
+            @endif
+            @if(isset($faq_schemas) && count($faq_schemas))
+                ,
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": @json($faq_schemas)
+                }
+            @endif
+            @if ($ogImage)
+                ,
+                {
+                    "@type": "ImageObject",
+                    "url": "{{ secureURL($ogImage) }}",
                             "width": "{{ $ogImageWidth }}",
                             "height": "{{ $ogImageHeight }}",
                             "contentUrl": "{{ secureURL($ogImage) }}",
                             "description": "{{ $ogImageAlt }}"
                         }
-                        @endif
-                        @if ($twitterImage)
-                        ,
-                        {
-                            "@type": "ImageObject",
-                            "url": "{{ secureURL($twitterImage) }}",
+            @endif
+            @if ($twitterImage)
+                ,
+                {
+                    "@type": "ImageObject",
+                    "url": "{{ secureURL($twitterImage) }}",
                             "width": "{{ $twitterImageWidth }}",
                             "height": "{{ $twitterImageHeight }}",
                             "contentUrl": "{{ secureURL($twitterImage) }}",
                             "description": "{{ $twitterImageAlt }}"
                         }
-                        @endif
-                    ]
-                }
+            @endif
+            ]
+        }
         </script>
     @endpush
 @endif

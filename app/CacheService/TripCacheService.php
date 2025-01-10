@@ -1,0 +1,128 @@
+<?php
+
+namespace App\CacheService;
+
+use App\Http\Resources\Frontend\TripResource;
+use App\Models\Trip;
+use App\Services\Redis\Agency\RedisService;
+use App\Services\Tour\TourService;
+use App\Traits\ValidatesClassName;
+use Illuminate\Support\Facades\Log;
+
+class TripCacheService extends BaseCacheService
+{
+    use ValidatesClassName;
+    protected $redisService;
+    protected $tourService;
+    protected $model = Trip::class;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->redisService = new RedisService();
+        $this->tourService = new TourService();
+    }
+
+    /**
+     * Update the Redis cache for a given tour.
+     *
+     * @param $tour
+     * @return void
+     */
+    public function updateCache($tour): void
+    {
+
+        try {
+            $tourDetails = $this->tourService->tripDetail($tour);
+            if ($tourDetails) {
+                $trip = (new TripResource($tourDetails))->resolve();
+                $this->redisService->set($tour->slug, $trip);
+                $this->separateRelations($tourDetails);
+                $this->pagable($tour);
+                $this->seoMetaHeader($tourDetails);
+                $this->faqSchemas($tourDetails);
+                $this->relatedTours($tour);
+                $this->userTripInfo($tour);
+                $this->customTripInfo($tour);
+            }
+        } catch (\Exception $e) {
+            $this->resetCache($tour);
+        }
+    }
+
+    public function separateRelations($tour): void
+    {
+        $this->redisService->set("$tour->slug-seo-setting", $tour->seoSetting);
+        $this->redisService->set("$tour->slug-seo-social-setting", $tour->seoSocialSetting);
+        $this->redisService->set("$tour->slug-faqs", $tour->faqs);
+        $this->redisService->set("$tour->slug-galleries", $tour->galleries);
+        $this->redisService->set("$tour->slug-map", $tour->map);
+        $this->redisService->set("$tour->slug-itineraries", $tour->itineraries);
+        $this->redisService->set("$tour->slug-include-excludes", $tour->include_excludes);
+        $this->redisService->set("$tour->slug-prices", $tour->prices);
+        $this->redisService->set("$tour->slug-cut-of-detail", $tour->cutOfDetail);
+        $this->redisService->set("$tour->slug-destinations", $tour->destinations);
+        $this->redisService->set("$tour->slug-activities", $tour->activities);
+        $this->redisService->set("$tour->slug-difficulty-level", $tour->difficultyLevel);
+        $this->redisService->set("$tour->slug-default-image", $tour->defaultImage);
+        $this->redisService->set("$tour->slug-default-price", $tour->defaultPrice);
+    }
+
+    public function pagable($tour): void
+    {
+        $pagable = $this->tourService->pagable($tour);
+        $this->redisService->set("$tour->slug-pagable", $pagable);
+    }
+
+    public function seoMetaHeader($tour): void
+    {
+        $seoMetaHeader = $this->tourService->seoMetaHeader($tour);
+        $this->redisService->set("$tour->slug-seo-meta-header", $seoMetaHeader);
+    }
+
+    public function faqSchemas($tour): void
+    {
+        $faqSchemas = $this->tourService->faqSchemas($tour);
+        $this->redisService->set("$tour->slug-faq-schemas", $faqSchemas);
+    }
+
+    public function relatedTours($tour): void
+    {
+        $relatedTours = $this->tourService->relatedTours($tour);
+        $this->redisService->set("$tour->slug-related-tours", $relatedTours);
+    }
+    public function userTripInfo($tour): void
+    {
+        $userTripInfo = $this->tourService->userTripInfo($tour);
+        $this->redisService->set("$tour->slug-user-trip-info", $userTripInfo);
+    }
+    public function customTripInfo($tour): void
+    {
+        $customTripInfo = $this->tourService->customTripInfo($tour);
+        $this->redisService->set("$tour->slug-custom-trip-info", $customTripInfo);
+    }
+    public function resetCache($tour): void
+    {
+        $this->redisService->delete($tour->slug);
+        $this->redisService->delete("$tour->slug-seo-setting");
+        $this->redisService->delete("$tour->slug-seo-social-setting");
+        $this->redisService->delete("$tour->slug-faqs");
+        $this->redisService->delete("$tour->slug-galleries");
+        $this->redisService->delete("$tour->slug-map");
+        $this->redisService->delete("$tour->slug-itineraries");
+        $this->redisService->delete("$tour->slug-include-excludes");
+        $this->redisService->delete("$tour->slug-prices");
+        $this->redisService->delete("$tour->slug-cut-of-detail");
+        $this->redisService->delete("$tour->slug-destinations");
+        $this->redisService->delete("$tour->slug-activities");
+        $this->redisService->delete("$tour->slug-difficulty-level");
+        $this->redisService->delete("$tour->slug-default-image");
+        $this->redisService->delete("$tour->slug-default-price");
+        $this->redisService->delete("$tour->slug-pagable");
+        $this->redisService->delete("$tour->slug-seo-meta-header");
+        $this->redisService->delete("$tour->slug-faq-schemas");
+        $this->redisService->delete("$tour->slug-related-tours");
+        $this->redisService->delete("$tour->slug-user-trip-info");
+        $this->redisService->delete("$tour->slug-custom-trip-info");
+    }
+}
