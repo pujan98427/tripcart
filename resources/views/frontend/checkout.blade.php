@@ -245,10 +245,11 @@
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                         <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="29VN9gxtk" data-clientkey="6Eev25k3zpW2zXT96X6SHk854h553PgbYTPjxUuL9e7X9MTNxkqFa3L5QV7jzrgY" data-acceptuiformbtntxt="Submit" data-acceptuiformheadertxt="Card information" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
+                                            <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                     </div>
-                                @endif                                
+                                @endif
                             </form>
                         </div>
                     </div>
@@ -277,6 +278,7 @@
                     );
                     i = i + 1;
                 }
+                clearFormData();
             } else {
                 paymentFormUpdate(response.opaqueData);
             }
@@ -284,7 +286,13 @@
         function paymentFormUpdate(opaqueData) {
             document.querySelector('#paymentButton').style.display = 'block';
             document.querySelector('#AcceptUI').style.display = 'none';
+            document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
             document.getElementById('checkout-form').submit();
+        }
+        function clearFormData() {
+            document.querySelector('#paymentButton').style.display = 'block';
+            document.querySelector('#AcceptUI').style.display = 'none';
+            document.querySelector('input[name="transaction_details"]').value = '';
         }
     </script>
     <script>

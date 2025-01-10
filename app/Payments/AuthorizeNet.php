@@ -34,24 +34,22 @@ class AuthorizeNet extends Payment
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
         $merchantAuthentication->setName($this->config['loginId']);
         $merchantAuthentication->setTransactionKey($this->config['transactionKey']);
-        \Log::info(request()->input('transactionId'));
-        $refId = 'ref' . time();
 
-        $opaqueData = new AnetAPI\OpaqueDataType();
-        $opaqueData->setDataDescriptor('COMMON.ACCEPT.INAPP.PAYMENT');
-        $opaqueData->setDataValue(request()->input('transactionId'));
+        $opaqueData = json_decode(request()->input('transaction_details'),true);
+        $opaqueDataType = new AnetAPI\OpaqueDataType();
+        $opaqueDataType->setDataDescriptor($opaqueData['dataDescriptor']);
+        $opaqueDataType->setDataValue($opaqueData['dataValue']);
 
-        $paymentOne = new AnetAPI\PaymentType();
-        $paymentOne->setOpaqueData($opaqueData);
+        $payment = new AnetAPI\PaymentType();
+        $payment->setOpaqueData($opaqueDataType);
 
         $transactionRequestType = new AnetAPI\TransactionRequestType();
         $transactionRequestType->setTransactionType("authCaptureTransaction");
         $transactionRequestType->setAmount($orderAmount);
-        $transactionRequestType->setPayment($paymentOne);
+        $transactionRequestType->setPayment($payment);
 
         $request = new AnetAPI\CreateTransactionRequest();
         $request->setMerchantAuthentication($merchantAuthentication);
-        $request->setRefId($refId);
         $request->setTransactionRequest($transactionRequestType);
 
         $controller = new AnetController\CreateTransactionController($request);
@@ -71,7 +69,7 @@ class AuthorizeNet extends Payment
             if ($response->getMessages()->getResultCode() == "Ok") {
                 $tresponse = $response->getTransactionResponse();
                 if ($tresponse != null && $tresponse->getMessages() != null) {
-                    return route('payments.success', ['transactionId' => $tresponse->getTransId()]);
+                    return route('payments.success', ['paymentId' => encrypt($payment->id)]);
                 } else {
                     return route('payments.cancel',['paymentId' => encrypt($payment->id)]);
                 }
