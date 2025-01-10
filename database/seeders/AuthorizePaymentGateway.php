@@ -61,6 +61,12 @@ class AuthorizePaymentGateway extends Seeder
                 'field_name' => 'transactionKey',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
             ],
+            [
+                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::AUTHORIZE_NET)->value('id'),
+                'label' => 'Public Client Key',
+                'field_name' => 'clientKey',
+                'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET,
+            ],
         ];
 
         array_walk(

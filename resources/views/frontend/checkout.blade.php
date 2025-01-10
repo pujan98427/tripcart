@@ -245,7 +245,7 @@
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                         @if ($show_authorize_button)
-                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="{{ $authorize_net_keys['loginId'] }}" data-clientkey="{{ $authorize_net_keys['transactionKey'] }}" data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}" data-acceptuiformheadertxt="Card information" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
+                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="{{ $authorize_net_keys['loginId'] }}" data-clientkey="{{ $authorize_net_keys['clientKey'] }}" data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}" data-acceptuiformheadertxt="{{ $translations['Card Information'] }}" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
                                                 <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
                                                 {{ $translations['Book Now'] }}
                                             </x-button>
@@ -271,7 +271,7 @@
     @if (env('APP_ENV') == 'production')
         <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8" id="authorizenet-acceptui-js"></script>
     @else
-        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" ></script>
+        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js"></script>
     @endif
     <script>
         window.anetResponseHandler = response => {
@@ -296,8 +296,6 @@
             document.getElementById('checkout-form').submit();
         }
         function clearFormData() {
-            document.querySelector('#paymentButton').style.display = 'block';
-            document.querySelector('#AcceptUI').style.display = 'none';
             document.querySelector('input[name="transaction_details"]').value = '';
         }
     </script>
