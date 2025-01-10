@@ -12,6 +12,7 @@ use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
+use App\Http\Controllers\CustomPayment\CustomPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -468,8 +469,16 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     });
 
     /**
-     * CustomForm APIs
+     * Custom Payments
      */
+    Route::controller(CustomPaymentController::class)
+        ->prefix('custom-payments')
+        ->as('custom-payments.')
+        ->group(function () {
+            Route::post('/', 'index')->name('index');
+            Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
+            Route::delete('/{booking_code}', 'destroy')->name('destroy');
+        });
     Route::controller(CustomBookingController::class)
         ->prefix('custom-bookings')
         ->as('custom-bookings.')

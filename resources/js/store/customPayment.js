@@ -2,7 +2,8 @@ import { computed, ref, watch } from "vue";
 import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
-import { fetchBasicTours, customBooking } from "@/services/trip";
+import { fetchBasicTours } from "@/services/trip";
+import { customBooking } from "@/services/custom-booking";
 import { useAuthStore } from "@/store/useAuthStore";
 export const customPayment = defineStore("customPayment", () => {
     const toast = createToaster();

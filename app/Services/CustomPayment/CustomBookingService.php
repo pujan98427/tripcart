@@ -24,7 +24,26 @@ class CustomBookingService
     {
         $this->customBookingRepository = $customBookingRepository;
     }
-
+    public function filters($request)
+    {
+        return $this->customBookingRepository->filters($request);
+    }
+    public function destroy($bookingCode)
+    {
+        $customBooking = $this->customBookingRepository->destroy($bookingCode);
+        if ($customBooking) {
+            return ApiResponse::success([], "The custom payment has been successfully deleted.");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
+    public function bulkDelete($bookingCodes)
+    {
+        $customBooking = $this->customBookingRepository->bulkDelete($bookingCodes);
+        if ($customBooking) {
+            return ApiResponse::success([], "The custom payments has been successfully deleted.");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
     /**
      * Create a payment link based on the provided request data.
      *

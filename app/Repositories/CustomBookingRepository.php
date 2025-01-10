@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\Trip;
@@ -12,6 +13,31 @@ use Illuminate\Support\Facades\Log;
 
 class CustomBookingRepository
 {
+    public function filters($request)
+    {
+        try {
+            $bookings = CustomBooking::with(['trip', 'leadTraveler'])->paginate(10);
+            return $bookings ? CustomPaymentResource::collection($bookings) : [];
+        } catch (\Exception $e) {
+            Log::error('Error filtering custom booking: ' . $e->getMessage());
+        }
+    }
+    public function destroy($bookingCode)
+    {
+        try {
+            return CustomBooking::where('booking_code', $bookingCode)->delete();
+        } catch (\Exception $e) {
+            Log::error('Error destroy custom booking: ' . $e->getMessage());
+        }
+    }
+    public function bulkDelete($bookingCodes)
+    {
+        try {
+            return CustomBooking::whereIn('booking_code', $bookingCodes)->delete();
+        } catch (\Exception $e) {
+            Log::error('Error destroy custom booking: ' . $e->getMessage());
+        }
+    }
     /**
      * Create a custom booking.
      *
@@ -83,7 +109,7 @@ class CustomBookingRepository
         }
 
         $payload['booking_code'] = $this->generatePaymentFlag(20);
-        $payload['payment_flag'] = $this->generatePaymentFlag(50);
+        $payload['payment_flag'] = $this->generatePaymentFlag(10);
         $payload['agency_id'] = userAgency('id');
 
         return $payload;

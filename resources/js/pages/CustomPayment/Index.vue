@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
@@ -13,37 +13,71 @@ import EmptyCase from "@/components/EmptyCase.vue";
 import Pagination from "@/components/Pagination.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import { createToaster } from "@/toast";
 import { useRouter } from "vue-router";
-
+import {
+    customPaymentLists,
+    deleteCustomPayment,
+    deleteCustomBulkPayment,
+} from "@/services/custom-booking";
+const authStore = useAuthStore();
 const loading = ref(false);
+const customPayments = ref({});
 const show_delete_modal = ref(false);
 const emptyMessage = ref({
     title: "You haven't created any custom payments yet.",
 });
 const router = useRouter();
-
-function getCustomPayments() {
-    loading.value = true;
-    setTimeout(() => {
-        loading.value = false;
-    }, 2000);
-}
-
+const toast = createToaster();
+const filters = ref({
+    perPage: 10,
+    page: 1,
+    searchKey: "",
+});
+const isAllSelected = ref(false);
+const codeToBeDelete = ref("");
+const checkedPayments = ref([]);
 function addCustomPayment() {
     router.push({
         name: "custom-payment-create",
     });
 }
 
-function toggleDeleteModal() {
+function toggleDeleteModal(bookingCode = "") {
+    codeToBeDelete.value = bookingCode;
     show_delete_modal.value = !show_delete_modal.value;
 }
 
-function confirmDelete() {
-    show_delete_modal.value = false;
-}
+const confirmDelete = async () => {
+    try {
+        console.log(checkedPayments.value, codeToBeDelete.value);
+        if (codeToBeDelete.value) {
+            const response = await deleteCustomPayment(codeToBeDelete.value);
+            if (response.data.status == "success") {
+                await fetchCustomPaymentLists();
+                toast.success(response?.data?.message);
+                codeToBeDelete.value = "";
+            }
+        } else if (checkedPayments.value.length) {
+            const response = await deleteCustomBulkPayment(
+                checkedPayments.value,
+            );
+            if (response.data.status == "success") {
+                await fetchCustomPaymentLists();
+                toast.success(response?.data?.message);
+                checkedPayments.value = [];
+            }
+        }
+    } catch (error) {
+        console.log("An error occurred. Please try again later.");
+    } finally {
+        show_delete_modal.value = false;
+    }
+};
 
 function cancelDelete() {
+    codeToBeDelete.value = "";
     show_delete_modal.value = false;
 }
 
@@ -51,9 +85,59 @@ function cancelDeleteSelected() {
     show_delete_modal.value = false;
 }
 
-onMounted(() => {
-    getCustomPayments();
+const checkAllTrips = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedPayments.value = customPayments.value?.data.map(
+            (payment) => payment.booking_code,
+        );
+    } else {
+        checkedPayments.value = [];
+    }
+};
+const isAllChecked = computed(() => {
+    return checkedPayments.value.length === customPayments.value?.data?.length;
 });
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filters.value.page = filters.value.page - 1;
+            break;
+        case "page":
+            filters.value.page = page_no;
+            break;
+        case "next":
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
+onMounted(async () => {
+    fetchCustomPaymentLists();
+});
+const fetchCustomPaymentLists = async () => {
+    try {
+        loading.value = true;
+        const response = await customPaymentLists({ ...filters.value });
+        customPayments.value = response.data ?? {};
+        loading.value = false;
+    } catch (error) {
+    } finally {
+        loading.value = false;
+    }
+};
+watch(
+    filters,
+    () => {
+        fetchCustomPaymentLists();
+    },
+    {
+        deep: true,
+    },
+);
 </script>
 
 <template>
@@ -68,12 +152,14 @@ onMounted(() => {
                             <h1 class="text-3xl">Custom Payments</h1>
                             <span
                                 class="text-xs font-semibold text-white py-0.5 px-3 rounded-full bg-alert-green"
-                                >120</span
+                                >{{ customPayments?.meta?.total ?? 0 }}</span
                             >
                         </div>
                         <div class="flex gap-2">
-                            <SearchField class="max-w-[280px] w-full h-full" />
-
+                            <SearchField
+                                class="max-w-[280px] w-full h-full"
+                                v-model="filters.searchKey"
+                            />
                             <Button
                                 classes="py-[11px] gap-2 inline-flex items-center px-6 text-sm"
                                 @click="addCustomPayment"
@@ -93,11 +179,10 @@ onMounted(() => {
                             v-else
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <EmptyCase
-                                v-if="false"
-                                :title="emptyMessage.title"
-                            />
-                            <table v-else class="w-full rounded-lg">
+                            <table
+                                v-if="customPayments?.data"
+                                class="w-full rounded-lg"
+                            >
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -110,6 +195,9 @@ onMounted(() => {
                                                     id="checkAllCustomPayments"
                                                     class="hidden select-all-checkbox"
                                                     type="checkbox"
+                                                    :checked="isAllChecked"
+                                                    @click="checkAllTrips"
+                                                    v-model="isAllSelected"
                                                 />
                                                 <label
                                                     for="checkAllCustomPayments"
@@ -159,7 +247,12 @@ onMounted(() => {
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="index in 10" :key="index">
+                                    <template
+                                        v-for="(
+                                            payment, index
+                                        ) in customPayments.data"
+                                        :key="index"
+                                    >
                                         <transition-group
                                             name="slide-up"
                                             appear
@@ -179,8 +272,20 @@ onMounted(() => {
                                                             <input
                                                                 class="hidden simple-checkbox"
                                                                 type="checkbox"
+                                                                :id="
+                                                                    payment.booking_code
+                                                                "
+                                                                :value="
+                                                                    payment.booking_code
+                                                                "
+                                                                v-model="
+                                                                    checkedPayments
+                                                                "
                                                             />
                                                             <label
+                                                                :for="
+                                                                    payment.booking_code
+                                                                "
                                                                 class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                             ></label>
                                                         </span>
@@ -188,7 +293,10 @@ onMounted(() => {
                                                             class="line-clamp-2 hover:text-primary-100"
                                                             :to="`#`"
                                                         >
-                                                            Luxury Villa in Bali
+                                                            {{
+                                                                payment.trip
+                                                                    .name
+                                                            }}
                                                         </router-link>
                                                     </div>
                                                 </td>
@@ -196,41 +304,72 @@ onMounted(() => {
                                                     class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[160px] text-sm text-base-70 text-left"
                                                 >
                                                     <span class="line-clamp-2">
-                                                        Walter Smith
+                                                        {{
+                                                            payment
+                                                                ?.lead_traveler
+                                                                ?.first_name
+                                                        }}
+                                                        {{
+                                                            payment
+                                                                ?.lead_traveler
+                                                                ?.last_name
+                                                        }}
                                                     </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[182px] text-sm text-base-70 text-left"
                                                 >
                                                     <span class="line-clamp-2">
-                                                        name@website.com
+                                                        {{
+                                                            payment
+                                                                ?.lead_traveler
+                                                                ?.email
+                                                        }}
                                                     </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-sm text-base-70 text-center"
                                                 >
-                                                    <span> 4 </span>
+                                                    <span>
+                                                        {{
+                                                            payment.max_travelers
+                                                        }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-sm text-base-70 text-center"
                                                 >
-                                                    <span> $2000 </span>
+                                                    <span>
+                                                        {{
+                                                            authStore?.user
+                                                                ?.currency
+                                                        }}{{ payment.price }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-sm text-base-70 text-left"
                                                 >
-                                                    <span> Custom </span>
+                                                    <span>
+                                                        {{
+                                                            payment.payment_type ==
+                                                            0
+                                                                ? "Group Payment"
+                                                                : "Individual Payment"
+                                                        }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap"
                                                 >
                                                     <span
-                                                        v-if="true"
+                                                        v-if="
+                                                            payment.isCompleted
+                                                        "
                                                         class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                                         >Paid</span
                                                     >
                                                     <span
-                                                        v-if="false"
+                                                        v-else
                                                         class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-yellow bg-[#F790091A]"
                                                         >Pending</span
                                                     >
@@ -256,7 +395,9 @@ onMounted(() => {
                                                         <button
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
-                                                                toggleDeleteModal
+                                                                toggleDeleteModal(
+                                                                    payment.booking_code,
+                                                                )
                                                             "
                                                         >
                                                             <DeleteSvg />
@@ -276,12 +417,16 @@ onMounted(() => {
                                     </template>
                                 </tbody>
                             </table>
+                            <EmptyCase v-else :title="emptyMessage.title" />
                         </div>
                     </transition>
-                    <!-- <Pagination
-                        v-if="true"
+                    <Pagination
+                        v-if="customPayments?.meta"
+                        :meta="customPayments.meta"
                         :class="'pb-0'"
-                    ></Pagination> -->
+                        :links="customPayments.links"
+                        @buttonClicked="paginationData"
+                    ></Pagination>
                     <transition
                         enter-active-class="transition ease-out duration-100"
                         enter-from-class="transform opacity-0 scale-95"
@@ -305,9 +450,10 @@ onMounted(() => {
                         leave-to-class="opacity-0 translate-y-10"
                     >
                         <MultiDelete
-                            v-if="false"
+                            v-if="checkedPayments.length > 0"
+                            :imageIds="checkedPayments"
                             @deleteClicked="toggleDeleteModal"
-                            @deleteCancelled="cancelDeleteSelected"
+                            @deleteCancelled="cancelDelete"
                         ></MultiDelete>
                     </transition>
                 </div>
