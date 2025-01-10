@@ -35,6 +35,7 @@ export type Coupon = {
     usage_limit: number;
     usage_limit_per_user: number;
     max_amount?: number | null;
+    one_time_use: boolean;
     status: string;
     created_at: string;
     updated_at: string;

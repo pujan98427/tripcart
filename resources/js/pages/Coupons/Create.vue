@@ -513,7 +513,9 @@ onBeforeMount(async () => {
                                     </label>
                                 </div>
                                 <div class="max-w-[200px] flex items-center">
-                                    <SwitchToggle />
+                                    <SwitchToggle
+                                        v-model="coupon.one_time_use"
+                                    />
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
