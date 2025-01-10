@@ -309,17 +309,19 @@ function orderCategories(): void {
                                         v-if="newCategory.name !== false"
                                     >
                                         <td class="px-6 py-4">
-                                            <input
-                                                v-model="newCategory.name"
-                                                placeholder="Adult"
-                                                class="w-full tripCategoryTitle openInput"
-                                            />
+                                           
+                                            <Input
+                                             v-model="newCategory.name"
+                                              placeholder="Adult"
+                                                    class="w-full tripCategoryTitle openInput min-w-[200px]" 
+                                                />
                                             <ValidationError
                                                 :errors="
                                                     categoryError.name ?? []
                                                 "
                                             />
                                         </td>
+                                        <td class="px-6 py-4"></td>
                                         <td class="px-6 py-4"></td>
                                         <td
                                             class="px-6 py-4 flex items-center space-x-2"
