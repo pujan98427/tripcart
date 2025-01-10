@@ -244,10 +244,12 @@
                                         <x-button class="py-3 w-full px-4" id="paymentButton">
                                             {{ $translations['Book Now'] }}
                                         </x-button>
-                                        <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="29VN9gxtk" data-clientkey="6Eev25k3zpW2zXT96X6SHk854h553PgbYTPjxUuL9e7X9MTNxkqFa3L5QV7jzrgY" data-acceptuiformbtntxt="Submit" data-acceptuiformheadertxt="Card information" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
-                                            <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
-                                            {{ $translations['Book Now'] }}
-                                        </x-button>
+                                        @if ($show_authorize_button)
+                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="{{ $authorize_net_keys['loginId'] }}" data-clientkey="{{ $authorize_net_keys['transactionKey'] }}" data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}" data-acceptuiformheadertxt="Card information" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
+                                                <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
+                                                {{ $translations['Book Now'] }}
+                                            </x-button>
+                                        @endif
                                     </div>
                                 @endif
                             </form>
@@ -266,11 +268,11 @@
 @endsection
 
 @push('scripts')
-{{-- <script type="text/javascript"
-    src="https://js.authorize.net/v3/AcceptUI.js"
-    charset="utf-8" id="authorizenet-acceptui-js">
-</script> --}}
-    <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" ></script>
+    @if (env('APP_ENV') == 'production')
+        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8" id="authorizenet-acceptui-js"></script>
+    @else
+        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" ></script>
+    @endif
     <script>
         window.anetResponseHandler = response => {
             if (response.messages.resultCode === "Error") {
