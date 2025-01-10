@@ -234,6 +234,9 @@ export const customPayment = defineStore("customPayment", () => {
                     formField.value = { ...response.data.data.booking };
                     paymentLink.value = response.data.data.booking.payment_link
                     bookingCode.value = response.data.data.booking.booking_code
+                    dateSlot.value.start_at = response.data.data.booking.start_at?new Date(response.data.data.booking.start_at):'';
+                    dateSlot.value.end_at = response.data.data.booking.end_at?new Date(response.data.data.booking.end_at):'';       
+                    timeSlot.value = convertTo12HourFormat(response.data.data.booking.time);
                 }
             } catch (error) {
             } finally {
