@@ -22,6 +22,7 @@ import ValidationError from "@/components/ValidationError.vue";
 const customPaymentService = customPayment();
 const isCopied = ref(false);
 onMounted(async () => {
+    customPaymentService.$reset()
     await customPaymentService.fetchTours();
 });
 
@@ -556,6 +557,56 @@ function copyToClipboard() {
                                 </div>
                             </div>
                         </div>
+                        <div
+                            v-if="customPaymentService.paymentLink"
+                            class="border-b border-base-20 pb-8 mb-8 relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
+                        >
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[280px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="text-sm font-semibold text-base-100"
+                                        for="payment_link"
+                                    >
+                                        Payment Link
+                                    </label>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="relative">
+                                        <Input
+                                            id="custom_payment_link"
+                                            class="w-full"
+                                            type="text"
+                                            readonly
+                                            :value="
+                                                customPaymentService.paymentLink
+                                            "
+                                        />
+                                        <div
+                                            class="flex absolute top-1/2 transform -translate-y-1/2 right-[14px]"
+                                        >
+                                            <PreviewLink :url="`#`" class="" />
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
+                                        @click="copyToClipboard"
+                                    >
+                                        <CheckIcon
+                                            class="w-4 h-4 inline-block absolute top-1/2 transform -translate-y-1/2 left-0"
+                                            v-if="isCopied"
+                                        />
+                                        <span
+                                            class="ml-0 transition-[margin]"
+                                            :class="{ 'ml-6': isCopied }"
+                                        >
+                                            Click to Copy
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                         <Button
                             button-type="submit"
                             class="flex py-3 px-6"
@@ -572,56 +623,6 @@ function copyToClipboard() {
                             Create Payment Link
                         </Button>
                     </form>
-                    <div
-                        v-if="customPaymentService.paymentLink"
-                        class="relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
-                    >
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[280px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="payment_link"
-                                >
-                                    Payment Link
-                                </label>
-                            </div>
-                            <div class="flex-1">
-                                <div class="relative">
-                                    <Input
-                                        id="custom_payment_link"
-                                        class="w-full"
-                                        type="text"
-                                        readonly
-                                        :value="
-                                            customPaymentService.paymentLink
-                                        "
-                                    />
-                                    <div
-                                        class="flex absolute top-1/2 transform -translate-y-1/2 right-[14px]"
-                                    >
-                                        <PreviewLink :url="`#`" class="" />
-                                    </div>
-                                </div>
-                                <button
-                                    class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
-                                    @click="copyToClipboard"
-                                >
-                                    <CheckIcon
-                                        class="w-4 h-4 inline-block absolute top-1/2 transform -translate-y-1/2 left-0"
-                                        v-if="isCopied"
-                                    />
-                                    <span
-                                        class="ml-0 transition-[margin]"
-                                        :class="{ 'ml-6': isCopied }"
-                                    >
-                                        Click to Copy
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </section>
         </main>

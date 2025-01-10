@@ -16,7 +16,23 @@ class CustomBookingRepository
     public function filters($request)
     {
         try {
-            $bookings = CustomBooking::with(['trip', 'leadTraveler'])->paginate(10);
+            $searchKey = $request->input('searchKey');
+            $bookings = CustomBooking::with(['trip', 'leadTraveler'])
+                ->when($searchKey, function ($query, $searchKey) {
+                    $isMultipleWords = str_contains(trim($searchKey), ' ');
+                    $query->whereHas('leadTraveler', function ($travelerQuery) use ($searchKey, $isMultipleWords) {
+                        if ($isMultipleWords) {
+                            $travelerQuery->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'LIKE', "%{$searchKey}%");
+                        } else {
+                            $travelerQuery->where('first_name', 'LIKE', "%{$searchKey}%")
+                                ->orWhere('email', 'LIKE', "%{$searchKey}%");
+                        }
+                    })
+                        ->orWhereHas('trip', function ($tripQuery) use ($searchKey) {
+                            $tripQuery->where('name', 'LIKE', "%{$searchKey}%");
+                        })
+                        ->orWhere('price', 'LIKE', "%{$searchKey}%");
+                })->orderByDesc('created_at')->paginate(10);
             return $bookings ? CustomPaymentResource::collection($bookings) : [];
         } catch (\Exception $e) {
             Log::error('Error filtering custom booking: ' . $e->getMessage());

@@ -179,10 +179,7 @@ watch(
                             v-else
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <table
-                                v-if="customPayments?.data"
-                                class="w-full rounded-lg"
-                            >
+                            <table v-if="customPayments?.data?.length" class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -421,7 +418,7 @@ watch(
                         </div>
                     </transition>
                     <Pagination
-                        v-if="customPayments?.meta"
+                        v-if="customPayments?.meta?.total > 10"
                         :meta="customPayments.meta"
                         :class="'pb-0'"
                         :links="customPayments.links"

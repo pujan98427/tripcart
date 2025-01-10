@@ -116,7 +116,7 @@ export const customPayment = defineStore("customPayment", () => {
             time: '',
             max_travelers: '',
             current_travelers: '',
-            payment_type: '',
+            payment_type: 0,
             price: '',
             lead_traveler: {
                 first_name: '',
