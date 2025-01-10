@@ -23,7 +23,7 @@ const customPaymentService = customPayment();
 const isCopied = ref(false);
 onBeforeMount(async () => {
     customPaymentService.$reset();
-    if(customPaymentService.isUpdate){
+    if (customPaymentService.isUpdate) {
         await customPaymentService.mapFields();
     }
 });
@@ -33,13 +33,25 @@ onMounted(async () => {
 
 function copyToClipboard() {
     const inputText = document.getElementById("custom_payment_link");
-    inputText.select();
-    inputText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(inputText.value);
-    isCopied.value = true;
-    setTimeout(() => {
-        isCopied.value = false;
-    }, 3000);
+    if (inputText) {
+        inputText.select();
+        inputText.setSelectionRange(0, inputText.value.length);
+        try {
+            const successful = document.execCommand("copy");
+            if (!successful) {
+                console.error("Failed to copy text");
+            }
+        } catch (err) {
+            console.error("Error copying text to clipboard:", err);
+        }
+        isCopied.value = true;
+        setTimeout(() => {
+            isCopied.value = false;
+            console.log("Copied state reset");
+        }, 3000);
+    } else {
+        console.error('Element with ID "custom_payment_link" not found.');
+    }
 }
 </script>
 
@@ -161,7 +173,10 @@ function copyToClipboard() {
                                         class="border-t border-base-20 mb-2 min-h-[120px]"
                                     >
                                         <Editor
-                                            :note="customPaymentService.formField.description"
+                                            :note="
+                                                customPaymentService.formField
+                                                    .description
+                                            "
                                             @save-note="
                                                 customPaymentService.saveDescription
                                             "
@@ -592,6 +607,7 @@ function copyToClipboard() {
                                         </div>
                                     </div>
                                     <button
+                                        type="button"
                                         class="relative text-sm font-medium text-primary-100 mt-2 underline decoration-solid underline-offset-4 hover:underline-offset-[6px]"
                                         @click="copyToClipboard"
                                     >
@@ -622,7 +638,11 @@ function copyToClipboard() {
                                     customPaymentService.loadingStatus.booking
                                 "
                             />
-                            {{ customPaymentService.bookingCode?'Update Payment':'Create Payment Link' }}
+                            {{
+                                customPaymentService.bookingCode
+                                    ? "Update Payment"
+                                    : "Create Payment Link"
+                            }}
                         </Button>
                     </form>
                 </div>
