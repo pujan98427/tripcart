@@ -151,7 +151,7 @@ class CustomBookingRepository
         }
         if ($isCreate) {
             $payload['booking_code'] = $this->generatePaymentFlag(20);
-            $payload['payment_flag'] = $this->generatePaymentFlag(10);
+            $payload['payment_flag'] = $this->generatePaymentFlag(15);
             $payload['agency_id'] = userAgency('id');
         }
         return $payload;

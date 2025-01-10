@@ -602,7 +602,12 @@ function copyToClipboard() {
                                         <div
                                             class="flex absolute top-1/2 transform -translate-y-1/2 right-[14px]"
                                         >
-                                            <PreviewLink :url="`#`" class="" />
+                                            <PreviewLink
+                                                :url="
+                                                    customPaymentService.paymentLink
+                                                "
+                                                class=""
+                                            />
                                         </div>
                                     </div>
                                     <button
