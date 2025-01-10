@@ -37,9 +37,9 @@ onMounted(() => {
                 <div class="max-w-[1169px] px-8 py-6 bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Upcoming Tours</h1>
-                        <div class="flex items-center gap-3">
+                        <div class="flex flex-wrap items-center gap-3">
                             <div
-                                class="flex items-center rounded border border-base-30"
+                                class="flex flex-wrap items-center rounded border border-base-30"
                             >
                                 <label
                                     v-for="(option, index) in filterOptions"
@@ -86,7 +86,7 @@ onMounted(() => {
                                     <li
                                         v-for="i in 5"
                                         :key="i"
-                                        class="group flex justify-between items-center gap-6 rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
+                                        class="group flex justify-between items-center gap-6 max-[1200px]:w-fit rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
                                         <div
                                             class="text-center text-base-100 py-2 pr-6 border-r min-w-[65px] border-base-20 group-hover:text-primary-100 transition-colors"
@@ -151,7 +151,7 @@ onMounted(() => {
                                                     class="w-16 h-16 rounded-lg"
                                                 />
                                             </span>
-                                            <h2 class="line-clamp-2">
+                                            <h2 class="line-clamp-2 text-lg text-base-100">
                                                 Discover Nepal: Ancient
                                                 Heritage, Scenic Trails, and
                                                 Himalayan Views - 10 Days
