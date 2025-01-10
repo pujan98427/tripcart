@@ -308,9 +308,7 @@ class TripSummary extends Component
         }
     }
 
-
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
-
     {
         return view('livewire.trip-summary');
     }
