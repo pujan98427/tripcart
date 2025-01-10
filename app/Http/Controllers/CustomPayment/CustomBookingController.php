@@ -21,7 +21,7 @@ class CustomBookingController extends Controller
     public function __construct(CustomBookingService $customBookingService)
     {
         $this->customBookingService = $customBookingService;
-    }    
+    }
     /**
      * Store a new booking and generate a payment link.
      *
@@ -31,5 +31,9 @@ class CustomBookingController extends Controller
     public function store(CustomBookingRequest $request)
     {
         return $this->customBookingService->createPaymentLink($request);
+    }
+    public function update($bookingCode, CustomBookingRequest $request)
+    {
+        return $this->customBookingService->updatePayment($bookingCode, $request);
     }
 }

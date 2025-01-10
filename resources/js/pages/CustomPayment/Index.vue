@@ -179,7 +179,10 @@ watch(
                             v-else
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                            <table v-if="customPayments?.data?.length" class="w-full rounded-lg">
+                            <table
+                                v-if="customPayments?.data?.length"
+                                class="w-full rounded-lg"
+                            >
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
@@ -377,7 +380,12 @@ watch(
                                                     <span class="space-x-4">
                                                         <router-link
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                            :to="`#`"
+                                                            :to="{
+                                                                name: 'custom-payment-update',
+                                                                params: {
+                                                                    code: payment.booking_code,
+                                                                },
+                                                            }"
                                                         >
                                                             <EditSvg />
                                                             <span

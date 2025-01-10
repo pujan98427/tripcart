@@ -17,7 +17,7 @@ class CustomBookingRepository
     {
         try {
             $searchKey = $request->input('searchKey');
-            $bookings = CustomBooking::with(['trip', 'leadTraveler'])
+            $bookings = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])
                 ->when($searchKey, function ($query, $searchKey) {
                     $isMultipleWords = str_contains(trim($searchKey), ' ');
                     $query->whereHas('leadTraveler', function ($travelerQuery) use ($searchKey, $isMultipleWords) {
@@ -41,7 +41,16 @@ class CustomBookingRepository
     public function destroy($bookingCode)
     {
         try {
-            return CustomBooking::where('booking_code', $bookingCode)->delete();
+            return CustomBooking::filterByUserAgency()->where('booking_code', $bookingCode)->delete();
+        } catch (\Exception $e) {
+            Log::error('Error destroy custom booking: ' . $e->getMessage());
+        }
+    }
+    public function show($bookingCode)
+    {
+        try {
+            $booking = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])->where('booking_code', $bookingCode)->first();
+            return $booking ? CustomPaymentResource::collection([$booking])[0] : [];
         } catch (\Exception $e) {
             Log::error('Error destroy custom booking: ' . $e->getMessage());
         }
@@ -49,7 +58,7 @@ class CustomBookingRepository
     public function bulkDelete($bookingCodes)
     {
         try {
-            return CustomBooking::whereIn('booking_code', $bookingCodes)->delete();
+            return CustomBooking::filterByUserAgency()->whereIn('booking_code', $bookingCodes)->delete();
         } catch (\Exception $e) {
             Log::error('Error destroy custom booking: ' . $e->getMessage());
         }
@@ -69,6 +78,23 @@ class CustomBookingRepository
             $this->attachLeadTraveler($request, $customBooking);
             DB::commit();
             return $customBooking;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error creating custom booking: ' . $e->getMessage());
+        }
+    }
+    public function updatePayment($bookingCode, $request): ?CustomBooking
+    {
+        DB::beginTransaction();
+        try {
+            $customBooking = CustomBooking::filterByUserAgency()->where('booking_code', $bookingCode)->first();
+            if ($customBooking) {
+                $customBooking->fill($this->prepareBookingPayload($request, false))->save();
+                CustomBookingTraveler::where('custom_booking_id', $customBooking->id)->delete();
+                $this->attachLeadTraveler($request, $customBooking);
+            }
+            DB::commit();
+            return $customBooking->refresh();
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error creating custom booking: ' . $e->getMessage());
@@ -100,7 +126,7 @@ class CustomBookingRepository
      * @param mixed $request
      * @return array
      */
-    private function prepareBookingPayload($request): array
+    private function prepareBookingPayload($request, $isCreate = true): array
     {
         $payload = $request->only([
             'title',
@@ -123,11 +149,11 @@ class CustomBookingRepository
                 $payload['trip_id'] = $trip->id;
             }
         }
-
-        $payload['booking_code'] = $this->generatePaymentFlag(20);
-        $payload['payment_flag'] = $this->generatePaymentFlag(10);
-        $payload['agency_id'] = userAgency('id');
-
+        if ($isCreate) {
+            $payload['booking_code'] = $this->generatePaymentFlag(20);
+            $payload['payment_flag'] = $this->generatePaymentFlag(10);
+            $payload['agency_id'] = userAgency('id');
+        }
         return $payload;
     }
 
@@ -143,7 +169,6 @@ class CustomBookingRepository
         if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
             $leadTraveler = $request->lead_traveler;
             $leadTraveler['custom_booking_id'] = $customBooking->id;
-
             CustomBookingTraveler::create($leadTraveler);
         }
     }

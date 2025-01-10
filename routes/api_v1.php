@@ -477,6 +477,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->group(function () {
             Route::post('/', 'index')->name('index');
             Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
+            Route::get('/{booking_code}', 'show')->name('show');
             Route::delete('/{booking_code}', 'destroy')->name('destroy');
         });
     Route::controller(CustomBookingController::class)
@@ -484,5 +485,6 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->as('custom-bookings.')
         ->group(function () {
             Route::post('/', 'store')->name('store');
+            Route::post('/{bookingCode}', 'update')->name('update');
         });
 });

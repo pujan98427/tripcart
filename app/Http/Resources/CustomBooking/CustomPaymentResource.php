@@ -2,11 +2,13 @@
 
 namespace App\Http\Resources\CustomBooking;
 
+use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CustomPaymentResource extends JsonResource
 {
+    use AgencyHomePage;
     /**
      * Transform the resource into an array.
      *
@@ -25,7 +27,7 @@ class CustomPaymentResource extends JsonResource
             'booking_code' => $this->booking_code,
             'title' => $this->title,
             'trip' => $trip,
-            'description' => $this->description,
+            'description' => is_string($this->description) ? json_decode($this->description): $this->description,
             'start_at' => $this->start_at,
             'end_at' => $this->end_at,
             'time' => $this->time,
@@ -33,7 +35,8 @@ class CustomPaymentResource extends JsonResource
             'isCompleted' => $this->max_travelers === $this->current_travelers,
             'payment_type' => $this->payment_type,
             'price' => $this->price,
-            'lead_traveler' => new LeadTravelerResource($this->whenLoaded('leadTraveler'))
+            'lead_traveler' => new LeadTravelerResource($this->whenLoaded('leadTraveler')),
+            'payment_link'=>trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
         ];
     }
 }

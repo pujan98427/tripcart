@@ -6,6 +6,9 @@ export async function customPaymentLists(payload = {}) {
 export async function deleteCustomPayment(bookingCode) {
     return await Api().delete(`/custom-payments/${bookingCode}`);
 }
+export async function showCustomPayment(bookingCode) {
+    return await Api().get(`/custom-payments/${bookingCode}`);
+}
 export async function deleteCustomBulkPayment(bookingCodes = []) {
     return await Api().post(`/custom-payments/bulk-delete`, {
         bookingCodes: bookingCodes,
@@ -13,4 +16,7 @@ export async function deleteCustomBulkPayment(bookingCodes = []) {
 }
 export async function customBooking(payload) {
     return await Api().post(`/custom-bookings`, { ...payload });
+}
+export async function updateCustomBooking(bookingCode, payload) {
+    return await Api().post(`/custom-bookings/${bookingCode}`, { ...payload });
 }

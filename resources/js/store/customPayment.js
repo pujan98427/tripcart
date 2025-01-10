@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { fetchBasicTours } from "@/services/trip";
-import { customBooking } from "@/services/custom-booking";
+import { customBooking, updateCustomBooking, showCustomPayment } from "@/services/custom-booking";
 import { useAuthStore } from "@/store/useAuthStore";
 export const customPayment = defineStore("customPayment", () => {
     const toast = createToaster();
@@ -35,11 +35,13 @@ export const customPayment = defineStore("customPayment", () => {
         end_at: '',
     });
     const loadingStatus = ref({
+        mapping: false,
         tourFetching: false,
         timeWatcher: false,
         booking: false,
     });
     const formField = ref({
+        booking_code: '',
         title: '',
         description: '',
         trip: '',
@@ -47,7 +49,6 @@ export const customPayment = defineStore("customPayment", () => {
         end_at: '',
         time: '',
         max_travelers: '',
-        current_travelers: '',
         payment_type: 0,
         price: '',
         lead_traveler: {
@@ -63,8 +64,12 @@ export const customPayment = defineStore("customPayment", () => {
         formField.value.description = description
     }
     const paymentLink = ref("");
+    const bookingCode = ref("");
     const currency = computed(() => {
         return authStore?.user?.currency ?? "";
+    });
+    const isUpdate = computed(() => {
+        return route.name === 'custom-payment-update';
     });
 
     watch(
@@ -108,6 +113,7 @@ export const customPayment = defineStore("customPayment", () => {
             end_at: '',
         };
         formField.value = {
+            booking_code: '',
             title: '',
             description: '',
             trip: '',
@@ -115,7 +121,6 @@ export const customPayment = defineStore("customPayment", () => {
             end_at: '',
             time: '',
             max_travelers: '',
-            current_travelers: '',
             payment_type: 0,
             price: '',
             lead_traveler: {
@@ -126,6 +131,8 @@ export const customPayment = defineStore("customPayment", () => {
                 is_lead_traveler: true
             }
         };
+        paymentLink.value = "";
+        bookingCode.value = "";
     }
 
     const validateTime = (flag = '') => {
@@ -218,6 +225,22 @@ export const customPayment = defineStore("customPayment", () => {
         }
     };
 
+    const mapFields = async () => {
+        if (route?.params?.code) {
+            loadingStatus.value.mapping = true;
+            try {
+                const response = await showCustomPayment(route.params.code);
+                if (response.data.status == 'success' && response?.data?.data?.booking) {
+                    formField.value = { ...response.data.data.booking };
+                    paymentLink.value = response.data.data.booking.payment_link
+                    bookingCode.value = response.data.data.booking.booking_code
+                }
+            } catch (error) {
+            } finally {
+                loadingStatus.value.mapping = false;
+            }
+        }
+    }
     const fetchTours = async () => {
         loadingStatus.value.tourFetching = true;
         trips.value = [];
@@ -234,12 +257,38 @@ export const customPayment = defineStore("customPayment", () => {
     }
 
     const createPaymentLink = async () => {
+        if (bookingCode.value) {
+            return updatePayment();
+        }
         validationErrors.value = {};
         loadingStatus.value.booking = true;
         try {
             const response = await customBooking(formField.value);
             toast.success(response?.data?.message);
-            paymentLink.value = response.data.data.payment_link;
+            paymentLink.value = response.data?.data?.payment_link ?? '';
+            bookingCode.value = response.data?.data?.booking_code ?? '';
+            if (bookingCode.value) {
+                router.push({
+                    name: 'custom-payment-update',
+                    params: {
+                        code: bookingCode.value,
+                    },
+                })
+            }
+        } catch (error) {
+            validationErrors.value = error.response.data.errors;
+            toast.error("Kindly ensure all required fields are completed.");
+        } finally {
+            loadingStatus.value.booking = false;
+        }
+    }
+
+    const updatePayment = async () => {
+        validationErrors.value = {};
+        loadingStatus.value.booking = true;
+        try {
+            const response = await updateCustomBooking(bookingCode.value, formField.value);
+            toast.success(response?.data?.message);
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");
@@ -249,6 +298,8 @@ export const customPayment = defineStore("customPayment", () => {
     }
 
     return {
+        isUpdate,
+        mapFields,
         loadingStatus,
         currency,
         trips,
@@ -262,6 +313,7 @@ export const customPayment = defineStore("customPayment", () => {
         dateSlot,
         formField,
         paymentLink,
+        bookingCode,
         saveDescription,
         validateTime,
         convertTo24HourFormat,

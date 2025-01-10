@@ -12,7 +12,7 @@ import "@vuepic/vue-datepicker/dist/main.css";
 import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
 import PreviewLink from "@/components/PreviewLink.vue";
-import { ref, onMounted } from "vue";
+import { ref, onBeforeMount, onMounted } from "vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import { customPayment } from "@/store/customPayment";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -21,8 +21,13 @@ import ValidationError from "@/components/ValidationError.vue";
 
 const customPaymentService = customPayment();
 const isCopied = ref(false);
+onBeforeMount(async () => {
+    customPaymentService.$reset();
+    if(customPaymentService.isUpdate){
+        await customPaymentService.mapFields();
+    }
+});
 onMounted(async () => {
-    customPaymentService.$reset()
     await customPaymentService.fetchTours();
 });
 
@@ -156,10 +161,7 @@ function copyToClipboard() {
                                         class="border-t border-base-20 mb-2 min-h-[120px]"
                                     >
                                         <Editor
-                                            :note="
-                                                customPaymentService.formField
-                                                    .description
-                                            "
+                                            :note="customPaymentService.formField.description"
                                             @save-note="
                                                 customPaymentService.saveDescription
                                             "
@@ -620,7 +622,7 @@ function copyToClipboard() {
                                     customPaymentService.loadingStatus.booking
                                 "
                             />
-                            Create Payment Link
+                            {{ customPaymentService.bookingCode?'Update Payment':'Create Payment Link' }}
                         </Button>
                     </form>
                 </div>

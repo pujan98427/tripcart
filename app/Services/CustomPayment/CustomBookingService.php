@@ -28,6 +28,14 @@ class CustomBookingService
     {
         return $this->customBookingRepository->filters($request);
     }
+    public function show($bookingCode)
+    {
+        $booking = $this->customBookingRepository->show($bookingCode);
+        if ($booking) {
+            return ApiResponse::success(['booking' => $booking], "Payment record fetched successfully.");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
     public function destroy($bookingCode)
     {
         $customBooking = $this->customBookingRepository->destroy($bookingCode);
@@ -55,7 +63,15 @@ class CustomBookingService
         $customBooking = $this->customBookingRepository->createCustomBooking($request);
         if ($customBooking) {
             $paymentLink = trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$customBooking->payment_flag";
-            return ApiResponse::success(['payment_link' => $paymentLink], "The payment link has been successfully created.");
+            return ApiResponse::success(['booking_code' => $customBooking->booking_code, 'payment_link' => $paymentLink], "The payment link has been successfully created.");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
+    public function updatePayment($bookingCode, $request)
+    {
+        $customBooking = $this->customBookingRepository->updatePayment($bookingCode, $request);
+        if ($customBooking) {
+            return ApiResponse::success([], "Custom payment has been successfully updated.");
         }
         return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
     }

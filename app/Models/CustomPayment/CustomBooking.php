@@ -24,4 +24,8 @@ class CustomBooking extends Model
     {
         return $this->hasOne(CustomBookingTraveler::class)->where('is_lead_traveler', true);
     }
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }

@@ -230,6 +230,13 @@ let routes = [
         meta: {
             title: "Custom Payment",
         },
+    },{
+        path: "/custom/payment/:code",
+        name: "custom-payment-update",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        },
     },
     {
         path: "/leads",

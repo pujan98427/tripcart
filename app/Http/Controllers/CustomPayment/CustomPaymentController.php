@@ -31,6 +31,10 @@ class CustomPaymentController extends Controller
     {
         return view('frontend.custom-payments', compact(['paymentFlag']));
     }
+    public function show($bookingCode)
+    {
+        return $this->customBookingService->show($bookingCode);
+    }
     public function destroy($bookingCode)
     {
         return $this->customBookingService->destroy($bookingCode);
