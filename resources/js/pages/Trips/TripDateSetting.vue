@@ -357,6 +357,9 @@ async function saveDate(payload:any):void {
         }
         toast.error("Unable to save trip date");
     }
+    finally{
+        useTrip.$resetLoading()
+    }
 }
 
 const reformTripDates = (dates='')=>{
@@ -502,6 +505,7 @@ onUnmounted(() => {
         saveDate({is_toster:false});
         saveBlockDates();
     }
+    useTrip.$resetLoading()
 });
 async function fetchPriceCategory() {
     try{

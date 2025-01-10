@@ -10,6 +10,7 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { onMounted, ref, onBeforeUnmount } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
@@ -24,6 +25,7 @@ import {
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
 const loading = ref(true);
+const saveLoading = ref(false);
 const globalInfos = ref([
     "duration",
     "age-range",
@@ -69,6 +71,7 @@ const deleteTripInfo = async (slug: string, index?: number): void => {
     }
 };
 const saveInfo = async (): void => {
+    saveLoading.value = true
     try {
         infoError.value = [];
         const response = await saveTripInfo({ infos: tripinfos.value });
@@ -77,6 +80,8 @@ const saveInfo = async (): void => {
     } catch (error) {
         toast.error("Please, validate your data before saving");
         infoError.value = error.response.data.errors;
+    } finally{
+        saveLoading.value = false
     }
 };
 const addTripInfo = (): void => {
@@ -280,8 +285,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         </ButtonOutline>
 
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
-                        <Button classes="py-[7px] px-6" @click="saveInfo">
-                            Save
+                        <Button classes="flex mt-1 py-[7px] px-6" @click="saveInfo" :disabled="saveLoading">
+                            <spinner-svg1 class="mr-1 mt-0.5" v-if="saveLoading"/> Save
                         </Button>
                     </div>
                 </transition>

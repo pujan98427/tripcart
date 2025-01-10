@@ -92,7 +92,7 @@ class PaymentController extends Controller
         if(!$paymentDetail && isset($payment->booking->trip->slug)){
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
-        $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['trip','travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
         try{
