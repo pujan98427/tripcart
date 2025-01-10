@@ -50,9 +50,10 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
-    public $couponCode = 'QUASDELECTUSNULLA';
+    public $couponCode = '';
     public $selectedCoupon = null;
     public $couponDiscount = 0;
+    public $couponAlertMessage = '';
 
     public function mount(
         Trip $trip,
@@ -112,6 +113,11 @@ class TripSummary extends Component
         }
         if (isset($oldData["trip_rooms"])) {
             $this->updateTripRoomPrice($tripRooms->toArray());
+        }
+
+        if (request()->has('discount')) {
+            $this->couponCode = request()->discount;
+            $this->applyDiscountCoupon();
         }
     }
 
@@ -355,9 +361,17 @@ class TripSummary extends Component
     {
         $coupon = Coupon::where('code', $this->couponCode)->first();
         $value = $coupon->getDiscountValue($this->trip);
-        $this->selectedCoupon = json_encode(new CouponResource($coupon));
-        $this->couponDiscount = $value;
-        $this->travellerDiscount = $this->travellerDiscount + $value;
+        if ($value) {
+            $this->selectedCoupon = json_encode(new CouponResource($coupon));
+            if ($coupon->value_type === 'percentage') {
+                $this->couponDiscount = $this->travellerTotalPrice * ($value / 100);
+            } else {
+                $this->couponDiscount = $value;
+            }
+            $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
+        } else {
+            $this->couponAlertMessage = 'Invalid coupon code';
+        }
     }
 
     public function removeCoupon()

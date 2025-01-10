@@ -135,15 +135,13 @@
             @if ($selectedCoupon)
                 <?php $selectedCoupon = json_decode($selectedCoupon); ?>
                 <div class="bg-alert-green p-3">
-                    <p>{{ $selectedCoupon->title ?? '' }}</p>
+                    <p>{{ $selectedCoupon->code ?? '' }}</p>
                     <p>
                         @if ($selectedCoupon->value_type == 'fixed')
-                            {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                            -{{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
                         @elseif($selectedCoupon->value_type == 'percentage')
-                            {{ $selectedCoupon->value ?? '' }}%
-                        @endif
-                        @if ($selectedCoupon->value_type == 'percentage')
-                            ({{ $couponDiscount }})
+                            {{ $selectedCoupon->value ?? '' }}% discount
+                            (-{{ $selectedCoupon->currency }}{{ $couponDiscount }})
                         @endif
                     </p>
                 </div>
@@ -153,6 +151,11 @@
                     class="border border-[rgb(var(--base-color-30)] rounded-lg w-full p-3" wire:model="couponCode" />
                 <button class="mt-2 p-2 bg-blue-500 text-white rounded-md"
                     wire:click="applyDiscountCoupon">Apply</button>
+            @endif
+            @if ($couponAlertMessage)
+                <div class="bg-alert-red p-3">
+                    <p>{{ $couponAlertMessage }}</p>
+                </div>
             @endif
             {{-- Coupon discount end --}}
 
@@ -326,14 +329,12 @@
 
         {{-- Discount Coupon --}}
         @if ($couponDiscount)
-            <p>Discount: -
+            <p>Discount:
                 @if ($selectedCoupon->value_type == 'fixed')
-                    {{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
+                    -{{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
                 @elseif($selectedCoupon->value_type == 'percentage')
-                    {{ $selectedCoupon->value ?? '' }}%
-                @endif
-                @if ($selectedCoupon->value_type == 'percentage')
-                    ({{ $couponDiscount }})
+                    ({{ $selectedCoupon->value ?? '' }}%)
+                    -{{ $selectedCoupon->currency }}{{ $couponDiscount }}
                 @endif
             </p>
         @endif

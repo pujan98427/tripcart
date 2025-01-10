@@ -72,18 +72,18 @@ class Coupon extends Model
 
     public function getDiscountValue($trip)
     {
-        $value = 0;
+        // $value = 0;
         if ($this->isDateAvailable() || $this->isUsageLimitExceeded() || !$this->isActive() || $this->isTripExcluded($trip)) {
             return null;
         }
 
-        if ($this->value_type === 'percentage') {
-            dd('here');
-            $value = $trip->price * ($this->value / 100);
-        }
-        if ($this->value_type === 'fixed') {
-            $value = $this->value;
-        }
-        return $value;
+        // if ($this->value_type === 'percentage') {
+        //     dd('here');
+        //     $value = $trip->price * ($this->value / 100);
+        // }
+        // if ($this->value_type === 'fixed') {
+        //     $value = $this->value;
+        // }
+        return $this->value;
     }
 }
