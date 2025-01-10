@@ -19,6 +19,7 @@ import { getCoupon, getCreateMeta, saveCoupon } from "@/services/Coupon";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { onBeforeMount } from "vue";
@@ -107,7 +108,7 @@ onBeforeMount(async () => {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="border-b border-base-20">
-                    <div class="max-w-[1200px] px-8 py-6 bg-white mx-auto">
+                    <div class="max-w-[1139px] px-8 py-6 bg-white mx-auto">
                         <div class="flex items-center">
                             <router-link
                                 :to="{ name: 'coupons' }"
@@ -121,7 +122,7 @@ onBeforeMount(async () => {
                         </div>
                     </div>
                 </div>
-                <div class="max-w-[1200px] px-8 py-6 bg-white mx-auto">
+                <div class="max-w-[1139px] px-8 py-6 bg-white mx-auto">
                     <form @submit.prevent="createCoupon">
                         <div
                             class="border-b border-base-20 pb-6 mb-8 space-y-6"
@@ -485,6 +486,34 @@ onBeforeMount(async () => {
                                         type="number"
                                         v-model="coupon.usage_limit"
                                     />
+                                </div>
+                            </div>
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[200px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                        for="coupon_max_uses"
+                                    >
+                                        Limit Once Per Customer
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :centerMode="true"
+                                                :bottomMode="true"
+                                            >
+                                                Set the number of times the
+                                                coupon can be used.
+                                            </ToolTip>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="max-w-[200px] flex items-center">
+                                    <SwitchToggle />
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
