@@ -10,21 +10,34 @@
             x-ref="date"
             :value="datepickerValue"
         />
-        {{-- <input
+        <input
             type="text"
             x-on:click="showDatepicker = !showDatepicker"
             x-model="datepickerValue"
             x-on:keydown.escape="showDatepicker = false"
-            class="w-full pr-4 pl-10 py-4 font-medium leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
+            class="w-full pr-4 pl-10 py-4 font-medium leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border focus:!outline-none "
             :class="showDatepicker ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-[rgb(var(--base-color-30))]'"
             placeholder="Date"
             readonly
-        /> --}}
-
-     
-
+        />
+        <div class="absolute top-1 left-0 px-3 py-2 z-50">
+            <svg
+                class="h-6 w-6 text-[rgb(var(--base-color-100))]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+            </svg>
+        </div>
         <div
-            class="bg-white mt-4 rounded-lg  p-4 w-full border border-base-30 "
+            class="bg-white rounded-lg mt-1  p-4 w-full border border-base-30 " x-show.transition="showDatepicker"
+            x-on:click.outside="showDatepicker = false"
         >
             <div
                 class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto"
@@ -175,7 +188,7 @@
                 }
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
-                // this.datepickerValue = this.formatDateForDisplay(today);
+                this.datepickerValue = this.formatDateForDisplay(today);
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
@@ -184,9 +197,9 @@
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
-                // const [day, month, year] = this.datepickerValue.split('-');
-                // this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                // this.dispatchData();
+                const [day, month, year] = this.datepickerValue.split('-');
+                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.dispatchData();
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
