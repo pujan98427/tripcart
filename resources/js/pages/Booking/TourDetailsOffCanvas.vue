@@ -32,7 +32,7 @@ console.log(props.tourId);
                 <span v-else class="w-full block rounded-lg overflow-hidden">
                     <PlaceholderSvg class="w-full h-[236px] bg-[#E9E9E9]" />
                 </span>
-                <h3 class="text-lg font-semibold text-base-100">
+                <h3 class="text-lg leading-7 font-semibold text-base-100">
                     Everest Base Camp Trek: See the Majestic Mt. Everest - 7
                     Days
                 </h3>
@@ -57,7 +57,7 @@ console.log(props.tourId);
                 <span class="text-base-100 font-semibold">12</span>
             </div>
             <div class="space-y-3">
-                <h4>Traveller(s) Details</h4>
+                <h4>Traveller(s) Details:</h4>
                 <div class="flex items-center justify-between" v-for="index in 3" :key="index">
                     <div class="space-x-2">
                         <span class="text-sm">Sarah Carter</span>
