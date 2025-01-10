@@ -181,7 +181,7 @@ onMounted(() => {
                                             </span>
                                             <router-link
                                                 :to="`#`"
-                                                class="line-clamp-2 text-lg font-semibold hover:text-primary-100 leading-7"
+                                                class="line-clamp-2 text-lg font-semibold text-base-100 hover:text-primary-100 leading-7"
                                             >
                                                 Discover Nepal: Ancient
                                                 Heritage, Scenic Trails, and
