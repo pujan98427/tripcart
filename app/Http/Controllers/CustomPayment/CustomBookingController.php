@@ -21,12 +21,7 @@ class CustomBookingController extends Controller
     public function __construct(CustomBookingService $customBookingService)
     {
         $this->customBookingService = $customBookingService;
-    }
-
-    public function payment($paymentFlag)
-    {
-        return view('frontend.custom-payments', compact(['paymentFlag']));
-    }
+    }    
     /**
      * Store a new booking and generate a payment link.
      *
