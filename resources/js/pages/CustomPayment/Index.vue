@@ -281,12 +281,13 @@ watch(
                                                                 v-model="
                                                                     checkedPayments
                                                                 "
+                                                                :disabled="payment.current_travelers"
                                                             />
                                                             <label
                                                                 :for="
                                                                     payment.booking_code
                                                                 "
-                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer" :disabled="payment.current_travelers"
                                                             ></label>
                                                         </span>
                                                         <router-link
@@ -397,7 +398,7 @@ watch(
                                                                 Edit
                                                             </span>
                                                         </router-link>
-                                                        <button
+                                                        <button v-if="!payment.current_travelers"
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 toggleDeleteModal(
