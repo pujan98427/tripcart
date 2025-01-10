@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('custom_bookings', function (Blueprint $table) {
             $table->id();
+            $table->string('booking_code');
+            $table->foreignId('agency_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->longText('description')->nullable();
             $table->foreignId('trip_id')->constrained('trips')->onDelete('cascade');
@@ -20,7 +22,7 @@ return new class extends Migration
             $table->date('end_at')->nullable();
             $table->time('time')->nullable();
             $table->integer('max_travelers')->nullable();
-            $table->integer('current_travelers')->default(0);
+            $table->integer('current_travelers')->default(0)->nullable();
             $table->integer('payment_type')->default(0)->comment("0: Group Payment, 1: Individual Payment");
             $table->double('price')->nullable();
             $table->string('payment_flag')->nullable();

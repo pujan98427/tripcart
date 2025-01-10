@@ -16,10 +16,12 @@ import { ref, onMounted } from "vue";
 import { CheckIcon } from "@heroicons/vue/20/solid";
 import { customPayment } from "@/store/customPayment";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const customPaymentService = customPayment();
 const isCopied = ref(false);
-onMounted(async() => {
+onMounted(async () => {
     await customPaymentService.fetchTours();
 });
 
@@ -52,7 +54,9 @@ function copyToClipboard() {
                         <h2 class="text-3xl">Custom Payment</h2>
                     </div>
                     <div class="border-b border-base-20 pt-6 mb-6"></div>
-                    <form @submit.prevent="customPaymentService.createPaymentLink">
+                    <form
+                        @submit.prevent="customPaymentService.createPaymentLink"
+                    >
                         <div
                             class="border-b border-base-20 pb-8 mb-8 space-y-6"
                         >
@@ -123,7 +127,14 @@ function copyToClipboard() {
                                         id="custom_payment_title"
                                         class="w-full"
                                         placeholder="Enter title here"
-                                        type="text" required
+                                        type="text"
+                                        required
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.title
+                                        "
                                     />
                                 </div>
                             </div>
@@ -154,6 +165,13 @@ function copyToClipboard() {
                                             :gallery-image-tool="true"
                                             :autofocus="true"
                                         />
+                                        <ValidationError
+                                            :errors="
+                                                customPaymentService
+                                                    .validationErrors
+                                                    ?.description
+                                            "
+                                        />
                                     </div>
                                 </div>
                             </div>
@@ -172,17 +190,23 @@ function copyToClipboard() {
                                         :options="customPaymentService.trips"
                                         label="name"
                                         v-model="
-                                            customPaymentService.formField
-                                                .trip
+                                            customPaymentService.formField.trip
                                         "
                                         :clearable="false"
                                         class="max-w-[512px] text-sm"
-                                        placeholder="Select Tours" required
+                                        placeholder="Select Tours"
+                                        required
                                     >
                                         <template #no-options>
                                             <span></span>
                                         </template>
                                     </v-select>
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.trip
+                                        "
+                                    />
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -207,6 +231,12 @@ function copyToClipboard() {
                                         class="w-full max-w-[320px] text-sm"
                                         format="yyyy-MM-dd"
                                     />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.start_at
+                                        "
+                                    />
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -222,14 +252,19 @@ function copyToClipboard() {
                                 <div class="flex-1">
                                     <vue-date-picker
                                         v-model="
-                                            customPaymentService.dateSlot
-                                                .end_at
+                                            customPaymentService.dateSlot.end_at
                                         "
                                         :min-date="new Date()"
                                         placeholder="Select Date"
                                         :enable-time-picker="false"
                                         class="w-full max-w-[320px] text-sm"
                                         format="yyyy-MM-dd"
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.end_at
+                                        "
                                     />
                                 </div>
                             </div>
@@ -251,7 +286,12 @@ function copyToClipboard() {
                                             v-model="
                                                 customPaymentService.timeSlot
                                                     .hour
-                                            " @input="customPaymentService.validateTime('hour')"
+                                            "
+                                            @input="
+                                                customPaymentService.validateTime(
+                                                    'hour',
+                                                )
+                                            "
                                             class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
                                             type="number"
                                             placeholder="--"
@@ -261,7 +301,12 @@ function copyToClipboard() {
                                             v-model="
                                                 customPaymentService.timeSlot
                                                     .minute
-                                            " @input="customPaymentService.validateTime('minute')"
+                                            "
+                                            @input="
+                                                customPaymentService.validateTime(
+                                                    'minute',
+                                                )
+                                            "
                                             class="rounded-l-lg pl-2 pr-1 w-9 openInput remove-spin-button placeholder-base-100"
                                             type="number"
                                             placeholder="--"
@@ -278,6 +323,12 @@ function copyToClipboard() {
                                         class="w-fit min-w-[64px]"
                                         buttonClass="rounded-sm bg-[#eff1f5] text-base font-medium text-base-100 py-[6px] pl-3 pr-7 h-fit"
                                         listClass="!w-fit"
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.time
+                                        "
                                     />
                                 </div>
                             </div>
@@ -299,7 +350,14 @@ function copyToClipboard() {
                                         "
                                         id="number_of_travelers"
                                         class="w-full remove-spin-button"
-                                        type="number" required
+                                        type="number"
+                                        required
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.max_travelers
+                                        "
                                     />
                                 </div>
                             </div>
@@ -342,6 +400,13 @@ function copyToClipboard() {
                                                 {{ preference.title }}
                                             </label>
                                         </span>
+                                        <ValidationError
+                                            :errors="
+                                                customPaymentService
+                                                    .validationErrors
+                                                    ?.payment_type
+                                            "
+                                        />
                                     </fieldset>
                                 </div>
                             </div>
@@ -361,7 +426,9 @@ function copyToClipboard() {
                                 >
                                     <span
                                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                        >{{customPaymentService.currency}}</span
+                                        >{{
+                                            customPaymentService.currency
+                                        }}</span
                                     >
                                     <Input
                                         v-model="
@@ -369,7 +436,14 @@ function copyToClipboard() {
                                         "
                                         id="custom_payment_price"
                                         class="w-full border-transparent"
-                                        type="text" required
+                                        type="text"
+                                        required
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            customPaymentService
+                                                .validationErrors?.price
+                                        "
                                     />
                                 </div>
                             </div>
@@ -414,6 +488,14 @@ function copyToClipboard() {
                                                     class="w-full"
                                                     placeholder="Enter first name"
                                                     type="text"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        customPaymentService
+                                                            .validationErrors[
+                                                            'lead_traveler.first_name'
+                                                        ]
+                                                    "
                                                 />
                                             </div>
                                             <div>
@@ -462,15 +544,36 @@ function copyToClipboard() {
                                             placeholder="Email address..."
                                             type="text"
                                         />
+                                        <ValidationError
+                                            :errors="
+                                                customPaymentService
+                                                    .validationErrors[
+                                                    'lead_traveler.email'
+                                                ]
+                                            "
+                                        />
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <Button button-type="submit" class="py-3 px-6">
+                        <Button
+                            button-type="submit"
+                            class="flex py-3 px-6"
+                            :disabled="
+                                customPaymentService.loadingStatus.booking
+                            "
+                        >
+                            <spinner-svg1
+                                class="mr-1 mt-0.5"
+                                v-if="
+                                    customPaymentService.loadingStatus.booking
+                                "
+                            />
                             Create Payment Link
                         </Button>
                     </form>
-                    <div v-if="customPaymentService.paymentLink"
+                    <div
+                        v-if="customPaymentService.paymentLink"
                         class="relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
                     >
                         <div class="flex flex-col tablet-md:flex-row gap-4">

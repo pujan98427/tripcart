@@ -11,6 +11,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CustomFormController;
+use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -465,4 +466,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::post('/', [ReviewController::class, 'store']);
     });
+
+    /**
+     * CustomForm APIs
+     */
+    Route::controller(CustomBookingController::class)
+        ->prefix('custom-bookings')
+        ->as('custom-bookings.')
+        ->group(function () {
+            Route::post('/', 'store')->name('store');
+        });
 });

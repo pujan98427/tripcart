@@ -4,10 +4,19 @@ namespace App\Models\CustomPayment;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CustomBooking extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'trip_id', 'start_at', 'end_at', 'time', 'max_travelers', 'current_travelers', 'payment_type', 'price', 'payment_flag'];
+    protected $fillable = ['agency_id', 'booking_code', 'title', 'description', 'trip_id', 'start_at', 'end_at', 'time', 'max_travelers', 'current_travelers', 'payment_type', 'price', 'payment_flag'];
+    protected $casts = [
+        'description' => 'json',
+    ];
+
+    public function leadTraveler(): HasOne
+    {
+        return $this->hasOne(CustomBookingTraveler::class)->where('is_lead_traveler', true);
+    }
 }

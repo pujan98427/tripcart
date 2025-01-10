@@ -406,3 +406,7 @@ export async function storeBlockDates(formData) {
 export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
 }
+
+export async function customBooking(payload) {
+    return await Api().post(`/custom-bookings`, { ...payload });
+}
