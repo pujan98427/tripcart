@@ -10,14 +10,40 @@ import EmptyCase from "@/components/EmptyCase.vue";
 import ClockSvg from "@/svgs/ClockSvg.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import TourDetailsOffCanvas from "@/pages/Booking/TourDetailsOffCanvas.vue";
 
-const filterOptions = [
+interface FilterOption {
+    value: string;
+    label: string;
+}
+
+interface EmptyMessage {
+    title: string;
+}
+
+const filterOptions: FilterOption[] = [
     { value: "this-week", label: "This Week" },
     { value: "next-15-days", label: "Next 15 Days" },
     { value: "this-month", label: "This Month" },
 ];
-const loading = ref(true);
-const emptyMessage = ref({
+
+const loading = ref<boolean>(true);
+const tourId = ref<number | null>(null);
+
+const toggleOffCanvasEntry = ref<boolean>(false);
+
+function toggleOffCanvas(id: number): void {
+    if (!toggleOffCanvasEntry.value) {
+        tourId.value = id;
+        toggleOffCanvasEntry.value = !toggleOffCanvasEntry.value;
+    }
+}
+
+function closeOffCanvas(): void {
+    toggleOffCanvasEntry.value = false;
+}
+
+const emptyMessage = ref<EmptyMessage>({
     title: "You haven't created any tour yet.",
 });
 
@@ -84,8 +110,8 @@ onMounted(() => {
                             >
                                 <ul class="space-y-5">
                                     <li
-                                        v-for="i in 5"
-                                        :key="i"
+                                        v-for="index in 5"
+                                        :key="index"
                                         class="group flex justify-between items-center gap-6 max-[1200px]:w-fit rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
                                         <div
@@ -102,7 +128,9 @@ onMounted(() => {
                                                 28
                                             </span>
                                         </div>
-                                        <div class="space-y-1 py-2 min-w-[120px]">
+                                        <div
+                                            class="space-y-1 py-2 min-w-[120px]"
+                                        >
                                             <div
                                                 class="flex items-center gap-2"
                                             >
@@ -151,7 +179,9 @@ onMounted(() => {
                                                     class="w-16 h-16 rounded-lg"
                                                 />
                                             </span>
-                                            <h2 class="line-clamp-2 text-lg text-base-100">
+                                            <h2
+                                                class="line-clamp-2 text-lg text-base-100"
+                                            >
                                                 Discover Nepal: Ancient
                                                 Heritage, Scenic Trails, and
                                                 Himalayan Views - 10 Days
@@ -161,8 +191,10 @@ onMounted(() => {
                                             <Button
                                                 :outline="true"
                                                 class="whitespace-nowrap text-primary-100 border-primary-100"
-                                                >View Details</Button
+                                                @click="toggleOffCanvas(index)"
                                             >
+                                                View Details
+                                            </Button>
                                         </div>
                                     </li>
                                 </ul>
@@ -170,7 +202,31 @@ onMounted(() => {
                         </div>
                     </transition>
                 </div>
+                <transition name="slide">
+                    <TourDetailsOffCanvas
+                        v-if="toggleOffCanvasEntry"
+                        :tour-id="tourId"
+                        @close="closeOffCanvas"
+                    />
+                </transition>
             </section>
         </main>
     </Layout>
 </template>
+
+<style scoped>
+.slide-enter-active,
+.slide-leave-active {
+    transition: transform 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+    transform: translateX(100%);
+}
+
+.slide-enter-to,
+.slide-leave-from {
+    transform: translateX(0);
+}
+</style>
