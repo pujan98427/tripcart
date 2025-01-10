@@ -36,7 +36,7 @@
             </svg>
         </div>
         <div
-            class="bg-white mt-4 rounded-lg  p-4 w-full border border-base-30 " x-show.transition="showDatepicker"
+            class="bg-white rounded-lg mt-1  p-4 w-full border border-base-30 " x-show.transition="showDatepicker"
             x-on:click.outside="showDatepicker = false"
         >
             <div

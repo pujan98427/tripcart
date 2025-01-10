@@ -183,8 +183,22 @@ function orderCategories(): void {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20"
-                                    ></th>
+                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                            >Age Group
+                                        </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                            >Description
+                                        </span>
+                                    </th>
+                                 
                                     <th
                                         class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
                                     >
@@ -200,7 +214,7 @@ function orderCategories(): void {
                                         :key="category.slug"
                                     >
                                         <td
-                                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]"
+                                            class="px-6 w-[250px] py-4 font-medium text-sm text-base-100 text-left align-middle "
                                         >
                                             <span class="flex items-center"
                                                 >{{ category.name }} ―
@@ -230,16 +244,13 @@ function orderCategories(): void {
                                                         "
                                                     />
                                                 </span>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span
+                                                <span
                                                 v-if="category.canDelete"
                                                 :class="[
                                                     category.status
                                                         ? 'bg-[#12B76A1A] text-[#12B76A]'
                                                         : 'bg-[#F044381A] text-[#F04438]',
-                                                    'py-0.5 px-2.5 rounded-2xl text-sm',
+                                                    'py-0.5 px-2.5 rounded-2xl text-sm ml-3',
                                                 ]"
                                                 v-text="
                                                     category.status
@@ -247,7 +258,26 @@ function orderCategories(): void {
                                                         : 'Inactive'
                                                 "
                                             />
+                                            </span>
+                                           
                                         </td>
+                                        <td
+                                                class="px-6 py-4 w-[232px] font-medium  text-base-100 text-left align-middle"
+                                            >
+                                                <Input
+                                                placeholder="16-25"
+                                                    class="min-w-[200px]"
+                                                 
+                                                />
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 w-[350px] font-medium  text-base-100 text-left align-middle"
+                                            >
+                                            <textarea
+                                                class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
+                                            ></textarea>
+                                            </td>
+                                       
                                         <td
                                             class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
                                         >
