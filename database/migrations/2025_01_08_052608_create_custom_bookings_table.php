@@ -26,6 +26,7 @@ return new class extends Migration
             $table->integer('payment_type')->default(0)->comment("0: Group Payment, 1: Individual Payment");
             $table->double('price')->nullable();
             $table->string('payment_flag')->nullable();
+            $table->boolean('is_published')->default(true);
             $table->timestamps();
         });
     }

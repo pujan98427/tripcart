@@ -19,6 +19,7 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->double('price')->nullable();
             $table->string('payment_flag')->nullable();
+            $table->boolean('is_published')->default(true);
             $table->timestamps();
         });
     }

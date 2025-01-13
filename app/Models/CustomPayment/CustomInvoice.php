@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class CustomInvoice extends Model
 {
     use HasFactory;
-    protected $fillable = ['agency_id', 'invoice_code', 'title', 'description', 'price', 'payment_flag'];
+    protected $fillable = ['agency_id', 'invoice_code', 'title', 'description', 'price', 'payment_flag', 'is_published'];
     protected $casts = [
         'description' => 'json',
     ];
