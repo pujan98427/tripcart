@@ -4,6 +4,7 @@ namespace App\Http\Controllers\CustomPayment;
 
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CustomPayment\PaymentRequest;
 use App\Services\CustomPayment\CustomBookingService;
 use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
@@ -61,5 +62,10 @@ class CustomPaymentController extends Controller
         if (request()->has('bookingCodes')) {
             return $this->customBookingService->bulkDelete(request('bookingCodes'));
         }
+    }
+
+    public function paymentStore($paymentID, PaymentRequest $request)
+    {
+        dd($paymentID, $request->all());
     }
 }

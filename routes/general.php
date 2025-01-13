@@ -30,6 +30,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
         Route::get("/{payment_flag}", [CustomPaymentController::class, 'payment'])->name('payments.custom');
+        Route::post("/{payment_flag}", [CustomPaymentController::class, 'paymentStore'])->name('payments.custom.store');
         Route::match(['get', 'post'], 'success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
         Route::match(['get', 'post'], 'cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
         Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');
