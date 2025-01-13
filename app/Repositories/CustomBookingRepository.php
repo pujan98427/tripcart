@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
-use App\Http\Resources\CustomBooking\CustomPaymentResource;
+use App\Http\Resources\CustomBooking\CustomBookingResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
@@ -36,7 +36,7 @@ class CustomBookingRepository
                         })
                         ->orWhere('price', 'LIKE', "%{$searchKey}%");
                 })->orderByDesc('created_at')->paginate(10);
-            return $bookings ? CustomPaymentResource::collection($bookings) : [];
+            return $bookings ? CustomBookingResource::collection($bookings) : [];
         } catch (\Exception $e) {
             Log::error('Error filtering custom booking: ' . $e->getMessage());
         }
@@ -54,7 +54,7 @@ class CustomBookingRepository
         try {
             if ($paymentType == 'custom-booking') {
                 $booking = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])->where('booking_code', $bookingCode)->first();
-                return $booking ? CustomPaymentResource::collection([$booking])[0] : [];
+                return $booking ? CustomBookingResource::collection([$booking])[0] : [];
             } else if ($paymentType == 'invoice') {
                 $booking = CustomInvoice::filterByUserAgency()->with(['leadTraveler'])->where('invoice_code', $bookingCode)->first();
                 return $booking ? CustomInvoiceResource::collection([$booking])[0] : [];
