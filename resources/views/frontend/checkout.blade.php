@@ -4,6 +4,36 @@
 @endsection
 @push('styles')
     @vite('resources/js/editor.js')
+    <style>
+
+.page-loader {
+  width: 50px;
+  aspect-ratio: 1;
+  display: grid;
+  color: #fff;
+  background: radial-gradient(farthest-side, currentColor calc(100% - 6px),#0000 calc(100% - 5px) 0);
+  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 13px),#000 calc(100% - 12px));
+  border-radius: 50%;
+  animation: l19 2s infinite linear;
+}
+.page-loader::before,
+.page-loader::after {    
+  content: "";
+  grid-area: 1/1;
+  background:
+    linear-gradient(currentColor 0 0) center,
+    linear-gradient(currentColor 0 0) center;
+  background-size: 100% 10px,10px 100%;
+  background-repeat: no-repeat;
+}
+.page-loader::after {
+   transform: rotate(45deg);
+}
+
+@keyframes l19 { 
+  100%{transform: rotate(1turn)}
+}
+    </style>
 @endpush
 @section('content')
     @php
@@ -18,7 +48,7 @@
         $depositPayment = data_get($agencyUsages, 'deposit_payment');
     @endphp
 
-    <div class="bg-base-20 min-h-full">
+    <div class="bg-base-20 min-h-full" >
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
@@ -263,7 +293,21 @@
                 </div>
             </div>
         </div>
+        <div 
+        class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader" 
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            >
+            <div class="page-loader"></div> 
+    
+        </div>
     </div>
+
+ 
 
 @endsection
 
@@ -274,6 +318,7 @@
         <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js"></script>
     @endif
     <script>
+        const checkoutLoader = document.querySelector('.loader');
         window.anetResponseHandler = response => {
             if (response.messages.resultCode === "Error") {
                 var i = 0;
@@ -287,6 +332,7 @@
                 clearFormData();
             } else {
                 paymentFormUpdate(response.opaqueData);
+                    checkoutLoader.style.display="flex";
             }
         }
         function paymentFormUpdate(opaqueData) {
@@ -301,12 +347,7 @@
     </script>
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
-        document
-            .querySelector('.booking-button button[type=submit]')
-            .addEventListener('click', function(event) {
-                event.preventDefault();
-
-                // Get the container element
+            function validationCheck(){
                 const container = document.getElementById('checkout-container');
                 // Select all input and select elements except those with id starting with 'accommodation_'
                 const elements = Array.from(
@@ -430,12 +471,21 @@
                     });
                     firstErrorElement.focus();
                 }
-
-                // Submit the form if there are no errors
-                if (!hasErrors) {
+                return hasErrors;
+            }
+        document
+            .querySelector('.booking-button button[type=submit]')
+            .addEventListener('click', function(event) {
+                event.preventDefault();
+                // Get the container element
+               
+                if (!validationCheck()) {
                     document.getElementById('checkout-form').submit();
                 }
+                 // Submit the form if there are no errors
+              
             });
+           
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
@@ -453,21 +503,23 @@
 
             return formatted;
         }
-
-        function changePaymentMethod(e) {
-            let type = document.querySelector(
-                'input[name="payment_type"]:checked',
-            ).value;
-            if (type=='authorize_net') {
-                document.querySelector('#paymentButton').style.display = 'none';
-                document.querySelector('#AcceptUI').style.display = 'block';
-            } else {
-                document.querySelector('#AcceptUI').style.display = 'none';
-                document.querySelector('#paymentButton').style.display = 'block';
-            }
-            Livewire.dispatch('change-payment-method', {
-                type: type,
-            });
+        
+            function changePaymentMethod(e) {
+                let type = document.querySelector(
+                    'input[name="payment_type"]:checked',
+                ).value;
+                if (!validationCheck()) {
+                    if (type=='authorize_net') {
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#AcceptUI').style.display = 'block';
+                } else {
+                    document.querySelector('#AcceptUI').style.display = 'none';
+                    document.querySelector('#paymentButton').style.display = 'block';
+                }
+                    Livewire.dispatch('change-payment-method', {
+                        type: type,
+                    });
+                }
         }
     </script>
 @endpush
