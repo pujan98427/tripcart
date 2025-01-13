@@ -22,13 +22,7 @@ import ValidationError from "@/components/ValidationError.vue";
 const customPaymentService = customPayment();
 const isCopied = ref(false);
 onBeforeMount(async () => {
-    customPaymentService.$reset();
-    if (customPaymentService.isUpdate) {
-        await customPaymentService.mapFields();
-    }
-});
-onMounted(async () => {
-    await customPaymentService.fetchTours();
+    await customPaymentService.mapFields();
 });
 
 function copyToClipboard() {
@@ -192,7 +186,7 @@ function copyToClipboard() {
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -226,7 +220,7 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -256,7 +250,7 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -285,7 +279,7 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -349,7 +343,7 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -378,7 +372,7 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >

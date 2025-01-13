@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models\CustomPayment;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class CustomInvoice extends Model
+{
+    use HasFactory;
+    protected $fillable = ['agency_id', 'invoice_code', 'title', 'description', 'price', 'payment_flag'];
+    protected $casts = [
+        'description' => 'json',
+    ];
+    public function leadTraveler(): HasOne
+    {
+        return $this->hasOne(CustomInvoiceTraveler::class)->where('is_lead_traveler', true);
+    }
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
+}

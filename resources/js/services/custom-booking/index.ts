@@ -14,8 +14,8 @@ export async function deleteCustomBulkPayment(bookingCodes = []) {
         bookingCodes: bookingCodes,
     });
 }
-export async function customBooking(payload) {
-    return await Api().post(`/custom-bookings`, { ...payload });
+export async function customBooking(paymentType, payload) {
+    return await Api().post(`/custom-bookings/${paymentType}`, { ...payload });
 }
 export async function updateCustomBooking(bookingCode, payload) {
     return await Api().post(`/custom-bookings/${bookingCode}`, { ...payload });

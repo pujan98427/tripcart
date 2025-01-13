@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
+use App\Models\CustomPayment\CustomInvoice;
+use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\Trip;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -46,11 +49,16 @@ class CustomBookingRepository
             Log::error('Error destroy custom booking: ' . $e->getMessage());
         }
     }
-    public function show($bookingCode)
+    public function show($paymentType, $bookingCode)
     {
         try {
-            $booking = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])->where('booking_code', $bookingCode)->first();
-            return $booking ? CustomPaymentResource::collection([$booking])[0] : [];
+            if ($paymentType == 'custom-booking') {
+                $booking = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])->where('booking_code', $bookingCode)->first();
+                return $booking ? CustomPaymentResource::collection([$booking])[0] : [];
+            } else if ($paymentType == 'invoice') {
+                $booking = CustomInvoice::filterByUserAgency()->with(['leadTraveler'])->where('invoice_code', $bookingCode)->first();
+                return $booking ? CustomInvoiceResource::collection([$booking])[0] : [];
+            }
         } catch (\Exception $e) {
             Log::error('Error destroy custom booking: ' . $e->getMessage());
         }
@@ -69,32 +77,62 @@ class CustomBookingRepository
      * @param mixed $request
      * @return CustomBooking|null
      */
-    public function createCustomBooking($request): ?CustomBooking
+    public function createCustomBooking($paymentType, $request)
     {
         DB::beginTransaction();
         try {
-            $payload = $this->prepareBookingPayload($request);
-            $customBooking = CustomBooking::create($payload);
-            $this->attachLeadTraveler($request, $customBooking);
+            if ($paymentType == 'custom-booking') {
+                $payload = $this->prepareBookingPayload($request);
+                $customBooking = CustomBooking::create($payload);
+                $this->attachLeadTraveler($request, $customBooking);
+            } else if ($paymentType == 'invoice') {
+                $payload = $request->only(['title', 'description', 'price']) + [
+                    'agency_id' => userAgency('id'),
+                    'invoice_code' => $this->generatePaymentFlag(10),
+                    'payment_flag' => 'InV' . $this->generatePaymentFlag(15),
+                ];
+                $customInvoice = CustomInvoice::create($payload);
+                $this->attachInvoiceLeadTraveler($request, $customInvoice);
+            }
             DB::commit();
-            return $customBooking;
+            return $paymentType == 'custom-booking' ? $customBooking : $customInvoice;
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error creating custom booking: ' . $e->getMessage());
         }
     }
-    public function updatePayment($bookingCode, $request): ?CustomBooking
+    public function updatePayment($paymentType, $bookingCode, $request)
     {
         DB::beginTransaction();
         try {
-            $customBooking = CustomBooking::filterByUserAgency()->where('booking_code', $bookingCode)->first();
-            if ($customBooking) {
-                $customBooking->fill($this->prepareBookingPayload($request, false))->save();
-                CustomBookingTraveler::where('custom_booking_id', $customBooking->id)->delete();
+            if ($paymentType == 'custom-booking') {
+                $customBooking = CustomBooking::filterByUserAgency()->where('booking_code', $bookingCode)->first();
+                if ($customBooking) {
+                    $customBooking->fill($this->prepareBookingPayload($request, false))->save();
+                    CustomBookingTraveler::where(['custom_booking_id' => $customBooking->id])->delete();
+                } else {
+                    $payload = $this->prepareBookingPayload($request);
+                    $payload['booking_code'] = $bookingCode ?? $this->generatePaymentFlag(10);
+                    $customBooking = CustomBooking::create($payload);
+                }
                 $this->attachLeadTraveler($request, $customBooking);
+            } else if ($paymentType == 'invoice') {
+                $customInvoice = CustomInvoice::filterByUserAgency()->where('invoice_code', $bookingCode)->first();
+                if ($customInvoice) {
+                    $customInvoice->fill($request->only(['title', 'description', 'price']))->save();
+                    CustomInvoiceTraveler::where(['custom_invoice_id' => $customInvoice->id])->delete();
+                } else {
+                    $payload = $request->only(['title', 'description', 'price']) + [
+                        'agency_id' => userAgency('id'),
+                        'invoice_code' => $bookingCode ?? $this->generatePaymentFlag(10),
+                        'payment_flag' => 'InV' . $this->generatePaymentFlag(15),
+                    ];
+                    $customInvoice = CustomInvoice::create($payload);
+                }
+                $this->attachInvoiceLeadTraveler($request, $customInvoice);
             }
             DB::commit();
-            return $customBooking->refresh();
+            return $paymentType == 'custom-booking' ? $customBooking : $customInvoice;
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error creating custom booking: ' . $e->getMessage());
@@ -151,7 +189,7 @@ class CustomBookingRepository
         }
         if ($isCreate) {
             $payload['booking_code'] = $this->generatePaymentFlag(20);
-            $payload['payment_flag'] = $this->generatePaymentFlag(15);
+            $payload['payment_flag'] = "BoK" . $this->generatePaymentFlag(15);
             $payload['agency_id'] = userAgency('id');
         }
         return $payload;
@@ -167,9 +205,19 @@ class CustomBookingRepository
     private function attachLeadTraveler($request, CustomBooking $customBooking): void
     {
         if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
-            $leadTraveler = $request->lead_traveler;
-            $leadTraveler['custom_booking_id'] = $customBooking->id;
+            $leadTraveler = $request->lead_traveler + [
+                'custom_booking_id' => $customBooking->id
+            ];
             CustomBookingTraveler::create($leadTraveler);
+        }
+    }
+    private function attachInvoiceLeadTraveler($request, CustomInvoice $customInvoice): void
+    {
+        if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
+            $leadTraveler = $request->lead_traveler + [
+                'custom_invoice_id' => $customInvoice->id
+            ];
+            CustomInvoiceTraveler::create($leadTraveler);
         }
     }
 }

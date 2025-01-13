@@ -21,15 +21,20 @@ class CustomBookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             "title" => ["required", "max:255"],
-            "trip" => ["required"],
-            "max_travelers" => ["required"],
-            "price" => ["required"],
+            'price' => ["required", "numeric", "min:0"],
             "lead_traveler.first_name" => ["required_with:lead_traveler.last_name,lead_traveler.email"],
             "lead_traveler.last_name" => ["required"],
             "lead_traveler.email" => ["required", "email"],
         ];
+
+        if (!str_contains($this->url(), 'invoice')) {
+            $rules['trip'] = ["required"];
+            $rules['max_travelers'] = ["required", "integer", "min:1"];
+        }
+
+        return $rules;
     }
 
     /**

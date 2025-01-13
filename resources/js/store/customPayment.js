@@ -88,6 +88,13 @@ export const customPayment = defineStore("customPayment", () => {
         { deep: true }
     );
     watch(
+        () => currentTab.value,
+        (tab, oldValue) => {
+            mapFields();
+        },
+        { deep: true }
+    );
+    watch(
         () => dateSlot.value,
         (dates, oldValue) => {
             formField.value.start_at = ''
@@ -226,22 +233,69 @@ export const customPayment = defineStore("customPayment", () => {
     };
 
     const mapFields = async () => {
-        if (route?.params?.code) {
+        await defineFields();
+        if (currentTab.value == 'custom-booking') {
+            await fetchTours();
+        }
+        if (route?.params?.code && isUpdate.value) {
             loadingStatus.value.mapping = true;
             try {
-                const response = await showCustomPayment(route.params.code);
+                const response = await showCustomPayment(`${currentTab.value}/${route.params.code}`);
                 if (response.data.status == 'success' && response?.data?.data?.booking) {
                     formField.value = { ...response.data.data.booking };
                     paymentLink.value = response.data.data.booking.payment_link
-                    bookingCode.value = response.data.data.booking.booking_code
-                    dateSlot.value.start_at = response.data.data.booking.start_at?new Date(response.data.data.booking.start_at):'';
-                    dateSlot.value.end_at = response.data.data.booking.end_at?new Date(response.data.data.booking.end_at):'';       
-                    timeSlot.value = convertTo12HourFormat(response.data.data.booking.time);
+                    if (currentTab.value == 'custom-booking') {
+                        bookingCode.value = response.data.data.booking.booking_code
+                        dateSlot.value.start_at = response.data.data.booking.start_at ? new Date(response.data.data.booking.start_at) : '';
+                        dateSlot.value.end_at = response.data.data.booking.end_at ? new Date(response.data.data.booking.end_at) : '';
+                        timeSlot.value = convertTo12HourFormat(response.data.data.booking.time);
+                    } else {
+                        bookingCode.value = response.data.data.booking.invoice_code;
+                    }
                 }
             } catch (error) {
             } finally {
                 loadingStatus.value.mapping = false;
             }
+        }
+    }
+
+    const defineFields = async () => {
+        paymentLink.value = ''
+        if (currentTab.value == 'custom-booking') {
+            formField.value = {
+                booking_code: '',
+                title: '',
+                description: '',
+                trip: '',
+                start_at: '',
+                end_at: '',
+                time: '',
+                max_travelers: '',
+                payment_type: 0,
+                price: '',
+                lead_traveler: {
+                    first_name: '',
+                    last_name: '',
+                    email: '',
+                    notes: '',
+                    is_lead_traveler: true
+                }
+            };
+        } else if (currentTab.value == 'invoice') {
+            formField.value = {
+                booking_code: '',
+                title: '',
+                description: '',
+                price: '',
+                lead_traveler: {
+                    first_name: '',
+                    last_name: '',
+                    email: '',
+                    notes: '',
+                    is_lead_traveler: true
+                }
+            };
         }
     }
     const fetchTours = async () => {
@@ -266,10 +320,10 @@ export const customPayment = defineStore("customPayment", () => {
         validationErrors.value = {};
         loadingStatus.value.booking = true;
         try {
-            const response = await customBooking(formField.value);
+            const response = await customBooking(currentTab.value, formField.value);
             toast.success(response?.data?.message);
-            paymentLink.value = response.data?.data?.payment_link ?? '';
-            bookingCode.value = response.data?.data?.booking_code ?? '';
+            paymentLink.value = response.data?.data?.payment_link;
+            bookingCode.value = response.data?.data?.booking_code;
             if (bookingCode.value) {
                 router.push({
                     name: 'custom-payment-update',
@@ -290,8 +344,10 @@ export const customPayment = defineStore("customPayment", () => {
         validationErrors.value = {};
         loadingStatus.value.booking = true;
         try {
-            const response = await updateCustomBooking(bookingCode.value, formField.value);
+            const response = await updateCustomBooking(`${currentTab.value}/${bookingCode.value}`, formField.value);
             toast.success(response?.data?.message);
+            paymentLink.value = response.data?.data?.payment_link;
+            bookingCode.value = response.data?.data?.booking_code;            
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");

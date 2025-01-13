@@ -477,14 +477,14 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->group(function () {
             Route::post('/', 'index')->name('index');
             Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
-            Route::get('/{booking_code}', 'show')->name('show');
+            Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
             Route::delete('/{booking_code}', 'destroy')->name('destroy');
         });
     Route::controller(CustomBookingController::class)
         ->prefix('custom-bookings')
         ->as('custom-bookings.')
         ->group(function () {
-            Route::post('/', 'store')->name('store');
-            Route::post('/{bookingCode}', 'update')->name('update');
+            Route::post('/{payment_type}', 'store')->name('store');
+            Route::post('/{payment_type}/{booking_code}', 'update')->name('update');
         });
 });

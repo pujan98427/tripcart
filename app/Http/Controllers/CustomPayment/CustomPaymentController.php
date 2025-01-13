@@ -31,9 +31,9 @@ class CustomPaymentController extends Controller
     {
         return view('frontend.custom-payments', compact(['paymentFlag']));
     }
-    public function show($bookingCode)
+    public function show($paymentType, $bookingCode)
     {
-        return $this->customBookingService->show($bookingCode);
+        return $this->customBookingService->show($paymentType, $bookingCode);
     }
     public function destroy($bookingCode)
     {
@@ -41,7 +41,7 @@ class CustomPaymentController extends Controller
     }
     public function bulkDelete()
     {
-        if(request()->has('bookingCodes')){
+        if (request()->has('bookingCodes')) {
             return $this->customBookingService->bulkDelete(request('bookingCodes'));
         }
     }

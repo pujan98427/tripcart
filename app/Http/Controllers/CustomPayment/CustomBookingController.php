@@ -28,12 +28,12 @@ class CustomBookingController extends Controller
      * @param CustomBookingRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function store(CustomBookingRequest $request)
+    public function store($paymentType, CustomBookingRequest $request)
     {
-        return $this->customBookingService->createPaymentLink($request);
+        return $this->customBookingService->createPaymentLink($paymentType, $request);
     }
-    public function update($bookingCode, CustomBookingRequest $request)
+    public function update($paymentType, $bookingCode, CustomBookingRequest $request)
     {
-        return $this->customBookingService->updatePayment($bookingCode, $request);
+        return $this->customBookingService->updatePayment($paymentType, $bookingCode, $request);
     }
 }
