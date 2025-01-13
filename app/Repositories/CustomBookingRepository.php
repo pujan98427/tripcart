@@ -89,7 +89,7 @@ class CustomBookingRepository
                 $payload = $request->only(['title', 'description', 'price']) + [
                     'agency_id' => userAgency('id'),
                     'invoice_code' => $this->generatePaymentFlag(10),
-                    'payment_flag' => 'InV' . $this->generatePaymentFlag(15),
+                    'payment_flag' => 'InV' . $this->generatePaymentFlag(10),
                 ];
                 $customInvoice = CustomInvoice::create($payload);
                 $this->attachInvoiceLeadTraveler($request, $customInvoice);
@@ -125,7 +125,7 @@ class CustomBookingRepository
                     $payload = $request->only(['title', 'description', 'price']) + [
                         'agency_id' => userAgency('id'),
                         'invoice_code' => $bookingCode ?? $this->generatePaymentFlag(10),
-                        'payment_flag' => 'InV' . $this->generatePaymentFlag(15),
+                        'payment_flag' => 'InV' . $this->generatePaymentFlag(10),
                     ];
                     $customInvoice = CustomInvoice::create($payload);
                 }
@@ -189,7 +189,7 @@ class CustomBookingRepository
         }
         if ($isCreate) {
             $payload['booking_code'] = $this->generatePaymentFlag(20);
-            $payload['payment_flag'] = "BoK" . $this->generatePaymentFlag(15);
+            $payload['payment_flag'] = "BoK" . $this->generatePaymentFlag(10);
             $payload['agency_id'] = userAgency('id');
         }
         return $payload;
