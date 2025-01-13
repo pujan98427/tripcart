@@ -1414,7 +1414,9 @@ const markAsComplete = (): void => {
                         certain you want to finalize this action?
                     </p>
                     <div class="mt-6">
-                        <Button @button-clicked="markAsComplete">Confirm!</Button>
+                        <Button @click.once="markAsComplete">
+                            Confirm!
+                        </Button>
                     </div>
                 </div>
             </Modal>
