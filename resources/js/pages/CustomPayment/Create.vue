@@ -623,7 +623,11 @@ function copyToClipboard() {
                                             class="ml-0 transition-[margin]"
                                             :class="{ 'ml-6': isCopied }"
                                         >
-                                            Click to Copy
+                                            {{
+                                                isCopied
+                                                    ? "Copied to clipboard"
+                                                    : "Click to Copy"
+                                            }}
                                         </span>
                                     </button>
                                 </div>
@@ -644,7 +648,7 @@ function copyToClipboard() {
                             />
                             {{
                                 customPaymentService.bookingCode
-                                    ? "Update Payment"
+                                    ? "Update"
                                     : "Create Payment Link"
                             }}
                         </Button>

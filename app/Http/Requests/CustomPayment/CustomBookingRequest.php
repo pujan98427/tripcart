@@ -27,8 +27,8 @@ class CustomBookingRequest extends FormRequest
             "max_travelers" => ["required"],
             "price" => ["required"],
             "lead_traveler.first_name" => ["required_with:lead_traveler.last_name,lead_traveler.email"],
-            "lead_traveler.last_name" => ["nullable"],
-            "lead_traveler.email" => ["nullable", "email"],
+            "lead_traveler.last_name" => ["required"],
+            "lead_traveler.email" => ["required", "email"],
         ];
     }
 
