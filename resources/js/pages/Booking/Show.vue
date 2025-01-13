@@ -1414,7 +1414,11 @@ const markAsComplete = (): void => {
                         certain you want to finalize this action?
                     </p>
                     <div class="mt-6">
-                        <Button @click.once="markAsComplete">
+                        <Button :disabled="loading" @click.once="markAsComplete">
+                            <spinner-svg1
+                                v-if="loading"
+                                class="mr-1 inline mb-0.5"
+                            />
                             Confirm!
                         </Button>
                     </div>
