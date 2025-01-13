@@ -63,7 +63,12 @@ class CustomBookingService
         $customBooking = $this->customBookingRepository->createCustomBooking($paymentType, $request);
         if ($customBooking) {
             $paymentLink = trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$customBooking->payment_flag";
-            return ApiResponse::success(['booking_code' => $customBooking->booking_code, 'payment_link' => $paymentLink], "The payment link has been successfully created.");
+            if($paymentType=='custom-booking'){
+                $bookingCode = $customBooking->booking_code;
+            }else if($paymentType=='invoice'){
+                $bookingCode = $customBooking->invoice_code;
+            }
+            return ApiResponse::success(['booking_code' => $bookingCode, 'payment_link' => $paymentLink], "The payment link has been successfully created.");
         }
         return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
     }

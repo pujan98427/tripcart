@@ -261,7 +261,8 @@ export const customPayment = defineStore("customPayment", () => {
     }
 
     const defineFields = async () => {
-        paymentLink.value = ''
+        paymentLink.value = '';
+        bookingCode.value = isUpdate.value ? route.params.code : '';
         if (currentTab.value == 'custom-booking') {
             formField.value = {
                 booking_code: '',
@@ -324,14 +325,12 @@ export const customPayment = defineStore("customPayment", () => {
             toast.success(response?.data?.message);
             paymentLink.value = response.data?.data?.payment_link;
             bookingCode.value = response.data?.data?.booking_code;
-            if (bookingCode.value) {
-                router.push({
-                    name: 'custom-payment-update',
-                    params: {
-                        code: bookingCode.value,
-                    },
-                })
-            }
+            router.push({
+                name: 'custom-payment-update',
+                params: {
+                    code: bookingCode.value,
+                },
+            })
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");
@@ -347,7 +346,7 @@ export const customPayment = defineStore("customPayment", () => {
             const response = await updateCustomBooking(`${currentTab.value}/${bookingCode.value}`, formField.value);
             toast.success(response?.data?.message);
             paymentLink.value = response.data?.data?.payment_link;
-            bookingCode.value = response.data?.data?.booking_code;            
+            bookingCode.value = response.data?.data?.booking_code;
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");
