@@ -12,7 +12,7 @@ class CustomBooking extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['agency_id', 'booking_code', 'title', 'description', 'trip_id', 'start_at', 'end_at', 'time', 'max_travelers', 'current_travelers', 'payment_type', 'price', 'payment_flag', 'is_published'];
+    protected $fillable = ['agency_id', 'booking_code', 'title', 'description', 'trip_id', 'start_at', 'end_at', 'time', 'max_travelers', 'current_travelers', 'payment_type', 'price', 'payment_flag', 'payment_code', 'is_published'];
     protected $casts = [
         'description' => 'json',
     ];

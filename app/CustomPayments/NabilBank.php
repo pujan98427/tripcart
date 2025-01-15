@@ -73,6 +73,7 @@ class NabilBank extends Payment
         $orderStatus = $response->OrderStatus;
         if ($orderStatus == 'APPROVED') {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }
         Log::error("Payment error for id: $payment->id");

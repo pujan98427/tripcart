@@ -114,6 +114,7 @@ class Paypal extends Payment
             && $response['status'] == 'COMPLETED'
             && $payment['session_id'] === session()->getId()) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
             return $payment->refresh();
         } else {
             Log::error("Payment error for id: $payment->id. Response json: " . json_encode($response));

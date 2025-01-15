@@ -98,6 +98,7 @@ class CyberSource extends Payment
         $this->setConfig();
         if (!blank($request) && $request['decision'] === 'ACCEPT') {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }
         return null;

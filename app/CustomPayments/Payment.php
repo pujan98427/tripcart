@@ -13,6 +13,7 @@ use App\Models\PaymentGateway;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\PaymentRepository;
 use Illuminate\Support\Facades\Crypt;
+use App\Services\CustomPayment\CustomPaymentService;
 
 abstract class Payment
 {
@@ -24,6 +25,7 @@ abstract class Payment
     public function __construct(
         protected readonly PaymentGatewayRepository $paymentGatewayRepository,
         protected readonly PaymentRepository $paymentRepository,
+        protected readonly CustomPaymentService $customPaymentService
     ) {}
 
     abstract public function processPayment();
@@ -62,7 +64,12 @@ abstract class Payment
             'status' => $status,
             'token' => $token,
         ])->save();
-        $this->booking= $this->booking->refresh();
+        $this->booking = $this->booking->refresh();
         return $this->booking;
+    }
+
+    protected function incrementBookingCounter(CustomPayment $booking)
+    {
+        $this->customPaymentService->incrementCounterByFlag($booking);
     }
 }

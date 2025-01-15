@@ -86,6 +86,7 @@ class Stripe extends Payment
             && $payment['session_id'] === session()->getId()
         ) {
             $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            parent::incrementBookingCounter($payment);
             return $payment->refresh();
         }
         return null;

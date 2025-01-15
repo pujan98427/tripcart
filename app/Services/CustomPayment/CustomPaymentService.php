@@ -87,6 +87,37 @@ class CustomPaymentService
                 ];
         }
     }
+    public function incrementCounterByFlag(CustomPayment $booking)
+    {
+        $prefix = strtolower(substr(trim($booking->payment_flag), 0, 3));
+        switch ($prefix) {
+            case 'bok':
+                $customBooking = CustomBooking::with(['trip', 'leadTraveler'])
+                    ->where('payment_flag', $booking->payment_flag)
+                    ->where(function ($query) use ($booking) {
+                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
+                    })
+                    ->first();
+                if ($customBooking) {
+                    $customBooking->current_travelers = ++$customBooking->current_travelers;
+                    $customBooking->payment_code = $booking->payment_code;
+                    $customBooking->save();
+                }
+                break;
+            case 'inv':
+                $invoice = CustomInvoice::with(['leadTraveler'])
+                    ->where('payment_flag', $booking->payment_flag)
+                    ->where(function ($query) use ($booking) {
+                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
+                    })
+                    ->first();
+                if ($invoice) {
+                    $invoice->current_travelers = ++$invoice->current_travelers;
+                    $invoice->save();
+                }
+                break;
+        }
+    }
 
     /**
      * Transform the resource into the appropriate format.
