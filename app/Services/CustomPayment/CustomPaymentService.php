@@ -6,33 +6,102 @@ use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomInvoice;
-use App\Repositories\CustomBookingRepository;
-use App\Response\ApiResponse;
+use App\Models\CustomPayment\CustomPayment;
 use App\Traits\AgencyHomePage;
-use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class CustomPaymentService
 {
     use AgencyHomePage;
-    public function show($paymentFlag)
+
+    /**
+     * Show payment details based on the payment flag.
+     *
+     * @param string $paymentFlag
+     * @return array
+     */
+    public function show(string $paymentFlag): array
     {
-        $type = '';
-        $data = [];
-        switch (trim(strtolower(substr($paymentFlag, 0, 3)))) {
-            case 'bok':
-                $type = 'custom-booking';
-                $booking = CustomBooking::with(['trip', 'leadTraveler'])->where('payment_flag', trim($paymentFlag))->first();
-                $data = $booking ? CustomPaymentResource::collection([$booking])->resolve()[0] : [];
-                break;
-            case 'inv':
-                $type = 'invoice';
-                $invoice = CustomInvoice::with(['leadTraveler'])->where('payment_flag', $paymentFlag)->first();
-                $data = $invoice ? CustomInvoiceResource::collection([$invoice])->resolve()[0] : [];
-                break;
+        $booking = $this->getResourceByFlag($paymentFlag);
+        if ($booking['data']) {
+            $booking['data'] = $this->transformResource($booking['type'], $booking['data']);
+        } else {
+            $booking['data'] = [];
         }
-        return [
-            "type" => $type,
-            'data' => $data
-        ];
+
+        return $booking;
+    }
+
+    /**
+     * Save payment details.
+     *
+     * @param string $paymentID
+     * @param \Illuminate\Http\Request $request
+     * @return void
+     */
+    public function save(string $paymentID, $request)
+    {
+        $booking = $this->getResourceByFlag($paymentID);
+        return CustomPayment::create([
+            'agency_id'    => agency('id'),
+            'payment_code' => generateFlag(10),
+            'payment_flag' => $paymentID,
+            'trip_id'      => $booking['type'] === 'custom-booking' ? $booking['data']['trip_id'] : null,
+            'session_id'   => session()->getId(),
+            'amount' => $booking['data']['price'],
+            'is_payment_settled' => false
+        ]);
+    }
+    /**
+     * Get the resource based on the payment flag.
+     *
+     * @param string $paymentFlag
+     * @return array
+     */
+    private function getResourceByFlag(string $paymentFlag): array
+    {
+        $prefix = strtolower(substr(trim($paymentFlag), 0, 3));
+
+        switch ($prefix) {
+            case 'bok':
+                return [
+                    'type' => 'custom-booking',
+                    'data' => CustomBooking::with(['trip', 'leadTraveler'])
+                        ->where('payment_flag', $paymentFlag)
+                        ->first(),
+                ];
+
+            case 'inv':
+                return [
+                    'type' => 'invoice',
+                    'data' => CustomInvoice::with(['leadTraveler'])
+                        ->where('payment_flag', $paymentFlag)
+                        ->first(),
+                ];
+
+            default:
+                return [
+                    'type' => '',
+                    'data' => null,
+                ];
+        }
+    }
+
+    /**
+     * Transform the resource into the appropriate format.
+     *
+     * @param string $type
+     * @param mixed $data
+     * @return array
+     */
+    private function transformResource(string $type, $data): array
+    {
+        switch ($type) {
+            case 'custom-booking':
+                return CustomPaymentResource::make($data)->resolve();
+            case 'invoice':
+                return CustomInvoiceResource::make($data)->resolve();
+            default:
+                return [];
+        }
     }
 }

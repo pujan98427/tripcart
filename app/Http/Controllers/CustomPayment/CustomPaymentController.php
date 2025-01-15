@@ -66,6 +66,6 @@ class CustomPaymentController extends Controller
 
     public function paymentStore($paymentID, PaymentRequest $request)
     {
-        dd($paymentID, $request->all());
+        return $bookingPayment = $this->customPaymentService->save($paymentID, $request);
     }
 }

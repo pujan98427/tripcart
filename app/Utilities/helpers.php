@@ -59,6 +59,27 @@ if (!function_exists('dataVal')) {
     }
 }
 
+/**
+     * Generate a secure, alphanumeric payment flag.
+     *
+     * @param int $length
+     * @return string
+     */
+
+if (!function_exists('generateFlag')) {
+    function generateFlag(int $length = 10): string
+    {
+        $randomString = substr(str_shuffle(str_repeat(env('APP_KEY'), $length)), 0, $length);
+        $cleanString = preg_replace('/[^a-zA-Z0-9]/', '', $randomString);
+
+        if (strlen($cleanString) < $length) {
+            $additionalChars = str_shuffle(str_repeat('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', $length));
+            $cleanString .= substr($additionalChars, 0, $length - strlen($cleanString));
+        }
+
+        return substr($cleanString, 0, $length);
+    }
+}
 
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')

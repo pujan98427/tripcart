@@ -88,8 +88,8 @@ class CustomBookingRepository
             } else if ($paymentType == 'invoice') {
                 $payload = $request->only(['title', 'description', 'price']) + [
                     'agency_id' => userAgency('id'),
-                    'invoice_code' => $this->generatePaymentFlag(10),
-                    'payment_flag' => 'InV' . $this->generatePaymentFlag(10),
+                    'invoice_code' => generateFlag(10),
+                    'payment_flag' => 'InV' . generateFlag(10),
                 ];
                 $customInvoice = CustomInvoice::create($payload);
                 $this->attachInvoiceLeadTraveler($request, $customInvoice);
@@ -112,7 +112,7 @@ class CustomBookingRepository
                     CustomBookingTraveler::where(['custom_booking_id' => $customBooking->id])->delete();
                 } else {
                     $payload = $this->prepareBookingPayload($request);
-                    $payload['booking_code'] = $bookingCode ?? $this->generatePaymentFlag(10);
+                    $payload['booking_code'] = $bookingCode ?? generateFlag(10);
                     $customBooking = CustomBooking::create($payload);
                 }
                 $this->attachLeadTraveler($request, $customBooking);
@@ -124,8 +124,8 @@ class CustomBookingRepository
                 } else {
                     $payload = $request->only(['title', 'description', 'price']) + [
                         'agency_id' => userAgency('id'),
-                        'invoice_code' => $bookingCode ?? $this->generatePaymentFlag(10),
-                        'payment_flag' => 'InV' . $this->generatePaymentFlag(10),
+                        'invoice_code' => $bookingCode ?? generateFlag(10),
+                        'payment_flag' => 'InV' . generateFlag(10),
                     ];
                     $customInvoice = CustomInvoice::create($payload);
                 }
@@ -137,25 +137,6 @@ class CustomBookingRepository
             DB::rollBack();
             Log::error('Error creating custom booking: ' . $e->getMessage());
         }
-    }
-
-    /**
-     * Generate a secure, alphanumeric payment flag.
-     *
-     * @param int $length
-     * @return string
-     */
-    public function generatePaymentFlag(int $length = 10): string
-    {
-        $randomString = substr(str_shuffle(str_repeat(env('APP_KEY'), $length)), 0, $length);
-        $cleanString = preg_replace('/[^a-zA-Z0-9]/', '', $randomString);
-
-        if (strlen($cleanString) < $length) {
-            $additionalChars = str_shuffle(str_repeat('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', $length));
-            $cleanString .= substr($additionalChars, 0, $length - strlen($cleanString));
-        }
-
-        return substr($cleanString, 0, $length);
     }
 
     /**
@@ -188,8 +169,8 @@ class CustomBookingRepository
             }
         }
         if ($isCreate) {
-            $payload['booking_code'] = $this->generatePaymentFlag(20);
-            $payload['payment_flag'] = "BoK" . $this->generatePaymentFlag(10);
+            $payload['booking_code'] = generateFlag(20);
+            $payload['payment_flag'] = "BoK" . generateFlag(10);
             $payload['agency_id'] = userAgency('id');
         }
         return $payload;
