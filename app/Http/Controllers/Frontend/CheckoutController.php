@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
 use App\Models\ExtraService;
+use App\Models\Payment;
+use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPriceCategory;
@@ -18,6 +21,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
@@ -57,6 +61,19 @@ class CheckoutController extends Controller
         $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
+        $show_authorize_button = false;
+        $authorize_net_keys = null;
+        //check if paymentGateways has authorize.net
+        foreach ($paymentGateways as $paymentGateway) {
+            if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
+                $show_authorize_button = true;
+                $authorize_net_keys = [];
+                foreach($paymentGateway->credentialFields as $credentialField){
+                    $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
+                break;
+            }
+        }
         $trip = Trip::with(["tripExtraServices", 'prices' => fn($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
@@ -135,7 +152,7 @@ class CheckoutController extends Controller
             BookingService::getCodeBasedOnSymbol($request->currency);
         
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params','show_authorize_button','authorize_net_keys'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -271,7 +288,8 @@ class CheckoutController extends Controller
             $request->payment_type,
             $request->booking_fee,
             $depositAmount,
-            $date->id
+            $date->id,
+            $request->customerNote ?? null
         );
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));

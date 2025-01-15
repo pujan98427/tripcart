@@ -71,6 +71,7 @@ class StoreBookingRequest extends FormRequest
                     $fail('You must agree to the terms and conditions.');
                 }
             }],
+            'customerNote'                => ['nullable', 'string', 'min:1'],
         ];
     }
 

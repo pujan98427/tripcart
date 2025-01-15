@@ -289,7 +289,7 @@
                             <span
                                 class="text-alert-green text-tc_sm font-semibold"
                             >
-                                {{ $translations['Completed'] }}
+                                {{ $translations['Paid'] }}
                             </span>
                         @elseif($booking->status == "Pending")
                             <span
@@ -594,6 +594,16 @@
 {!! $bankDetails !!}</textarea
                             >
                         </div>
+                    </div>
+                @endif
+                @if($customerNote)
+                <div class="max-w-[603px] mx-auto px-6 mt-6 ">
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                        <h3 class="text-tc_2xl leading-[1.5] mb-4">
+                            {{ $translations['Additional Notes'] }}
+                        </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                        <p class="mt-6">{{ $customerNote }}</p>
                     </div>
                 @endif
                     <div class="max-w-[603px] px-6 mx-auto mt-6">

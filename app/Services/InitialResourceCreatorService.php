@@ -415,7 +415,7 @@ class InitialResourceCreatorService
                 "from_name"                     => $agency->title,
                 "from_address"                  => config('travel-sass.notification_email'),
                 "email_subject"                 => 'General Inquiry',
-                "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
+                "confirmation_message"          => 'Thank you for submitting your message. We will contact you soon.',
                 "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
             ]);
             $inquiryForm->inquiryForm()->create([

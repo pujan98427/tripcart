@@ -255,8 +255,8 @@ watch(
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img @load="profilePictureLoaded = true" @error="profilePictureLoaded = false" :src="profile.avatar" class="w-20 h-20 rounded-lg object-cover" alt="Rounded avatar" v-show="profilePictureLoaded"/>
-                        <img v-show="!profilePictureLoaded" :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)" class="w-20 h-20 rounded-lg" alt="Rounded avatar"/>
+                        <img @load="profilePictureLoaded = true" @error="profilePictureLoaded = false" :src="profile.avatar" class="w-20 h-20 rounded object-cover" alt="Rounded avatar" v-show="profilePictureLoaded"/>
+                        <img v-show="!profilePictureLoaded" :src="getImageUrl(`${profile.first_name} ${profile.last_name}`)" class="w-20 h-20 rounded" alt="Rounded avatar"/>
 
                         <ButtonOutline
                             class="px-6 py-3 text-sm"

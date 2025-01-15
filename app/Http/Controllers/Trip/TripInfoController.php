@@ -43,14 +43,16 @@ class TripInfoController extends Controller
 
         $index = 1;
         foreach ($request->infos as $info) {
+            if(isset($info['trip_info'])){
+                $infoable_id = $info['trip_info']['id'];
+            }else {
+                $infoable_id = $info['id'];
+            }
             UserTripInfo::updateOrCreate([
                 'trip_id' => $trip->id,
-                'infoable_id' => $info['trip_info']['id'],
+                'infoable_id' => $infoable_id,
                 'infoable_type' => CustomTripInfo::class,
             ], [
-                'trip_id' => $trip->id,
-                'infoable_id' => $info['trip_info']['id'],
-                'infoable_type' => CustomTripInfo::class,
                 'order' => $index,
                 'value' => $info['value']
             ]);
