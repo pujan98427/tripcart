@@ -510,16 +510,20 @@
                 ).value;
                 if (!validationCheck()) {
                     if (type=='authorize_net') {
-                    document.querySelector('#paymentButton').style.display = 'none';
-                    document.querySelector('#AcceptUI').style.display = 'block';
-                } else {
-                    document.querySelector('#AcceptUI').style.display = 'none';
-                    document.querySelector('#paymentButton').style.display = 'block';
-                }
+                        document.querySelector('#paymentButton').style.display = 'none';
+                        document.querySelector('#AcceptUI').style.display = 'block';
+                    } else {
+                        document.querySelector('#AcceptUI').style.display = 'none';
+                        document.querySelector('#paymentButton').style.display = 'block';
+                    }
                     Livewire.dispatch('change-payment-method', {
                         type: type,
                     });
+                }else{
+                    clearFormData();
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#AcceptUI').style.display = 'block';
                 }
-        }
+            }
     </script>
 @endpush
