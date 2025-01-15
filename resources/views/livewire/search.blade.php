@@ -1059,7 +1059,7 @@
                                                                 </strong>
                                                             </div>
 
-                                                            <div class="md:max-w-[100px] price-info md:w-full md:text-right">
+                                                            <div class="md:max-w-[105px] price-info md:w-full md:text-right">
                                                                 @if($trip->defaultPrice->crossed_price)
                                                                     <p class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
                                                                          {{ $translations['From'] }}

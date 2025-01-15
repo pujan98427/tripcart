@@ -112,7 +112,7 @@ class PaymentController extends Controller
             //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource","authorize_net"])) && $booking->deposit_amount == 0) {
                 $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
             }
 
@@ -187,7 +187,7 @@ class PaymentController extends Controller
                     'currency'         => $currency,
                     'navigations'      => $navigations,
                     'bankDetails'      => $bankDetails,
-                    'customerNote'     => $booking->customer_note,
+                    'customerNote'     => $booking->customer_note
                 ]);
             }
             return redirect()->to(route('payments.fail'));
