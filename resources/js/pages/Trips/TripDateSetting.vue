@@ -1809,6 +1809,7 @@ const dayNight = ref([
                                     type="text"
                                     tabindex="-1"
                                     placeholder="Solo Traveller"
+                                    readonly
                                 />
                                 <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_name`]" />
                             </td>
@@ -1819,6 +1820,7 @@ const dayNight = ref([
                                     min="0"
                                     placeholder="3"
                                     v-numericOnly
+                                    readonly
                                 />
                                 <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_size`]" />
                             </td>

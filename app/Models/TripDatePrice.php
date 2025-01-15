@@ -32,4 +32,9 @@ class TripDatePrice extends Model
     {
         return $this->belongsTo(TripPriceCategory::class);
     }
+
+    public function tripDate(): BelongsTo
+    {
+        return $this->belongsTo(TripDate::class);
+    }
 }

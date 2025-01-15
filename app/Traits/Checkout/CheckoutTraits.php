@@ -2,6 +2,8 @@
 
 namespace App\Traits\Checkout;
 
+use App\Enums\GroupDiscountType;
+
 trait CheckoutTraits
 {
     /**
@@ -36,20 +38,25 @@ trait CheckoutTraits
      * Apply group discount based on different conditions
      *
      * @param  int  $categoryId
-     * @param $discountSources
+     * @param $prices
+     * @param  null  $selectedGroupSize
      */
-    private function applyGroupDiscount(int $categoryId, $discountSources): void
+    private function applyGroupDiscount(int $categoryId, $prices, $selectedGroupSize = null): void
     {
         $count = $this->travellerDetail[$categoryId];
 
-        foreach ($discountSources as $priceSource) {
-            if ($priceSource->trip_price_category_id !== $categoryId || $priceSource->groupDiscounts->isEmpty()) {
+        foreach ($prices as $price) {
+            if ($price->trip_price_category_id !== $categoryId || $price->groupDiscounts->isEmpty()) {
                 continue;
+            }
+
+            if ($price->group_discount_type == GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+                $count = $selectedGroupSize ?? $this->travellerDetail[$categoryId];
             }
 
             $this->updateSellingPriceForCategory(
                 $categoryId,
-                $this->findApplicableGroupDiscount($priceSource->groupDiscounts, $count)
+                $this->findApplicableGroupDiscount($price->groupDiscounts, $count)
             );
         }
     }
@@ -102,12 +109,13 @@ trait CheckoutTraits
      *
      * @param int $id
      */
-    public function calculateGroupDiscount(int $id): void
+    public function calculateGroupDiscount(int $id, $selectedGroupSize = null): void
     {
         // Try date-specific discounts first
         $this->applyGroupDiscount(
             $id,
-            $this->dateWithPrice->prices->where('trip_price_category_id', $id)
+            $this->dateWithPrice->prices->where('trip_price_category_id', $id),
+            $selectedGroupSize
         );
         // Fallback to trip-level discounts if no date-specific discounts
         if ($this->isTripPriceGroupDiscountApplicable(
@@ -115,7 +123,8 @@ trait CheckoutTraits
             $this->trip->prices->where('trip_price_category_id', $id)->first())) {
             $this->applyGroupDiscount(
                 $id,
-                $this->trip->prices->where('trip_price_category_id', $id)
+                $this->trip->prices->where('trip_price_category_id', $id),
+                $selectedGroupSize
             );
         }
     }

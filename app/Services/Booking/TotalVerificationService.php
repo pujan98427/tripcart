@@ -77,6 +77,15 @@ class TotalVerificationService
                 }
                 return;
             }
+
+//            for group size discount
+            if (!is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+                $this->total    += (int) $discount->price * $travelers['quantity'];
+                if ($crossedPrice) {
+                    $this->discount += ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
+                }
+                return;
+            }
         }
 
         $this->total += $sellingPrice * $travelers['quantity'];

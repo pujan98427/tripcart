@@ -3,6 +3,7 @@
 namespace App\Services\TripDate;
 
 use App\Enums\DateRepeatInEnum;
+use App\Enums\GroupDiscountType;
 use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -251,12 +252,18 @@ class RepeatDateService
      */
     public static function provisionDatePrice(int $id): static
     {
-        $tripPrice = TripDatePrice::where('trip_date_id', $id)
+        $tripDateDefaultPrice = TripDatePrice::with("groupDiscounts")
+            ->where('trip_date_id', $id)
+            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
+            ->first();
+
+        $tripDefaultPrice = TripPrice::with("groupDiscounts")
+            ->where('trip_id', $tripDateDefaultPrice->tripDate->trip_id)
             ->where('trip_price_category_id', static::$defaultPriceCategoryId)
             ->first();
 
         // Getting the trip date with prices and group discounts
-        $tripDate = TripDate::where('id',$tripPrice->trip_date_id)->with(['prices' => fn ($query) => $query->with('groupDiscounts')])->first();
+        $tripDate = TripDate::where('id',$tripDateDefaultPrice->trip_date_id)->with(['prices' => fn ($query) => $query->with('groupDiscounts')])->first();
 
         // Added the date group discounts in a single variable
         $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
@@ -280,16 +287,31 @@ class RepeatDateService
 
         // now implement where its, needed
         static::$dateGroupDiscounts = $groupDiscounts;
-        $sellingPrice = (int)$tripPrice->selling_price;
-        $crossedPrice = (int)$tripPrice->crossed_price;
+        $sellingPrice = (int)$tripDateDefaultPrice->selling_price;
+        $crossedPrice = (int)$tripDateDefaultPrice->crossed_price;
 
         static::$datePrice = [
-            'selling' => $sellingPrice,
-            'crossed' => $crossedPrice,
-            'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
+            'selling'             => $sellingPrice,
+            'crossed'             => $crossedPrice,
+            'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
             'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
+            'group_discount_type' => $tripDateDefaultPrice->group_discount_type,
+            'group_size_titles'   => static::getGroupSizeTitles($tripDateDefaultPrice, $tripDefaultPrice),
         ];
 
         return new static;
+    }
+
+    private static function getGroupSizeTitles($tripDateDefaultPrice, $tripDefaultPrice)
+    {
+        if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+//            if selling price is not changed
+            if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
+                return $tripDefaultPrice->groupDiscounts->where("is_active")->pluck('group_name')->toArray();
+            }else{
+                return $tripDateDefaultPrice->groupDiscounts->where("is_active")->pluck('group_name')->toArray();
+            }
+        }
+        return [];
     }
 }

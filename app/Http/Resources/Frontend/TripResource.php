@@ -114,9 +114,9 @@ class TripResource extends JsonResource
             'groupDiscounts'     => $groupDiscounts,
             'cutOfDetail'        => $this->cutOfDetail,
             'dates'              => $trip_date_service,
-            'group_size_titles'  => $trip_group_size_titles,
             'difficulty_level'   => $this->difficultyLevel,
             'is_published'       => $this->is_published,
+            'group_size_titles'  => $trip_group_size_titles,
         ];
     }
 

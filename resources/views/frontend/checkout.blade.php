@@ -37,9 +37,18 @@
                         <div
                             class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                             @foreach ($priceCategories as $index => $category)
-                                <livewire:traveller-count :prices="$date->prices" :category="$category" :trip-prices="$trip->prices"
-                                    :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first" :loopIndex="$index"
-                                    :oldData="old()" />
+                                <livewire:traveller-count
+                                    :prices="$date->prices"
+                                    :category="$category"
+                                    :trip-prices="$trip->prices"
+                                    :currency="$currency"
+                                    :show-category="count($priceCategories) > 1"
+                                    :is-first-category="$loop->first"
+                                    :loopIndex="$index"
+                                    :oldData="old()"
+                                    :showGroupDiscount="(bool)(!isset($params['group_size'])) || !$loop->first"
+                                />
+
                             @endforeach
                         </div>
                     </div>
@@ -164,12 +173,12 @@
                                                 *
                                             </span>
                                         </label>
-                                        
+
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
                                                     class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">                                                        
+                                                    <span class="inline-flex gap-4 items-center">
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
@@ -263,7 +272,7 @@
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                     </div>
-                                @endif                                
+                                @endif
                             </form>
                         </div>
                     </div>

@@ -45,15 +45,21 @@
                         ></option>
                     </template>
                 </select>
-                <div class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                <div x-if="groupSizeTitles.length > 1"
+                    class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
                     <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
                 <template
-                    x-for="item in groupSizeTitles"
+                    x-for="(item, index) in groupSizeTitles"
                     class="hidden"
                     x-cloak
                 >
-                    <span x-text="item" class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]
-                    bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))] rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
+                    <span x-text="item.group_name"
+                          x-on:click="toggleGroupSizeHandler(index)"
+                          :class="{
+                                        'bg-[rgb(var(--primary-color-100))] text-white': item.current,
+                                        'bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))]': !item.current
+                                    }"
+                          class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]   rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
                 </template>
                 </div>
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
@@ -63,7 +69,7 @@
                         class="hidden"
                     >
                         <template
-                            x-if="date.available == null || date.available >= 0"
+                            x-if="(date.available == null || date.available >= 0) && matchesSelectedGroupSize(date)"
                         >
                             <div
                                 class="booking-item"
@@ -75,7 +81,7 @@
                                     class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
                                 >
                                     <template
-                                        x-if="(date.datePriceDiscount.length > 0 || (groupDiscounts.length > 0 && (pricing.discount_price == date.price.selling))) && date.available != 0"
+                                        x-if="((date.datePriceDiscount.length > 0 || (groupDiscounts.length > 0 && (pricing.discount_price == date.price.selling))) && date.available != 0) && date.price.group_discount_type == 'group_range_discount'"
                                     >
                                         <div
                                             class="absolute inline-block -top-2 z-50 group-discount"
@@ -291,7 +297,7 @@
                                                     </a>
                                                 @else
                                                     <a
-                                                        :href="date.booking"
+                                                        :href="groupSizeTitles.length > 0 ? `${date.booking}&group_size_title=${groupSizeTitles[selectedGroupSizeIndex].group_name}` : date.booking"
                                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                         aria-label="link"
                                                     >
@@ -321,6 +327,7 @@
             currency: @json($currency),
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
+            selectedGroupSizeIndex: 0,
             cutOfTime: @json($cutOfTime) || 0,
             prevIndex: null,
             showConfirmationBox: false,
@@ -332,6 +339,20 @@
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
+            },
+            toggleGroupSizeHandler(index) { //for desktop
+                this.groupSizeTitles[this.selectedGroupSizeIndex].current = false;
+                this.groupSizeTitles[index].current = true;
+                this.selectedGroupSizeIndex = index;
+            },
+            matchesSelectedGroupSize(date) {
+                if(this.groupSizeTitles.length > 1){
+                    if (date?.price?.group_size_titles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
             },
             selectHandler() { //for mobile
                 if (this.prevIndex !== null) {

@@ -198,7 +198,7 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
             );
         foreach ($translations as $translation) {
-            $create_translations = Translation::updateOrCreate(
+            Translation::updateOrCreate(
                 ['keywords' => $translation['string']],
                 [
                     'english' => $translation['English'],

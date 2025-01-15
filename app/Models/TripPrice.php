@@ -45,6 +45,14 @@ class TripPrice extends Model
 
     public function groupSizeTitles()
     {
-        return $this->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ? $this->groupDiscounts->pluck('group_name')->toArray() : [];
+        return $this->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ? $this->groupDiscounts->pluck('group_name')->map(function (
+            $groupDiscount,
+            $key
+        ) {
+            return [
+                'group_name' => $groupDiscount,
+                'current'    => $key === 0,
+            ];
+        })->toArray() : [];
     }
 }
