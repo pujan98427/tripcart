@@ -210,7 +210,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'TRY AGAIN NOW', 'English' => 'TRY AGAIN NOW', 'Spanish' => 'INTÉNTALO DE NUEVO AHORA', 'German' => 'VERSUCHE ES JETZT ERNEUT', 'French' => 'ESSAYEZ À NOUVEAU MAINTENANT', 'Japanese' => '今すぐやり直してください'),
                 array('string' => 'Go back to home', 'English' => 'Go back to home', 'Spanish' => 'Volver a la página de inicio', 'German' => 'Zurück zur Startseite', 'French' => 'Retour à la page d’accueil', 'Japanese' => 'ホームに戻る'),
                 array('string' => 'Tour', 'English' => 'Tour', 'Spanish' => 'Tour', 'German' => 'Tour', 'French' => 'Tour', 'Japanese' => 'ツアー'),
-                array('string' => 'Home', 'English' => 'Home', 'Spanish' => 'Inicio', 'German' => 'Startseite', 'French' => 'Accueil', 'Japanese' => 'ホーム')
+                array('string' => 'Home', 'English' => 'Home', 'Spanish' => 'Inicio', 'German' => 'Startseite', 'French' => 'Accueil', 'Japanese' => 'ホーム'),
                 array('string'=>'Card Information', 'English' => 'Card Information', 'Spanish' => 'Información de la tarjeta', 'German' => 'Karteninformationen', 'French' => 'Informations sur la carte', 'Japanese' => 'カード情報'),
                 array('string' => 'Paid', 'English' => 'Paid', 'Spanish' => 'Pagada', 'German' => 'Bezahlt', 'French' => 'Payé', 'Japanese' => '有料'),
                 array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
