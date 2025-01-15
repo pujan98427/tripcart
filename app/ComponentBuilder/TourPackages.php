@@ -29,6 +29,7 @@ class TourPackages extends ComponentBuilder
         $currency = data_get($userPageBlock, 'agency.currency');
         $seoDestinationSlug = data_get($userPageBlock, 'seo.destination', 'destinations');
         $seoTripSlug = data_get($userPageBlock,'agency.seo.trip', 'tour');
+        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
 
         $settings = json_decode(data_get($userPageBlock, 'settings'));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
@@ -37,7 +38,7 @@ class TourPackages extends ComponentBuilder
             $count = (int)$layout_settings[2]->value;
         }
         //cache to retrieve
-        $trips = $this->redisService->get('homepage-tour-list');
+        $trips = $this->redisService->get("homepage-tour-list-$componentIndex");
         if (!$trips) {
             if ($layout_settings && $layout_settings[3]) {
                 $trips = [];
@@ -57,12 +58,11 @@ class TourPackages extends ComponentBuilder
             else {
                 $trips = $this->tripRepository->getTrips($this->userId,$count);
             }
-            $this->redisService->set('homepage-tour-list', $trips);
-            $trips = $this->redisService->get('homepage-tour-list');
+            $this->redisService->set("homepage-tour-list-$componentIndex", $trips);
+            $trips = $this->redisService->get("homepage-tour-list-$componentIndex");
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         //user page block id retrieve to make each builder component index unique
-        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         $discountRoundOff = $agency->getValue('round_off_discount');
         return Blade::render(
             'builder.' . $pageToRender,

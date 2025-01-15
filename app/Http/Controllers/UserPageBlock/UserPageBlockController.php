@@ -26,10 +26,10 @@ class UserPageBlockController extends Controller
         if (! userAgency('website_configured')) {
             userAgency()->update(['website_configured' => true]);
         }
-        $this->redisService->delete('homepage-activities-list');
-        $this->redisService->delete('homepage-post-list');
-        $this->redisService->delete('homepage-destination-list');
-        $this->redisService->delete('homepage-tour-list');
+        $this->redisService->delete('homepage-activities-list-*');
+        $this->redisService->delete('homepage-post-list-*');
+        $this->redisService->delete('homepage-destination-list-*');
+        $this->redisService->delete('homepage-tour-list-*');
 
         return ApiResponse::success(
             UserPageBlockResource::collection(

@@ -89,10 +89,29 @@
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
-                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
+                        class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
                             :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                    </div>
+
+                    {{-- Additional notes from customer --}}
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
+                            <span class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                            {{ $translations['Additional Notes'] }}
+                        </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+
+                        <textarea
+                             rows="2"
+                             class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                             placeholder="Enter your notes here..."
+                             name="customerNote"
+                             form="checkout-form"
+                        ></textarea>
                     </div>
 
                     <div

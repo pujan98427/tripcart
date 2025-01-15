@@ -27,8 +27,9 @@ class Activities extends ComponentBuilder
         $settings = json_decode((data_get($userPageBlock, 'settings', null)));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
+        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         //cache to retrieve
-        $activities = $this->redisService->get('homepage-activities-list');
+        $activities = $this->redisService->get("homepage-activities-list-$componentIndex");
         if (!$activities) {
             if ($layout_settings && $layout_settings[3]->activities_id) {
                 $activities_id = Arr::pluck($layout_settings[3]->activities_id, 'id');
@@ -37,10 +38,9 @@ class Activities extends ComponentBuilder
             else {
                 $activities = $this->activityRepository->getActivities($this->userId);
             }
-            $this->redisService->set('homepage-activities-list', $activities);
+            $this->redisService->set("homepage-activities-list-$componentIndex", $activities);
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
-        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(
             'builder.' . $pageToRender,
             compact('activities', 'settings', 'seoActivitySlug', 'layout_settings','style_settings','componentIndex')
