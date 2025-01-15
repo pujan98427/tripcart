@@ -389,7 +389,7 @@
                                     @if ($activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
                                             class="py-[11px] text-tc_xs px-6 w-full mt-6">
-                                            {{ $showAllActivityFiltersText }}
+                                            {{ $translations[$showAllActivityFiltersText] }}
                                         </x-button-primary-blue>
                                     @endif
                                 </div>
