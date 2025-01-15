@@ -509,7 +509,7 @@
                                     <strong
                                         class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
                                     >
-                                        {{ $traveller->honorific }}
+                                        {{ $translations[$traveller->honorific] }}
                                         {{ $traveller->full_name }}
                                     </strong>
                                 </div>
