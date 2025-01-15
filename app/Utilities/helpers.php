@@ -18,6 +18,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+
 /**
  * Generate the throttle key.
  *
@@ -60,11 +61,11 @@ if (!function_exists('dataVal')) {
 }
 
 /**
-     * Generate a secure, alphanumeric payment flag.
-     *
-     * @param int $length
-     * @return string
-     */
+ * Generate a secure, alphanumeric payment flag.
+ *
+ * @param int $length
+ * @return string
+ */
 
 if (!function_exists('generateFlag')) {
     function generateFlag(int $length = 10): string
@@ -151,24 +152,24 @@ if (!function_exists('generateMonthlyArray')) {
             if (empty($translations)) {
                 $agencyTranslations = [];
                 if ($agency = agency()) {
-                        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                        }])->get();
-                        $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                            // Check if agencyTranslations exists and has a translated_value
-                            $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                            // Use translated_value if present, otherwise fallback to the keyword
-                            return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                        })->toArray();
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
                 }
                 //check if agencyTranslation is empty array or not
                 if (empty($agencyTranslations)) {
-                    $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                    $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
                 }
                 $redisService->set('translations', $agencyTranslations);
                 $translations = $redisService->get('translations');
             }
-            $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
+            $key = $translations[$startDate->format('F')] . ', ' . $startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
 
             // Add the formatted date to the array
@@ -215,6 +216,9 @@ if (!function_exists('secureURL')) {
     function secureURL($url = '')
     {
         if ($url) {
+            if (isDevEnv()) {
+                return $url;
+            }
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
                 return preg_replace('/^http:/i', 'https:', $url);
@@ -231,18 +235,18 @@ if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
         $agencyID = agency('id');
-        
-            $results = DB::table('user_page_blocks')
-                ->where('agency_id', $agencyID)
-                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-                ->where(function ($query) {
-                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-                })
-                ->first();
+
+        $results = DB::table('user_page_blocks')
+            ->where('agency_id', $agencyID)
+            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+            ->where(function ($query) {
+                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+            })
+            ->first();
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -260,7 +264,7 @@ if (!function_exists('layoutSettings')) {
 }
 
 if (!function_exists('isExceeded')) {
-    function isExceeded($feature = '',$agencyID= null)
+    function isExceeded($feature = '', $agencyID = null)
     {
         if ($feature) {
             $usages = agencyUsages($agencyID);
@@ -555,7 +559,7 @@ if (!function_exists('agency')) {
             $redisService = new ClientRedisService;
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
-            if(!$agency){
+            if (!$agency) {
                 if (isDevEnv()) {
                     $cacheService->updateCache(Agency::first());
                 } else {
@@ -594,7 +598,7 @@ if (!function_exists('userAgency')) {
             $redisService = new AgencyRedisService;
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
-            if(!$agency){
+            if (!$agency) {
                 if ($field == 'id') {
                     return auth()->user()->agency_id;
                 }
@@ -657,7 +661,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        return str_contains(hostOrigin(), '127.');
+        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
     }
 }
 if (!function_exists('booleanValToNum')) {
@@ -720,7 +724,7 @@ if (!function_exists('nextBill')) {
 if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
-//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
@@ -743,4 +747,3 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
-

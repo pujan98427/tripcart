@@ -2,33 +2,39 @@
 
 namespace App\Http\Controllers\CustomPayment;
 
-use App\Enums\PaymentGatewayType;
+use App\Services\Payment\CustomPaymentService as PaymentService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
+use App\Models\CustomPayment\CustomPayment;
 use App\Services\CustomPayment\CustomBookingService;
 use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
+use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class CustomPaymentController extends Controller
 {
+    use AgencyHomePage;
     /**
      * @var CustomBookingService
      */
     protected $customBookingService;
     protected $customPaymentService;
     protected $credentialService;
+    protected $paymentService;
 
     /**
      * CustomBookingController constructor.
      *
      * @param CustomBookingService $customBookingService
      */
-    public function __construct(CustomBookingService $customBookingService, CustomPaymentService $customPaymentService, UserPaymentGatewayCredentialService $credentialService)
+    public function __construct(CustomBookingService $customBookingService, CustomPaymentService $customPaymentService, UserPaymentGatewayCredentialService $credentialService, PaymentService $paymentService)
     {
         $this->customBookingService = $customBookingService;
         $this->customPaymentService = $customPaymentService;
         $this->credentialService = $credentialService;
+        $this->paymentService = $paymentService;
     }
     public function index()
     {
@@ -47,7 +53,7 @@ class CustomPaymentController extends Controller
         $defaultConsent = $this->credentialService->defaultConsent();
         $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
-        return view('frontend.custom-payments', compact('type', 'bookingDetail','paymentGateways','defaultConsent'));
+        return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent'));
     }
     public function show($paymentType, $bookingCode)
     {
@@ -66,6 +72,61 @@ class CustomPaymentController extends Controller
 
     public function paymentStore($paymentID, PaymentRequest $request)
     {
-        return $bookingPayment = $this->customPaymentService->save($paymentID, $request);
+        $bookingPayment = $this->customPaymentService->save($paymentID, $request);
+        return redirect()->away($this->paymentService->processPayment($bookingPayment, $request->get('payment_type')));
+    }
+
+    public function cancel($paymentCode, $paymentFlag, Request $request)
+    {
+        $payment = CustomPayment::where('payment_code', $paymentCode)->first();
+        if ($payment) {
+            $this->paymentService->cancelPayment($payment);
+            $message = 'Your payment has been cancelled';
+            if (in_array("declined", \request()->segments())) {
+                $message = 'Payment has been declined. Please check your card details and try again.';
+            }
+            $navigations = agency()->navigationMenuProvider();
+
+            return view('custom-payment.cancel', [
+                'payment' => $payment,
+                'message' => $message,
+                'checkout' => route(
+                    'payments.custom',
+                    ['payment_flag' => $paymentFlag]
+                ),
+                'home' => $this->useAgencyHomePage(),
+                'navigations' => $navigations
+            ]);
+        }
+        return redirect()->to(route('payments.fail'));
+    }
+
+    public function success($paymentCode, $paymentFlag, Request $request)
+    {
+        $payment = CustomPayment::where('payment_code', $paymentCode)->first();
+        $resource = $this->customPaymentService->show($paymentFlag);
+        if ($payment && $resource) {
+            $bookingType = $resource['type'];
+            $bookingData = $resource['data'];
+            $rate = '';
+            $traveler_size = '';
+            if ($bookingData['payment_type'] == 0) {
+                $traveler_size = $bookingData['max_travelers'];
+                $rate = $bookingData['price'] / $traveler_size;
+            } else if ($bookingData['payment_type'] == 1) {
+                $rate = $bookingData['price'];
+                $traveler_size = 1;
+            }
+            $paymentGateway = $this->customPaymentService->paymentGateway($payment);
+            return view('custom-payment.success', [
+                'payment' => $payment,
+                'type' => $bookingType,
+                'booking' => $bookingData,
+                'rate' => $rate,
+                'traveler_size' => $traveler_size,
+                'paymentGateway' => $paymentGateway->name,
+            ]);
+        }
+        return redirect()->to(route('payments.fail'));
     }
 }

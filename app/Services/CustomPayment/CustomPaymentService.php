@@ -7,6 +7,7 @@ use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomInvoice;
 use App\Models\CustomPayment\CustomPayment;
+use App\Models\PaymentGateway;
 use App\Traits\AgencyHomePage;
 
 class CustomPaymentService
@@ -47,6 +48,7 @@ class CustomPaymentService
             'payment_flag' => $paymentID,
             'trip_id'      => $booking['type'] === 'custom-booking' ? $booking['data']['trip_id'] : null,
             'session_id'   => session()->getId(),
+            'title' => $booking['data']['title'],
             'amount' => $booking['data']['price'],
             'is_payment_settled' => false
         ]);
@@ -57,7 +59,7 @@ class CustomPaymentService
      * @param string $paymentFlag
      * @return array
      */
-    private function getResourceByFlag(string $paymentFlag): array
+    public function getResourceByFlag(string $paymentFlag): array
     {
         $prefix = strtolower(substr(trim($paymentFlag), 0, 3));
 
@@ -103,5 +105,10 @@ class CustomPaymentService
             default:
                 return [];
         }
+    }
+
+    public function paymentGateway(CustomPayment $payment)
+    {
+        return PaymentGateway::where('id', $payment->payment_gateway_id)->first();
     }
 }

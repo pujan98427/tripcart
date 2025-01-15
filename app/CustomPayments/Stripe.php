@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\CustomPayments;
+
+use App\Enums\PaymentGatewayType;
+use App\Enums\PaymentStatusType;
+use App\Exceptions\UserPaymentCredentialNotFoundException;
+use App\Models\CustomPayment\CustomPayment as PaymentModel;
+use App\Services\CustomBooking\BookingService;
+use Exception;
+use Illuminate\Support\Facades\Log;
+use Stripe\Checkout\Session;
+
+class Stripe extends Payment
+{
+    public function processPayment(): string | int
+    {
+        try {
+            $this->setConfig();
+            \Stripe\Stripe::setApiKey($this->config['secret_key']);
+
+            $payment = $this->createPayment(PaymentStatusType::STARTED);
+            $currency  = BookingService::getCurrencyCode($this->booking, false);
+            $session = Session::create([
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => $currency,
+                            'product_data' => [
+                                'name' => $this->booking->title,
+                            ],
+                            'unit_amount' => $this->booking->amount,
+                        ],
+                        'quantity' => 1,
+                    ],
+                ],
+                'mode' => 'payment',
+                'success_url' => urldecode(
+                    secureURL(route(
+                        'payments.custom.success',
+                        [
+                            'payment_code' => $payment->payment_code,
+                            'payment_flag' => $payment->payment_flag
+                        ]
+                    ))
+                ),
+                'cancel_url' => secureURL(route(
+                    'payments.custom.cancel',
+                    ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag]
+                )),
+            ]);
+            $this->booking->fill(['currency' => $currency, 'token' => $session->id, 'status' => PaymentStatusType::PENDING])->save();
+            return $session->url;
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage());
+            abort(404, 'Payment failed');
+        }
+    }
+
+    /**
+     * @throws UserPaymentCredentialNotFoundException
+     */
+    public function setConfig(): void
+    {
+        $this->setPaymentGatewayType(PaymentGatewayType::STRIPE);
+        $userCredentials = $this->getUserCredentials();
+
+        $this->config = [
+            'publishable_key' => $userCredentials["publishableKey"],
+            'secret_key' => $userCredentials["secretKey"],
+        ];
+    }
+
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
+    {
+        $this->setConfig();
+        \Stripe\Stripe::setApiKey($this->config['secret_key']);
+        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+        return $payment->refresh();
+    }
+}
