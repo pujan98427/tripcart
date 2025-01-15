@@ -31,8 +31,9 @@ class Blog extends ComponentBuilder
         $style_settings = $settings?$settings[1]->style_settings:null;
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         if ($pageToRender) {
+            $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
             $count = $pageToRender=='blog_default'?3:5;
-            $posts = $this->redisService->get('homepage-post-list');
+            $posts = $this->redisService->get("homepage-post-list-$componentIndex");
             if (!$posts) {
                 if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
                     $paginated_posts = Post::with(["galleries","defaultImage","defaultImage.image", "postCategories:id,title,slug"])
@@ -71,10 +72,9 @@ class Blog extends ComponentBuilder
                     $post->featured_image = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
                     return $post;
                 });
-                $this->redisService->set('homepage-post-list', $posts);
-                $posts = $this->redisService->get('homepage-post-list');
+                $this->redisService->set("homepage-post-list-$componentIndex", $posts);
+                $posts = $this->redisService->get("homepage-post-list-$componentIndex");
             }
-            $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
             return Blade::render('builder.' . $pageToRender,
                 compact('posts', 'settings', 'seoPostSlug','layout_settings','style_settings','componentIndex')
             );

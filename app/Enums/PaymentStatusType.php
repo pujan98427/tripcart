@@ -6,6 +6,6 @@ enum PaymentStatusType: string
 {
     case STARTED = 'started';
     case PENDING = 'pending';
-    case COMPLETED = 'completed';
-    case CANCELED = 'canceled';
+    case COMPLETED = 'paid';
+    case CANCELED = 'cancelled';
 }

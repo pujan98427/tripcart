@@ -21,6 +21,7 @@ import {
     getTripInfo,
     saveTripInfo,
 } from "@/services/trip";
+import Input from "@/components/Input.vue";
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -170,15 +171,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 md:w-[350px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 md:w-[350px] relative font-medium  text-base-100 text-left align-middle"
                                                 >
                                                     <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" /> -->
-                                                    <textarea
-                                                        class="tripInfoTitle openInput w-full resize-none font-medium pt-5"
-                                                        placeholder="Enter info text"
-                                                        v-model="info.name"
-                                                    ></textarea>
+                                                
+                                                    <Input
+                                                    class="min-w-[200px]"
+                                                      placeholder="Enter info text"
+                                                    v-model="info.name"
+                                                />
                                                     <ValidationError
                                                         :errors="
                                                             errorMessage(

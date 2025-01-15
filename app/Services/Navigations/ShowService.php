@@ -199,7 +199,10 @@ class ShowService
 
                 foreach ($ids as $id) {
                     $blogpage = BlogPage::whereId($id)->first();
-                    $blog_page_parent = $blogpage->parent_id;
+                    $blog_page_parent = null;
+                    if ($blogpage) {
+                        $blog_page_parent = $blogpage->parent_id;
+                    }
                     $parent_slug = null;
                     if (($blog_page_parent != null)) {
                         $parent_slug = BlogPage::whereId($blog_page_parent)->first()->slug;
