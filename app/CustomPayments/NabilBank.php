@@ -70,8 +70,13 @@ class NabilBank extends Payment
     public function success(array $request, PaymentModel $payment): ?PaymentModel
     {
         $response    = $this->parseXmlResponse($request['xmlmsg']);
-        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
-        return $payment->refresh();
+        $orderStatus = $response->OrderStatus;
+        if ($orderStatus == 'APPROVED') {
+            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            return $payment->refresh();
+        }
+        Log::error("Payment error for id: $payment->id");
+        return null;
     }
 
     public function setConfig(): void

@@ -10,6 +10,7 @@ use App\Exceptions\PaymentException;
 use App\Models\CustomPayment\CustomPayment as PaymentModel;
 use App\Services\CustomBooking\BookingService;
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
 
 class Paypal extends Payment
@@ -107,7 +108,16 @@ class Paypal extends Payment
         $this->setProvider();
         $this->provider->setApiCredentials($this->config);
         $this->provider->getAccessToken();
-        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
-        return $payment->refresh();
+        $response = $this->provider->capturePaymentOrder($request['token']);
+        if (
+            isset($response['status'])
+            && $response['status'] == 'COMPLETED'
+            && $payment['session_id'] === session()->getId()) {
+            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            return $payment->refresh();
+        } else {
+            Log::error("Payment error for id: $payment->id. Response json: " . json_encode($response));
+        }
+        return null;        
     }
 }

@@ -40,9 +40,7 @@ class CustomPaymentService
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setPayment($payment->paymentGateway->type->value);
-
-        $this->payment->setBooking($payment->booking);
-
+        $this->payment->setBooking($payment);
         return $this->payment->success($request, $payment);
     }
 

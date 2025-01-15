@@ -106,6 +106,7 @@ class CustomPaymentController extends Controller
         $payment = CustomPayment::where('payment_code', $paymentCode)->first();
         $resource = $this->customPaymentService->show($paymentFlag);
         if ($payment && $resource) {
+            $this->paymentService->success($request->toArray(), $payment);
             $bookingType = $resource['type'];
             $bookingData = $resource['data'];
             $rate = '';

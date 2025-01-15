@@ -96,8 +96,11 @@ class CyberSource extends Payment
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setConfig();
-        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
-        return $payment->refresh();
+        if (!blank($request) && $request['decision'] === 'ACCEPT') {
+            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            return $payment->refresh();
+        }
+        return null;
     }
 
     private function sign($params, $secretKey)

@@ -42,7 +42,8 @@ class Stripe extends Payment
                         'payments.custom.success',
                         [
                             'payment_code' => $payment->payment_code,
-                            'payment_flag' => $payment->payment_flag
+                            'payment_flag' => $payment->payment_flag,
+                            'session_id' => '{CHECKOUT_SESSION_ID}',
                         ]
                     ))
                 ),
@@ -77,7 +78,16 @@ class Stripe extends Payment
     {
         $this->setConfig();
         \Stripe\Stripe::setApiKey($this->config['secret_key']);
-        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
-        return $payment->refresh();
+        $sessionId = $request['session_id'];
+        $response = Session::retrieve($sessionId);
+        if (
+            isset($response['status'])
+            && $response['status'] == 'complete'
+            && $payment['session_id'] === session()->getId()
+        ) {
+            $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+            return $payment->refresh();
+        }
+        return null;
     }
 }
