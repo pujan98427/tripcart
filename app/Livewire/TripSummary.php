@@ -380,10 +380,13 @@ class TripSummary extends Component
                 /**
                  * Add coupon discount to travellerDiscount
                  */
-                $this->couponDiscount = $discount;
+                $this->couponDiscount = ceil($discount);
                 $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
 
                 $this->couponAlertMessage = null;
+
+                // Dispatch event to fill input on checkout page
+                $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
             } else {
                 $this->couponAlertMessage = 'Invalid coupon code';
             }

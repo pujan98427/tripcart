@@ -135,9 +135,9 @@
             @if ($selectedCoupon)
                 <?php $selectedCoupon = json_decode($selectedCoupon); ?>
                 <div
-                    class="text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded">
-                    <div class="flex items-center gap-2">
-                        <span class="inline-flex">
+                    class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded">
+                    <div class="flex items-center gap-2 discount-content">
+                        <span class="inline-flex tick">
                             <svg width="32" height="31" viewBox="0 0 32 31" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <mask id="mask0_8335_29141" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0"
@@ -155,8 +155,8 @@
                         </span>
                         <div class="space-y-0.5">
                             <span
-                                class="block text-tc_sm leading-4 font-semibold text-[rgb(var(--base-color-100))]">{{ $selectedCoupon->code ?? '' }}</span>
-                            <span class="block text-[13px] leading-4 text-[rgb(var(--base-color-70))]">
+                                class="block text-tc_sm coupon-code leading-4 font-semibold text-[rgb(var(--base-color-100))]">{{ $selectedCoupon->code ?? '' }}</span>
+                            <span class="block text-[13px] discount-value leading-4 text-[rgb(var(--base-color-70))]">
                                 @if ($selectedCoupon->value_type == 'fixed')
                                     -{{ $selectedCoupon->currency }}{{ $selectedCoupon->value ?? '' }}
                                 @elseif($selectedCoupon->value_type == 'percentage')
@@ -166,7 +166,7 @@
                             </span>
                         </div>
                     </div>
-                    <button class="text-alert-red p-1" href="#" wire:click="removeCoupon">
+                    <button class="text-alert-red p-1 close-btn" href="#" wire:click="removeCoupon">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
                             <path d="M17 7.41583L7 17.4158M7 7.41583L17 17.4158" stroke="#F04438" stroke-width="2"
@@ -175,16 +175,20 @@
                     </button>
                 </div>
             @else
-                <span
-                    class="text-tc_xs leading-6 text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2">Have
-                    a discount coupon?</span>
-                <div class="relative">
-                    <input value="" type="text" name="" id="" placeholder="Add discount code"
-                        class="text-tc_sm leading-6 bg-[rgb(var(--base-color-10))] border border-[rgb(var(--base-color-20)] rounded w-full py-3 pl-3.5 pr-16"
-                        wire:model="couponCode" />
-                    <button
-                        class="text-tc_sm text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
-                        wire:click="applyDiscountCoupon">Apply</button>
+                <div class="discount-field-wrapper">
+                    <span
+                        class="text-tc_xs leading-6 text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2">
+                        {{ $translations['Have a discount coupon?'] }}</span>
+                    <div class="relative">
+                        <input value="" type="text" name="" id=""
+                            placeholder="Add discount code"
+                            class="text-tc_sm coupon-input leading-6 bg-[rgb(var(--base-color-10))] border border-[rgb(var(--base-color-20)] rounded w-full py-3 pl-3.5 pr-16"
+                            wire:model="couponCode" />
+                        <button
+                            class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
+                            wire:click="applyDiscountCoupon">Apply</button>
+                    </div>
+
                 </div>
             @endif
             @if ($couponAlertMessage)
@@ -370,7 +374,8 @@
             <div class="space-y-1">
                 <div class="flex items-center justify-between">
                     <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">Subtotal</span>
-                    <span class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">$12,345</span>
+                    <span
+                        class="text-tc_sm font-semibold block text-[rgb(var(--base-color-100))]">{{ $currency }}{{ $this->travellerTotalGrandPrice + $couponDiscount ?? '' }}</span>
                 </div>
                 <div class="flex justify-between items-center gap-4 text-tc_xs leading-6 text-alert-green">
                     <span>

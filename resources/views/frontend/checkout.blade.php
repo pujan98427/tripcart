@@ -130,8 +130,17 @@
                                     <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 @endif
                                 @php
-                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
-                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
+                                    $payment_gateway_id = $defaultConsent
+                                        ? $defaultConsent['payment_gateway_id']
+                                        : $paymentGateways[0]['id'] ?? null;
+                                    if (
+                                        $payment_gateway_id &&
+                                        count($paymentGateways) &&
+                                        !in_array(
+                                            $payment_gateway_id,
+                                            collect($paymentGateways)->pluck('id')->toArray(),
+                                        )
+                                    ) {
                                         $payment_gateway_id = $paymentGateways[0]->id;
                                     }
                                 @endphp
@@ -145,12 +154,12 @@
                                                 *
                                             </span>
                                         </label>
-                                        
+
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
                                                     class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">                                                        
+                                                    <span class="inline-flex gap-4 items-center">
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
@@ -211,7 +220,8 @@
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                                 </span>
-                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
                                                     {{ $defaultConsent->privacy_consent }}
                                                     <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
@@ -238,17 +248,17 @@
                                             @enderror
                                         </div>
                                     @endif
-
                                     <div class="mt-6 booking-button">
                                         <x-button class="py-3 w-full px-4">
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                     </div>
-                                @endif                                
+                                @endif
                             </form>
                         </div>
                     </div>
                 </div>
+
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
