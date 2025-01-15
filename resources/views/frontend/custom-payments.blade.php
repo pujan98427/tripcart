@@ -116,85 +116,89 @@
                                         </label>
 
                                         @foreach ($paymentGateways as $paymentGateway)
-                                            <div class="gap-4 space-y-4 mt-3">
-                                                <span
-                                                    key="index"
-                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4"
+                                            @if ($paymentGateway->type->value != "book_now_and_pay_later")
+                                                <div
+                                                    class="gap-4 space-y-4 mt-3"
                                                 >
                                                     <span
-                                                        class="inline-flex gap-4 items-center"
+                                                        key="index"
+                                                        class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4"
                                                     >
-                                                        <label
-                                                            class="relative flex items-center rounded-full cursor-pointer"
+                                                        <span
+                                                            class="inline-flex gap-4 items-center"
                                                         >
-                                                            <input
-                                                                type="radio"
-                                                                name="payment_type"
-                                                                onclick="changePaymentMethod()"
-                                                                id="{{ $paymentGateway["type"] }}"
-                                                                value="{{ $paymentGateway->type }}"
-                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
-                                                                @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif
+                                                            <label
+                                                                class="relative flex items-center rounded-full cursor-pointer"
+                                                            >
+                                                                <input
+                                                                    type="radio"
+                                                                    name="payment_type"
+                                                                    onclick="changePaymentMethod()"
+                                                                    id="{{ $paymentGateway["type"] }}"
+                                                                    value="{{ $paymentGateway->type }}"
+                                                                    class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                                    @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif
+                                                                />
+                                                                <span
+                                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                                ></span>
+                                                            </label>
+                                                            <label
+                                                                class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
+                                                                for="{{ $paymentGateway["type"] }}"
+                                                            >
+                                                                {{ $paymentGateway->label->payment_label ?? $paymentGateway->name }}
+                                                            </label>
+                                                        </span>
+
+                                                        @if ($paymentGateway->name == "Stripe")
+                                                            <img
+                                                                loading="lazy"
+                                                                width="125"
+                                                                height="125"
+                                                                class="max-h-125"
+                                                                src="{{ asset("images/payment/payByCard.png") }}"
+                                                                alt="stripe image"
                                                             />
-                                                            <span
-                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
-                                                            ></span>
-                                                        </label>
-                                                        <label
-                                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
-                                                            for="{{ $paymentGateway["type"] }}"
-                                                        >
-                                                            {{ $paymentGateway->label->payment_label ?? $paymentGateway->name }}
-                                                        </label>
+                                                        @endif
+
+                                                        @if ($paymentGateway->name == "Nabil Bank")
+                                                            <img
+                                                                loading="lazy"
+                                                                width="125"
+                                                                height="125"
+                                                                class="max-h-125"
+                                                                src="{{ asset("images/payment/visa&master&union.png") }}"
+                                                                alt="nabil bank image"
+                                                            />
+                                                        @endif
+
+                                                        @if ($paymentGateway->name == "Cybersource")
+                                                            <img
+                                                                loading="lazy"
+                                                                width="85"
+                                                                height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset("images/payment/visa&master.png") }}"
+                                                                alt="cybersource image"
+                                                            />
+                                                        @endif
+
+                                                        @if ($paymentGateway->name != "Stripe" &&
+                                                            $paymentGateway->name != "Nabil Bank" &&
+                                                            $paymentGateway->name != "Cybersource")
+                                                            <img
+                                                                loading="lazy"
+                                                                width="32"
+                                                                height="32"
+                                                                class="max-h-32"
+                                                                src="{{ asset($paymentGateway["icon"]) }}"
+                                                                alt="payment image"
+                                                            />
+                                                        @endif
                                                     </span>
-
-                                                    @if ($paymentGateway->name == "Stripe")
-                                                        <img
-                                                            loading="lazy"
-                                                            width="125"
-                                                            height="125"
-                                                            class="max-h-125"
-                                                            src="{{ asset("images/payment/payByCard.png") }}"
-                                                            alt="stripe image"
-                                                        />
-                                                    @endif
-
-                                                    @if ($paymentGateway->name == "Nabil Bank")
-                                                        <img
-                                                            loading="lazy"
-                                                            width="125"
-                                                            height="125"
-                                                            class="max-h-125"
-                                                            src="{{ asset("images/payment/visa&master&union.png") }}"
-                                                            alt="nabil bank image"
-                                                        />
-                                                    @endif
-
-                                                    @if ($paymentGateway->name == "Cybersource")
-                                                        <img
-                                                            loading="lazy"
-                                                            width="85"
-                                                            height="28"
-                                                            class="max-h-[28px] object-contain"
-                                                            src="{{ asset("images/payment/visa&master.png") }}"
-                                                            alt="cybersource image"
-                                                        />
-                                                    @endif
-
-                                                    @if ($paymentGateway->name != "Stripe" &&
-                                                        $paymentGateway->name != "Nabil Bank" &&
-                                                        $paymentGateway->name != "Cybersource")
-                                                        <img
-                                                            loading="lazy"
-                                                            width="32"
-                                                            height="32"
-                                                            class="max-h-32"
-                                                            src="{{ asset($paymentGateway["icon"]) }}"
-                                                            alt="payment image"
-                                                        />
-                                                    @endif
-                                                </span>
-                                            </div>
+                                                </div>
+                                            @endif
                                         @endforeach
                                     </div>
                                     @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))

@@ -46,7 +46,7 @@ class CustomPaymentController extends Controller
         }
         $defaultConsent = $this->credentialService->defaultConsent();
         $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
-        $paymentGateways = collect($this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id))->where('type','!=', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value);
+        $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
         return view('frontend.custom-payments', compact('type', 'bookingDetail','paymentGateways','defaultConsent'));
     }
     public function show($paymentType, $bookingCode)
