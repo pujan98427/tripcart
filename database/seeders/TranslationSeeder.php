@@ -212,6 +212,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Home', 'English' => 'Home', 'Spanish' => 'Inicio', 'German' => 'Startseite', 'French' => 'Accueil', 'Japanese' => 'ホーム')
             );
         foreach ($translations as $translation) {
+            // check if the translation already exists on character by character basis
             $existingTranslation = Translation::whereRaw('BINARY keywords = ?', [$translation['string']])->first();
 
             if ($existingTranslation) {

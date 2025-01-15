@@ -3,7 +3,7 @@
         @if($breadcrumb['url'] && $breadcrumb['url'] != '#')
             <span class="inline-block first-letter:uppercase align-middle">
                 <a class="hover:text-[rgb(var(--primary-color-100))]  label" href="{{ $breadcrumb['url'] }}" aria-label="{{ $breadcrumb['label'] }}">
-                    {{ $translations[($breadcrumb['label'])] }}
+                    {{ $translations[($breadcrumb['label'])] ?? $breadcrumb['label'] }}
                 </a>
             </span>
             @if (!$loop->last)
@@ -20,7 +20,7 @@
             @endif
         @else
             <span class="inline-block align-middle font-medium first-letter:uppercase  label text-[rgb(var(--base-color-100))]">
-                <span>{{ $translations[($breadcrumb['label'])] }}</span>
+                <span>{{ $translations[($breadcrumb['label'])] ?? $breadcrumb['label'] }}</span>
             </span>
         @endif
     @endforeach
