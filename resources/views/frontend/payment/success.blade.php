@@ -289,7 +289,7 @@
                             <span
                                 class="text-alert-green text-tc_sm font-semibold"
                             >
-                                {{ $translations['Completed'] }}
+                                {{ $translations['Paid'] }}
                             </span>
                         @elseif($booking->status == "Pending")
                             <span
