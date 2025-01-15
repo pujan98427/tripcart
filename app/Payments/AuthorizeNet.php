@@ -51,9 +51,9 @@ class AuthorizeNet extends Payment
         $request = new AnetAPI\CreateTransactionRequest();
         $request->setMerchantAuthentication($merchantAuthentication);
         $request->setTransactionRequest($transactionRequestType);
-        $environment = app()->environment('production') ? 
-        \net\authorize\api\constants\ANetEnvironment::PRODUCTION : 
-        \net\authorize\api\constants\ANetEnvironment::SANDBOX;
+        $environment = app()->hasDebugModeEnabled()?
+        \net\authorize\api\constants\ANetEnvironment::SANDBOX:
+        \net\authorize\api\constants\ANetEnvironment::PRODUCTION ;
         $controller = new AnetController\CreateTransactionController($request);
         $response = $controller->executeWithApiResponse($environment);
 
