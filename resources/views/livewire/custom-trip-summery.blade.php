@@ -36,47 +36,52 @@
                         </span>
                     </div>
                 @endif
-
+                @if($detail->duration)
                 <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">Date:</label>
+                    <label class="max-w-[130px] w-full" for="">Duration:</label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
-                        2053-03-21
+                        {{ $detail->duration }}
+                        {{ $detail->duration == 1 ? "Day" : "Days" }}
                     </span>
                 </div>
-
+                @endif
+                @if($detail->time)
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">Time:</label>
+                    <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
-                        09:31 AM
+                    {{\Carbon\Carbon::createFromFormat('H:i:s', $detail->time)->format('h:i A')}}
                     </span>
                 </div>
-
+                @endif
+                @if($detail->start_at)
                 <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
-                        Starts on:
+                        {{ $translations['Starts on'] }}:
                     </label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
-                        Kathmandu, Nepal 13 Apr, 2024
+                    {{\Carbon\Carbon::createFromFormat('Y-m-d', $detail->start_at)->format('d M, Y')}}
                     </span>
                 </div>
-
+                @endif
+                @if($detail->end_at)
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">Ends on:</label>
+                    <label class="max-w-[130px] w-full" for="">{{ $translations['Ends on'] }}:</label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
-                        Kathmandu, Nepal 27 Apr, 2024
+                    {{\Carbon\Carbon::createFromFormat('Y-m-d', $detail->end_at)->format('d M, Y')}}
                     </span>
                 </div>
+                @endif
                 <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
-                        No. of Travelers':
+                        No. of Travelers:
                     </label>
                     <span
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
@@ -108,15 +113,15 @@
                         <div class="flex justify-between items-center gap-4">
                             <div class="text-tc_xs">
                                 <div>
-                                    {{-- <span>Adult:</span> --}}
+                                    <span>Adult:</span>
                                     <span>{{ $detail->traveler_size }}</span>
-                                    x {{$currency}}{{ $detail->rate }}
+                                    x {{ $currency }}{{ $detail->rate }}
                                 </div>
                             </div>
                             <span
                                 class="font-semibold whitespace-nowrap text-tc_xs text-[rgb(var(--base-color-100))]"
                             >
-                            {{$currency}}{{ $detail->price }}
+                                {{ $currency }}{{ $detail->price }}
                             </span>
                         </div>
                     </label>
@@ -134,7 +139,7 @@
             <span
                 class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg"
             >
-                {{$currency}}{{ $detail->price }}
+                {{ $currency }}{{ $detail->price }}
             </span>
         </div>
     </div>

@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Services\Redis\Client\RedisService;
+use Carbon\Carbon;
 use Livewire\Component;
 
 class CustomTripSummery extends Component
@@ -21,6 +22,13 @@ class CustomTripSummery extends Component
             } else if ($detail->payment_type == 1) {
                 $detail->rate = $detail->price;
                 $detail->traveler_size = 1;
+            }
+            if($detail->start_at && $detail->end_at){
+                $startDate = Carbon::parse($detail->start_at);
+                $endDate = Carbon::parse($detail->end_at);
+                $detail->duration = $startDate->diffInDays($endDate)+1;
+            }else{
+                $detail->duration = '';
             }
         }
         $this->detail = $detail;

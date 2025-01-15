@@ -226,6 +226,64 @@
                     <h3 class="text-tc_2xl leading-[1.5]">
                         {{$booking['trip']['name']}}
                     </h3>
+                    <div class="flex items-center justify-between mt-6">
+                        @if($booking['start_at'])
+                        <div class="max-w-[156px]">
+                            <span
+                                class="text-tc_sm text-[rgb(var(--base-color-70))]"
+                            >
+                                {{ $translations['Starts on'] }}:
+                            </span>
+                            <strong
+                                class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block"
+                            >
+                                {{\Carbon\Carbon::createFromFormat('Y-m-d', $booking['start_at'])->format('d M, Y')}}
+                            </strong>
+                        </div>
+                        @endif
+                        @if($booking['end_at'])
+                        <div class="">
+                            <span
+                                class="inline-block text-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.ArrowCircleRightSvg />
+                            </span>
+                        </div>
+                        <div class="max-w-[156px]">
+                            <span
+                                class="text-tc_sm text-[rgb(var(--base-color-70))]"
+                            >
+                                {{ $translations['Ends on'] }}:
+                            </span>
+                            <strong
+                                class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
+                            >
+                            {{\Carbon\Carbon::createFromFormat('Y-m-d', $booking['end_at'])->format('d M, Y')}}
+                            </strong>
+                        </div>
+                        @endif
+                        @if($booking['time'])
+                        <div class="">
+                            <span
+                                class="inline-block text-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.ArrowCircleRightSvg />
+                            </span>
+                        </div>
+                        <div class="max-w-[156px]">
+                            <span
+                                class="text-tc_sm text-[rgb(var(--base-color-70))]"
+                            >
+                                {{ $translations['Time'] }}:
+                            </span>
+                            <strong
+                                class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block"
+                            >
+                            {{\Carbon\Carbon::createFromFormat('H:i:s', $booking['time'])->format('h:i A')}}
+                            </strong>
+                        </div>
+                        @endif
+                    </div>
                 </div>
                 @endif
                 <div class="max-w-[603px] px-6 mx-auto">
