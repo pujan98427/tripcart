@@ -195,18 +195,43 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Saturday', 'English' => 'Saturday', 'Spanish' => 'Sábado', 'German' => 'Samstag', 'French' => 'Samedi', 'Japanese' => '土曜日'),
                 array('string'=>'Blog', 'English' => 'Blog', 'Spanish' => 'Blog', 'German' => 'Der Blog', 'French' => 'Blog', 'Japanese' => 'ブログ'),
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
+                array('string'=>'Overview', 'English' => 'Overview', 'Spanish' => 'Descripción general', 'German' => 'Übersicht', 'French' => 'Aperçu', 'Japanese' => '概要'),
+                array('string'=>'Itinerary', 'English' => 'Itinerary', 'Spanish' => 'Itinerario', 'German' => 'Reiseroute', 'French' => 'Itinéraire', 'Japanese' => '旅程'),
+                array('string'=>'Cost', 'English' => 'Cost', 'Spanish' => 'Costo', 'German' => 'Kosten', 'French' => 'Coût', 'Japanese' => '地図'),
+                array('string'=>'Map', 'English' => 'Map', 'Spanish' => 'Mapa', 'German' => 'Karte', 'French' => 'Carte', 'Japanese' => '地図'),
+                array('string'=>'FAQs', 'English' => 'FAQs', 'Spanish' => 'Preguntas Frecuentes', 'German' => 'FAQs', 'French' => 'FAQ', 'Japanese' => 'FAQ'),
+                array('string'=>'Other', 'English' => 'Other', 'Spanish' => 'Otro', 'German' => 'Andere', 'French' => 'Autre', 'Japanese' => 'その他'),
+                array('string'=>'DD', 'English' => 'DD', 'Spanish' => 'DD', 'German' => 'DD', 'French' => 'DD', 'Japanese' => 'DD'),
+                array('string'=>'MM', 'English' => 'MM', 'Spanish' => 'MM', 'German' => 'MM', 'French' => 'MM', 'Japanese' => 'MM'),
+                array('string'=>'YYYY', 'English' => 'YYYY', 'Spanish' => 'YYYY', 'German' => 'JJJJ', 'French' => 'AAAA', 'Japanese' => 'イェイ'),
+                array('string' => 'Payment Failed!', 'English' => 'Payment Failed!', 'Spanish' => 'Pago fallido!', 'German' => 'Zahlung fehlgeschlagen!', 'French' => 'Paiement échoué!', 'Japanese' => '支払いに失敗しました!'),
+                array('string' => 'Booking unsuccessful.', 'English' => 'Booking unsuccessful.', 'Spanish' => 'Reserva no exitosa.', 'German' => 'Buchung nicht erfolgreich.', 'French' => 'Réservation non réussie.', 'Japanese' => '予約に失敗しました。'),
+                array('string' => 'TRY AGAIN NOW', 'English' => 'TRY AGAIN NOW', 'Spanish' => 'INTÉNTALO DE NUEVO AHORA', 'German' => 'VERSUCHE ES JETZT ERNEUT', 'French' => 'ESSAYEZ À NOUVEAU MAINTENANT', 'Japanese' => '今すぐやり直してください'),
+                array('string' => 'Go back to home', 'English' => 'Go back to home', 'Spanish' => 'Volver a la página de inicio', 'German' => 'Zurück zur Startseite', 'French' => 'Retour à la page d’accueil', 'Japanese' => 'ホームに戻る'),
+                array('string' => 'Tour', 'English' => 'Tour', 'Spanish' => 'Tour', 'German' => 'Tour', 'French' => 'Tour', 'Japanese' => 'ツアー'),
+                array('string' => 'Home', 'English' => 'Home', 'Spanish' => 'Inicio', 'German' => 'Startseite', 'French' => 'Accueil', 'Japanese' => 'ホーム')
             );
         foreach ($translations as $translation) {
-            $create_translations = Translation::updateOrCreate(
-                ['keywords' => $translation['string']],
-                [
+            $existingTranslation = Translation::whereRaw('BINARY keywords = ?', [$translation['string']])->first();
+
+            if ($existingTranslation) {
+                $existingTranslation->update([
                     'english' => $translation['English'],
                     'spanish' => $translation['Spanish'],
                     'german' => $translation['German'],
                     'french' => $translation['French'],
-                    'japanese' => $translation['Japanese']
-                ]
-            );
+                    'japanese' => $translation['Japanese'],
+                ]);
+            } else {
+                $create_translations = Translation::create([
+                    'keywords' => $translation['string'],
+                    'english' => $translation['English'],
+                    'spanish' => $translation['Spanish'],
+                    'german' => $translation['German'],
+                    'french' => $translation['French'],
+                    'japanese' => $translation['Japanese'],
+                ]);
+            }
         }
     }
 }
