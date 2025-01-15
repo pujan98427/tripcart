@@ -527,10 +527,16 @@
                 let type = document.querySelector(
                     'input[name="payment_type"]:checked',
                 ).value;
-                if (!validationCheck()) {
+                // if (!validationCheck()) {
                     if (type=='authorize_net') {
-                        document.querySelector('#paymentButton').style.display = 'none';
-                        document.querySelector('#AcceptUI').style.display = 'block';
+                        if (!validationCheck()) {
+                            document.querySelector('#paymentButton').style.display = 'none';
+                            document.querySelector('#AcceptUI').style.display = 'block';
+                        }else{
+                            clearFormData();
+                            document.querySelector('#paymentButton').style.display = 'none';
+                            document.querySelector('#AcceptUI').style.display = 'block';
+                        }
                     } else {
                         document.querySelector('#AcceptUI').style.display = 'none';
                         document.querySelector('#paymentButton').style.display = 'block';
@@ -538,11 +544,6 @@
                     Livewire.dispatch('change-payment-method', {
                         type: type,
                     });
-                }else{
-                    clearFormData();
-                    document.querySelector('#paymentButton').style.display = 'none';
-                    document.querySelector('#AcceptUI').style.display = 'block';
-                }
             }
     </script>
 @endpush
