@@ -2095,7 +2095,7 @@ function checkAndUpdateContact(formValue, formField) {
                             </div>
                             <div
                                 class="px-6 flex items-center justify-between"
-                                v-if="block.type == 'color_picker'"
+                                v-if="block.type == 'color_picker' && block.text !=='Main Bar Text'"
                             >
                                 <label class="text-sm inline-block font-medium">
                                     {{ block.text }}
@@ -2148,6 +2148,7 @@ function checkAndUpdateContact(formValue, formField) {
                             </div>
                             <div
                                 class="border-base-20"
+                                v-if="block.text !=='Main Bar Text'"
                                 :class="block.classes ? block.classes : ''"
                             ></div>
                         </template>
