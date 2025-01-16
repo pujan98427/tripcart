@@ -24,8 +24,8 @@ return new class extends Migration
             $table->integer('usage_count')->default(0);
             $table->json('required_trips')->nullable();
             $table->json('excluded_trips')->nullable();
-            $table->float('max_amount', 8, 2)->nullable();
-            $table->boolean('one_time_use')->default(false)->after('max_amount')->comment('Limit coupon to one-time use per user');
+            $table->float('min_amount', 8, 2)->nullable();
+            $table->boolean('one_time_use')->default(false)->comment('Limit coupon to one-time use per user');
             $table->enum('status', CouponStatus::toArray())->default(CouponStatus::ACTIVE->value)->comment('active, inactive');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('agency_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();

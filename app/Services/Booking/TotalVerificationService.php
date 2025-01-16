@@ -38,11 +38,12 @@ class TotalVerificationService
             if ($account['accountable_type'] === TripRoomSetting::class) {
                 $this->roomPriceVerification($account);
             }
-            // dd($this->total);
         });
 
         // Apply coupon discount
-        $this->applyCouponDiscount();
+        if ($this->appliedCoupon) {
+            $this->applyCouponDiscount();
+        }
     }
 
     public function applyCouponDiscount()
@@ -99,7 +100,7 @@ class TotalVerificationService
                 return;
             }
 
-//            for group size discount
+            //            for group size discount
             if (!is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
                 $this->total    += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {

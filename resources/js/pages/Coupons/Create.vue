@@ -428,7 +428,7 @@ onBeforeMount(async () => {
                                 >
                                     <label
                                         class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
-                                        for="coupon_max_amount"
+                                        for="coupon_min_amount"
                                     >
                                         Minimum Amount
                                         <span
@@ -448,10 +448,10 @@ onBeforeMount(async () => {
                                 </div>
                                 <div class="max-w-[200px]">
                                     <Input
-                                        id="coupon_max_amount"
+                                        id="coupon_min_amount"
                                         class="w-full"
                                         type="number"
-                                        v-model="coupon.max_amount"
+                                        v-model="coupon.min_amount"
                                     />
                                 </div>
                             </div>
