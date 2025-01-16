@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('payment_flag')->nullable();
             $table->string('payment_code')->nullable();
             $table->boolean('is_published')->default(true);
+            $table->integer('current_travelers')->default(0)->nullable();
             $table->timestamps();
         });
     }

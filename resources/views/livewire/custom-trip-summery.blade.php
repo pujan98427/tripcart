@@ -6,7 +6,11 @@
         class="bg-[rgb(var(--white-color))] shadow-6 px-6 py-4 border border-[rgb(var(--base-color-30))] rounded-2xl"
     >
         <h3 class="flex-1 text-tc_sm">
+            @if ($type == "custom-booking")
             {{ $detail->trip->name }}
+            @else
+            {{ $detail->title }}
+            @endif
         </h3>
         <span
             x-on:click="customDetailToggle=!customDetailToggle"

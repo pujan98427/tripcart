@@ -111,12 +111,14 @@ class CustomPaymentController extends Controller
             $bookingData = $resource['data'];
             $rate = '';
             $traveler_size = '';
-            if ($bookingData['payment_type'] == 0) {
-                $traveler_size = $bookingData['max_travelers'];
-                $rate = $bookingData['price'] / $traveler_size;
-            } else if ($bookingData['payment_type'] == 1) {
-                $rate = $bookingData['price'];
-                $traveler_size = 1;
+            if ($bookingType == 'custom-booking') {
+                if ($bookingData['payment_type'] == 0) {
+                    $traveler_size = $bookingData['max_travelers'];
+                    $rate = $bookingData['price'] / $traveler_size;
+                } else if ($bookingData['payment_type'] == 1) {
+                    $rate = $bookingData['price'];
+                    $traveler_size = 1;
+                }
             }
             $paymentGateway = $this->customPaymentService->paymentGateway($payment);
             return view('custom-payment.success', [
