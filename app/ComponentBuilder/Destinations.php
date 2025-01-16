@@ -27,7 +27,8 @@ class Destinations extends ComponentBuilder
         $settings = json_decode(data_get($userPageBlock, 'settings', null));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
-        $destinations = $this->redisService->get('homepage-destination-list');
+        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
+        $destinations = $this->redisService->get("homepage-destination-list-$componentIndex");
         if (!$destinations) {
             if ($layout_settings && $layout_settings[3]->destinations_id) {
                 $destination_ids = Arr::pluck($layout_settings[3]->destinations_id, 'id');
@@ -36,7 +37,7 @@ class Destinations extends ComponentBuilder
             else {
                 $destinations = $this->destinationRepository->getDestinations($this->userId);
             }
-            $this->redisService->set('homepage-destination-list', $destinations);
+            $this->redisService->set("homepage-destination-list-$componentIndex", $destinations);
         }
         $longImageIndex = [1];
         for ($i = 1; $i < ((count($destinations)/4)*2+1); $i++) {
@@ -47,7 +48,6 @@ class Destinations extends ComponentBuilder
             }
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
-        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(
             'builder.' . $pageToRender,
             compact('destinations', 'settings', 'seoDestinationSlug', 'layout_settings','style_settings','componentIndex', 'longImageIndex')

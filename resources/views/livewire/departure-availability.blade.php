@@ -249,14 +249,14 @@
                                                         <span class="block text-[rgb(var(--base-color-100))]">
                                                             {{ $translations['available'] }}
                                                         </span>
-                                                    </span>
-                                                </template>
-                                                <template x-if="(date.available != 0 || date.available == null) && date.seatsBooked != 0">
-                                                    <span class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap bg-alert-green text-white">
-                                                        <span
-                                                        x-text="date.seatsBooked"
-                                                        ></span>
-                                                        <span>{{ $translations['Booked'] }}</span>
+                                                        <template x-if="date.seatsBooked != 0">
+                                                            <span class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap bg-alert-green text-white">
+                                                                <span
+                                                                x-text="date.seatsBooked"
+                                                                ></span>
+                                                                <span>{{ $translations['Booked'] }}</span>
+                                                            </span>
+                                                        </template>
                                                     </span>
                                                 </template>
                                                 <template x-if="date.available == 0">
