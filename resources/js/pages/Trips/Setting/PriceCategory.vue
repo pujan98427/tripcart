@@ -15,10 +15,21 @@ import StarSvg from "@/svgs/StarSvg.vue";
 import { createToaster } from "@/toast";
 import { onMounted, ref } from "vue";
 import TableLoader from "@/components/TableLoader.vue";
-import { deletePriceCategory, getPriceCategory, savePriceCategory, updatePriceCategory } from "@/services/trip";
+import {
+    deletePriceCategory,
+    getPriceCategory,
+    savePriceCategory,
+    updatePriceCategory,
+} from "@/services/trip";
 
 const toast = createToaster();
 const isLoading = ref(true);
+const mode = ref({
+    create: false,
+});
+const processing = ref({
+    inputChange: false,
+});
 
 interface CategoryInterface {
     name: string;
@@ -35,7 +46,10 @@ const categories = ref<Array<CategoryInterface>>([]);
  */
 
 const sorting = ref<"asc" | "desc">("asc");
-
+const ageGroups = ref({
+    adult: "18 years and older",
+    child: "0–17 years",
+});
 function sortCategories(__categories: Array<CategoryInterface>): void {
     categories.value = __categories.sort(
         (a: CategoryInterface, b: CategoryInterface) => {
@@ -62,11 +76,11 @@ function sortCategories(__categories: Array<CategoryInterface>): void {
  * Fetching
  */
 async function fetchPriceCategories(): void {
-    try{
+    try {
         const response = await getPriceCategory();
         sortCategories(response.data.data);
         isLoading.value = false;
-    }catch (error) {
+    } catch (error) {
         toast.warning("Unable to fetch price categories");
     }
 }
@@ -74,23 +88,30 @@ async function fetchPriceCategories(): void {
 onMounted(fetchPriceCategories);
 
 interface NewCategoryInterface {
-    name: string | false;
+    name: string;
+    age_group: string;
+    description: string;
 }
 
-const newCategory = ref<NewCategoryInterface>({
-    name: false,
+const category = ref<NewCategoryInterface>({
+    name: "Adult",
+    age_group: "",
+    description: "",
 });
 
 interface CategoryErrorInterface {
     name: string[];
+    age_group: string[];
+    description: string[];
 }
-
 const categoryError = ref<CategoryErrorInterface>({
     name: [],
+    age_group: [],
+    description: [],
 });
 
-function addNewCategory(): void {
-    newCategory.value.name = "Adult";
+function addCategory(): void {
+    mode.value.create = true;
     setTimeout(() => {
         const tripInfoTitle = document.querySelectorAll(".tripCategoryTitle");
         if (tripInfoTitle.length > 0) {
@@ -101,30 +122,48 @@ function addNewCategory(): void {
     }, 100);
 }
 
-function removeNewCategory(): void {
-    newCategory.value.name = false;
+function removeCategory(): void {
+    mode.value.create = false;
+    category.value = {
+        name: "Adult",
+        age_group: "",
+        description: "",
+    };
 }
 
-async function saveNewCategory(): void {
-    try{
-        const response = await savePriceCategory(newCategory.value);
+async function saveCategory(): void {
+    try {
+        const response = await savePriceCategory(category.value);
         toast.success(response.data.message);
-        newCategory.value.name = false;
-        categoryError.value.name = [];
+        mode.value.create = false;
+        categoryError.value = {
+            name: [],
+            age_group: [],
+            description: [],
+        };
         fetchPriceCategories();
-    }catch (error) {
+    } catch (error) {
         if (error.response.status === 422) {
             categoryError.value = error.response.data.errors;
         }
     }
 }
 
-async function updateCategory(slug: string, condition: string = "status"): void {
-    try{
-        const response = await updatePriceCategory(slug, condition);
+async function changeCategory(category): void {
+    if (!processing.value.inputChange) {
+        processing.value.inputChange = true;
+        setTimeout(() => {
+            updateCategory(category);
+            processing.value.inputChange = false;
+        }, 1000);
+    }
+}
+async function updateCategory(category, condition = "field"): void {
+    try {
+        const response = await updatePriceCategory(category, condition);
         toast.success(response.data.message);
         fetchPriceCategories();
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
         if (["status", "default"].includes(condition)) {
             fetchPriceCategories();
@@ -133,11 +172,11 @@ async function updateCategory(slug: string, condition: string = "status"): void 
 }
 
 async function deleteCategory(slug: string): void {
-    try{
+    try {
         await deletePriceCategory(slug);
         fetchPriceCategories();
         toast.success("Deleted successfully");
-    }catch (error) {
+    } catch (error) {
         toast.error("Deleted successfully");
     }
 }
@@ -151,214 +190,221 @@ function orderCategories(): void {
 <template>
     <layout>
         <heading />
-     
-            <aside-menu />
-            <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+
+        <aside-menu />
+        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                
-                    <h2 class="text-3xl text-base-90">Price Category</h2>
-                    <subdued>
-                        Add pricing categories for tours.
-                    </subdued>
-                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
+                <h2 class="text-3xl text-base-90">Price Category</h2>
+                <subdued> Add pricing categories for tours. </subdued>
+                <div
+                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
 
-                    <div class="-mt-10" v-if="isLoading">
-                        <TableLoader />
-                    </div>
+                <div class="-mt-10" v-if="isLoading">
+                    <TableLoader />
+                </div>
 
-                    <div
-                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                        v-if="!isLoading"
-                    >
-                        <table class="w-full rounded-lg">
-                            <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-base-10">
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                <div
+                    class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    v-if="!isLoading"
+                >
+                    <table class="w-full rounded-lg">
+                        <thead class="w-full">
+                            <tr class="rounded-t-2xl bg-base-10">
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                                >
+                                    <span
+                                        class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                        @click="orderCategories"
+                                        >Category
+                                    </span>
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                                >
+                                    <span
+                                        class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                        >Age Group
+                                    </span>
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
+                                >
+                                    <span
+                                        class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                        >Description
+                                    </span>
+                                </th>
+
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
+                                >
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="w-full">
+                            <transition-group name="slide-up" appear>
+                                <tr
+                                    class="border-b border-base-20 last:border-b-0"
+                                    v-for="pCategory in categories"
+                                    :key="pCategory.slug"
+                                >
+                                    <td
+                                        class="px-6 w-[250px] py-4 font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            @click="orderCategories"
-                                            >Category
-                                        </span>
-                                    </th>
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            >Age Group
-                                        </span>
-                                    </th>
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            >Description
-                                        </span>
-                                    </th>
-                                 
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
-                                    >
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="w-full">
-                                <transition-group name="slide-up" appear>
-                                    <tr
-                                        class="border-b border-base-20 last:border-b-0"
-                                        v-for="category in categories"
-                                        :key="category.slug"
-                                    >
-                                        <td
-                                            class="px-6 w-[250px] py-4 font-medium text-sm text-base-100 text-left align-middle "
-                                        >
-                                            <span class="flex items-center"
-                                                >{{ category.name }} ―
-                                                <!-- <filled-star
-                                        @click="
-                                            updateCategory(
-                                                category.slug,
-                                                'default',
-                                            )
-                                        "
-                                        v-if="category.isDefault" /> -->
-                                                <span class="ml-3">
-                                                    <star-svg
-                                                        :class="[
-                                                            category.isDefault
-                                                                ? 'text-primary-100'
-                                                                : 'text-base-50',
-                                                            category.status
-                                                                ? 'cursor-pointer'
-                                                                : 'pointer-events-none',
-                                                        ]"
-                                                        @click="
-                                                            updateCategory(
-                                                                category.slug,
-                                                                'default',
-                                                            )
-                                                        "
-                                                    />
-                                                </span>
-                                                <span
-                                                v-if="category.canDelete"
+                                        <span class="flex items-center"
+                                            >{{ pCategory.name }} ―
+                                            <span class="ml-3">
+                                                <star-svg
+                                                    :class="[
+                                                        pCategory.isDefault
+                                                            ? 'text-primary-100'
+                                                            : 'text-base-50',
+                                                        pCategory.status
+                                                            ? 'cursor-pointer'
+                                                            : 'pointer-events-none',
+                                                    ]"
+                                                    @click="
+                                                        updateCategory(
+                                                            pCategory,
+                                                            'default',
+                                                        )
+                                                    "
+                                                />
+                                            </span>
+                                            <span
+                                                v-if="pCategory.canDelete"
                                                 :class="[
-                                                    category.status
+                                                    pCategory.status
                                                         ? 'bg-[#12B76A1A] text-[#12B76A]'
                                                         : 'bg-[#F044381A] text-[#F04438]',
                                                     'py-0.5 px-2.5 rounded-2xl text-sm ml-3',
                                                 ]"
                                                 v-text="
-                                                    category.status
+                                                    pCategory.status
                                                         ? 'Active'
                                                         : 'Inactive'
                                                 "
                                             />
-                                            </span>
-                                           
-                                        </td>
-                                        <td
-                                                class="px-6 py-4 w-[232px] font-medium  text-base-100 text-left align-middle"
-                                            >
-                                                <Input
-                                                placeholder="16-25"
-                                                    class="min-w-[200px]"
-                                                 
-                                                />
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 w-[350px] font-medium  text-base-100 text-left align-middle"
-                                            >
-                                            <textarea
-                                                class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
-                                            ></textarea>
-                                            </td>
-                                       
-                                        <td
-                                            class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
-                                        >
-                                            <delete-svg
-                                                class="cursor-pointer inline-block"
-                                                @click="
-                                                    deleteCategory(
-                                                        category.slug,
-                                                    )
-                                                "
-                                                v-if="category.canDelete"
-                                            />
-                                            <switch-toggle
-                                                :is-default="category.isDefault"
-                                                @update:model-value="
-                                                    updateCategory(
-                                                        category.slug,
-                                                    )
-                                                "
-                                                v-model="category.status"
-                                                v-else
-                                            />
-                                        </td>
-                                    </tr>
-                                </transition-group>
-                                <transition name="slide-up">
-                                    <tr
-                                        class="border-b border-base-20 last:border-b-0"
-                                        v-if="newCategory.name !== false"
+                                        </span>
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 w-[232px] font-medium text-base-100 text-left align-middle"
                                     >
-                                        <td class="px-6 py-4">
-                                           
-                                            <Input
-                                             v-model="newCategory.name"
-                                              placeholder="Adult"
-                                                    class="w-full tripCategoryTitle openInput min-w-[200px]" 
-                                                />
-                                            <ValidationError
-                                                :errors="
-                                                    categoryError.name ?? []
-                                                "
-                                            />
-                                        </td>
-                                        <td class="px-6 py-4"></td>
-                                        <td class="px-6 py-4"></td>
-                                        <td
-                                            class="px-6 py-4 flex items-center space-x-2"
+                                        <Input
+                                            v-model="pCategory.age_group"
+                                            :placeholder="
+                                                ageGroups[
+                                                    pCategory.name.toLocaleLowerCase()
+                                                ]
+                                            "
+                                            class="min-w-[200px]"
+                                            @input="changeCategory(pCategory)"
+                                        />
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 w-[350px] font-medium text-base-100 text-left align-middle"
+                                    >
+                                        <textarea
+                                            v-model="pCategory.description"
+                                            class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
+                                            @input="changeCategory(pCategory)"
+                                        ></textarea>
+                                    </td>
+
+                                    <td
+                                        class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
+                                    >
+                                        <delete-svg
+                                            class="cursor-pointer inline-block"
+                                            @click="
+                                                deleteCategory(pCategory.slug)
+                                            "
+                                            v-if="pCategory.canDelete"
+                                        />
+                                        <switch-toggle
+                                            :is-default="pCategory.isDefault"
+                                            @update:model-value="
+                                                updateCategory(
+                                                    pCategory,
+                                                    'status',
+                                                )
+                                            "
+                                            v-model="pCategory.status"
+                                            v-else
+                                        />
+                                    </td>
+                                </tr>
+                            </transition-group>
+                            <transition name="slide-up">
+                                <tr
+                                    class="border-b border-base-20 last:border-b-0"
+                                    v-if="mode.create"
+                                >
+                                    <td class="px-6 py-4">
+                                        <Input
+                                            v-model="category.name"
+                                            placeholder="Adult"
+                                            class="w-full tripCategoryTitle openInput min-w-[200px]"
+                                        />
+                                        <ValidationError
+                                            :errors="categoryError.name ?? []"
+                                        />
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 w-[232px] font-medium text-base-100 text-left align-middle"
+                                    >
+                                        <Input
+                                            v-model="category.age_group"
+                                            :placeholder="
+                                                ageGroups[
+                                                    category.name.toLocaleLowerCase()
+                                                ]
+                                            "
+                                            class="min-w-[200px]"
+                                        />
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 w-[350px] font-medium text-base-100 text-left align-middle"
+                                    >
+                                        <textarea
+                                            v-model="category.description"
+                                            class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
+                                        ></textarea>
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 flex items-center space-x-2"
+                                    >
+                                        <button-outline-primary
+                                            @button-clicked="saveCategory"
+                                            classes="py-2 px-6"
                                         >
-                                            <button-outline-primary
-                                                @button-clicked="
-                                                    saveNewCategory
-                                                "
-                                                classes="py-2 px-6"
-                                            >
-                                                Add
-                                            </button-outline-primary>
-                                            <button-outline-primary
-                                                @button-clicked="
-                                                    removeNewCategory
-                                                "
-                                                classes="py-2 px-6"
-                                                danger
-                                            >
-                                                Delete
-                                            </button-outline-primary>
-                                        </td>
-                                    </tr>
-                                </transition>
-                            </tbody>
-                        </table>
-                    </div>
-                    <button-outline
-                        classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
-                        @button-clicked="addNewCategory"
-                    >
-                        <span>
-                            <AddSvg />
-                        </span>
-                        Add Price Category
-                    </button-outline>
-            
+                                            Add
+                                        </button-outline-primary>
+                                        <button-outline-primary
+                                            @button-clicked="removeCategory"
+                                            classes="py-2 px-6"
+                                            danger
+                                        >
+                                            Delete
+                                        </button-outline-primary>
+                                    </td>
+                                </tr>
+                            </transition>
+                        </tbody>
+                    </table>
+                </div>
+                <button-outline
+                    classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
+                    @button-clicked="addCategory"
+                >
+                    <span>
+                        <AddSvg />
+                    </span>
+                    Add Price Category
+                </button-outline>
             </section>
         </main>
     </layout>

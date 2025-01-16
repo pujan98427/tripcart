@@ -356,11 +356,11 @@ export async function getPriceCategory() {
 }
 
 export async function savePriceCategory(formData) {
-    return await Api().post("/travel/price-categories", formData);
+    return await Api().post("/travel/price-categories", {...formData});
 }
 
-export async function updatePriceCategory(slug, condition) {
-    return await Api().put(`/travel/price-categories/${slug}?change=${condition}`);
+export async function updatePriceCategory(category, condition='') {
+    return await Api().put(`/travel/price-categories/${category.slug}?change=${condition}`,{...category});
 }
 
 export async function deletePriceCategory(slug) {
