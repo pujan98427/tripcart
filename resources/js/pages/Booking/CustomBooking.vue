@@ -179,7 +179,7 @@ function paginationData(pagination_param, page_no) {
                                                 class="align-middle hover:text-primary-100 inline-block overflow-hidden"
                                                to="#"
                                             >
-                                            {{ item.booking.lead_traveler.first_name }} {{ item.booking.lead_traveler.last_name }}
+                                            {{ item.booking.lead_traveler.name }}
                                         </router-link>
                                         </td>
 
@@ -197,7 +197,7 @@ function paginationData(pagination_param, page_no) {
                                         </td>
                                      
                                         <td class="px-6 py-4  text-sm whitespace-nowrap">
-                                            {{ item.booking.start_at }}
+                                            {{ item.created_at }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
                                             <span
@@ -234,7 +234,7 @@ function paginationData(pagination_param, page_no) {
                                                 class="align-middle hover:text-primary-100 inline-block overflow-hidden"
                                                to="#"
                                             >
-                                            {{ item.invoice.lead_traveler.first_name }} {{ item.invoice.lead_traveler.last_name }}
+                                            {{ item.invoice.lead_traveler.name }}
                                         </router-link>
                                         </td>
 
@@ -252,7 +252,7 @@ function paginationData(pagination_param, page_no) {
                                         </td>
                                      
                                         <td class="px-6 py-4  text-sm whitespace-nowrap">
-                                            -
+                                            {{ item.created_at }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
                                             <span
