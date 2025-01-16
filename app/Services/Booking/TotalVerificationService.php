@@ -41,7 +41,9 @@ class TotalVerificationService
         });
 
         // Apply coupon discount
-        $this->applyCouponDiscount();
+        if ($this->appliedCoupon) {
+            $this->applyCouponDiscount();
+        }
     }
 
     public function applyCouponDiscount()
