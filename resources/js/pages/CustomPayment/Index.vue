@@ -177,7 +177,7 @@ watch(
                         </div>
                         <div
                             v-else
-                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                         >
                             <table
                                 v-if="customPayments?.data?.length"
@@ -261,7 +261,7 @@ watch(
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                             >
                                                 <td
-                                                    class="px-6 py-4 w-[200px] max-[1024px]:whitespace-nowrap tablet-md:w-[264px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[264px] max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <div
                                                         class="flex items-center gap-3"
@@ -292,7 +292,12 @@ watch(
                                                         </span>
                                                         <router-link
                                                             class="line-clamp-2 hover:text-primary-100"
-                                                            :to="`#`"
+                                                            :to="{
+                                                                name: 'custom-payment-update',
+                                                                params: {
+                                                                    code: payment.booking_code,
+                                                                },
+                                                            }"
                                                         >
                                                             {{
                                                                 payment.trip

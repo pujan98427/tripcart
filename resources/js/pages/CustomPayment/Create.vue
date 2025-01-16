@@ -54,8 +54,8 @@ function copyToClipboard() {
         <main>
             <AsideMenu />
             <section class="pl-[282px] overflow-x-hidden">
-                <div class="max-w-[1139px] pb-8 mx-auto">
-                    <div class="flex items-center pt-6">
+                <div class="max-w-[1139px] p-8 mx-auto">
+                    <div class="flex items-center">
                         <router-link
                             :to="{ name: 'custom-payment' }"
                             class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
@@ -174,7 +174,6 @@ function copyToClipboard() {
                                                 customPaymentService.saveDescription
                                             "
                                             :gallery-image-tool="true"
-                                            :autofocus="true"
                                         />
                                         <ValidationError
                                             :errors="
@@ -569,7 +568,7 @@ function copyToClipboard() {
                         </div>
                         <div
                             v-if="customPaymentService.paymentLink"
-                            class="border-b border-base-20 pb-8 mb-8 relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
+                            class="pb-8 mb-8 relative border-l-4 p-6 rounded border-primary-100 bg-primary-100/5 mt-5"
                         >
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
