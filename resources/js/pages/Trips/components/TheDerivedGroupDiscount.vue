@@ -56,7 +56,7 @@ function pushToDepartureDate(priceIndex: string | number): void {
         groupDiscounts.value[priceIndex].discounts;
 }
 
-function reupdateDiscounts(
+function reUpdateDiscounts(
     priceIndex: string | number,
     discountIndex: string | number,
 ): void {
@@ -163,7 +163,7 @@ function reupdateDiscounts(
                             type="number"
                             min="0"
                             placeholder="Unlimited"
-                            @change="reupdateDiscounts(index, discountIndex)"
+                            @change="reUpdateDiscounts(index, discountIndex)"
                         />
                     </div>
                 </div>

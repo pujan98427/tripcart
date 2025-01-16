@@ -47,7 +47,17 @@ class SetterService
                     }
                     break;
                 }
+
+                // for group size discount
+                if (!is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+                    if ($crossedPrice) {
+                        $discountAmount = (int) $crossedPrice - (int) $discount->price;
+                    }
+                    break;
+                }
             }
+
+
 
 //            if there is no group discount, then calculate the discount based on the crossed price if available
             if (!$discountAmount && $crossedPrice) {

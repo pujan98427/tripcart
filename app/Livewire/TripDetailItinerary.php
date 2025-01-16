@@ -27,8 +27,27 @@ class TripDetailItinerary extends Component
     }
 
 
+    /**
+     * Check if any of the itineraries have required fields to show the button.
+     *
+     * @return bool
+     */
+    public function shouldShowItineraryButton(): bool
+    {
+        foreach ($this->itineraries as $itinerary) {
+            if (!empty($itinerary['description']) || 
+                ($itinerary['images_count']) > 0 || 
+                 !empty($itinerary['accommodation']) || !($itinerary['meals']->isEmpty()) )  {
+                return true; // Return true as soon as one valid entry is found
+            }
+        }
+
+        return false; // Return false if none of the itineraries have required fields
+    }
     public function render()
     {
-        return view('livewire.trip-detail-itinerary');
+        return view('livewire.trip-detail-itinerary', [
+            'shouldShowItineraryButton' => $this->shouldShowItineraryButton(),
+        ]);
     }
 }
