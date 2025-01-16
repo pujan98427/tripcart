@@ -209,7 +209,7 @@ const allMenuItems = [
         activeRoutes: [
             "booking-report",
             "single-booking-report",
-            "upcoming-tours"
+            "upcoming-tours",
         ],
         submenu: [
             {
@@ -224,11 +224,11 @@ const allMenuItems = [
                 label: "Upcoming Tours",
                 icon: false,
                 to: { name: "upcoming-tours" },
-                title: "Upcoming Tours",
+                title: "Upcoming Departures",
                 description: "View upcoming tours",
                 onboarding: false,
             },
-        ]
+        ],
     },
     {
         type: "LEVEL_1",

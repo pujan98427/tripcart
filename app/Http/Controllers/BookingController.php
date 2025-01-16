@@ -30,7 +30,11 @@ class BookingController extends Controller
     {
         $agency = userAgency();
         $booking = Booking::with([
-            'trip', 'bookingDate', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
+            'trip',
+            'bookingDate',
+            'travellers',
+            'leadTraveller',
+            'completedPayment' => fn($q) => $q->with('paymentGateway')
         ])
             ->where('agency_id', $agency->id)
             ->where('slug', $slug)
@@ -40,7 +44,7 @@ class BookingController extends Controller
             return ApiResponse::error(message: 'Booking not found', statusCode: 404);
         }
 
-//        nationalities
+        //        nationalities
         $path          = public_path('js/nationalities.json');
         $nationalities = File::get($path);
         $nationalities = json_decode($nationalities, true);
@@ -48,8 +52,10 @@ class BookingController extends Controller
         $price_details    = [];
         $extra_services   = [];
         $rooms   = [];
-        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
-            $agency->id)->where("status", 1)->get();
+        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where(
+            'agency_id',
+            $agency->id
+        )->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
@@ -92,7 +98,7 @@ class BookingController extends Controller
                 "label"    => $bookingFeeData->booking_fee_label,
                 'tooltip'  => $bookingFeeData->booking_fee_tooltip,
             ];
-        }else{
+        } else {
             $booking_fee  = [
                 "show_booking_fee" => false,
                 "amount" => 0,
@@ -161,11 +167,13 @@ class BookingController extends Controller
 
                 return [
                     "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["first_name"]." ".$traveller["last_name"],
+                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
                     "email"       => $traveller["email"],
                     "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat("Y-m-d",
-                        $dob["year"]."-".$dob["month"]."-".$dob["day"])->toDateTimeString(),
+                    "dob"         => Carbon::createFromFormat(
+                        "Y-m-d",
+                        $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"]
+                    )->toDateTimeString(),
                     "nationality" => $traveller["country"],
                 ];
             })->toArray());
@@ -193,33 +201,33 @@ class BookingController extends Controller
         $booking->is_payment_settled = true;
         $booking->save();
 
-        if ($booking->completedPayment->paymentGateway->name=="Book Now & Pay Later") {
+        if ($booking->completedPayment->paymentGateway->name == "Book Now & Pay Later") {
             $emailSequence = EmailSequenceEmail::where([
-                'agency_id'=> userAgency()->id,
-                'type'=>'customer',
-                'name'=>'Booking Confirmation',
-                'is_active'=>1
+                'agency_id' => userAgency()->id,
+                'type' => 'customer',
+                'name' => 'Booking Confirmation',
+                'is_active' => 1
             ])->first();
             if ($emailSequence) {
-                $sequence = SequenceEntry::
-                where(['agency_id'=> userAgency()->id,
-                    'resourceable_id'=>$booking->id,
-                    'resourceable_type'=>Booking::class,
-                    'sequence_email_id'=>$emailSequence->id
+                $sequence = SequenceEntry::where([
+                    'agency_id' => userAgency()->id,
+                    'resourceable_id' => $booking->id,
+                    'resourceable_type' => Booking::class,
+                    'sequence_email_id' => $emailSequence->id
                 ])->first();
 
                 if ($sequence) {
                     $time = DelayDateTimeService::timestamp(now())
-                            ->specifyTime($emailSequence->trigger_duration)
-                            ->generate(Str::lower(Str::upper($emailSequence->trigger_unit)));
-    
+                        ->specifyTime($emailSequence->trigger_duration)
+                        ->generate(Str::lower(Str::upper($emailSequence->trigger_unit)));
+
                     SequenceEntry::create([
                         'agency_id' => userAgency()->id,
                         'user_id' => auth()->user()->id,
                         'resourceable_type' => Booking::class,
                         'resourceable_id' => $booking->id,
-                        'customer_details' =>$sequence->customer_details,
-                        'booking_info'=>$sequence->booking_info,
+                        'customer_details' => $sequence->customer_details,
+                        'booking_info' => $sequence->booking_info,
                         'sequence_email_id' => $emailSequence->id,
                         'is_pending' => false,
                         'is_executed' => false,
@@ -228,10 +236,15 @@ class BookingController extends Controller
                 }
             }
         }
-//        if not partial paid booking
-        if(!$booking->paid_amount || !$booking->deposit_amount) {
+        //        if not partial paid booking
+        if (!$booking->paid_amount || !$booking->deposit_amount) {
             BookingService::bookingCount($booking);
         }
         return ApiResponse::success([], "Updated Successfully");
+    }
+
+    public function getUpcomingTours()
+    {
+        return BookingResource::collection(Booking::filteredBookingList());
     }
 }

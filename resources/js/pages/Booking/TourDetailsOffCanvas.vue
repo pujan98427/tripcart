@@ -4,18 +4,16 @@ import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import { Ref } from "vue";
 
 interface PropsInterface {
-    tourId: number;
+    tour: object;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    tourId: null,
+    tour: null,
 });
 
 const emits = defineEmits<{
     (e: "close"): void;
 }>();
-
-console.log(props.tourId);
 </script>
 
 <template>
@@ -36,8 +34,7 @@ console.log(props.tourId);
                     :to="`#`"
                     class="block text-lg text-base-100 leading-7 font-semibold hover:text-primary-100"
                 >
-                    Everest Base Camp Trek: See the Majestic Mt. Everest - 7
-                    Days
+                    {{ tour.trip }}
                 </router-link>
             </div>
             <div

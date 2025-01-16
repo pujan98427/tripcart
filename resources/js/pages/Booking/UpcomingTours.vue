@@ -11,6 +11,7 @@ import ClockSvg from "@/svgs/ClockSvg.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import TourDetailsOffCanvas from "@/pages/Booking/TourDetailsOffCanvas.vue";
+import { fetchUpcomingTours } from "@/services/booking";
 
 interface FilterOption {
     value: string;
@@ -28,13 +29,13 @@ const filterOptions: FilterOption[] = [
 ];
 
 const loading = ref<boolean>(true);
-const tourId = ref<number | null>(null);
 
 const toggleOffCanvasEntry = ref<boolean>(false);
 
-function toggleOffCanvas(id: number): void {
+const selectedTour = ref(null);
+function toggleOffCanvas(tour): void {
     if (!toggleOffCanvasEntry.value) {
-        tourId.value = id;
+        selectedTour.value = tour;
         toggleOffCanvasEntry.value = !toggleOffCanvasEntry.value;
     }
 }
@@ -47,10 +48,18 @@ const emptyMessage = ref<EmptyMessage>({
     title: "You haven't created any tour yet.",
 });
 
+const tours = ref(null);
+const getUpcomingTours = async () => {
+    loading.value = true;
+    const response = await fetchUpcomingTours();
+    if (response) {
+        tours.value = response.data;
+    }
+    loading.value = false;
+};
+
 onMounted(() => {
-    setTimeout(() => {
-        loading.value = false;
-    }, 2000);
+    getUpcomingTours();
 });
 </script>
 
@@ -110,7 +119,7 @@ onMounted(() => {
                             >
                                 <ul class="space-y-5">
                                     <li
-                                        v-for="index in 5"
+                                        v-for="(tour, index) in tours.data"
                                         :key="index"
                                         class="group flex justify-between items-center gap-6 max-[1200px]:w-fit rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
@@ -120,7 +129,7 @@ onMounted(() => {
                                             <span
                                                 class="block text-sm font-medium"
                                             >
-                                                Dec
+                                                {{ tour.date }}
                                             </span>
                                             <span
                                                 class="block text-5xl leading-[1.375] font-semibold"
@@ -152,7 +161,8 @@ onMounted(() => {
                                                 <span
                                                     class="text-sm leading-6 text-base-80"
                                                 >
-                                                    12 Travellers
+                                                    {{ tour.travelers }}
+                                                    Travellers
                                                 </span>
                                             </div>
                                         </div>
@@ -183,16 +193,14 @@ onMounted(() => {
                                                 :to="`#`"
                                                 class="line-clamp-2 text-lg font-semibold text-base-100 hover:text-primary-100 leading-7"
                                             >
-                                                Discover Nepal: Ancient
-                                                Heritage, Scenic Trails, and
-                                                Himalayan Views - 10 Days
+                                                {{ tour.trip }}
                                             </router-link>
                                         </div>
                                         <div class="py-2">
                                             <Button
                                                 :outline="true"
                                                 class="whitespace-nowrap text-primary-100 border-primary-100"
-                                                @click="toggleOffCanvas(index)"
+                                                @click="toggleOffCanvas(tour)"
                                             >
                                                 View Details
                                             </Button>
@@ -206,7 +214,7 @@ onMounted(() => {
                 <transition name="slide">
                     <TourDetailsOffCanvas
                         v-if="toggleOffCanvasEntry"
-                        :tour-id="tourId"
+                        :tour="selectedTour"
                         @close="closeOffCanvas"
                     />
                 </transition>
