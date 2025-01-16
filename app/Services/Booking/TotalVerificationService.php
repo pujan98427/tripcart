@@ -38,11 +38,12 @@ class TotalVerificationService
             if ($account['accountable_type'] === TripRoomSetting::class) {
                 $this->roomPriceVerification($account);
             }
-            // dd($this->total);
         });
 
         // Apply coupon discount
-        $this->applyCouponDiscount();
+        if ($this->appliedCoupon) {
+            $this->applyCouponDiscount();
+        }
     }
 
     public function applyCouponDiscount()
