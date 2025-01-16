@@ -267,7 +267,7 @@ class Search extends Component
     public function render()
     {
         return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()])
-            ->layout('components.layouts.app', ['class' => (last(request()->segments()) ? 'cat-' . last(request()->segments()) : '')]);
+            ->layout('components.layouts.app', ['title'=>$this->title]);
     }
 
     private function applySearch()
