@@ -58,7 +58,7 @@ const storeGlobalRoomSettings = async () => {
         await saveGlobalRoomSettings(clonedSettings);
         const response = await getGlobalRoomSettings();
         globalRoomSettings.value = response.data.data;
-        toast.success("Saved !!!");
+        toast.success("Saved!");
     } catch (error) {
         if (error.response.status === 422) {
             toast.error(error.response.data.message);

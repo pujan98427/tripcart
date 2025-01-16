@@ -3,7 +3,7 @@ import ErrorSvg from '../svgs/EmailErrorSvg.vue';
 
 interface PropsInterface {
     error?:string,
-    errors: Array<string>,
+    errors?: Array<string>,
     field?: string,
 }
 
