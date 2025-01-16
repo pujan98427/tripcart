@@ -65,9 +65,9 @@ class CustomPaymentController extends Controller
     {
         return $this->customBookingService->show($paymentType, $bookingCode);
     }
-    public function details($paymentType, $bookingCode)
+    public function details($paymentCode)
     {
-        return $this->customBookingService->details($paymentType, $bookingCode);
+        return $this->customPaymentService->details($paymentCode);
     }
     public function destroy($bookingCode)
     {

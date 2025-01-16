@@ -21,7 +21,8 @@ class CustomInvoiceResource extends JsonResource
             'title' => $this->title,
             'description' => is_string($this->description) ? json_decode($this->description): $this->description,
             'price' => $this->price,
-            'lead_traveler' => new LeadTravelerResource($this->whenLoaded('leadTraveler')),
+            'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),
+            'general_traveler' => new TravelerResource($this->whenLoaded('generalTraveler')),
             'payment_link'=>trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
         ];
     }

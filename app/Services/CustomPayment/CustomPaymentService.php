@@ -33,6 +33,23 @@ class CustomPaymentService
 
         return $booking;
     }
+    public function details(string $paymentCode): array
+    {
+        $payment = CustomPayment::select('payment_flag', 'title', 'currency', 'amount', 'status')->where('payment_code', $paymentCode)->first();
+        if ($payment) {
+            $booking = $this->getResourceWithTravelersByFlag($payment->payment_flag);
+            if ($booking['data']) {
+                $booking['data'] = $this->transformResource($booking['type'], $booking['data']);
+            } else {
+                $booking['data'] = [];
+            }
+            return [
+                'type' => $booking['type'],
+                'payment' => $payment,
+                'source' => $booking['data']
+            ];
+        }
+    }
 
     /**
      * Save payment details.
@@ -111,13 +128,40 @@ class CustomPaymentService
                 ];
         }
     }
+    public function getResourceWithTravelersByFlag(string $paymentFlag): array
+    {
+        $prefix = strtolower(substr(trim($paymentFlag), 0, 3));
+
+        switch ($prefix) {
+            case 'bok':
+                return [
+                    'type' => 'custom-booking',
+                    'data' => CustomBooking::with(['trip', 'generalTravelers'])
+                        ->where('payment_flag', $paymentFlag)
+                        ->first(),
+                ];
+
+            case 'inv':
+                return [
+                    'type' => 'invoice',
+                    'data' => CustomInvoice::with(['generalTravelers'])
+                        ->where('payment_flag', $paymentFlag)
+                        ->first(),
+                ];
+
+            default:
+                return [
+                    'type' => '',
+                    'data' => null,
+                ];
+        }
+    }
     public function incrementCounterByFlag(CustomPayment $booking)
     {
         $prefix = strtolower(substr(trim($booking->payment_flag), 0, 3));
         switch ($prefix) {
             case 'bok':
-                $customBooking = CustomBooking::with(['trip', 'leadTraveler'])
-                    ->where('payment_flag', $booking->payment_flag)
+                $customBooking = CustomBooking::where('payment_flag', $booking->payment_flag)
                     ->where(function ($query) use ($booking) {
                         $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
                     })
@@ -129,8 +173,7 @@ class CustomPaymentService
                 }
                 break;
             case 'inv':
-                $invoice = CustomInvoice::with(['leadTraveler'])
-                    ->where('payment_flag', $booking->payment_flag)
+                $invoice = CustomInvoice::where('payment_flag', $booking->payment_flag)
                     ->where(function ($query) use ($booking) {
                         $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
                     })

@@ -6,6 +6,7 @@ use App\Models\Trip;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CustomBooking extends Model
@@ -23,6 +24,10 @@ class CustomBooking extends Model
     public function leadTraveler(): HasOne
     {
         return $this->hasOne(CustomBookingTraveler::class)->where('is_lead_traveler', true);
+    }
+    public function generalTravelers(): HasMany
+    {
+        return $this->hasMany(CustomBookingTraveler::class)->where('is_lead_traveler', false);
     }
     public function scopeFilterByUserAgency($query)
     {

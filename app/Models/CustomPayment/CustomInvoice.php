@@ -4,6 +4,7 @@ namespace App\Models\CustomPayment;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CustomInvoice extends Model
@@ -16,6 +17,10 @@ class CustomInvoice extends Model
     public function leadTraveler(): HasOne
     {
         return $this->hasOne(CustomInvoiceTraveler::class)->where('is_lead_traveler', true);
+    }
+    public function generalTravelers(): HasMany
+    {
+        return $this->hasMany(CustomInvoiceTraveler::class)->where('is_lead_traveler', false);
     }
     public function scopeFilterByUserAgency($query)
     {

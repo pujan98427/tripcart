@@ -41,7 +41,8 @@ class CustomPaymentResource extends JsonResource
             'isCompleted' => $this->max_travelers === $this->current_travelers,
             'payment_type' => $this->payment_type,
             'price' => $this->price,
-            'lead_traveler' => new LeadTravelerResource($this->whenLoaded('leadTraveler')),
+            'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),
+            'general_traveler' => new TravelerResource($this->whenLoaded('generalTraveler')),
             'payment_link' => trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
         ];
     }

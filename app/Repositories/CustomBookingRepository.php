@@ -63,20 +63,6 @@ class CustomBookingRepository
             Log::error('Error destroy custom booking: ' . $e->getMessage());
         }
     }
-    public function details($paymentType, $bookingCode)
-    {
-        try {
-            if ($paymentType == 'custom-booking') {
-                $booking = CustomBooking::filterByUserAgency()->with(['trip', 'leadTraveler'])->where('booking_code', $bookingCode)->first();
-                return $booking ? CustomBookingResource::collection([$booking])[0] : [];
-            } else if ($paymentType == 'invoice') {
-                $booking = CustomInvoice::filterByUserAgency()->with(['leadTraveler'])->where('invoice_code', $bookingCode)->first();
-                return $booking ? CustomInvoiceResource::collection([$booking])[0] : [];
-            }
-        } catch (\Exception $e) {
-            Log::error('Error destroy custom booking: ' . $e->getMessage());
-        }
-    }
     public function bulkDelete($bookingCodes)
     {
         try {
