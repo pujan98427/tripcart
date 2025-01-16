@@ -11,6 +11,8 @@ import ClockSvg from "@/svgs/ClockSvg.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import TourDetailsOffCanvas from "@/pages/Booking/TourDetailsOffCanvas.vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
 
 interface FilterOption {
     value: string;
@@ -61,11 +63,11 @@ onMounted(() => {
             <AsideMenu />
             <section class="pl-[282px]">
                 <div class="max-w-[1169px] px-8 py-6 bg-white mx-auto">
-                    <div class="flex justify-between items-center mb-6">
+                    <div class="flex flex-wrap gap-5 justify-between items-center mb-6">
                         <h1 class="text-3xl">Upcoming Tours</h1>
-                        <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center tablet-md:justify-end flex-wrap gap-3 flex-1">
                             <div
-                                class="flex flex-wrap items-center rounded border border-base-30"
+                                class="flex items-center rounded border border-base-30"
                             >
                                 <label
                                     v-for="(option, index) in filterOptions"
@@ -80,19 +82,20 @@ onMounted(() => {
                                         class="sr-only peer"
                                     />
                                     <span
-                                        class="block text-center py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                                        class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
                                     >
                                         {{ option.label }}
                                     </span>
                                 </label>
                             </div>
-                            <Button
-                                :outline="true"
-                                class="flex items-center gap-2 py-2.5 pl-4 pr-6 text-sm font-semibold text-base-70"
-                            >
-                                <FilterSvg />
-                                Filters
-                            </Button>
+                            <vue-date-picker
+                                placeholder="Select dates"
+                                :enable-time-picker="false"
+                                class="w-full max-w-[300px] [--dp-font-size:14px;]"
+                                format="yyyy-MM-dd"
+                                range
+                                utc
+                            />
                         </div>
                     </div>
                     <transition name="slide-up" appear>
