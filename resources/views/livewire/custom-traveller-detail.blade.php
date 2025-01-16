@@ -7,15 +7,15 @@
                         <input
                             class="peer w-full h-[54px] bg-transparent placeholder:text-base-50 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                             placeholder="Full Name"
-                            id="full_name"
+                            id="first_name"
                             type="text"
-                            name="full_name"
+                            name="first_name"
                             required
                         />
                         <label
                             class="absolute cursor-text bg-white px-1 left-[10px] top-[16px] text-[rgb(var(--primary-color-100))] text-sm transition-all transform origin-left peer-focus:-top-2 peer-focus:left-2.5 peer-focus:text-xs peer-focus:text-[rgb(var(--primary-color-100))] scale-0 peer-focus:scale-95"
                         >
-                            Full Name
+                            First Name
                         </label>
                         <span class="text-alert-red text-tc_xs  items-start my-2 hidden" id="error-block-wrapper">
                             <span class="inline-block mr-2 align-middle">
@@ -77,7 +77,6 @@
                         class="peer w-full min-h-[132px] [field-sizing:content] bg-transparent placeholder:text-base-50 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
                         placeholder="Additional Notes"
                         name="note"
-                        required
                     ></textarea>
                     <label
                         class="absolute cursor-text bg-white px-1 left-[10px] top-[16px] text-[rgb(var(--primary-color-100))] text-sm transition-all transform origin-left peer-focus:-top-2 peer-focus:left-2.5 peer-focus:text-xs peer-focus:text-[rgb(var(--primary-color-100))] scale-0 peer-focus:scale-95"

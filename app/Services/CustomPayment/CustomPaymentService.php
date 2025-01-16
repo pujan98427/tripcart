@@ -5,7 +5,9 @@ namespace App\Services\CustomPayment;
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Models\CustomPayment\CustomBooking;
+use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
+use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\PaymentGateway;
 use App\Traits\AgencyHomePage;
@@ -42,6 +44,28 @@ class CustomPaymentService
     public function save(string $paymentID, $request)
     {
         $booking = $this->getResourceByFlag($paymentID);
+        switch ($booking['type']) {
+            case 'custom-booking':
+                CustomBookingTraveler::create([
+                    'custom_booking_id' => $booking['data']['id'],
+                    'first_name' => $request->first_name,
+                    'last_name' => $request->last_name,
+                    'email' => $request->email,
+                    'notes' => $request->note,
+                    'is_lead_traveler' => false
+                ]);
+                break;
+            case 'invoice':
+                CustomInvoiceTraveler::create([
+                    'custom_invoice_id' => $booking['data']['id'],
+                    'first_name' => $request->first_name,
+                    'last_name' => $request->last_name,
+                    'email' => $request->email,
+                    'notes' => $request->note,
+                    'is_lead_traveler' => false
+                ]);
+                break;
+        }
         return CustomPayment::create([
             'agency_id'    => agency('id'),
             'payment_code' => generateFlag(10),

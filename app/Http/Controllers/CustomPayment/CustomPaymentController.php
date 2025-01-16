@@ -44,16 +44,19 @@ class CustomPaymentController extends Controller
     public function payment($paymentFlag)
     {
         $details = $this->customPaymentService->show($paymentFlag);
-        $type = '';
-        $bookingDetail = [];
-        if ($details) {
-            $type = $details['type'];
-            $bookingDetail = $details['data'];
+        if ($details['data'] && $details['data']['current_travelers'] < $details['data']['max_travelers']) {
+            $type = '';
+            $bookingDetail = [];
+            if ($details) {
+                $type = $details['type'];
+                $bookingDetail = $details['data'];
+            }
+            $defaultConsent = $this->credentialService->defaultConsent();
+            $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
+            $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent'));
         }
-        $defaultConsent = $this->credentialService->defaultConsent();
-        $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
-        $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
-        return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent'));
+        abort(404);
     }
     public function show($paymentType, $bookingCode)
     {
