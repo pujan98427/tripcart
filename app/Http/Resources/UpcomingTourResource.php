@@ -44,8 +44,11 @@ class UpcomingTourResource extends JsonResource
             'booking_id' => $this->booking_id ?? $this->slug,
             'tour_title' => $this->trip->name,
             'date'       => [
-                'date'      => $this->starts_at->format('d'),
-                'month'     => $this->starts_at->format('M'),
+                'date'      => $this->starts_at ? $this->starts_at->format('d') : null,
+                'month'     => $this->starts_at ? $this->starts_at->format('M') : null,
+                'time' => ($this->starts_at && $this->starts_at->format('H:i') !== '00:00')
+                    ? $this->starts_at->format('h:i A')
+                    : null,
             ],
             'starts_at'  => $this->starts_at->format('d M, Y'),
             'ends_at'    => $this->ends_at->format('d M, Y'),
