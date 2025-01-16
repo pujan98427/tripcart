@@ -4,6 +4,7 @@ namespace App\Services\CustomPayment;
 
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
+use App\Http\Resources\CustomBooking\CustomPaymentResources;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
@@ -22,6 +23,12 @@ class CustomPaymentService
      * @param string $paymentFlag
      * @return array
      */
+    public function filters($request)
+    {
+        $payments = CustomPayment::with(['booking.leadTraveler','booking.leadTraveler','invoice.leadTraveler'])->paginate(10);
+        return CustomPaymentResources::collection($payments);
+
+    }
     public function show(string $paymentFlag): array
     {
         $booking = $this->getResourceByFlag($paymentFlag);

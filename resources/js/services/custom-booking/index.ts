@@ -20,3 +20,6 @@ export async function customBooking(paymentType, payload) {
 export async function updateCustomBooking(bookingCode, payload) {
     return await Api().post(`/custom-bookings/${bookingCode}`, { ...payload });
 }
+export async function customBookingLists(filter) {
+    return await Api().post("/custom-payments/filters", filter);
+}
