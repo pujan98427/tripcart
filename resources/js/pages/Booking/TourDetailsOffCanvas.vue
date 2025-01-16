@@ -75,21 +75,27 @@ const emits = defineEmits<{
                 <h4>Traveller(s) Details:</h4>
                 <div
                     class="flex items-center justify-between"
-                    v-for="index in 3"
+                    v-for="(traveller, index) in tour.travellers"
                     :key="index"
                 >
                     <div class="space-x-2">
-                        <span class="text-sm">Sarah Carter</span>
+                        <span class="text-sm">{{
+                            traveller.lead_traveller.full_name
+                        }}</span>
                         <span
+                            v-if="traveller.travellers_count > 1"
                             class="text-xs font-medium py-0.5 px-3 rounded-[60px] border border-base-30 shadow-1"
-                            >6 Travellers</span
+                            >{{
+                                traveller.travellers_count - 1
+                            }}
+                            Traveller(s)</span
                         >
                     </div>
                     <router-link
                         :to="{
                             name: 'single-booking-report',
                             params: {
-                                slug: tour.id,
+                                slug: traveller.booking_id,
                             },
                         }"
                         class="text-sm text-primary-100 font-medium underline underline-offset-2 hover:underline-offset-4"

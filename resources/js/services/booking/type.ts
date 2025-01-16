@@ -22,6 +22,7 @@ export type UpcomingTour = {
     id: string;
     tour_title: string;
     total_travellers: number;
+    travellers: [];
     date: { date: string, month: string };
     booking_id: number;
     image_path: string;
