@@ -127,9 +127,9 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-            if (isset($this->params["group_size"])){
+            if (isset($this->params["group_size"])) {
                 $this->calculateGroupDiscount($id, $this->params["group_size"]);
-            }else{
+            } else {
                 $this->calculateGroupDiscount($id);
             }
             $this->generateSubtotalAndDiscount();
@@ -138,9 +138,9 @@ class TripSummary extends Component
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            if (isset($this->params["group_size"])){
+            if (isset($this->params["group_size"])) {
                 $this->calculateGroupDiscount($id, $this->params["group_size"]);
-            }else{
+            } else {
                 $this->calculateGroupDiscount($id);
             }
             $this->generateSubtotalAndDiscount();
@@ -371,9 +371,12 @@ class TripSummary extends Component
             if (empty($this->couponCode)) {
                 return;
             }
+
             $this->couponCode = strtoupper($this->couponCode);
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
+
+
 
             if ($value) {
                 $this->selectedCoupon = json_encode(new CouponResource($coupon));

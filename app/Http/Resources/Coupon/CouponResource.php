@@ -32,7 +32,7 @@ class CouponResource extends JsonResource
             'is_expired' => $isExpired,
             'usage_count' => $this->usage_count,
             'usage_limit' => $this->usage_limit,
-            'max_amount' => $this->max_amount,
+            'min_amount' => $this->min_amount,
             'one_time_use' => $this->one_time_use,
             'status' => $this->status,
             'currency' => $agency->currency,
