@@ -194,6 +194,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Friday', 'English' => 'Friday', 'Spanish' => 'Viernes', 'German' => 'Freitag', 'French' => 'Vendredi', 'Japanese' => '金曜日'),
                 array('string' => 'Saturday', 'English' => 'Saturday', 'Spanish' => 'Sábado', 'German' => 'Samstag', 'French' => 'Samedi', 'Japanese' => '土曜日'),
                 array('string'=>'Blog', 'English' => 'Blog', 'Spanish' => 'Blog', 'German' => 'Der Blog', 'French' => 'Blog', 'Japanese' => 'ブログ'),
+                array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
                 array('string'=>'Overview', 'English' => 'Overview', 'Spanish' => 'Descripción general', 'German' => 'Übersicht', 'French' => 'Aperçu', 'Japanese' => '概要'),
                 array('string'=>'Itinerary', 'English' => 'Itinerary', 'Spanish' => 'Itinerario', 'German' => 'Reiseroute', 'French' => 'Itinéraire', 'Japanese' => '旅程'),
@@ -210,6 +211,9 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Go back to home', 'English' => 'Go back to home', 'Spanish' => 'Volver a la página de inicio', 'German' => 'Zurück zur Startseite', 'French' => 'Retour à la page d’accueil', 'Japanese' => 'ホームに戻る'),
                 array('string' => 'Tour', 'English' => 'Tour', 'Spanish' => 'Tour', 'German' => 'Tour', 'French' => 'Tour', 'Japanese' => 'ツアー'),
                 array('string' => 'Home', 'English' => 'Home', 'Spanish' => 'Inicio', 'German' => 'Startseite', 'French' => 'Accueil', 'Japanese' => 'ホーム'),
+                array('string'=>'Card Information', 'English' => 'Card Information', 'Spanish' => 'Información de la tarjeta', 'German' => 'Karteninformationen', 'French' => 'Informations sur la carte', 'Japanese' => 'カード情報'),
+                array('string' => 'Paid', 'English' => 'Paid', 'Spanish' => 'Pagada', 'German' => 'Bezahlt', 'French' => 'Payé', 'Japanese' => '有料'),
+                array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
                 array('string' => 'Show Less', 'English' => 'Show Less', 'Spanish' => 'Mostrar menos', 'German' => 'Weniger anzeigen', 'French' => 'Afficher moins', 'Japanese' => '表示を減らす'),
             );
         foreach ($translations as $translation) {

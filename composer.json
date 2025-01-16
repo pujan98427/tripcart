@@ -15,6 +15,7 @@
     "ext-simplexml": "*",
     "ahmedsaoud31/laravel-permission-to-vuejs": "dev-master",
     "alaminfirdows/laravel-editorjs": "^2.1",
+    "authorizenet/authorizenet": "^2.0",
     "cybersource/rest-client-php": "^0.0.55",
     "doctrine/dbal": "^3.8",
     "guzzlehttp/guzzle": "^7.2",
