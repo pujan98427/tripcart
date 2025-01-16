@@ -17,7 +17,7 @@ class TripResource extends JsonResource
     public function toArray(Request $request): array
     {
         $defaultImage = $this->defaultImage;
-        $path = $defaultImage ? GalleryService::getFullImagePath($defaultImage->image->image) : null;
+        $path = $defaultImage ? GalleryService::getFullStorageImagePath($defaultImage->image->full_path) : null;
         $thumbnail = null;
         if ($defaultImage and isset($defaultImage->image->thumbnail)) {
             $thumbnail = asset($defaultImage->image->thumbnail);
@@ -30,6 +30,7 @@ class TripResource extends JsonResource
             'image' => $path,
             'thumbnail' => ($thumbnail) ? $thumbnail : $path,
             'description' => json_decode($this->description, true),
+            'excerpt' => $this->excerpt,
             'duration_type' => $this->duration_type,
             'hours' => $this->hours,
             'minutes' => $this->minutes,

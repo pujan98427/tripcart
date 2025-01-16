@@ -1,20 +1,31 @@
 <script setup lang="ts">
 import DropdownCard from "./DropdownCard.vue";
-import { getCurrentInstance, ref } from "vue";
+import { getCurrentInstance, onMounted, ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import LockSvg from "@/svgs/LockSvg.vue";
 import Input from "./Input.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import { createToaster } from "@/toast";
+import { useAccountStore } from "@/store/account.store.ts";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
 const useOnBoarding = useOnBoardingStore();
+
+const store = useAccountStore();
+const toast = createToaster();
+const allCacheLoading = ref(false);
+const cloudflareCacheLoading = ref(false);
+const siteCacheLoading = ref(false);
+const hasSitePassword = ref(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -41,12 +52,82 @@ function copyToClipboard() {
     navigator.clipboard.writeText(inputText.value);
 }
 function nextWizard() {
-    useOnBoarding.completeOnboarding(); 
+    useOnBoarding.completeOnboarding();
 }
 const skipWizard = () => {
-    useOnBoarding.isAsideMenuOnboarding = false;  // Skip asidemenu onboarding
+    useOnBoarding.isAsideMenuOnboarding = false; // Skip aside menu onboarding
     localStorage.setItem("showOnboardingModal", String(false));
 };
+
+async function clearAllCache() {
+    try {
+        allCacheLoading.value = true;
+        const response = await store.allCacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        allCacheLoading.value = false;
+    } finally {
+        allCacheLoading.value = false;
+    }
+}
+
+async function clearSiteCache() {
+    try {
+        siteCacheLoading.value = true;
+        const response = await store.cacheClear();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        siteCacheLoading.value = false;
+    } finally {
+        siteCacheLoading.value = false;
+    }
+}
+
+async function clearCloudflareCache() {
+    try {
+        cloudflareCacheLoading.value = true;
+        const response = await store.purgeCloudflareCache();
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+        cloudflareCacheLoading.value = false;
+    } finally {
+        cloudflareCacheLoading.value = false;
+    }
+}
+
+const toggleSitePassword = async () => {
+    try {
+        const formData = {
+            has_site_password: hasSitePassword.value,
+        };
+        const response = await store.dispatchToggleSitePassword(formData);
+        if (response?.data?.status == "success") {
+            toast.success(response?.data?.message);
+        } else {
+            toast.error(response?.data?.message);
+        }
+    } catch (error) {
+        toast.error(error?.response?.data?.message);
+    }
+};
+onMounted(() => {
+    hasSitePassword.value = authStore.user?.agency?.has_site_password;
+});
 </script>
 
 <template>
@@ -59,7 +140,8 @@ const skipWizard = () => {
             @click.prevent="showDropdown"
         >
             <div
-                class="text-sm w-[250px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium no-border [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                class="text-sm w-[185px]  px-6 py-[11px] text-white border inline-flex gap-1.5 font-medium  [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+                :class="expandDropdown? 'border-primary-100  shadow-[0px_0px_0px_4px_rgba(42,_133,_255,_0.30)]' : 'border-transparent shadow-[0px_0px_0px_4px_rgba(255,_255,_255,_0)]'"
             >
                 <span class="">
                     <svg
@@ -94,14 +176,14 @@ const skipWizard = () => {
             </div>
         </button>
         <OnboardingToolTip
-        v-if="useOnBoarding.isAuthorWebsiteOnboarding"
-        :dropdown="true"
+            v-if="useOnBoarding.isAuthorWebsiteOnboarding"
+            :dropdown="true"
             :previous="false"
             :next="useOnBoarding.showNext"
             :title="'Visit Website'"
             :description="'Take a peek at your live website and let others see it too with shareable passwords.'"
             @nextClick="nextWizard"
-             @onboardingAsideChange="skipWizard"
+            @onboardingAsideChange="skipWizard"
         />
         <!-- drop down -->
         <transition
@@ -115,11 +197,11 @@ const skipWizard = () => {
             <DropdownCard
                 v-if="expandDropdown"
                 id="website-list"
-                class="min-w-[250px] top-[calc(100%_+_11px)] !py-0 -right-5"
-                :pointedArrow="true"
+                class="min-w-[250px] top-[calc(100%_+_5px)] !py-0 left-2/4 -translate-x-2/4"
+                :pointedArrow="false"
                 @outside="outsideClicked"
             >
-                <div class="m-2">
+                <div class="m-3">
                     <a
                         :href="
                             authStore.user?.agency_domain +
@@ -132,9 +214,21 @@ const skipWizard = () => {
                         <span class=""> <ExternalLinkSvg /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
+                    <div class="flex items-center justify-between mt-3">
+                        <label for="" class="text-sm font-medium"
+                            >Site Protection</label
+                        >
+                        <SwitchToggle
+                            v-model="hasSitePassword"
+                            @update:model-value="toggleSitePassword"
+                        />
+                    </div>
                     <div
                         class="flex mt-2"
-                        v-if="authStore.user?.agency?.site_password"
+                        v-if="
+                            authStore.user?.agency?.site_password &&
+                            hasSitePassword
+                        "
                     >
                         <span class="relative">
                             <span class="absolute top-2.5 left-2 text-base-50"
@@ -155,12 +249,47 @@ const skipWizard = () => {
                             <CopySvg />
                         </span>
                     </div>
-                    <!-- <a
-                        href="#"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
+
+                    <div class="my-3"></div>
+                    <span class="text-xs font-medium text-base-50"
+                        >PURGE CACHE</span
                     >
-                        {{ authStore.user?.agency?.site_password }}
-                    </a> -->
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button
+                        class="inline-flex text-sm font-medium hover:text-primary-100"
+                        :disabled="siteCacheLoading"
+                        @click="clearSiteCache"
+                    >
+                        <SpinnerSvg1
+                            v-if="siteCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Site Cache
+                    </button>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button
+                        class="inline-flex text-sm font-medium hover:text-primary-100"
+                        :disabled="cloudflareCacheLoading"
+                        @click="clearCloudflareCache"
+                    >
+                        <SpinnerSvg1
+                            v-if="cloudflareCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Cloudflare Cache
+                    </button>
+                    <div class="border-t border-base-20 my-2"></div>
+                    <button
+                        class="inline-flex text-primary-100 text-sm mb-2 font-medium underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                        @click="clearAllCache"
+                        :disabled="allCacheLoading"
+                    >
+                        <SpinnerSvg1
+                            v-if="allCacheLoading"
+                            class="mr-1 mt-0.5"
+                        />
+                        Clear All Cache
+                    </button>
                 </div>
             </DropdownCard>
         </transition>

@@ -16,7 +16,7 @@ class DefaultSeoMapper
      */
     public function toArray($object): array
     {
-        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks) > 0) {
+        if ($object->description !== "" && $object->description !== '""' && $object->description !== null && $object->description !== 'null' && count(json_decode($object->description)->blocks ?? []) > 0) {
             $decodedDescription = (json_decode($object->description)->blocks[0]->data->text) ?? null;
         }else{
             $decodedDescription = $object->description;
@@ -94,7 +94,7 @@ class DefaultSeoMapper
                 "alt_text" => $gallery->alt_text ?? '',
                 "width"    => $gallery->width ?? 0,
                 "height"   => $gallery->height ?? 0,
-                'image'    => GalleryService::getFullImagePathWithUser($gallery->image, $gallery->user_id),
+                'image'    => GalleryService::getFullStorageImagePath($gallery->full_path),
             ];
         })->toArray();
     }

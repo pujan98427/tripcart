@@ -10,6 +10,7 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { onMounted, ref, onBeforeUnmount } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
@@ -20,10 +21,12 @@ import {
     getTripInfo,
     saveTripInfo,
 } from "@/services/trip";
+import Input from "@/components/Input.vue";
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
 const loading = ref(true);
+const saveLoading = ref(false);
 const globalInfos = ref([
     "duration",
     "age-range",
@@ -69,6 +72,7 @@ const deleteTripInfo = async (slug: string, index?: number): void => {
     }
 };
 const saveInfo = async (): void => {
+    saveLoading.value = true
     try {
         infoError.value = [];
         const response = await saveTripInfo({ infos: tripinfos.value });
@@ -77,6 +81,8 @@ const saveInfo = async (): void => {
     } catch (error) {
         toast.error("Please, validate your data before saving");
         infoError.value = error.response.data.errors;
+    } finally{
+        saveLoading.value = false
     }
 };
 const addTripInfo = (): void => {
@@ -165,15 +171,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 md:w-[350px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 md:w-[350px] relative font-medium  text-base-100 text-left align-middle"
                                                 >
                                                     <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" /> -->
-                                                    <textarea
-                                                        class="tripInfoTitle openInput w-full resize-none font-medium pt-5"
-                                                        placeholder="Enter info text"
-                                                        v-model="info.name"
-                                                    ></textarea>
+                                                
+                                                    <Input
+                                                    class="min-w-[200px]"
+                                                      placeholder="Enter info text"
+                                                    v-model="info.name"
+                                                />
                                                     <ValidationError
                                                         :errors="
                                                             errorMessage(
@@ -253,7 +260,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         >
                                                             <DeleteSvg />
                                                             <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                             >
                                                                 <span
                                                                     class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -280,8 +287,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         </ButtonOutline>
 
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
-                        <Button classes="py-[7px] px-6" @click="saveInfo">
-                            Save
+                        <Button classes="flex mt-1 py-[7px] px-6" @click="saveInfo" :disabled="saveLoading">
+                            <spinner-svg1 class="mr-1 mt-0.5" v-if="saveLoading"/> Save
                         </Button>
                     </div>
                 </transition>

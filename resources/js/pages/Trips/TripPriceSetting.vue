@@ -241,6 +241,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         savePricing({ is_toster: false });
     }
+    useTrip.$resetLoading()
 });
 
 const emits = defineEmits<{
@@ -297,6 +298,7 @@ function savePricing(payload: any): void {
             priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
         });
+        useTrip.$resetLoading()
 }
 
 /**
@@ -821,7 +823,7 @@ function errorMessage(
                                 "
                             />
                             <span
-                                class="border border-base-30 rounded-r-lg px-3 font-medium py-2"
+                                class="border border-base-30 rounded-r px-3 font-medium py-2"
                                 v-if="depositType === 'percentage'"
                                 >%</span
                             >

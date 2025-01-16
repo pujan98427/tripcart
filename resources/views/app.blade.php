@@ -70,13 +70,15 @@
 @endphp
 </body>
     @if (config('app.env') === 'production')
-        <script type="text/javascript">
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "nbok3vpb87");
+        <script type="text/javascript" charset="utf-8">
+            window.addEventListener('load', () => {
+                const widgetElement = document.createElement('charla-widget');
+                widgetElement.setAttribute("p", "d7a47269-24f8-4f64-a5bc-6e9e4de8b72b");
+                document.body.appendChild(widgetElement);
+                const widgetCode = document.createElement('script');
+                widgetCode.src = 'https://app.getcharla.com/widget/widget.js';
+                document.body.appendChild(widgetCode);
+            })
         </script>
-        <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
     @endif
 </html>

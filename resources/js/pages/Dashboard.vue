@@ -19,7 +19,8 @@ import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
-import { login } from "@/services/auth";
+import AlertBox from "@/components/AlertBox.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 
 const { onEvent } = useEventBus();
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -28,6 +29,8 @@ const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
+const noticeModal = ref(false);
+const adminNotification = ref({});
 
 const filters = ref({
     booking_chart: "",
@@ -67,6 +70,11 @@ const fetchData = async () => {
         chartRevenueLabels.value = records.value.chart_labels;
         chartBookings.value = records.value.chart_bookings;
         chartRevenues.value = records.value.chart_revenues;
+        adminNotification.value = records.value.admin_notification;
+        noticeModal.value = !!adminNotification.value;
+        if (localStorage.getItem("noticeDismissed") === "yes") {
+            noticeModal.value = false;
+        }
     } catch (error) {
         // console.error(error);
     }
@@ -129,6 +137,10 @@ async function handleDateFilter(date, type) {
         }
     }
 }
+function closeModal(){
+    noticeModal.value = false;
+    localStorage.setItem("noticeDismissed", "yes");
+}
 </script>
 
 <template>
@@ -138,9 +150,35 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
+                    <AlertBox
+                        v-if="noticeModal"
+                        :cross-button="adminNotification.dismissible === 1"
+                        class="mb-6"
+                        :notice="true"
+                        :action-button="true"
+                        :is-button-link="true"
+                        :action-button-label="adminNotification.button_label"
+                        :action-button-href="adminNotification.button_link"
+
+                        @close-modal="closeModal()
+                    ">
+                        <template #title>
+                            {{ adminNotification.title}}!
+                        </template>
+                        <EditorjsRender :blocks="adminNotification.description.blocks" />
+                    </AlertBox>
+                    </transition>
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                         v-if="authStore.user?.is_subscribed === false"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                     >
                         <div class="space-y-1">
                             <p class="text-sm pl-9 relative text-base-100">
@@ -162,14 +200,14 @@ async function handleDateFilter(date, type) {
                                 </span>
                                 Your free trial will expire in
                                 {{ authStore.user?.trial_remaining_days }} days.
-                                To continue using Tripcart, please
+                                Get first 3 months for just $1/month.
                                 <router-link
                                     :to="{ name: 'plans' }"
-                                    class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                                    class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
-                                    subscribe to a plan
+                                Get Started Now
                                 </router-link>
-                                before the trial ends.
+                                .
                             </p>
                         </div>
                     </div>
@@ -724,7 +762,7 @@ async function handleDateFilter(date, type) {
                                                         >
                                                             <EyeSvg />
                                                             <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                             >
                                                                 <span
                                                                     class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -911,7 +949,7 @@ async function handleDateFilter(date, type) {
                                                         >
                                                             <EyeSvg />
                                                             <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                             >
                                                                 <span
                                                                     class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"

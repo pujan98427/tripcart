@@ -22,7 +22,8 @@ class GalleryController extends Controller
     public function uploadImage(ImageGalleryRequest $request): JsonResponse
     {
         if ($request->hasfile('images')) {
-            if(isExceeded('storage')){
+            $agency = userAgency();
+            if (isExceeded('storage', $agency->id)) {
                 return ApiResponse::error([], 'You have exceeded the storage limit..');
             }
             $image = GalleryService::storeBlobImages($request);
@@ -34,7 +35,7 @@ class GalleryController extends Controller
     public function getImages(): AnonymousResourceCollection
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id', 'mobile_thumbnail'])
+            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id', 'mobile_thumbnail','full_path'])
                 ->where('user_id', auth()->id())
                 ->where('agency_id', userAgency('id'))
                 ->get()
@@ -45,8 +46,9 @@ class GalleryController extends Controller
     {
         $filter = $request->filter;
         $query = Gallery::query();
-        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail']);
+        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail', 'mobile_thumbnail','full_path']);
         $query->where('user_id', auth()->id());
+        $query->where('agency_id', userAgency('id'));
         $query->orderBy('id', 'desc');
         if (!blank($filter)) {
             $query->where(function ($q) use ($filter) {

@@ -11,6 +11,8 @@ interface ButtonProps {
     disabled?: boolean;
     primaryOutline?: boolean;
     loading?: boolean;
+    link?: boolean;
+    href?: string;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -22,6 +24,8 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     primaryOutline: false,
     disabled: false,
     loading: false,
+    link:false,
+    href:'',
 });
 
 const classes = computed<string>(() => {
@@ -40,7 +44,7 @@ const classes = computed<string>(() => {
             className = `${className} text-primary-100 border-primary-100 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100`;
         }
     } else {
-        className = `${className} text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100`;
+        className = `${className} text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100`;
     }
 
     if (props.classes) {
@@ -61,16 +65,26 @@ const emitElseSubmit = (): void => {
 </script>
 
 <template>
-    <button
+
+    <a v-if="props.link"
+       :href="props.href"
+       target="_blank"
+       rel="noopener noreferrer nofollow"
+       class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
+       :class="classes"
+>
+    <slot></slot>
+</a>
+
+    <button v-else
         :type="props.buttonType"
         class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
         :class="classes"
         @click="emitElseSubmit"
         :disabled="props.disabled"
     >
-        <span class="inline-block mr-1" v-if="loading"
-            ><SpinnerSvg1 class="mt-0.5"
-        /></span>
+        <span class="inline-block mr-1" v-if="loading"><SpinnerSvg1 /> </span>
         <slot></slot>
     </button>
+
 </template>

@@ -77,6 +77,9 @@ const createIncludeExcludes = async (payload:any): void => {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
     }
+    finally{
+        tripStore.$resetLoading()
+    }
 };
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -117,6 +120,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createIncludeExcludes({is_toster:false});
     }
+    tripStore.$resetLoading()
 });
 watch(
     includesExcludes,
@@ -266,7 +270,7 @@ watch(
 }
 
 .include-exclude .codex-editor__redactor{
-    padding-bottom: 100px !important;
+    padding-bottom: 50px !important;
 }
 
 </style>

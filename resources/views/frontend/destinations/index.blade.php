@@ -79,7 +79,7 @@
 @endpush
 @section("content")
     <div class="shadow-11">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("header")
     </div>
     <div class="header-bg page-banner bg-base-10">
         <div class="container-1320 mx-auto pt-6">
@@ -192,7 +192,7 @@
                                     <p
                                         class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
-                                        {{ $destination["trips_count"] }} tours
+                                        {{ $destination["trips_count"] }} {{ $translations['tours'] }}
                                     </p>
                                 @endif
                             </div>
@@ -204,7 +204,7 @@
                                     link="true"
                                     href="{{ $url }}"
                                 >
-                                    View All Tours
+                                    {{ $translations['View All Tours'] }}
                                 </x-button>
                             </div>
                         </div>
@@ -290,7 +290,7 @@
                             <p
                                 class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                             >
-                                {{ $destination["trips_count"] }} tours
+                                {{ $destination["trips_count"] }} {{ $translations['tours'] }}
                             </p>
                         @endif
                     </div>
@@ -316,7 +316,7 @@
                                     <p
                                         class="text-[rgb(var(--white-color))] mt-2 tour-count-btn"
                                     >
-                                        {{ $destination["trips_count"] }} tours
+                                        {{ $destination["trips_count"] }} {{ $translations['tours'] }}
                                     </p>
                                 @endif
 
@@ -325,7 +325,7 @@
                                     link="true"
                                     href="{{ $url }}"
                                 >
-                                    View All Tours
+                                    {{ $translations['View All Tours'] }}
                                 </x-button>
                             </div>
                         </div>

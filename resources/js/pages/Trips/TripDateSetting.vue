@@ -167,6 +167,11 @@ function datePricingGenerator(): Array<T> {
 }
 
 function createDate(date: string): void {
+    if(useTrip.pricing.length == 0){
+        toast.warning("You need to add price before adding the dates");
+        localDate.value = "";
+        return;
+    }
     const selectedDate = __formatLocalDate(date);
 
     const searchIfTheDateIsAlreadySelected = dates.value.filter(
@@ -352,6 +357,9 @@ async function saveDate(payload:any):void {
         }
         toast.error("Unable to save trip date");
     }
+    finally{
+        useTrip.$resetLoading()
+    }
 }
 
 const reformTripDates = (dates='')=>{
@@ -473,15 +481,17 @@ let categoryToObject = {};
 
 onMounted(async() => {
     useTrip.fetchCategories();
+    useTrip.priceCategories.forEach(
+        (category) => (categoryToObject[category.slug] = category.name),
+    );
+
     await getCurrencies();
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
     }
-    useTrip.priceCategories.forEach(
-        (category) => (categoryToObject[category.slug] = category.name),
-    );
+
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
@@ -495,6 +505,7 @@ onUnmounted(() => {
         saveDate({is_toster:false});
         saveBlockDates();
     }
+    useTrip.$resetLoading()
 });
 async function fetchPriceCategory() {
     try{
@@ -875,7 +886,7 @@ const dayNight = ref([
                         :key="index"
                     >
                         <div
-                            class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                            class="border border-base-30 flex-1 shadow-1 rounded p-5"
                         >
                             <Accordion>
                                 <template #AccodionTitle>
@@ -1078,7 +1089,6 @@ const dayNight = ref([
                                                     "
                                                 />
                                             </div>
-
                                             <div
                                                 v-if="
                                                     price.isSellingPriceChanged
@@ -1141,8 +1151,7 @@ const dayNight = ref([
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
-                                                    Create group discount for
-                                                    the changed price
+                                                    Create group discount for the changed price
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="
@@ -1688,7 +1697,7 @@ const dayNight = ref([
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
-           
+
             @close-modal="showDiscountModel = !showDiscountModel"
         >
             <div class="max-w-[527px] flex gap-5">

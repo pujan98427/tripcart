@@ -283,7 +283,7 @@ async function saveSetting() {
                 ></Slider>
                 <div
                     v-numericOnly
-                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                     contenteditable="true"
                 >
                     {{ buttonSettings.font_size.value }}
@@ -310,7 +310,7 @@ async function saveSetting() {
                         />
                         <label
                             :for="index"
-                            class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                             @click="switchButtonType(index)"
                         >
                             {{ type.title.text }}

@@ -144,6 +144,7 @@ function save(payload:any): void {
                 toast.error("Unable to save FAQ.");
             }
         });
+        useTrip.$resetLoading()
 }
 
 function arrange(): void {
@@ -206,6 +207,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false,is_emitable:false});
     }
+    useTrip.$resetLoading()
 });
 
 function deleteFaq(index: number | string): void {
@@ -255,7 +257,7 @@ watch(
                         <template #item="{ element, index }">
                             <div class="flex items-start gap-4">
                                 <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                                    class="border border-base-30 flex-1 shadow-1 rounded p-5"
                                 >
                                     <Accordion v-if="element.type === 'faq'">
                                         <template #AccodionTitle>

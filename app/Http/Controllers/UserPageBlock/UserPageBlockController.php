@@ -10,12 +10,14 @@ use App\Http\Resources\UserPageBlock\UserPageBlockResource;
 use App\Models\Page;
 use App\Models\UserPageBlock;
 use App\Response\ApiResponse;
+use App\Services\Redis\Agency\RedisService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\JsonResponse;
 
 class UserPageBlockController extends Controller
 {
-    public function __construct(private readonly UserPageBlockService $userPageBlockService)
+    public function __construct(private readonly UserPageBlockService $userPageBlockService,
+                                private readonly RedisService $redisService)
     {
     }
 
@@ -24,6 +26,11 @@ class UserPageBlockController extends Controller
         if (! userAgency('website_configured')) {
             userAgency()->update(['website_configured' => true]);
         }
+        $this->redisService->delete('homepage-activities-list-*');
+        $this->redisService->delete('homepage-post-list-*');
+        $this->redisService->delete('homepage-destination-list-*');
+        $this->redisService->delete('homepage-tour-list-*');
+
         return ApiResponse::success(
             UserPageBlockResource::collection(
                 $this->userPageBlockService->savePageBlockLayouts($page, $request->validated())

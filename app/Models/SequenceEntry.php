@@ -48,4 +48,9 @@ class SequenceEntry extends Model
     {
         return $query->where('agency_id', userAgency('id'));
     }
+
+    public function emailLog()
+    {
+        return $this->hasOne(EmailLog::class);
+    }
 }

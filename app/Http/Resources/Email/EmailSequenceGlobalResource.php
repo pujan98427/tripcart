@@ -19,7 +19,7 @@ class EmailSequenceGlobalResource extends JsonResource
         return [
             'user_id' => $this->user_id,
             'image_id' => $firstGallery ? $firstGallery->id : null,
-            'image' => $firstGallery ? GalleryService::getFullImagePathWithUser($firstGallery->image,$this->user_id) : null,
+            'image' => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'footer_note' => $this->footer_note,
         ];
     }

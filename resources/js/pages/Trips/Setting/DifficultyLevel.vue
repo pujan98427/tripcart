@@ -59,10 +59,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
 }
 
 onMounted(() => {
-    fetchDifficulyLevels();
+    fetchDifficultyLevels();
 });
 
-const fetchDifficulyLevels = async (): void => {
+const fetchDifficultyLevels = async (): void => {
     try {
         const response = await getDifficultyLevel();
         difficultyLevelDatas.value = response.data.data;
@@ -85,18 +85,27 @@ const deleteDifficultyLevel = async (index, slug = null): void => {
         }
     }
 };
+
+const saving = ref(false);
+
 const storeDifficultyLevel = async (): void => {
+    if (saving.value) return; // Prevent multiple clicks
+    saving.value = true;
     try {
         difficultyError.value = [];
         await saveDifficultyLevel({
             difficulty_levels: difficultyLevelDatas.value,
         });
+        fetchDifficultyLevels();
         toast.success("Saved successfully");
     } catch (error) {
         difficultyError.value = error.response.data.errors;
         toast.error("Error while storing Difficulty Level");
+    } finally {
+        saving.value = false;
     }
 };
+
 const addDifficultyLevel = (): void => {
     difficultyLevelDatas.value.push({
         title: "",
@@ -197,7 +206,7 @@ const cancelDelete = (): void => {
                                         <span class="align-middle">Level </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        class="px-6 py-3 w-[251px] border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Icon
                                     </th>
@@ -225,14 +234,14 @@ const cancelDelete = (): void => {
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 "
                                     >
                                         <td
-                                            class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 max-w-[208px] font-medium  text-base-100 text-left align-middle"
                                         >
-                                            <input
-                                                type="text"
-                                                placeholder="Enter info text"
-                                                class="openInput tripDifficultyTitle"
-                                                v-model="difficultyLevel.title"
-                                            />
+                                          
+                                            <Input
+                                                    class="min-w-[200px]"
+                                                      placeholder="Enter info text"
+                                                      v-model="difficultyLevel.title"
+                                                />
                                             <ValidationError
                                                 :errors="
                                                     errorMessage(index, 'title')
@@ -293,7 +302,7 @@ const cancelDelete = (): void => {
                                                 v-model="
                                                     difficultyLevel.description
                                                 "
-                                                class="w-full border p-2"
+                                                class="w-full border py-2.5 px-4 [field-sizing:content] rounded"
                                             ></textarea>
                                             <ValidationError
                                                 :errors="
@@ -318,7 +327,7 @@ const cancelDelete = (): void => {
                                                 >
                                                     <DeleteSvg />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                     >
                                                         <span
                                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -357,7 +366,7 @@ const cancelDelete = (): void => {
                         Add Difficulty Level
                     </ButtonOutline>
                     <div class="border-t border-base-20 my-6"></div>
-                    <Button classes="py-[7px] px-6" @click="storeDifficultyLevel">
+                    <Button :disabled="saving" classes="py-[7px] px-6" @click="storeDifficultyLevel">
                         Save
                     </Button>
                 </div>

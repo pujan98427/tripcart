@@ -134,6 +134,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         saveItineraries({ is_toster: false });
     }
+    tripStore.$resetLoading()
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -227,6 +228,9 @@ const saveItineraries = async (payload: any): void => {
         });
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
+    }
+    finally{
+        tripStore.$resetLoading()
     }
 };
 
@@ -557,7 +561,7 @@ const editorTools = {
                                     </div>
                                     <div class="flex-1">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                             @click="
                                                 toggleImageModalItinerary(index)
                                             "
@@ -699,6 +703,6 @@ const editorTools = {
 </style>
 <style>
 .itinerary-editor .codex-editor__redactor{
-    padding-bottom: 90px !important;
+    padding-bottom: 30px !important;
 }
 </style>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\Redis\RedisController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,9 +13,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/guest-password', function () {
-    return view('guest-password');
-})->name('password.page');
+Route::get('/example', [RedisController::class, 'example'])->name('password.page');
+Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'getGuestPassword'])->name('password.page');
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
 
 Route::get('/generate-thumbnail', [GalleryController::class, 'generateThumbnail'])->name('thumbnail');

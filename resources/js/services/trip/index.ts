@@ -211,6 +211,14 @@ export async function deleteEmailData(notificationId) {
     return await Api().delete(`/email/notifications/${notificationId}`);
 }
 
+export async function getEmailLogs(searchData) {
+    return await Api().get("/email/logs", searchData);
+}
+
+export async function resendEmail(identifier: string) {
+    return await Api().get(`/email/logs/${identifier}/resend`);
+}
+
 export async function getIntegration() {
     return await Api().get("/email-settings/brevo");
 }

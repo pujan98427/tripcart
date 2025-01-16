@@ -3,7 +3,7 @@
     Checkout
 @endsection
 @push('styles')
-    @vite('resources/js/editor.js')
+    @vite('resources/js/checkout-editor.js')
 @endpush
 @section('content')
     @php
@@ -21,7 +21,7 @@
     <div class="bg-base-20 min-h-full">
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
-            <h2 class="text-tc_4xl">Confirm & Pay</h2>
+            <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
@@ -31,7 +31,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Travellers
+                            {{ $translations['Travellers'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
@@ -51,7 +51,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                Accommodation
+                                {{ $translations['Accommodation'] }}
                             </h3>
 
                             <livewire:accommodation :trip-rooms="$tripRooms" :oldData="old()" :currency="$currency" />
@@ -66,7 +66,7 @@
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     {{ $order++ }}
                                 </span>
-                                Add-ons
+                                {{ $translations['Add-ons'] }}
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -81,7 +81,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Add Traveller Details
+                            {{ $translations['Add Traveller Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
@@ -89,7 +89,7 @@
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
-                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
+                        class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
                             :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
@@ -102,11 +102,11 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            Add Payment Details
+                            {{ $translations['Add Payment Details'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
+                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-lg">
                             <span class="">
                                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -116,8 +116,7 @@
                                 </svg>
                             </span>
                             <span>
-                                This is a secure and SSL-encrypted payment. Your
-                                credit card details are safe.
+                                {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
                             </span>
                         </div>
                         <div>
@@ -130,28 +129,28 @@
                                 @if ($acceptDepositPayment and $depositPayment)
                                     <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 @endif
+                                @php
+                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
+                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
+                                        $payment_gateway_id = $paymentGateways[0]->id;
+                                    }
+                                @endphp
 
                                 <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="">
                                         <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                            Select Your Payment Method
+                                            {{ $translations['Select Your Payment Method'] }}
                                             <span class="text-alert-red">
                                                 *
                                             </span>
                                         </label>
-                                        {{-- @dd($paymentGateways) --}}
+                                        
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
-                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">
-                                                        @php
-                                                            $payment_gateway_id = $defaultConsent
-                                                                ? $defaultConsent['payment_gateway_id']
-                                                                : $paymentGateways[0]['id'] ?? null;
-                                                        @endphp
-
+                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
+                                                    <span class="inline-flex gap-4 items-center">                                                        
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
@@ -201,52 +200,51 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                @endif
+                                    @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                        <div class="mt-6">
+                                            <div class="inline-flex items-center">
+                                                <span class="inline-flex items-center">
+                                                    <input type="hidden" name="consent" value="0">
+                                                    <input class="hidden simple-checkbox" type="checkbox" value="1"
+                                                        name="consent" id="consent" />
+                                                    <label for="consent"
+                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
-                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                    <div class="mt-6">
-                                        <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input type="hidden" name="consent" value="0">
-                                                <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                    name="consent" id="consent" />
-                                                <label for="consent"
-                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
-
-                                            </span>
-                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                                {{ $defaultConsent->privacy_consent }}
-                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                    target="_blank" aria-label="link">
-                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
-                                                </a>
-                                                @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    and
-                                                @endif
-
-                                                @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                </span>
+                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                    {{ $defaultConsent->privacy_consent }}
+                                                    <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                         target="_blank" aria-label="link">
-                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        {{ optional($defaultConsent->termsConditionPage)->title }}
                                                     </a>
-                                                @endif
-                                                .
-                                            </label>
-                                        </div>
-                                        <x-validationError props="consent" />
-                                        @error('consent')
-                                            <div class="text-red-500 mb-2">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
+                                                    @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        and
+                                                    @endif
 
-                                <div class="mt-6 booking-button">
-                                    <x-button class="py-3 w-full px-4">
-                                        Book Now
-                                    </x-button>
-                                </div>
+                                                    @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                        <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                            class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                            target="_blank" aria-label="link">
+                                                            {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                        </a>
+                                                    @endif
+                                                    .
+                                                </label>
+                                            </div>
+                                            <x-validationError props="consent" />
+                                            @error('consent')
+                                                <div class="text-red-500 mb-2">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    @endif
+
+                                    <div class="mt-6 booking-button">
+                                        <x-button class="py-3 w-full px-4">
+                                            {{ $translations['Book Now'] }}
+                                        </x-button>
+                                    </div>
+                                @endif                                
                             </form>
                         </div>
                     </div>
@@ -364,6 +362,12 @@
                             handleError(
                                 element,
                                 `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
+                            );
+                        } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                            hasErrors = true;
+                            handleError(
+                                element,
+                                `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
                             );
                         } else {
                             handleError(element);

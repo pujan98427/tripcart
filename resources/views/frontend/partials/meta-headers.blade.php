@@ -145,7 +145,7 @@
     }
 @endphp
 
-<!-- Title and Description Meta Tags -->
+    <!-- Title and Description Meta Tags -->
 @section("title") {{ $title }} @endsection
 
 <meta name="title" content="{{ $title }}" />
@@ -183,7 +183,7 @@
 @endif
 
 @if ($canonical_url)
-    <meta property="og:url" content="{{ secureURL($canonical_url) }}" />
+    <meta property="og:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
 @endif
 
 @if ($siteName)
@@ -213,7 +213,7 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta property="twitter:url" content="{{ secureURL($canonical_url) }}" />
+<meta property="twitter:url" content="{{ trailSlash(secureURL($canonical_url)) }}" />
 @if ($twitterCard)
     <meta property="twitter:card" content="{{ $twitterCard }}" />
 @endif
@@ -276,11 +276,11 @@
 
 <!-- Canonical Link Tag -->
 @if ($canonical_url)
-    <link rel="canonical" href="{{ secureURL($canonical_url) }}" />
+    <link rel="canonical" href="{{ trailSlash(secureURL($canonical_url)) }}" />
     <link
         rel="alternate"
         hreflang="x-default"
-        href="{{ secureURL($canonical_url) }}"
+        href="{{ trailSlash(secureURL($canonical_url)) }}"
     />
 @endif
 
@@ -342,17 +342,17 @@
                                 "name": "{{ $title }}"
                             }
                         },
-                        @if(isset($pricing) && isset($currency_code))
-                        {
-                            "@type": "Product",
-                            "name": "{{ $title }}",
+            @if(isset($pricing) && isset($currency_code))
+                {
+                    "@type": "Product",
+                    "name": "{{ $title }}",
                             "description": "{{ $description }}",
                             "image": "{{ $ogImage?secureURL($ogImage):'' }}",
                             "brand": {
                                 "@type": "Brand",
                                 "name": "{{ $siteName }}"
                             },
-                            "offers": {    
+                            "offers": {
                                 "@type": "Offer",
                                 "url": "{{ secureURL($canonical_url) }}",
                                 "priceCurrency": "{{ $currency_code }}",
@@ -372,43 +372,43 @@
                                 "worstRating": "{{ $worst_rating }}",
                                 "reviewCount": "{{ $review_count }}"
                             }
-                            @if(isset($rating_schemas) && count($rating_schemas))
-                                ,
-                                "review": @json($rating_schemas)
-                            @endif
-                        }
-                        @endif
-                        @if(isset($faq_schemas) && count($faq_schemas))
-                        ,
-                        {
-                            "@type": "FAQPage",
-                            "mainEntity": @json($faq_schemas)
-                        }
-                        @endif
-                        @if ($ogImage)
-                        ,
-                        {
-                            "@type": "ImageObject",
-                            "url": "{{ secureURL($ogImage) }}",
+                @if(isset($rating_schemas) && count($rating_schemas))
+                    ,
+                    "review": @json($rating_schemas)
+                @endif
+                }
+            @endif
+            @if(isset($faq_schemas) && count($faq_schemas))
+                ,
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": @json($faq_schemas)
+                }
+            @endif
+            @if ($ogImage)
+                ,
+                {
+                    "@type": "ImageObject",
+                    "url": "{{ secureURL($ogImage) }}",
                             "width": "{{ $ogImageWidth }}",
                             "height": "{{ $ogImageHeight }}",
                             "contentUrl": "{{ secureURL($ogImage) }}",
                             "description": "{{ $ogImageAlt }}"
                         }
-                        @endif
-                        @if ($twitterImage)
-                        ,
-                        {
-                            "@type": "ImageObject",
-                            "url": "{{ secureURL($twitterImage) }}",
+            @endif
+            @if ($twitterImage)
+                ,
+                {
+                    "@type": "ImageObject",
+                    "url": "{{ secureURL($twitterImage) }}",
                             "width": "{{ $twitterImageWidth }}",
                             "height": "{{ $twitterImageHeight }}",
                             "contentUrl": "{{ secureURL($twitterImage) }}",
                             "description": "{{ $twitterImageAlt }}"
                         }
-                        @endif
-                    ]
-                }
+            @endif
+            ]
+        }
         </script>
     @endpush
 @endif

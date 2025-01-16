@@ -7,6 +7,7 @@ use App\Models\Agency;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Services\GalleryService;
+use App\Services\Redis\Client\RedisService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,13 @@ use Illuminate\View\View;
 class PostCategoryController extends Controller
 {
     use AgencyHomePage;
+
+    private RedisService $redisService;
+
+    public function __construct(RedisService $redisService)
+    {
+        $this->redisService = $redisService;
+    }
 
     public function index(Request $request): View|RedirectResponse
     {
@@ -35,11 +43,9 @@ class PostCategoryController extends Controller
         if (!$category || (($category->parentPostCategory->slug ?? null) !== $parentSlug)) {
             abort(404);
         }
-//        $category->description    = json_decode($category->description, true);
-//        $category->description    = ($category->description['blocks'][0]['data']['text']) ?? '';
-        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
-        $navigations         = $agency->navigationMenuProvider();
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullStorageImagePath($category->galleries->first()->full_path) : null;
+
         $seo                 = $agency->user->seo;
         $home_page_url       = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -66,25 +72,30 @@ class PostCategoryController extends Controller
             ];
         }
 
+        $paginated_posts = $this->redisService->get("paginated_posts_post_category_{$category->id}_{$agency->id}");
+        if (!$paginated_posts) {
+            $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
+                ->whereHas("postCategories", function ($q) use ($category) {
+                    $q->where("post_categories.id", $category->id);
+                })
+                ->wherePublished(true)
+                ->where('agency_id', $agency->id)
+                ->paginate(config('travel-sass.search_per_page'));
 
-        $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
-            ->whereHas("postCategories", function ($q) use ($category) {
-                $q->where("post_categories.id", $category->id);
-            })
-            ->wherePublished(true)
-            ->where('agency_id', $agency->id)
-            ->paginate(config('travel-sass.search_per_page'));
+            $this->redisService->set("paginated_posts_post_category_{$category->id}_{$agency->id}", $paginated_posts);
+        }
 
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description  = json_decode($post->description, true);
-            $post->blocks = is_array($description) ? $description["blocks"] : [];
-//            remove html tags and get first 55 characters for short description
-            $post->short_description = strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55));
-            $post->featured_image    = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
+            $post->blocks = isset($description) && is_array($description) && isset($description["blocks"]) ? $description["blocks"] : [];
+            if($post->blocks){
+                $post->short_description = strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55));
+                $post->featured_image    = $post->galleries->count() ? GalleryService::getFullStorageImagePath($post->galleries->first()->full_path) : null;
+            }
 
             return $post;
         });
 
-        return view('livewire.post_categories', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'category', 'posts', 'paginated_posts'));
+        return view('livewire.post_categories', compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'category', 'posts', 'paginated_posts'));
     }
 }

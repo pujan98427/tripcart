@@ -263,9 +263,9 @@ export const customFormStore = defineStore("customFormStore", () => {
             from_address: fromAddress.value,
             reply_to: adminEmail,
             email_subject: "General Inquiry Form",
-            email_message: "<p>Hello {first_name}, </p>" +
-                "<p>We have received your message, and we will get back to you soon. </p>" +
-                "<p>Here is the message you sent: </p>" +
+            email_message: "<p style='color: #111322 !important;'>Hello {first_name}, </p>" +
+                "<p  style='color: #111322 !important;'>We have received your message, and we will get back to you soon. </p>" +
+                "<p style='color: #111322 !important;'>Here is the message you sent: </p>" +
                 "{inquiry_content}",
             confirmation_message: "Thank you for submitting the form. We will get back to you soon.",
         };

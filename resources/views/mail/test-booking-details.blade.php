@@ -1,5 +1,5 @@
 <hr class=" mt-5 mb-6">
-<strong class="text-6xl block text-center">Booking Confirmed!</strong>
+<strong class="text-6xl block text-center">Booking Summary!</strong>
 <p class="  mt-2 text-center">Order Number #hsdhasdhisis</p>
 <hr class="mt-6 mb-8">
 <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>

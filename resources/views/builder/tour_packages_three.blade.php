@@ -35,7 +35,7 @@
         @endif
 
         <div
-            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto flex flex-wrap trip-post-wrapper justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
             @foreach ($trips as $trip)
                 <div
@@ -51,9 +51,9 @@
                                     <img
                                         loading="lazy"
                                         @if($trip->defaultImage->thumbnail_path)
-                                            src="{{$trip->defaultImage->thumbnail_path}}"
+                                            src="{{asset($trip->defaultImage->thumbnail_path)}}"
                                         @else
-                                            src="{{ Storage::url("/" . storageOrigin("gallery", $trip->user_id) . "/" .$trip->defaultImage->image->image) }}"
+                                        src={{ asset($trip->defaultImage->image->full_path) }}
                                         @endif
                                         class="rounded-t-2xl aspect-[4/3] object-cover"
                                         alt="{{ $trip->defaultImage->image->alt_text }}"
@@ -79,7 +79,7 @@
                             <span
                                 class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center inline-block max-w-[83px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
-                                <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% Off
+                                <span>{{ roundOff((($trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price) * 100) / $trip->defaultPrice->crossed_price) }}</span>% {{ $translations['Off'] }}
                             </span>
                         @endif
                     </figure>
@@ -100,7 +100,7 @@
                         <h3 class="text-tc_lg mt-2 tour-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                aria-label="link"
+                                aria-label="{{ $trip->name }}"
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                             >
                                 {{ $trip->name }}
@@ -112,10 +112,10 @@
                             >
                             @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm duration items-center flex-nowrap"
                                     >
                                         <span
-                                            class="inline-flex items-center gap-2 duration"
+                                            class="inline-flex items-center gap-2 "
                                         >
                                             <span class="icon">
                                                 <svg
@@ -154,7 +154,7 @@
                                                 {{ $trip->minutes?"$trip->minutes min":"" }}
                                             @else
                                                 {{ $trip->duration_value_day }}
-                                                {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
+                                                {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                             @endif
                                         </span>
                                     </li>
@@ -162,7 +162,7 @@
 
                                 @if ($trip->defaultPrice && $trip->defaultPrice->max_pax)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm price items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
@@ -185,14 +185,14 @@
                                                 </svg>
                                             </span>
                                             {{ $trip->defaultPrice->max_pax }}
-                                            {{ $trip->defaultPrice->max_pax > 0 ? "People" : "Person" }}
+                                            {{ $trip->defaultPrice->max_pax > 0 ? $translations['People'] : $translations['Person'] }}
                                         </span>
                                     </li>
                                 @endif
 
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex text-tc_sm items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm difficulty items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
@@ -224,7 +224,7 @@
                         <div class="flex items-center flex-wrap justify-between gap-4">
                             @if ($trip->defaultPrice !== null)
                                 <span
-                                    class="inline-flex items-start gap-2 flex-wrap max-w-[210px]"
+                                    class="inline-flex items-start price gap-2 flex-wrap max-w-[210px]"
                                 >
                                     @if ($trip->defaultPrice->crossed_price !== null)
                                         <del
@@ -245,14 +245,14 @@
                                 href="{{ '/' . $seoTripSlug . '/' . $trip->slug . '/' }}"
                                 class="inline-block whitespace-nowrap px-6 py-3.5 text-center tour-btn"
                             >
-                                View Details
+                                {{ $translations['View Details'] }}
                             </x-button>
                         </div>
                     </div>
                 </div>
             @endforeach
         </div>
-        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+        <div class="mt-8 md:mt-14 text-center cta-button-wrapper max-w-[326px] w-full mx-auto">
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                 <x-button
                     link="true"

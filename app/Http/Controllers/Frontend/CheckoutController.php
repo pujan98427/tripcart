@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
-use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -19,7 +18,6 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
 
 class CheckoutController extends Controller
@@ -52,7 +50,7 @@ class CheckoutController extends Controller
             && !$request->query('reference')
             && !$request->query('on')
         ) {
-            return abort(404, 'please provide query string to get');
+            abort(404, 'please provide query string to get');
         }
 
         $defaultConsent = $this->credentialService->defaultConsent();
@@ -66,7 +64,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$trip) {
-            return abort(404, 'Tour not found');
+            abort(404, 'Tour not found');
         }
 
         $extraServices = [];
@@ -92,7 +90,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$date || $date->prices->count() < 1) {
-            return abort(404, 'Tour date not found');
+            abort(404, 'Tour date not found');
         }
 
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
@@ -107,7 +105,7 @@ class CheckoutController extends Controller
             ->check($request->query('on'));
 
         if (!$isCheckoutDateAllowed) {
-            return abort(404, 'Departure date is not applicable');
+            abort(404, 'Departure date is not applicable');
         }
 
         $agency = agency();
@@ -133,11 +131,9 @@ class CheckoutController extends Controller
             ->get();
         $params = $request->all();
 
-        // Adding the currency code to cache if not exists to fasten the payment process
-        $cacheKey = $agency->domain . '_currency_code';
-        if (!Cache::has($cacheKey)) {
+        
             BookingService::getCodeBasedOnSymbol($request->currency);
-        }
+        
 
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params'));
     }
@@ -247,14 +243,10 @@ class CheckoutController extends Controller
             ]);
         }
 
-        // Validate that the requested currency code is accepted by the payment gateway 
+        // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = 'usd';
-        $cacheKey = $agency->domain . '_currency_code';
-        if (Cache::has($cacheKey)) {
-            $currencyCode = Cache::get($cacheKey);
-        } else {
-            $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
-        }
+        
+        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
 
@@ -323,12 +315,12 @@ class CheckoutController extends Controller
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
         } else if($paymentType === 'cybersource') {
             $cyberSourceAcceptingPaymentCodes = [
-                "ars", "aud", "cad", "clp", "cny", "cop", "eur", 
-                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd", 
-                "pen", "eur", "qar", "sar", "sgd", "zar", "eur", 
+                "ars", "aud", "cad", "clp", "cny", "cop", "eur",
+                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd",
+                "pen", "eur", "qar", "sar", "sgd", "zar", "eur",
                 "uah", "aed", "gbp", "usd"
             ];
-            
+
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
         }else {
             return true;

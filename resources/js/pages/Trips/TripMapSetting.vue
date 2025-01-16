@@ -52,6 +52,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createMapSetting({is_toster:false});
     }
+    tripStore.$resetLoading()
 });
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -107,6 +108,9 @@ const createMapSetting = async (payload:any): void => {
     }catch (error) {
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
+    }
+    finally{
+        tripStore.$resetLoading()
     }
 };
 
@@ -215,7 +219,7 @@ watch(
                                         ? ' pointer-events-none'
                                         : ''
                                 "
-                                class="w-full min-h-[100px] border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                                 placeholder="Map iframe goes here..."
                             />
                         </div>
@@ -244,7 +248,7 @@ watch(
                                 <!-- field  -->
                                 <div class="">
                                     <div class="mt-1" :class="map.map_type == 'iframe' ? ' pointer-events-none' : '' ">
-                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                        <div class="rounded p-4 cursor-pointer text-center border border-base-30 w-full"
                                              @click="$refs.mapImage.openDialog()"
                                              v-if="!map.selectedImage">
                                             <span class="inline-block text-center text-primary-100">

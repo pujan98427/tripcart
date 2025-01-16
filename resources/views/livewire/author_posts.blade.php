@@ -17,7 +17,7 @@
 @endsection
 
 @section("content")
-    @livewire("header", ["navigations" => $navigations])
+    @livewire("header")
 
     <div class="">
         <div class="header-bg page-banner bg-base-10">
@@ -154,7 +154,7 @@
                                         loading="lazy"
                                         src="/images/blocks/destination/destination-0.jpg"
                                         alt="post fallback image"
-                                        class="rounded-lg w-full h-full object-cover"
+                                        class="rounded-t-2xl w-full h-full object-cover"
                                         width="420"
                                         height="319"
                                     />

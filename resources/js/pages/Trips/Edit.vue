@@ -49,7 +49,7 @@ const customizeField = computed(() => {
             return TripPriceSetting;
         case "DateSetting":
             return TripDateSetting;
-  
+
 
         case "TripMapSetting":
             return TripMapSetting;
@@ -167,6 +167,7 @@ const tripUrl = computed(() => {
             :seoSelectedImage="seoSelectedImage"
             :showPostCategory="false"
             :trip-url="tripUrl"
+            :seoTripData="seoData.trip"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
             :currentComponent="customizeField"
@@ -205,7 +206,7 @@ const tripUrl = computed(() => {
                 </div>
                 <div
                     class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] z-[9999] rounded-lg py-3 px-6"
-                    v-if="showTripUrl"
+                    v-if="showTripUrl && useTrip.generalTrip.tripLink"
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.

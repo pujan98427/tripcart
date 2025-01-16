@@ -51,14 +51,14 @@ class BuilderFrontendService
      * $userId is the agency's user id
      * It returns the featured image of post and page in blog listing, single post and single page
      */
-    public static function getFeaturedImage($gallery, $userId): ?string
+    public static function getFeaturedImage($gallery, $userId = null): ?string
     {
         $featuredImage = null;
         if($gallery && $gallery->image){
             if($gallery->mobile_thumbnail && Agent::isMobile()){
                 $featuredImage = self::getImageSrcBasedOnEnv($gallery->mobile_thumbnail);
             }else{
-                $featuredImage = GalleryService::getFullImagePathWithUser($gallery->image, $userId);
+                $featuredImage = GalleryService::getFullStorageImagePath($gallery->full_path);
             }
         }
         return $featuredImage;

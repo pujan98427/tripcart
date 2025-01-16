@@ -5,9 +5,9 @@
     @enderror
     <span class="mt-4 inline-flex  flex-wrap relative space-x-2 py-1.5  text-tc_sm  rounded-full  {{$nomadTraveller == 0 ? 'text-secondary-100 bg-secondary-100/10 pl-8 pr-6 font-medium' : 'bg-base-20 pl-12 pr-6'}}">
         @if($nomadTraveller == 0)
-            <span class="text-secondary-100 absolute top-2 left-3"><x-svgs.CheckCircleSvg /></span> <span>Traveller(s) Allocation Complete!</span>
+            <span class="text-secondary-100 absolute top-2 left-3"><x-svgs.CheckCircleSvg /></span> <span>{{ $translations['Traveller(s) Allocation Complete'] }}!</span>
         @else
-            <span class="text-[rgb(var(--base-color-70))]  absolute top-2 left-6 "><x-svgs.AddAccommodationSvg /></span> <span class="text-[rgb(var(--base-color-100))]">Please choose a room(s) for <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} travellers.</span></span>
+            <span class="text-[rgb(var(--base-color-70))]  absolute top-2 left-6 "><x-svgs.AddAccommodationSvg /></span> <span class="text-[rgb(var(--base-color-100))]">{{ $translations['Please choose a room(s) for'] }} <span class="text-[rgb(var(--primary-color-100))] font-bold">{{$travellerCount}} {{ $translations['Travellers'] }}.</span></span>
         @endif
     </span>
     <div
@@ -23,7 +23,7 @@
                 >
                     <h3 class="text-tc_sm">{{ $tripRoom["global_room_setting"]["room_type"] }}
                         @if(!empty($tripRoom["global_room_setting"]["long_description"]) && $tripRoom["global_room_setting"]["long_description"] != "null")
-                            <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">View Details</span>
+                            <span x-on:click="$wire.toggleAccommodationDetail({{ $index }}); accommodationDetailToggle=!accommodationDetailToggle" class="text-[rgb(var(--primary-color-100))] transition-all ml-3 align-text-bottom font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]">{{ $translations['View Details'] }}</span>
                         @endif
                     </h3>
                     <p class="mt-2 text-tc_xs addon-description leading-[1.73]">
@@ -32,7 +32,7 @@
                 </div>
                 <div class="max-sm:flex-1">
                     <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">{{$currency.  $tripRoom["price_per_traveller"] }}</strong>
-                    <p class="text-tc_xs">per traveller</p>
+                    <p class="text-tc_xs">{{ $translations['per traveller'] }}</p>
                 </div>
                 <div
                     class="flex item-center justify-between gap-4 sm:flex-[0_1_128px]"
@@ -43,7 +43,7 @@
                             wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
                             data-room-capacity="{{ $tripRoom['global_room_setting']['no_of_guests'] }}"
                             {{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? 'disabled' : '' }}
-                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl  max-w-[260px]">
+                            class="{{ $nomadTraveller == 0 && $tripRoom["travellers_count"] == 0 ? '!bg-base-10 !cursor-not-allowed' : "" }} sass-ui text-tc_xs border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded  max-w-[260px]">
                         @foreach($travellers as $quantity => $travellerLabel)
                             @if($quantity > $nomadTraveller && ($quantity > ($tripRoom["travellers_count"] + $nomadTraveller)))
                                 <option value="{{ $quantity }}" disabled>{{ $travellerLabel }}</option>
@@ -143,7 +143,7 @@
         // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
             Livewire.on('accommodationDetailToggleEvent', (data) => {
-                reInitializeEditor(data[0]);
+                initializeCheckoutEditor(data[0]);
             });
         });
     </script>

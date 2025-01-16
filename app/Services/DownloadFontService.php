@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class DownloadFontService
@@ -28,7 +27,7 @@ class DownloadFontService
         
         // Ensure the directory exists
         if (!file_exists($cssFilePath)) {
-            mkdir($cssFilePath, 0755, true);
+            mkdir($cssFilePath, 0777, true);
         }
 
         $cssFilePath = $cssFilePath . '/' . $type . '-' . $fontName . '.css';
@@ -67,16 +66,9 @@ class DownloadFontService
 
         // Step 6: Save the updated CSS content to the local file
         if (!file_exists(dirname($cssFilePath))) {
-            mkdir(dirname($cssFilePath), 0755, true);
+            mkdir(dirname($cssFilePath), 0777, true);
         }
         file_put_contents($cssFilePath, $updatedCss);
-
-        // Putting the fonts file in cache
-        $cacheKey = $domain . '-' . $type . '-font';
-        if(Cache::has($cacheKey)){
-            Cache::forget($cacheKey);
-        }
-        Cache::put($cacheKey, $cssFilePath, now()->addDay());
         return true;
     }
 
@@ -118,7 +110,7 @@ class DownloadFontService
         $filePath = $this->fontsDir . '/' . $fontName . '/' . $filename;
 
         if (!file_exists(dirname($filePath))) {
-            mkdir(dirname($filePath), 0755, true);
+            mkdir(dirname($filePath), 0777, true);
         }
 
         try {

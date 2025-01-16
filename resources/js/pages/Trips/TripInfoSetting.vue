@@ -46,6 +46,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false});
     }
+    useTrip.$resetLoading()
 });
 interface InfoError {
     value?: Array<string>;
@@ -159,6 +160,7 @@ function save(payload:any): void {
                 toast.error("Unable to save Tour Info.");
             }
         });
+        useTrip.$resetLoading()
 }
 
 function toggleTripInfoModal() {
@@ -333,7 +335,7 @@ const globalInfos = ref([
                                 <IconList
                                     class="twelve-cols"
                                     v-model="newInfo.icon"
-                                    style="--vs-border-radius: 8px"
+                                    style="--vs-border-radius: 4px"
                                 />
                                 <ValidationError
                                     :errors="infoValidationErrors.icon"

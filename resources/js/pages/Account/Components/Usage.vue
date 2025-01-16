@@ -51,7 +51,7 @@ async function fetchAgencyUsages(){
         ></div>
 
         <div class="grid gap-5 grid-cols-2">
-            <div class="border border-base-30 rounded-xl usage-grid">
+            <div class="border border-base-30 rounded-lg usage-grid">
                 <div class="p-6 flex items-center justify-between">
                     <div class="">
                         <div class="inline-flex items-center gap-3">
@@ -60,7 +60,7 @@ async function fetchAgencyUsages(){
                             >
                                 <ServerSvg />
                             </span>
-                            <span class="font-semibold">Usage Overview</span>
+                            <span class="font-semibold">Files Storage</span>
                         </div>
                         <h3 class="mt-4 text-5xl">{{ agencyUsages.storage_used }} {{ agencyUsages.storage_used_unit }}</h3>
                         <p class="mt-1 text-base-60">/ {{ agencyUsages.storage_space }} GB</p>
@@ -81,7 +81,7 @@ async function fetchAgencyUsages(){
                     </div>
                 </div>
             </div>
-            <div class="border border-base-30 rounded-xl usage-grid">
+            <div class="border border-base-30 rounded-lg usage-grid">
                 <div class="p-6 flex items-center justify-between">
                     <div class="">
                         <div class="inline-flex items-center gap-3">

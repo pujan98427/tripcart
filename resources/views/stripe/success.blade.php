@@ -73,4 +73,24 @@
             Return to Home
         </a>
     </div>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: "purchase",
+            ecommerce: {
+                transaction_id: "T_{{ $session['plan_id'] }}",
+                value: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
+                currency: "USD",
+                items: [
+                    {
+                        item_id: "{{ $session['plan_id'] }}",
+                        item_name: "{{ $session['plan_name'] }}",
+                        currency: "USD",
+                        price: {{ floatval(str_replace([',','$'], '', $session['amount'])) }},
+                        quantity: 1
+                    }
+                ]
+            }
+        });
+    </script>
 @endsection

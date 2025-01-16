@@ -15,7 +15,9 @@ export const useTripStore = defineStore("useTripStore", () => {
     const tripCheckerStack = ref({
         slug: "",
         is_back: false,
-        is_published: false
+        is_published: false,
+        draft_loading:false,
+        save_loading:false,
     });
     const useAuth = useAuthStore();
 
@@ -59,6 +61,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         activities: [],
         video_url: "",
         description: "",
+        excerpt: "",
         difficulty_level: "",
         itinerary_title: "Itinerary",
         is_active: "1",
@@ -238,6 +241,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             activities: [],
             video_url: "",
             description: "",
+            excerpt: "",
             difficulty_level: "",
             itinerary_title: "Itinerary",
             is_active: "1",
@@ -295,6 +299,12 @@ export const useTripStore = defineStore("useTripStore", () => {
         selectExtraServices.value = [];
     }
 
+
+    function $resetLoading(){
+        tripCheckerStack.value.draft_loading = false;
+        tripCheckerStack.value.save_loading = false;
+    }
+
     const priceCategories = ref([]);
 
     function fetchCategories(immediate = false) {
@@ -323,6 +333,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         generalTrip,
         getGeneralTripSlug,
         tripCheckerStack,
+        $resetLoading,
         itinerariesList,
         includesExcludes,
         faqs,

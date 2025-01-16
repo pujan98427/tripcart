@@ -37,4 +37,9 @@ class EmailSequenceEmail extends Model
     {
         return $this->belongsTo(Agency::class);
     }
+
+    public function emailLog()
+    {
+        return $this->hasOne(EmailLog::class);
+    }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Models\Translation;
+use App\Services\Redis\Client\RedisService;
 use Livewire\Component;
 
 class DepartureAvailability extends Component
@@ -32,6 +34,44 @@ class DepartureAvailability extends Component
         $this->isPreview = $isPreview;
         $this->inquiryFormInfo = $inquiryFormInfo;
         $this->soldOutFormInfo = $soldOutFormInfo;
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+        }
+        foreach ($this->dates['selectors'] as &$selector) {
+            $date_explode = explode(' ', $selector['label']);
+            $selector['translated_label'] = $translations[$date_explode[0]] . ' ' . $date_explode[1];
+        }
+        unset($selector);
+        foreach ($this->dates['dates'] as &$date_blocks) {
+            foreach ($date_blocks as &$date_block) {
+                $date_block['translated_start_day'] = $translations[$date_block['start']['day']];
+                $date_explode = explode(' ', $date_block['start']['date']);
+                $date_block['translated_start_date'] = $date_explode[0].' '.$translations[$date_explode[1]].' '.$date_explode[2];
+                $date_block['translated_end_day'] = $translations[$date_block['end']['day']];
+                $date_explode = explode(' ', $date_block['end']['date']);
+                $date_block['translated_end_date'] = $date_explode[0].' '.$translations[$date_explode[1]].' '.$date_explode[2];
+            }
+        }
+        unset($date_block);
     }
 
     public function toggleHandler($index): void

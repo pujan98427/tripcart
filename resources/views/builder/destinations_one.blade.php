@@ -49,7 +49,7 @@
                         <a href="{{ $url }}" aria-label="link">
                             <img
                                 loading="lazy"
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
+                                src="{{ DIRECTORY_SEPARATOR . $destination->defaultImage->image->full_path }}"
                                 alt="{{ $destination->defaultImage->image->alt_text }}"
                                 width="{{ $destination->defaultImage->image->width }}"
                                 height="{{ $destination->defaultImage->image->height }}"
@@ -88,7 +88,7 @@
                                 class="[rgb(var(--base-color-80))] mt-2 dest-description"
                             >
                                 {{ $destination->trips_count }}
-                                tour{{ $destination->trips_count > 1 ? "s" : "" }}
+                                {{ $destination->trips_count > 1 ? $translations['tours'] : $translations['tour'] }}
                             </p>
                         </div>
                         <div

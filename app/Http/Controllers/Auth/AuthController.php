@@ -26,7 +26,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -34,12 +33,16 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserEmailRequest;
 use App\Mail\NewUserEmailVerification;
 use App\Models\BlogPage;
 use App\Models\Country;
 use App\Models\GatewayMethodConset;
+use App\Models\Language;
 use App\Models\Post;
 use App\Models\SequenceEntry;
+use App\Models\UserAgency;
+use App\Models\Translation;
 use App\Models\UserToggle;
 use App\Notifications\PasswordResetRequestNotification;
 use App\Notifications\PasswordResetSuccessNotification;
@@ -49,7 +52,10 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Permission;
 use Stripe\OAuth;
+use Illuminate\Support\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class AuthController extends Controller
 {
@@ -85,6 +91,28 @@ class AuthController extends Controller
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
+
+    public function changeVerificationEmail(UserEmailRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $user = auth()->user();
+            if (!$user) {
+                return ApiResponse::error([], 'The specified user could not be found.', 404);
+            }
+            $user->update(['email' => $request->email]);
+            // Send verification email notification
+            if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail) {
+                $user->sendEmailVerificationNotification();
+            }
+            DB::commit();
+            return ApiResponse::success([], 'A verification email has been sent to the new address. Please check your inbox.', 200);
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], 'An error occurred while updating the email address. Please try again later.', 500);
+        }
+    }
+
 
     public function changeSitePassword(Request $request): JsonResponse
     {
@@ -184,7 +212,6 @@ class AuthController extends Controller
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
-
         if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
         }
@@ -194,14 +221,8 @@ class AuthController extends Controller
                 /*
                  * Send agency site deleted email to admin
                  */
-                $feedBackUrl = config('travel-sass.feedback_url');
                 $admin = User::find($agency->user_id);
-                $admin->notify(new AgencyDeletedNotification($feedBackUrl));
-
-                /*
-                 * Delete agency related data
-                 */
-                GatewayMethodConset::where('agency_id', $agency->id)->delete();
+                $admin->notify(new AgencyDeletedNotification());
 
                 /**
                  * Delete posts
@@ -210,30 +231,20 @@ class AuthController extends Controller
                 BlogPage::where('agency_id', $agency->id)->delete();
 
                 /*
-                 * Delete user
-                 * Delete oAuth provider
-                 * Remove avatar
+                 * Delete agency related data
                  */
-                $allAgencyUsers = User::where('agency_id', $agency->id)->get();
-                foreach ($allAgencyUsers as $user) {
-                    if (!blank($user->avatar)) {
-                        Storage::delete($user->avatar);
-                    }
-                    OAuthProvider::where('user_id', $user->id)->delete();
-                    $user->delete();
-                }
+                GatewayMethodConset::where('agency_id', $agency->id)->delete();
 
-                /*
-                 * Delete agency main user
+                /**
+                 * Delete User's access from UserAgency (user_agencies table)
                  */
-                User::where('agency_id', $agency->id)->delete();
+                UserAgency::where('agency_id', $agency->id)->delete();
 
                 /*
                  * Delete agency
                  */
                 $agency->delete();
 
-                $request->session()->flush();
                 DB::commit();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
@@ -259,14 +270,6 @@ class AuthController extends Controller
                 if (blank($agencyData->site_password)) {
                     $agencyData->site_password = \Illuminate\Support\Str::random(6);
                     $agencyData->save();
-
-                    /**
-                     * Clear agency cache
-                     */
-                    $cache_key = "agency_" . authUserDomainKey();
-                    if (Cache::has($cache_key)) {
-                        Cache::forget($cache_key);
-                    }
                 }
 
                 $agency = new AgencyResource($agencyData);
@@ -296,12 +299,6 @@ class AuthController extends Controller
             $agency->zipcode = $request->zipcode;
             $agency->save();
 
-            /*
-             * Clear agency cache
-             */
-            $agency_cache_name = "agency_" . authUserDomainKey();
-            Cache::forget($agency_cache_name);
-
             DB::commit();
             return ApiResponse::success([], 'Agency profile updated successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
@@ -329,33 +326,49 @@ class AuthController extends Controller
              */
             $authUser = auth()->user();
             $agency = $authUser->agency;
+            $newUser = false;
 
             /*
              * Create or update user
              */
+            $user = User::where('email', $request->email)->first();
             $returnMessage = 'User added successfully.';
-            if (isset($request->id) and !blank($request->id)) {
-                $user = User::findOrFail($request->id);
-                $returnMessage = 'User updated successfully.';
-            } else {
-                /**
-                 * While creating new user
-                 * Return with error message if number of user exceeds subscribed plan.
-                 */
-                if (!$this->canAddUser()) {
-                    return ApiResponse::error([], "You have exceeded the user limit.", 422);
+            if (!$user) {
+                if (isset($request->id) and !blank($request->id)) {
+                    $user = User::findOrFail($request->id);
+                    $returnMessage = 'User updated successfully.';
+                } else {
+                    /**
+                     * While creating new user
+                     * Return with error message if number of user exceeds subscribed plan.
+                     */
+                    $newUser = true;
+                    if (!$this->canAddUser()) {
+                        return ApiResponse::error([], "You have exceeded the user limit.", 422);
+                    }
+                    $user = new User();
+                    $user->password = Hash::make(config('travel-sass.default_password'));
                 }
-                $user = new User();
-                $user->password = Hash::make(config('travel-sass.default_password'));
+                $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
+                $user->first_name = $request->first_name;
+                $user->last_name = $request->last_name;
+                $user->email = $request->email;
+                $user->agency_id = $agency->id;
+                $user->user_type = UserType::TRAVELAGENT;
+                $user->save();
             }
-            $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
-            $user->first_name = $request->first_name;
-            $user->last_name = $request->last_name;
-            $user->email = $request->email;
-            $user->designation = $request->designation;
-            $user->agency_id = $agency->id;
-            $user->user_type = UserType::TRAVELAGENT;
-            $user->save();
+
+            /**
+             * Add user to multi agency table (user_agencies)
+             */
+            $checkUserAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $agency->id)->first();
+            if (!$checkUserAgency) {
+                $userAgency = new UserAgency();
+                $userAgency->user_id = $user->id;
+                $userAgency->agency_id = $agency->id;
+                $userAgency->designation = $request->designation;
+                $userAgency->save();
+            }
 
             /**
              * Store user to Brevo
@@ -367,11 +380,37 @@ class AuthController extends Controller
              */
             $userPermissionInput = $request->permission;
             if (!blank($userPermissionInput)) {
-                foreach ($userPermissionInput as $key => $value) {
+                foreach ($userPermissionInput as $permissionName => $value) {
                     if ($value) {
-                        $user->givePermissionTo($key);
+                        $permission = Permission::where('name', $permissionName)->first();
+                        /**
+                         * Update agency id in model_has_permissions table
+                         */
+                        DB::table('model_has_permissions')
+                            ->updateOrInsert(
+                                [
+                                    'permission_id' => $permission->id,
+                                    'model_id' => $user->id,
+                                    'model_type' => get_class($user),
+                                    'agency_id' => $agency->id
+                                ],
+                                [
+                                    'permission_id' => $permission->id,
+                                    'model_id' => $user->id,
+                                    'model_type' => get_class($user),
+                                    'agency_id' => $agency->id
+                                ]
+                            );
                     } else {
-                        $user->revokePermissionTo($key);
+                        $permission = Permission::where('name', $permissionName)->first();
+                        DB::table('model_has_permissions')
+                            ->where([
+                                'permission_id' => $permission->id,
+                                'model_id' => $user->id,
+                                'model_type' => get_class($user),
+                                'agency_id' => $agency->id
+                            ])
+                            ->delete();
                     }
                 }
             }
@@ -384,7 +423,7 @@ class AuthController extends Controller
              */
             if (blank($request->id)) {
                 $token = Password::getRepository()->create($user);
-                $url = route('password.reset', ['token' => $token, 'context' => 'invitation']);
+                $url = ($newUser) ? route('password.reset', ['token' => $token, 'context' => 'invitation']) : config('app.url') . '/dashboard';
                 $reset = new PasswordReset();
                 $reset->email = $user->email;
                 $reset->token = $token;
@@ -513,18 +552,19 @@ class AuthController extends Controller
 
             /*
              * Get users
+             * Exclude user with user_type = TRAVELADMIN
              */
-            $query = User::query();
+            $query = UserAgency::query();
+            $query->whereNot('user_id', $agency->user_id);
             $query->where('agency_id', $agency->id);
-            $query->where('user_type', '<>', UserType::TRAVELADMIN->value);
             if (!blank($filter)) {
-                $query->where(function ($q) use ($filter) {
-                    $q->orWhere('first_name', 'LIKE', '%' . $filter . '%');
+                $query->whereHas('user', function ($q) use ($filter) {
+                    $q->where('first_name', 'LIKE', '%' . $filter . '%');
                     $q->orWhere('last_name', 'LIKE', '%' . $filter . '%');
                 });
             }
-
-            $result = $query->paginate($perPage)->withQueryString();
+            $userAgency = $query->paginate($perPage)->withQueryString();
+            $result = $userAgency->pluck('user');
             $users = (new UserPaginatedResource($result))->response()->getData(true);
 
             return ApiResponse::successObject($users, 'success', 200);
@@ -547,13 +587,13 @@ class AuthController extends Controller
              */
             $query = User::query();
             $query->where('id', $userId);
-            $query->where('agency_id', $agency->id);
             $result = $query->firstOrFail();
+
+            $userAgency = $result->userAgencies()->where('agency_id', $agency->id)->first();
             $user = new PublicUserResource($result);
+            $permission = PermissionResource::collection($result->permissions()->where('agency_id', $agency->id)->get());
 
-            $permission = PermissionResource::collection($result->getAllPermissions());
-
-            return ApiResponse::successObject((object)compact('user', 'permission'), 'success', 200);
+            return ApiResponse::successObject((object)compact('user', 'permission', 'userAgency'), 'success', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -561,6 +601,7 @@ class AuthController extends Controller
 
     public function deleteAgencyUser(Request $request): JsonResponse
     {
+        $userAgency = userAgency();
         $input = $request->userId;
         try {
             if (is_array($input)) {
@@ -570,20 +611,15 @@ class AuthController extends Controller
                  * Delete users from array
                  */
                 foreach ($users as $user) {
-                    if (!blank($user->avatar)) {
-                        Storage::delete($user->avatar);
-                    }
-                    $user->delete();
+                    $userAgency = UserAgency::where('user_id', $user->id)->where('agency_id', $userAgency->id)->first();
+                    $userAgency->delete();
                 }
             } else {
                 /*
                  * Delete user by id
                  */
-                $user = User::findOrFail($input);
-                if (!blank($user->avatar)) {
-                    Storage::delete($user->avatar);
-                }
-                $user->delete();
+                $userAgency = UserAgency::where('user_id', $input)->where('agency_id', $userAgency->id)->first();
+                $userAgency->delete();
             }
 
             return ApiResponse::success([], 'User removed successfully.', 200);
@@ -594,7 +630,8 @@ class AuthController extends Controller
 
     public function AgencyUsages(): JsonResponse
     {
-        $usages = agencyUsages();
+        $agency = userAgency();
+        $usages = agencyUsages($agency->id);
         if ($usages) {
             return ApiResponse::success($usages, "Agency Usages", 200);
         }
@@ -654,6 +691,64 @@ class AuthController extends Controller
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
 
+    public function getCurrentLanguage(Request $request)
+    {
+        $language = auth()->user()->agency->language;
+        return ApiResponse::success(compact('language'), 'Country fetched successfully', 200);
+    }
+
+    public function storeCurrentLanguage(Request $request)
+    {
+        $language = Language::where('id', $request->language_id)->first();
+        $agency = userAgency();
+        if ($language && $agency) {
+            $agency->update(['language_id' => $language->id]);
+            switch ($language->name) {
+                case 'Spanish':
+                    $translations = Translation::pluck('spanish as keywords', 'id')->toArray();
+                    break;
+                case 'French':
+                    $translations = Translation::pluck('french as keywords', 'id')->toArray();
+                    break;
+                case 'German':
+                    $translations = Translation::pluck('german as keywords', 'id')->toArray();
+                    break;
+                case 'Japanese':
+                    $translations = Translation::pluck('japanese as keywords', 'id')->toArray();
+                    break;
+                default:
+                    $translations = null;
+                    break;
+            }
+            if ($translations) {
+                $agencyTranslations = $agency->translations()->where('language_id', $agency->language_id)->get();
+                if ($agencyTranslations->count() < 1) {
+                    foreach ($translations as $key => $translation) {
+                        $agency->translations()->updateOrCreate([
+                            'agency_id' => $agency->id,
+                            'language_id' => $agency->language_id,
+                            'translation_id' => $key,
+                        ], [
+                            'translated_value' => $translation,
+                        ]);
+                    }
+                }
+            }
+            return ApiResponse::success([], 'Saved!', 200);
+        } else {
+            return ApiResponse::error([], 'Invalid langauage selected', 422);
+        }
+    }
+
+    public function getGuestPassword()
+    {
+        $agency = agency();
+        if ($agency->has_site_password) {
+            return view('guest-password');
+        }
+        return redirect()->intended('/');
+    }
+
     public function setGuestPassword(Request $request)
     {
         $inputPassword = $request->input('password');
@@ -706,5 +801,98 @@ class AuthController extends Controller
         $user->save();
 
         return redirect('/')->with('success', 'New email address verified successfully!');
+    }
+
+    public function getTranslationText(Request $request)
+    {
+        $agency = userAgency();
+        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+        }])->where('keywords', 'like', "%$request->search%")->get();
+        $translated = [];
+        $untranslated = [];
+        foreach ($translations as $translation) {
+            $agencyTranslation = $translation->agencyTranslations->first();
+            if ($agencyTranslation && $agencyTranslation->translated_value) {
+                $translated[] = [
+                    'keyword' => $translation->keywords,
+                    'translation' => $agencyTranslation->translated_value,
+                ];
+            } else {
+                $untranslated[] = [
+                    'keyword' => $translation->keywords,
+                    'translation' => null,
+                ];
+            }
+        }
+        $translatedPaginated   = $this->paginateCollection(collect($translated), $request->input('translated_page', 1), 20);
+        $untranslatedPaginated = $this->paginateCollection(collect($untranslated), $request->input('untranslated_page', 1), 20);
+        $translatedPaginated   = $this->formatPaginator($translatedPaginated);
+        $untranslatedPaginated = $this->formatPaginator($untranslatedPaginated);
+        return ApiResponse::success(compact('translatedPaginated', 'untranslatedPaginated'), 'success', 200);
+    }
+
+    /**
+     * Paginate a collection manually.
+     *
+     * @param Collection $collection
+     * @param int $currentPage
+     * @param int $perPage
+     * @return LengthAwarePaginator
+     */
+    protected function paginateCollection(Collection $collection, $currentPage, $perPage)
+    {
+        $currentPageItems = $collection->forPage($currentPage, $perPage);
+        return new LengthAwarePaginator(
+            $currentPageItems->values(),
+            $collection->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+    }
+
+    /**
+     * Format the paginator to include meta and links sections.
+     *
+     * @param LengthAwarePaginator $paginator
+     * @return array
+     */
+    protected function formatPaginator(LengthAwarePaginator $paginator)
+    {
+        return [
+            'data' => $paginator->items(),
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'from' => $paginator->firstItem(),
+                'last_page' => $paginator->lastPage(),
+                'per_page' => $paginator->perPage(),
+                'to' => $paginator->lastItem(),
+                'total' => $paginator->total(),
+            ],
+            'links' => [
+                'first' => $paginator->url(1),
+                'last' => $paginator->url($paginator->lastPage()),
+                'prev' => $paginator->previousPageUrl(),
+                'next' => $paginator->nextPageUrl(),
+            ],
+        ];
+    }
+
+    public function storeCurrentTranslation(Request $request)
+    {
+        $agency = userAgency();
+        $translation = $request->translation;
+        $translation = Translation::where('keywords', $request->keyword)->first();
+        if ($translation) {
+            $agency->translations()->updateOrCreate([
+                'agency_id' => $agency->id,
+                'language_id' => $agency->language_id,
+                'translation_id' => $translation->id,
+            ], [
+                'translated_value' => $request->translated_value,
+            ]);
+        }
+        return ApiResponse::success([], 'Saved!', 200);
     }
 }

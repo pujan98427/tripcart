@@ -2,12 +2,14 @@
 
 namespace App\Http\Resources\User;
 
+use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Hash;
 
 class AgencyResource extends JsonResource
 {
+    use AgencyHomePage;
     /**
      * Transform the resource into an array.
      *
@@ -24,8 +26,10 @@ class AgencyResource extends JsonResource
             "travel_category_id"      => $this->travel_category_id,
             "domain"                  => $this->domain,
             "has_custom_domain"       => $this->has_custom_domain,
+            "full_domain"             => $this->useAgencyHomePage($this->resource),
             "custom_domain"           => $this->custom_domain,
             "country_id"              => $this->country_id,
+            "language_id"             => $this->language_id,
             "currency"                => $this->currency,
             "address1"                => $this->address1,
             "address2"                => $this->address2,
@@ -38,6 +42,7 @@ class AgencyResource extends JsonResource
             "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,
             "website_info"            => $this->website_info ? json_decode($this->website_info, true) : null,
             "site_password"           => $this->site_password,
+            "has_site_password"       => $this->has_site_password,
             "session_id"              => Hash::make($this->site_password),
             "deposit_type"            => $this->deposit_type,
             "deposit_value"           => $this->deposit_value,

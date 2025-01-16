@@ -52,7 +52,7 @@
 {{-- @endpush --}}
 @section("content")
     <div class="shadow-11">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("header")
     </div>
     <div
         class="header-bg page-banner bg-base-10 {{ $page->featured_image ? "has-featured-image" : "" }}"
@@ -145,6 +145,22 @@
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" class="hidden" name="blocks"
                   hidden>{{ $page->description ?? '' }}</textarea>
+{{--        pageable section for leads store purpose--}}
+        @foreach($customFormIds as $customFormId)
+            <input
+                type="hidden"
+                name="pageable_id"
+                form="CustomForm{{$customFormId}}"
+                value="{{ $pageable["id"] }}"
+            />
+            <input
+                type="hidden"
+                name="pageable_type"
+                form="CustomForm{{$customFormId}}"
+                value="{{ $pageable["type"] }}"
+            />
+        @endforeach
+
     </div>
 @endsection
 

@@ -2,17 +2,27 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\CacheService\TripActivityCacheService;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ActivityIndexResource;
-use App\Http\Resources\SeoMapper;
-use App\Models\PageSeoSetting;
-use App\Models\PageSocialSeoSetting;
+use App\Models\Translation;
 use App\Models\TripActivity;
+use App\Services\Redis\Client\RedisService;
+use App\CacheService\TranslationCacheService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class ActivityController extends Controller
 {
+    protected TripActivityCacheService $activityCacheService;
+    private RedisService $redisService;
+    private TranslationCacheService $translationService;
+
+    public function __construct(TripActivityCacheService $activityCacheService, RedisService $redisService, TranslationCacheService $translationService)
+    {
+        $this->activityCacheService = $activityCacheService;
+        $this->redisService         = $redisService;
+        $this->translationService         = $translationService;
+    }
+
     public function index(Request $request)
     {
         $agency              = agency();
@@ -26,64 +36,46 @@ class ActivityController extends Controller
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        $translations        = $this->redisService->get('translations');
+        if (empty($translations)) {
+            $this->translationService->setCache($agency);
+            $translations = $this->redisService->get('translations');
+        }
         $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Activities'],
+            ['url' => '#', 'label' => $translations['Activities'] ?? 'Activities'],
         ];
-        $activity_cache_name = "activities_list_" . clientDomainKey();
-        if (Cache::has($activity_cache_name)) {
-            $activities = Cache::get($activity_cache_name);
-            return view(
-                'frontend.activities.index',
-                [
-                    'page_title'          => $page_title,
-                    'page_description'    => $page_description,
-                    'activities'          => $activities,
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders" => $this->seoMetaHeaders()
-                ]
-            );
-        } else {
+        // Check if activities listing is cached
+        $cachedActivities = $this->redisService->get('activities_listing');
+        if (!$cachedActivities) {
             $activities           = TripActivity::query()
-                ->where('agency_id', $agency->id)
-                ->with([
-                    'galleries',
-                    'trips' => function ($query) {
-                        $query->where('is_active', 1);
-                    }
-                ])->get();
-            $formatted_activities = ActivityIndexResource::collection($activities);
-            Cache::put($activity_cache_name, $formatted_activities->resolve(), now()->addDay());
-            return view(
-                'frontend.activities.index',
-                [
-                    'page_title'          => $page_title,
-                    'page_description'    => $page_description,
-                    'activities'          => $formatted_activities->resolve(),
-                    'breadcrumbs'         => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders" => $this->seoMetaHeaders()
-                ]
-            );
+            ->where('agency_id', $agency->id)
+            ->with([
+                'galleries',
+                'trips' => function ($query) {
+                    $query->where('is_active', 1);
+                }
+            ])->get();
+            if ($activities->count() > 0){
+                $this->activityCacheService->updateCache($activities->first());
+            }
+            $cachedActivities = $this->redisService->get('activities_listing');
         }
-    }
+        $activities     = $cachedActivities ?? collect([]);
+        $seoMetaHeaders = $this->redisService->get('activities-seo-meta-header');
+        return view(
+            'frontend.activities.index',
+            [
+                'page_title'          => $page_title,
+                'page_description'    => $page_description,
+                'activities'          => $activities,
+                'breadcrumbs'         => $breadcrumbs,
+                'breadcrumb_settings' => $breadcrumb_settings,
+                'site_url'            => $site_url,
+                "seoMataHeaders"      => $seoMetaHeaders ?? [],
+            ]
+        );
 
-    public function seoMetaHeaders()
-    {
-        $seoMataHeaders = [];
-        $seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()?: new \stdClass();
-        $socialSettings  = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
-        if ($socialSettings) {
-            $seoMataHeader->socialSettings = $socialSettings;
-            $mapper = new SeoMapper();
-            $seoMataHeaders = $mapper->toArray($seoMataHeader);
-        }
-        return $seoMataHeaders;
     }
 
 }

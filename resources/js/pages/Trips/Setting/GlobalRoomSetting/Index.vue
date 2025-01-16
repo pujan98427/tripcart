@@ -214,7 +214,7 @@ const cancelDelete = (): void => {
                                             class="border-b border-base-20 last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 w-[232px] font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 w-[232px] font-medium  text-base-100 text-left align-middle"
                                             >
                                                 <Input
                                                     class="min-w-[200px]"
@@ -224,7 +224,7 @@ const cancelDelete = (): void => {
                                                 />
                                             </td>
                                             <td
-                                                class="px-6 py-4 w-[140px] font-medium text-sm text-base-100 text-center align-middle"
+                                                class="px-6 py-4 w-[140px] font-medium  text-base-100 text-center align-middle"
                                             >
                                                 <Input
                                                     type="number"
@@ -235,7 +235,7 @@ const cancelDelete = (): void => {
                                                 />
                                             </td>
                                             <td
-                                                class="px-6 py-4 font-medium w-[389px] text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 font-medium w-[389px]  text-base-100 text-left align-middle"
                                             >
                                                 <Input
                                                     class="text-base-90 font-normal min-w-[300px]"
@@ -292,7 +292,7 @@ const cancelDelete = (): void => {
                                                             }"
                                                         />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] right-[-28px] w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] right-[-28px] w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute  border-transparent border-b-base-90"
@@ -358,6 +358,7 @@ const cancelDelete = (): void => {
                         <Modal
                             v-if="AccommodationModal"
                             :sticky="true"
+                            :maxHeight="'h-auto'"
                             :title="currentRoom.room_type"
                             @close-modal="
                                 AccommodationModal = !AccommodationModal
@@ -379,7 +380,7 @@ const cancelDelete = (): void => {
                                     class="py-2.5 px-6 mt-10"
                                     @button-clicked="toggleModal()"
                                 >
-                                    Save & Continue
+                                    Save
                                 </Button>
                             </div>
                         </Modal>
@@ -391,7 +392,7 @@ const cancelDelete = (): void => {
 </template>
 <style>
 .accommodation-editor .codex-editor__redactor {
-    padding-bottom: 200px !important;
+    padding-bottom: 30px !important;
 }
 
 .accommodation-editor .ce-popover {

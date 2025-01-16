@@ -11,6 +11,7 @@ import {
 } from "@/services/trip";
 import { onMounted, onUnmounted, ref } from "vue";
 import { useEventBus } from "@/eventBus";
+import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import TableLoader from "@/components/TableLoader.vue";
@@ -63,6 +64,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         update(false);
     }
+    tripStore.$resetLoading()
 });
 
 const getCurrencies = async () => {
@@ -144,12 +146,26 @@ async function update(is_toaster = true) {
                 toast.error("Unable to save room setting");
             }
         }
+    }finally{
+        tripStore.$resetLoading()
     }
 }
 </script>
 <template>
     <div class="relative">
-        <AlertBox>
+        <h2 class="text-3xl text-base-90">Accommodation</h2>
+        <Subdued>
+        
+            Provide flexible lodging options to suit every guest's preference.
+            From budget to luxury, let customers upgrade their experience at 
+            checkout and increase your revenue with upsells.
+            You can add accommodation from 
+            <router-link :to="{ name: 'trip-global-room-setting' }"
+                class="text-primary-100" target="_blank">
+                <b>Global Accommodation Settings</b>
+            </router-link>.
+        </Subdued>
+        <AlertBox class="mt-4">
             The price you set here is for the entire room. However, on the
             website, the price is displayed per person. For example, if you set
             $200 for a twin room here, the website will display it as $100 per
@@ -218,23 +234,23 @@ async function update(is_toaster = true) {
                             class="border-b border-base-30 last:border-b-0"
                         >
                             <td
-                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px] text-sm text-base-100 text-left align-middle"
+                                class="px-6 py-4 font-medium w-[300px] sm:w-[416px]  text-base-100 text-left align-middle"
                             >
                                 {{ tripRoom.room_type }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium w-[240px] text-sm text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium w-[240px]  text-base-100 text-center align-middle"
                             >
                                 {{ tripRoom.no_of_guests }}
                             </td>
 
                             <td
-                                class="px-6 py-4 font-medium text-sm w-[240px] text-base-100 text-center align-middle"
+                                class="px-6 py-4 font-medium  w-[240px] text-base-100 text-center align-middle"
                             >
                                 <Input
                                     type="number"
-                                    class="w-[192px] font-medium remove-spin-button"
+                                    class="w-[192px]  font-medium remove-spin-button"
                                     placeholder="250"
                                     v-model="tripRoom.price"
                                     v-numericOnly

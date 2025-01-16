@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="shadow-11">
-        @livewire('header', ['navigations' => $navigations])
+        @livewire('header')
     </div>
     <div class="container-1320 mx-auto">
         @if ($breadcrumb_settings['enabled'])
