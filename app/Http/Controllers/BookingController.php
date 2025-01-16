@@ -246,9 +246,16 @@ class BookingController extends Controller
 
     public function getUpcomingTours(Request $request)
     {
+        /**
+         * Filter input from request
+         */
         $filter = $request->filter;
         $customDateFrom = $request->custom_from ? Carbon::parse($request->custom_from)->startOfDay() : null;
         $customDateTo = $request->custom_to ? Carbon::parse($request->custom_to)->endOfDay() : null;
+
+        /**
+         * calculate from_date and to_date for filter
+         */
         switch ($filter) {
             case 'this-week':
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
