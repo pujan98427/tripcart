@@ -31,6 +31,7 @@ import { getDepositAmount } from "@/services/trip";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
+import { getFeature } from "@/services/features";
 
 const apiResource = apiResourceStatus();
 const toast = createToaster();
@@ -42,6 +43,7 @@ const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
 const { emitEvent, onEvent, offEvent } = useEventBus();
+const groupSizeDiscountEnabled = ref(false);
 /**
  * Pricing
  */
@@ -243,11 +245,22 @@ watch(
 );
 
 const store = useAccountStore();
+
+async function getFeatures() {
+    try {
+        const response = await getFeature();
+        groupSizeDiscountEnabled.value = response.data.is_feature_enabled.group_size;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 // const currency = ref("");
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
     await getCurrencies();
+    await getFeatures();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
             savePricing({ ...data, is_toster: true });
@@ -417,7 +430,7 @@ function populateDiscountField(pricingIndex: number): void {
         });
     }
 
-    if (pricing.value[pricingIndex].groupSizeDiscounts.length == 0) {
+    if (pricing.value[pricingIndex].groupSizeDiscounts.length == 0 && groupSizeDiscountEnabled.value) {
         pricing.value[pricingIndex].groupSizeDiscounts.push({
             group_name: "Solo Traveller",
             group_size: 1,
@@ -673,7 +686,7 @@ function errorMessage(
 
                             <!-- field  -->
                             <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
-                            <div v-if="price.groupDiscountEnabled && index == 0" class="flex flex-col tablet-md:flex-row gap-4">
+                            <div v-if="price.groupDiscountEnabled && index == 0 && groupSizeDiscountEnabled" class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
                                 >
