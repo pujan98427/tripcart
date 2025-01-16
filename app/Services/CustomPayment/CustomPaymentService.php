@@ -22,6 +22,10 @@ class CustomPaymentService
      * @param string $paymentFlag
      * @return array
      */
+    public function filters($request)
+    {
+        return CustomPayment::with(['booking.leadTraveler','booking.leadTraveler','invoice.leadTraveler'])->paginate(10);
+    }
     public function show(string $paymentFlag): array
     {
         $booking = $this->getResourceByFlag($paymentFlag);

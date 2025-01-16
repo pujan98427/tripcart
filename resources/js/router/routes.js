@@ -208,6 +208,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/custom-booking",
+        name: "custom-booking",
+        component: importPageFromDir("Booking", "CustomBooking"),
+        meta: {
+            title: "Custom Booking",
+        },
+    },
+    {
         path: "/bookings/:slug",
         name: "single-booking-report",
         component: importPageFromDir("Booking", "Show"),

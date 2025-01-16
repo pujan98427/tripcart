@@ -61,6 +61,10 @@ class CustomPaymentController extends Controller
         }
         abort(404);
     }
+    public function filters(Request $request)
+    {
+        return $this->customPaymentService->filters($request);
+    }
     public function show($paymentType, $bookingCode)
     {
         return $this->customBookingService->show($paymentType, $bookingCode);

@@ -476,6 +476,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         ->as('custom-payments.')
         ->group(function () {
             Route::post('/', 'index')->name('index');
+            Route::post('/filters', 'filters')->name('filters');
             Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
             Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
             Route::get('/{payment_code}/details', 'details')->name('details');

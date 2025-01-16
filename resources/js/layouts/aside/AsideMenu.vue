@@ -203,11 +203,25 @@ const allMenuItems = [
         ],
     },
     {
-        type: "LEVEL_1",
+        type: "LEVEL_2",
         label: "Booking",
         icon: BookingSvg,
         to: { name: "booking-report" },
-        activeRoutes: ["single-booking-report"],
+        activeRoutes: ["single-booking-report","custom-booking","booking-report"],
+        submenu: [
+            {
+                label: "All Booking",
+                icon: false,
+                to: { name: "booking-report" },
+                onboarding: false,
+            },
+            {
+                label: "Custom Booking",
+                icon: false,
+                to: { name: "custom-booking" },
+                onboarding: false,
+            },
+        ],
     },
     {
         type: "LEVEL_1",

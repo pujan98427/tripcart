@@ -6,6 +6,7 @@ use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CustomPayment extends Model
 {
@@ -15,5 +16,13 @@ class CustomPayment extends Model
     public function paymentGateway(): BelongsTo
     {
         return $this->belongsTo(PaymentGateway::class);
+    }
+    public function booking(): HasOne
+    {
+        return $this->hasOne(CustomBooking::class,'payment_flag','payment_flag');
+    }
+    public function invoice(): HasOne
+    {
+        return $this->hasOne(CustomInvoice::class,'payment_flag','payment_flag');
     }
 }
