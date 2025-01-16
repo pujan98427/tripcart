@@ -883,7 +883,7 @@ class AuthController extends Controller
     {
         $agency = userAgency();
         $translation = $request->translation;
-        $translation = Translation::where('keywords', $request->keyword)->first();
+        $translation = Translation::whereRaw('BINARY keywords = ?', $request->keyword)->first();
         if ($translation) {
             $agency->translations()->updateOrCreate([
                 'agency_id' => $agency->id,
