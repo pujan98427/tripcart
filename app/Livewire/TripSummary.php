@@ -376,26 +376,30 @@ class TripSummary extends Component
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
-            if ($value) {
-                $this->selectedCoupon = json_encode(new CouponResource($coupon));
-
-                if ($coupon->value_type === 'percentage') {
-                    $discount = $this->travellerTotalPrice * ($value / 100);
-                } else {
-                    $discount = $value;
-                }
-
-                /**
-                 * Add coupon discount to travellerDiscount
-                 */
-                $this->couponDiscount = ceil($discount);
-                $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
-                $this->couponAlertMessage = null;
-
-                // Dispatch event to fill input on checkout page
-                $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
+            if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
+                $this->couponAlertMessage = "Coupon is only applicable for amount more than $coupon->min_amount";
             } else {
-                $this->couponAlertMessage = 'Invalid coupon code';
+                if ($value) {
+                    $this->selectedCoupon = json_encode(new CouponResource($coupon));
+
+                    if ($coupon->value_type === 'percentage') {
+                        $discount = $this->travellerTotalPrice * ($value / 100);
+                    } else {
+                        $discount = $value;
+                    }
+
+                    /**
+                     * Add coupon discount to travellerDiscount
+                     */
+                    $this->couponDiscount = ceil($discount);
+                    $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
+                    $this->couponAlertMessage = null;
+
+                    // Dispatch event to fill input on checkout page
+                    $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
+                } else {
+                    $this->couponAlertMessage = 'Invalid coupon code';
+                }
             }
         } catch (ModelNotFoundException $e) {
             $this->couponAlertMessage = 'Invalid coupon code';
