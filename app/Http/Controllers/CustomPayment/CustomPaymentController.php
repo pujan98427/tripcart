@@ -44,7 +44,10 @@ class CustomPaymentController extends Controller
     public function payment($paymentFlag)
     {
         $details = $this->customPaymentService->show($paymentFlag);
-        if ($details['data'] && $details['data']['current_travelers'] < $details['data']['max_travelers']) {
+        if ($details['data']) {
+            if($details['type']=='custom-booking' && $details['data']['current_travelers'] >= $details['data']['max_travelers']){
+                abort(404);
+            }
             $type = '';
             $bookingDetail = [];
             if ($details) {
@@ -61,6 +64,10 @@ class CustomPaymentController extends Controller
     public function show($paymentType, $bookingCode)
     {
         return $this->customBookingService->show($paymentType, $bookingCode);
+    }
+    public function details($paymentType, $bookingCode)
+    {
+        return $this->customBookingService->details($paymentType, $bookingCode);
     }
     public function destroy($bookingCode)
     {

@@ -36,6 +36,14 @@ class CustomBookingService
         }
         return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
     }
+    public function details($paymentType, $bookingCode)
+    {
+        $booking = $this->customBookingRepository->details($paymentType, $bookingCode);
+        if ($booking) {
+            return ApiResponse::success(['booking' => $booking], "Payment record fetched successfully.");
+        }
+        return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
     public function destroy($bookingCode)
     {
         $customBooking = $this->customBookingRepository->destroy($bookingCode);
