@@ -376,8 +376,6 @@ class TripSummary extends Component
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
-
-
             if ($value) {
                 $this->selectedCoupon = json_encode(new CouponResource($coupon));
 
@@ -392,7 +390,6 @@ class TripSummary extends Component
                  */
                 $this->couponDiscount = ceil($discount);
                 $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
-
                 $this->couponAlertMessage = null;
 
                 // Dispatch event to fill input on checkout page

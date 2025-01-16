@@ -41,8 +41,6 @@
 
         {{-- form for deposit amount --}}
         <input type="hidden" value="{{ $depositAmount }}" name="deposit_amount">
-        <input type="hidden" value="{{ $appliedCoupon }}" name="applied_coupon">
-        <input type="hidden" value="{{ $appliedCouponValue }}" name="applied_coupon_value">
     @endif
 </div>
 <script></script>
