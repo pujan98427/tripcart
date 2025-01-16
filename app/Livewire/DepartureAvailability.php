@@ -22,18 +22,20 @@ class DepartureAvailability extends Component
     public $currency = '';
     public $inquiryFormInfo = [];
     public $soldOutFormInfo = [];
+    public $groupSizeTitles = [];
 
-    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo)
+    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles)
     {
-        $this->pricing = $pricing;
-        $this->dates = $dates;
-        $this->currency = $currency;
-        $this->groupDiscounts = $groupDiscounts;
-        $this->cutOfTime = $cutOfTime;
-        $this->cutOfUnit = $cutOfUnit;
-        $this->isPreview = $isPreview;
+        $this->pricing         = $pricing;
+        $this->dates           = $dates;
+        $this->currency        = $currency;
+        $this->groupDiscounts  = $groupDiscounts;
+        $this->cutOfTime       = $cutOfTime;
+        $this->cutOfUnit       = $cutOfUnit;
+        $this->isPreview       = $isPreview;
         $this->inquiryFormInfo = $inquiryFormInfo;
         $this->soldOutFormInfo = $soldOutFormInfo;
+        $this->groupSizeTitles = $groupSizeTitles;
         $redisService = new RedisService();
         $translations = $redisService->get('translations');
         if (empty($translations)) {

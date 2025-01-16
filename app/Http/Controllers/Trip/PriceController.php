@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
-use App\Http\Resources\Trip\PriceResurce;
+use App\Http\Resources\Trip\PriceResource;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -26,7 +27,7 @@ class PriceController extends Controller
             return ApiResponse::error(message: 'Tour not found');
         }
 
-        return PriceResurce::collection($trip->prices);
+        return PriceResource::collection($trip->prices);
     }
 
     public function store(string $slug, PriceStoreRequest $request): JsonResponse
@@ -79,7 +80,8 @@ class PriceController extends Controller
                     'crossed_price'          => $price['crossedPrice'],
                     'min_pax'                => $price['minPax'],
                     'max_pax'                => $price['maxPax'],
-                    'has_group_discount'     => $price['groupDiscountEnabled']
+                    'has_group_discount'     => $price['groupDiscountEnabled'],
+                    'group_discount_type'    => $price['groupDiscountType']
                 ]);
 
 
@@ -117,19 +119,34 @@ class PriceController extends Controller
                                 'selling_price'          => $price['sellingPrice'],
                                 'selling_type'           => $price['sellingType'],
                                 'crossed_price'          => $price['crossedPrice'],
-                                'has_group_discount'     => $price['groupDiscountEnabled']
+                                'group_discount_type'    => $price['groupDiscountType'],
+//                                'has_group_discount'     => $price['groupDiscountEnabled'],
+                                'has_group_discount'     => false
                             ]);
                         }
                     }
                 }
 
-                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
+                if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0 && $price['groupDiscountType'] === GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
                     foreach ($price['discounts'] as $discount) {
                         TripGroupDiscount::create([
                             'discountable_type' => TripPrice::class,
                             'discountable_id'   => $tripPrice->id,
                             'min_person'        => $discount['min'],
                             'max_person'        => $discount['max'],
+                            'price'             => $discount['amount']
+                        ]);
+                    }
+                }
+
+                if ($price['groupDiscountEnabled'] && count($price['groupSizeDiscounts']) > 0 && $price['groupDiscountType'] === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+                    foreach ($price['groupSizeDiscounts'] as $discount) {
+                        TripGroupDiscount::create([
+                            'group_name'        => $discount['group_name'],
+                            'discountable_type' => TripPrice::class,
+                            'discountable_id'   => $tripPrice->id,
+                            'min_person'        => $discount['group_size'],
+                            'max_person'        => $discount['group_size'],
                             'price'             => $discount['amount']
                         ]);
                     }

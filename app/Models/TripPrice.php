@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\GroupDiscountType;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class TripPrice extends Model
 {
@@ -25,6 +25,7 @@ class TripPrice extends Model
         'min_pax',
         'max_pax',
         'has_group_discount',
+        'group_discount_type',
     ];
 
     public function groupDiscounts(): MorphMany
@@ -40,5 +41,18 @@ class TripPrice extends Model
     public function Trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function groupSizeTitles()
+    {
+        return $this->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ? $this->groupDiscounts->pluck('group_name')->map(function (
+            $groupDiscount,
+            $key
+        ) {
+            return [
+                'group_name' => $groupDiscount,
+                'current'    => $key === 0,
+            ];
+        })->toArray() : [];
     }
 }
