@@ -451,7 +451,7 @@ onBeforeMount(async () => {
                                         id="coupon_max_amount"
                                         class="w-full"
                                         type="number"
-                                        v-model="coupon.max_amount"
+                                        v-model="coupon.min_amount"
                                     />
                                 </div>
                             </div>
