@@ -389,12 +389,12 @@
                             </label>
                             <span class="text-tc_xs block ">{{ $category['price'] }}</span>
                         </div>
-                        <div x-data="counterupdateCount()">
+                        <div x-data="counterInitialization({{json_encode($category)}})">
                             <div class="flex items-center gap-3">
                                 <!-- Decrease Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCount(count - 1)" :disabled="count === 0"
+                                    @click="updateCounter(count - 1)" :disabled="count === 0"
                                     :class="{'opacity-50 cursor-not-allowed': count === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': count > 0}">
                                     ―
                                 </button>
@@ -407,7 +407,7 @@
                                 <!-- Increase Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCount(count + 1)">
+                                    @click="updateCounter(count + 1)">
                                     <span class="w-4 h-4 inline-flex items-center justify-center">
                                         <x-svgs.AddSvg />
                                     </span>
@@ -597,19 +597,20 @@
                 },
             };
         }
-        function counterupdateCount() {
-        return {
-            count: 0, 
-            animating: false, 
-            updateCount(newCount) {
-                this.count = Math.max(0, newCount); 
-                this.animating = true; 
-                setTimeout(() => {
-                    this.animating = false;
-                }, 300);
-            }
-        };
-    }
+        function counterInitialization(category) {
+            return {
+                label:category.label,
+                count: category.counter, 
+                animating: false, 
+                updateCounter(counter) {
+                    this.count = Math.max(0, counter); 
+                    this.animating = true; 
+                    setTimeout(() => {
+                        this.animating = false;
+                    }, 300);
+                }
+            };
+        }
 </script>
 @vite("resources/js/multi_editor.js")
 @endpush
