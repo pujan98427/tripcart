@@ -143,7 +143,7 @@
         // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
             Livewire.on('accommodationDetailToggleEvent', (data) => {
-                reInitializeEditor(data[0]);
+                initializeCheckoutEditor(data[0]);
             });
         });
     </script>
