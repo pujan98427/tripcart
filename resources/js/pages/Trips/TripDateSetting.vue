@@ -30,6 +30,8 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import MoonSvg from "@/svgs/MoonSvg.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 
 const apiResource = apiResourceStatus();
 
@@ -140,7 +142,6 @@ function datePricingGenerator(): Array<T> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
     );
-
     if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
@@ -149,7 +150,9 @@ function datePricingGenerator(): Array<T> {
                 sellingType: "per_person",
                 crossedPrice: null,
                 isSellingPriceChanged: false,
+                groupDiscountType: "group_range_discount",
                 discounts: [],
+                groupSizeDiscounts: [],
             };
         });
     }
@@ -161,14 +164,16 @@ function datePricingGenerator(): Array<T> {
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
             isSellingPriceChanged: false,
+            groupDiscountType: price?.groupDiscountType ?? "group_range_discount",
             discounts: [],
+            groupSizeDiscounts: [],
         };
     });
 }
 
 function createDate(date: string): void {
     if(useTrip.pricing.length == 0){
-        toast.warning("Please add price first");
+        toast.warning("You need to add price before adding dates.");
         localDate.value = "";
         return;
     }
@@ -357,6 +362,9 @@ async function saveDate(payload:any):void {
         }
         toast.error("Unable to save trip date");
     }
+    finally{
+        useTrip.$resetLoading()
+    }
 }
 
 const reformTripDates = (dates='')=>{
@@ -478,15 +486,17 @@ let categoryToObject = {};
 
 onMounted(async() => {
     useTrip.fetchCategories();
+    useTrip.priceCategories.forEach(
+        (category) => (categoryToObject[category.slug] = category.name),
+    );
+
     await getCurrencies();
     if (location.name === "trips-edit") {
         await fetchDates();
         await fetchPriceCategory();
         await fetchBlockDates();
     }
-    useTrip.priceCategories.forEach(
-        (category) => (categoryToObject[category.slug] = category.name),
-    );
+
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
@@ -500,6 +510,7 @@ onUnmounted(() => {
         saveDate({is_toster:false});
         saveBlockDates();
     }
+    useTrip.$resetLoading()
 });
 async function fetchPriceCategory() {
     try{
@@ -537,6 +548,14 @@ const discountModalTitle = ref<string>("Adult - Group Discount");
 const selectedDateIndex = ref<string | number>(0);
 const selectedPriceIndex = ref<string | number>(0);
 
+/**
+ * Opens the discount modal for a specific date and price category.
+ * Initializes the discount and group size discount arrays if they are empty.
+ *
+ * @param {string} category - The category of the discount.
+ * @param {string | number} dateIndex - The index of the date in the dates array.
+ * @param {string | number} priceIndex - The index of the price in the pricing array.
+ */
 function groupDiscountInDate(
     category: string,
     dateIndex: string | number,
@@ -552,6 +571,14 @@ function groupDiscountInDate(
             max: dates.value[dateIndex].totalPax,
             amount:
                 dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null,
+        });
+    }
+
+    if (!dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.length) {
+        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts = useTrip.pricing[0]?.groupSizeDiscounts ?? [];
+    //     add is_active key to the groupSizeDiscounts
+        dates.value[dateIndex].pricing[priceIndex].groupSizeDiscounts.forEach((groupSizeDiscount) => {
+            groupSizeDiscount.is_active = false;
         });
     }
 }
@@ -808,7 +835,7 @@ const dayNight = ref([
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
                         >
-                            Buffer Time
+                            Cut Off Time
                             <span
                                 class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                             >
@@ -817,7 +844,7 @@ const dayNight = ref([
                                     class=" !z-[99999]"
                                     :centerMode="true"
                                     :bottomMode="true"
-                                    >Buffer Time is the number of days before this trip that prevents it from being booked.</ToolTip
+                                    >Cut Off Time is the number of days before this trip that prevents it from being booked.</ToolTip
                                 >
                             </span>
                         </label>
@@ -1083,12 +1110,10 @@ const dayNight = ref([
                                                     "
                                                 />
                                             </div>
-<!--                                            <div-->
-<!--                                                v-if="-->
-<!--                                                    price.isSellingPriceChanged-->
-<!--                                                "-->
-<!--                                            >-->
                                             <div
+                                                v-if="
+                                                    price.isSellingPriceChanged
+                                                "
                                             >
                                                 <div>
                                                     <div
@@ -1147,8 +1172,7 @@ const dayNight = ref([
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
                                                 >
-                                                    Create group discount for
-                                                    the selected date
+                                                    Create group discount for the changed price
                                                     <span
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="
@@ -1164,6 +1188,12 @@ const dayNight = ref([
                                                     >
                                                 </p>
                                             </div>
+<!--                                            show error message if there is any error message for groupSizeDiscounts-->
+                                            <ValidationError
+                                                v-if="Object.keys(datesError).some(key => key.startsWith(`dates.${index}.pricing.${__index}.groupSizeDiscounts`))"
+                                                error="Please fix the errors on the group size discount records"
+                                            />
+
                                             <ValidationError
                                                 :errors="
                                                     errorMessage(
@@ -1694,71 +1724,124 @@ const dayNight = ref([
         <the-discount-modal
             :price-category-title="discountModalTitle"
             :toggle="showDiscountModel"
-
             @close-modal="showDiscountModel = !showDiscountModel"
         >
-            <div class="max-w-[527px] flex gap-5">
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-100"
+            <div>
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_range_discount'" class=" flex gap-5">
+                    <div class="">
+                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
                             >Number of {{ discountModalTitle }}</label
-                        >
-                    </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex items-center"
-                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
+                            >
+                        </div>
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-center"
+                                v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="discountIndex"
-                        >
-                            <Input
-                                v-model="discount.min"
-                                type="number"
-                                min="0"
-                                readonly
-                                tabindex="-1"
-                            />
-                            <span class="text-black inline-block mx-3">
+                                :key="discountIndex"
+                            >
+                                <Input
+                                    v-model="discount.min"
+                                    type="number"
+                                    min="0"
+                                    readonly
+                                    tabindex="-1"
+                                />
+                                <span class="text-black inline-block mx-3">
                                 -
                             </span>
-                            <Input
-                                v-model="discount.max"
-                                type="number"
-                                min="0"
-                                placeholder="Unlimited"
-                                @update:model-value="
+                                <Input
+                                    v-model="discount.max"
+                                    type="number"
+                                    min="0"
+                                    placeholder="Unlimited"
+                                    @update:model-value="
                                     calculatePriceDiscount(discountIndex)
                                 "
-                                autofocus
-                            />
+                                    autofocus
+                                />
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-100"
+                    <div class="">
+                        <div class="inline-flex items-center gap-1.5 mb-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
                             >Price/Person</label
-                        >
-                    </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex items-center"
-                            v-for="(discount, discountIndex) in dates[selectedDateIndex]
+                            >
+                        </div>
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-center"
+                                v-for="(discount, discountIndex) in dates[selectedDateIndex]
                                 .pricing[selectedPriceIndex].discounts"
-                            :key="discountIndex"
-                        >
-                            <Input
-                                v-model="discount.amount"
-                                type="number"
-                                min="0"
-                            />
+                                :key="discountIndex"
+                            >
+                                <Input
+                                    v-model="discount.amount"
+                                    type="number"
+                                    min="0"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div v-if="dates[selectedDateIndex].pricing[selectedPriceIndex].groupDiscountType == 'group_size_discount'" class=" text-left bg-white  border border-base-20 rounded-lg  mt-6">
+                    <table class="w-full rounded-lg">
+                        <thead>
+                        <tr class="rounded-t-2xl bg-base-10">
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Name</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Size</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Price/Person</th>
+                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts" :key="discountIndex" class="rounded-2xl border-b border-base-20 last:border-b-0">
+                            <td class="px-6 py-4 w-[287px]">
+                                <Input
+                                    v-model="discount.group_name"
+                                    type="text"
+                                    tabindex="-1"
+                                    placeholder="Solo Traveller"
+                                    readonly
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_name`]" />
+                            </td>
+                            <td class="px-6 py-4">
+                                <Input
+                                    v-model="discount.group_size"
+                                    type="number"
+                                    min="0"
+                                    placeholder="3"
+                                    v-numericOnly
+                                    readonly
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.group_size`]" />
+                            </td>
+                            <td class="px-6 py-4">
+                                <Input
+                                    v-model="discount.amount"
+                                    type="number"
+                                    min="0"
+                                    v-numericOnly
+                                />
+                                <ValidationError :errors="datesError[`dates.${selectedDateIndex}.pricing.${selectedPriceIndex}.groupSizeDiscounts.${discountIndex}.amount`]" />
+                            </td>
+                            <td class="px-6 py-4">
+                                <SwitchToggle v-model="discount.is_active" />
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <div class="border-t border-base-20 pt-6 mt-6"></div>
             </div>
         </the-discount-modal>
         <DeleteModal

@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\FeatureRequest;
 use App\Http\Resources\FeatureResource;
-use App\Models\Agency;
 use App\Models\Feature;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
@@ -119,8 +117,6 @@ class FeatureController extends Controller
             ]);
         }
 
-        Cache::forget('customHeaders_'.$agency->id);
-
         return ApiResponse::success([], "Saved Successfully");
     }
 
@@ -139,6 +135,7 @@ class FeatureController extends Controller
             'custom_script' => 'is_custom_script_enabled',
             'custom_css' => 'is_custom_css_enabled',
             'reCaptcha' => 'is_reCaptcha_enabled',
+            'group_size' => 'is_group_size_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
@@ -153,8 +150,6 @@ class FeatureController extends Controller
         } else{
             return ApiResponse::error([], "Section not found");
         }
-        Cache::forget('customHeaders_'.$agency->id);
-
         return ApiResponse::success([], "Status updated successfully");
     }
 }

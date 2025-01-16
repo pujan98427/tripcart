@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
 use App\Http\Resources\Trip\DateResource;
@@ -13,7 +14,6 @@ use App\Models\TripPriceCategory;
 use App\Models\TripTimeSlot;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -24,7 +24,7 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts','dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
+        $trip = Trip::with(['dates.prices.groupDiscounts', 'dates.timeSlot'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
         }
@@ -34,7 +34,7 @@ class DateController extends Controller
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        try{
+        try {
             DB::beginTransaction();
             $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
@@ -95,10 +95,11 @@ class DateController extends Controller
                             'trip_price_category_id' => $categoryArray[$price['for']],
                         ],
                         [
-                            'selling_price'      => $price['sellingPrice'],
-                            'selling_type'       => $price['sellingType'],
-                            'crossed_price'      => $price['crossedPrice'],
-                            'has_group_discount' => $price['isSellingPriceChanged'],
+                            'selling_price'       => $price['sellingPrice'],
+                            'selling_type'        => $price['sellingType'],
+                            'group_discount_type' => $price['groupDiscountType'],
+                            'crossed_price'       => $price['crossedPrice'],
+                            'has_group_discount'  => $price['isSellingPriceChanged'],
                         ]
                     );
 
@@ -107,16 +108,35 @@ class DateController extends Controller
                         TripGroupDiscount::where('discountable_type', TripDatePrice::class)
                             ->where('discountable_id', $tripDatePrice->id)
                             ->delete();
+
                         foreach ($price['discounts'] as $discount) {
-                            TripGroupDiscount::create(
-                                [
-                                    'discountable_type' => TripDatePrice::class,
-                                    'discountable_id' => $tripDatePrice->id,
-                                    'min_person' => $discount['min'],
-                                    'max_person' => $discount['max'],
-                                    'price' => $discount['amount'],
-                                ]
-                            );
+                            if ($price["groupDiscountType"] == GroupDiscountType::GROUP_RANGE_DISCOUNT->value) {
+                                TripGroupDiscount::create(
+                                    [
+                                        'discountable_type' => TripDatePrice::class,
+                                        'discountable_id'   => $tripDatePrice->id,
+                                        'min_person'        => $discount['min'],
+                                        'max_person'        => $discount['max'],
+                                        'price'             => $discount['amount'],
+                                    ]
+                                );
+                            }
+                        }
+
+                        foreach ($price['groupSizeDiscounts'] as $discount) {
+                            if ($price["groupDiscountType"] == GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+                                TripGroupDiscount::create(
+                                    [
+                                        'group_name'        => $discount['group_name'],
+                                        'discountable_type' => TripDatePrice::class,
+                                        'discountable_id'   => $tripDatePrice->id,
+                                        'min_person'        => $discount['group_size'],
+                                        'max_person'        => $discount['group_size'],
+                                        'price'             => $discount['amount'],
+                                        'is_active'         => $discount['is_active'],
+                                    ]
+                                );
+                            }
                         }
                     }
                 }
@@ -133,15 +153,9 @@ class DateController extends Controller
                     ]
                 );
             }
-
-            // Removed the cache of trip dates and next departure
-            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-            Cache::forget($trip_date_service_cache_name);
-            Cache::forget($trip_next_departure_service_cache_name);
             DB::commit();
             return response()->json(['dates' => DateResource::collection($trip->dates), 'message' => 'Created successfully']);
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             DB::rollBack();
         }
     }
@@ -176,7 +190,6 @@ class DateController extends Controller
 
             $date->delete();
             DB::commit();
-            \App\Services\Cache\TripCacheService::clearCacheByTrip($trip);
         } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error(message: 'Failed to delete');

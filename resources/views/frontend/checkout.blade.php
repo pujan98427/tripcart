@@ -4,6 +4,36 @@
 @endsection
 @push('styles')
     @vite('resources/js/editor.js')
+    <style>
+
+.page-loader {
+  width: 50px;
+  aspect-ratio: 1;
+  display: grid;
+  color: #fff;
+  background: radial-gradient(farthest-side, currentColor calc(100% - 6px),#0000 calc(100% - 5px) 0);
+  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 13px),#000 calc(100% - 12px));
+  border-radius: 50%;
+  animation: l19 2s infinite linear;
+}
+.page-loader::before,
+.page-loader::after {    
+  content: "";
+  grid-area: 1/1;
+  background:
+    linear-gradient(currentColor 0 0) center,
+    linear-gradient(currentColor 0 0) center;
+  background-size: 100% 10px,10px 100%;
+  background-repeat: no-repeat;
+}
+.page-loader::after {
+   transform: rotate(45deg);
+}
+
+@keyframes l19 { 
+  100%{transform: rotate(1turn)}
+}
+    </style>
 @endpush
 @section('content')
     @php
@@ -18,7 +48,7 @@
         $depositPayment = data_get($agencyUsages, 'deposit_payment');
     @endphp
 
-    <div class="bg-base-20 min-h-full">
+    <div class="bg-base-20 min-h-full" >
         @livewire('checkout-header')
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">{{ $translations['Confirm & Pay'] }}</h2>
@@ -37,9 +67,18 @@
                         <div
                             class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                             @foreach ($priceCategories as $index => $category)
-                                <livewire:traveller-count :prices="$date->prices" :category="$category" :trip-prices="$trip->prices"
-                                    :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first" :loopIndex="$index"
-                                    :oldData="old()" />
+                                <livewire:traveller-count
+                                    :prices="$date->prices"
+                                    :category="$category"
+                                    :trip-prices="$trip->prices"
+                                    :currency="$currency"
+                                    :show-category="count($priceCategories) > 1"
+                                    :is-first-category="$loop->first"
+                                    :loopIndex="$index"
+                                    :oldData="old()"
+                                    :showGroupDiscount="(bool)(!isset($params['group_size'])) || !$loop->first"
+                                />
+
                             @endforeach
                         </div>
                     </div>
@@ -89,10 +128,29 @@
                             :errors="$errors->any() ? $errors->all() : null" :oldData="old()" />
                     </div>
                     <div
-                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
+                        class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
                             :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                    </div>
+
+                    {{-- Additional notes from customer --}}
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
+                            <span class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                            {{ $translations['Additional Notes'] }}
+                        </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+
+                        <textarea
+                             rows="2"
+                             class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                             placeholder="Enter your notes here..."
+                             name="customerNote"
+                             form="checkout-form"
+                        ></textarea>
                     </div>
 
                     <div
@@ -130,8 +188,17 @@
                                     <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                 @endif
                                 @php
-                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
-                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
+                                    $payment_gateway_id = $defaultConsent
+                                        ? $defaultConsent['payment_gateway_id']
+                                        : $paymentGateways[0]['id'] ?? null;
+                                    if (
+                                        $payment_gateway_id &&
+                                        count($paymentGateways) &&
+                                        !in_array(
+                                            $payment_gateway_id,
+                                            collect($paymentGateways)->pluck('id')->toArray(),
+                                        )
+                                    ) {
                                         $payment_gateway_id = $paymentGateways[0]->id;
                                     }
                                 @endphp
@@ -145,12 +212,12 @@
                                                 *
                                             </span>
                                         </label>
-                                        
+
                                         @foreach ($paymentGateways as $paymentGateway)
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span key="index"
                                                     class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">                                                        
+                                                    <span class="inline-flex gap-4 items-center">
                                                         <label
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" name="payment_type"
@@ -169,7 +236,7 @@
                                                         </label>
                                                     </span>
 
-                                                    @if ($paymentGateway->name == 'Stripe')
+                                                    @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
                                                         <img loading="lazy" width="125" height="125" class="max-h-125"
                                                             src="{{ asset('images/payment/payByCard.png') }}"
                                                             alt="stripe image" />
@@ -191,6 +258,7 @@
                                                     @if (
                                                         $paymentGateway->name != 'Stripe' &&
                                                             $paymentGateway->name != 'Nabil Bank' &&
+                                                            $paymentGateway->name != 'Authorize.Net' &&
                                                             $paymentGateway->name != 'Cybersource')
                                                         <img loading="lazy" width="32" height="32" class="max-h-32"
                                                             src="{{ asset($paymentGateway['icon']) }}"
@@ -211,7 +279,8 @@
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                                 </span>
-                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
                                                     {{ $defaultConsent->privacy_consent }}
                                                     <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
@@ -238,17 +307,23 @@
                                             @enderror
                                         </div>
                                     @endif
-
                                     <div class="mt-6 booking-button">
-                                        <x-button class="py-3 w-full px-4">
+                                        <x-button class="py-3 w-full px-4" id="paymentButton">
                                             {{ $translations['Book Now'] }}
                                         </x-button>
+                                        @if ($show_authorize_button)
+                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="{{ $authorize_net_keys['loginId'] }}" data-clientkey="{{ $authorize_net_keys['clientKey'] }}" data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}" data-acceptuiformheadertxt="{{ $translations['Card Information'] }}" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
+                                                <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
+                                                {{ $translations['Book Now'] }}
+                                            </x-button>
+                                        @endif
                                     </div>
-                                @endif                                
+                                @endif
                             </form>
                         </div>
                     </div>
                 </div>
+
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
@@ -256,19 +331,61 @@
                 </div>
             </div>
         </div>
+        <div 
+        class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader" 
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            >
+            <div class="page-loader"></div> 
+    
+        </div>
     </div>
+
+ 
 
 @endsection
 
 @push('scripts')
+    @if (env('APP_DEBUG') == false)
+        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8" id="authorizenet-acceptui-js"></script>
+    @else
+        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js"></script>
+    @endif
+    <script>
+        const checkoutLoader = document.querySelector('.loader');
+        window.anetResponseHandler = response => {
+            if (response.messages.resultCode === "Error") {
+                var i = 0;
+                while (i < response.messages.message.length) {
+                    alert(
+                        response.messages.message[i].code + ": " +
+                        response.messages.message[i].text
+                    );
+                    i = i + 1;
+                }
+                clearFormData();
+            } else {
+                paymentFormUpdate(response.opaqueData);
+                    checkoutLoader.style.display="flex";
+            }
+        }
+        function paymentFormUpdate(opaqueData) {
+            document.querySelector('#paymentButton').style.display = 'block';
+            document.querySelector('#AcceptUI').style.display = 'none';
+            document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
+            document.getElementById('checkout-form').submit();
+        }
+        function clearFormData() {
+            document.querySelector('input[name="transaction_details"]').value = '';
+        }
+    </script>
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
-        document
-            .querySelector('.booking-button button[type=submit]')
-            .addEventListener('click', function(event) {
-                event.preventDefault();
-
-                // Get the container element
+            function validationCheck(){
                 const container = document.getElementById('checkout-container');
                 // Select all input and select elements except those with id starting with 'accommodation_'
                 const elements = Array.from(
@@ -392,12 +509,21 @@
                     });
                     firstErrorElement.focus();
                 }
-
-                // Submit the form if there are no errors
-                if (!hasErrors) {
+                return hasErrors;
+            }
+        document
+            .querySelector('.booking-button button[type=submit]')
+            .addEventListener('click', function(event) {
+                event.preventDefault();
+                // Get the container element
+               
+                if (!validationCheck()) {
                     document.getElementById('checkout-form').submit();
                 }
+                 // Submit the form if there are no errors
+              
             });
+           
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
@@ -415,14 +541,28 @@
 
             return formatted;
         }
-
-        function changePaymentMethod(e) {
-            let type = document.querySelector(
-                'input[name="payment_type"]:checked',
-            ).value;
-            Livewire.dispatch('change-payment-method', {
-                type: type,
-            });
-        }
+        
+            function changePaymentMethod(e) {
+                let type = document.querySelector(
+                    'input[name="payment_type"]:checked',
+                ).value;
+                // if (!validationCheck()) {
+                    if (type=='authorize_net') {
+                        if (!validationCheck()) {
+                            document.querySelector('#paymentButton').style.display = 'none';
+                            document.querySelector('#AcceptUI').style.display = 'block';
+                        }else{
+                            clearFormData();
+                            document.querySelector('#paymentButton').style.display = 'none';
+                            document.querySelector('#AcceptUI').style.display = 'block';
+                        }
+                    } else {
+                        document.querySelector('#AcceptUI').style.display = 'none';
+                        document.querySelector('#paymentButton').style.display = 'block';
+                    }
+                    Livewire.dispatch('change-payment-method', {
+                        type: type,
+                    });
+            }
     </script>
 @endpush

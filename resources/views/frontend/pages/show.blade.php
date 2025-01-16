@@ -52,7 +52,7 @@
 {{-- @endpush --}}
 @section("content")
     <div class="shadow-11">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("header")
     </div>
     <div
         class="header-bg page-banner bg-base-10 {{ $page->featured_image ? "has-featured-image" : "" }}"

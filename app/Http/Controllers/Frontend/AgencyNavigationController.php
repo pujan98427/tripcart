@@ -14,11 +14,18 @@ use Illuminate\support\Str;
 use App\Services\Navigations\StoreService as NavigationStoreService;
 use App\Services\Navigations\ShowService as NavigationShowService;
 use App\Services\Navigations\FormatService as NavigationFormatService;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Support\Facades\DB;
 
 class AgencyNavigationController extends Controller
 {
+    protected RedisService $redisService;
+
+    public function __construct()
+    {
+        $this->redisService    = new RedisService();
+    }
+
     public function index()
     {
         $navigations = AgencyNavigation::where('agency_id', userAgency('id'))
@@ -63,7 +70,8 @@ class AgencyNavigationController extends Controller
 
         $showService = new NavigationShowService($menu->menus);
 
-        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+        $agency = userAgency();
+        $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
 
         return response()->json([
             'name' => $menu->title,
@@ -92,8 +100,8 @@ class AgencyNavigationController extends Controller
 
             DB::commit();
 
-            Cache::forget($agency->domain . '__default_of_many_menu');
-
+            $this->redisService->delete('navigation');
+            $this->redisService->delete("navigation-$navigation->slug");
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
@@ -103,7 +111,8 @@ class AgencyNavigationController extends Controller
 
     public function navigation()
     {
-        $seo = auth()->user()->seo;
+        $agency = userAgency();
+        $seo = $agency->seo;
 
         $linkService = new AgencyNavigationLinksService();
 
@@ -146,12 +155,10 @@ class AgencyNavigationController extends Controller
         if (!$nav) {
             return ApiResponse::error(message: 'Navigation menu not found', statusCode: 404);
         }
-
+        $this->redisService->delete('navigation');
+        $this->redisService->delete("navigation-$nav->slug");
         $nav->menus()->delete();
         $nav->delete();
-
-        Cache::forget($agency->domain . '__default_of_many_menu');
-
         return response()->json([], 204);
     }
 
@@ -174,10 +181,13 @@ class AgencyNavigationController extends Controller
             ->where('slug', $slug)
             ->where('agency_id', $request->agency_id?:userAgency('id'))
             ->first(['title', 'id']);
-        $showService = new NavigationFormatService($menu->menus);
-
-        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
-
-        return response()->json($slugs, 200);
+        if ($menu) {
+            $showService = new NavigationFormatService($menu->menus);
+            $agency = userAgency();
+            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
+            return response()->json($slugs, 200);
+        }else{
+            return response()->json([], 200);
+        }
     }
 }

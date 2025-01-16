@@ -49,7 +49,6 @@ class GlobalTripInfoController extends Controller
                     'infoable_type' => CustomTripInfo::class,
                     'trip_id' => $tripId
                 ], [
-                    'value' => $info['value'],
                     'order' => $key
                 ]);
             }
@@ -92,5 +91,4 @@ class GlobalTripInfoController extends Controller
 
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
-
 }

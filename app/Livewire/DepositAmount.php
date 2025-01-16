@@ -22,6 +22,8 @@ class DepositAmount extends Component
     public $trip;
     public $paymentOption;
     public $paymentMethod;
+    public $appliedCoupon;
+    public $appliedCouponValue;
 
     public function mount(Trip $trip, $currency, $defaultConsent)
     {
@@ -81,6 +83,13 @@ class DepositAmount extends Component
     public function updateDepositAmount($amount)
     {
         $this->depositAmount = $amount;
+    }
+
+    #[On('coupon-applied')]
+    public function handleCouponApplied($payload)
+    {
+        $this->appliedCoupon = $payload['coupon_code'];
+        $this->appliedCouponValue = $payload['coupon_discount'];
     }
 
     public function render()

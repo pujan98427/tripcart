@@ -167,6 +167,7 @@ const tripUrl = computed(() => {
             :seoSelectedImage="seoSelectedImage"
             :showPostCategory="false"
             :trip-url="tripUrl"
+            :seoTripData="seoData.trip"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
             :currentComponent="customizeField"

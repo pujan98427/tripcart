@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\Cache\GlobalSettingCacheService;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Feature extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
 
     protected $fillable = [
         'user_id',
@@ -19,6 +19,7 @@ class Feature extends Model
         'is_custom_script_enabled',
         'is_custom_css_enabled',
         'is_reCaptcha_enabled',
+        'is_group_size_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',
@@ -54,14 +55,5 @@ class Feature extends Model
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', agency('id'));
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            GlobalSettingCacheService::clearCacheByFeature($model);
-        });
-        static::deleted(function ($model) {
-            GlobalSettingCacheService::clearCacheByFeature($model);
-        });
     }
 }

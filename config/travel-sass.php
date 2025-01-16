@@ -109,8 +109,8 @@ return [
         'host' => env('SECONDARY_MAIL_HOST','smtp.maileroo.com'),
         'port' => env('SECONDARY_MAIL_PORT','587'),
         'encryption' => env('SECONDARY_MAIL_ENCRYPTION','tls'),
-        'username' => env('SECONDARY_MAIL_USERNAME','notifications@tripcart.site'),
-        'password' => env('SECONDARY_MAIL_PASSWORD','d7f802322352c0e4eaa57b33'),
+        'username' => env('SECONDARY_MAIL_USERNAME','notifications@ontripcart.com'),
+        'password' => env('SECONDARY_MAIL_PASSWORD','54b690df89e35fd360bbdde1'),
     ],
     /**
      *     Google Tag Manager

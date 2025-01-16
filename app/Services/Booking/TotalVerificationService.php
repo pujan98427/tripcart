@@ -2,6 +2,7 @@
 
 namespace App\Services\Booking;
 
+use App\Models\Coupon;
 use App\Models\ExtraServiceItem;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
@@ -10,23 +11,26 @@ use Illuminate\Support\Collection;
 class TotalVerificationService
 {
     public int $total = 0;
-
     public int $discount = 0;
+    public int $couponDiscountValue = 0;
+    public $couponDiscountType = null;
 
     public function __construct(
         public Collection $accounting,
         public Collection $datePrice,
-        public Collection $tripPrice
-    ) {
-    }
+        public Collection $tripPrice,
+        public $appliedCoupon = null
+    ) {}
 
     public function startProcess(): void
     {
+        $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
+        $this->couponDiscountType = $this->appliedCoupon?->value_type;
+
         $this->accounting->each(function ($account) {
             if ($account['accountable_type'] === ExtraServiceItem::class) {
                 $this->extraServiceVerification($account);
             }
-
             if ($account['accountable_type'] === TripPriceCategory::class) {
                 $this->tripPriceVerificationService($account);
             }
@@ -34,7 +38,23 @@ class TotalVerificationService
             if ($account['accountable_type'] === TripRoomSetting::class) {
                 $this->roomPriceVerification($account);
             }
+            // dd($this->total);
         });
+
+        // Apply coupon discount
+        $this->applyCouponDiscount();
+    }
+
+    public function applyCouponDiscount()
+    {
+        if ($this->couponDiscountType === 'percentage') {
+            $couponDiscountAmount = $this->total * $this->couponDiscountValue / 100;
+        } else {
+            $couponDiscountAmount = $this->couponDiscountValue;
+        }
+        $couponDiscountAmount = ceil($couponDiscountAmount);
+        $this->total -= $couponDiscountAmount;
+        $this->discount += $couponDiscountAmount;
     }
 
     public function get(): array
@@ -64,18 +84,36 @@ class TotalVerificationService
         $filteredTripPrice = $this->tripPrice
             ->firstWhere('trip_price_category_id', $travelers['accountable_id']);
 
-        $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ?  $filteredTripPrice->groupDiscounts : []);
-//        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
-        $sellingPrice   =  $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
+        $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : (($filteredDatePrice->selling_price == $filteredTripPrice->selling_price) ? $filteredTripPrice->groupDiscounts : []);
+        //        $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : ($filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price));
+        $sellingPrice = $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
+        $crossedPrice = $filteredDatePrice->crossed_price;
 
         foreach ($groupDiscounts as $discount) {
             if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
                 $this->total += (int) $discount->price * $travelers['quantity'];
-                $this->discount += ($sellingPrice - (int) $discount->price) * $travelers['quantity'];
+                if ($crossedPrice) {
+                    $discountAmount = ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
+                    $this->discount += $discountAmount;
+                }
+                return;
+            }
+
+//            for group size discount
+            if (!is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+                $this->total    += (int) $discount->price * $travelers['quantity'];
+                if ($crossedPrice) {
+                    $this->discount += ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
+                }
                 return;
             }
         }
 
         $this->total += $sellingPrice * $travelers['quantity'];
+
+        if ($crossedPrice) {
+            $discountAmount = ($crossedPrice - $sellingPrice) * $travelers['quantity'];
+            $this->discount += $discountAmount;
+        }
     }
 }

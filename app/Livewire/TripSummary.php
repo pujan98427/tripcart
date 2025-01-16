@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
+use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
+use App\Models\Coupon;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -16,6 +18,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Session;
 
 class TripSummary extends Component
@@ -48,6 +51,10 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $couponCode = '';
+    public $selectedCoupon = null;
+    public $couponDiscount = 0;
+    public $couponAlertMessage = null;
 
     public function mount(
         Trip $trip,
@@ -108,22 +115,36 @@ class TripSummary extends Component
         if (isset($oldData["trip_rooms"])) {
             $this->updateTripRoomPrice($tripRooms->toArray());
         }
+
+        if (request()->has('discount')) {
+            $this->couponCode = request()->discount;
+            $this->applyDiscountCoupon();
+        }
     }
 
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
-
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])){
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            }else{
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
             return;
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])){
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            }else{
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
         }
     }
 
@@ -240,7 +261,7 @@ class TripSummary extends Component
                         $this->initialPriceForReference[] = [
                             'label'                 => $category->localized ?? $category->label,
                             'category'              => $category->id,
-                            'initial_selling_price' => $temp['selling_price'],
+                            'initial_selling_price' => $temp["crossed_price"] ?? $temp['selling_price'],
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
                             'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,
@@ -294,9 +315,7 @@ class TripSummary extends Component
         }
     }
 
-
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
-
     {
         return view('livewire.trip-summary');
     }
@@ -341,5 +360,58 @@ class TripSummary extends Component
         } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
             $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
+    }
+
+    /**
+     * Discount Coupon code
+     */
+    public function applyDiscountCoupon()
+    {
+        try {
+            if (empty($this->couponCode)) {
+                return;
+            }
+            $this->couponCode = strtoupper($this->couponCode);
+            $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
+            $value = $coupon->getDiscountValue($this->trip);
+
+            if ($value) {
+                $this->selectedCoupon = json_encode(new CouponResource($coupon));
+
+                if ($coupon->value_type === 'percentage') {
+                    $discount = $this->travellerTotalPrice * ($value / 100);
+                } else {
+                    $discount = $value;
+                }
+
+                /**
+                 * Add coupon discount to travellerDiscount
+                 */
+                $this->couponDiscount = ceil($discount);
+                $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
+
+                $this->couponAlertMessage = null;
+
+                // Dispatch event to fill input on checkout page
+                $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
+            } else {
+                $this->couponAlertMessage = 'Invalid coupon code';
+            }
+        } catch (ModelNotFoundException $e) {
+            $this->couponAlertMessage = 'Invalid coupon code';
+        }
+    }
+
+    public function removeCoupon()
+    {
+        // Ensure the travellerDiscount is reduced by the couponDiscount value
+        $this->travellerDiscount -= $this->couponDiscount;
+
+        // Reset coupon-related variables
+        $this->selectedCoupon = null;
+        $this->couponDiscount = 0;
+
+        // Recalculate total values to ensure no discrepancy
+        $this->generateSubtotalAndDiscount();
     }
 }
