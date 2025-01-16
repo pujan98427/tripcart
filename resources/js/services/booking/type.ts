@@ -32,5 +32,7 @@ export type UpcomingTour = {
     minutes: number;
     starts_at: string;
     ends_at: string;
+    currency: string;
+    total_amount: number;
 };
 

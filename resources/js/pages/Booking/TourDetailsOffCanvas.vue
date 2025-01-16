@@ -68,7 +68,7 @@ const emits = defineEmits<{
 
                 <span class="text-base-70 mr-8">No. of Travellers:</span>
                 <span class="text-base-100 font-semibold">{{
-                    tour.travelers
+                    tour.total_travellers
                 }}</span>
             </div>
             <div class="space-y-3">
@@ -80,15 +80,12 @@ const emits = defineEmits<{
                 >
                     <div class="space-x-2">
                         <span class="text-sm">{{
-                            traveller.lead_traveller.full_name
+                            traveller.lead_traveller?.full_name
                         }}</span>
                         <span
                             v-if="traveller.travellers_count > 1"
                             class="text-xs font-medium py-0.5 px-3 rounded-[60px] border border-base-30 shadow-1"
-                            >{{
-                                traveller.travellers_count - 1
-                            }}
-                            Traveller(s)</span
+                            >{{ traveller.travellers_count }} Traveller(s)</span
                         >
                     </div>
                     <router-link
@@ -108,7 +105,9 @@ const emits = defineEmits<{
                 class="flex items-center justify-between px-3 py-2 rounded bg-primary-10 font-semibold"
             >
                 <span class="text-base"> Total: </span>
-                <span class="text-xl"> $12,536 </span>
+                <span class="text-xl">
+                    {{ tour.currency }}{{ tour.total_amount }}
+                </span>
             </div>
         </div>
     </Offcanvas>

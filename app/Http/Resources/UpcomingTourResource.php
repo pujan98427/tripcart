@@ -25,6 +25,7 @@ class UpcomingTourResource extends JsonResource
          */
         $totalTravellers = [];
         $travellers = [];
+        $totalAmount = [];
         $tripId = $this->trip_id;
         $startDate = $this->starts_at;
         $bookings_data = Booking::with('leadTraveller')->withCount('travellers')->where('trip_id', $tripId)->where('starts_at', $startDate)->get();
@@ -33,8 +34,9 @@ class UpcomingTourResource extends JsonResource
             $travellers[] = [
                 'booking_id' => $value->slug,
                 'lead_traveller' => $value->leadTraveller,
-                'travellers_count' => $value->travellers_count
+                'travellers_count' => $value->travellers_count,
             ];
+            $totalAmount[] = $value->amount;
         }
 
         return [
@@ -53,7 +55,9 @@ class UpcomingTourResource extends JsonResource
             'hours'      => $trip->hours,
             'minutes'    => $trip->minutes,
             'total_travellers' => array_sum($totalTravellers),
-            'travellers' => $travellers
+            'travellers' => $travellers,
+            'total_amount' => array_sum($totalAmount),
+            'currency' => userAgency('currency')
         ];
     }
 }
