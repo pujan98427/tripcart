@@ -71,7 +71,7 @@ class CheckoutController extends Controller
             if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
                 $show_authorize_button = true;
                 $authorize_net_keys = [];
-                foreach($paymentGateway->credentialFields as $credentialField){
+                foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
                 break;
@@ -151,11 +151,11 @@ class CheckoutController extends Controller
             ->get();
         $params = $request->all();
 
-        
-            BookingService::getCodeBasedOnSymbol($request->currency);
-        
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params','show_authorize_button','authorize_net_keys'));
+        BookingService::getCodeBasedOnSymbol($request->currency);
+
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -290,7 +290,7 @@ class CheckoutController extends Controller
 
         // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = 'usd';
-        
+
         $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
@@ -317,8 +317,8 @@ class CheckoutController extends Controller
             $request->booking_fee,
             $depositAmount,
             $date->id,
-            $request->applied_coupon_value,
-            $request->customerNote ?? null
+            $request->customerNote ?? null,
+            $request->applied_coupon_value ?? null,
         );
 
         if ($appliedCoupon) {
