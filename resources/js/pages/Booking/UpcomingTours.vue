@@ -166,6 +166,7 @@ onMounted(() => {
                                             class="space-y-1 py-2 min-w-[120px]"
                                         >
                                             <div
+                                                v-if="tour.date['time']"
                                                 class="flex items-center gap-2"
                                             >
                                                 <span class="text-base-50">
@@ -174,7 +175,7 @@ onMounted(() => {
                                                 <span
                                                     class="text-sm text-base-80"
                                                 >
-                                                    10:00 AM
+                                                    {{ tour.date["time"] }}
                                                 </span>
                                             </div>
                                             <div
