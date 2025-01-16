@@ -50,6 +50,22 @@ class CustomPaymentService
             ];
         }
     }
+    public function lists($paymentType, $bookingCode): array
+    {
+        switch ($paymentType) {
+            case 'custom-booking':
+                return CustomBooking::with(['trip', 'leadTraveler', 'generalTravelers', 'payments'])
+                    ->where('booking_code', $bookingCode)
+                    ->first();
+
+            case 'invoice':
+                return CustomInvoice::with(['leadTraveler', 'generalTravelers', 'payments'])
+                    ->where('invoice_code', $bookingCode)
+                    ->first();
+            default:
+                return [];
+        }
+    }
 
     /**
      * Save payment details.

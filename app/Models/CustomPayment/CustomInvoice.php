@@ -22,6 +22,10 @@ class CustomInvoice extends Model
     {
         return $this->hasMany(CustomInvoiceTraveler::class)->where('is_lead_traveler', false);
     }
+    public function payments(): HasMany
+    {
+        return $this->hasMany(CustomPayment::class, 'payment_flag', 'payment_flag');
+    }
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
