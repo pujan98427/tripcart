@@ -242,12 +242,12 @@ class BookingService extends SetterService
             $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
         }
 
-        if($getBookedCount){
+        if ($getBookedCount) {
             return [
                 'availableSeats' => $availabilityCount,
                 'bookedSeats'    => $bookingsCount,
             ];
-        }else{
+        } else {
             return $availabilityCount;
         }
     }
