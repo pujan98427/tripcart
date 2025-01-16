@@ -234,14 +234,14 @@ const cancelDelete = (): void => {
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0 "
                                     >
                                         <td
-                                            class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 max-w-[208px] font-medium  text-base-100 text-left align-middle"
                                         >
-                                            <input
-                                                type="text"
-                                                placeholder="Enter info text"
-                                                class="openInput tripDifficultyTitle"
-                                                v-model="difficultyLevel.title"
-                                            />
+                                          
+                                            <Input
+                                                    class="min-w-[200px]"
+                                                      placeholder="Enter info text"
+                                                      v-model="difficultyLevel.title"
+                                                />
                                             <ValidationError
                                                 :errors="
                                                     errorMessage(index, 'title')
