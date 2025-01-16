@@ -3,7 +3,7 @@
     Checkout
 @endsection
 @push('styles')
-    @vite('resources/js/editor.js')
+    @vite('resources/js/checkout-editor.js')
     <style>
         .page-loader {
             width: 50px;
