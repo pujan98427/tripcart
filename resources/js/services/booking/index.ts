@@ -9,5 +9,5 @@ export async function getBookingBySlug(slug) {
 }
 
 export async function fetchUpcomingTours(payload) {
-    return await Api().get(`/bookings/upcoming-tours?filter=${payload.filter}`);
+    return await Api().get(`/bookings/upcoming-tours?filter=${payload.filter}&custom_from=${payload.customDate?.[0] ?? ''}&custom_to=${payload.customDate?.[1] ?? ''}`);
 }

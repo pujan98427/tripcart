@@ -18,6 +18,7 @@ import "@vuepic/vue-datepicker/dist/main.css";
 
 const payload = ref({
     filter: "this-week",
+    customDate: [],
 });
 interface FilterOption {
     value: string;
@@ -33,6 +34,15 @@ const filterOptions: FilterOption[] = [
     { value: "next-15-days", label: "Next 15 Days" },
     { value: "this-month", label: "This Month" },
 ];
+
+const handleDate = (event) => {
+    if (event !== null && event[0]) {
+        if (!event[1]) {
+            payload.value.customDate = [event[0], event[0]];
+        }
+    }
+    getUpcomingTours();
+};
 
 const loading = ref<boolean>(true);
 
@@ -112,8 +122,10 @@ onMounted(() => {
                                 :enable-time-picker="false"
                                 class="w-full max-w-[300px] [--dp-font-size:14px;]"
                                 format="yyyy-MM-dd"
+                                v-model="payload.customDate"
                                 range
                                 utc
+                                @update:model-value="handleDate"
                             />
                         </div>
                     </div>

@@ -247,6 +247,8 @@ class BookingController extends Controller
     public function getUpcomingTours(Request $request)
     {
         $filter = $request->filter;
+        $customDateFrom = $request->custom_from ? Carbon::parse($request->custom_from)->startOfDay() : null;
+        $customDateTo = $request->custom_to ? Carbon::parse($request->custom_to)->endOfDay() : null;
         switch ($filter) {
             case 'this-week':
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
@@ -260,14 +262,22 @@ class BookingController extends Controller
             default:
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
         }
-        $bookings = Booking::with(['trip'])
-            ->where("agency_id", userAgency('id'))
-            ->whereBetween('starts_at', $date)
-            ->withCount('travellers')
-            ->orderBy('starts_at')
-            ->get()->unique(function ($item) {
-                return $item['starts_at'] . $item['trip_id'];
-            });
+
+        $query = Booking::query();
+        $query->with(['trip'])->where("agency_id", userAgency('id'));
+
+        if (!blank($customDateFrom) or !blank($customDateTo)) {
+            $query->whereBetween('starts_at', [$customDateFrom, $customDateTo]);
+        } else {
+            $query->whereBetween('starts_at', $date);
+        }
+
+        $query->withCount('travellers')
+            ->orderBy('starts_at');
+
+        $bookings = $query->get()->unique(function ($item) {
+            return $item['starts_at'] . $item['trip_id'];
+        });
 
         return UpcomingTourResource::collection($bookings);
     }
