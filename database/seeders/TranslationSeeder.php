@@ -220,7 +220,6 @@ class TranslationSeeder extends Seeder
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis
             $existingTranslation = Translation::whereRaw('BINARY keywords = ?', [$translation['string']])->first();
-
             if ($existingTranslation) {
                 $existingTranslation->update([
                     'english' => $translation['English'],

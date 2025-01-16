@@ -188,6 +188,7 @@
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :soldOutFormInfo="$soldOutFormInfo"
+                                :groupSizeTitles="$groupSizeTitles"
                             />
                         </section>
                     @endif

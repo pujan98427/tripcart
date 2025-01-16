@@ -125,17 +125,24 @@ class TripSummary extends Component
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
-
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])){
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            }else{
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
             $this->applyDiscountCoupon();
             return;
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])){
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            }else{
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
             $this->applyDiscountCoupon();
         }

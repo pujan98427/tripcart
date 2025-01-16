@@ -1523,7 +1523,7 @@ class LanguageSeeder extends Seeder
         );
 
         foreach ($languages as $language){
-            $create_language = Language::updateOrCreate([
+            Language::updateOrCreate([
                 'name' => $language['name'],
             ],
             [

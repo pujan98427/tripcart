@@ -119,6 +119,22 @@ class CheckoutController extends Controller
             ->orderBy('is_default', 'DESC')
             ->get(['label', 'localized', 'id']);
 
+        $params = $request->all();
+
+        if ($request->query('group_size_title')) {
+            $groupDiscount = $date->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
+            if (!$groupDiscount) {
+                if ($trip->prices->first()->has_group_discount) {
+                    $groupDiscount = $trip->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
+                }
+                if (!$groupDiscount) {
+                    abort(404, 'Invalid group size selected');
+                }
+            }
+            $groupSize = $groupDiscount->min_person;
+            $params['group_size'] = $groupSize;
+        }
+
         $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
             ->setFrequency($date->repeats)
             ->setEndDate(Carbon::parse($request->query('on'))->addDays(28))
@@ -149,11 +165,10 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-        $params = $request->all();
 
-        
+
             BookingService::getCodeBasedOnSymbol($request->currency);
-        
+
 
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params','show_authorize_button','authorize_net_keys'));
     }
@@ -229,7 +244,6 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
-
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
         BookingService::setTripDatePrice($date->prices);
@@ -290,7 +304,7 @@ class CheckoutController extends Controller
 
         // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = 'usd';
-        
+
         $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
