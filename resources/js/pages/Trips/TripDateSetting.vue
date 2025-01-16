@@ -168,7 +168,7 @@ function datePricingGenerator(): Array<T> {
 
 function createDate(date: string): void {
     if(useTrip.pricing.length == 0){
-        toast.warning("You need to add price before adding the dates");
+        toast.warning("You need to add price before adding dates.");
         localDate.value = "";
         return;
     }
