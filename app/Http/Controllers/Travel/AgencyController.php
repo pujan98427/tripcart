@@ -272,8 +272,23 @@ class AgencyController extends Controller
                     * Get zone id and nameservers from Cloudflare
                     * and save to agency
                     */
-                if (isset($cloudFlareResponse->result)) {
-                    $agency->cloudflare_zone_id = $cloudFlareResponse->result->id;
+                
+                if (isset($cloudFlareResponse)) {
+                    \Log::info($cloudFlareResponse);
+                    \Log::info($cloudFlareResponse[0]);
+                    \Log::info($cloudFlareResponse[0]['data']);
+                    \Log::info($cloudFlareResponse[0]['data']['result']);
+                    \Log::info($cloudFlareResponse[0]['data']['result']->id);
+                    for ($i=0; $i < 2; $i++) { 
+                        if (isset($cloudFlareResponse[$i]['data']['result']->id)) {
+                            \Log::info($cloudFlareResponse[$i]['data']['result']->id);
+                            if ($i ==0) {
+                                $agency->cloudflare_nameserver_1 = $cloudFlareResponse[$i]['data']['result']->id;
+                            }else{
+                                $agency->cloudflare_nameserver_2 = $cloudFlareResponse[$i]['data']['result']->id;
+                            }
+                        }
+                    }
                     $agency->save();
                 }
             } else {
@@ -284,8 +299,8 @@ class AgencyController extends Controller
                 if (!blank($agency->cloudflare_zone_id)) {
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
-                } 
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, [$agency->cloudflare_nameserver_1, $agency->cloudflare_nameserver_2]);
+                }
 
                 $agency->cloudflare_zone_id = null;
                 $agency->save();
