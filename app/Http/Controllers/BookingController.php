@@ -6,6 +6,7 @@ use App\Enums\PaymentStatusType;
 use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
+use App\Http\Resources\UpcomingTourResource;
 use App\Models\Booking;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
@@ -243,8 +244,31 @@ class BookingController extends Controller
         return ApiResponse::success([], "Updated Successfully");
     }
 
-    public function getUpcomingTours()
+    public function getUpcomingTours(Request $request)
     {
-        return BookingResource::collection(Booking::filteredBookingList());
+        $filter = $request->filter;
+        switch ($filter) {
+            case 'this-week':
+                $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
+                break;
+            case 'next-15-days':
+                $date = $date = [Carbon::now()->subDay(), Carbon::now()->addDays(15)]; //next 15 days
+                break;
+            case 'this-month':
+                $date = [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]; // this month
+                break;
+            default:
+                $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
+        }
+        $bookings = Booking::with(['trip'])
+            ->where("agency_id", userAgency('id'))
+            ->whereBetween('starts_at', $date)
+            ->withCount('travellers')
+            ->orderBy('starts_at')
+            ->get()->unique(function ($item) {
+                return $item['starts_at'] . $item['trip_id'];
+            });
+
+        return UpcomingTourResource::collection($bookings);
     }
 }

@@ -12,7 +12,11 @@ import UserSvg from "@/svgs/UserSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import TourDetailsOffCanvas from "@/pages/Booking/TourDetailsOffCanvas.vue";
 import { fetchUpcomingTours } from "@/services/booking";
+import { UpcomingTourList } from "@/services/booking/type";
 
+const payload = ref({
+    filter: "this-week",
+});
 interface FilterOption {
     value: string;
     label: string;
@@ -48,10 +52,10 @@ const emptyMessage = ref<EmptyMessage>({
     title: "You haven't created any tour yet.",
 });
 
-const tours = ref(null);
+const tours = ref<UpcomingTourList>(null);
 const getUpcomingTours = async () => {
     loading.value = true;
-    const response = await fetchUpcomingTours();
+    const response = await fetchUpcomingTours(payload.value);
     if (response) {
         tours.value = response.data;
     }
@@ -83,10 +87,12 @@ onMounted(() => {
                                 >
                                     <input
                                         type="radio"
-                                        value="option.value"
+                                        :value="option.value"
                                         name="upcoming-tours-filter"
                                         :checked="index === 0"
                                         class="sr-only peer"
+                                        v-model="payload.filter"
+                                        @change.prevent="getUpcomingTours()"
                                     />
                                     <span
                                         class="block text-center py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
@@ -129,12 +135,12 @@ onMounted(() => {
                                             <span
                                                 class="block text-sm font-medium"
                                             >
-                                                {{ tour.date }}
+                                                {{ tour.date["month"] }}
                                             </span>
                                             <span
                                                 class="block text-5xl leading-[1.375] font-semibold"
                                             >
-                                                28
+                                                {{ tour.date["date"] }}
                                             </span>
                                         </div>
                                         <div
@@ -161,7 +167,7 @@ onMounted(() => {
                                                 <span
                                                     class="text-sm leading-6 text-base-80"
                                                 >
-                                                    {{ tour.travelers }}
+                                                    {{ tour.total_travellers }}
                                                     Travellers
                                                 </span>
                                             </div>
@@ -170,15 +176,12 @@ onMounted(() => {
                                             class="flex items-center gap-6 pr-6 py-2 border-r max-[1200px]:min-w-96 border-base-20 flex-grow"
                                         >
                                             <span
-                                                v-if="false"
+                                                v-if="tour.image_path"
                                                 class="align-middle basis-16 inline-block"
                                             >
                                                 <img
+                                                    :src="tour.image_path"
                                                     class="w-16 h-16 object-cover rounded-lg"
-                                                />
-                                                <PlaceholderSvg
-                                                    v-show="true"
-                                                    class="w-16 h-16 rounded-lg"
                                                 />
                                             </span>
                                             <span
@@ -193,7 +196,7 @@ onMounted(() => {
                                                 :to="`#`"
                                                 class="line-clamp-2 text-lg font-semibold text-base-100 hover:text-primary-100 leading-7"
                                             >
-                                                {{ tour.trip }}
+                                                {{ tour.tour_title }}
                                             </router-link>
                                         </div>
                                         <div class="py-2">

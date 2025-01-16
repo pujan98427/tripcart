@@ -8,6 +8,6 @@ export async function getBookingBySlug(slug) {
     return await Api().get(`/bookings/${slug}`);
 }
 
-export async function fetchUpcomingTours() {
-    return await Api().get(`/bookings/upcoming-tours`);
+export async function fetchUpcomingTours(payload) {
+    return await Api().get(`/bookings/upcoming-tours?filter=${payload.filter}`);
 }
