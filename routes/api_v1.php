@@ -327,6 +327,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      * Booking APIs
      */
     Route::get('bookings', [BookingController::class, 'index']);
+    Route::get('bookings/upcoming-tours', [BookingController::class, 'getUpcomingTours']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
     Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
