@@ -112,7 +112,8 @@ trait CheckoutTraits
         // Fallback to trip-level discounts if no date-specific discounts
         if ($this->isTripPriceGroupDiscountApplicable(
             $this->dateWithPrice->prices->where('trip_price_category_id', $id)->first(),
-            $this->trip->prices->where('trip_price_category_id', $id)->first())) {
+            $this->trip->prices->where('trip_price_category_id', $id)->first()
+        )) {
             $this->applyGroupDiscount(
                 $id,
                 $this->trip->prices->where('trip_price_category_id', $id)

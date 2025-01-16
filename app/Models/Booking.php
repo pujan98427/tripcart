@@ -35,6 +35,7 @@ class Booking extends Model
         'manually_completed',
         'manually_completed_by',
         'manually_completed_at',
+        'coupon_discount'
         'customer_note'
     ];
 

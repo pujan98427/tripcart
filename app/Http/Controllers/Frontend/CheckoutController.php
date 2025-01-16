@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
+use App\Models\Booking;
+use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\ExtraService;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -248,10 +251,35 @@ class CheckoutController extends Controller
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;
         }
+
+        /**
+         * Add record on CouponUseLog
+         */
+        $appliedCoupon = null;
+        if ($request->applied_coupon) {
+            $appliedCoupon = Coupon::where('code', $request->applied_coupon)
+                ->where('agency_id', $agency->id)
+                ->first();
+
+            // If coupon is one time use, then check if it is already used by the user (traveler email)
+            if ($appliedCoupon->one_time_use) {
+                $couponUseLog = CouponUseLog::where('coupon_id', $appliedCoupon->id)
+                    ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
+                    ->first();
+                if ($couponUseLog) {
+                    return view('frontend.payment.fail', [
+                        'error' => 'Coupon is already used by the user.',
+                        'checkout' => $checkoutRoute,
+                        'navigations' => $navigations,
+                        'home' => $this->useAgencyHomePage($agency)
+                    ]);
+                }
+            }
+        }
         /**
          * Verification
          */
-        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee)) {
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -289,8 +317,18 @@ class CheckoutController extends Controller
             $request->booking_fee,
             $depositAmount,
             $date->id,
+            $request->applied_coupon_value,
             $request->customerNote ?? null
         );
+
+        if ($appliedCoupon) {
+            CouponUseLog::create([
+                'coupon_id' => $appliedCoupon->id,
+                'discount_amount' => $discount,
+                'booking_id' => $booking->id,
+                'traveller_email' => $request->person[0]['email'],
+            ]);
+        }
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
@@ -331,16 +369,37 @@ class CheckoutController extends Controller
                 'usd'
             ];
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
-        } else if($paymentType === 'cybersource') {
+        } else if ($paymentType === 'cybersource') {
             $cyberSourceAcceptingPaymentCodes = [
-                "ars", "aud", "cad", "clp", "cny", "cop", "eur",
-                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd",
-                "pen", "eur", "qar", "sar", "sgd", "zar", "eur",
-                "uah", "aed", "gbp", "usd"
+                "ars",
+                "aud",
+                "cad",
+                "clp",
+                "cny",
+                "cop",
+                "eur",
+                "hkd",
+                "inr",
+                "eur",
+                "kwd",
+                "myr",
+                "mxn",
+                "nzd",
+                "pen",
+                "eur",
+                "qar",
+                "sar",
+                "sgd",
+                "zar",
+                "eur",
+                "uah",
+                "aed",
+                "gbp",
+                "usd"
             ];
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
-        }else {
+        } else {
             return true;
         }
     }
