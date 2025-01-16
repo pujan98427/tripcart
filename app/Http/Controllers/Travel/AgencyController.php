@@ -274,14 +274,8 @@ class AgencyController extends Controller
                     */
                 
                 if (isset($cloudFlareResponse)) {
-                    \Log::info($cloudFlareResponse);
-                    \Log::info($cloudFlareResponse[0]);
-                    \Log::info($cloudFlareResponse[0]['data']);
-                    \Log::info($cloudFlareResponse[0]['data']['result']);
-                    \Log::info($cloudFlareResponse[0]['data']['result']->id);
                     for ($i=0; $i < 2; $i++) { 
                         if (isset($cloudFlareResponse[$i]['data']['result']->id)) {
-                            \Log::info($cloudFlareResponse[$i]['data']['result']->id);
                             if ($i ==0) {
                                 $agency->cloudflare_nameserver_1 = $cloudFlareResponse[$i]['data']['result']->id;
                             }else{
