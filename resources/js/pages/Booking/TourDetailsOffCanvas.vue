@@ -66,6 +66,13 @@ const emits = defineEmits<{
                     {{ tour.ends_at }}</span
                 >
 
+                <template v-if="tour.date['time']">
+                    <span class="text-base-70 mr-8">Departure Time:</span>
+                    <span class="text-base-100 font-semibold">
+                        {{ tour.date["time"] }}</span
+                    >
+                </template>
+
                 <span class="text-base-70 mr-8">No. of Travellers:</span>
                 <span class="text-base-100 font-semibold">{{
                     tour.total_travellers
