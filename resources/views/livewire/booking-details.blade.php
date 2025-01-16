@@ -13,10 +13,11 @@
         </strong>
     </div>
 
-    <div
-        class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm flex flex-col sm:flex-row py-3.5 sm:items-center sm:justify-between w-full px-4 gap-3 border border-alert-yellow rounded-lg"
-    >
-        <div class="flex gap-3">
+    <template x-if="selectedBooking.due_amount > 0">
+        <div
+            class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm flex flex-col sm:flex-row py-3.5 sm:items-center sm:justify-between w-full px-4 gap-3 border border-alert-yellow rounded-lg"
+        >
+            <div class="flex gap-3">
             <span class="">
                 <svg
                     width="24"
@@ -38,21 +39,22 @@
                     </defs>
                 </svg>
             </span>
-            <span class="text-[rgb(var(--base-color-100))]">
+                <span class="text-[rgb(var(--base-color-100))]">
                 Due
-                <strong class="font-semibold">$10,000</strong>
+                <strong class="font-semibold" x-text="selectedBooking.due">$10,000</strong>
                 needs to be paid by
                 <strong class="font-semibold">15th December, 2024</strong>
                 .
             </span>
+            </div>
+            <a
+                href=""
+                class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_xs py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold"
+            >
+                Pay now
+            </a>
         </div>
-        <a
-            href=""
-            class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_xs py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold"
-        >
-            Pay now
-        </a>
-    </div>
+    </template>
     <div class="mt-8 flex flex-col-reverse lg:flex-row gap-10 lg:gap-16">
         <div class="flex-1">
             <div class="  ">
@@ -60,9 +62,9 @@
                     <div class="flex items-center justify-between mt-6">
                     <div class="max-w-[156px]">
                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
-                    
+
                     <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block">Kathmandu, Nepal 13 Apr, 2024</strong>
-                    
+
                     </div>
                     <div class="">
                     <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -75,7 +77,7 @@
                     17 Dec, 2024 (Tue)
                     </strong>
                     </div>
-                    
+
                     <div class="">
                     <span class="inline-block text-[rgb(var(--primary-color-100))]">
                     <x-svgs.ArrowCircleRightSvg />
@@ -87,7 +89,7 @@
                     </div>
                     </div>
                 --}}
-        
+
                 <div class="flex items-center justify-between  max-w-[450px]">
                     <div class="max-w-[156px]">
                         <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
@@ -95,6 +97,7 @@
                         </span>
                         <strong
                             class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"
+                            x-text="selectedBooking.departure_date"
                         >
                             17 Dec, 2024 (Tue)
                         </strong>
@@ -110,90 +113,104 @@
                         </span>
                         <strong
                             class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block"
+                            x-text="selectedBooking.end_date"
                         >
                             17 Dec, 2024 (Tue)
                         </strong>
                     </div>
                 </div>
             </div>
-        
-            <div class=" ">
-                <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                <h3 class="text-tc_lg mb-4">Traveller 1 (Lead Traveller)</h3>
-                <div class="border-b border-[rgb(var(--base-color-30))]"></div>
-                <div class="flex justify-between mt-6">
-                    <div class="space-y-6">
-                        <div>
+
+            <template x-for="(traveller, index) in selectedBooking.travellers">
+                <div class="">
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                    <h3 class="text-tc_lg mb-4">Traveller <span x-text="index + 1"></span> (Lead Traveller)</h3>
+                    <div class="border-b border-[rgb(var(--base-color-30))]"></div>
+                    <div class="flex justify-between mt-6">
+                        <div class="space-y-6">
+                            <div>
                             <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                 Full Name:
                             </span>
-                            <strong
-                                class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                            >
-                                Mr. Dominic Reynolds
-                            </strong>
-                        </div>
-        
-                        <div>
-                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                Phone:
-                            </span>
-                            <strong
-                                class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
-                            >
-                                1234-567-890
-                            </strong>
-                        </div>
-        
-                        <div>
+                                <strong
+                                    class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                    x-text="traveller.honorific + ' ' + traveller.full_name"
+                                >
+                                    Mr. Dominic Reynolds
+                                </strong>
+                            </div>
+
+                            <template x-if="traveller.email">
+                                <div>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    Phone:
+                                </span>
+                                    <strong
+                                        class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
+                                        x-text="traveller.phone"
+                                    >
+                                        1234-567-890
+                                    </strong>
+                                </div>
+                            </template>
+
+
+                            <div>
                             <span
                                 class="mt-6 text-tc_sm text-[rgb(var(--base-color-70))]"
                             >
                                 Date of Birth:
                             </span>
-                            <strong
-                                class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                            >
-                                17 Dec, 2024 (Tue)
-                            </strong>
+                                <strong
+                                    class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                    x-text="traveller.date_of_birth"
+                                >
+                                    17 Dec, 2024 (Tue)
+                                </strong>
+                            </div>
                         </div>
-                    </div>
-        
-                    <div class="space-y-6">
-                        <div>
-                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
-                                Email Address:
-                            </span>
-                            <strong
-                                class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
-                            >
-                                reydominic@gmail.com
-                            </strong>
-                        </div>
-                        <div>
+
+                        <div class="space-y-6">
+                            <template x-if="traveller.email">
+                                <div>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    Email Address:
+                                </span>
+                                    <strong
+                                        class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                        x-text="traveller.email"
+                                    >
+                                        reydominic@gmail.com
+                                    </strong>
+                                </div>
+                            </template>
+
+                            <div>
                             <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                 Nationality:
                             </span>
-                            <strong
-                                class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
-                            >
-                                United States
-                            </strong>
+                                <strong
+                                    class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
+                                    x-text="traveller.nationality"
+                                >
+                                    United States
+                                </strong>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-    
+            </template>
+
         </div>
         <div class="lg:max-w-[628px] w-full">
             <div
             class="  bg-[rgb(var(--base-color-10))]  rounded-lg p-6"
         >
-            <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]">
+            <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name">
                 Everest Base Camp Trek: See the Majestic Mt. Everest
             </h4>
             <x-button class="mt-4 inline-block px-6 py-3.5" :link='true'>View Trip</x-button>
-        
+
             <div class=" border-[rgb(var(--base-color-30))] border-b my-8"></div>
             <h4 class="text-2xl text-[rgb(var(--base-color-100))]">
                 Payment Summary:
@@ -206,10 +223,10 @@
                         <label class="text-sm block font-semibold">
                             Traveller(s):
                         </label>
-                        <div 
+                        <div
                              class="flex justify-between items-center gap-4">
                             <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                                Adult: 2 x $3,200 
+                                Adult: 2 x $3,200
                             <span
                                 v-if="price_detail.discount > 0"
                                 class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
@@ -229,7 +246,7 @@
                     <label class="text-sm block text-[rgb(var(--base-color-100))] font-semibold">
                         Accommodation(s):
                     </label>
-                    <p 
+                    <p
                        class="flex justify-between  text-[rgb(var(--base-color-100))]">
                         <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
                             Single Room: 1 x $1,239
@@ -247,7 +264,7 @@
                             <label class="text-sm block font-semibold">
                                 Add-ons
                             </label>
-                            <div 
+                            <div
                                  class="flex justify-between items-center gap-4">
                                 <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
                                   Addon 1: 10 x $2,798
@@ -275,7 +292,7 @@
                             >
                               <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-[rgb(var(--base-color-100))]"></span>
                             <span>
-                                Fusce auctor nisi magnis dis nulla letius laoreet massa suscipit rutrum pede nullam nascetur aliquet duis tincidunt 
+                                Fusce auctor nisi magnis dis nulla letius laoreet massa suscipit rutrum pede nullam nascetur aliquet duis tincidunt
                               </span>
                             </span>
                             </span>

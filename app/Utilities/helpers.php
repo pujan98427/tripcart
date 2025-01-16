@@ -196,6 +196,9 @@ if (!function_exists('secureURL')) {
     function secureURL($url = '')
     {
         if ($url) {
+            if (isDevEnv()) {
+                return $url;
+            }
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
                 return preg_replace('/^http:/i', 'https:', $url);
@@ -212,7 +215,7 @@ if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
         $agencyID = agency('id');
-        
+
             $results = DB::table('user_page_blocks')
                 ->where('agency_id', $agencyID)
                 ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -638,7 +641,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        return str_contains(hostOrigin(), '127.');
+        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
     }
 }
 if (!function_exists('booleanValToNum')) {

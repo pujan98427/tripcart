@@ -174,6 +174,7 @@ class PaymentController extends Controller
                         BookingService::bookingCount($booking);
                     }
                 }
+                $this->makeClientUser($booking);
                 return view('frontend.payment.success', [
                     'payment'          => $paymentDetail,
                     'booking'          => $booking,
@@ -192,24 +193,6 @@ class PaymentController extends Controller
                     'bankDetails'      => $bankDetails
                 ]);
             }
-            $this->makeClientUser($booking);
-            return view('frontend.payment.success', [
-                'payment'          => $paymentDetail,
-                'booking'          => $booking,
-                'paymentProcessor' => $paymentProcessor->name,
-                'endsOn'           => $endsOn,
-                'trip'             => $trip,
-                'travellerSum'     => $travellerSumAmount,
-                'extraServiceSum'  => $extraServiceSumAmount,
-                'showBookingFee'   => $showBookingFee,
-                'bookingFeeLabel'  => $bookingFeeLabel,
-                'bookingFeeAmount' => $bookingFeeAmount,
-                'bookingFeeTooltip' => $bookingFeeTooltip,
-                'tripRoomPrice'    => $tripRoomSumAmount,
-                'currency'         => $currency,
-                'navigations'      => $navigations,
-                'bankDetails'      => $bankDetails
-            ]);
         } catch(\Exception $e){
             Log::error("Error in success page", ['error' => $e->getMessage()]);
             return redirect()->to(route('payments.fail', ['booking' => $booking]));

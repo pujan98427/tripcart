@@ -14,7 +14,7 @@ use Illuminate\Routing\Pipeline;
 class Booking extends Model
 {
     use Cacheable;
-    
+
     protected $fillable = [
         'user_id',
         'agency_id',
@@ -124,10 +124,5 @@ class Booking extends Model
     public function manuallyCompletedByUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'manually_completed_by');
-    }
-
-    public function agency()
-    {
-        return $this->belongsTo(Agency::class);
     }
 }

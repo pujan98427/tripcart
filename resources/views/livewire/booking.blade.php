@@ -1,5 +1,5 @@
 <div
-    x-data=" bookingTabs() "
+    x-data="bookingTabs() "
     x-init="bookingTabs()"
 >
     <template x-if="singleBooking==false">
@@ -28,14 +28,14 @@
                     wire:transition.scale.90.origin.left.top.duration.500ms
                     class=""
                 >
-                    <livewire:active-booking />
+                    <livewire:active-booking :bookings="$activeBookings"/>
                 </div>
                 <div
                     class=""
                     x-show="selectedBookingTab == 1"
                     wire:transition.scale.90.origin.left.top.duration.500ms
                 >
-                    <livewire:booking-history />
+                    <livewire:booking-history :bookings="$bookings"/>
                 </div>
             </div>
         </div>
@@ -49,6 +49,7 @@
         function bookingTabs() {
             return {
                 singleBooking: false,
+                selectedBooking: "",
                 selectedBookingTab: 0, // Default to the first tab
 
                 // Select a tab based on the index
