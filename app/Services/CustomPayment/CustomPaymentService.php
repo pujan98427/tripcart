@@ -183,7 +183,11 @@ class CustomPaymentService
                     })
                     ->first();
                 if ($customBooking) {
-                    $customBooking->current_travelers = ++$customBooking->current_travelers;
+                    if($customBooking->payment_type==0){
+                        $customBooking->current_travelers = $customBooking->max_travelers;
+                    }else{
+                        $customBooking->current_travelers = ++$customBooking->current_travelers;
+                    }
                     $customBooking->payment_code = $booking->payment_code;
                     $customBooking->save();
                 }
