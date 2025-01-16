@@ -7,7 +7,12 @@ const props = defineProps({
     },
     margin: {
         type: String,
-        default:"",
+        default: "Upgrade Now",
+        required: false,
+    },
+    buttonLabel: {
+        type: String,
+        default: "",
         required: false,
     },
 });
@@ -47,7 +52,7 @@ const props = defineProps({
                     :to="{ name: 'plans' }"
                     class="basis-[133px] bg-alert-yellow hover:opacity-90 text-white text-sm rounded py-2.5 px-5 font-semibold"
                 >
-                    Upgrade Now
+                    {{ props.buttonLabel }}
                 </router-link>
             </div>
         </div>

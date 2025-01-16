@@ -46,7 +46,7 @@
 </style>
 @section("content")
     <div class="shadow-11">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("header")
     </div>
     <div class="header-bg page-banner bg-base-10">
         <div class="container-1320 mx-auto pt-6">

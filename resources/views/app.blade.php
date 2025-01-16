@@ -6,23 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Primary Meta Tags -->
-    <title>Tripcart: Travel & Tour Booking Platform</title>
+    <title>Tripcart - The Easiest Way to Build Tour Booking Websites</title>
     <meta name="title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta name="description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta name="description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://app.tripcart.com/" />
-    <meta property="og:title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta property="og:description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta property="og:title" content="Tripcart - The Easiest Way to Build Tour Booking Websites" />
+    <meta property="og:description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
     <meta property="og:image" content="{{ asset('images/tripcart_meta.png') }}" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content="website" />
     <meta property="twitter:url" content="https://app.tripcart.com/" />
-    <meta property="twitter:title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta property="twitter:description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta property="twitter:title" content="Tripcart - The Easiest Way to Build Tour Booking Websites" />
+    <meta property="twitter:description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
     <meta property="twitter:image" content="{{ asset('images/tripcart_meta.png') }}" />
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="904">
     <!-- Favicon and Apple Touch Icon -->
     <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>
     <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>
@@ -70,13 +72,15 @@
 @endphp
 </body>
     @if (config('app.env') === 'production')
-        <script type="text/javascript">
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "nbok3vpb87");
+        <script type="text/javascript" charset="utf-8">
+            window.addEventListener('load', () => {
+                const widgetElement = document.createElement('charla-widget');
+                widgetElement.setAttribute("p", "d7a47269-24f8-4f64-a5bc-6e9e4de8b72b");
+                document.body.appendChild(widgetElement);
+                const widgetCode = document.createElement('script');
+                widgetCode.src = 'https://app.getcharla.com/widget/widget.js';
+                document.body.appendChild(widgetCode);
+            })
         </script>
-        <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
     @endif
 </html>

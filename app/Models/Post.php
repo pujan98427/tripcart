@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\PageType;
 use App\QueryFilters\SearchPost;
-use App\QueryFilters\SearchTrip;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,11 +16,12 @@ use Illuminate\Routing\Pipeline;
 
 class Post extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
+
     protected $guarded = ["id"];
 
     protected $casts = [
-        'identifier' => PageType::class,
+        'identifier'     => PageType::class,
         'focus_keywords' => 'array',
     ];
 
@@ -97,6 +98,7 @@ class Post extends Model
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
     }
+
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));

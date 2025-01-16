@@ -52,6 +52,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createMapSetting({is_toster:false});
     }
+    tripStore.$resetLoading()
 });
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -107,6 +108,9 @@ const createMapSetting = async (payload:any): void => {
     }catch (error) {
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
+    }
+    finally{
+        tripStore.$resetLoading()
     }
 };
 

@@ -33,7 +33,7 @@ class MapController extends Controller
                 ]);
             }
         }
-        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        $trip->update(['is_published' => booleanValToNum($request->is_published)]);
         return ApiResponse::created('Created successfully');
     }
 

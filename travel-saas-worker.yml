@@ -1,11 +1,11 @@
 apps:
-  - name: "travel-saas-queue-worker"
+  - name: laravel-queue-worker
     script: artisan
-    exec_mode: fork
+    args: queue:work --tries=3 --timeout=60 --sleep=3
     interpreter: php
-    instances: 1
-    args:
-      - queue:work
-      - --tries=5
-      - --sleep=1
-      - --timeout=250
+    exec_mode: fork
+    cwd: /var/www/tripcart # Replace with your Laravel project path
+    env:
+      APP_ENV: production
+      APP_DEBUG: false
+      QUEUE_CONNECTION: redis

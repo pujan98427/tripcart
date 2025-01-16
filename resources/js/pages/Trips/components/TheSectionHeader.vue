@@ -19,6 +19,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import { useAccountStore } from "@/store/account.store";
 import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "@/pages/PageSeoSetting/SeoAnalyzer.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -36,6 +37,10 @@ const props = defineProps({
         default: null,
     },
     tripUrl: {
+        type: String,
+        required: false,
+    },
+    seoTripData: {
         type: String,
         required: false,
     },
@@ -89,6 +94,7 @@ const cancelDelete = (): void => {
 async function savedAsPublished() {
     try {
         tripCheckerStack.value.is_published = true;
+        tripCheckerStack.value.save_loading = true;
         emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
@@ -103,6 +109,7 @@ async function savedAsPublished() {
 async function savedAsDraft() {
     try {
         tripCheckerStack.value.is_published = false;
+        tripCheckerStack.value.draft_loading = true;
         emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
@@ -203,9 +210,8 @@ function toggleContentEditable() {
                 </button>
             </div>
         </div>
-
         <div class="flex items-center justify-end gap-4">
-            <PreviewLink :url="tripUrl" :darkColor="true" v-if="useTrip.generalTrip.name !==''" />
+            <PreviewLink :url="tripUrl" :darkColor="true" v-if="useTrip.generalTrip.name !=='' && props.seoTripData !=='' "  />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
@@ -220,17 +226,17 @@ function toggleContentEditable() {
                 :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 :disabled="
-                    useTrip.isTripSaved && !tripCheckerStack.is_published
+                    (useTrip.isTripSaved && !tripCheckerStack.is_published) || (tripCheckerStack.save_loading || tripCheckerStack.draft_loading)
                 "
                 @button-clicked="savedAsDraft"
             >
-                Draft
+                <spinner-svg1 class="mr-1 mt-0.5" v-if="tripCheckerStack.draft_loading"/> Draft
             </Button>
             <Button
                 classes="py-[11px] inline-flex px-6 text-sm"
-                @button-clicked="savedAsPublished"
+                @button-clicked="savedAsPublished" :disabled="tripCheckerStack.save_loading || tripCheckerStack.draft_loading"
             >
-                {{ tripCheckerStack.is_published ? "Update" : "Publish" }}
+                <spinner-svg1 class="mr-1 mt-0.5" v-if="tripCheckerStack.save_loading"/> {{ tripCheckerStack.is_published ? "Update" : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"

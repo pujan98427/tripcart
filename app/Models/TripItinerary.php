@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\Cache\TripCacheService;
+use App\Traits\Cacheable;
 use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class TripItinerary extends Model
 {
-    use HasFactory, Sluggable;
+    use HasFactory, Sluggable, Cacheable;
 
     protected $table = 'trip_itineraries';
 
@@ -43,14 +43,5 @@ class TripItinerary extends Model
     public function galleries(): MorphToMany
     {
         return $this->morphToMany(Gallery::class, 'galleryable');
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
     }
 }

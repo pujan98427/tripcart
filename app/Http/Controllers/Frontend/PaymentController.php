@@ -25,7 +25,6 @@ use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -100,7 +99,7 @@ class PaymentController extends Controller
         if (!$paymentDetail && isset($payment->booking->trip->slug)) {
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
-        $booking = Booking::with(['travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['trip','travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
         try {
@@ -120,7 +119,7 @@ class PaymentController extends Controller
             // if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource","authorize_net"])) && $booking->deposit_amount == 0) {
                 $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
             }
 
@@ -169,12 +168,6 @@ class PaymentController extends Controller
             $currency = $agency->currency;
             $navigations = $agency->navigationMenuProvider();
 
-            // Clearing the cache of the trip after checkout as the available number is reduced by the booking count
-            $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-            $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-            Cache::forget($trip_date_service_cache_name);
-            Cache::forget($trip_next_departure_service_cache_name);
-
             if ($paymentDetail) {
                 ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
 
@@ -200,7 +193,8 @@ class PaymentController extends Controller
                     'tripRoomPrice'    => $tripRoomSumAmount,
                     'currency'         => $currency,
                     'navigations'      => $navigations,
-                    'bankDetails'      => $bankDetails
+                    'bankDetails'      => $bankDetails,
+                    'customerNote'     => $booking->customer_note
                 ]);
             }
             return redirect()->to(route('payments.fail'));

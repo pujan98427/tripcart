@@ -195,6 +195,12 @@
                 </div>
                 <hr class="my-6"></hr>
             @endforeach
+            @if($booking->customer_note)
+                <div class="mt-6">
+                    <span class="[rgb(var(--base-color-80))] ">Additional Notes</span>
+                    <strong class=" block mt-2">{{ $booking->customer_note }}</strong>
+                </div>
+            @endif
             <div class="text-center">
                 <img class="" src="{{ asset('/images/newsletter-image.png') }}" alt="">
                 <strong class="  text-center block mt-2"> Have questions or need assistance?</strong>

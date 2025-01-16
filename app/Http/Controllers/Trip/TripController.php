@@ -24,22 +24,21 @@ use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Enum;
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
+        private readonly RedisService $redisService,
     ) {}
 
     public function index(Request $request)
@@ -97,25 +96,34 @@ class TripController extends Controller
             $validatedData['is_published'] = booleanValToNum($request->is_published);
             if ($request->has('destinations')) {
                 $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
-
-                $destinationIds = [];
-
-                foreach ($destinations as $destination) {
-                    $destiny = TripDestination::where('name', $destination)->where(
-                        'agency_id',
-                        userAgency('id')
-                    )->first();
-
-                    if (isset($destiny->id)) {
-                        $destinationIds[] = $destiny->id;
-                    } else {
-                        $newDestination   = TripDestinationTrip::firstOrCreate(
-                            ['trip_destination_id' => $destiny->id],
-                            ['trip_id' => $trip->id],
-                        );
-                        $destinationIds[] = $newDestination->id;
+                if(count($destinations)){
+                    $destinationIds = [];
+    
+                    foreach ($destinations as $destination) {
+                        $destiny = TripDestination::where('name', $destination)->where(
+                            'agency_id',
+                            userAgency('id')
+                        )->first();
+    
+                        if (isset($destiny->id)) {
+                            $destinationIds[] = $destiny->id;
+                        } else {
+                            $newDestination   = TripDestinationTrip::firstOrCreate(
+                                ['trip_destination_id' => $destiny->id],
+                                ['trip_id' => $trip->id],
+                            );
+                            $destinationIds[] = $newDestination->id;
+                        }
+                        $trip->destinations()->sync($destinationIds);
                     }
-                    $trip->destinations()->sync($destinationIds);
+                }else{
+                    $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
+                    foreach ($savedTripDestinationIds as $tripDestinationTripId) {
+                        TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where(
+                            'trip_id',
+                            $trip->id
+                        )->delete();
+                    }
                 }
             } else {
                 $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
@@ -184,6 +192,7 @@ class TripController extends Controller
                 JSON_THROW_ON_ERROR
             );
             $trip->update($validatedData);
+            $this->redisService->delete('homepage-tour-list-*');
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
@@ -207,7 +216,7 @@ class TripController extends Controller
     public function destroy(string $slug): JsonResponse
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
-
+        $this->redisService->delete('homepage-tour-list-*');
         $trip->forceDelete();
 
         return ApiResponse::noContent();
@@ -261,6 +270,7 @@ class TripController extends Controller
     public function deleteSelectedTrips(Request $request): JsonResponse
     {
         Trip::where('agency_id', userAgency('id'))->whereIn('slug', $request->trip_slugs)->forceDelete();
+        $this->redisService->delete('homepage-tour-list-*');
 
         return ApiResponse::noContent();
     }
@@ -355,7 +365,7 @@ class TripController extends Controller
 
         $trip->is_active = 1;
         $trip->save();
-
+        $this->redisService->delete('homepage-tour-list-*');
         return ApiResponse::noContent();
     }
 
@@ -369,7 +379,7 @@ class TripController extends Controller
 
         $trip->is_active = 0;
         $trip->save();
-
+        $this->redisService->delete('homepage-tour-list-*');
         return ApiResponse::noContent();
     }
 
@@ -509,13 +519,6 @@ class TripController extends Controller
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
         ]);
-
-        /**
-         * Clear agency cache
-         */
-        $agency_cache_name = "agency_" . authUserDomainKey();
-        Cache::forget($agency_cache_name);
-
         return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }
 }

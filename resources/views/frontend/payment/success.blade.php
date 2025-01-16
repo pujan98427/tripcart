@@ -417,8 +417,10 @@
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Full Name'] }}:
                                     </span>
-                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                        {{ $traveller->honorific }}
+                                    <strong
+                                        class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]"
+                                    >
+                                        {{ $translations[$traveller->honorific] }}
                                         {{ $traveller->full_name }}
                                     </strong>
                                 </div>
@@ -481,12 +483,21 @@
                         </div>
                     </div>
                 @endif
-                <div class="max-w-[603px] px-6 mx-auto mt-6">
-                    <x-button link="true" href="{{ url('/') }}"
-                        class="font-semibold px-6 py-2.5 text-center block uppercase">
-                        {{ $translations['GO TO HOMEPAGE'] }}
-                    </x-button>
-
+                @if($customerNote)
+                <div class="max-w-[603px] mx-auto px-6 mt-6 ">
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                        <h3 class="text-tc_2xl leading-[1.5] mb-4">
+                            {{ $translations['Additional Notes'] }}
+                        </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                        <p class="mt-6">{{ $customerNote }}</p>
+                    </div>
+                @endif
+                    <div class="max-w-[603px] px-6 mx-auto mt-6">
+                        <x-button  link="true"
+                        href="{{url('/')}}" class="font-semibold px-6 py-2.5 text-center block uppercase" >
+                            {{ $translations['GO TO HOMEPAGE'] }}
+                        </x-button>
                 </div>
             </div>
         </div>

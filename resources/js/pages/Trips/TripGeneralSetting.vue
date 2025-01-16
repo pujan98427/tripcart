@@ -390,6 +390,8 @@ const updateTrip = async (payload: any): void => {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
+    }finally{
+        tripStore.$resetLoading()
     }
 };
 
@@ -643,6 +645,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }
+    tripStore.$resetLoading()
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
@@ -711,7 +714,7 @@ const selectedEditorTools = getAllTools();
                             type="text"
                             @keyup="checkSlugAvailability($event.target.value)"
                         />
-                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''">
+                        <div class="text-base-50 hover:text-primary-100 mt-1 text-sm " v-if="generalTrip.name!=''&& seoData.trip ">
                             <a target="_blank" :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`">{{ `${authStore.user.agency_domain}/${

@@ -91,5 +91,4 @@ class GlobalTripInfoController extends Controller
 
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
-
 }

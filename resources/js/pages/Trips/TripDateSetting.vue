@@ -357,6 +357,9 @@ async function saveDate(payload:any):void {
         }
         toast.error("Unable to save trip date");
     }
+    finally{
+        useTrip.$resetLoading()
+    }
 }
 
 const reformTripDates = (dates='')=>{
@@ -502,6 +505,7 @@ onUnmounted(() => {
         saveDate({is_toster:false});
         saveBlockDates();
     }
+    useTrip.$resetLoading()
 });
 async function fetchPriceCategory() {
     try{
@@ -810,7 +814,7 @@ const dayNight = ref([
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
                         >
-                            Buffer Time
+                            Cut Off Time
                             <span
                                 class=" inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                             >
@@ -819,7 +823,7 @@ const dayNight = ref([
                                     class=" !z-[99999]"
                                     :centerMode="true"
                                     :bottomMode="true"
-                                    >Buffer Time is the number of days before this trip that prevents it from being booked.</ToolTip
+                                    >Cut Off Time is the number of days before this trip that prevents it from being booked.</ToolTip
                                 >
                             </span>
                         </label>

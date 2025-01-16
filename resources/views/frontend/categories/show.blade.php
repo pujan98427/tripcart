@@ -25,7 +25,7 @@
 </style>
 @section('content')
     <div class="shadow-11">
-        @livewire('header', ['navigations' => $navigations])
+        @livewire('header')
     </div>
 
     <div class="page-banner ">

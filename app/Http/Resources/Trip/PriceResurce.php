@@ -5,7 +5,6 @@ namespace App\Http\Resources\Trip;
 use App\Models\TripPriceCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Cache;
 
 class PriceResurce extends JsonResource
 {

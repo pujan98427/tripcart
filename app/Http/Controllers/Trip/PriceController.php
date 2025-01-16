@@ -13,7 +13,6 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -145,18 +144,11 @@ class PriceController extends Controller
             $trip->deposit_type = $request->deposit_type;
             $trip->deposit_value = $request->deposit_value;
             $trip->save();
-
             DB::commit();
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
-
-        // Removed the cache of trip dates and next departure
-        $trip_date_service_cache_name = "trip_date_service_" . $trip->id;
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_" . $trip->id;
-        Cache::forget($trip_date_service_cache_name);
-        Cache::forget($trip_next_departure_service_cache_name);
 
         return ApiResponse::created('Tour price and discount created');
     }

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Services\Cache\TripCacheService;
 use App\Services\TripDate\NextDepartureService;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,10 +15,9 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
-use Illuminate\Support\Facades\Cache;
 class Trip extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Cacheable;
 
     protected $casts = [
         'age_range' => 'array',
@@ -88,6 +87,10 @@ class Trip extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
     }
 
     public function itineraries(): HasMany
@@ -222,19 +225,13 @@ class Trip extends Model
     }
     public function nextDepartures()
     {
-        $trip_next_departure_service_cache_name = "trip_next_departure_service_{$this->id}";
-        if (Cache::has($trip_next_departure_service_cache_name)) {
-            $dates = Cache::get($trip_next_departure_service_cache_name);
-        }else{
-            $pricing   = $this->prices->where('is_default', 1)->first();
+        $pricing   = $this->prices->where('is_default', 1)->first();
             $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
                     ->setBufferTime($this->buffer_time)
                     ->setTripSlug($this->slug)
                     ->queryDomain($this->agency_id)
                     ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                     ->dates($this->id,3) : '';
-            Cache::put($trip_next_departure_service_cache_name, $dates, now()->addDay());
-        }
         return $dates;
     }
 
@@ -246,15 +243,5 @@ class Trip extends Model
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
-    }
-
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByTrip($model);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByTrip($model);
-        });
     }
 }
