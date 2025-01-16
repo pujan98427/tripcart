@@ -67,7 +67,7 @@ onMounted(() => {
                         <h1 class="text-3xl">Upcoming Tours</h1>
                         <div class="flex items-center tablet-md:justify-end flex-wrap gap-3 flex-1">
                             <div
-                                class="flex items-center rounded border border-base-30"
+                                class="flex items-center rounded border border-base-30 overflow-hidden"
                             >
                                 <label
                                     v-for="(option, index) in filterOptions"
@@ -109,13 +109,13 @@ onMounted(() => {
                                 class="border rounded-lg border-base-20"
                             ></EmptyCase>
                             <div
-                                class="small-v-scroll max-[1200px]:overflow-x-auto"
+                                class="small-v-scroll max-[992px]:overflow-x-auto"
                             >
                                 <ul class="space-y-5">
                                     <li
                                         v-for="index in 5"
                                         :key="index"
-                                        class="group flex justify-between items-center gap-6 max-[1200px]:w-fit rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
+                                        class="group flex justify-between items-center w-fit tablet-md:w-full gap-6 rounded-xl px-6 py-4 border border-base-20 bg-white hover:bg-base-10 transition-colors"
                                     >
                                         <div
                                             class="text-center text-base-100 py-2 pr-6 border-r min-w-[65px] border-base-20 group-hover:text-primary-100 transition-colors"
