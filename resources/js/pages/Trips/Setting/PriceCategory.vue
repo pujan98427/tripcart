@@ -155,7 +155,7 @@ async function changeCategory(category): void {
         setTimeout(() => {
             updateCategory(category);
             processing.value.inputChange = false;
-        }, 1000);
+        }, 3000);
     }
 }
 async function updateCategory(category, condition = "field"): void {

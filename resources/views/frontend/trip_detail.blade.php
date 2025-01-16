@@ -364,33 +364,28 @@
                         </select>
                     </div> -->
                 <div class="px-8 space-y-2">
-                    @php
-                    $categories = [
-                    ['label' => 'Adult (16+ Years)', 'price' => 'from $20'],
-                    ['label' => 'Child (5-15 Years)', 'price' => 'from $45'],
-                    ['label' => 'Family', 'price' => 'from $112'],
-                    ];
-                    @endphp
-
-                    @foreach ($categories as $category)
+                    @foreach ($priceCategories as $index => $category)
                     <div class="flex items-center justify-between">
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 {{ $category['label'] }}
+                                @if ($category['age_group'])
+                                    ({{$category['age_group']}})
+                                @endif
+                                @if ($category['description'])
                                 <span
                                     class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
                                     <x-svgs.TooltipSvg />
-
                                     <span
                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                         <span
                                             class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
                                         <span>
-                                            Ipsum tempus vehicula hendrerit libero tristique et platea vitae donec
-                                            maecenas egestas.
+                                            {{$category['description']}}
                                         </span>
                                     </span>
                                 </span>
+                                @endif
                             </label>
                             <span class="text-tc_xs block ">{{ $category['price'] }}</span>
                         </div>
@@ -586,7 +581,6 @@
                 },
                 close(focusAfter = null) {
                     this.open = false;
-                    // if (focusAfter) focusAfter.focus();
                 },
                 selectTime(time) {
                     this.close();
@@ -598,7 +592,7 @@
                     let [hour, minute] = time.split(':');
                     hour = parseInt(hour, 10);
                     const meridian = hour >= 12 ? 'PM' : 'AM';
-                    hour = hour % 12 || 12; // Convert to 12-hour format
+                    hour = hour % 12 || 12;
                     return `${hour}:${minute} ${meridian}`;
                 },
             };
