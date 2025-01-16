@@ -17,6 +17,7 @@ class TravelerResource extends JsonResource
         return [
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
+            'full_name' => $this->first_name.$this->last_name,
             'email' => $this->email,
             'notes' => $this->notes,
             'is_lead_traveler' => (bool)$this->is_lead_traveler

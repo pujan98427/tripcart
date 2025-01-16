@@ -42,7 +42,7 @@ class CustomPaymentService
     }
     public function details(string $paymentCode): array
     {
-        $payment = CustomPayment::select('payment_flag', 'title', 'currency', 'amount', 'status')->where('payment_code', $paymentCode)->first();
+        $payment = CustomPayment::select('payment_flag', 'title', 'currency', 'amount', 'status','created_at as booked_at')->where('payment_code', $paymentCode)->first();
         if ($payment) {
             $booking = $this->getResourceWithTravelersByFlag($payment->payment_flag);
             if ($booking['data']) {
@@ -159,7 +159,7 @@ class CustomPaymentService
             case 'bok':
                 return [
                     'type' => 'custom-booking',
-                    'data' => CustomBooking::with(['trip', 'generalTravelers'])
+                    'data' => CustomBooking::with(['trip','leadTraveler', 'generalTravelers'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
@@ -167,7 +167,7 @@ class CustomPaymentService
             case 'inv':
                 return [
                     'type' => 'invoice',
-                    'data' => CustomInvoice::with(['generalTravelers'])
+                    'data' => CustomInvoice::with(['leadTraveler','generalTravelers'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];

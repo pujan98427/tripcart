@@ -161,23 +161,19 @@ function paginationData(pagination_param, page_no) {
                                 <template v-for="(item, index) in bookings.data" :key="index">
                                     <template v-if="item.booking">
                                         <tr class="rounded-2xl border-b border-base-20 last:border-b-0" >
-                                        <td class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <router-link
-                                                class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                to="#"
-                                            >#{{ item.id }}</router-link
-                                            >
+                                        <td class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle">
+                                           #{{ index + 1 }}
                                         </td>
-                                        <!-- :to="{
-                                                    name: 'single-booking-report',
-                                                    params: {
-                                                        slug: booking.booking_code,
-                                                    },
-                                                }" -->
+                                        
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                                             <router-link
                                                 class="align-middle hover:text-primary-100 inline-block overflow-hidden"
-                                               to="#"
+                                                :to="{
+                                                    name: 'custom-booking-show',
+                                                    params: {
+                                                        code: item.payment_code,
+                                                    },
+                                                }" 
                                             >
                                             {{ item.booking.lead_traveler.name }}
                                         </router-link>
@@ -196,7 +192,7 @@ function paginationData(pagination_param, page_no) {
                                             {{ accountStore.companyProfile.currency}} {{ item.amount }}
                                         </td>
                                      
-                                        <td class="px-6 py-4  text-sm whitespace-nowrap">
+                                        <td class="px-6 py-4  text-sm text-center whitespace-nowrap">
                                             {{ item.created_at }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
@@ -216,23 +212,19 @@ function paginationData(pagination_param, page_no) {
                                     </template>
                                     <template v-if="item.invoice">
                                         <tr class="rounded-2xl border-b border-base-20 last:border-b-0" >
-                                        <td class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <router-link
-                                                class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                to="#"
-                                            >#{{ item.id }}</router-link
-                                            >
+                                        <td class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle">
+                                            #{{ index + 1 }}
                                         </td>
-                                        <!-- :to="{
-                                                    name: 'single-booking-report',
-                                                    params: {
-                                                        slug: booking.booking_code,
-                                                    },
-                                                }" -->
+                                  
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                                             <router-link
                                                 class="align-middle hover:text-primary-100 inline-block overflow-hidden"
-                                               to="#"
+                                                :to="{
+                                                    name: 'custom-booking-show',
+                                                    params: {
+                                                        code: item.payment_code,
+                                                    },
+                                                }" 
                                             >
                                             {{ item.invoice.lead_traveler.name }}
                                         </router-link>
@@ -251,7 +243,7 @@ function paginationData(pagination_param, page_no) {
                                             {{ accountStore.companyProfile.currency}} {{ item.amount }}
                                         </td>
                                      
-                                        <td class="px-6 py-4  text-sm whitespace-nowrap">
+                                        <td class="px-6 py-4  text-sm text-center whitespace-nowrap">
                                             {{ item.created_at }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">

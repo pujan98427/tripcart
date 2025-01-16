@@ -23,3 +23,6 @@ export async function updateCustomBooking(bookingCode, payload) {
 export async function customBookingLists(filter) {
     return await Api().post("/custom-payments/filters", filter);
 }
+export async function getBookingBySlug(payment_code) {
+    return await Api().get(`/custom-payments/${payment_code}/details`);
+}
