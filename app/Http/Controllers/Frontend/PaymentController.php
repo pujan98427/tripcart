@@ -97,11 +97,11 @@ class PaymentController extends Controller
             if ($couponLog) {
                 $couponLog->is_used = true;
                 $couponLog->save();
-            }
 
-            $coupon = Coupon::find($couponLog->coupon_id);
-            if ($coupon) {
-                $coupon->increment('usage_count');
+                $coupon = Coupon::find($couponLog->coupon_id);
+                if ($coupon) {
+                    $coupon->increment('usage_count');
+                }
             }
         }
 
