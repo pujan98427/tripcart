@@ -34,6 +34,7 @@ class CustomBookingController extends Controller
     }
     public function update($paymentType, $bookingCode, CustomBookingRequest $request)
     {
+        // dd($request->all());
         return $this->customBookingService->updatePayment($paymentType, $bookingCode, $request);
     }
 }

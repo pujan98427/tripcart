@@ -63,9 +63,9 @@ class CustomBookingService
         $customBooking = $this->customBookingRepository->createCustomBooking($paymentType, $request);
         if ($customBooking) {
             $paymentLink = trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$customBooking->payment_flag";
-            if($paymentType=='custom-booking'){
+            if ($paymentType == 'custom-booking') {
                 $bookingCode = $customBooking->booking_code;
-            }else if($paymentType=='invoice'){
+            } else if ($paymentType == 'invoice') {
                 $bookingCode = $customBooking->invoice_code;
             }
             return ApiResponse::success(['booking_code' => $bookingCode, 'payment_link' => $paymentLink], "The payment link has been successfully created.");
@@ -76,9 +76,9 @@ class CustomBookingService
     {
         $customBooking = $this->customBookingRepository->updatePayment($paymentType, $bookingCode, $request);
         if ($customBooking) {
-            if($paymentType=='custom-booking'){
+            if ($paymentType == 'custom-booking') {
                 $bookingCode = $customBooking->booking_code;
-            }else if($paymentType=='invoice'){
+            } else if ($paymentType == 'invoice') {
                 $bookingCode = $customBooking->invoice_code;
             }
             $paymentLink = trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$customBooking->payment_flag";

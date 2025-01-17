@@ -204,10 +204,6 @@ watch(
                                                     class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
-                                            <span
-                                                class="inline-flex items-center gap-1"
-                                                >Title
-                                            </span>
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
@@ -218,6 +214,14 @@ watch(
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Email
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1"
+                                                >Title
+                                            </span>
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
@@ -281,31 +285,23 @@ watch(
                                                                 v-model="
                                                                     checkedPayments
                                                                 "
-                                                                :disabled="payment.current_travelers"
+                                                                :disabled="
+                                                                    payment.current_travelers
+                                                                "
                                                             />
                                                             <label
                                                                 :for="
                                                                     payment.booking_code
                                                                 "
-                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer" :disabled="payment.current_travelers"
+                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                :disabled="
+                                                                    payment.current_travelers
+                                                                "
                                                             ></label>
                                                         </span>
-                                                        <router-link
-                                                            class="line-clamp-2 hover:text-primary-100"
-                                                            :to="{
-                                                                name: 'custom-payment-update',
-                                                                params: {
-                                                                    code: payment.booking_code,
-                                                                },
-                                                            }"
-                                                        >
-                                                            {{
-                                                                payment.trip
-                                                                    .name
-                                                            }}
-                                                        </router-link>
                                                     </div>
                                                 </td>
+
                                                 <td
                                                     class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[160px] text-sm text-base-70 text-left"
                                                 >
@@ -332,6 +328,21 @@ watch(
                                                                 ?.email
                                                         }}
                                                     </span>
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[160px] text-sm text-base-70 text-left"
+                                                >
+                                                    <router-link
+                                                        class="line-clamp-2 hover:text-primary-100"
+                                                        :to="{
+                                                            name: 'custom-payment-update',
+                                                            params: {
+                                                                code: payment.booking_code,
+                                                            },
+                                                        }"
+                                                    >
+                                                        {{ payment.trip.name }}
+                                                    </router-link>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-sm text-base-70 text-center"
@@ -403,7 +414,10 @@ watch(
                                                                 Edit
                                                             </span>
                                                         </router-link>
-                                                        <button v-if="!payment.current_travelers"
+                                                        <button
+                                                            v-if="
+                                                                !payment.current_travelers
+                                                            "
                                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 toggleDeleteModal(

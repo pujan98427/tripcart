@@ -343,6 +343,7 @@ export const customPayment = defineStore("customPayment", () => {
         validationErrors.value = {};
         loadingStatus.value.booking = true;
         try {
+            console.log(formField.value);
             const response = await updateCustomBooking(`${currentTab.value}/${bookingCode.value}`, formField.value);
             toast.success(response?.data?.message);
             paymentLink.value = response.data?.data?.payment_link;
