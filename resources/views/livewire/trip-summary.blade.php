@@ -129,29 +129,23 @@
             </div>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
-        <div class="space-y-2">
+        <div class="space-y-2" x-data="{coupon:false}">
 
             {{-- Coupon discount --}}
             @if ($selectedCoupon)
                 <?php $selectedCoupon = json_decode($selectedCoupon); ?>
-                <div
-                    class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded">
+                <div x-show="$selectedCoupon" x-cloak 
+                    class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform scale-90"
+                    x-transition:enter-end="opacity-100 transform scale-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100 transform scale-100"
+                    x-transition:leave-end="opacity-0 transform scale-90"
+                    >
                     <div class="flex items-center gap-2 discount-content">
-                        <span class="inline-flex tick">
-                            <svg width="32" height="31" viewBox="0 0 32 31" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <mask id="mask0_8335_29141" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0"
-                                    y="0" width="32" height="31">
-                                    <path
-                                        d="M15.9996 29.8158C17.891 29.8181 19.7642 29.4467 21.5116 28.7229C23.259 27.9991 24.8461 26.9371 26.1818 25.5981C27.5209 24.2623 28.5829 22.6752 29.3067 20.9278C30.0305 19.1804 30.4019 17.3072 30.3996 15.4158C30.4019 13.5244 30.0305 11.6512 29.3067 9.90385C28.5829 8.15646 27.5209 6.56931 26.1818 5.23358C24.8461 3.8945 23.259 2.83254 21.5116 2.10872C19.7642 1.38491 17.891 1.01349 15.9996 1.01583C14.1082 1.01349 12.235 1.38491 10.4876 2.10872C8.74025 2.83254 7.1531 3.8945 5.81738 5.23358C4.47829 6.56931 3.41634 8.15646 2.69252 9.90385C1.9687 11.6512 1.59729 13.5244 1.59962 15.4158C1.59729 17.3072 1.9687 19.1804 2.69252 20.9278C3.41634 22.6752 4.47829 24.2623 5.81738 25.5981C7.1531 26.9371 8.74025 27.9991 10.4876 28.7229C12.235 29.4467 14.1082 29.8181 15.9996 29.8158Z"
-                                        fill="white" stroke="white" stroke-width="2" stroke-linejoin="round" />
-                                    <path d="M10 15.4158L14 19.4158L22 11.4158" stroke="black" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </mask>
-                                <g mask="url(#mask0_8335_29141)">
-                                    <path d="M-1.27979 -1.86417H33.2802V32.6958H-1.27979V-1.86417Z" fill="#12B76A" />
-                                </g>
-                            </svg>
+                        <span class="inline-flex tick text-white bg-alert-green rounded-full w-8 h-8 items-center justify-center ">
+                            <x-svgs.CheckedSmallSvg />
                         </span>
                         <div class="space-y-0.5">
                             <span
@@ -166,7 +160,7 @@
                             </span>
                         </div>
                     </div>
-                    <button class="text-alert-red p-1 close-btn" href="#" wire:click="removeCoupon">
+                    <button class="text-alert-red hover:opacity-80 p-1 close-btn" href="#" wire:click="removeCoupon,coupon=false ">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
                             <path d="M17 7.41583L7 17.4158M7 7.41583L17 17.4158" stroke="#F04438" stroke-width="2"
@@ -175,27 +169,39 @@
                     </button>
                 </div>
             @else
-                <div class="discount-field-wrapper">
+                <div class="discount-field-wrapper" x-show="$selectedCoupon" >
                     <span
-                        class="text-tc_xs leading-6 text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2">
+                        class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2" x-show="!coupon" @click="coupon = !coupon" >
                         {{ $translations['Have a discount coupon?'] }}</span>
-                    <div class="relative">
+                    <div class="relative" x-show="coupon" x-cloak
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-90"
+                        x-transition:enter-end="opacity-100 transform scale-100"
+                        x-transition:leave="transition ease-in duration-300"
+                        x-transition:leave-start="opacity-100 transform scale-100"
+                        x-transition:leave-end="opacity-0 transform scale-90"
+                    >
                         <input value="" type="text" name="" id=""
                             placeholder="Add discount code"
                             class="text-tc_sm coupon-input leading-6 bg-[rgb(var(--base-color-10))] border border-[rgb(var(--base-color-20)] rounded w-full py-3 pl-3.5 pr-16"
                             wire:model="couponCode" />
                         <button
                             class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
-                            wire:click="applyDiscountCoupon">Apply</button>
+                            wire:click="applyDiscountCoupon" x-click>Apply</button>
                     </div>
 
                 </div>
             @endif
-            @if ($couponAlertMessage)
-                <div>
+            
+                <div x-show="$couponAlertMessage" x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 transform scale-90"
+                x-transition:enter-end="opacity-100 transform scale-100"
+                x-transition:leave="transition ease-in duration-300"
+                x-transition:leave-start="opacity-100 transform scale-100"
+                x-transition:leave-end="opacity-0 transform scale-90">
                     <p class="text-alert-red text-tc_xs my-2">{{ $couponAlertMessage }}</p>
                 </div>
-            @endif
+          
             {{-- Coupon discount end --}}
             <div class="border-b border-[rgb(var(--base-color-30))] !my-3"></div>
 
