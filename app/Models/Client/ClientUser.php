@@ -29,4 +29,9 @@ class ClientUser extends Authenticatable
     {
         return $this->belongsTo(Agency::class);
     }
+
+    public function clientUserAddress()
+    {
+        return $this->hasOne(ClientUserAddress::class);
+    }
 }
