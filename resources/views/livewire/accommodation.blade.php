@@ -128,6 +128,7 @@
                     </div>
                     <div class="px-8 mt-6 editor-content">
                         <div id="editorjs"></div>
+                        <textarea hidden id="blocks">{{ isset($tripRooms[$selectedRoomIndex]["global_room_setting"]["long_description"]) ? json_encode($tripRooms[$selectedRoomIndex]["global_room_setting"]["long_description"]) : "" }}</textarea>
                     </div>
 
                 </div>
@@ -137,13 +138,12 @@
 
 </div>
 @push('scripts')
-    @vite("resources/js/editor.js")
 
     <script>
         // Call the initializeEditor function
         document.addEventListener('DOMContentLoaded', () => {
             Livewire.on('accommodationDetailToggleEvent', (data) => {
-                initializeCheckoutEditor(data[0]);
+                reInitializeEditor(data[0]);
             });
         });
     </script>
