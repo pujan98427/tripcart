@@ -330,7 +330,7 @@
     <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
-            <div x-data="initializeData({{json_encode($priceCategories)}})"
+            <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
                 @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                 class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
@@ -423,7 +423,7 @@
                         <span class="text-alert-red">*</span>
                     </label>
                     <div class="mt-3">
-                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" />
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent"/>
                     </div>
                 </div>
 
@@ -524,91 +524,75 @@
 <script>
     let recaptchaLoaded = false;
 
-        function loadRecaptcha() {
-            if (!recaptchaLoaded) {
-                let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
-                script.defer = true;
-                document.body.appendChild(script);
-                recaptchaLoaded = true; // Ensure the script is only loaded once
-            }
+    function loadRecaptcha() {
+        if (!recaptchaLoaded) {
+            let script = document.createElement('script');
+            script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
+            script.defer = true;
+            document.body.appendChild(script);
+            recaptchaLoaded = true; // Ensure the script is only loaded once
         }
+    }
 
-        // Callback function to render reCAPTCHA instances dynamically
-        function onRecaptchaLoadCallback() {
-            if (typeof grecaptcha !== 'undefined') {
-                // Find all elements with the .g-recaptcha class
-                document.querySelectorAll('.g-recaptcha').forEach((element) => {
-                    const sitekey = element.getAttribute('data-sitekey');
-                    const formId = element.getAttribute('data-form-id');
+    // Callback function to render reCAPTCHA instances dynamically
+    function onRecaptchaLoadCallback() {
+        if (typeof grecaptcha !== 'undefined') {
+            // Find all elements with the .g-recaptcha class
+            document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                const sitekey = element.getAttribute('data-sitekey');
+                const formId = element.getAttribute('data-form-id');
 
-                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
-                    if (element && sitekey && !element.getAttribute('data-rendered')) {
-                        grecaptcha.render(element, {
-                            'sitekey': sitekey
-                        });
+                // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                if (element && sitekey && !element.getAttribute('data-rendered')) {
+                    grecaptcha.render(element, {
+                        'sitekey': sitekey
+                    });
 
-                        // Mark the element as rendered to avoid duplicate renders
-                        element.setAttribute('data-rendered', 'true');
-                    }
-                });
-            } else {
-                console.log("grecaptcha is not defined");
-            }
-        }
-
-        function onSubmitCustomForm{{ $formId }}(token) {
-            document.getElementById(`CustomForm{{ $formId }}`).submit();
-        }
-        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
-            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
-        }
-
-        function timeComponent() {
-            return {
-                open: false,
-                toggle() {
-                    this.open = !this.open;
-                    if (this.open) {
-                        this.$refs.button1.focus();
-                    } else {
-                        this.close();
-                    }
-                },
-                close(focusAfter = null) {
-                    this.open = false;
-                },
-                selectTime(time) {
-                    this.close();
-                },
-                formatTimeWithMeridian(time) {
-                    if (time === 'Time') {
-                        return "{{ $translations['Time'] }}";
-                    }
-                    let [hour, minute] = time.split(':');
-                    hour = parseInt(hour, 10);
-                    const meridian = hour >= 12 ? 'PM' : 'AM';
-                    hour = hour % 12 || 12;
-                    return `${hour}:${minute} ${meridian}`;
-                },
-            };
-        }
-        function counterInitialization(category) {
-            return {
-                label:category.label,
-                count: category.counter, 
-                animating: false, 
-                updateCounter(counter) {
-                    this.count = Math.max(0, counter); 
-                    this.animating = true; 
-                    setTimeout(() => {
-                        this.animating = false;
-                    }, 300);
+                    // Mark the element as rendered to avoid duplicate renders
+                    element.setAttribute('data-rendered', 'true');
                 }
-            };
+            });
+        } else {
+            console.log("grecaptcha is not defined");
         }
+    }
 
+    function onSubmitCustomForm{{ $formId }}(token) {
+        document.getElementById(`CustomForm{{ $formId }}`).submit();
+    }
+    function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+        document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
+    }
 
+    function timeComponent() {
+        return {
+            open: false,
+            toggle() {
+                this.open = !this.open;
+                if (this.open) {
+                    this.$refs.button1.focus();
+                } else {
+                    this.close();
+                }
+            },
+            close(focusAfter = null) {
+                this.open = false;
+            },
+            selectTime(time) {
+                this.close();
+            },
+            formatTimeWithMeridian(time) {
+                if (time === 'Time') {
+                    return "{{ $translations['Time'] }}";
+                }
+                let [hour, minute] = time.split(':');
+                hour = parseInt(hour, 10);
+                const meridian = hour >= 12 ? 'PM' : 'AM';
+                hour = hour % 12 || 12;
+                return `${hour}:${minute} ${meridian}`;
+            },
+        };
+    }
 
     function initializeData(priceCategories) {
         return {
@@ -628,7 +612,7 @@
                     setTimeout(() => {
                         this.animating = false;
                     }, 300);
-                    updateCounter(label, value);
+                    this.$dispatch('counter-event-updated', this.counterEvent);
                 }
             }
         };
@@ -647,11 +631,6 @@
             acc[key] = item.counter || 0;
             return acc;
         }, {});
-    }
-
-    function updateCounter(label, value) {
-        console.log(`Counter updated: ${label} = ${value}`);
-        // Add logic here
     }
 </script>
 @vite("resources/js/multi_editor.js")

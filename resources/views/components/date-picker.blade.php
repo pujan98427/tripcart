@@ -1,6 +1,7 @@
 <div
-    x-data="app(@js($dates), @js($currency))"
+    x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
+    @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
     <div class="relative z-[1]">
@@ -166,9 +167,10 @@
         "{{ $translations['Sat'] }}",
     ];
 
-    function app(dates, currency) {
+    function app(dates, currency, counterEvent) {
         return {
             price: '',
+            counterEvent: counterEvent,
             showDatepicker: false,
             datepickerValue: '',
             selectedDate: '',
@@ -291,6 +293,9 @@
                     this.month++;
                 }
                 this.getNoOfDays();
+            },
+            validateAvailability(counterEvent) {
+                console.log('Validating availability with:', counterEvent);
             },
         };
     }
