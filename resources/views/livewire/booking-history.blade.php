@@ -1,4 +1,4 @@
-<div class="" x-data="initBookingHistory()">
+ <div class="" x-data="initBookingHistory()">
     <template x-for="(booking, index) in bookings">
         <div class="">
             <div class="bg-[rgb(var(--white-color))] booking-list-item">
@@ -30,7 +30,7 @@
                         <div
                             class="tablet-md:max-w-[651px] w-full flex-1 max-md:border-r-0 tablet-md:border-r border-[rgb(var(--base-color-20))] tablet-md:max-xl:pr-6 tablet-md:max-xl:mr-6 xl:pr-11 xl:mr-11 "
                         >
-                            <h3 class="text-tc_2xl tour-title">
+                            <h3 class="text-tc_2xl tour-title leading-9">
                                 <a
                                     :href="booking.tripUrl"
                                     aria-label="link"
@@ -44,16 +44,16 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class="tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Departure:</span>
-                                    <span class="font-semibold" x-text="booking.departure_date"></span>
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Departure:</span>
+                                    <span class="font-semibold text-[rgb(var(--base-color-100))] leading-6" x-text="booking.departure_date"></span>
                                 </div>
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class=" tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">
                                         Booking Status:
                                     </span>
-                                    <span class="font-semibold "
+                                    <span class="font-semibold leading-6"
                                           :class="{'text-alert-yellow': booking.status === 'Partial Paid', 'text-success': booking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(booking.status)}"
                                           x-text="booking.status">
                                     </span>
@@ -61,11 +61,11 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list"
                                 >
-                                    <span class="tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px] text-tc_sm">
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px] text-tc_sm">
                                         Total:
                                     </span>
                                     <span
-                                        class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                         x-text="booking.total"
                                     >
                                     </span>
@@ -73,9 +73,9 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class="tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Deposit:</span>
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Deposit:</span>
                                     <span
-                                        class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                         x-text="'-'+booking.deposit"
                                     >
                                     </span>
@@ -83,9 +83,9 @@
                                 <div
                                     class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                 >
-                                    <span class="tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Amount Due:</span>
+                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Amount Due:</span>
                                     <span
-                                        class="font-semibold text-[rgb(var(--base-color-100))]"
+                                        class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
                                         x-text="booking.due"
                                     >
                                     </span>
@@ -105,7 +105,7 @@
                 </div>
                 <template x-if="booking.due_amount > 0">
                     <div
-                        class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm flex py-3 w-full px-6 gap-3 border border-alert-yellow rounded-lg"
+                        class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm flex py-4 w-full px-6 gap-3 border border-alert-yellow rounded-lg"
                     >
                         <span class="">
                             <svg
@@ -128,7 +128,7 @@
                                 </defs>
                             </svg>
                         </span>
-                        <span class="text-[rgb(var(--base-color-100))]">
+                        <span class="text-[rgb(var(--base-color-100))] leading-6">
                             Due
                             <strong class="font-semibold" x-text="booking.due"></strong>
                             needs to be paid by

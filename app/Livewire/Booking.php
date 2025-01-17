@@ -28,7 +28,7 @@ class Booking extends Component
                 $booking->deposit          = $agency->currency.round($booking->paid_amount); // Add deposit attribute with agency currency
                 $booking->due              = $agency->currency.round($booking->amount - $booking->paid_amount); // Add due attribute with agency currency
                 $booking->due_amount       = $booking->amount - $booking->paid_amount; // Add due_amount attribute
-                $booking->mobile_thumbnail = DIRECTORY_SEPARATOR.$booking->trip->defaultImage->image->thumbnail; // Add mobile_thumbnail attribute
+                $booking->mobile_thumbnail = DIRECTORY_SEPARATOR.$booking->trip->defaultImage?->image->thumbnail; // Add mobile_thumbnail attribute
                 $booking->travellers       = $booking->travellers->map(function ($traveller) {
                     $traveller->date_of_birth = $traveller->dob->format('M d, Y');
                     return $traveller;

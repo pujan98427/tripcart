@@ -49,7 +49,7 @@
             </div>
             <a
                 href=""
-                class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_xs py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold"
+                class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_sm leading-4 py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold"
             >
                 Pay now
             </a>
@@ -104,7 +104,9 @@
                     </div>
                     <div class="">
                         <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                            <x-svgs.ArrowCircleRightSvg />
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#2A85FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                         </span>
                     </div>
                     <div class="max-w-[156px]">

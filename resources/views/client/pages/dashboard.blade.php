@@ -6,14 +6,14 @@
     <div class="" x-data="tabs()">
         <div class="header-bg bg-base-10">
             <div class="container-1320 mx-auto pt-8  md:pt-14 ">
-                <div class="pb-16 md:pb-24 flex sm:items-center gap-4 flex-col sm:flex-row">
+                <div class="pb-16 md:pb-16 flex sm:items-center gap-4 flex-col sm:flex-row">
                     <div class="flex-1">
                         <h1 class="text-tc_6xl">My Account</h1>
-                        <strong
-                            class="text-tc_2xl inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
+                        <span
+                            class="text-tc_2xl font-semibold inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
                         >
                             Hello {{ authClientUser('first_name') }}!
-                        </strong>
+                        </span>
                         <p class="mt-2 sm:mt-3 text-[rgb(var(--base-color-100))]">
                             You can manage your booking and profile from here.
                         </p>
