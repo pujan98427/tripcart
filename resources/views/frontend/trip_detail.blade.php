@@ -362,10 +362,7 @@
                     <div class="flex items-center justify-between">
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                <span x-text="category.label"></span>
-                                <template x-if="pCategories[category.label.replaceAll(' ', '')]">
-                                    <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
-                                </template>                                
+                                <span x-text="category.label"></span> 
                                 <template x-if="category.age_group">
                                     <span x-text="category.age_group"></span>
                                 </template>
@@ -385,7 +382,11 @@
                                 </template>
                             
                             </label>
-                            <span class="text-tc_xs block " x-text="category.price"></span>
+                            <template x-if="pCategories[category.label.replaceAll(' ', '')]">
+                                <span class="text-tc_xs block">                                
+                                    from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+                                </span>
+                            </template>   
                         </div>
                         <div >
                             <div class="flex items-center gap-3">
