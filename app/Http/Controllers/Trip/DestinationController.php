@@ -42,7 +42,7 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
-        $this->redisService->delete('homepage-destination-list-*');
+        $this->redisService->flushAll('homepage-destination-list-*');
         return ApiResponse::success([
             'label'        => $destination->name,
             'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
@@ -79,7 +79,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
-        $this->redisService->delete('homepage-destination-list-*');
+        $this->redisService->flushAll('homepage-destination-list-*');
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
@@ -91,7 +91,7 @@ class DestinationController extends Controller
                 ['galleryable_id', $destination->id],
                 ['galleryable_type', TripDestination::class],
             ])->delete();
-            $this->redisService->delete('homepage-destination-list-*');
+            $this->redisService->flushAll('homepage-destination-list-*');
             $destination->delete();
         }
 
@@ -129,7 +129,7 @@ class DestinationController extends Controller
         if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-        $this->redisService->delete('homepage-destination-list-*');
+        $this->redisService->flushAll('homepage-destination-list-*');
         ApiResponse::noContent();
     }
 

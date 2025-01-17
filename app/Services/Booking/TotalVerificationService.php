@@ -91,7 +91,8 @@ class TotalVerificationService
         $crossedPrice = $filteredDatePrice->crossed_price;
 
         foreach ($groupDiscounts as $discount) {
-            if ($travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
+//            for group range discount where group name is null
+            if (is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
                 $this->total += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
                     $discountAmount = ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
@@ -99,9 +100,8 @@ class TotalVerificationService
                 }
                 return;
             }
-
-            //            for group size discount
-            if (!is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+//            for group size discount where group name is not null
+            if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
                 $this->total    += (int) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
                     $this->discount += ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
