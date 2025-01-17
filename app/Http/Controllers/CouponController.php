@@ -71,8 +71,8 @@ class CouponController extends Controller
         $coupon->code = $request->code;
         $coupon->value = $request->value;
         $coupon->value_type = $request->value_type;
-        $coupon->start_date = !blank($request->start_date) ? Carbon::parse($request->start_date)->format('Y-m-d H:i:s') : null;
-        $coupon->end_date = !blank($request->end_date) ? Carbon::parse($request->end_date)->format('Y-m-d H:i:s') : null;
+        $coupon->start_date = !blank($request->start_date) ? Carbon::parse($request->start_date)->format('Y-m-d') : null;
+        $coupon->end_date = !blank($request->end_date) ? Carbon::parse($request->end_date)->format('Y-m-d') : null;
         $coupon->usage_limit = $request->usage_limit;
         $coupon->required_trips = !blank($requiredTrips) ? json_encode($requiredTrips) : null;
         $coupon->excluded_trips = !blank($excludedTrips) ? json_encode($excludedTrips) : null;

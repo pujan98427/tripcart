@@ -92,14 +92,18 @@ class PaymentController extends Controller
 
         // update CouponUseLog status
         if ($paymentDetail) {
-            CouponUseLog::where('booking_id', $paymentDetail->booking_id)->update(['is_used' => true]);
+            $couponLog = CouponUseLog::where('booking_id', $paymentDetail->booking_id)->first();
+            $couponLog->is_used = true;
+            $couponLog->save();
+            $coupon = Coupon::find($couponLog->coupon_id);
+            $coupon->increment('usage_count');
         }
 
         $agency = agency();
         if (!$paymentDetail && isset($payment->booking->trip->slug)) {
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
-        $booking = Booking::with(['trip','travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['trip', 'travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
         try {
@@ -119,7 +123,7 @@ class PaymentController extends Controller
             // if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource","authorize_net"])) && $booking->deposit_amount == 0) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net"])) && $booking->deposit_amount == 0) {
                 $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
             }
 
