@@ -51,16 +51,6 @@
                     </span>
                 </div>
                 @endif
-                @if($detail->time)
-                <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                    <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
-                    <span
-                        class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
-                    >
-                    {{\Carbon\Carbon::createFromFormat('H:i:s', $detail->time)->format('h:i A')}}
-                    </span>
-                </div>
-                @endif
                 @if($detail->start_at)
                 <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">
@@ -80,6 +70,16 @@
                         class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                     >
                     {{\Carbon\Carbon::createFromFormat('Y-m-d', $detail->end_at)->format('d M, Y')}}
+                    </span>
+                </div>
+                @endif
+                @if($detail->time)
+                <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
+                    <label class="max-w-[130px] w-full" for="">{{ $translations['Time'] }}:</label>
+                    <span
+                        class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
+                    >
+                    {{\Carbon\Carbon::createFromFormat('H:i:s', $detail->time)->format('h:i A')}}
                     </span>
                 </div>
                 @endif
