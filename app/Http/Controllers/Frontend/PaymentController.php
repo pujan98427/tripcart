@@ -173,13 +173,18 @@ class PaymentController extends Controller
                 return redirect()->to(route('payments.fail'));
             }
 
-            $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
-            $paymentLabel = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
+            $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->select('name','id')->first();
+            $paymentLabelData = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
+            if ($paymentLabelData) {
+                $paymentLabel = $paymentLabelData->payment_label;
+            }else{
+                $paymentLabel = $paymentProcessor->name;
+            }
             $currency = $agency->currency;
             $navigations = $agency->navigationMenuProvider();
 
             if ($paymentDetail) {
-                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel->payment_label, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
 
                 // Updating the booked seats count of the trip for specific date
                 if ($booking->is_payment_settled || $booking->paid_amount > 0) {
@@ -191,7 +196,7 @@ class PaymentController extends Controller
                 return view('frontend.payment.success', [
                     'payment'          => $paymentDetail,
                     'booking'          => $booking,
-                    'paymentProcessor' => $paymentLabel->payment_label,
+                    'paymentProcessor' => $paymentLabel,
                     'endsOn'           => $endsOn,
                     'trip'             => $trip,
                     'travellerSum'     => $travellerSumAmount,
