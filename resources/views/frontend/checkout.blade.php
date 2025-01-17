@@ -294,14 +294,15 @@
                                             {{ $translations['Book Now'] }}
                                         </x-button>
                                         @if ($show_authorize_button)
+                                            <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
                                             <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI" data-billingaddressoptions="{'show':true, 'required':false}" data-apiloginid="{{ $authorize_net_keys['loginId'] }}" data-clientkey="{{ $authorize_net_keys['clientKey'] }}" data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}" data-acceptuiformheadertxt="{{ $translations['Card Information'] }}" data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}" data-responsehandler="anetResponseHandler" style="display: none;">
-                                                <input class="hidden" type="text" id="transaction_details" name="transaction_details"/>
                                                 {{ $translations['Book Now'] }}
                                             </x-button>
                                         @endif
                                     </div>
                                 @endif
                             </form>
+                            <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -356,7 +357,7 @@
         }
         function paymentFormUpdate(opaqueData) {
             document.querySelector('#paymentButton').style.display = 'block';
-            document.querySelector('#AcceptUI').style.display = 'none';
+            document.querySelector('#Authorize-net').style.display = 'none';
             document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
             document.getElementById('checkout-form').submit();
         }
@@ -531,19 +532,26 @@
                     if (type=='authorize_net') {
                         if (!validationCheck()) {
                             document.querySelector('#paymentButton').style.display = 'none';
-                            document.querySelector('#AcceptUI').style.display = 'block';
+                            document.querySelector('#Authorize-net').style.display = 'block';
                         }else{
                             clearFormData();
                             document.querySelector('#paymentButton').style.display = 'none';
-                            document.querySelector('#AcceptUI').style.display = 'block';
+                            document.querySelector('#Authorize-net').style.display = 'block';
                         }
                     } else {
-                        document.querySelector('#AcceptUI').style.display = 'none';
+                        document.querySelector('#Authorize-net').style.display = 'none';
                         document.querySelector('#paymentButton').style.display = 'block';
                     }
                     Livewire.dispatch('change-payment-method', {
                         type: type,
                     });
             }
+            document.querySelector('#Authorize-net').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!validationCheck()) {
+
+                    document.querySelector('#AcceptUI').click();
+                }
+            });
     </script>
 @endpush
