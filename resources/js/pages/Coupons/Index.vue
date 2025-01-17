@@ -211,7 +211,7 @@ watch(
                                             </div>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Status
                                         </th>
@@ -221,12 +221,12 @@ watch(
                                             Code
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Amount
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Uses
                                         </th>
@@ -301,7 +301,7 @@ watch(
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-6 py-4 whitespace-nowrap text-center">
                                             <span
                                                 v-if="coupon.is_expired"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
@@ -349,7 +349,7 @@ watch(
                                             </button>
                                         </td>
                                         <td
-                                            class="px-6 py-4 whitespace-nowrap text-base-70"
+                                            class="px-6 py-4 whitespace-nowrap text-center text-base-70"
                                         >
                                             <span>
                                                 {{
@@ -367,7 +367,7 @@ watch(
                                             </span>
                                         </td>
                                         <td
-                                            class="px-6 py-4 whitespace-nowrap text-base-70"
+                                            class="px-6 py-4 whitespace-nowrap text-center text-base-70"
                                         >
                                             <span
                                                 >{{ coupon.usage_count }}/{{
