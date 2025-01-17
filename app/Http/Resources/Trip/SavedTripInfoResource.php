@@ -25,7 +25,7 @@ class SavedTripInfoResource extends JsonResource
                 'value' => $this->value,
             ];
         }else{
-            return [];
+            return false;
         }
     }
 }
