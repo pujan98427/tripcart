@@ -209,7 +209,7 @@
             <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name">
                 Everest Base Camp Trek: See the Majestic Mt. Everest
             </h4>
-            <x-button class="mt-4 inline-block px-6 py-3.5" :link='true'>View Trip</x-button>
+            <x-button class="mt-4 inline-block px-6 py-3.5" target="_blank" :link='true' x-bind:href="selectedBooking.tripUrl">View Trip</x-button>
 
             <div class=" border-[rgb(var(--base-color-30))] border-b my-8"></div>
             <h4 class="text-2xl text-[rgb(var(--base-color-100))]">
@@ -223,84 +223,99 @@
                         <label class="text-sm block font-semibold">
                             Traveller(s):
                         </label>
+                    </p>
+                    @foreach($travellers as $traveller)
                         <div
-                             class="flex justify-between items-center gap-4">
+                            class="flex justify-between items-center gap-4">
                             <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                                Adult: 2 x $3,200
-                            <span
-                                v-if="price_detail.discount > 0"
-                                class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
-                            >
-                            10% off
-                            </span>
+                                {{ $traveller['label'] }}: {{ $traveller['quantity'] }} x {{ $traveller['price'] }}
+                                @if($booking['discount'] > 0)
+                                    <span
+                                        class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                    >
+                                    {{ $traveller['discount_label'] }}% off
+                                    </span>
+                                @endif
                             </span>
                             <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                $2,798
+                                {{ $traveller['total'] }}
                             </strong>
                         </div>
-                    </p>
+
+                    @endforeach
                 </div>
 
                 <!-- Accommodation(s) Section -->
-                <div  >
-                    <label class="text-sm block text-[rgb(var(--base-color-100))] font-semibold">
-                        Accommodation(s):
-                    </label>
-                    <p
-                       class="flex justify-between  text-[rgb(var(--base-color-100))]">
-                        <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                            Single Room: 1 x $1,239
-                        </span>
-                        <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
-                            $1,239
-                        </strong>
-                    </p>
-                </div>
+                @if(count($tripRooms))
+                    <div>
+                        <label class="text-sm block text-[rgb(var(--base-color-100))] font-semibold">
+                            Accommodation(s):
+                        </label>
+                        @foreach($tripRooms as $room)
+                            <p
+                                class="flex justify-between  text-[rgb(var(--base-color-100))]">
+                            <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                {{ $room["room_type"] }}: {{ $room["quantity"] }} x {{ $room["price"] }}
+                            </span>
+                                <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
+                                    {{ $room["total"] }}
+                                </strong>
+                            </p>
+                        @endforeach
+                    </div>
+                @endif
+
 
                 <!-- Add-ons Section -->
-                <div class=" space-y-1">
-                    <div v-if="add_ons.length">
-                        <p class="text-[rgb(var(--base-color-100))]">
-                            <label class="text-sm block font-semibold">
+                    @if(count($addOns))
+                    <div class=" space-y-1">
+                            <label class="text-sm block font-semibold text-[rgb(var(--base-color-100))]">
                                 Add-ons
                             </label>
+                        @foreach($addOns as $addOn)
                             <div
-                                 class="flex justify-between items-center gap-4">
+                                class="flex justify-between items-center gap-4">
                                 <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
-                                  Addon 1: 10 x $2,798
+                                  {{$addOn["title"]}} : {{ $addOn["quantity"] }} x {{ $addOn["price"] }}
                                 </span>
-                                <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                    $1,239
-                                </strong>
-                            </div>
-                        </p>
+                                    <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                        {{ $addOn["total"] }}
+                                    </strong>
+                                </div>
+                        @endforeach
                     </div>
-
-
+                    @endif
 
                     <!-- Booking Fee Section -->
-                    <div v-if="booking_fee" class="flex items-center justify-between">
+                    @if($showBookingFee)
+                    <div class="flex items-center justify-between">
                         <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
-                            Booking Fee
-                          <span
-                              v-if="booking_fee.tooltip"
-                              class="cursor-pointer  text-[rgb(var(--base-color-50))] group relative"
-                          >
-                            <x-svgs.TooltipSvg />
-                            <span
-                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                            >
-                              <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-[rgb(var(--base-color-100))]"></span>
-                            <span>
-                                Fusce auctor nisi magnis dis nulla letius laoreet massa suscipit rutrum pede nullam nascetur aliquet duis tincidunt
-                              </span>
-                            </span>
-                            </span>
-                            </span>
-                            <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                $49
-                            </strong>
+                            {{ $bookingFeeLabel }}
+                            @if($bookingFeeTooltip)
+                                <div>
+                                    <span
+                                        class="cursor-pointer  text-[rgb(var(--base-color-50))] group relative"
+                                    >
+                                        <x-svgs.TooltipSvg />
+                                        <span
+                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        >
+                                          <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-[rgb(var(--base-color-100))]"></span>
+                                        <span>
+                                            {{ $bookingFeeTooltip }}
+                                          </span>
+                                        </span>
+                                    </span>
+                                </div>
+                            @endif
+
+                        </span>
+                        <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                            {{ $currency }}{{ $bookingFeeAmount }}
+                        </strong>
                     </div>
+                    @endif
+
                 </div>
             </div>
             <div class="my-3 border-[rgb(var(--base-color-30))] border-b"></div>
@@ -308,7 +323,7 @@
                 class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2"
             >
                 <p class="text-tc_sm">Total:</p>
-                <p class="text-tc-lg">
+                <p class="text-tc-lg" x-text="selectedBooking.total">
                     $ 11,986
                 </p>
             </div>
@@ -319,7 +334,7 @@
                     class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2"
                 >
                     <p class="text-tc_xs text-[rgb(var(--base-color-70))]">Deposit Today</p>
-                    <p class=" font-semibold text-tc_sm ">
+                    <p class=" font-semibold text-tc_sm" x-text="selectedBooking.deposit">
                         - $2,500
                     </p>
                 </div>
@@ -327,7 +342,7 @@
                     class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-1"
                 >
                     <p class="text-tc_xs text-[rgb(var(--base-color-70))]">Amount Due</p>
-                    <p class=" text-tc_sm font-semibold ">
+                    <p class=" text-tc_sm font-semibold" x-text="selectedBooking.due">
                         $9,486
                     </p>
                 </div>
@@ -335,7 +350,10 @@
                     <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                         Payment Status:
                     </label>
-                        <span class="text-alert-green text-tc_sm font-semibold">
+                        <span class="text-tc_sm font-semibold"
+                              :class="{'text-alert-yellow': selectedBooking.status === 'Partial Paid', 'text-success': selectedBooking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(selectedBooking.status)}"
+                              x-text="selectedBooking.status"
+                        >
                             Completed
                         </span>
               </div>
@@ -351,7 +369,7 @@
                                 </span>
                                 Date of Booking:
                             </p>
-                            <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
+                            <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]" x-text="selectedBooking.date_of_booking">
                                 16 Dec, 2024
                             </p>
                         </div>
@@ -362,7 +380,7 @@
                                 </span>
                                 Total:
                             </p>
-                            <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                            <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]" x-text="selectedBooking.total">
                                 $1800.00
                             </p>
                         </div>
@@ -374,7 +392,7 @@
                                 Payment Method:
                             </p>
                             <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                PayPal
+                                {{ $paymentMethod }}
                             </p>
                         </div>
                     </div>

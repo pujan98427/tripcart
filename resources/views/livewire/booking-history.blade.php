@@ -32,7 +32,7 @@
                         >
                             <h3 class="text-tc_2xl tour-title">
                                 <a
-                                    :href="booking.trip_url"
+                                    :href="booking.tripUrl"
                                     aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     x-text="booking.trip.name"

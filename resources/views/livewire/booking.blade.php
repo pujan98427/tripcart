@@ -1,6 +1,5 @@
 <div
-    x-data="bookingTabs() "
-    x-init="bookingTabs()"
+    x-data="bookingTabs()"
 >
     <template x-if="singleBooking==false">
         <div class="">
@@ -48,7 +47,15 @@
     <script>
         function bookingTabs() {
             return {
-                singleBooking: false,
+                init() {
+                    this.singleBooking = false;
+                    this.$watch('selectedBooking', (value) => {
+                        if (value) {
+                            Livewire.dispatch('updateBookingDetails', {booking: value});
+                        }
+                    });
+                },
+                // singleBooking: false,
                 selectedBooking: "",
                 selectedBookingTab: 0, // Default to the first tab
 
