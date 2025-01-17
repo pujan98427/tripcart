@@ -263,10 +263,11 @@ class Search extends Component
         $this->title = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
     }
 
-    #[Layout('layouts.app')]
+    // #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()]);
+        return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()])
+            ->layout('components.layouts.app', ['title'=>$this->title]);
     }
 
     private function applySearch()

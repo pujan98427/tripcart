@@ -192,6 +192,7 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
+                        "tripId"              => $trip['id']  
                     ]);
                 }
             }
