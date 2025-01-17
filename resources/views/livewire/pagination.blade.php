@@ -74,7 +74,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
             @if ($paginator->onLastPage())
                 <a
                     aria-label="link"
-                    class="bg-base-20 shadow-1 text-tc_xs font-semibold rounded-lg px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] opacity-50" disabled>
+                    class="bg-base-20 shadow-1 text-tc_xs font-semibold rounded px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] opacity-50" disabled>
                     <span class="">Next</span>
 
                     <span class="inline-block ml-3">
@@ -90,7 +90,7 @@ $scrollIntoViewJsSnippet = ($scrollTo !== false)
                 <a wire:click="nextPage"
                     aria-label="link"
                     @click="{{ $scrollIntoViewJsSnippet }}"
-                    class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded-lg px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
+                    class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
                     <span class="">Next</span>
 
                     <span class="inline-block ml-3">

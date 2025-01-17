@@ -67,7 +67,7 @@ const emits = defineEmits<{
             :class="useOnBoarding.showPrevious ? 'flex items-center justify-between gap-4' : ''"
         >
             <button
-                class="rounded-lg nextClickableButton border inline-block align-middle cursor-pointer  text-primary-100 text-[14px] hover:bg-transparent py-2.5 px-8 whitespace-nowrap text-center border-transparent bg-white hover:text-white hover:border-white"
+                class="rounded nextClickableButton border inline-block align-middle cursor-pointer  text-primary-100 text-[14px] hover:bg-transparent py-2.5 px-8 whitespace-nowrap text-center border-transparent bg-white hover:text-white hover:border-white"
                 type="button"
                 v-if="useOnBoarding.showPrevious"
                 @click.prevent="$emit('prevClick')"
@@ -83,7 +83,7 @@ const emits = defineEmits<{
                     {{ useOnBoarding.showNext ? "Skip" : "Okay" }}
                 </button>
                 <button
-                    class="rounded-lg nextClickableButton border inline-block align-middle cursor-pointer  text-primary-100 text-[14px] hover:bg-transparent py-2.5 px-8 whitespace-nowrap text-center border-transparent bg-white hover:text-white hover:border-white"
+                    class="rounded nextClickableButton border inline-block align-middle cursor-pointer  text-primary-100 text-[14px] hover:bg-transparent py-2.5 px-8 whitespace-nowrap text-center border-transparent bg-white hover:text-white hover:border-white"
                     type="button"
                     v-if="useOnBoarding.showNext"
                     @click.prevent="$emit('nextClick')"

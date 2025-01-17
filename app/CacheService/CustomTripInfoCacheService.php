@@ -7,7 +7,6 @@ use App\Models\Trip;
 use App\Models\UserTripInfo;
 use App\Services\Redis\Agency\RedisService;
 use App\Traits\ValidatesClassName;
-use Illuminate\Support\Facades\Log;
 
 class CustomTripInfoCacheService extends BaseCacheService
 {
