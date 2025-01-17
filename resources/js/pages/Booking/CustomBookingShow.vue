@@ -25,6 +25,7 @@ import AlertBox from "@/components/AlertBox.vue";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
+const nationalities = ref([]);
 const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
@@ -134,8 +135,6 @@ interface Booking {
     },
     type?:string
 }
-
-
 
 
 
@@ -587,7 +586,7 @@ function goBack(): void {
                                             :value="formattedDescription"
                                         ></textarea>
                                     </div>
-                                    <div class="space-y-4 mt-8" v-if="booking.source.lead_traveler.notes">
+                                    <div class="space-y-4 mt-8" >
                                         <label class="font-semibold text-xl"
                                         >Your Notes
                                         </label>
