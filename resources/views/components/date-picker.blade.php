@@ -240,7 +240,8 @@
             dispatchData() {
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                let matchedDate = this.datePricesFlatMap.find((item) => {
+                const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                let matchedDate = this.datePricesFlatMap.filter(item => item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
@@ -259,7 +260,7 @@
                     timeSlots: timeSlots,
                     booking: booking,
                     priceCategories: priceCategories,
-                });
+                });                
             },
             getNoOfDays() {
                 let daysInMonth = new Date(
@@ -319,6 +320,7 @@
 
                 // Step 4: Merge the results into a single object
                 this.prices = Object.assign({}, ...datePricesByTravelers);
+                this.dispatchData();
             }
         };
     }
