@@ -87,7 +87,6 @@ class TripFrontController extends Controller
                 $this->tourCacheService->updateCache(Trip::where('agency_id', $agency->id)->whereSlug($slug)->first());
                 $trip = $this->redisService->get($slug);
             }
-
             if ($trip) {
                 if ((bool) $trip['is_published'] == !$isPreview) {
                     $pagable = $this->redisService->get("$slug-pagable");
@@ -170,6 +169,7 @@ class TripFrontController extends Controller
                         'faqs'                => $trip['faqs'],
                         'other_info'          => $trip['other_info'],
                         'dates'               => $trip['dates'],
+                        'groupSizeTitles'     => $trip['group_size_titles'],
                         'cutOfDetail'         => $trip['cutOfDetail'],
                         'groupDiscounts'      => $trip['groupDiscounts'],
                         'currency'            => $currency,

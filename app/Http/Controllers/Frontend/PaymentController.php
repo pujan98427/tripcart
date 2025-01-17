@@ -10,6 +10,8 @@ use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Jobs\NabilLog;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
+use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -39,7 +41,7 @@ class PaymentController extends Controller
     public function fail(Booking $booking = null): View
     {
         $navigations = agency()->navigationMenuProvider();
-        if($booking){
+        if ($booking) {
             $booking->travellers()->delete();
             $booking->bookkeepings()->delete();
             $booking->delete();
@@ -88,14 +90,19 @@ class PaymentController extends Controller
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
+        // update CouponUseLog status
+        if ($paymentDetail) {
+            CouponUseLog::where('booking_id', $paymentDetail->booking_id)->update(['is_used' => true]);
+        }
+
         $agency = agency();
-        if(!$paymentDetail && isset($payment->booking->trip->slug)){
+        if (!$paymentDetail && isset($payment->booking->trip->slug)) {
             return redirect(route('trip.detail', $payment->booking->trip->slug));
         }
         $booking = Booking::with(['trip','travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
-        try{
+        try {
             if (!$paymentDetail) {
                 return redirect()->to(route('payments.fail'));
             }
@@ -109,10 +116,10 @@ class PaymentController extends Controller
                 }
             }
 
-            //        if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
+            // if payment is Paypal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
 
-            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource"])) && $booking->deposit_amount == 0) {
+            if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource","authorize_net"])) && $booking->deposit_amount == 0) {
                 $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
             }
 
@@ -165,9 +172,9 @@ class PaymentController extends Controller
                 ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
 
                 // Updating the booked seats count of the trip for specific date
-                if($booking->is_payment_settled || $booking->paid_amount > 0){
+                if ($booking->is_payment_settled || $booking->paid_amount > 0) {
                     $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
-                    if(!$isSameTransaction){
+                    if (!$isSameTransaction) {
                         BookingService::bookingCount($booking);
                     }
                 }
@@ -186,11 +193,12 @@ class PaymentController extends Controller
                     'tripRoomPrice'    => $tripRoomSumAmount,
                     'currency'         => $currency,
                     'navigations'      => $navigations,
-                    'bankDetails'      => $bankDetails
+                    'bankDetails'      => $bankDetails,
+                    'customerNote'     => $booking->customer_note
                 ]);
             }
             return redirect()->to(route('payments.fail'));
-        } catch(\Exception $e){
+        } catch (\Exception $e) {
             Log::error("Error in success page", ['error' => $e->getMessage()]);
             return redirect()->to(route('payments.fail', ['booking' => $booking]));
         }
