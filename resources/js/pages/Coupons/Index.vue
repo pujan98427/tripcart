@@ -283,10 +283,6 @@ watch(
                                                         {{ coupon.title }}
                                                     </template>
                                                     <router-link
-                                                        align-middle
-                                                        hover:text-primary-100
-                                                        inline-block
-                                                        overflow-hidden
                                                         v-else
                                                         :to="{
                                                             name: 'edit-coupon',
@@ -294,7 +290,7 @@ watch(
                                                                 id: coupon.id,
                                                             },
                                                         }"
-                                                        class="text-base-100"
+                                                        class="text-base-100 hover:text-primary-100 line-clamp-2"
                                                     >
                                                         {{ coupon.title }}
                                                     </router-link>
