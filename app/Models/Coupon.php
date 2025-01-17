@@ -14,6 +14,7 @@ class Coupon extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['usage_count'];
     public static function filteredList()
     {
         $coupons = Coupon::query()->where('agency_id', userAgency('id'))->orderBy('created_at', 'desc');
