@@ -246,16 +246,19 @@
                 });
                 let timeSlots = [];
                 let booking = '';
+                let priceCategories = {};
                 if (matchedDate) {
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
+                    priceCategories = matchedDate.priceCategories;
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
                     price: this.price,
                     timeSlots: timeSlots,
                     booking: booking,
+                    priceCategories: priceCategories,
                 });
             },
             getNoOfDays() {

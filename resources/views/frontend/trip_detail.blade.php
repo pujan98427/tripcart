@@ -331,7 +331,7 @@
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
             <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
-                @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                 class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
                     class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
@@ -363,7 +363,9 @@
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 <span x-text="category.label"></span>
-                            
+                                <template x-if="pCategories[category.label.replaceAll(' ', '')]">
+                                    <span x-text="pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+                                </template>
                                 <template x-if="category.age_group">
                                     <span x-text="category.age_group"></span>
                                 </template>
@@ -597,6 +599,7 @@
     function initializeData(priceCategories) {
         return {
             selectedDate: '',
+            pCategories: {},
             selectedPrice: '',
             timeSlots: [],
             booking: '',
