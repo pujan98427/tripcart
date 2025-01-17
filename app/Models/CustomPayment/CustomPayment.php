@@ -25,4 +25,8 @@ class CustomPayment extends Model
     {
         return $this->hasOne(CustomInvoice::class,'payment_flag','payment_flag');
     }
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }

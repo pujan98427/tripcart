@@ -698,27 +698,6 @@ function goBack(): void {
                                         {{  booking.payment.currency }} {{  booking.source.price }}
                                     </p>
                                 </div>
-
-                                <div >
-                                    <div class="my-3 border-base-30 border-b"></div>
-                                    <div
-                                        class="flex items-center text-base-100 justify-between mt-2"
-                                    >
-                                        <p class="text-sm text-base-70">Paid Amount</p>
-                                        <p class=" font-semibold ">
-                                            {{ booking.payment.currency }} {{ booking.payment.amount }}
-                                        </p>
-                                    </div>
-                                    <div
-                                        class="flex items-center text-base-100 justify-between mt-2"
-                                        v-if="booking.payment.price > booking.payment.amount"
-                                    >
-                                        <p class="text-sm text-base-70">Amount Due</p>
-                                        <p class=" font-semibold ">
-                                            {{ booking.payment.currency }} {{ booking.payment.price -booking.payment.amount   }}
-                                        </p>
-                                    </div>
-                                </div>
                             </div>
 
                           

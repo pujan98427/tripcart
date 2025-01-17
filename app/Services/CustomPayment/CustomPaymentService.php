@@ -25,7 +25,7 @@ class CustomPaymentService
      */
     public function filters($request)
     {
-        $payments = CustomPayment::with(['booking.leadTraveler', 'booking.leadTraveler', 'invoice.leadTraveler'])->paginate(10);
+        $payments = CustomPayment::filterByUserAgency()->with(['booking.leadTraveler', 'booking.leadTraveler', 'invoice.leadTraveler'])->paginate(10);
         return CustomPaymentResources::collection($payments);
     }
     public function show(string $paymentFlag): array

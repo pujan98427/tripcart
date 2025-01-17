@@ -42,7 +42,7 @@ const bookings = ref<Array<any>>([]);
 
 
 const emptyMessage = ref({
-    title: "No booking data available",
+    title: "No Custom booking data available",
 });
 
 async function fetchBookings() {
@@ -50,7 +50,7 @@ async function fetchBookings() {
         isLoading.value = true;
         const response = await customBookingLists({params: filters.value});
         bookings.value = response.data;
-        if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_booking.length > 0){
+        if(filters.value.page != 1 && response.data.length < 1 && filters.value.search_booking.length > 0){
             isLoading.value = true;
             filters.value.page = 1;
         }else{
