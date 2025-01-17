@@ -26,6 +26,7 @@ import { onBeforeMount } from "vue";
 
 const coupon = ref<Coupon>(<Coupon>{
     value_type: "percentage",
+    status: "active",
 });
 const tours = ref([]);
 const currency = ref("");
