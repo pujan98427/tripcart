@@ -52,7 +52,7 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
-        $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
+        $tripDate = TripDate::with(['timeSlot','prices.priceCategory'])->where('slug', $dateSlug)->first();
         $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
 
         // Get available and booked pax for the date
@@ -141,6 +141,14 @@ class RepeatDateService
                 }
             }
         }
+        $priceCategories = $tripDate->prices->reduce(function ($carry, $price) {
+            $label = str_replace(' ', '', $price->priceCategory->label);
+            $carry[$label] = [
+                "selling_price" => $price->selling_price,
+                "crossed_price" => $price->crossed_price,
+            ];
+            return $carry;
+        }, []);
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
@@ -161,6 +169,7 @@ class RepeatDateService
             ),
             'hasGroupDiscount' => $hasGroupDiscount,
             'timeSlots' => $timeSlotStatus,
+            'priceCategories' => $priceCategories,
             // 'timeSlotStatus' => $timeSlotStatus,
         ];
     }

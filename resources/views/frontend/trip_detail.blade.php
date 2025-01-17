@@ -330,14 +330,8 @@
     <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
-            <div x-data="{
-                        selectedDate: '',
-                        selectedPrice: '',
-                        timeSlots: [],
-                        booking: '',
-                        bookingTime: 'Time',
-                    }"
-                @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+            <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
+                @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                 class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
                     class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
@@ -364,55 +358,56 @@
                         </select>
                     </div> -->
                 <div class="px-8 space-y-2">
-                    @php
-                    $categories = [
-                    ['label' => 'Adult (16+ Years)', 'price' => 'from $20'],
-                    ['label' => 'Child (5-15 Years)', 'price' => 'from $45'],
-                    ['label' => 'Family', 'price' => 'from $112'],
-                    ];
-                    @endphp
-
-                    @foreach ($categories as $category)
+                    <template x-for="(category, index) in categories" :key="index">
                     <div class="flex items-center justify-between">
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                {{ $category['label'] }}
-                                <span
+                                <span x-text="category.label"></span> 
+                                <template x-if="category.age_group">
+                                    <span x-text="category.age_group"></span>
+                                </template>
+                                <template x-if="category.description">
+                                    <span
                                     class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
                                     <x-svgs.TooltipSvg />
-
                                     <span
                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                         <span
                                             class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
-                                        <span>
-                                            Ipsum tempus vehicula hendrerit libero tristique et platea vitae donec
-                                            maecenas egestas.
+                                        <span x-text="category.description">
+
                                         </span>
                                     </span>
                                 </span>
+                                </template>
+                            
                             </label>
-                            <span class="text-tc_xs block ">{{ $category['price'] }}</span>
+                            <template x-if="pCategories[category.label.replaceAll(' ', '')]">
+                                <span class="text-tc_xs block">                                
+                                    from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+                                </span>
+                            </template>   
                         </div>
-                        <div x-data="counterupdateCount()">
+                        <div >
                             <div class="flex items-center gap-3">
                                 <!-- Decrease Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCount(count - 1)" :disabled="count === 0"
-                                    :class="{'opacity-50 cursor-not-allowed': count === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': count > 0}">
+                                    @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                    :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
+                                    :class="{'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(' ', '')] === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': counterEvent[category.label.replaceAll(' ', '')] > 0}">
                                     ―
                                 </button>
 
                                 <!-- Counter Display -->
                                 <span
                                     class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
-                                    x-text="count" :class="{'scale-105': animating}"></span>
+                                    x-text="counterEvent[category.label.replaceAll(' ', '')]" :class="{'scale-105': animating}"></span>
 
                                 <!-- Increase Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCount(count + 1)">
+                                    @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
                                     <span class="w-4 h-4 inline-flex items-center justify-center">
                                         <x-svgs.AddSvg />
                                     </span>
@@ -420,8 +415,7 @@
                             </div>
                         </div>
                     </div>
-                    @endforeach
-                    
+                </template>
                 </div>
                 <div class="px-8">
                     <div class="border-t border-base-30 mt-4 pt-4"></div>
@@ -432,7 +426,7 @@
                         <span class="text-alert-red">*</span>
                     </label>
                     <div class="mt-3">
-                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" />
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent"/>
                     </div>
                 </div>
 
@@ -533,88 +527,114 @@
 <script>
     let recaptchaLoaded = false;
 
-        function loadRecaptcha() {
-            if (!recaptchaLoaded) {
-                let script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
-                script.defer = true;
-                document.body.appendChild(script);
-                recaptchaLoaded = true; // Ensure the script is only loaded once
-            }
+    function loadRecaptcha() {
+        if (!recaptchaLoaded) {
+            let script = document.createElement('script');
+            script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
+            script.defer = true;
+            document.body.appendChild(script);
+            recaptchaLoaded = true; // Ensure the script is only loaded once
         }
+    }
 
-        // Callback function to render reCAPTCHA instances dynamically
-        function onRecaptchaLoadCallback() {
-            if (typeof grecaptcha !== 'undefined') {
-                // Find all elements with the .g-recaptcha class
-                document.querySelectorAll('.g-recaptcha').forEach((element) => {
-                    const sitekey = element.getAttribute('data-sitekey');
-                    const formId = element.getAttribute('data-form-id');
+    // Callback function to render reCAPTCHA instances dynamically
+    function onRecaptchaLoadCallback() {
+        if (typeof grecaptcha !== 'undefined') {
+            // Find all elements with the .g-recaptcha class
+            document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                const sitekey = element.getAttribute('data-sitekey');
+                const formId = element.getAttribute('data-form-id');
 
-                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
-                    if (element && sitekey && !element.getAttribute('data-rendered')) {
-                        grecaptcha.render(element, {
-                            'sitekey': sitekey
-                        });
+                // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                if (element && sitekey && !element.getAttribute('data-rendered')) {
+                    grecaptcha.render(element, {
+                        'sitekey': sitekey
+                    });
 
-                        // Mark the element as rendered to avoid duplicate renders
-                        element.setAttribute('data-rendered', 'true');
-                    }
-                });
-            } else {
-                console.log("grecaptcha is not defined");
-            }
+                    // Mark the element as rendered to avoid duplicate renders
+                    element.setAttribute('data-rendered', 'true');
+                }
+            });
+        } else {
+            console.log("grecaptcha is not defined");
         }
+    }
 
-        function onSubmitCustomForm{{ $formId }}(token) {
-            document.getElementById(`CustomForm{{ $formId }}`).submit();
-        }
-        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
-            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
-        }
+    function onSubmitCustomForm{{ $formId }}(token) {
+        document.getElementById(`CustomForm{{ $formId }}`).submit();
+    }
+    function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+        document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
+    }
 
-        function timeComponent() {
-            return {
-                open: false,
-                toggle() {
-                    this.open = !this.open;
-                    if (this.open) {
-                        this.$refs.button1.focus();
-                    } else {
-                        this.close();
-                    }
-                },
-                close(focusAfter = null) {
-                    this.open = false;
-                    // if (focusAfter) focusAfter.focus();
-                },
-                selectTime(time) {
-                    this.close();
-                },
-                formatTimeWithMeridian(time) {
-                    if (time === 'Time') {
-                        return "{{ $translations['Time'] }}";
-                    }
-                    let [hour, minute] = time.split(':');
-                    hour = parseInt(hour, 10);
-                    const meridian = hour >= 12 ? 'PM' : 'AM';
-                    hour = hour % 12 || 12; // Convert to 12-hour format
-                    return `${hour}:${minute} ${meridian}`;
-                },
-            };
-        }
-        function counterupdateCount() {
+    function timeComponent() {
         return {
-            count: 0, 
-            animating: false, 
-            updateCount(newCount) {
-                this.count = Math.max(0, newCount); 
-                this.animating = true; 
-                setTimeout(() => {
-                    this.animating = false;
-                }, 300);
+            open: false,
+            toggle() {
+                this.open = !this.open;
+                if (this.open) {
+                    this.$refs.button1.focus();
+                } else {
+                    this.close();
+                }
+            },
+            close(focusAfter = null) {
+                this.open = false;
+            },
+            selectTime(time) {
+                this.close();
+            },
+            formatTimeWithMeridian(time) {
+                if (time === 'Time') {
+                    return "{{ $translations['Time'] }}";
+                }
+                let [hour, minute] = time.split(':');
+                hour = parseInt(hour, 10);
+                const meridian = hour >= 12 ? 'PM' : 'AM';
+                hour = hour % 12 || 12;
+                return `${hour}:${minute} ${meridian}`;
+            },
+        };
+    }
+
+    function initializeData(priceCategories) {
+        return {
+            selectedDate: '',
+            pCategories: {},
+            selectedPrice: '',
+            timeSlots: [],
+            booking: '',
+            bookingTime: 'Time',
+            categories: mapCategories(priceCategories),
+            counterEvent: mapCounterEvent(priceCategories),
+            animating: false,
+            changeCounter(label, value) {
+                const normalizedLabel = label.replaceAll(' ', '');
+                if (this.counterEvent[normalizedLabel] !== undefined) {
+                    this.counterEvent[normalizedLabel] = value;
+                    this.animating = true; 
+                    setTimeout(() => {
+                        this.animating = false;
+                    }, 300);
+                    this.$dispatch('counter-event-updated', this.counterEvent);
+                }
             }
         };
+    }
+
+    function mapCategories(priceCategories) {
+        return priceCategories.map(item => ({
+            label: item.label,
+            counter: item.counter || 0,
+        }));
+    }
+
+    function mapCounterEvent(priceCategories) {
+        return priceCategories.reduce((acc, item) => {
+            const key = item.label.replaceAll(' ', '');
+            acc[key] = item.counter || 0;
+            return acc;
+        }, {});
     }
 </script>
 @vite("resources/js/multi_editor.js")

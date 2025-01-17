@@ -1,6 +1,7 @@
 <div
-    x-data="app(@js($dates), @js($currency))"
+    x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
+    @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
     <div class="relative z-[1]">
@@ -166,9 +167,10 @@
         "{{ $translations['Sat'] }}",
     ];
 
-    function app(dates, currency) {
+    function app(dates, currency, counterEvent) {
         return {
             price: '',
+            counterEvent: counterEvent,
             showDatepicker: false,
             datepickerValue: '',
             selectedDate: '',
@@ -238,23 +240,27 @@
             dispatchData() {
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                let matchedDate = this.datePricesFlatMap.find((item) => {
+                const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                let matchedDate = this.datePricesFlatMap.filter(item => item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
                 let timeSlots = [];
                 let booking = '';
+                let priceCategories = {};
                 if (matchedDate) {
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
+                    priceCategories = matchedDate.priceCategories;
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
                     price: this.price,
                     timeSlots: timeSlots,
                     booking: booking,
-                });
+                    priceCategories: priceCategories,
+                });                
             },
             getNoOfDays() {
                 let daysInMonth = new Date(
@@ -292,6 +298,30 @@
                 }
                 this.getNoOfDays();
             },
+            validateAvailability(counterEvent) {
+                // Step 1: Calculate total travelers
+                const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
+
+                // Step 2: Filter datePricesFlatMap based on availability
+                const filteredDates = this.datePricesFlatMap.filter(item => item.available >= totalTravelers);
+
+                // Step 3: Calculate prices for each date based on priceCategories
+                const datePricesByTravelers = filteredDates.map(date => {
+                    const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                        const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        acc += sellingPrice * count;
+                        return acc;
+                    }, 0);
+
+                    return {
+                        [date.start.start_at.split(' ')[0]]: `${currency}${totalPrice}`, // Format the calculated price
+                    };
+                });
+
+                // Step 4: Merge the results into a single object
+                this.prices = Object.assign({}, ...datePricesByTravelers);
+                this.dispatchData();
+            }
         };
     }
 </script>
