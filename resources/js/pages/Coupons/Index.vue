@@ -36,6 +36,7 @@ const emptyMessage = ref({
 });
 const copied = ref(null);
 const filterOptions = [
+    { value: "", label: "All" },
     { value: "active", label: "Active" },
     { value: "inactive", label: "Inactive" },
     { value: "expired", label: "Expired" },
@@ -343,7 +344,9 @@ watch(
                                                     <span
                                                         v-else
                                                         class="text-alert-green"
-                                                        ><CheckedSvg class="w-5 h-5"/>
+                                                        ><CheckedSvg
+                                                            class="w-5 h-5"
+                                                        />
                                                     </span>
                                                 </span>
                                             </button>

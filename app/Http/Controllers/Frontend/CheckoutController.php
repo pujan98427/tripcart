@@ -273,7 +273,7 @@ class CheckoutController extends Controller
                 ->first();
 
             // If coupon is one time use, then check if it is already used by the user (traveler email)
-            if (isset($appliedCoupon->one_time_use)) {
+            if (isset($appliedCoupon->one_time_use) and $appliedCoupon->one_time_use) {
                 $couponUseLog = CouponUseLog::where('coupon_id', $appliedCoupon->id)
                     ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
                     ->first();
