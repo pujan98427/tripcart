@@ -364,8 +364,8 @@
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 <span x-text="category.label"></span>
                                 <template x-if="pCategories[category.label.replaceAll(' ', '')]">
-                                    <span x-text="pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
-                                </template>
+                                    <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+                                </template>                                
                                 <template x-if="category.age_group">
                                     <span x-text="category.age_group"></span>
                                 </template>
