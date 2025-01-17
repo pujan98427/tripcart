@@ -483,7 +483,7 @@
                                                 class=" px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  text-[rgb(var(--base-color-100))]">
                                                 <span x-text="formatTimeWithMeridian(slot.time)"></span>
                                                 <template x-if="slot.status=='Available'">
-                                                    <span x-text="`- {{ $translations['available'] }}`"
+                                                    <span x-text="`- {{ $translations['seat'] }} {{ $translations['available'] }}`"
                                                         class="text-alert-green"></span>
                                                 </template>
                                                 <template x-if="slot.status!='Available'">
