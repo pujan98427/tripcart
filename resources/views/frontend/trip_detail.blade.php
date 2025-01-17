@@ -69,7 +69,6 @@
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
-            <div>{{ $tripId }}</div>
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
                     <livewire:bread-crumb
