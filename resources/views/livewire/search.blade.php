@@ -389,7 +389,7 @@
                                     @if ($activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
                                             class="py-[11px] text-tc_xs px-6 w-full mt-6">
-                                            {{ $showAllActivityFiltersText }}
+                                            {{ $translations[$showAllActivityFiltersText] }}
                                         </x-button-primary-blue>
                                     @endif
                                 </div>
@@ -445,7 +445,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full mb-8 md:mb-12 ">
+                <div class="w-full mb-8 md:mb-12 " wire:loading.class="animate-pulse">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h1 class="text-tc_4xl page-title">
@@ -1059,7 +1059,7 @@
                                                                 </strong>
                                                             </div>
 
-                                                            <div class="md:max-w-[100px] price-info md:w-full md:text-right">
+                                                            <div class="md:max-w-[105px] price-info md:w-full md:text-right">
                                                                 @if($trip->defaultPrice->crossed_price)
                                                                     <p class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
                                                                          {{ $translations['From'] }}

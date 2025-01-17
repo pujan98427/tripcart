@@ -41,13 +41,24 @@ class SetterService
             $crossedPrice = $filteredDatePrice->crossed_price;
 
             foreach ($groupDiscounts as $discount) {
-                if ((int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
+//            for group range discount where group name is null
+                if (is_null($discount->group_name) && (int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
+                    if ($crossedPrice) {
+                        $discountAmount = (int) $crossedPrice - (int) $discount->price;
+                    }
+                    break;
+                }
+
+                // for group size discount where group name is not null
+                if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
                     if ($crossedPrice) {
                         $discountAmount = (int) $crossedPrice - (int) $discount->price;
                     }
                     break;
                 }
             }
+
+
 
 //            if there is no group discount, then calculate the discount based on the crossed price if available
             if (!$discountAmount && $crossedPrice) {

@@ -4,25 +4,31 @@
             <h2 class="text-tc_4xl title">{{ $translations['Booking'] }}</h2>
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
-                    <div class="lg:grid grid-cols-6 gap-4 hidden mb-14">
-                        <template
-                            x-for="(item, index) in dates.selectors"
-                            :key="index"
-                        >
-                            <button
-                                x-on:click="toggleHandler(index)"
-                                :class="{
-                                    'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
-                                    'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
-                                }"
-                                class="items-center border rounded p-3 text-tc_sm font-medium single-date"
-                                :aria-current="item.current ? 'page' : ''"
+                    {{-- mb-14 --}}
+                    <div  :class="groupSizeTitles.length > 1? '':'mb-14'">
+                        <div class="lg:grid grid-cols-6 gap-4 hidden">
+                            <template
+                                x-for="(item, index) in dates.selectors"
+                                :key="index"
                             >
-                                <span x-text="item.translated_label"></span>
-                            </button>
-                        </template>
+                                <button
+                                    x-on:click="toggleHandler(index)"
+                                    :class="{
+                                        'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
+                                        'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
+                                    }"
+                                    class="items-center border rounded p-3 text-tc_sm font-medium single-date"
+                                    :aria-current="item.current ? 'page' : ''"
+                                >
+                                    <span x-text="item.translated_label"></span>
+                                </button>
+                            </template>
+                        </div>
+
                     </div>
                 </template>
+
+
                 <select
                     class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
                     x-model="selectedIndex"
@@ -39,6 +45,27 @@
                         ></option>
                     </template>
                 </select>
+
+                <template x-if="groupSizeTitles.length > 1">
+                    <div
+                         class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                        <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
+                        <template
+                            x-for="(item, index) in groupSizeTitles"
+                            class="hidden"
+                            x-cloak
+                        >
+                    <span x-text="item.group_name"
+                          x-on:click="toggleGroupSizeHandler(index)"
+                          :class="{
+                                        'bg-[rgb(var(--primary-color-100))] text-white': item.current,
+                                        'bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))]': !item.current
+                                    }"
+                          class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]   rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
+                        </template>
+                    </div>
+                </template>
+
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
@@ -46,7 +73,7 @@
                         class="hidden"
                     >
                         <template
-                            x-if="date.available == null || date.available >= 0"
+                            x-if="(date.available == null || date.available >= 0) && matchesSelectedGroupSize(date)"
                         >
                             <div
                                 class="booking-item"
@@ -58,7 +85,7 @@
                                     class="transition transform shadow-4 px-6 pt-10 pb-6 rounded-2xl"
                                 >
                                     <template
-                                        x-if="(date.datePriceDiscount.length > 0 || (groupDiscounts.length > 0 && (pricing.discount_price == date.price.selling))) && date.available != 0"
+                                        x-if="((date.datePriceDiscount.length > 0 || (groupDiscounts.length > 0 && (pricing.discount_price == date.price.selling))) && date.available != 0) && date.price.group_discount_type == 'group_range_discount'"
                                     >
                                         <div
                                             class="absolute inline-block -top-2 z-50 group-discount"
@@ -226,14 +253,14 @@
                                                         <span class="block text-[rgb(var(--base-color-100))]">
                                                             {{ $translations['available'] }}
                                                         </span>
-                                                    </span>
-                                                </template>
-                                                <template x-if="(date.available != 0 || date.available == null) && date.seatsBooked != 0">
-                                                    <span class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap bg-alert-green text-white">
-                                                        <span
-                                                        x-text="date.seatsBooked"
-                                                        ></span>
-                                                        <span>{{ $translations['Booked'] }}</span>
+                                                        <template x-if="date.seatsBooked != 0">
+                                                            <span class="inline-block font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap bg-alert-green text-white">
+                                                                <span
+                                                                x-text="date.seatsBooked"
+                                                                ></span>
+                                                                <span>{{ $translations['Booked'] }}</span>
+                                                            </span>
+                                                        </template>
                                                     </span>
                                                 </template>
                                                 <template x-if="date.available == 0">
@@ -274,7 +301,7 @@
                                                     </a>
                                                 @else
                                                     <a
-                                                        :href="date.booking"
+                                                        :href="groupSizeTitles.length > 0 ? `${date.booking}&group_size_title=${groupSizeTitles[selectedGroupSizeIndex].group_name}` : date.booking"
                                                         class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                                                         aria-label="link"
                                                     >
@@ -299,23 +326,39 @@
         return {
             pricing: @json($pricing),
             dates: @json($dates),
+            groupSizeTitles: @json($groupSizeTitles),
             groupDiscounts: @json($groupDiscounts),
             currency: @json($currency),
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
+            selectedGroupSizeIndex: 0,
             cutOfTime: @json($cutOfTime) || 0,
             prevIndex: null,
             showConfirmationBox: false,
             init() {
                 this.dates.selectors[this.selectedIndex].current = true;
             },
-            toggleHandler(index) {
+            toggleHandler(index) { //for desktop
                 this.dates.selectors[this.selectedIndex].current = false;
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
             },
-            selectHandler() {
+            toggleGroupSizeHandler(index) { //for desktop
+                this.groupSizeTitles[this.selectedGroupSizeIndex].current = false;
+                this.groupSizeTitles[index].current = true;
+                this.selectedGroupSizeIndex = index;
+            },
+            matchesSelectedGroupSize(date) {
+                if(this.groupSizeTitles.length > 1){
+                    if (date?.price?.group_size_titles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            },
+            selectHandler() { //for mobile
                 if (this.prevIndex !== null) {
                     this.dates.selectors[this.prevIndex].current = false;
                 }

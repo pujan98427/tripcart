@@ -31,7 +31,7 @@ class TripDateCacheService extends BaseCacheService
     {
         $tripDate = $model->load('Trip');
         if ($tripDate->Trip) {
-            $this->tripCacheService->updateCache($tripDate->Trip);
+            $this->tripCacheService->resetCache($tripDate->Trip);
         }
     }
 

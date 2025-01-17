@@ -1,4 +1,4 @@
-@extends('layouts.master')
+@extends('layouts.master', ['class' => 'error-403'])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => '403'])
 @endsection
