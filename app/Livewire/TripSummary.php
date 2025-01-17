@@ -363,6 +363,12 @@ class TripSummary extends Component
         }
     }
 
+    public $leadEmail;
+    #[On('set-lead-email')]
+    public function setLeadEmail($email)
+    {
+        $this->leadEmail = $email;
+    }
     /**
      * Discount Coupon code
      */
@@ -377,21 +383,19 @@ class TripSummary extends Component
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
-            // if (isset($coupon->one_time_use) and $coupon->one_time_use) {
-            //     $couponUseLog = CouponUseLog::where('coupon_id', $coupon->id)
-            //         ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
-            //         ->first();
-            //     if ($couponUseLog) {
-            //         return view('frontend.payment.fail', [
-            //             'error' => 'Coupon is already used by the user.',
-            //             'checkout' => $checkoutRoute,
-            //             'navigations' => $navigations,
-            //             'home' => $this->useAgencyHomePage($agency)
-            //         ]);
-            //     }
-            // }
+            if (isset($coupon->one_time_use) and $coupon->one_time_use) {
+                $couponUseLog = CouponUseLog::where('coupon_id', $coupon->id)
+                    ->where('traveller_email', $this->leadEmail)->where('is_used', true)
+                    ->first();
+
+                if ($couponUseLog) {
+                    $this->couponAlertMessage = "Coupon is already used by the user.";
+                    return;
+                }
+            }
+
             if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
-                $this->couponAlertMessage = "Coupon is only applicable for amount more than $coupon->min_amount";
+                $this->couponAlertMessage = "Coupon is only applicable for amount more than $this->currency$coupon->min_amount";
             } else {
                 if ($value) {
                     $this->selectedCoupon = json_encode(new CouponResource($coupon));

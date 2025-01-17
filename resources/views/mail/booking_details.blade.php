@@ -10,16 +10,17 @@
             @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                 <p class="flex">
                     <span class="block text-base-70 text-sm mt-1 w-2/4">
-                    {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
-                    {{ $currency }}{{ $keeping->base_price }}
-                    @if ($booking->discount > 0)
-                        <span class="text-alert-green block">
-                            {{ roundOff((($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100), $booking->agency) }}% Off
-                        </span>
+                        {{ $keeping->accountable->label }}: {{ $keeping->quantity }} x
+                        {{ $currency }}{{ $keeping->base_price }}
+                        @if ($booking->discount > 0)
+                            <span class="text-alert-green block">
+                                {{ roundOff(($keeping->discount_amount / ($keeping->base_price + $keeping->discount_amount)) * 100, $booking->agency) }}%
+                                Off
+                            </span>
                         @endif
                     </span>
                     <strong class="text-base-100 w-2/4 text-right">
-                        {{ $currency }}{{ ($keeping->base_price) * $keeping->quantity }}
+                        {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
                     </strong>
                 </p>
             @endif
@@ -30,15 +31,16 @@
             <strong class="font-medium">Add-ons</strong>
             @foreach ($booking->bookkeepings as $keeping)
                 @if ($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                <p class="flex justify-between">
-                    <span class="block text-sm text-base-70 mt-1">
-                        {{ $keeping->accountable?$keeping->accountable->title:null }}: {{ $keeping->quantity }} x
-                        {{ $currency }}{{ $keeping->base_price }}
-                    </span>
-                    <strong class="text-base-100 w-2/4 text-right">
-                        {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
-                    </strong>
-                </p>
+                    <p class="flex justify-between">
+                        <span class="block text-sm text-base-70 mt-1">
+                            {{ $keeping->accountable ? $keeping->accountable->title : null }}: {{ $keeping->quantity }}
+                            x
+                            {{ $currency }}{{ $keeping->base_price }}
+                        </span>
+                        <strong class="text-base-100 w-2/4 text-right">
+                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                        </strong>
+                    </p>
                 @endif
             @endforeach
         </div>
@@ -48,15 +50,16 @@
             <strong class="font-medium">Accommodation(s)</strong>
             @foreach ($booking->bookkeepings as $keeping)
                 @if ($keeping->accountable_type === 'App\\Models\\TripRoomSetting')
-                <p class="flex justify-between">
-                    <span class="block text-sm text-base-70 mt-1 w-2/4">
-                        {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }}: {{ $keeping->quantity }} x
-                        {{ $currency }}{{ $keeping->base_price }}
-                    </span>
-                    <strong class="text-base-100 w-2/4 text-right">
-                        {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
-                    </strong>
-                </p>
+                    <p class="flex justify-between">
+                        <span class="block text-sm text-base-70 mt-1 w-2/4">
+                            {{ $keeping->accountable->globalRoomSetting?->room_type ?? 'Deleted Room' }}:
+                            {{ $keeping->quantity }} x
+                            {{ $currency }}{{ $keeping->base_price }}
+                        </span>
+                        <strong class="text-base-100 w-2/4 text-right">
+                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                        </strong>
+                    </p>
                 @endif
             @endforeach
         </div>
@@ -68,6 +71,16 @@
             </p>
             <strong class="text-base-100 w-2/4 text-right">
                 {{ $currency }}{{ $bookingFeeAmount }}
+            </strong>
+        </div>
+    @endif
+    @if (!blank($booking->coupon_discount))
+        <div class="flex justify-between">
+            <p class=" text-sm w-2/4">
+                Coupon Discount
+            </p>
+            <strong class="text-base-100 w-2/4 text-right">
+                -{{ $currency }}{{ $booking->coupon_discount }}
             </strong>
         </div>
     @endif
@@ -132,12 +145,12 @@
 <strong class="text-tc_lg leading-[1.5]">
     {{ $trip->name }}
 </strong>
-@if($trip->type=='single day')
+@if ($trip->type == 'single day')
     <div class="flex mt-6">
         <div class="w-2/4">
             <span class="text-base-70">Start Date:</span>
             <strong class="mt-2 font-semibold block">
-                @if($booking->bookingDate)
+                @if ($booking->bookingDate)
                     {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
                 @else
                     {{ $booking->starts_at->format('j M, Y (D)') }}
@@ -152,21 +165,21 @@
         <div class="w-2/4 text-right">
             <span class="text-base-70">Duration:</span>
             <strong class="font-semibold mt-2 block">
-                {{ $trip->hours?"$trip->hours hrs":"" }} {{ $trip->minutes?"$trip->minutes min":"" }}
+                {{ $trip->hours ? "$trip->hours hrs" : '' }} {{ $trip->minutes ? "$trip->minutes min" : '' }}
             </strong>
         </div>
-        @if($booking->bookingDate && $booking->bookingDate->time)
-        <div class="text-right">
-            <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
-            </span>
-        </div>
-        <div class="w-2/4 text-right">
-            <span class="text-base-70">Time:</span>
-            <strong class="mt-2 font-semibold block">
-                {{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}
-            </strong>
-        </div>
+        @if ($booking->bookingDate && $booking->bookingDate->time)
+            <div class="text-right">
+                <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                    <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
+                </span>
+            </div>
+            <div class="w-2/4 text-right">
+                <span class="text-base-70">Time:</span>
+                <strong class="mt-2 font-semibold block">
+                    {{ \Carbon\Carbon::parse($booking->bookingDate->time)->format('h:i A') }}
+                </strong>
+            </div>
         @endif
     </div>
 @else
@@ -244,7 +257,7 @@
         <div class="border-b border-base-30 my-6"></div>
     @endforeach
 </div>
-@if($booking->customer_note)
+@if ($booking->customer_note)
     <div class="mt-6">
         <span class="text-base-70">Additional Notes</span>
         <strong class="block mt-2">
