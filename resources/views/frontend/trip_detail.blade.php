@@ -330,13 +330,7 @@
     <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
-            <div x-data="{
-                        selectedDate: '',
-                        selectedPrice: '',
-                        timeSlots: [],
-                        booking: '',
-                        bookingTime: 'Time',
-                    }"
+            <div x-data="initializeData({{json_encode($priceCategories)}})"
                 @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
                 class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
@@ -364,50 +358,53 @@
                         </select>
                     </div> -->
                 <div class="px-8 space-y-2">
-                    @foreach ($priceCategories as $index => $category)
+                    <template x-for="(category, index) in categories" :key="index">
                     <div class="flex items-center justify-between">
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                {{ $category['label'] }}
-                                @if ($category['age_group'])
-                                    ({{$category['age_group']}})
-                                @endif
-                                @if ($category['description'])
-                                <span
+                                <span x-text="category.label"></span>
+                            
+                                <template x-if="category.age_group">
+                                    <span x-text="category.age_group"></span>
+                                </template>
+                                <template x-if="category.description">
+                                    <span
                                     class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
                                     <x-svgs.TooltipSvg />
                                     <span
                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                         <span
                                             class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
-                                        <span>
-                                            {{$category['description']}}
+                                        <span x-text="category.description">
+
                                         </span>
                                     </span>
                                 </span>
-                                @endif
+                                </template>
+                            
                             </label>
-                            <span class="text-tc_xs block ">{{ $category['price'] }}</span>
+                            <span class="text-tc_xs block " x-text="category.price"></span>
                         </div>
-                        <div x-data="counterInitialization({{json_encode($category)}})">
+                        <div >
                             <div class="flex items-center gap-3">
                                 <!-- Decrease Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCounter(count - 1)" :disabled="count === 0"
-                                    :class="{'opacity-50 cursor-not-allowed': count === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': count > 0}">
+                                    @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                    :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
+                                    :class="{'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(' ', '')] === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': counterEvent[category.label.replaceAll(' ', '')] > 0}">
                                     ―
                                 </button>
 
                                 <!-- Counter Display -->
                                 <span
                                     class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
-                                    x-text="count" :class="{'scale-105': animating}"></span>
+                                    x-text="counterEvent[category.label.replaceAll(' ', '')]" :class="{'scale-105': animating}"></span>
 
                                 <!-- Increase Button -->
                                 <button
                                     class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                                    @click="updateCounter(count + 1)">
+                                    @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
                                     <span class="w-4 h-4 inline-flex items-center justify-center">
                                         <x-svgs.AddSvg />
                                     </span>
@@ -415,8 +412,7 @@
                             </div>
                         </div>
                     </div>
-                    @endforeach
-                    
+                </template>
                 </div>
                 <div class="px-8">
                     <div class="border-t border-base-30 mt-4 pt-4"></div>
@@ -611,6 +607,52 @@
                 }
             };
         }
+
+
+
+    function initializeData(priceCategories) {
+        return {
+            selectedDate: '',
+            selectedPrice: '',
+            timeSlots: [],
+            booking: '',
+            bookingTime: 'Time',
+            categories: mapCategories(priceCategories),
+            counterEvent: mapCounterEvent(priceCategories),
+            animating: false,
+            changeCounter(label, value) {
+                const normalizedLabel = label.replaceAll(' ', '');
+                if (this.counterEvent[normalizedLabel] !== undefined) {
+                    this.counterEvent[normalizedLabel] = value;
+                    this.animating = true; 
+                    setTimeout(() => {
+                        this.animating = false;
+                    }, 300);
+                    updateCounter(label, value);
+                }
+            }
+        };
+    }
+
+    function mapCategories(priceCategories) {
+        return priceCategories.map(item => ({
+            label: item.label,
+            counter: item.counter || 0,
+        }));
+    }
+
+    function mapCounterEvent(priceCategories) {
+        return priceCategories.reduce((acc, item) => {
+            const key = item.label.replaceAll(' ', '');
+            acc[key] = item.counter || 0;
+            return acc;
+        }, {});
+    }
+
+    function updateCounter(label, value) {
+        console.log(`Counter updated: ${label} = ${value}`);
+        // Add logic here
+    }
 </script>
 @vite("resources/js/multi_editor.js")
 @endpush
