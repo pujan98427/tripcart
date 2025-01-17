@@ -48,6 +48,7 @@ const booking = ref<Booking>({
             last_name:'',
             phone:'',
             email:'',
+            notes:'',
             dob: {
                 day: 0,
                 month: 0,
@@ -58,7 +59,7 @@ const booking = ref<Booking>({
         },
         trip:{
             duration_type: '',
-            duration_value_day:'',
+            duration_value_day:null,
             hours:'',
             minutes:'',
             name:'',
@@ -103,6 +104,7 @@ interface Booking {
             last_name:string,
             phone:string,
             email:string,
+            notes:string,
             dob?:{
                 day?:number,
                 month?:number,
@@ -112,7 +114,7 @@ interface Booking {
         }
         trip?:{
             duration_type: string,
-            duration_value_day:string,
+            duration_value_day:number,
             hours:string,
             minutes:string,
             name:string,
@@ -226,7 +228,7 @@ function goBack(): void {
                         <div class="flex-1">
                             <h3 class="text-xl mb-6" v-if="booking?.source?.trip?.name">
                                 {{ booking?.source?.trip?.name }} 
-                                <a
+                                <!-- <a
                                     :href="`${authStore.user.agency_domain}/${seoStore.seoData.trip}/${booking.source?.trip?.slug}/`"
                                     target="_blank"
                                     class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
@@ -240,7 +242,7 @@ function goBack(): void {
                                         ></span>
                                         Preview
                                     </span>
-                                </a>
+                                </a> -->
                             </h3>
                             <form action="  ">
                                 <div class="grid gap-4 grid-cols-3">
@@ -573,16 +575,27 @@ function goBack(): void {
                                         </div>
                                     </div>
 
-                                    <div class="space-y-4 mt-12" v-if="booking.source.description">
-                                        <label class="font-semibold text-xl"
-                                        >Customer Notes
+                                    <div class=" mt-8 relative" v-if="booking.source.description">
+                                        <label class="font-semibold text-base-90  absolute top-[14px] left-4"
+                                        >Additional Notes:
                                         </label>
                                         <textarea
-                                            v-autoResize
+                                           
+                                            rows="2"
+                                            readonly="true"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
+                                            :value="formattedDescription"
+                                        ></textarea>
+                                    </div>
+                                    <div class="space-y-4 mt-8" v-if="booking.source.lead_traveler.notes">
+                                        <label class="font-semibold text-xl"
+                                        >Your Notes
+                                        </label>
+                                        <textarea
                                             rows="2"
                                             readonly="true"
                                             class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                                            :value="formattedDescription"
+                                            :value="booking.source.lead_traveler.notes"
                                         ></textarea>
                                     </div>
                                     
@@ -602,7 +615,7 @@ function goBack(): void {
                                     <div class="my-4 border-base-30 border-b"></div>
                                     <div
                                         class="space-y-1.5"
-                                           v-if="booking.source?.trip?.type == 'Day' "
+                                           
                                     >
                                         <div
                                             class="flex text-sm justify-between gap-3"
@@ -624,16 +637,23 @@ function goBack(): void {
                                             </strong>
                                         </div>
                                         <div
-                                            class="flex text-sm justify-between gap-3"
+                                            class="flex text-sm justify-between gap-3" v-if="booking.source.start_at"
                                         >
                                             <label class="basis-[135px] text-base-70">
-                                                Date:
+                                                Starts on:
                                             </label>
                                             <strong class="flex-1">
-                                                {{
-                                                    booking?.bookingDate?.date ??
-                                                    booking.date.start
-                                                }}
+                                                {{ new Date(booking.source.start_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3" v-if="booking.source.end_at"
+                                        >
+                                            <label class="basis-[135px] text-base-70"
+                                            >Ends on:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{ new Date(booking.source.end_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }}
                                             </strong>
                                         </div>
                                         <div
@@ -662,50 +682,7 @@ function goBack(): void {
                                             >
                                         </div>
                                     </div>
-                                    <div v-else class="space-y-1.5">
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70 "
-                                            >Duration: </label
-                                            >
-                                            <strong class="flex-1">
-                                                {{  booking.source.duration_value_day }}</strong
-                                            >
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >Starts on:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ booking.source.start_at }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >Ends on:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ booking.source.end_at }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >No. of Travellers:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{
-                                                    booking.source.max_travelers
-                                                }}</strong
-                                            >
-                                        </div>
-                                    </div>
+                            
                                 </div>
                                 <div class="my-3 border-base-30 border-b"></div>
                                 <h4 class="text-lg text-base-90">
