@@ -12,7 +12,7 @@ class SavedTripInfoResource extends JsonResource
      *
      * @return array<string, mixed>
      */
-    public function toArray(Request $request): array
+    public function toArray(Request $request): array|null
     {
         $tripInfo = $this->infoable;
         if ($tripInfo) {
@@ -25,7 +25,7 @@ class SavedTripInfoResource extends JsonResource
                 'value' => $this->value,
             ];
         }else{
-            return false;
+            return null;
         }
     }
 }
