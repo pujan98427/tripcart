@@ -24,6 +24,8 @@ class SavedTripInfoResource extends JsonResource
                 'order' => $this->order,
                 'value' => $this->value,
             ];
+        }else{
+            return [];
         }
     }
 }
