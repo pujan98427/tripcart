@@ -295,17 +295,28 @@
                 this.getNoOfDays();
             },
             validateAvailability(counterEvent) {
-                // Calculate total travelers
+                // Step 1: Calculate total travelers
                 const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
-                // Filter datePricesFlatMap based on availability
-                const datePricesByTravelers = this.datePricesFlatMap
-                    .filter(item => item.available >= totalTravelers) // Filter based on availability
-                    .map(date => ({
-                        [date.start.start_at.split(' ')[0]]: `${currency}${date.price.selling * totalTravelers}`, // Map to desired format
-                    }));
+
+                // Step 2: Filter datePricesFlatMap based on availability
+                const filteredDates = this.datePricesFlatMap.filter(item => item.available >= totalTravelers);
+
+                // Step 3: Calculate prices for each date based on priceCategories
+                const datePricesByTravelers = filteredDates.map(date => {
+                    const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                        const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        acc += sellingPrice * count;
+                        return acc;
+                    }, 0);
+
+                    return {
+                        [date.start.start_at.split(' ')[0]]: `${currency}${totalPrice}`, // Format the calculated price
+                    };
+                });
+
+                // Step 4: Merge the results into a single object
                 this.prices = Object.assign({}, ...datePricesByTravelers);
-                console.log("prices", this.datePricesFlatMap.filter(item => item.available >= totalTravelers));                
-            },
+            }
         };
     }
 </script>
