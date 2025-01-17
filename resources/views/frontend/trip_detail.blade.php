@@ -364,7 +364,10 @@
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
                                 <span x-text="category.label"></span> 
                                 <template x-if="category.age_group">
-                                    <span x-text="category.age_group"></span>
+                                    <span>
+                                        (<span x-text="category.age_group"></span>)
+                                        
+                                    </span>
                                 </template>
                                 <template x-if="category.description">
                                     <span
@@ -374,9 +377,7 @@
                                         class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
                                         <span
                                             class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
-                                        <span x-text="category.description">
-
-                                        </span>
+                                        <span x-text="category.description"></span>
                                     </span>
                                 </span>
                                 </template>
@@ -605,7 +606,7 @@
             timeSlots: [],
             booking: '',
             bookingTime: 'Time',
-            categories: mapCategories(priceCategories),
+            categories: priceCategories,
             counterEvent: mapCounterEvent(priceCategories),
             animating: false,
             changeCounter(label, value) {
@@ -620,13 +621,6 @@
                 }
             }
         };
-    }
-
-    function mapCategories(priceCategories) {
-        return priceCategories.map(item => ({
-            label: item.label,
-            counter: item.counter || 0,
-        }));
     }
 
     function mapCounterEvent(priceCategories) {

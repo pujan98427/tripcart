@@ -150,14 +150,21 @@ class TripFrontController extends Controller
                     if($trip['type']=='single day'){
                         $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
                         $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
-                                $query->select('trip_price_category_id')
-                                    ->from('trip_date_prices')
-                                    ->whereIn('trip_date_id', $dateIDs);
-                            })
-                            ->where('status', 1)
-                            ->where('agency_id', agency()->id)
-                            ->orderByDesc('is_default')
-                            ->get(['label','age_group','description', 'localized', DB::raw('0 as counter')]);
+                            $query->select('trip_price_category_id')
+                                ->from('trip_date_prices')
+                                ->whereIn('trip_date_id', $dateIDs);
+                        })
+                        ->where('status', 1)
+                        ->where('agency_id', agency()->id)
+                        ->orderByDesc('is_default')
+                        ->select([
+                            'label',
+                            'age_group',
+                            'description',
+                            'localized',
+                            DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
+                        ])
+                        ->get();                    
                     }
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
