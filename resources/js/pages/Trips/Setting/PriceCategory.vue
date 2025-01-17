@@ -233,7 +233,7 @@ function orderCategories(): void {
                                 >
                                     <span
                                         class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                        >Description
+                                        >Description (Tooltip)
                                     </span>
                                 </th>
 
