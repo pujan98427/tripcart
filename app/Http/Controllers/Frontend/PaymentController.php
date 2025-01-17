@@ -93,10 +93,15 @@ class PaymentController extends Controller
         // update CouponUseLog status
         if ($paymentDetail) {
             $couponLog = CouponUseLog::where('booking_id', $paymentDetail->booking_id)->first();
-            $couponLog->is_used = true;
-            $couponLog->save();
+            if ($couponLog) {
+                $couponLog->is_used = true;
+                $couponLog->save();
+            }
+
             $coupon = Coupon::find($couponLog->coupon_id);
-            $coupon->increment('usage_count');
+            if ($coupon) {
+                $coupon->increment('usage_count');
+            }
         }
 
         $agency = agency();
