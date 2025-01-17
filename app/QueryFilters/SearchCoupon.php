@@ -10,8 +10,7 @@ class SearchCoupon extends Filter
             ->where(function ($query) {
                 return $query
                     ->where('title', 'like', '%' . request()->input($this->filterName()) . '%')
-                    ->orWhere('code', 'like', '%' . request()->input($this->filterName()) . '%')
-                    ->orWhere('value', 'like', '%' . request()->input($this->filterName()) . '%');
+                    ->orWhere('code', 'like', '%' . request()->input($this->filterName()) . '%');
             });
     }
 }

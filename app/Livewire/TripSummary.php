@@ -6,6 +6,7 @@ use App\Enums\DepositType;
 use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
 use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -376,6 +377,19 @@ class TripSummary extends Component
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
+            // if (isset($coupon->one_time_use) and $coupon->one_time_use) {
+            //     $couponUseLog = CouponUseLog::where('coupon_id', $coupon->id)
+            //         ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
+            //         ->first();
+            //     if ($couponUseLog) {
+            //         return view('frontend.payment.fail', [
+            //             'error' => 'Coupon is already used by the user.',
+            //             'checkout' => $checkoutRoute,
+            //             'navigations' => $navigations,
+            //             'home' => $this->useAgencyHomePage($agency)
+            //         ]);
+            //     }
+            // }
             if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
                 $this->couponAlertMessage = "Coupon is only applicable for amount more than $coupon->min_amount";
             } else {
