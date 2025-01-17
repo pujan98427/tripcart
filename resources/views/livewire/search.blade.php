@@ -445,7 +445,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full mb-8 md:mb-12 ">
+                <div class="w-full mb-8 md:mb-12 " wire:loading.class="animate-pulse">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h1 class="text-tc_4xl page-title">
