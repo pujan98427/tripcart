@@ -50,4 +50,9 @@ class TravellerDetail extends Component
 
         asort($this->travellers);
     }
+
+    public function setLeadEmail($email)
+    {
+        $this->dispatch('set-lead-email', $email);
+    }
 }
