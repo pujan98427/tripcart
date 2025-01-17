@@ -31,8 +31,8 @@
                             class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
                         >
                             @if ($detail->trip->type == "single day")
-                                {{ $detail->trip->hours ? "$detail->trip->hours hrs" : "" }}
-                                {{ $detail->trip->minutes ? "$detail->trip->minutes min" : "" }}
+                                {{ $detail->trip->hours ? $detail->trip->hours. "hrs" : "" }}
+                                {{ $detail->trip->minutes ? $detail->trip->minutes. "min" : "" }}
                             @else
                                 {{ $detail->trip->duration_value_day }}
                                 {{ $detail->trip->duration_value_day > 1 ? $translations["Days"] : $translations["Day"] }}
