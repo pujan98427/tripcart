@@ -129,7 +129,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Deposit Today', 'English' => 'Deposit Today', 'Spanish' => 'Depósito hoy', 'German' => 'Anzahlung heute', 'French' => 'Acompte aujourd\'hui', 'Japanese' => '今日の頭金'),
                 array('string' => 'Amount Due', 'English' => 'Amount Due', 'Spanish' => 'Monto pendiente', 'German' => 'Restbetrag', 'French' => 'Montant dû ', 'Japanese' => '残額'),
                 array('string' => 'Thank You!', 'English' => 'Thank You!', 'Spanish' => '¡Gracias!', 'German' => 'Danke!', 'French' => 'Merci !', 'Japanese' => 'ありがとうございます'),
-                array('string' => 'Your trip has been booked!', 'English' => 'Your trip has been booked!', 'Spanish' => '¡Tu viaje ha sido reservado!', 'German' => 'Deine Reise wurde gebucht!', 'French' => 'Votre voyage a été réservé !', 'Japanese' => 'ご予約いただきありがとうございます'),
+                array('string' => 'Your tour has been booked!', 'English' => 'Your tour has been booked!', 'Spanish' => '¡Tu viaje ha sido reservado!', 'German' => 'Deine Reise wurde gebucht!', 'French' => 'Votre voyage a été réservé !', 'Japanese' => 'ご予約いただきありがとうございます'),
                 array('string' => 'Payment Summary', 'English' => 'Payment Summary', 'Spanish' => 'Resumen de pago', 'German' => 'Zahlungsübersicht', 'French' => 'Résumé du paiement ', 'Japanese' => '支払いの概要'),
                 array('string' => 'Traveller(s)', 'English' => 'Traveller(s)', 'Spanish' => 'Viajero(s)', 'German' => 'Reisender(in)', 'French' => 'Voyageur(s)', 'Japanese' => '旅行者(s)'),
                 array('string' => 'Accommodation(s)', 'English' => 'Accommodation(s)', 'Spanish' => 'Alojamiento(s)', 'German' => 'Unterkunft(e)', 'French' => 'Hébergement(s)', 'Japanese' => '宿泊施設(s)'),

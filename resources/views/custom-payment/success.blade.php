@@ -90,12 +90,12 @@
                         </svg>
                     </span>
                     <h2 class="text-tc_5xl mt-6">{{$translations['Thank You!']}}</h2>
-                    <p class="mt-2">{{ $translations['Your trip has been booked!'] }} 🎉</p>
+                    <p class="mt-2">{{ $translations['Your tour has been booked!'] }} 🎉</p>
                 </div>
                 <div
                     class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl"
                 >
-                    <h3 class="text-tc_2xl mb-4">{{$translations['Payment Summary']}}:</h3>
+                    <h3 class="mb-4">{{$translations['Payment Summary']}}:</h3>
                     <div class="space-y-2">
                         <div class="">
                             <p class="text-[rgb(var(--base-color-100))]">

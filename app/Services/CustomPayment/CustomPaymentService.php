@@ -25,9 +25,8 @@ class CustomPaymentService
      */
     public function filters($request)
     {
-        $payments = CustomPayment::with(['booking.leadTraveler','booking.leadTraveler','invoice.leadTraveler'])->paginate(10);
+        $payments = CustomPayment::with(['booking.leadTraveler', 'booking.leadTraveler', 'invoice.leadTraveler'])->paginate(10);
         return CustomPaymentResources::collection($payments);
-
     }
     public function show(string $paymentFlag): array
     {
@@ -42,7 +41,9 @@ class CustomPaymentService
     }
     public function details(string $paymentCode): array
     {
-        $payment = CustomPayment::select('payment_flag', 'title', 'currency', 'amount', 'status','created_at as booked_at')->where('payment_code', $paymentCode)->first();
+        $payment = CustomPayment::with(['paymentGateway'=>function($q){
+            $q->select('id','name');
+        }])->select('payment_gateway_id', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')->where('payment_code', $paymentCode)->first();
         if ($payment) {
             $booking = $this->getResourceWithTravelersByFlag($payment->payment_flag);
             if ($booking['data']) {
@@ -159,7 +160,7 @@ class CustomPaymentService
             case 'bok':
                 return [
                     'type' => 'custom-booking',
-                    'data' => CustomBooking::with(['trip','leadTraveler', 'generalTravelers'])
+                    'data' => CustomBooking::with(['trip', 'leadTraveler', 'generalTravelers'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
@@ -167,7 +168,7 @@ class CustomPaymentService
             case 'inv':
                 return [
                     'type' => 'invoice',
-                    'data' => CustomInvoice::with(['leadTraveler','generalTravelers'])
+                    'data' => CustomInvoice::with(['leadTraveler', 'generalTravelers'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
@@ -190,9 +191,9 @@ class CustomPaymentService
                     })
                     ->first();
                 if ($customBooking) {
-                    if($customBooking->payment_type==0){
+                    if ($customBooking->payment_type == 0) {
                         $customBooking->current_travelers = $customBooking->max_travelers;
-                    }else{
+                    } else {
                         $customBooking->current_travelers = ++$customBooking->current_travelers;
                     }
                     $customBooking->payment_code = $booking->payment_code;

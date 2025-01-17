@@ -60,7 +60,12 @@ const booking = ref<Booking>({
         booked_at:'',
         currency:'',
         status:'',
+        payment_gateway:{
+            id:null,
+            name:'',
+        },
     },
+
     type:''
 });
  const bookedDate = computed(() => {
@@ -100,6 +105,10 @@ interface Booking {
         booked_at:string,
         currency:string,
         status:string,
+        payment_gateway?:{
+            id:number,
+            name:string,
+        }
     },
     type?:string
 }
@@ -117,7 +126,10 @@ async function fetchBooking(): void {
     }
 }
 
-
+const paymentPreferences = ref([
+        { title: 'Group Payment', slug: 'group-payment', value: 0, is_default: true },
+        { title: 'Individual Payment', slug: 'individual-payment', value: 1, is_default: false },
+    ]);
 
 onMounted(() => {
     fetchBooking();
@@ -410,7 +422,7 @@ function goBack(): void {
                                                 placeholder="Stripe"
                                                 type="text"
                                                 class="min-h-[56px]"
-                                                v-model="booking.payment.payment_type"
+                                                v-model="booking.payment.payment_gateway.name"
                                                 readonly
                                             />
                                         </div>
@@ -461,111 +473,113 @@ function goBack(): void {
                                 <h4 class="text-xl text-base-90">
                                     Booking Summary
                                 </h4>
-                                <div class="my-4 border-base-30 border-b"></div>
-                                <div
-                                    class="space-y-1.5"
-                                       v-if="booking.source.trip.type == 'single day'"
-                                >
+                                <div class="" v-if="booking.type=='custom-booking'">
+                                    <div class="my-4 border-base-30 border-b"></div>
                                     <div
-                                        class="flex text-sm justify-between gap-3"
+                                        class="space-y-1.5"
+                                           v-if="booking.source?.trip?.type == 'Day' "
                                     >
-                                        <label class="basis-[135px] text-base-70 "
-                                        >Duration:</label
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
                                         >
-                                        <strong class="flex-1">
-                                            {{
-                                                booking.source.trip.hours
-                                                    ? `${booking.source.trip.hours} hrs`
-                                                    : ""
-                                            }}
-                                            {{
-                                                booking.source.trip.minutes
-                                                    ? `${booking.source.trip.minutes} mins`
-                                                    : ""
-                                            }}
-                                        </strong>
+                                            <label class="basis-[135px] text-base-70 "
+                                            >Duration:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking.source.trip.hours
+                                                        ? `${booking.source.trip.hours} hrs`
+                                                        : ""
+                                                }}
+                                                {{
+                                                    booking.source.trip.minutes
+                                                        ? `${booking.source.trip.minutes} mins`
+                                                        : ""
+                                                }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
+                                        >
+                                            <label class="basis-[135px] text-base-70">
+                                                Date:
+                                            </label>
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking?.bookingDate?.date ??
+                                                    booking.date.start
+                                                }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
+                                        >
+                                            <label class="basis-[135px] text-base-70">
+                                                Time:
+                                            </label>
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking.source.time ??
+                                                    "-"
+                                                }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
+                                        >
+                                            <label class="basis-[135px] text-base-70">
+                                                No. of Travellers:
+                                            </label>
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking.source.max_travelers
+                                                }}</strong
+                                            >
+                                        </div>
                                     </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70">
-                                            Date:
-                                        </label>
-                                        <strong class="flex-1">
-                                            {{
-                                                booking?.bookingDate?.date ??
-                                                booking.date.start
-                                            }}
-                                        </strong>
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70">
-                                            Time:
-                                        </label>
-                                        <strong class="flex-1">
-                                            {{
-                                                booking.source.time ??
-                                                "-"
-                                            }}
-                                        </strong>
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70">
-                                            No. of Travellers:
-                                        </label>
-                                        <strong class="flex-1">
-                                            {{
-                                                booking.source.max_travelers
-                                            }}</strong
+                                    <div v-else class="space-y-1.5">
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
                                         >
-                                    </div>
-                                </div>
-                                <div v-else class="space-y-1.5">
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70 "
-                                        >Duration: </label
+                                            <label class="basis-[135px] text-base-70 "
+                                            >Duration: </label
+                                            >
+                                            <strong class="flex-1">
+                                                {{  booking.source.duration_value_day }}</strong
+                                            >
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
                                         >
-                                        <strong class="flex-1">
-                                            {{  booking.source.duration_value_day }}</strong
+                                            <label class="basis-[135px] text-base-70"
+                                            >Starts on:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{ booking.source.start_at }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
                                         >
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70"
-                                        >Starts on:</label
+                                            <label class="basis-[135px] text-base-70"
+                                            >Ends on:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{ booking.source.end_at }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
                                         >
-                                        <strong class="flex-1">
-                                            {{ booking.source.start_at }}
-                                        </strong>
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70"
-                                        >Ends on:</label
-                                        >
-                                        <strong class="flex-1">
-                                            {{ booking.source.end_at }}
-                                        </strong>
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[135px] text-base-70"
-                                        >No. of Travellers:</label
-                                        >
-                                        <strong class="flex-1">
-                                            {{
-                                                booking.source.max_travelers
-                                            }}</strong
-                                        >
+                                            <label class="basis-[135px] text-base-70"
+                                            >No. of Travellers:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking.source.max_travelers
+                                                }}</strong
+                                            >
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="my-3 border-base-30 border-b"></div>

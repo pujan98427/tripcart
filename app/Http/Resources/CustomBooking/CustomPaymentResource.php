@@ -19,13 +19,13 @@ class CustomPaymentResource extends JsonResource
         $trip = [];
         if ($this->trip) {
             $trip = [
-                'name' => $this->trip->name,
-                'slug' => $this->trip->slug,
-                'type'               => $this->type,
-                'duration_type'      => $this->duration_type,
-                'duration_value_day' => $this->duration_value_day,
-                'hours'              => $this->hours,
-                'minutes'            => $this->minutes,
+                'name'              => $this->trip->name,
+                'slug'              => $this->trip->slug,
+                'duration_type'     => $this->trip->duration_type,
+                'duration_value_day'=> $this->trip->duration_value_day,
+                'hours'             => $this->trip->hours,
+                'minutes'           => $this->trip->minutes,
+                'type'              => $this->trip->type,
             ];
         }
         return [
