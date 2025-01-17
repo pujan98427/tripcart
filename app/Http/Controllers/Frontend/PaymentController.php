@@ -15,6 +15,7 @@ use App\Models\CouponUseLog;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
+use App\Models\PaymentLabel;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
@@ -173,12 +174,12 @@ class PaymentController extends Controller
             }
 
             $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
-
+            $paymentLabel = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
             $currency = $agency->currency;
             $navigations = $agency->navigationMenuProvider();
 
             if ($paymentDetail) {
-                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel->payment_label, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency);
 
                 // Updating the booked seats count of the trip for specific date
                 if ($booking->is_payment_settled || $booking->paid_amount > 0) {
@@ -190,7 +191,7 @@ class PaymentController extends Controller
                 return view('frontend.payment.success', [
                     'payment'          => $paymentDetail,
                     'booking'          => $booking,
-                    'paymentProcessor' => $paymentProcessor->name,
+                    'paymentProcessor' => $paymentLabel->payment_label,
                     'endsOn'           => $endsOn,
                     'trip'             => $trip,
                     'travellerSum'     => $travellerSumAmount,
