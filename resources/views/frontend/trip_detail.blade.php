@@ -188,6 +188,7 @@
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :soldOutFormInfo="$soldOutFormInfo"
+                                :groupSizeTitles="$groupSizeTitles"
                             />
                         </section>
                     @endif
@@ -259,7 +260,7 @@
         @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
             <div
                 class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
-                x-data="{ pricingBox: true }"
+                x-data="{ pricingBox: false }"
                 @scroll.window="pricingBox = true"
                 x-show="pricingBox"
                 x-transition:enter="transition-transform duration-300 ease-in-out"

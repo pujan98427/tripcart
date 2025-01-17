@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
+use App\Models\Booking;
+use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\ExtraService;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -68,7 +71,7 @@ class CheckoutController extends Controller
             if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
                 $show_authorize_button = true;
                 $authorize_net_keys = [];
-                foreach($paymentGateway->credentialFields as $credentialField){
+                foreach ($paymentGateway->credentialFields as $credentialField) {
                     $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
                 }
                 break;
@@ -116,6 +119,22 @@ class CheckoutController extends Controller
             ->orderBy('is_default', 'DESC')
             ->get(['label', 'localized', 'id']);
 
+        $params = $request->all();
+
+        if ($request->query('group_size_title')) {
+            $groupDiscount = $date->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
+            if (!$groupDiscount) {
+                if ($trip->prices->first()->has_group_discount) {
+                    $groupDiscount = $trip->prices->first()->groupDiscounts->where('group_name', $request->query('group_size_title'))->first();
+                }
+                if (!$groupDiscount) {
+                    abort(404, 'Invalid group size selected');
+                }
+            }
+            $groupSize = $groupDiscount->min_person;
+            $params['group_size'] = $groupSize;
+        }
+
         $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
             ->setFrequency($date->repeats)
             ->setEndDate(Carbon::parse($request->query('on'))->addDays(28))
@@ -146,13 +165,9 @@ class CheckoutController extends Controller
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();
-        $params = $request->all();
+        BookingService::getCodeBasedOnSymbol($request->currency);
 
-        
-            BookingService::getCodeBasedOnSymbol($request->currency);
-        
-
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params','show_authorize_button','authorize_net_keys'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -226,7 +241,6 @@ class CheckoutController extends Controller
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
-
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
         BookingService::setTripDatePrice($date->prices);
@@ -248,10 +262,35 @@ class CheckoutController extends Controller
         if ($request->has('deposit_type') and $request->deposit_type == 'partial') {
             $depositAmount = $request->deposit_amount;
         }
+
+        /**
+         * Add record on CouponUseLog
+         */
+        $appliedCoupon = null;
+        if ($request->applied_coupon) {
+            $appliedCoupon = Coupon::where('code', $request->applied_coupon)
+                ->where('agency_id', $agency->id)
+                ->first();
+
+            // If coupon is one time use, then check if it is already used by the user (traveler email)
+            if (isset($appliedCoupon->one_time_use)) {
+                $couponUseLog = CouponUseLog::where('coupon_id', $appliedCoupon->id)
+                    ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
+                    ->first();
+                if ($couponUseLog) {
+                    return view('frontend.payment.fail', [
+                        'error' => 'Coupon is already used by the user.',
+                        'checkout' => $checkoutRoute,
+                        'navigations' => $navigations,
+                        'home' => $this->useAgencyHomePage($agency)
+                    ]);
+                }
+            }
+        }
         /**
          * Verification
          */
-        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee)) {
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
@@ -262,7 +301,7 @@ class CheckoutController extends Controller
 
         // Validate that the requested currency code is accepted by the payment gateway
         $currencyCode = 'usd';
-        
+
         $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
@@ -289,8 +328,18 @@ class CheckoutController extends Controller
             $request->booking_fee,
             $depositAmount,
             $date->id,
-            $request->customerNote ?? null
+            $request->customerNote ?? null,
+            $request->applied_coupon_value ?? null,
         );
+
+        if ($appliedCoupon) {
+            CouponUseLog::create([
+                'coupon_id' => $appliedCoupon->id,
+                'discount_amount' => $discount,
+                'booking_id' => $booking->id,
+                'traveller_email' => $request->person[0]['email'],
+            ]);
+        }
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
@@ -331,16 +380,37 @@ class CheckoutController extends Controller
                 'usd'
             ];
             return in_array($currencyCode, $paypalAcceptingPaymentCodes);
-        } else if($paymentType === 'cybersource') {
+        } else if ($paymentType === 'cybersource') {
             $cyberSourceAcceptingPaymentCodes = [
-                "ars", "aud", "cad", "clp", "cny", "cop", "eur",
-                "hkd", "inr", "eur", "kwd", "myr", "mxn", "nzd",
-                "pen", "eur", "qar", "sar", "sgd", "zar", "eur",
-                "uah", "aed", "gbp", "usd"
+                "ars",
+                "aud",
+                "cad",
+                "clp",
+                "cny",
+                "cop",
+                "eur",
+                "hkd",
+                "inr",
+                "eur",
+                "kwd",
+                "myr",
+                "mxn",
+                "nzd",
+                "pen",
+                "eur",
+                "qar",
+                "sar",
+                "sgd",
+                "zar",
+                "eur",
+                "uah",
+                "aed",
+                "gbp",
+                "usd"
             ];
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
-        }else {
+        } else {
             return true;
         }
     }
