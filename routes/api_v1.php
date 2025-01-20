@@ -483,11 +483,9 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::get('/{payment_type}/{booking_code}/lists', 'lists')->name('lists');
             Route::delete('/{booking_code}', 'destroy')->name('destroy');
         });
-    Route::controller(CustomBookingController::class)
-        ->prefix('custom-bookings')
-        ->as('custom-bookings.')
-        ->group(function () {
-            Route::post('/{payment_type}', 'store')->name('store');
-            Route::post('/{payment_type}/{booking_code}', 'update')->name('update');
-        });
+    Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {
+        Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
+        Route::post('/{payment_type}', 'store');
+        Route::post('/{payment_type}/{booking_code}', 'update');
+    });
 });

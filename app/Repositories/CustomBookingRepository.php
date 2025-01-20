@@ -199,7 +199,7 @@ class CustomBookingRepository
                 CustomBookingTraveler::create($leadTraveler);
             }
         } catch (Exception $e) {
-            dd($e);
+            Log::error($e->getMessage());
         }
     }
     private function attachInvoiceLeadTraveler($request, CustomInvoice $customInvoice): void

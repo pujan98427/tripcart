@@ -31,7 +31,7 @@ class Stripe extends Payment
                             'product_data' => [
                                 'name' => $this->booking->title,
                             ],
-                            'unit_amount' => $this->booking->amount,
+                            'unit_amount' => $this->booking->amount * 100,
                         ],
                         'quantity' => 1,
                     ],

@@ -25,10 +25,8 @@ class CustomPaymentService
         $this->payment = app($paymentClass);
     }
 
-    public function processPayment(
-        PaymentModel $booking,
-        string $paymentGatewayType
-    ): string | int {
+    public function processPayment(PaymentModel $booking, string $paymentGatewayType): string | int
+    {
         $this->setPayment($paymentGatewayType);
         $this->payment->setBooking($booking);
         if (request()->has('reference')) {
@@ -46,6 +44,6 @@ class CustomPaymentService
 
     public function cancelPayment(PaymentModel $payment)
     {
-        $payment->fill(['status'=>PaymentStatusType::CANCELED])->save();
+        $payment->fill(['status' => PaymentStatusType::CANCELED])->save();
     }
 }
