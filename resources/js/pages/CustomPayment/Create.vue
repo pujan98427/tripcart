@@ -166,6 +166,7 @@ function copyToClipboard() {
                                         class="border-t border-base-20 mb-2 min-h-[120px]"
                                     >
                                         <Editor
+                                            v-if="!customPaymentService.loadingStatus.mapping"
                                             :note="
                                                 customPaymentService.formField
                                                     .description
