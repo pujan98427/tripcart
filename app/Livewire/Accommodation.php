@@ -19,6 +19,7 @@ class Accommodation extends Component
     public int $travellerCount = 1;
     public int $nomadTraveller = 1;
     public mixed $selectedRoomIndex = null;
+    public bool $showAccommodationDetail = true;
     /**
      * Mount the component with initial data.
      *
@@ -51,6 +52,7 @@ class Accommodation extends Component
             }
             $redisService->set('translations', $agencyTranslations);
             $translations = $redisService->get('translations');
+            $this->showAccommodationDetail = true;
         }
 
         // Convert collection to array and add quantity = 0 to all trip rooms
@@ -89,9 +91,11 @@ class Accommodation extends Component
 
     public function toggleAccommodationDetail($index)
     {
+        $this->showAccommodationDetail = false;
         $this->selectedRoomIndex = $index;
         $desc = $this->tripRooms[$index]['global_room_setting']['long_description'] ?? '';
         $this->dispatch('accommodationDetailToggleEvent', $desc);
+        $this->showAccommodationDetail = true;
     }
 
     /**
