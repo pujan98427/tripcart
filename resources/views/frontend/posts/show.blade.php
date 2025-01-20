@@ -1,4 +1,4 @@
-@extends('layouts.master', ['class' => 'single-post'])
+@extends('layouts.master', ['class' => 'single-post ' . 'post-id-' . ($pageable["id"])])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($post->title)])
 @endsection

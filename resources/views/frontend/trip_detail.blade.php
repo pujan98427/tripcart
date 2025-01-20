@@ -1,4 +1,6 @@
-@extends("layouts.master", ["class" => "trip-detail-page"])
+@extends("layouts.master", [
+    "class" => "trip-detail-page " . "trip-id-" . ($tripId)
+])
 @section("meta")
     @include(
         "frontend.partials.meta-headers",
