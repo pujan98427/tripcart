@@ -329,7 +329,7 @@
                 >
                     <div class="bg-white relative rounded-2xl pb-20">
                         <div
-                            class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
+                            class="flex items-center px-8 py-6 border-b border-base-30 mb-6 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
                         >
                             <h3 class="text-tc_2xl text-center">
                                 {{ $bookingDetail['title'] }}
@@ -342,7 +342,7 @@
                             </button>
                         </div>
                         @if ($bookingDetail['description'])
-                            <div class="editor-content  description">
+                            <div class="editor-content  description px-8">
                                 <div id="editorjs"></div>
                                 <textarea type="hidden" id="blocks" name="blocks" class="hidden" hidden
                                 >{{ json_encode($bookingDetail['description']) ?? '' }}</textarea>
