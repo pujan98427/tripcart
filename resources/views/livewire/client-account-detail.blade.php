@@ -74,12 +74,14 @@
         ></div>
 
         <!-- Password Section -->
-        <h2 class="text-tc_lg text-[rgb(var(--base-color-100))]">
-            Change Password?
-        </h2>
-        <p class="text-tc_sm mt-2">
-            Please enter your current password to change your password.
-        </p>
+        <div>
+            <h2 class="text-tc_lg text-[rgb(var(--base-color-100))]">
+                Change Password?
+            </h2>
+            <p class="text-tc_sm mt-2">
+                Please enter your current password to change your password.
+            </p>
+        </div>
 
         <!-- Current Password -->
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
@@ -149,12 +151,12 @@
 
         <!-- Submit Button -->
         <div class="sm:max-w-[calc(100%_-_296px)] sm:ml-auto pt-2">
-            <button
+            <x-button
                 type="submit"
-                class="bg-blue-500 text-white px-6 py-2.5 rounded"
+                class="px-6 py-2.5 text-tc_sm rounded-lg font-semibold"
             >
                 Save Details
-            </button>
+            </x-button>
         </div>
     </form>
 

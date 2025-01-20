@@ -20,7 +20,7 @@
                     </div>
                     <div class="">
                         <a href="{{route('client.logout')}}"
-                            class="font-medium text-tc_sm hover:opacity-90 inline-flex gap-2 items-center bg-white shadow-1 rounded py-2.5 px-6"
+                            class="font-medium text-tc_sm hover:opacity-90 inline-flex gap-2 items-center bg-white shadow-1 rounded py-2.5 pl-5 pr-7 hover:shadow-2"
                         >
                             <span class="text-alert-red">
                                 <svg
