@@ -284,8 +284,10 @@ onBeforeMount(async () => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Set the specific tours that the
-                                                coupon can be applied to.
+                                                The coupon is only valid for
+                                                tours selected here. If no tours
+                                                are selected, they are valid for
+                                                all tours.
                                             </ToolTip>
                                         </span>
                                     </label>
@@ -325,8 +327,9 @@ onBeforeMount(async () => {
                                                 :centerMode="true"
                                                 :bottomMode="true"
                                             >
-                                                Set the specific tours that the
-                                                coupon cannot be applied to.
+                                                The coupon is not valid for the
+                                                tours listed here but remains
+                                                valid for all other tours.
                                             </ToolTip>
                                         </span>
                                     </label>
