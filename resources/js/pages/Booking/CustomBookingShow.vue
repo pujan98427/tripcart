@@ -34,7 +34,7 @@ const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
-const editable = ref(false);
+const editable = ref(true);
 
 const booking = ref<CustomBooking>({
     source: {
@@ -48,10 +48,10 @@ const booking = ref<CustomBooking>({
         price: null,
         description: "",
         lead_traveler: {
-            honorifics: "",
+            honorific: "",
             first_name: "",
             last_name: "",
-            phone: "",
+            phone_number: "",
             email: "",
             notes: "",
             dob: {
@@ -59,7 +59,7 @@ const booking = ref<CustomBooking>({
                 month: "",
                 year: "",
             },
-            country: "",
+            nationality: "",
         },
         trip: {
             duration_type: "",
@@ -93,7 +93,7 @@ async function fetchBooking() {
     try {
         const response = await getBookingBySlug(location.params.code);
         booking.value = response.data.data.data;
-        nationalities.value = response.data.nationalities;
+        nationalities.value = response.data.data.nationalities;
     } catch (error) {
         toast.error(error.response);
     }
@@ -119,6 +119,10 @@ const updateBooking = async () => {
         booking.value.source.booking_code,
         booking.value,
     );
+    if (response.status === 200) {
+        toast.success(response.data.message);
+        editable.value = false;
+    }
 };
 </script>
 
@@ -129,7 +133,6 @@ const updateBooking = async () => {
             <AsideMenu />
             <section class="pl-[282px] overflow-x-hidden">
                 <div class="max-w-[1139px] py-6 px-8 bg-white mx-auto">
-                    {{ nationalities }}
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
                             <router-link
@@ -314,8 +317,8 @@ const updateBooking = async () => {
                                     >
                                         <div class="">
                                             <label class="font-semibold">
-                                                Full Name<span
-                                                    class="text-alert-red"
+                                                Full Name
+                                                <span class="text-alert-red"
                                                     >*</span
                                                 >
                                             </label>
@@ -337,10 +340,9 @@ const updateBooking = async () => {
                                                         :disabled="!editable"
                                                     >
                                                         <template #no-options>
-                                                            <span
-                                                                >Select
-                                                                Title</span
-                                                            >
+                                                            <span>
+                                                                Select Title
+                                                            </span>
                                                         </template>
                                                     </v-select>
                                                 </div>
@@ -373,12 +375,12 @@ const updateBooking = async () => {
                                             class="flex gap-4 md:gap-6 flex-col md:flex-row"
                                         >
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                    >Email Address
+                                                <label class="font-semibold">
+                                                    Email Address
                                                     <span class="text-alert-red"
                                                         >*</span
-                                                    ></label
-                                                >
+                                                    >
+                                                </label>
                                                 <Input
                                                     placeholder="Email Address"
                                                     type="email"
@@ -388,17 +390,16 @@ const updateBooking = async () => {
                                                 />
                                             </div>
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                    >Phone Number
-                                                    <span class="text-alert-red"
-                                                        >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Phone Number
+                                                </label>
                                                 <Input
                                                     placeholder="Phone Number"
                                                     type="email"
                                                     class="min-h-[56px]"
-                                                    v-model="traveller.phone"
+                                                    v-model="
+                                                        traveller.phone_number
+                                                    "
                                                     :readonly="!editable"
                                                 />
                                             </div>
@@ -407,12 +408,9 @@ const updateBooking = async () => {
                                             class="flex gap-6 flex-col md:flex-row"
                                         >
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                    >Date of Birth
-                                                    <span class="text-alert-red"
-                                                        >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Date of Birth
+                                                </label>
                                                 <div
                                                     class="flex gap-4 items-center mt-3"
                                                 >
@@ -421,9 +419,7 @@ const updateBooking = async () => {
                                                         type="number"
                                                         class="min-h-[56px]"
                                                         v-model="
-                                                            booking.source
-                                                                .lead_traveler
-                                                                .dob.day
+                                                            traveller.dob.day
                                                         "
                                                         :readonly="!editable"
                                                     />
@@ -433,9 +429,7 @@ const updateBooking = async () => {
                                                         type="number"
                                                         class="min-h-[56px]"
                                                         v-model="
-                                                            booking.source
-                                                                .lead_traveler
-                                                                .dob.month
+                                                            traveller.dob.month
                                                         "
                                                         :readonly="!editable"
                                                     />
@@ -445,9 +439,7 @@ const updateBooking = async () => {
                                                         type="number"
                                                         class="min-h-[56px]"
                                                         v-model="
-                                                            booking.source
-                                                                .lead_traveler
-                                                                .dob.year
+                                                            traveller.dob.year
                                                         "
                                                         :readonly="!editable"
                                                     />
@@ -455,18 +447,13 @@ const updateBooking = async () => {
                                             </div>
 
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                    >Nationality
-                                                    <span class="text-alert-red"
-                                                        >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Nationality
+                                                </label>
 
                                                 <v-select
                                                     v-model="
-                                                        booking.source
-                                                            .lead_traveler
-                                                            .country
+                                                        traveller.nationality
                                                     "
                                                     :options="nationalities"
                                                     class="w-full nationality"
@@ -481,6 +468,18 @@ const updateBooking = async () => {
                                                     </template>
                                                 </v-select>
                                             </div>
+                                        </div>
+                                        <div class="mt-8 relative">
+                                            <label
+                                                class="font-semibold text-base-90 absolute top-[14px] left-4"
+                                                >Additional Notes:
+                                            </label>
+                                            <textarea
+                                                rows="2"
+                                                readonly="true"
+                                                class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
+                                                :value="traveller.notes"
+                                            ></textarea>
                                         </div>
                                         <hr class="border-base-30 my-6" />
                                     </template>
@@ -536,33 +535,14 @@ const updateBooking = async () => {
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="mt-8 relative"
-                                        v-if="booking.source.description"
-                                    >
-                                        <label
-                                            class="font-semibold text-base-90 absolute top-[14px] left-4"
-                                            >Additional Notes:
-                                        </label>
-                                        <textarea
-                                            rows="2"
-                                            readonly="true"
-                                            class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
-                                            :value="formattedDescription"
-                                        ></textarea>
-                                    </div>
                                     <div class="space-y-4 mt-8">
                                         <label class="font-semibold text-xl"
                                             >Your Notes
                                         </label>
                                         <textarea
                                             rows="2"
-                                            readonly="true"
                                             class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                                            :value="
-                                                booking.source.lead_traveler
-                                                    .notes
-                                            "
+                                            v-model="booking.source.admin_notes"
                                         ></textarea>
                                     </div>
                                 </div>

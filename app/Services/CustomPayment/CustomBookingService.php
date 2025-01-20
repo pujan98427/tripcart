@@ -86,4 +86,16 @@ class CustomBookingService
         }
         return ApiResponse::error([], "An error occurred. Please try again later.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
     }
+
+    public function updateCustomBooking($bookingCode, $request)
+    {
+        $generalTravelers = $request['source']['general_traveler'];
+        $source = $request['source'];
+        $this->customBookingRepository->updateCustomBooking($source);
+        $response = $this->customBookingRepository->updateGeneralTravelers($generalTravelers);
+        if ($response) {
+            return ApiResponse::success([], "Success");
+        }
+        return ApiResponse::error([], "An error occurred.", HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+    }
 }

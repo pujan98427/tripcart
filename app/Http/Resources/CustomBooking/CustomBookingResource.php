@@ -27,7 +27,7 @@ class CustomBookingResource extends JsonResource
             'booking_code' => $this->booking_code,
             'title' => $this->title,
             'trip' => $trip,
-            'description' => is_string($this->description) ? json_decode($this->description): $this->description,
+            'description' => is_string($this->description) ? json_decode($this->description) : $this->description,
             'start_at' => $this->start_at,
             'end_at' => $this->end_at,
             'time' => $this->time,
@@ -37,7 +37,9 @@ class CustomBookingResource extends JsonResource
             'payment_type' => $this->payment_type,
             'price' => $this->price,
             'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),
-            'payment_link'=>trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
+            'payment_link' => trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag",
+            'admin_notes' => $this->admin_notes,
+            'currency' => agency('currency'),
         ];
     }
 }

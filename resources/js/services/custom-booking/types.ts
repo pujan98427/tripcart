@@ -1,12 +1,11 @@
 export type Traveler = {
     id?: number | null;
-    honorifics?: string;
+    honorific?: string;
     first_name?: string;
     last_name?: string;
-    full_name?: string;
     email?: string;
-    phone?: string;
-    country?: string;
+    phone_number?: string;
+    nationality?: string;
     is_lead_traveler?: boolean;
     dob?: {
         year?: string;
@@ -51,6 +50,8 @@ export type CustomBooking = {
         lead_traveler?: Traveler;
         general_traveler?: Traveler[];
         trip?: CustomTrip;
+        admin_notes?: string;
+        currency?: string;
     };
     payment?: CustomPayment;
     type?: string;

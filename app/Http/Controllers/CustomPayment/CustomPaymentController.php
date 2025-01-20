@@ -130,7 +130,6 @@ class CustomPaymentController extends Controller
     public function success($paymentCode, $paymentFlag, Request $request)
     {
         $payment = CustomPayment::where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
-
         $resource = $this->customPaymentService->show($paymentFlag);
         if ($payment && $resource) {
             $this->paymentService->success($request->toArray(), $payment);

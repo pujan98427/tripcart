@@ -207,7 +207,12 @@ const allMenuItems = [
         label: "Booking",
         icon: BookingSvg,
         to: { name: "booking-report" },
-        activeRoutes: ["single-booking-report","custom-booking","booking-report"],
+        activeRoutes: [
+            "single-booking-report",
+            "custom-booking",
+            "booking-report",
+            "custom-booking-show",
+        ],
         submenu: [
             {
                 label: "All Booking",
@@ -220,6 +225,7 @@ const allMenuItems = [
                 icon: false,
                 to: { name: "custom-booking" },
                 onboarding: false,
+                activeRoutes: ["custom-booking-show"],
             },
         ],
     },
@@ -228,7 +234,7 @@ const allMenuItems = [
         label: "Custom Payment",
         icon: PieChartSvg,
         to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment-create"],
+        activeRoutes: ["custom-payment-create", "custom-payment-update"],
     },
     {
         type: "LEVEL_1",
@@ -365,7 +371,6 @@ const allMenuItems = [
                 description: "Manage tools and features",
                 onboarding: false,
             },
-            
         ],
     },
     {

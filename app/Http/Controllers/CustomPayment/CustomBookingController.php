@@ -4,6 +4,7 @@ namespace App\Http\Controllers\CustomPayment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\CustomBookingRequest;
+use App\Response\ApiResponse;
 use App\Services\CustomPayment\CustomBookingService;
 use Illuminate\Http\Request;
 
@@ -40,6 +41,6 @@ class CustomBookingController extends Controller
 
     public function updateBookingDetails($bookingCode, Request $request)
     {
-        dd($bookingCode, $request->all());
+        return $this->customBookingService->updateCustomBooking($bookingCode, $request);
     }
 }

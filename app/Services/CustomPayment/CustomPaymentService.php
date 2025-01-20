@@ -48,7 +48,6 @@ class CustomPaymentService
             ->first();
         if ($payment) {
             $booking = $this->getResourceWithTravelersByFlag($payment->payment_flag);
-            // dd($booking['data']['generalTravelers']);
             if ($booking['data']) {
                 $booking['data'] = $this->transformResource($booking['type'], $booking['data']);
             } else {
@@ -118,7 +117,8 @@ class CustomPaymentService
             'session_id'   => session()->getId(),
             'title' => $booking['data']['title'],
             'amount' => $booking['data']['price'],
-            'is_payment_settled' => false
+            'is_payment_settled' => false,
+            'currency' => agency('currency'),
         ]);
     }
     /**
