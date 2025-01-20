@@ -13,26 +13,26 @@ export const customPayment = defineStore("customPayment", () => {
     const trips = ref([]);
     const infoMessage = ref("With Custom Tours, tailor your trip by adjusting dates, activities, or accommodations. Choose between Custom Booking Payment or Invoice Payment for added convenience.");
     const paymentTabs = ref([
-        { title: 'Custom Booking', slug: 'custom-booking', is_default: true },
-        { title: 'Invoice', slug: 'invoice', is_default: false },
+        { title: "Custom Booking", slug: "custom-booking", is_default: true },
+        { title: "Invoice", slug: "invoice", is_default: false },
     ]);
-    const currentTab = ref('custom-booking');
+    const currentTab = ref("custom-booking");
     const paymentPreferences = ref([
-        { title: 'Group Payment', slug: 'group-payment', value: 0, is_default: true },
-        { title: 'Individual Payment', slug: 'individual-payment', value: 1, is_default: false },
+        { title: "Group Payment", slug: "group-payment", value: 0, is_default: true },
+        { title: "Individual Payment", slug: "individual-payment", value: 1, is_default: false },
     ]);
     const timeSlots = ref([
-        { title: 'AM', value: 'am', is_default: true },
-        { title: 'PM', value: 'pm', is_default: false }
+        { title: "AM", value: "am", is_default: true },
+        { title: "PM", value: "pm", is_default: false }
     ]);
     const timeSlot = ref({
-        hour: '',
-        minute: '',
-        presenter: 'am'
+        hour: "",
+        minute: "",
+        presenter: "am"
     });
     const dateSlot = ref({
-        start_at: '',
-        end_at: '',
+        start_at: "",
+        end_at: "",
     });
     const loadingStatus = ref({
         mapping: false,
@@ -41,35 +41,35 @@ export const customPayment = defineStore("customPayment", () => {
         booking: false,
     });
     const formField = ref({
-        booking_code: '',
-        title: '',
-        description: '',
-        trip: '',
-        start_at: '',
-        end_at: '',
-        time: '',
-        max_travelers: '',
+        booking_code: "",
+        title: "",
+        description: "",
+        trip: "",
+        start_at: "",
+        end_at: "",
+        time: "",
+        max_travelers: "",
         payment_type: 0,
-        price: '',
+        price: "",
         lead_traveler: {
-            first_name: '',
-            last_name: '',
-            email: '',
-            notes: '',
+            first_name: "",
+            last_name: "",
+            email: "",
+            notes: "",
             is_lead_traveler: true
         }
     });
     const validationErrors = ref({});
     const saveDescription = (description) => {
-        formField.value.description = description
-    }
+        formField.value.description = description;
+    };
     const paymentLink = ref("");
     const bookingCode = ref("");
     const currency = computed(() => {
         return authStore?.user?.currency ?? "";
     });
     const isUpdate = computed(() => {
-        return route.name === 'custom-payment-update';
+        return route.name === "custom-payment-update";
     });
 
     watch(
@@ -97,13 +97,13 @@ export const customPayment = defineStore("customPayment", () => {
     watch(
         () => dateSlot.value,
         (dates, oldValue) => {
-            formField.value.start_at = ''
-            formField.value.end_at = ''
+            formField.value.start_at = "";
+            formField.value.end_at = "";
             if (dates.start_at) {
-                formField.value.start_at = new Date(dates.start_at).toISOString().split('T')[0];
+                formField.value.start_at = new Date(dates.start_at).toISOString().split("T")[0];
             }
             if (dates.end_at) {
-                formField.value.end_at = new Date(dates.end_at).toISOString().split('T')[0];
+                formField.value.end_at = new Date(dates.end_at).toISOString().split("T")[0];
             }
         },
         { deep: true }
@@ -111,30 +111,30 @@ export const customPayment = defineStore("customPayment", () => {
 
     function $reset() {
         timeSlot.value = {
-            hour: '',
-            minute: '',
-            presenter: 'am'
+            hour: "",
+            minute: "",
+            presenter: "am"
         };
         dateSlot.value = {
-            start_at: '',
-            end_at: '',
+            start_at: "",
+            end_at: "",
         };
         formField.value = {
-            booking_code: '',
-            title: '',
-            description: '',
-            trip: '',
-            start_at: '',
-            end_at: '',
-            time: '',
-            max_travelers: '',
+            booking_code: "",
+            title: "",
+            description: "",
+            trip: "",
+            start_at: "",
+            end_at: "",
+            time: "",
+            max_travelers: "",
             payment_type: 0,
-            price: '',
+            price: "",
             lead_traveler: {
-                first_name: '',
-                last_name: '',
-                email: '',
-                notes: '',
+                first_name: "",
+                last_name: "",
+                email: "",
+                notes: "",
                 is_lead_traveler: true
             }
         };
@@ -142,42 +142,42 @@ export const customPayment = defineStore("customPayment", () => {
         bookingCode.value = "";
     }
 
-    const validateTime = (flag = '') => {
+    const validateTime = (flag = "") => {
         const counter = timeSlot.value[flag];
         const normalizedFlag = flag.toLowerCase().trim();
 
         switch (normalizedFlag) {
-            case 'hour': {
-                let hour, presenter;
-                if (counter < 1) {
-                    hour = "01";
-                    presenter = 'am';
-                } else if (counter > 12 && counter <= 24) {
-                    hour = (counter - 12).toString().padStart(2, '0');
-                    presenter = 'pm';
-                } else {
-                    hour = (Math.min(counter, 12)).toString().padStart(2, '0');
-                    presenter = counter > 12 ? 'pm' : 'am';
-                }
-                timeSlot.value.hour = hour;
-                timeSlot.value.presenter = presenter;
-                break;
+        case "hour": {
+            let hour, presenter;
+            if (counter < 1) {
+                hour = "01";
+                presenter = "am";
+            } else if (counter > 12 && counter <= 24) {
+                hour = (counter - 12).toString().padStart(2, "0");
+                presenter = "pm";
+            } else {
+                hour = (Math.min(counter, 12)).toString().padStart(2, "0");
+                presenter = counter > 12 ? "pm" : "am";
             }
-            case 'minute': {
-                let minute;
-                if (counter < 0) {
-                    minute = "00";
-                } else if (counter > 59) {
-                    minute = "59";
-                } else {
-                    minute = counter.toString().padStart(2, '0');
-                }
-                timeSlot.value.minute = minute;
-                break;
+            timeSlot.value.hour = hour;
+            timeSlot.value.presenter = presenter;
+            break;
+        }
+        case "minute": {
+            let minute;
+            if (counter < 0) {
+                minute = "00";
+            } else if (counter > 59) {
+                minute = "59";
+            } else {
+                minute = counter.toString().padStart(2, "0");
             }
-            default:
-                // No action for unsupported flags
-                break;
+            timeSlot.value.minute = minute;
+            break;
+        }
+        default:
+            // No action for unsupported flags
+            break;
         }
     };
 
@@ -195,15 +195,15 @@ export const customPayment = defineStore("customPayment", () => {
         }
 
         // Format hours and minutes as two digits
-        hours = hours.toString().padStart(2, '0');
-        minutes = minutes.toString().padStart(2, '0');
+        hours = hours.toString().padStart(2, "0");
+        minutes = minutes.toString().padStart(2, "0");
 
         // Handle specific case where 12:00AM (midnight) should return an empty string
         return `${hours}:${minutes}`;
-    }
+    };
 
 
-    const convertTo12HourFormat = (timeStr = '') => {
+    const convertTo12HourFormat = (timeStr = "") => {
         if (timeStr) {
             let [hours, minutes] = timeStr.split(":").map(Number);
             let period = "am";
@@ -219,35 +219,35 @@ export const customPayment = defineStore("customPayment", () => {
             }
             // Format hours and minutes as two digits
             return {
-                hour: hours.toString().padStart(2, '0'),
-                minute: minutes.toString().padStart(2, '0'),
+                hour: hours.toString().padStart(2, "0"),
+                minute: minutes.toString().padStart(2, "0"),
                 presenter: period
-            }
+            };
         } else {
             return {
-                hour: '',
-                minute: '',
-                presenter: 'am'
-            }
+                hour: "",
+                minute: "",
+                presenter: "am"
+            };
         }
     };
 
     const mapFields = async () => {
         await defineFields();
-        if (currentTab.value == 'custom-booking') {
+        if (currentTab.value == "custom-booking") {
             await fetchTours();
         }
         if (route?.params?.code && isUpdate.value) {
             loadingStatus.value.mapping = true;
             try {
                 const response = await showCustomPayment(`${currentTab.value}/${route.params.code}`);
-                if (response.data.status == 'success' && response?.data?.data?.booking) {
+                if (response.data.status == "success" && response?.data?.data?.booking) {
                     formField.value = { ...response.data.data.booking };
-                    paymentLink.value = response.data.data.booking.payment_link
-                    if (currentTab.value == 'custom-booking') {
-                        bookingCode.value = response.data.data.booking.booking_code
-                        dateSlot.value.start_at = response.data.data.booking.start_at ? new Date(response.data.data.booking.start_at) : '';
-                        dateSlot.value.end_at = response.data.data.booking.end_at ? new Date(response.data.data.booking.end_at) : '';
+                    paymentLink.value = response.data.data.booking.payment_link;
+                    if (currentTab.value == "custom-booking") {
+                        bookingCode.value = response.data.data.booking.booking_code;
+                        dateSlot.value.start_at = response.data.data.booking.start_at ? new Date(response.data.data.booking.start_at) : "";
+                        dateSlot.value.end_at = response.data.data.booking.end_at ? new Date(response.data.data.booking.end_at) : "";
                         timeSlot.value = convertTo12HourFormat(response.data.data.booking.time);
                     } else {
                         bookingCode.value = response.data.data.booking.invoice_code;
@@ -258,53 +258,53 @@ export const customPayment = defineStore("customPayment", () => {
                 loadingStatus.value.mapping = false;
             }
         }
-    }
+    };
 
     const defineFields = async () => {
-        paymentLink.value = '';
-        bookingCode.value = isUpdate.value ? route.params.code : '';
-        if (currentTab.value == 'custom-booking') {
+        paymentLink.value = "";
+        bookingCode.value = isUpdate.value ? route.params.code : "";
+        if (currentTab.value == "custom-booking") {
             formField.value = {
-                booking_code: '',
-                title: '',
-                description: '',
-                trip: '',
-                start_at: '',
-                end_at: '',
-                time: '',
-                max_travelers: '',
+                booking_code: "",
+                title: "",
+                description: "",
+                trip: "",
+                start_at: "",
+                end_at: "",
+                time: "",
+                max_travelers: "",
                 payment_type: 0,
-                price: '',
+                price: "",
                 lead_traveler: {
-                    first_name: '',
-                    last_name: '',
-                    email: '',
-                    notes: '',
+                    first_name: "",
+                    last_name: "",
+                    email: "",
+                    notes: "",
                     is_lead_traveler: true
                 }
             };
-        } else if (currentTab.value == 'invoice') {
+        } else if (currentTab.value == "invoice") {
             formField.value = {
-                booking_code: '',
-                title: '',
-                description: '',
-                price: '',
+                booking_code: "",
+                title: "",
+                description: "",
+                price: "",
                 lead_traveler: {
-                    first_name: '',
-                    last_name: '',
-                    email: '',
-                    notes: '',
+                    first_name: "",
+                    last_name: "",
+                    email: "",
+                    notes: "",
                     is_lead_traveler: true
                 }
             };
         }
-    }
+    };
     const fetchTours = async () => {
         loadingStatus.value.tourFetching = true;
         trips.value = [];
         try {
             const response = await fetchBasicTours();
-            if (response.data.status == 'success') {
+            if (response.data.status == "success") {
                 trips.value = response.data.data;
             }
         } catch (error) {
@@ -312,7 +312,7 @@ export const customPayment = defineStore("customPayment", () => {
         } finally {
             loadingStatus.value.tourFetching = false;
         }
-    }
+    };
 
     const createPaymentLink = async () => {
         if (bookingCode.value) {
@@ -326,18 +326,18 @@ export const customPayment = defineStore("customPayment", () => {
             paymentLink.value = response.data?.data?.payment_link;
             bookingCode.value = response.data?.data?.booking_code;
             router.push({
-                name: 'custom-payment-update',
+                name: "custom-payment-update",
                 params: {
                     code: bookingCode.value,
                 },
-            })
+            });
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");
         } finally {
             loadingStatus.value.booking = false;
         }
-    }
+    };
 
     const updatePayment = async () => {
         validationErrors.value = {};
@@ -354,7 +354,7 @@ export const customPayment = defineStore("customPayment", () => {
         } finally {
             loadingStatus.value.booking = false;
         }
-    }
+    };
 
     return {
         isUpdate,
