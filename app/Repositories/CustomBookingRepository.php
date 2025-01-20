@@ -11,6 +11,8 @@ use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
 use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\Trip;
+use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -185,11 +187,19 @@ class CustomBookingRepository
      */
     private function attachLeadTraveler($request, CustomBooking $customBooking): void
     {
-        if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
-            $leadTraveler = $request->lead_traveler + [
-                'custom_booking_id' => $customBooking->id
-            ];
-            CustomBookingTraveler::create($leadTraveler);
+        try {
+            if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
+                $leadTraveler = $request->lead_traveler + [
+                    'custom_booking_id' => $customBooking->id
+                ];
+                /**
+                 * Lead Traveller's dob is not required here.
+                 */
+                $leadTraveler['dob'] = null;
+                CustomBookingTraveler::create($leadTraveler);
+            }
+        } catch (Exception $e) {
+            dd($e);
         }
     }
     private function attachInvoiceLeadTraveler($request, CustomInvoice $customInvoice): void
