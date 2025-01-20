@@ -42,55 +42,59 @@ class RepeatDateService
     /**
      * Provide array containing data used for trip booking.
      *
-     * @param Carbon|string $startingDate
-     * @param string $dateSlug
-     * @param integer|null $availability
+     * @param  Carbon|string  $startingDate
+     * @param  string  $dateSlug
+     * @param  integer|null  $availability
      * @return array
      */
-    public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability, ?bool $hasGroupDiscount): array
-    {
+    public static function straightDate(
+        Carbon|string $startingDate,
+        string $dateSlug,
+        ?int $availability,
+        ?bool $hasGroupDiscount
+    ): array {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
         }
 
         $tripDate = TripDate::with('timeSlot')->where('slug', $dateSlug)->first();
-        $trip = Trip::with(['defaultCategoryPrice','dates'])->where('id', $tripDate->trip_id)->first();
+        $trip     = Trip::with(['defaultCategoryPrice', 'dates'])->where('id', $tripDate->trip_id)->first();
 
         // Get available and booked pax for the date
-        $bookingData = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true);
+        $bookingData       = BookingService::getAvailablePax($trip, $tripDate, $startingDate->format('Y-m-d'), true);
         $availabilityCount = $bookingData['availableSeats'];
-        $bookingsCount = $bookingData['bookedSeats'];
+        $bookingsCount     = $bookingData['bookedSeats'];
 
-        $timeSlots = [];
+        $timeSlots      = [];
         $timeSlotStatus = [];
-        $dayName = strtolower($startingDate->format('l'));
-        if($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
-            $timeSlots = array_filter($tripDate->timeSlot->time_slots ?? [], function($value) {
+        $dayName        = strtolower($startingDate->format('l'));
+        if ($trip->type == "single day" && $tripDate->timeSlot && $tripDate->timeSlot->is_hours_enabled) {
+            $timeSlots = array_filter($tripDate->timeSlot->time_slots ?? [], function ($value) {
                 return $value !== '' && $value !== null;
             });
 
-            $dateYMD = $startingDate->format('Y-m-d');
-            $monthName = strtolower($startingDate->format('M'));
-            $dayName = strtolower($startingDate->format('D'));
-            $tripRepeat = json_decode($tripDate->repeats);
+            $dateYMD            = $startingDate->format('Y-m-d');
+            $monthName          = strtolower($startingDate->format('M'));
+            $dayName            = strtolower($startingDate->format('D'));
+            $tripRepeat         = json_decode($tripDate->repeats);
             $isTimeSlotsEnabled = false;
             switch (strtolower(trim($tripRepeat->in))) {
                 case "daily":
                     $isTimeSlotsEnabled = true;
                     break;
                 case "weekly":
-                    if($tripRepeat->when && in_array($dayName, $tripRepeat->when)){
+                    if ($tripRepeat->when && in_array($dayName, $tripRepeat->when)) {
                         $isTimeSlotsEnabled = true;
                     }
                     break;
                 case "monthly":
-                    if($tripRepeat->when && in_array($monthName, $tripRepeat->when)){
+                    if ($tripRepeat->when && in_array($monthName, $tripRepeat->when)) {
                         $isTimeSlotsEnabled = true;
                     }
                     break;
                 case "yearly":
-                    $year = (int) $startingDate->format('Y');
-                    $startingYear = (int) $tripDate->starting_at->format('Y');
+                    $year           = (int) $startingDate->format('Y');
+                    $startingYear   = (int) $tripDate->starting_at->format('Y');
                     $repeatEndsYear = $tripDate->repeat_ends_at ? (int) $tripDate->repeat_ends_at->format('Y') : null;
                     if ($year >= $startingYear) {
                         if ($tripDate->repeat_enabled) {
@@ -106,62 +110,66 @@ class RepeatDateService
                     $isTimeSlotsEnabled = false;
                     break;
             }
-            if($isTimeSlotsEnabled){
-                foreach($timeSlots as $key => $slot) {
+            if ($isTimeSlotsEnabled) {
+                foreach ($timeSlots as $key => $slot) {
                     // check if slot is string or not
-                    if(!is_string($slot)){
+                    if (!is_string($slot)) {
                         continue;
                     }
-                    $startsAt = "$dateYMD $slot:00";
-                    $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at'=> $startsAt])->first();
-                    $tripDates = collect($trip->dates);
+                    $startsAt      = "$dateYMD $slot:00";
+                    $bookingStatus = DB::table('trip_booking_status')->where([
+                        'trip_id' => $trip->id, 'trip_date_id' => $tripDate->id, 'starts_at' => $startsAt
+                    ])->first();
+                    $tripDates     = collect($trip->dates);
 
                     $firstDate = $tripDates->first(function ($item) use ($dateYMD) {
-                        $startingAt = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
+                        $startingAt   = \Carbon\Carbon::parse($item['starting_at'])->format('Y-m-d');
                         $repeatEndsAt = isset($item['repeat_ends_at']) ? \Carbon\Carbon::parse($item['repeat_ends_at'])->format('Y-m-d') : null;
                         return $startingAt <= $dateYMD && ($repeatEndsAt === null || $repeatEndsAt >= $dateYMD);
                     });
-                    $totalPax = '';
-                    if($firstDate){
-                        $totalPax = $firstDate->total_pax??'';
-                    }else if($trip->defaultCategoryPrice){
-                        $totalPax = $trip->defaultCategoryPrice->max_pax??'';
+                    $totalPax  = '';
+                    if ($firstDate) {
+                        $totalPax = $firstDate->total_pax ?? '';
+                    } else {
+                        if ($trip->defaultCategoryPrice) {
+                            $totalPax = $trip->defaultCategoryPrice->max_pax ?? '';
+                        }
                     }
                     $status = 'Available';
-                    if($totalPax){
+                    if ($totalPax) {
                         $bookedPax = 0;
-                        if($bookingStatus){
-                            $bookedPax = $bookingStatus->booking_count??0;
+                        if ($bookingStatus) {
+                            $bookedPax = $bookingStatus->booking_count ?? 0;
                         }
-                        $status = ((int)$totalPax - (int)$bookedPax)>0? 'Available':'Sold Out';
+                        $status = ((int) $totalPax - (int) $bookedPax) > 0 ? 'Available' : 'Sold Out';
                     }
                     $timeSlotStatus[] = [
-                        'time' => $slot,
+                        'time'   => $slot,
                         'status' => $status
                     ];
                 }
             }
         }
         return [
-            'start' => [
-                'day' => static::$daysInWeek[$startingDate->format('w')],
-                'date' => $startingDate->format('d M Y'),
+            'start'             => [
+                'day'      => static::$daysInWeek[$startingDate->format('w')],
+                'date'     => $startingDate->format('d M Y'),
                 'start_at' => $startingDate->format('Y-m-d H:i:s'),
-                'arrange' => $startingDate->format('M Y')
+                'arrange'  => $startingDate->format('M Y')
             ],
-            'end' => static::endDateGenerator(clone $startingDate),
-            'price' => static::$datePrice,
+            'end'               => static::endDateGenerator(clone $startingDate),
+            'price'             => static::$datePrice,
             'datePriceDiscount' => static::$dateGroupDiscounts,
-            'available' => $availabilityCount,
-            'seatsBooked' => $bookingsCount,
-            'booking' => static::checkoutURIUsingStatic(
+            'available'         => $availabilityCount,
+            'seatsBooked'       => $bookingsCount,
+            'booking'           => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
                 $dateSlug,
                 $startingDate->format('Y-m-d')
             ),
-            'hasGroupDiscount' => $hasGroupDiscount,
-            'timeSlots' => $timeSlotStatus,
+            'hasGroupDiscount'  => $hasGroupDiscount,
+            'timeSlots'         => $timeSlotStatus,
             // 'timeSlotStatus' => $timeSlotStatus,
         ];
     }
@@ -169,14 +177,14 @@ class RepeatDateService
     /**
      * Generate repeated date from the starting date.
      *
-     * @param TripDate $date
+     * @param  TripDate  $date
      * @return array
      */
     public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
-        $in = property_exists($decodedRepeat, 'in') ? $decodedRepeat->in : null;
+        $in   = property_exists($decodedRepeat, 'in') ? $decodedRepeat->in : null;
         $when = property_exists($decodedRepeat, 'when') ? $decodedRepeat->when : [];
 
         if (!$in) {
@@ -218,7 +226,7 @@ class RepeatDateService
     /**
      * Generate end date from the start date, add tour duration.
      *
-     * @param Carbon|string $startDate
+     * @param  Carbon|string  $startDate
      * @return array
      */
     public static function endDateGenerator(Carbon|string $startDate): array
@@ -231,7 +239,7 @@ class RepeatDateService
             $endDate = $startDate->addHours(static::$duration - 1);
 
             return [
-                'day' => static::$daysInWeek[$endDate->format('w')],
+                'day'  => static::$daysInWeek[$endDate->format('w')],
                 'date' => $endDate->format('d M Y')
             ];
         }
@@ -239,7 +247,7 @@ class RepeatDateService
         $endDate = $startDate->addDays(static::$duration - 1);
 
         return [
-            'day' => static::$daysInWeek[$endDate->format('w')],
+            'day'  => static::$daysInWeek[$endDate->format('w')],
             'date' => $endDate->format('d M Y')
         ];
     }
@@ -247,7 +255,7 @@ class RepeatDateService
     /**
      * Provide array containing price according to the dates.
      *
-     * @param integer $id
+     * @param  integer  $id
      * @return static
      */
     public static function provisionDatePrice(int $id): static
@@ -263,15 +271,17 @@ class RepeatDateService
             ->first();
 
         // Getting the trip date with prices and group discounts
-        $tripDate = TripDate::where('id',$tripDateDefaultPrice->trip_date_id)->with(['prices' => fn ($query) => $query->with('groupDiscounts')])->first();
+        $tripDate = TripDate::where('id', $tripDateDefaultPrice->trip_date_id)->with([
+            'prices' => fn($query) => $query->with('groupDiscounts')
+        ])->first();
 
         // Added the date group discounts in a single variable
         $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
             $groupDiscountData = [];
             if ($price->trip_price_category_id == static::$defaultPriceCategoryId) {
-                foreach($price->groupDiscounts as $discount){
-                    if ($discount->is_active){
-                        $tempData = [
+                foreach ($price->groupDiscounts as $discount) {
+                    if ($discount->is_active) {
+                        $tempData            = [
                             'id'         => $discount->discountable_id,
                             'min_person' => $discount->min_person,
                             'max_person' => $discount->max_person,
@@ -287,31 +297,50 @@ class RepeatDateService
 
         // now implement where its, needed
         static::$dateGroupDiscounts = $groupDiscounts;
-        $sellingPrice = (int)$tripDateDefaultPrice->selling_price;
-        $crossedPrice = (int)$tripDateDefaultPrice->crossed_price;
-
-        static::$datePrice = [
+        $sellingPrice               = (int) $tripDateDefaultPrice->selling_price;
+        $crossedPrice               = (int) $tripDateDefaultPrice->crossed_price;
+        static::$datePrice          = [
             'selling'             => $sellingPrice,
             'crossed'             => $crossedPrice,
             'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
             'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
             'group_discount_type' => $tripDateDefaultPrice->group_discount_type,
-            'group_size_titles'   => static::getGroupSizeTitles($tripDateDefaultPrice, $tripDefaultPrice),
+            'group_size_details'  => static::getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice,
+                $crossedPrice),
         ];
 
         return new static;
     }
 
-    private static function getGroupSizeTitles($tripDateDefaultPrice, $tripDefaultPrice)
+    private static function getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice)
     {
         if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
 //            if selling price is not changed
             if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
-                return $tripDefaultPrice->groupDiscounts->where("is_active")->pluck('group_name')->toArray();
-            }else{
-                return $tripDateDefaultPrice->groupDiscounts->where("is_active")->pluck('group_name')->toArray();
+                return self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice);
             }
+        } else {
+            return self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice);
         }
-        return [];
+    }
+
+    /**
+     * @param $defaultPrice
+     * @param $crossedPrice
+     * @return mixed
+     */
+    private static function getGroupDiscountDetails($defaultPrice, $crossedPrice): mixed
+    {
+        return $defaultPrice
+            ->groupDiscounts
+            ->where("is_active")
+            ->mapWithKeys(function ($discount) use ($crossedPrice, $defaultPrice) {
+                return [
+                    $discount['group_name'] => [
+                        'price'               => $discount['price'],
+                        'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $discount['price']) / $crossedPrice) * 100) : null,
+                    ]
+                ];
+            })->toArray();
     }
 }

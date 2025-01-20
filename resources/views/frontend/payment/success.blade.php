@@ -314,6 +314,25 @@
                                 {{ $paymentProcessor }}
                             </p>
                         </div>
+                        @if($booking->group_size)
+                            <div class="flex justify-between">
+                                <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
+                                <span class="  ">
+
+                                    <svg width="20" height="14" viewBox="0 0 20 14" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M10 0C11.1046 0 12 0.89543 12 2C12 3.10457 11.1046 4 10 4C8.89543 4 8 3.10457 8 2C8 0.89543 8.89543 0 10 0ZM10 5C12.2091 5 14 6.79086 14 9V10H6V9C6 6.79086 7.79086 5 10 5ZM2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM2 11C3.65685 11 5 12.3431 5 14H0C0 12.3431 1.34315 11 3 11ZM18 6C19.1046 6 20 6.89543 20 8C20 9.10457 19.1046 10 18 10C16.8954 10 16 9.10457 16 8C16 6.89543 16.8954 6 18 6ZM18 11C19.6569 11 21 12.3431 21 14H16C16 12.3431 17.3431 11 19 11Z"
+                                            fill="currentcolor" />
+                                    </svg>
+                                </span>
+                                    {{ $translations['Group Size'] }}:
+                                </p>
+                                <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                                    {{ $booking->group_size }}
+                                </p>
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="max-w-[603px] mx-auto px-6 mt-6 ">

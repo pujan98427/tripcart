@@ -1976,10 +1976,7 @@ const dayNight = ref([
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(discount, discountIndex) in dates[
-                                    selectedDateIndex
-                                ].pricing[selectedPriceIndex]
-                                    .groupSizeDiscounts"
+                                v-for="(discount, discountIndex) in dates[selectedDateIndex].pricing[selectedPriceIndex].groupSizeDiscounts"
                                 :key="discountIndex"
                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                             >
@@ -2037,20 +2034,6 @@ const dayNight = ref([
                                     <SwitchToggle
                                         v-model="discount.is_active"
                                     />
-
-                                    <span
-                                        class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                    >
-                                        <DeleteSvg />
-                                        <span
-                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
-                                        >
-                                            <span
-                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                            ></span>
-                                            Delete
-                                        </span>
-                                    </span>
                                 </td>
                             </tr>
                         </tbody>

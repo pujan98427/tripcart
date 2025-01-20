@@ -843,10 +843,6 @@ function errorMessage(
                             <!--group size discount-->
                             <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_size_discount'">
                                 <div class="border-b border-base-30 my-4"></div>
-                                <p class="mt-4 text-sm text-base-70">
-                                    Group size discount for selling price -
-                                    {{ price.sellingPrice ?? 0 }}
-                                </p>
                                 <div class="max-w-[670px] text-left bg-white  border border-base-20 rounded-lg  mt-6">
                                     <table class="w-full rounded-lg">
                                         <thead>
@@ -864,7 +860,7 @@ function errorMessage(
                                                     v-model="discount.group_name"
                                                     type="text"
                                                     tabindex="-1"
-                                                    placeholder="Solo Traveller"
+                                                    placeholder="Enter Group Name"
                                                 />
                                                 <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`]" />
                                             </td>
@@ -883,25 +879,30 @@ function errorMessage(
                                                     v-model="discount.amount"
                                                     type="number"
                                                     min="0"
+                                                    :placeholder="price.sellingPrice"
                                                     v-numericOnly
                                                 />
                                                 <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`]" />
                                             </td>
                                             <td class="px-6 py-4 text-center">
                                                 <span
-                                                                class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                               
-                                                            >
-                                                                <DeleteSvg />
-                                                                <span
-                                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
-                                                                >
-                                                                    <span
-                                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                                    ></span>
-                                                                    Delete
-                                                                </span>
-                                                            </span>
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    @click="
+                                                        price.groupSizeDiscounts.splice(
+                                                            discountIndex,
+                                                            1
+                                                        )"
+                                                >
+                                                    <DeleteSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
+                                                    </span>
+                                                </span>
                                             </td>
                                         </tr>
                                         </tbody>
@@ -911,9 +912,9 @@ function errorMessage(
                                 <ButtonOutline
                                     class="mt-6"
                                     @click="price.groupSizeDiscounts.push({
-                                            group_name: `Group ${price.groupSizeDiscounts.length + 1}`,
-                                            group_size: price.groupSizeDiscounts.length + 1,
-                                            amount: price.sellingPrice,
+                                            group_name: ``,
+                                            group_size: null,
+                                            amount: null,
                                         })"
                                 >
                                         <span class="inline-flex">
