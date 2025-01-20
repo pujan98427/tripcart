@@ -24,7 +24,9 @@
             <div class="pt-6">
                 <div
                     x-show="selectedBookingTab == 0"
-                    wire:transition.scale.90.origin.left.top.duration.500ms
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="scale-90 opacity-0"
+                    x-transition:enter-end="scale-100 opacity-100"
                     class=""
                 >
                     <livewire:active-booking :bookings="$activeBookings"/>
@@ -32,7 +34,9 @@
                 <div
                     class=""
                     x-show="selectedBookingTab == 1"
-                    wire:transition.scale.90.origin.left.top.duration.500ms
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="scale-90 opacity-0"
+                    x-transition:enter-end="scale-100 opacity-100"
                 >
                     <livewire:booking-history :bookings="$bookings"/>
                 </div>

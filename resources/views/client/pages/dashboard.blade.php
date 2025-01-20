@@ -10,11 +10,11 @@
                     <div class="flex-1">
                         <h1 class="text-tc_6xl">My Account</h1>
                         <span
-                            class="text-tc_2xl font-semibold inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
+                            class="text-tc_2xl leading-9 font-semibold inline-block mt-3 sm:mt-6 text-[rgb(var(--base-color-100))]"
                         >
                             Hello {{ authClientUser('first_name') }}!
                         </span>
-                        <p class="mt-2 sm:mt-3 text-[rgb(var(--base-color-100))]">
+                        <p class="leading-7 mt-2 sm:mt-3 text-[rgb(var(--base-color-100))]">
                             You can manage your booking and profile from here.
                         </p>
                     </div>
