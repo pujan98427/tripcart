@@ -203,25 +203,25 @@ watch(
                                                     for="checkAllCustomPayments"
                                                     class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
+                                                
                                             </span>
+                                            <span
+                                                    class="inline-flex items-center gap-1"
+                                                    >Name
+                                                </span>
                                         </th>
-                                        <th
-                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Name
-                                        </th>
+                                      
                                         <th
                                             class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Email
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-left border-base-20 tablet-md:w-[264px] text-base-70 font-medium text-sm"
                                         >
-                                            <span
-                                                class="inline-flex items-center gap-1"
-                                                >Title
-                                            </span>
+                                          
+                                                Title
+                                       
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
@@ -265,59 +265,68 @@ watch(
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                             >
                                                 <td
-                                                    class="px-6 py-4 w-[264px] max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 min-w-[198px]  max-[1024px]:whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
-                                                    <div
-                                                        class="flex items-center gap-3"
-                                                    >
-                                                        <span
-                                                            class="inline-flex items-center"
-                                                        >
-                                                            <input
-                                                                class="hidden simple-checkbox"
-                                                                type="checkbox"
-                                                                :id="
-                                                                    payment.booking_code
-                                                                "
-                                                                :value="
-                                                                    payment.booking_code
-                                                                "
-                                                                v-model="
-                                                                    checkedPayments
-                                                                "
-                                                                :disabled="
-                                                                    payment.current_travelers
-                                                                "
-                                                            />
-                                                            <label
-                                                                :for="
-                                                                    payment.booking_code
-                                                                "
-                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                                :disabled="
-                                                                    payment.current_travelers
-                                                                "
-                                                            ></label>
-                                                        </span>
-                                                    </div>
+                                                   <span class="flex items-center gap-3">
+                                                       <span
+                                                           class="inline-flex items-center"
+                                                       >
+                                                           <input
+                                                               class="hidden simple-checkbox"
+                                                               type="checkbox"
+                                                               :id="
+                                                                   payment.booking_code
+                                                               "
+                                                               :value="
+                                                                   payment.booking_code
+                                                               "
+                                                               v-model="
+                                                                   checkedPayments
+                                                               "
+                                                               :disabled="
+                                                                   payment.current_travelers
+                                                               "
+                                                           />
+                                                           <label
+                                                               :for="
+                                                                   payment.booking_code
+                                                               "
+                                                               class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                               :disabled="
+                                                                   payment.current_travelers
+                                                               "
+                                                           ></label>
+                                                       </span>
+                                                       <span
+                                                               class="align-middle inline-block overflow-hidden flex-1"
+                                                           >
+                                                               <router-link
+                                                                   class="line-clamp-2 hover:text-primary-100"
+                                                                   :to="{
+                                                               name: 'custom-payment-update',
+                                                               params: {
+                                                                   code: payment.booking_code,
+                                                               },
+                                                           }"
+                                                               >
+                                                               {{
+                                                           payment
+                                                               ?.lead_traveler
+                                                               ?.first_name
+                                                       }}
+                                                       {{
+                                                           payment
+                                                               ?.lead_traveler
+                                                               ?.last_name
+                                                       }}
+                                                               </router-link>
+                                                           </span>
+
+                                                   </span>
+                                                    
                                                 </td>
 
-                                                <td
-                                                    class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[160px] text-sm text-base-70 text-left"
-                                                >
-                                                    <span class="line-clamp-2">
-                                                        {{
-                                                            payment
-                                                                ?.lead_traveler
-                                                                ?.first_name
-                                                        }}
-                                                        {{
-                                                            payment
-                                                                ?.lead_traveler
-                                                                ?.last_name
-                                                        }}
-                                                    </span>
-                                                </td>
+                                               
                                                 <td
                                                     class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[182px] text-sm text-base-70 text-left"
                                                 >
@@ -330,19 +339,12 @@ watch(
                                                     </span>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[160px] text-sm text-base-70 text-left"
+                                                    class="px-6 py-4 p tablet-md:w-[264px] text-sm text-base-70 text-left"
                                                 >
-                                                    <router-link
-                                                        class="line-clamp-2 hover:text-primary-100"
-                                                        :to="{
-                                                            name: 'custom-payment-update',
-                                                            params: {
-                                                                code: payment.booking_code,
-                                                            },
-                                                        }"
-                                                    >
+                                                
+                                                       
                                                         {{ payment.trip.name }}
-                                                    </router-link>
+                                               
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-sm text-base-70 text-center"
@@ -370,8 +372,8 @@ watch(
                                                         {{
                                                             payment.payment_type ==
                                                             0
-                                                                ? "Group Payment"
-                                                                : "Individual Payment"
+                                                                ? "Group "
+                                                                : "Individual "
                                                         }}
                                                     </span>
                                                 </td>
