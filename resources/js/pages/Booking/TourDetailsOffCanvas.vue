@@ -96,6 +96,7 @@ const emits = defineEmits<{
                         >
                     </div>
                     <router-link
+                    target="_blank"
                         :to="{
                             name: 'single-booking-report',
                             params: {
@@ -106,6 +107,7 @@ const emits = defineEmits<{
                     >
                         Details
                     </router-link>
+                
                 </div>
             </div>
             <div
