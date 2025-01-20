@@ -202,7 +202,7 @@ onMounted(() => {
                                         >
                                             <span
                                                 v-if="tour.image_path"
-                                                class="align-middle basis-16 inline-block"
+                                                class="align-middle basis-16 inline-block flex-shrink-0"
                                             >
                                                 <img
                                                     :src="tour.image_path"
@@ -211,7 +211,7 @@ onMounted(() => {
                                             </span>
                                             <span
                                                 v-else
-                                                class="align-middle basis-16 inline-block"
+                                                class="align-middle basis-16 inline-block flex-shrink-0"
                                             >
                                                 <PlaceholderSvg
                                                     class="w-16 h-16 rounded-lg"
