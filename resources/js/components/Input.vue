@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface PropsInterface {
-    placeholder?: string;
+    placeholder?: string | number;
     type?: string;
     modelValue?: string | number;
     inputPadding?: boolean;

@@ -300,8 +300,6 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = 'usd';
-
         $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
@@ -330,6 +328,7 @@ class CheckoutController extends Controller
             $date->id,
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
+            $request->query('group_size_title') ?? null,
         );
 
         if ($appliedCoupon) {
