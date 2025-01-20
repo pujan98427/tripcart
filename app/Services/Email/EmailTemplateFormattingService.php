@@ -163,7 +163,7 @@ class EmailTemplateFormattingService
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
             if ($headerImage===null) {
-                $agency = Agency::where('user_id', $user->id)->first();
+                $agency = Agency::where('id', $user->agency_id)->first();
                 $headerText = $agency->title;
                 $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
             }
