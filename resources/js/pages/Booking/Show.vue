@@ -109,7 +109,8 @@ const booking = ref<Booking>({
         paid: 0,
         due_amount: 0,
         updated: ""
-    }
+    },
+    coupon_discount: null,
 });
 const payment = ref({});
 const loading = ref(false);
@@ -200,6 +201,7 @@ interface Booking {
         due_amount: number;
         updated: string;
     };
+    coupon_discount: null;
 }
 
 // watch booking.value.travelers.list.length and update total travellers
@@ -1296,8 +1298,6 @@ const markAsComplete = (): void => {
                                             </p>
                                         </div>
 
-
-
                                         <!-- Booking Fee Section -->
                                         <div v-if="booking_fee" class="flex items-center justify-between">
                                             <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
@@ -1319,6 +1319,14 @@ const markAsComplete = (): void => {
                                                 </span>
                                                 <strong class="font-semibold text-base-100 text-sm">
                                                     {{ currency }}{{ booking_fee.amount }}
+                                                </strong>
+                                        </div>
+                                        
+                                        <div v-if="booking.coupon_discount" class="flex items-center justify-between">
+                                            <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
+                                              Coupon Discount</span>
+                                                <strong class="font-semibold text-base-100 text-sm">
+                                                    -{{ currency }}{{ booking.coupon_discount }}
                                                 </strong>
                                         </div>
                                     </div>
