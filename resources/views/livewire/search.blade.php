@@ -836,7 +836,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4">
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours']: $translations['tour'] }}
+                            {{ $trips->total() > 1 ? $translations['tours']: $translations['Tour'] }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
