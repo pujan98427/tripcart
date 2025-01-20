@@ -59,7 +59,7 @@ class BookingAddress extends Component
     public function render()
     {
         if (empty($this->address['id'])) {
-            $this->address = auth()->user()->clientUserAddress->toArray();
+            $this->address = auth()->user()->clientUserAddress?->toArray()??[];
         }
         return view('livewire.booking-address');
     }
