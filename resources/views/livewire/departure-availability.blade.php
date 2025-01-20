@@ -30,7 +30,8 @@
 
 
                 <select
-                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
+                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))]  pl-4 py-2.5 pr-8 w-full rounded "
+                    :class="groupSizeTitles.length > 1? 'mb-3':'mb-7'"
                     x-model="selectedIndex"
                     x-on:change="selectHandler"
                     aria-labelledby="dates-selector"
@@ -48,7 +49,7 @@
 
                 <template x-if="groupSizeTitles.length > 1">
                     <div
-                         class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
                         <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
                         <template
                             x-for="(item, index) in groupSizeTitles"
