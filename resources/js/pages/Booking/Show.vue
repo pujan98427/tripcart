@@ -401,7 +401,7 @@ const markAsComplete = (): void => {
         <main>
             <AsideMenu />
             <section class=" pl-[282px] overflow-x-hidden">
-                <div class="max-w-[1200px] pt-6 px-8 bg-white mx-auto">
+                <div class="max-w-[1200px] py-6 px-8 bg-white mx-auto">
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
                             <router-link
