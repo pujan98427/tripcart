@@ -45,13 +45,11 @@ const emits = defineEmits<{
             >
                 <span class="text-base-70 mr-8">Duration:</span>
                 <span class="text-base-100 font-semibold">
-                    <span v-if="tour.duration_type === 'Day'"
-                        >{{ tour.duration }} Day(s)</span
-                    >
-                    <span v-else
-                        >{{ tour.hours ?? 0 }} Hours,
-                        {{ tour.minutes ?? 0 }} Minutes</span
-                    >
+                    <span v-if="tour.duration_type === 'Day'">
+                        {{ tour.hours ?? 0 }} Hours,
+                        {{ tour.minutes ?? 0 }} Minutes
+                    </span>
+                    <span v-else> {{ tour.duration }} Day(s) </span>
                 </span>
 
                 <span class="text-base-70 mr-8">Starts on:</span>
@@ -96,6 +94,7 @@ const emits = defineEmits<{
                         >
                     </div>
                     <router-link
+                        target="_blank"
                         :to="{
                             name: 'single-booking-report',
                             params: {

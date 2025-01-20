@@ -257,6 +257,9 @@ class BookingController extends Controller
          * calculate from_date and to_date for filter
          */
         switch ($filter) {
+            case 'today':
+                $date = [Carbon::now()->startOfDay(), Carbon::now()->endOfDay()]; // today
+                break;
             case 'this-week':
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
                 break;

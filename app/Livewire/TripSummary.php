@@ -416,11 +416,11 @@ class TripSummary extends Component
                     // Dispatch event to fill input on checkout page
                     $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
                 } else {
-                    $this->couponAlertMessage = 'Invalid coupon code';
+                    $this->couponAlertMessage = 'The coupon code is invalid.';
                 }
             }
         } catch (ModelNotFoundException $e) {
-            $this->couponAlertMessage = 'Invalid coupon code';
+            $this->couponAlertMessage = 'The coupon code is invalid.';
         }
     }
 
