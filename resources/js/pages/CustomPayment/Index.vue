@@ -339,11 +339,23 @@ watch(
                                                     </span>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 p tablet-md:w-[264px] text-sm text-base-70 text-left"
+                                                    class="px-6 py-4 p tablet-md:w-[264px]   text-sm text-base-70 text-left"
                                                 >
-                                                
-                                                       
+                                                <span class="group relative">
+                                                    <span class="line-clamp-1">
                                                         {{ payment.trip.name }}
+    
+                                                    </span>
+                                                    <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            {{ payment.trip.name }}
+                                                        </span>
+
+                                                </span>
                                                
                                                 </td>
                                                 <td
