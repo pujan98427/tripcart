@@ -1,4 +1,4 @@
-@extends('layouts.checkout-master')
+@extends("layouts.checkout-master", ["class" => "thank-you-page"])
 
 @push('styles')
     <style>
