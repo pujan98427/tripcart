@@ -1,3 +1,14 @@
+@php
+if (! isset($scrollTo)) {
+    $scrollTo = 'body';
+}
+
+$scrollIntoViewJsSnippet = ($scrollTo !== false)
+    ? <<<JS
+       (\$el.closest('{$scrollTo}') || document.querySelector('{$scrollTo}')).scrollIntoView()
+    JS
+    : '';
+@endphp
 <div>
     @if ($paginator->hasPages())
         <div class="   text-[rgb(var(--base-color-100))] flex justify-between items-center flex-wrap gap-4">
@@ -15,6 +26,7 @@
                 </a>
             @else
                 <a wire:click="previousPage"
+                @click="{{ $scrollIntoViewJsSnippet }}"
                     aria-label="link"
                     class="bg-base-20 rounded text-tc_xs cursor-pointer font-semibold flex-nowrap inline-flex items-center justify-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]shadow-1 px-3.5 py-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
             <span class="inline-block mr-3 ">
@@ -46,6 +58,7 @@
                                     </span>
                             @else
                                 <a wire:click="gotoPage({{ $page }})"
+                                @click="{{ $scrollIntoViewJsSnippet }}"
                                     aria-label="link"
                                     class="cursor-pointer hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] relative inline-flex items-center rounded  px-4 py-2  text-tc_xs font-medium   leading-5 focus:z-10 focus:outline-none focus:ring     transition ease-in-out duration-150"
                                    title="{{ __('Go to page :page', ['page' => $page]) }}">
@@ -76,6 +89,7 @@
             @else
                 <a wire:click="nextPage"
                     aria-label="link"
+                    @click="{{ $scrollIntoViewJsSnippet }}"
                     class="bg-base-20 shadow-1 text-tc_xs font-semibold cursor-pointer rounded px-3.5 py-2 inline-flex flex-nowrap items-center text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] ">
                     <span class="">Next</span>
 

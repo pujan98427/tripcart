@@ -5,7 +5,7 @@
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
                     {{-- mb-14 --}}
-                    <div class=" ">
+                    <div  :class="groupSizeTitles.length > 1? '':'mb-14'">
                         <div class="lg:grid grid-cols-6 gap-4 hidden">
                             <template
                                 x-for="(item, index) in dates.selectors"
@@ -45,14 +45,16 @@
                         ></option>
                     </template>
                 </select>
-                <div x-if="groupSizeTitles.length > 1"
-                    class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
-                    <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
-                <template
-                    x-for="(item, index) in groupSizeTitles"
-                    class="hidden"
-                    x-cloak
-                >
+
+                <template x-if="groupSizeTitles.length > 1">
+                    <div
+                         class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                        <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
+                        <template
+                            x-for="(item, index) in groupSizeTitles"
+                            class="hidden"
+                            x-cloak
+                        >
                     <span x-text="item.group_name"
                           x-on:click="toggleGroupSizeHandler(index)"
                           :class="{
@@ -60,8 +62,10 @@
                                         'bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))]': !item.current
                                     }"
                           class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]   rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
+                        </template>
+                    </div>
                 </template>
-                </div>
+
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"

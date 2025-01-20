@@ -124,5 +124,6 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-related-tours");
         $this->redisService->delete("$tour->slug-user-trip-info");
         $this->redisService->delete("$tour->slug-custom-trip-info");
+        $this->redisService->flushAll("homepage-tour-list-*");
     }
 }

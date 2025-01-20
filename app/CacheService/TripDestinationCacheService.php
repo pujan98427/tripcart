@@ -134,6 +134,7 @@ class TripDestinationCacheService extends BaseCacheService
         $this->redisService->delete("destination-list");
         $this->redisService->delete("destination-list-seo-meta-headers");
         $this->redisService->delete("$destination->slug-seo-meta-header");
+        $this->redisService->flushAll("homepage-destination-list-*");
 
         $this->seoMetaHeader($destination);
         $this->separateListRelations($destination);

@@ -23,7 +23,6 @@ export default defineConfig({
                 "resources/js/oauth-message.js",
                 "resources/js/livewire.js",
                 "resources/js/editor.js",
-                "resources/js/checkout-editor.js",
                 "resources/js/multi_editor.js",
             ],
             refresh: true,
