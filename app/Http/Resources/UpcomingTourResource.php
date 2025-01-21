@@ -55,7 +55,7 @@ class UpcomingTourResource extends JsonResource
             'ends_at'    => $this->ends_at->format('d M, Y'),
             'image_path' => $path,
             'duration'   => $trip->duration_value_day,
-            'duration_type' => $trip->duration_type,
+            'duration_type' => $trip->type,
             'hours'      => $trip->hours,
             'minutes'    => $trip->minutes,
             'total_travellers' => array_sum($totalTravellers),

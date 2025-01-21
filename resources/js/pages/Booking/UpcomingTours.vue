@@ -17,7 +17,7 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 
 const payload = ref({
-    filter: "this-week",
+    filter: "today",
     customDate: [],
 });
 interface FilterOption {

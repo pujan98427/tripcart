@@ -45,7 +45,7 @@ const emits = defineEmits<{
             >
                 <span class="text-base-70 mr-8">Duration:</span>
                 <span class="text-base-100 font-semibold">
-                    <span v-if="tour.duration_type === 'Day'">
+                    <span v-if="tour.duration_type === 'single day'">
                         {{ tour.hours ?? 0 }} Hours,
                         {{ tour.minutes ?? 0 }} Minutes
                     </span>
