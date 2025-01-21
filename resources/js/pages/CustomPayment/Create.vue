@@ -166,6 +166,7 @@ function copyToClipboard() {
                                         class="border-t border-base-20 mb-2 min-h-[120px]"
                                     >
                                         <Editor
+                                            v-if="!customPaymentService.loadingStatus.mapping"
                                             :note="
                                                 customPaymentService.formField
                                                     .description
@@ -185,7 +186,13 @@ function copyToClipboard() {
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -219,7 +226,13 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -249,7 +262,13 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -278,7 +297,13 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -342,7 +367,13 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -371,7 +402,13 @@ function copyToClipboard() {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" v-if="customPaymentService.currentTab=='custom-booking'">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                v-if="
+                                    customPaymentService.currentTab ==
+                                    'custom-booking'
+                                "
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >

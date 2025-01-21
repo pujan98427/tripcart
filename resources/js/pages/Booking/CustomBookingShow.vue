@@ -6,7 +6,10 @@ import { AxiosError, AxiosResponse } from "axios";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
-import { getBookingBySlug } from "@/services/custom-booking";
+import {
+    getBookingBySlug,
+    updateCustomBookingDetails,
+} from "@/services/custom-booking";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import Input from "@/components/Input.vue";
@@ -22,6 +25,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useSeoStore } from "@/store/seo.store.ts";
 import AlertBox from "@/components/AlertBox.vue";
+import { CustomBooking } from "@/services/custom-booking/types";
 
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
@@ -30,128 +34,70 @@ const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
-const editable = ref(false);
+const editable = ref(true);
 
-const booking = ref<Booking>({
-    source:{
-        booking_code:'',
-        title:'',
-        isCompleted:false,
-        start_at:'',
-        end_at:'',
-        max_travelers:'',
-        payment_type:'',
-        price:null,
-        description:'',
-        lead_traveler:{
-            honorifics:'',
-            first_name:'',
-            last_name:'',
-            phone:'',
-            email:'',
-            notes:'',
+const booking = ref<CustomBooking>({
+    source: {
+        booking_code: "",
+        title: "",
+        isCompleted: false,
+        start_at: "",
+        end_at: "",
+        max_travelers: "",
+        payment_type: "",
+        price: null,
+        description: "",
+        lead_traveler: {
+            honorific: "",
+            first_name: "",
+            last_name: "",
+            phone_number: "",
+            email: "",
+            notes: "",
             dob: {
-                day: 0,
-                month: 0,
-                year: 0,
+                day: "",
+                month: "",
+                year: "",
             },
-            country:'',
-
+            nationality: "",
         },
-        trip:{
-            duration_type: '',
-            duration_value_day:null,
-            hours:'',
-            minutes:'',
-            name:'',
-            slug:'',
-            type:'',
+        trip: {
+            duration_type: "",
+            duration_value_day: null,
+            hours: "",
+            minutes: "",
+            name: "",
+            slug: "",
+            type: "",
         },
+        general_traveler: [],
     },
-    payment:{
+    payment: {
         amount: null,
-        booked_at:'',
-        currency:'',
-        status:'',
-        payment_gateway:{
-            id:null,
-            name:'',
+        booked_at: "",
+        currency: "",
+        status: "",
+        payment_gateway: {
+            id: null,
+            name: "",
         },
     },
-
-    type:''
+    type: "",
 });
- const bookedDate = computed(() => {
-      return booking.value.payment.booked_at.split(' ')[0];
-    });
+const bookedDate = computed(() => {
+    return booking.value.payment?.booked_at.split(" ")[0];
+});
 
 const loading = ref(false);
-
-
-interface Booking {
-    source?:{
-        booking_code:string,
-        title:string,
-        isCompleted:boolean,
-        start_at:string,
-        end_at:string,
-        max_travelers:string,
-        payment_type:string,
-        price:number,
-        description:string,
-        lead_traveler?:{
-            honorifics:string,
-            first_name:string,
-            last_name:string,
-            phone:string,
-            email:string,
-            notes:string,
-            dob?:{
-                day?:number,
-                month?:number,
-                year?:number,
-            },
-            country?:string,
-        }
-        trip?:{
-            duration_type: string,
-            duration_value_day:number,
-            hours:string,
-            minutes:string,
-            name:string,
-            slug:string,
-            type:string,
-        },
-    },
-    payment?:{
-        amount:number,
-        booked_at:string,
-        currency:string,
-        status:string,
-        payment_gateway?:{
-            id:number,
-            name:string,
-        }
-    },
-    type?:string
-}
-
-
-
-async function fetchBooking(): void {
+async function fetchBooking() {
     try {
         const response = await getBookingBySlug(location.params.code);
-        booking.value = response.data;
+        booking.value = response.data.data.data;
+        nationalities.value = response.data.data.nationalities;
     } catch (error) {
         toast.error(error.response);
     }
 }
-
-const paymentPreferences = ref([
-        { title: 'Group Payment', slug: 'group-payment', value: 0, is_default: true },
-        { title: 'Individual Payment', slug: 'individual-payment', value: 1, is_default: false },
-    ]);
-
 onMounted(() => {
     fetchBooking();
 });
@@ -160,15 +106,24 @@ function goBack(): void {
     router.go(-1);
 }
 
+const formattedDescription = computed(() => {
+    const description = booking.value.source.description;
+    if (description?.blocks?.length) {
+        return description.blocks.map((block) => block.data.text).join("\n");
+    }
+    return "";
+});
 
-
-    const formattedDescription = computed(() => {
-      const description = booking.value.source.description;
-      if (description?.blocks?.length) {
-        return description.blocks.map((block) => block.data.text).join('\n');
-      }
-      return '';
-    });
+const updateBooking = async () => {
+    const response = await updateCustomBookingDetails(
+        booking.value.source.booking_code,
+        booking.value,
+    );
+    if (response.status === 200) {
+        toast.success(response.data.message);
+        editable.value = false;
+    }
+};
 </script>
 
 <template>
@@ -176,7 +131,7 @@ function goBack(): void {
         <Header />
         <main>
             <AsideMenu />
-            <section class=" pl-[282px] overflow-x-hidden">
+            <section class="pl-[282px] overflow-x-hidden">
                 <div class="max-w-[1139px] py-6 px-8 bg-white mx-auto">
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
@@ -187,23 +142,22 @@ function goBack(): void {
                                 <ArrowLeftSvg />
                             </router-link>
                             <h2 class="text-3xl">
-                                 #{{ booking.source.booking_code }} - 
-                                 {{ booking.source.lead_traveler.full_name }} 
+                                #{{ booking.source?.booking_code }} -
+                                {{ booking.source?.lead_traveler.full_name }}
                             </h2>
                             <span
-                                v-if="booking.payment.status == 'Pending'"
+                                v-if="booking.payment?.status == 'Pending'"
                                 class="inline-block text-sm font-medium ml-4 px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
                             >
-                                {{ booking.payment.status }}
+                                {{ booking.payment?.status }}
                             </span>
                         </div>
                         <div class="inline-flex gap-4">
                             <Button
                                 :outline="true"
                                 @click="editable = !editable"
-                            >{{ editable ? "Cancel" : "Edit" }}
-                            </Button
-                            >
+                                >{{ editable ? "Cancel" : "Edit" }}
+                            </Button>
                             <Button
                                 @click="updateBooking"
                                 v-show="editable"
@@ -214,19 +168,21 @@ function goBack(): void {
                                     class="mr-1 mt-0.5"
                                 />
                                 Save
-                            </Button
-                            >
+                            </Button>
                         </div>
                     </div>
 
                     <div
                         class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"
                     ></div>
-                  
-                    <div class="flex flex-wrap  gap-8">
+
+                    <div class="flex flex-wrap gap-8">
                         <div class="flex-1">
-                            <h3 class="text-xl mb-6" v-if="booking?.source?.trip?.name">
-                                {{ booking?.source?.trip?.name }} 
+                            <h3
+                                class="text-xl mb-6"
+                                v-if="booking?.source?.trip?.name"
+                            >
+                                {{ booking?.source?.trip?.name }}
                                 <!-- <a
                                     :href="`${authStore.user.agency_domain}/${seoStore.seoData.trip}/${booking.source?.trip?.slug}/`"
                                     target="_blank"
@@ -249,17 +205,16 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                        >Booked Date</label
+                                            >Booked Date</label
                                         >
-                                       
+
                                         <vue-date-picker
                                             placeholder="select booking dates"
                                             :enable-time-picker="false"
-                                            class="w-full mt-1.5 "
-                                             format="yyyy-MM-dd"
+                                            class="w-full mt-1.5"
+                                            format="yyyy-MM-dd"
                                             :readonly="!editable"
                                             v-model="bookedDate"
-                                          
                                         />
                                         <!-- <ValidationError
                                             :errors="
@@ -274,17 +229,16 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                        >Start Date</label
+                                            >Start Date</label
                                         >
-                                        
+
                                         <vue-date-picker
                                             placeholder="select start dates"
                                             :enable-time-picker="false"
                                             class="w-full mt-1.5"
-                                             v-model="booking.source.start_at"
+                                            v-model="booking.source.start_at"
                                             format="yyyy-MM-dd"
                                             :readonly="!editable"
-                                         
                                         />
                                         <!-- <ValidationError
                                             :errors="
@@ -299,17 +253,16 @@ function goBack(): void {
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                        >End Date</label
+                                            >End Date</label
                                         >
-                                       
+
                                         <vue-date-picker
                                             placeholder="select end dates"
                                             :enable-time-picker="false"
                                             class="w-full mt-1.5"
-                                             v-model="booking.source.end_at"
+                                            v-model="booking.source.end_at"
                                             format="yyyy-MM-dd"
                                             :readonly="!editable"
-                                          
                                         />
                                         <!-- <ValidationError
                                             :errors="
@@ -319,11 +272,14 @@ function goBack(): void {
                                             "
                                         /> -->
                                     </div>
-                                    <div class="" v-if="booking.type=='custom-booking'">
+                                    <div
+                                        class=""
+                                        v-if="booking.type == 'custom-booking'"
+                                    >
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
-                                        >No. of Travellers</label
+                                            >No. of Travellers</label
                                         >
                                         <!-- 
                                                 -->
@@ -331,13 +287,15 @@ function goBack(): void {
                                             <Input
                                                 type="number"
                                                 class="pl-10"
-                                                v-model="booking.source.max_travelers" 
+                                                v-model="
+                                                    booking.source.max_travelers
+                                                "
                                                 placeholder="No. of Travellers"
                                                 readonly
                                             />
                                             <span
                                                 class="text-base-30 absolute left-3.5 top-3"
-                                            ><UserSvg
+                                                ><UserSvg
                                             /></span>
                                         </div>
                                     </div>
@@ -350,20 +308,19 @@ function goBack(): void {
                                 <div
                                     class="border-b border-base-30 mt-4 mb-6"
                                 ></div>
-                                 <div class="space-y-6">
-                                  
-                                        <h4 class="mt-6 text-lg">
-                                            Traveller 
-                                          
-                                        </h4>
-                                    
-
+                                <div class="space-y-6">
+                                    <h4 class="mt-6 text-lg">Traveller</h4>
+                                    <template
+                                        v-for="(traveller, index) in booking
+                                            .source.general_traveler"
+                                        :key="index"
+                                    >
                                         <div class="">
                                             <label class="font-semibold">
-                                                Full Name<span
-                                                class="text-alert-red"
-                                            >*</span
-                                            >
+                                                Full Name
+                                                <span class="text-alert-red"
+                                                    >*</span
+                                                >
                                             </label>
                                             <div
                                                 class="flex gap-4 items-center mt-3"
@@ -371,7 +328,7 @@ function goBack(): void {
                                                 <div>
                                                     <v-select
                                                         v-model="
-                                                           booking.source.lead_traveler.honorific
+                                                            traveller.honorific
                                                         "
                                                         :options="honorifics"
                                                         class="min-w-[147px] nationality"
@@ -383,13 +340,11 @@ function goBack(): void {
                                                         :disabled="!editable"
                                                     >
                                                         <template #no-options>
-                                                            <span
-                                                            >Select
-                                                                Title</span
-                                                            >
+                                                            <span>
+                                                                Select Title
+                                                            </span>
                                                         </template>
                                                     </v-select>
-                                             
                                                 </div>
 
                                                 <div class="flex-1">
@@ -397,10 +352,11 @@ function goBack(): void {
                                                         placeholder="First Name"
                                                         type="text"
                                                         class="min-h-[56px]"
-                                                        v-model="booking.source.lead_traveler.first_name "
+                                                        v-model="
+                                                            traveller.first_name
+                                                        "
                                                         :readonly="!editable"
                                                     />
-                                                   
                                                 </div>
                                                 <div class="flex-1">
                                                     <Input
@@ -408,61 +364,53 @@ function goBack(): void {
                                                         type="text"
                                                         class="min-h-[56px]"
                                                         v-model="
-                                                                booking.source.lead_traveler.last_name 
-                                                            "
+                                                            traveller.last_name
+                                                        "
                                                         :readonly="!editable"
                                                     />
-                                                  
                                                 </div>
                                             </div>
                                         </div>
                                         <div
-                                           
                                             class="flex gap-4 md:gap-6 flex-col md:flex-row"
                                         >
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                >Email Address
+                                                <label class="font-semibold">
+                                                    Email Address
                                                     <span class="text-alert-red"
-                                                    >*</span
-                                                    ></label
-                                                >
+                                                        >*</span
+                                                    >
+                                                </label>
                                                 <Input
                                                     placeholder="Email Address"
                                                     type="email"
                                                     class="min-h-[56px]"
-                                                     v-model="  booking.source.lead_traveler.email"
+                                                    v-model="traveller.email"
                                                     :readonly="!editable"
                                                 />
-                                          
                                             </div>
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                >Phone Number
-                                                    <span class="text-alert-red"
-                                                    >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Phone Number
+                                                </label>
                                                 <Input
                                                     placeholder="Phone Number"
                                                     type="email"
                                                     class="min-h-[56px]"
-                                                    v-model="  booking.source.lead_traveler.phone"
+                                                    v-model="
+                                                        traveller.phone_number
+                                                    "
                                                     :readonly="!editable"
                                                 />
-                                           
                                             </div>
                                         </div>
                                         <div
                                             class="flex gap-6 flex-col md:flex-row"
                                         >
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                >Date of Birth
-                                                    <span class="text-alert-red"
-                                                    >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Date of Birth
+                                                </label>
                                                 <div
                                                     class="flex gap-4 items-center mt-3"
                                                 >
@@ -470,7 +418,9 @@ function goBack(): void {
                                                         placeholder="DD"
                                                         type="number"
                                                         class="min-h-[56px]"
-                                                        v-model="booking.source.lead_traveler.dob.day"
+                                                        v-model="
+                                                            traveller.dob.day
+                                                        "
                                                         :readonly="!editable"
                                                     />
 
@@ -479,7 +429,7 @@ function goBack(): void {
                                                         type="number"
                                                         class="min-h-[56px]"
                                                         v-model="
-                                                            booking.source.lead_traveler.dob.month
+                                                            traveller.dob.month
                                                         "
                                                         :readonly="!editable"
                                                     />
@@ -488,25 +438,23 @@ function goBack(): void {
                                                         placeholder="YYYY"
                                                         type="number"
                                                         class="min-h-[56px]"
-                                                        v-model="booking.source.lead_traveler.dob.year"
+                                                        v-model="
+                                                            traveller.dob.year
+                                                        "
                                                         :readonly="!editable"
                                                     />
                                                 </div>
-                                              
-                                               
-                                               
                                             </div>
 
                                             <div class="space-y-3 flex-1">
-                                                <label class="font-semibold"
-                                                >Nationality
-                                                    <span class="text-alert-red"
-                                                    >*</span
-                                                    ></label
-                                                >
+                                                <label class="font-semibold">
+                                                    Nationality
+                                                </label>
 
                                                 <v-select
-                                                    v-model="booking.source.lead_traveler.country"
+                                                    v-model="
+                                                        traveller.nationality
+                                                    "
                                                     :options="nationalities"
                                                     class="w-full nationality"
                                                     label="Select Filter"
@@ -514,22 +462,32 @@ function goBack(): void {
                                                 >
                                                     <template #no-options>
                                                         <span
-                                                        >Select
+                                                            >Select
                                                             Nationality</span
                                                         >
                                                     </template>
                                                 </v-select>
-                                               
                                             </div>
                                         </div>
-                             
-                                </div> 
+                                        <div class="mt-8 relative">
+                                            <label
+                                                class="font-semibold text-base-90 absolute top-[14px] left-4"
+                                                >Additional Notes:
+                                            </label>
+                                            <textarea
+                                                rows="2"
+                                                readonly="true"
+                                                class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
+                                                :value="traveller.notes"
+                                            ></textarea>
+                                        </div>
+                                        <hr class="border-base-30 my-6" />
+                                    </template>
+                                </div>
                             </div>
 
-                        
-                         
                             <!-- Payment Details -->
-                             <div class="mt-12">
+                            <div class="mt-12">
                                 <h3 class="text-xl">Payment Details</h3>
                                 <div
                                     class="border-b border-base-30 mt-4 mb-6"
@@ -537,24 +495,25 @@ function goBack(): void {
                                 <div class="">
                                     <div
                                         class="flex gap-4 md:gap-6 flex-col md:flex-row"
-                                        
                                     >
-                                        <div class="space-y-1.5 flex-1" 
-                                       >
+                                        <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                            >Payment Gateway
+                                                >Payment Gateway
                                             </label>
                                             <Input
                                                 placeholder="Stripe"
                                                 type="text"
                                                 class="min-h-[56px]"
-                                                v-model="booking.payment.payment_gateway.name"
+                                                v-model="
+                                                    booking.payment
+                                                        .payment_gateway.name
+                                                "
                                                 readonly
                                             />
                                         </div>
                                         <div class="space-y-1.5 flex-1">
                                             <label class="font-semibold"
-                                            >Total Amount
+                                                >Total Amount
                                             </label>
                                             <div class="flex">
                                                 <Input
@@ -568,59 +527,48 @@ function goBack(): void {
                                                 />
                                                 <span
                                                     class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                >{{  booking.payment.currency }}</span
+                                                    >{{
+                                                        booking.payment.currency
+                                                    }}</span
                                                 >
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class=" mt-8 relative" v-if="booking.source.description">
-                                        <label class="font-semibold text-base-90  absolute top-[14px] left-4"
-                                        >Additional Notes:
-                                        </label>
-                                        <textarea
-                                           
-                                            rows="2"
-                                            readonly="true"
-                                            class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
-                                            :value="formattedDescription"
-                                        ></textarea>
-                                    </div>
-                                    <div class="space-y-4 mt-8" >
+                                    <div class="space-y-4 mt-8">
                                         <label class="font-semibold text-xl"
-                                        >Your Notes
+                                            >Your Notes
                                         </label>
                                         <textarea
                                             rows="2"
-                                            readonly="true"
                                             class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
-                                            :value="booking.source.lead_traveler.notes"
+                                            v-model="booking.source.admin_notes"
                                         ></textarea>
                                     </div>
-                                    
-                                  
                                 </div>
-                            </div> 
+                            </div>
                         </div>
-                         <div class=" max-w-[352px] w-full">
+                        <div class="max-w-[352px] w-full">
                             <div
-                                class="   bg-primary-10 sticky top-20  rounded-lg p-6"
-                               
+                                class="bg-primary-10 sticky top-20 rounded-lg p-6"
                             >
                                 <h4 class="text-xl text-base-90">
                                     Booking Summary
                                 </h4>
-                                <div class="" v-if="booking.type=='custom-booking'">
-                                    <div class="my-4 border-base-30 border-b"></div>
+                                <div
+                                    class=""
+                                    v-if="booking.type == 'custom-booking'"
+                                >
                                     <div
-                                        class="space-y-1.5"
-                                           
-                                    >
+                                        class="my-4 border-base-30 border-b"
+                                    ></div>
+                                    <div class="space-y-1.5">
                                         <div
                                             class="flex text-sm justify-between gap-3"
                                         >
-                                            <label class="basis-[135px] text-base-70 "
-                                            >Duration:</label
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                                >Duration:</label
                                             >
                                             <strong class="flex-1">
                                                 {{
@@ -636,42 +584,70 @@ function goBack(): void {
                                             </strong>
                                         </div>
                                         <div
-                                            class="flex text-sm justify-between gap-3" v-if="booking.source.start_at"
+                                            class="flex text-sm justify-between gap-3"
+                                            v-if="booking.source.start_at"
                                         >
-                                            <label class="basis-[135px] text-base-70">
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                            >
                                                 Starts on:
                                             </label>
                                             <strong class="flex-1">
-                                                {{ new Date(booking.source.start_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3" v-if="booking.source.end_at"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >Ends on:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ new Date(booking.source.end_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }}
+                                                {{
+                                                    new Date(
+                                                        booking.source?.start_at,
+                                                    ).toLocaleDateString(
+                                                        "en-GB",
+                                                        {
+                                                            day: "2-digit",
+                                                            month: "short",
+                                                            year: "numeric",
+                                                        },
+                                                    )
+                                                }}
                                             </strong>
                                         </div>
                                         <div
                                             class="flex text-sm justify-between gap-3"
+                                            v-if="booking.source.end_at"
                                         >
-                                            <label class="basis-[135px] text-base-70">
-                                                Time:
-                                            </label>
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                                >Ends on:</label
+                                            >
                                             <strong class="flex-1">
                                                 {{
-                                                    booking.source.time ??
-                                                    "-"
+                                                    new Date(
+                                                        booking.source.end_at,
+                                                    ).toLocaleDateString(
+                                                        "en-GB",
+                                                        {
+                                                            day: "2-digit",
+                                                            month: "short",
+                                                            year: "numeric",
+                                                        },
+                                                    )
                                                 }}
                                             </strong>
                                         </div>
                                         <div
                                             class="flex text-sm justify-between gap-3"
                                         >
-                                            <label class="basis-[135px] text-base-70">
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                            >
+                                                Time:
+                                            </label>
+                                            <strong class="flex-1">
+                                                {{ booking.source.time ?? "-" }}
+                                            </strong>
+                                        </div>
+                                        <div
+                                            class="flex text-sm justify-between gap-3"
+                                        >
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                            >
                                                 No. of Travellers:
                                             </label>
                                             <strong class="flex-1">
@@ -681,31 +657,27 @@ function goBack(): void {
                                             >
                                         </div>
                                     </div>
-                            
                                 </div>
                                 <div class="my-3 border-base-30 border-b"></div>
                                 <h4 class="text-lg text-base-90">
                                     Price Details
                                 </h4>
 
-                              
                                 <div class="my-3 border-base-30 border-b"></div>
                                 <div
                                     class="flex items-center text-base-100 font-semibold justify-between mt-2"
                                 >
                                     <p class="">Total:</p>
                                     <p class="text-xl">
-                                        {{  booking.payment.currency }} {{  booking.source.price }}
+                                        {{ booking.payment.currency }}
+                                        {{ booking.source.price }}
                                     </p>
                                 </div>
                             </div>
-
-                          
-                        </div> 
+                        </div>
                     </div>
                 </div>
             </section>
-       
         </main>
     </Layout>
 </template>

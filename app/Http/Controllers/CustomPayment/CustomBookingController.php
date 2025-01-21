@@ -4,7 +4,9 @@ namespace App\Http\Controllers\CustomPayment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\CustomBookingRequest;
+use App\Response\ApiResponse;
 use App\Services\CustomPayment\CustomBookingService;
+use Illuminate\Http\Request;
 
 class CustomBookingController extends Controller
 {
@@ -35,5 +37,10 @@ class CustomBookingController extends Controller
     public function update($paymentType, $bookingCode, CustomBookingRequest $request)
     {
         return $this->customBookingService->updatePayment($paymentType, $bookingCode, $request);
+    }
+
+    public function updateBookingDetails($bookingCode, Request $request)
+    {
+        return $this->customBookingService->updateCustomBooking($bookingCode, $request);
     }
 }

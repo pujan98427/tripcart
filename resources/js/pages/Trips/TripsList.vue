@@ -270,7 +270,7 @@ const isAllChecked = computed(() => {
                                                 </span>
 
                                                 <span
-                                                    class="inline-flex items-center gap-1"
+                                                    class="inline-flex items-center "
                                                     >Title
                                                 </span>
                                             </th>

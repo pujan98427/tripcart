@@ -6,12 +6,14 @@ use App\Services\Payment\CustomPaymentService as PaymentService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
 use App\Models\CustomPayment\CustomPayment;
+use App\Response\ApiResponse;
 use App\Services\CustomPayment\CustomBookingService;
 use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
 
 class CustomPaymentController extends Controller
 {
@@ -45,7 +47,7 @@ class CustomPaymentController extends Controller
     {
         $details = $this->customPaymentService->show($paymentFlag);
         if ($details['data']) {
-            if($details['type']=='custom-booking' && $details['data']['current_travelers'] >= $details['data']['max_travelers']){
+            if ($details['type'] == 'custom-booking' && $details['data']['current_travelers'] >= $details['data']['max_travelers']) {
                 abort(404);
             }
             $type = '';
@@ -71,7 +73,13 @@ class CustomPaymentController extends Controller
     }
     public function details($paymentCode)
     {
-        return $this->customPaymentService->details($paymentCode);
+        $path          = public_path('js/nationalities.json');
+        $nationalities = File::get($path);
+        $nationalities = json_decode($nationalities, true);
+        return ApiResponse::success([
+            'nationalities' => $nationalities,
+            'data' => $this->customPaymentService->details($paymentCode)
+        ], 'success');
     }
     public function lists($paymentType, $bookingCode)
     {
@@ -122,7 +130,6 @@ class CustomPaymentController extends Controller
     public function success($paymentCode, $paymentFlag, Request $request)
     {
         $payment = CustomPayment::where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
-
         $resource = $this->customPaymentService->show($paymentFlag);
         if ($payment && $resource) {
             $this->paymentService->success($request->toArray(), $payment);

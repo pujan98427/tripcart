@@ -11,6 +11,8 @@ use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
 use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\Trip;
+use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -185,11 +187,19 @@ class CustomBookingRepository
      */
     private function attachLeadTraveler($request, CustomBooking $customBooking): void
     {
-        if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
-            $leadTraveler = $request->lead_traveler + [
-                'custom_booking_id' => $customBooking->id
-            ];
-            CustomBookingTraveler::create($leadTraveler);
+        try {
+            if ($request->has('lead_traveler') && !empty($request->lead_traveler['first_name']) && !empty($request->lead_traveler['last_name'])) {
+                $leadTraveler = $request->lead_traveler + [
+                    'custom_booking_id' => $customBooking->id
+                ];
+                /**
+                 * Lead Traveller's dob is not required here.
+                 */
+                $leadTraveler['dob'] = null;
+                CustomBookingTraveler::create($leadTraveler);
+            }
+        } catch (Exception $e) {
+            Log::error($e->getMessage());
         }
     }
     private function attachInvoiceLeadTraveler($request, CustomInvoice $customInvoice): void
@@ -199,6 +209,42 @@ class CustomBookingRepository
                 'custom_invoice_id' => $customInvoice->id
             ];
             CustomInvoiceTraveler::create($leadTraveler);
+        }
+    }
+
+    public function updateGeneralTravelers($generalTravellers)
+    {
+        try {
+            $generalTravellers = collect($generalTravellers);
+            $generalTravellers->each(function ($traveller) {
+                $dob = $traveller["dob"];
+                $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');;
+                CustomBookingTraveler::where('id', $traveller['id'])->update($traveller);
+            });
+            return true;
+        } catch (\Exception $e) {
+            dd($e->getMessage());
+            Log::error('Error updating general travelers: ' . $e->getMessage());
+        }
+    }
+
+    public function updateCustomBooking($booking)
+    {
+        try {
+            $booking = collect($booking);
+            $booking = $booking->only([
+                'start_at',
+                'end_at',
+                'admin_notes',
+                'booking_code',
+            ])->toArray();
+            $booking['start_at'] = Carbon::createFromDate($booking['start_at'])->format('Y-m-d');
+            $booking['end_at'] = Carbon::createFromDate($booking['end_at'])->format('Y-m-d');
+            CustomBooking::where('booking_code', $booking['booking_code'])->update($booking);
+            return true;
+        } catch (\Exception $e) {
+            dd($e->getMessage());
+            Log::error('Error updating general travelers: ' . $e->getMessage());
         }
     }
 }

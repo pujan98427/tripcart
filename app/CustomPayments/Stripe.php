@@ -31,7 +31,7 @@ class Stripe extends Payment
                             'product_data' => [
                                 'name' => $this->booking->title,
                             ],
-                            'unit_amount' => $this->booking->amount,
+                            'unit_amount' => $this->booking->amount * 100,
                         ],
                         'quantity' => 1,
                     ],
@@ -52,7 +52,7 @@ class Stripe extends Payment
                     ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag]
                 )),
             ]);
-            $this->booking->fill(['currency' => $currency, 'token' => $session->id, 'status' => PaymentStatusType::PENDING])->save();
+            $this->booking->fill(['token' => $session->id, 'status' => PaymentStatusType::PENDING])->save();
             return $session->url;
         } catch (Exception $exception) {
             Log::error($exception->getMessage());

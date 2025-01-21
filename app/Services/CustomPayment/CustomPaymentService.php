@@ -41,9 +41,11 @@ class CustomPaymentService
     }
     public function details(string $paymentCode): array
     {
-        $payment = CustomPayment::with(['paymentGateway'=>function($q){
-            $q->select('id','name');
-        }])->select('payment_gateway_id', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')->where('payment_code', $paymentCode)->first();
+        $payment = CustomPayment::with(['paymentGateway' => function ($q) {
+            $q->select('id', 'name');
+        }])->select('payment_gateway_id', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
+            ->where('payment_code', $paymentCode)
+            ->first();
         if ($payment) {
             $booking = $this->getResourceWithTravelersByFlag($payment->payment_flag);
             if ($booking['data']) {
@@ -54,7 +56,7 @@ class CustomPaymentService
             return [
                 'type' => $booking['type'],
                 'payment' => $payment,
-                'source' => $booking['data']
+                'source' => $booking['data'],
             ];
         }
     }
@@ -115,7 +117,8 @@ class CustomPaymentService
             'session_id'   => session()->getId(),
             'title' => $booking['data']['title'],
             'amount' => $booking['data']['price'],
-            'is_payment_settled' => false
+            'is_payment_settled' => false,
+            'currency' => agency('currency'),
         ]);
     }
     /**

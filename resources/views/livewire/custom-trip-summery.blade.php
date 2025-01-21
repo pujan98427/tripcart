@@ -1,6 +1,5 @@
 <div
     class="flex-[0_0_380px] sticky top-8 space-y-6"
-    x-data="{ customDetailToggle: false }"
 >
     <div
         class="bg-[rgb(var(--white-color))] shadow-6 px-6 py-4 border border-[rgb(var(--base-color-30))] rounded-2xl"
@@ -145,54 +144,6 @@
             >
                 {{ $currency }}{{ $detail->price }}
             </span>
-        </div>
-    </div>
-
-    <div
-        class="fixed z-[99999] -top-6 left-0 bottom-0 right-0"
-        x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="transform opacity-0 scale-95"
-        x-transition:enter-end="transform opacity-100 scale-100"
-        x-transition:leave="transition ease-in duration-75"
-        x-transition:leave-start="transform opacity-100 scale-100"
-        x-transition:leave-end="transform opacity-0 scale-95"
-        x-cloak
-        x-show="customDetailToggle"
-    >
-        <div
-            class="flex justify-center relative z-1 items-center h-full w-full"
-        >
-            <div
-                class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 h-full"
-                x-on:click="customDetailToggle=!customDetailToggle"
-            ></div>
-
-            <div
-                class="w-full small-scroll max-w-[832px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
-            >
-                <div class="bg-white relative rounded-2xl pb-20">
-                    <div
-                        class="flex items-center px-8 py-6 border-b border-base-30 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
-                    >
-                        <h3 class="text-tc_2xl text-center">
-                            {{ $detail->title }}
-                        </h3>
-                        <button
-                            class="text-alert-red hover:opacity-70"
-                            x-on:click="customDetailToggle=!customDetailToggle"
-                        >
-                            <x-svgs.CrossSvg />
-                        </button>
-                    </div>
-                    <div class="px-8 mt-6 editor-content">
-                        @if ($detail->description)
-                            <div id="editorjs">
-                                {{ $detail->description->blocks[0]->data->text }}
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>

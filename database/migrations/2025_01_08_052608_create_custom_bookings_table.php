@@ -27,6 +27,7 @@ return new class extends Migration
             $table->double('price')->nullable();
             $table->string('payment_flag')->nullable();
             $table->string('payment_code')->nullable();
+            $table->text('admin_notes')->nullable();
             $table->boolean('is_published')->default(true);
             $table->timestamps();
         });

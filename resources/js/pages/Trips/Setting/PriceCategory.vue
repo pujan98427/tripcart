@@ -162,7 +162,7 @@ async function updateCategory(category, condition = "field"): void {
     try {
         const response = await updatePriceCategory(category, condition);
         toast.success(response.data.message);
-        fetchPriceCategories();
+        // fetchPriceCategories();
     } catch (error) {
         toast.error(error.response.data.message);
         if (["status", "default"].includes(condition)) {
@@ -233,7 +233,7 @@ function orderCategories(): void {
                                 >
                                     <span
                                         class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                        >Description (Tooltip)
+                                        >Description(Tooltip Text)
                                     </span>
                                 </th>
 
@@ -302,6 +302,7 @@ function orderCategories(): void {
                                             "
                                             class="min-w-[200px]"
                                             @input="changeCategory(pCategory)"
+                                            @blur="changeCategory(pCategory)"
                                         />
                                     </td>
                                     <td
@@ -311,6 +312,7 @@ function orderCategories(): void {
                                             v-model="pCategory.description"
                                             class="w-full border border-base-30 py-2.5 px-4 [field-sizing:content] rounded"
                                             @input="changeCategory(pCategory)"
+                                            @blur="changeCategory(pCategory)"
                                         ></textarea>
                                     </td>
 

@@ -3,8 +3,28 @@
     Custom Payment
 @endsection
 
+@push("styles")
+    @vite('resources/js/editor.js')
+    <style>
+        .editorjs {
+            width: 60%;
+            margin-left: 20%;
+            border: 2px solid #f1f3f5;
+            box-sizing: border-box;
+        }
+        @supports (animation-timeline: view()){
+            .editor-content img{
+                
+                animation:fade-in2 linear forwards;
+                animation-timeline:view();
+                animation-range:entry -100px;
+            }
+        }
+    </style>
+@endpush
+
 @section("content")
-    <div class="bg-base-20 min-h-full">
+    <div class="bg-base-20 min-h-full"  x-data="{ customDetailToggle: false }">
         @livewire("checkout-header")
         <div
             class="container-1200 pb-16 mx-auto mt-8"
@@ -285,5 +305,61 @@
                 </div>
             </form>
         </div>
+        <div
+            class="fixed z-[99999] -top-6 left-0 bottom-0 right-0"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95"
+            x-cloak
+            x-show="customDetailToggle"
+        >
+            <div
+                class="flex justify-center relative z-1 items-center h-full w-full"
+            >
+                <div
+                    class="overlay absolute z-0 inset-0 bg-base-100 opacity-30 h-full"
+                    x-on:click="customDetailToggle=!customDetailToggle"
+                ></div>
+
+                <div
+                    class="w-full small-scroll max-w-[832px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                >
+                    <div class="bg-white relative rounded-2xl pb-20">
+                        <div
+                            class="flex items-center px-8 py-6 border-b border-base-30 mb-6 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
+                        >
+                            <h3 class="text-tc_2xl text-center">
+                                {{ $bookingDetail['title'] }}
+                            </h3>
+                            <button
+                                class="text-alert-red hover:opacity-70"
+                                x-on:click="customDetailToggle=!customDetailToggle"
+                            >
+                                <x-svgs.CrossSvg />
+                            </button>
+                        </div>
+                        @if ($bookingDetail['description'])
+                            <div class="editor-content  description px-8">
+                                <div id="editorjs"></div>
+                                <textarea type="hidden" id="blocks" name="blocks" class="hidden" hidden
+                                >{{ json_encode($bookingDetail['description']) ?? '' }}</textarea>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
+
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            reInitializeEditor();
+        });
+    </script>
+@endpush

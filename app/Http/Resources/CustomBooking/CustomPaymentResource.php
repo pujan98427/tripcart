@@ -22,7 +22,7 @@ class CustomPaymentResource extends JsonResource
                 'name'              => $this->trip->name,
                 'slug'              => $this->trip->slug,
                 'duration_type'     => $this->trip->duration_type,
-                'duration_value_day'=> $this->trip->duration_value_day,
+                'duration_value_day' => $this->trip->duration_value_day,
                 'hours'             => $this->trip->hours,
                 'minutes'           => $this->trip->minutes,
                 'type'              => $this->trip->type,
@@ -42,8 +42,10 @@ class CustomPaymentResource extends JsonResource
             'payment_type' => $this->payment_type,
             'price' => $this->price,
             'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),
-            'general_traveler' => new TravelerResource($this->whenLoaded('generalTraveler')),
-            'payment_link' => trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
+            'general_traveler' => TravelerResource::collection($this->whenLoaded('generalTravelers')),
+            'payment_link' => trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag",
+            'admin_notes' => $this->admin_notes,
+            'currency' => agency('currency'),
         ];
     }
 }
