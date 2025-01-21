@@ -1,9 +1,18 @@
 {{--    Adult Type --}}
 <div class="flex items-center justify-between  gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
     <span class="max-[575px]:order-1 text-[rgb(var(--base-color-100))] text-tc_sm">{{ $translations['No. of Travellers'] }}
-        @if ($showCategory)
-            <span class="text-base-50"> ({{ $category->localization ?: $category->label }})</span>
-        @endif
+        
+        <span class="text-base-50"> ({{ $category->localization ?: $category->label }} : {{$category->age_group}})</span>
+            <span
+            class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
+            <x-svgs.TooltipSvg />
+            <span
+                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[350px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                <span
+                    class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
+                <span >hello there sdhfksdfklsdkfljsdkl ksdjfksdjlkfjsdikfj</span>
+            </span>
+        </span>
     </span>
 
     <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
