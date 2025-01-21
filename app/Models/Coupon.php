@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CouponStatus;
 use App\QueryFilters\SearchCoupon;
 use App\QueryFilters\SortBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,14 +14,25 @@ class Coupon extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['usage_count'];
     public static function filteredList()
     {
-        $coupons = Coupon::query()
-            ->where('agency_id', userAgency('id'))->orderBy('created_at', 'asc');
+        $coupons = Coupon::query()->where('agency_id', userAgency('id'))->orderBy('created_at', 'desc');
 
+        /**
+         * Filter by status
+         */
         if (request()->has('status') and !blank(request()->input('status'))) {
-            $coupons->where('status', request()->input('status'));
+            if (request()->input('status') == CouponStatus::ACTIVE->value) {
+                $coupons->where('status', CouponStatus::ACTIVE->value);
+                $coupons->where('end_date', '>', now());
+            } elseif (request()->input('status') == CouponStatus::INACTIVE->value) {
+                $coupons->where('status', CouponStatus::INACTIVE->value);
+            } elseif (request()->input('status') == CouponStatus::EXPIRED->value) {
+                $coupons->where('end_date', '<', now());
+            }
         }
+
         return app(Pipeline::class)
             ->send($coupons)
             ->through(
@@ -41,7 +53,7 @@ class Coupon extends Model
 
     public function isDateAvailable(): bool
     {
-        return ($this->start_date > now() || $this->end_date < now());
+        return now()->between($this->start_date, $this->end_date);
     }
 
     public function isUsageLimitExceeded(): bool
@@ -72,7 +84,7 @@ class Coupon extends Model
 
     public function getDiscountValue($trip)
     {
-        if ($this->isDateAvailable() || $this->isUsageLimitExceeded() || !$this->isActive() || $this->isTripExcluded($trip)) {
+        if (!$this->isDateAvailable() || $this->isUsageLimitExceeded() || !$this->isActive() || $this->isTripExcluded($trip)) {
             return null;
         }
         return $this->value;

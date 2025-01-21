@@ -15,13 +15,17 @@ class SavedTripInfoResource extends JsonResource
     public function toArray(Request $request): array
     {
         $tripInfo = $this->infoable;
-        return [
-            'id' => $this->id,
-            'name' => $tripInfo->name,
-            'slug'=>$tripInfo->slug,
-            'trip_info' => ['id' => $tripInfo->id, 'slug' => $tripInfo->slug, 'name' => $tripInfo->name, 'placeholder' => $tripInfo->placeholder, 'type' => $tripInfo->type, 'icon' => $tripInfo->icon],
-            'order' => $this->order,
-            'value' => $this->value,
-        ];
+        if ($tripInfo) {
+            return [
+                'id' => $this->id,
+                'name' => $tripInfo->name,
+                'slug'=>$tripInfo->slug,
+                'trip_info' => ['id' => $tripInfo->id, 'slug' => $tripInfo->slug, 'name' => $tripInfo->name, 'placeholder' => $tripInfo->placeholder, 'type' => $tripInfo->type, 'icon' => $tripInfo->icon],
+                'order' => $this->order,
+                'value' => $this->value,
+            ];
+        }else{
+            return [];
+        }
     }
 }

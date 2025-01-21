@@ -6,6 +6,7 @@ use App\Enums\DepositType;
 use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
 use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -362,6 +363,12 @@ class TripSummary extends Component
         }
     }
 
+    public $leadEmail;
+    #[On('set-lead-email')]
+    public function setLeadEmail($email)
+    {
+        $this->leadEmail = $email;
+    }
     /**
      * Discount Coupon code
      */
@@ -376,8 +383,19 @@ class TripSummary extends Component
             $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
+            if (isset($coupon->one_time_use) and $coupon->one_time_use) {
+                $couponUseLog = CouponUseLog::where('coupon_id', $coupon->id)
+                    ->where('traveller_email', $this->leadEmail)->where('is_used', true)
+                    ->first();
+
+                if ($couponUseLog) {
+                    $this->couponAlertMessage = "The coupon code has already been used by this user.";
+                    return;
+                }
+            }
+
             if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
-                $this->couponAlertMessage = "Coupon is only applicable for amount more than $coupon->min_amount";
+                $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$coupon->min_amount";
             } else {
                 if ($value) {
                     $this->selectedCoupon = json_encode(new CouponResource($coupon));
@@ -398,11 +416,11 @@ class TripSummary extends Component
                     // Dispatch event to fill input on checkout page
                     $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
                 } else {
-                    $this->couponAlertMessage = 'Invalid coupon code';
+                    $this->couponAlertMessage = 'The coupon code is invalid.';
                 }
             }
         } catch (ModelNotFoundException $e) {
-            $this->couponAlertMessage = 'Invalid coupon code';
+            $this->couponAlertMessage = 'The coupon code is invalid.';
         }
     }
 
@@ -414,6 +432,7 @@ class TripSummary extends Component
         // Reset coupon-related variables
         $this->selectedCoupon = null;
         $this->couponDiscount = 0;
+        $this->couponCode = '';
 
         // Recalculate total values to ensure no discrepancy
         $this->generateSubtotalAndDiscount();

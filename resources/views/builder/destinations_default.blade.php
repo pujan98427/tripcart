@@ -84,7 +84,7 @@
 
                             <p class="text-white mt-2 dest-description">
                                 {{ $destination->trips_count }}
-                                {{ $destination->trips_count > 1 ?  $translations["tours"]  :  $translations['tour'] }}
+                                {{ $destination->trips_count > 1 ?  $translations["tours"]  :  $translations['Tour'] }}
                             </p>
                         </div>
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)

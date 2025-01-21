@@ -10,6 +10,7 @@ use App\Models\Galleryable;
 use App\Response\ApiResponse;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -19,6 +20,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
+    protected RedisService $redisService;
+
+    public function __construct()
+    {
+        $this->redisService    = new RedisService();
+    }
+
     public function index(): AnonymousResourceCollection
     {
         return PageResource::collection(BlogPage::filteredBlogPageList());
@@ -81,7 +89,8 @@ class PageController extends Controller
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
         }
-
+        $this->redisService->delete('navigation');
+        $this->redisService->flushAll("navigation-*");
         return ApiResponse::success(['page' => $blogPage], 'Blog page updated successfully');
     }
 
@@ -92,7 +101,8 @@ class PageController extends Controller
                 ['galleryable_id', $post->id],
                 ['galleryable_type', BlogPage::class],
             ])->delete();
-
+            $this->redisService->delete('navigation');
+            $this->redisService->flushAll("navigation-*");
             $post->delete();
         }
 

@@ -33,9 +33,9 @@ class TripSoldOutFormCacheService extends BaseCacheService
         $formId   = null;
         $formInfo = [];
         if ($formData) {
-            $customForm = $this->formService->showClient($formData);
+            $customForm = $this->formService->showClient($formData,'SoldOut');
             $customFormData = CustomForm::with('fields')->find($formData->custom_form_id);
-            $formId         = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? $customFormData->id : null;
+            $formId         = $customFormData && $customFormData->fields && count($customFormData->fields) > 0 ? 'SoldOut'.$customFormData->id : null;
             if ($customForm) {
                 $formInfo = $customForm;
             }

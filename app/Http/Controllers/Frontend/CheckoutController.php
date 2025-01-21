@@ -273,7 +273,7 @@ class CheckoutController extends Controller
                 ->first();
 
             // If coupon is one time use, then check if it is already used by the user (traveler email)
-            if (isset($appliedCoupon->one_time_use)) {
+            if (isset($appliedCoupon->one_time_use) and $appliedCoupon->one_time_use) {
                 $couponUseLog = CouponUseLog::where('coupon_id', $appliedCoupon->id)
                     ->where('traveller_email', $request->person[0]['email'])->where('is_used', true)
                     ->first();
@@ -300,8 +300,6 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = 'usd';
-
         $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
 
         $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
@@ -330,6 +328,7 @@ class CheckoutController extends Controller
             $date->id,
             $request->customerNote ?? null,
             $request->applied_coupon_value ?? null,
+            $request->query('group_size_title') ?? null,
         );
 
         if ($appliedCoupon) {

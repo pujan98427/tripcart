@@ -5,7 +5,7 @@
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
                     {{-- mb-14 --}}
-                    <div class=" ">
+                    <div  :class="groupSizeTitles.length > 1? '':'mb-14'">
                         <div class="lg:grid grid-cols-6 gap-4 hidden">
                             <template
                                 x-for="(item, index) in dates.selectors"
@@ -30,7 +30,8 @@
 
 
                 <select
-                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded"
+                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))]  pl-4 py-2.5 pr-8 w-full rounded "
+                    :class="groupSizeTitles.length > 1 ? 'mb-3':'mb-7'"
                     x-model="selectedIndex"
                     x-on:change="selectHandler"
                     aria-labelledby="dates-selector"
@@ -45,14 +46,16 @@
                         ></option>
                     </template>
                 </select>
-                <div x-if="groupSizeTitles.length > 1"
-                    class="mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
-                    <strong class=" text-tc_sm inline-block">Select Group Size:</strong>
-                <template
-                    x-for="(item, index) in groupSizeTitles"
-                    class="hidden"
-                    x-cloak
-                >
+
+                <template x-if="groupSizeTitles.length > 1">
+                    <div
+                         class="lg:mt-9 mb-7 py-1 sticky px-1 top-[46px] space-y-2 z-10 bg-white space-x-2">
+                        <strong class=" text-tc_sm inline-block">{{ $translations["Select Group Size"] }}:</strong>
+                        <template
+                            x-for="(item, index) in groupSizeTitles"
+                            class="hidden"
+                            x-cloak
+                        >
                     <span x-text="item.group_name"
                           x-on:click="toggleGroupSizeHandler(index)"
                           :class="{
@@ -60,8 +63,10 @@
                                         'bg-[rgba(var(--primary-color-100),0.1)] text-[rgb(var(--primary-color-100))]': !item.current
                                     }"
                           class="inline-block cursor-pointer hover:text-white transition-all duration-300 ease-in-out hover:bg-[rgb(var(--primary-color-100))]   rounded-2xl px-4 py-1 text-tc_xs font-semibold"></span>
+                        </template>
+                    </div>
                 </template>
-                </div>
+
                 <div class="flex flex-col gap-7 lg:gap-10 booking-container">
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
@@ -185,7 +190,7 @@
                                     <template x-if="date.price.discount && date.available != 0">
                                         <span
                                             class="absolute text-tc_xxs sm:text-tc_xs -top-[10px] right-[24px] inline-block text-[14px] font-bold px-3 py-[5px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge"
-                                            x-text="date.price.discount_percentage + '%' + ' {{ $translations['Off'] }}'"
+                                            x-text="date.price.group_discount_type == 'group_range_discount' ? date.price.discount_percentage + '%' + ' {{ $translations['Off'] }}' : date?.price?.group_size_details[groupSizeTitles[selectedGroupSizeIndex]?.group_name]?.discount_percentage + '%' + ' {{ $translations['Off'] }}'"
                                         ></span>
                                     </template>
                                     <div
@@ -227,10 +232,9 @@
                                             class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12"
                                         >
                                             <div class="space-y-1 text-center">
-                                                <strong
-                                                    class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice"
-                                                    x-text="currency + date.price.selling"
-                                                ></strong>
+                                                <strong class="text-tc_2xl text-[rgb(var(--base-color-100))] block selling-rpice">
+                                                    <span x-text="currency + (date.price.group_discount_type == 'group_range_discount' ? date.price.selling : date?.price?.group_size_details[groupSizeTitles[selectedGroupSizeIndex]?.group_name]?.price)"></span>
+                                                </strong>
                                                 <span
                                                     x-show="date.price.crossed != 0"
                                                     class="inline-block text-[rgb(var(--base-color-100))] lg:whitespace-nowrap font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price"
@@ -347,7 +351,8 @@
             },
             matchesSelectedGroupSize(date) {
                 if(this.groupSizeTitles.length > 1){
-                    if (date?.price?.group_size_titles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
+                    let groupSizeTitles = Object.keys(date?.price?.group_size_details);
+                    if (groupSizeTitles.includes(this.groupSizeTitles[this.selectedGroupSizeIndex].group_name)) {
                         return true;
                     }
                     return false;

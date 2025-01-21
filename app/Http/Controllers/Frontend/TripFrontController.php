@@ -111,7 +111,7 @@ class TripFrontController extends Controller
                         ],
                         [
                             'url'   => "$home_page_url/$seo->trip/" ?? 'trip',
-                            'label' => $translations['tour'] ?? 'Tour'
+                            'label' => $translations['Tour'] ?? 'Tour'
                         ],
                         [
                             'url'   => null,
@@ -192,6 +192,7 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
+                        "tripId"              => $trip['id']  
                     ]);
                 }
             }

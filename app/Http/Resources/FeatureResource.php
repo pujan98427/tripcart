@@ -26,10 +26,11 @@ class FeatureResource extends JsonResource
         }
         return [
             'is_feature_enabled' => [
-                'redirection' => $this->is_redirection_enabled ?? false,
+                'redirection'   => $this->is_redirection_enabled ?? false,
                 'custom_script' => $this->is_custom_script_enabled ?? false,
-                'custom_css' => $this->is_custom_css_enabled ?? false,
-                'reCaptcha' => $this->is_reCaptcha_enabled ?? false,
+                'custom_css'    => $this->is_custom_css_enabled ?? false,
+                'reCaptcha'     => $this->is_reCaptcha_enabled ?? false,
+                'group_size'    => $this->is_group_size_enabled ?? false,
             ],
             'redirection' => $redirections ?? null,
             'custom_script' => [
