@@ -48,6 +48,7 @@ class UpcomingTourResource extends JsonResource
                 'lead_traveller' => $value->leadTraveller,
                 'travellers_count' => count($value->travellers),
             ];
+            $totalAmount[] = $value->amount;
         }
 
         return [
