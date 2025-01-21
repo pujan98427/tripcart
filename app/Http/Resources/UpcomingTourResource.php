@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Booking;
+use App\Models\BookingDate;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -28,13 +29,24 @@ class UpcomingTourResource extends JsonResource
         $totalAmount = [];
         $tripId = $this->trip_id;
         $startDate = $this->starts_at;
-        $bookings_data = Booking::with('leadTraveller')->withCount('travellers')->where('trip_id', $tripId)->where('starts_at', $startDate)->get();
-        foreach ($bookings_data as $value) {
-            $totalTravellers[] = $value->travellers_count;
+
+        // Get booking date
+        $bookingDate = $this->bookingDate;
+        $date = $bookingDate->date;
+        $time = $bookingDate->time;
+
+        $bookingIds = BookingDate::where('date',  $date)->where('time', $time)->pluck('booking_id')->toArray();
+
+        $booking_data = Booking::whereIn('id', $bookingIds)
+            ->with(['leadTraveller'])
+            ->withCount('travellers')->get();
+
+        foreach ($booking_data as $value) {
+            $totalTravellers[] = count($value->travellers);
             $travellers[] = [
                 'booking_id' => $value->slug,
                 'lead_traveller' => $value->leadTraveller,
-                'travellers_count' => $value->travellers_count,
+                'travellers_count' => count($value->travellers),
             ];
             $totalAmount[] = $value->amount;
         }
@@ -44,17 +56,15 @@ class UpcomingTourResource extends JsonResource
             'booking_id' => $this->booking_id ?? $this->slug,
             'tour_title' => $this->trip->name,
             'date'       => [
-                'date'      => $this->starts_at ? $this->starts_at->format('d') : null,
-                'month'     => $this->starts_at ? $this->starts_at->format('M') : null,
-                'time' => ($this->starts_at && $this->starts_at->format('H:i') !== '00:00')
-                    ? $this->starts_at->format('h:i A')
-                    : null,
+                'date'      => $bookingDate->date ? \Carbon\Carbon::createFromFormat('Y-m-d', $bookingDate->date)->format('d') : null,
+                'month'      => $bookingDate->date ? \Carbon\Carbon::createFromFormat('Y-m-d', $bookingDate->date)->format('M') : null,
+                'time'      => $bookingDate->time ? \Carbon\Carbon::createFromFormat('H:i:s', $bookingDate->time)->format('h:i A') : null,
             ],
             'starts_at'  => $this->starts_at->format('d M, Y'),
             'ends_at'    => $this->ends_at->format('d M, Y'),
             'image_path' => $path,
             'duration'   => $trip->duration_value_day,
-            'duration_type' => $trip->duration_type,
+            'duration_type' => $trip->type,
             'hours'      => $trip->hours,
             'minutes'    => $trip->minutes,
             'total_travellers' => array_sum($totalTravellers),

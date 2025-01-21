@@ -217,6 +217,9 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
                 array('string' => 'Show Less', 'English' => 'Show Less', 'Spanish' => 'Mostrar menos', 'German' => 'Weniger anzeigen', 'French' => 'Afficher moins', 'Japanese' => '表示を減らす'),
                 array('string' => 'Reviews', 'English' => 'Reviews', 'Spanish' => 'Reseñas', 'German' => 'Bewertungen', 'French' => 'Avis', 'Japanese' => 'レビュー'),
+                array('string' => 'Group Size', 'English' => 'Group Size', 'Spanish' => 'Tamaño del grupo', 'German' => 'Gruppengröße', 'French' => 'Taille du groupe', 'Japanese' => 'グループサイズ'),
+                array('string' => 'Select Group Size', 'English' => 'Select Group Size', 'Spanish' => 'Seleccionar tamaño del grupo', 'German' => 'Gruppengröße auswählen', 'French' => 'Sélectionner la taille du groupe', 'Japanese' => 'グループサイズを選択'),
+
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

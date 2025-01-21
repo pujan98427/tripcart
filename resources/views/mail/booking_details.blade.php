@@ -139,6 +139,17 @@
             </p>
             <p class=" text-base-100 w-2/4 text-right">{{ $paymentProcessor }}</p>
         </div>
+        @if($booking->group_size)
+            <div class="flex justify-between">
+                <p class="text-base-70 w-2/4 leading-[1.5] flex">
+                <span class="mr-3">
+                    <img src='{{ asset('images/users.png') }}' alt="" srcset="">
+                </span>
+                    Group Size:
+                </p>
+                <p class=" text-base-100 w-2/4 text-right">{{ $booking->group_size }}</p>
+            </div>
+        @endif
     </div>
 </div>
 <div class="hr mt-6 mb-8"></div>

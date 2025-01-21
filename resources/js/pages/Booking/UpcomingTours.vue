@@ -17,7 +17,7 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 
 const payload = ref({
-    filter: "this-week",
+    filter: "today",
     customDate: [],
 });
 interface FilterOption {
@@ -30,6 +30,7 @@ interface EmptyMessage {
 }
 
 const filterOptions: FilterOption[] = [
+    { value: "today", label: "Today" },
     { value: "this-week", label: "This Week" },
     { value: "next-15-days", label: "Next 15 Days" },
     { value: "this-month", label: "This Month" },
@@ -63,7 +64,6 @@ function closeOffCanvas(): void {
 const emptyMessage = ref<EmptyMessage>({
     title: "You haven't created any tour yet.",
 });
-
 const tours = ref<UpcomingTourList>(null);
 const getUpcomingTours = async () => {
     loading.value = true;
@@ -72,6 +72,11 @@ const getUpcomingTours = async () => {
         tours.value = response.data;
     }
     loading.value = false;
+};
+
+const filterUpcomingTours = () => {
+    payload.value.customDate = [];
+    getUpcomingTours();
 };
 
 onMounted(() => {
@@ -108,7 +113,7 @@ onMounted(() => {
                                         :checked="index === 0"
                                         class="sr-only peer"
                                         v-model="payload.filter"
-                                        @change.prevent="getUpcomingTours()"
+                                        @change.prevent="filterUpcomingTours"
                                     />
                                     <span
                                         class="flex items-center text-center min-h-11 py-2.5 px-4 text-sm font-semibold whitespace-nowrap text-base-70 bg-white peer-checked:bg-base-20 peer-checked:text-base-100 peer-hover:bg-base-20 peer-hover:text-base-100 peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
@@ -121,7 +126,7 @@ onMounted(() => {
                                 placeholder="Select dates"
                                 :enable-time-picker="false"
                                 class="w-full max-w-[300px] [--dp-font-size:14px;]"
-                                format="yyyy-MM-dd"
+                                format="MMM dd, yyyy"
                                 v-model="payload.customDate"
                                 range
                                 utc
@@ -197,7 +202,7 @@ onMounted(() => {
                                         >
                                             <span
                                                 v-if="tour.image_path"
-                                                class="align-middle basis-16 inline-block"
+                                                class="align-middle basis-16 inline-block flex-shrink-0"
                                             >
                                                 <img
                                                     :src="tour.image_path"
@@ -206,7 +211,7 @@ onMounted(() => {
                                             </span>
                                             <span
                                                 v-else
-                                                class="align-middle basis-16 inline-block"
+                                                class="align-middle basis-16 inline-block flex-shrink-0"
                                             >
                                                 <PlaceholderSvg
                                                     class="w-16 h-16 rounded-lg"

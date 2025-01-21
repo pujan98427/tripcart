@@ -389,13 +389,13 @@ class TripSummary extends Component
                     ->first();
 
                 if ($couponUseLog) {
-                    $this->couponAlertMessage = "Coupon is already used by the user.";
+                    $this->couponAlertMessage = "The coupon code has already been used by this user.";
                     return;
                 }
             }
 
             if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
-                $this->couponAlertMessage = "Coupon is only applicable for amount more than $this->currency$coupon->min_amount";
+                $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$coupon->min_amount";
             } else {
                 if ($value) {
                     $this->selectedCoupon = json_encode(new CouponResource($coupon));
@@ -416,11 +416,11 @@ class TripSummary extends Component
                     // Dispatch event to fill input on checkout page
                     $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
                 } else {
-                    $this->couponAlertMessage = 'Invalid coupon code';
+                    $this->couponAlertMessage = 'The coupon code is invalid.';
                 }
             }
         } catch (ModelNotFoundException $e) {
-            $this->couponAlertMessage = 'Invalid coupon code';
+            $this->couponAlertMessage = 'The coupon code is invalid.';
         }
     }
 
@@ -432,6 +432,7 @@ class TripSummary extends Component
         // Reset coupon-related variables
         $this->selectedCoupon = null;
         $this->couponDiscount = 0;
+        $this->couponCode = '';
 
         // Recalculate total values to ensure no discrepancy
         $this->generateSubtotalAndDiscount();
