@@ -48,6 +48,7 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $isMaxPaxReached = false;
 
     public function mount(
         Trip $trip,
@@ -181,10 +182,13 @@ class TripSummary extends Component
         }
         if ($this->maxPax) {
             if ($total == $this->maxPax) {
+                // add condition for toast
+                $this->isMaxPaxReached = true;
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
             } else {
+                $this->isMaxPaxReached = false;
                 if ($total < $this->maxPax) {
                     $this->dispatch('update-is-allowed', true, 'add');
                     $this->dispatch('update-is-allowed', true, 'sub');
