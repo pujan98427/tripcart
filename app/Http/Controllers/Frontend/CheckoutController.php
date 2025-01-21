@@ -104,7 +104,7 @@ class CheckoutController extends Controller
                 $normalizedLabel = str_replace(' ', '', $label);
                 return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
             })->implode(' ')
-            : "WHEN 1 = 1 THEN 0";
+            : null;
 
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
@@ -116,9 +116,15 @@ class CheckoutController extends Controller
                 'age_group',
                 'description',
                 'localized',
-                DB::raw("CASE $caseStatement ELSE 0 END as counter"),
+                DB::raw(
+                    $caseStatement
+                        ? "CASE $caseStatement ELSE 0 END AS counter"
+                        : "IF(is_default = 1, 1, 0) AS counter"
+                ),
             ])
             ->get();
+
+
 
         $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
             ->setFrequency($date->repeats)
