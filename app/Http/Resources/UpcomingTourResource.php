@@ -39,16 +39,17 @@ class UpcomingTourResource extends JsonResource
             $totalAmount[] = $value->amount;
         }
 
+        // Get booking date
+        $bookingDate = $this->bookingDate;
+
         return [
             'id'         => $this->slug,
             'booking_id' => $this->booking_id ?? $this->slug,
             'tour_title' => $this->trip->name,
             'date'       => [
-                'date'      => $this->starts_at ? $this->starts_at->format('d') : null,
-                'month'     => $this->starts_at ? $this->starts_at->format('M') : null,
-                'time' => ($this->starts_at && $this->starts_at->format('H:i') !== '00:00')
-                    ? $this->starts_at->format('h:i A')
-                    : null,
+                'date'      => $bookingDate->date ? \Carbon\Carbon::createFromFormat('Y-m-d', $bookingDate->date)->format('d') : null,
+                'month'      => $bookingDate->date ? \Carbon\Carbon::createFromFormat('Y-m-d', $bookingDate->date)->format('M') : null,
+                'time'      => $bookingDate->time ? \Carbon\Carbon::createFromFormat('H:i:s', $bookingDate->time)->format('h:i A') : null,
             ],
             'starts_at'  => $this->starts_at->format('d M, Y'),
             'ends_at'    => $this->ends_at->format('d M, Y'),

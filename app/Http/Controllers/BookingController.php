@@ -274,7 +274,7 @@ class BookingController extends Controller
         }
 
         $query = Booking::query();
-        $query->with(['trip'])->where("agency_id", userAgency('id'));
+        $query->with(['trip', 'bookingDate'])->where("agency_id", userAgency('id'));
 
         if (!blank($customDateFrom) or !blank($customDateTo)) {
             $query->whereBetween('starts_at', [$customDateFrom, $customDateTo]);
@@ -286,7 +286,7 @@ class BookingController extends Controller
             ->orderBy('starts_at');
 
         $bookings = $query->get()->unique(function ($item) {
-            return $item['starts_at'] . $item['trip_id'];
+            return $item['trip_id'] . $item['bookingDate']['date'] . $item['bookingDate']['time'];
         });
 
         return UpcomingTourResource::collection($bookings);
