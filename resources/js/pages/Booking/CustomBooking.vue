@@ -179,7 +179,16 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle"
                                                 >
-                                                    #{{ index + 1 }}
+                                                    <router-link
+                                                            :to="{
+                                                                name: 'custom-booking-show',
+                                                                params: {
+                                                                    code: item.payment_code,
+                                                                },
+                                                            }"
+                                                        >
+                                                        #{{ index + 1 }}
+                                                    </router-link>           
                                                 </td>
 
                                                 <td
@@ -239,15 +248,11 @@ function paginationData(pagination_param, page_no) {
                                                 >
                                                     <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="
-                                                            item.status ===
-                                                            'Completed'
-                                                                ? 'text-alert-green bg-[#E6F5EE]'
-                                                                : item.status ===
-                                                                    'Pending'
-                                                                  ? 'text-alert-red bg-alert-red/10'
-                                                                  : 'text-alert-yellow bg-[#FEEFEE]'
-                                                        "
+                                                        :class="{
+                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
+                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
+                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
+                                                        }"
                                                     >
                                                         {{ item.status }}
                                                     </span>
@@ -261,7 +266,16 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle"
                                                 >
-                                                    #{{ index + 1 }}
+                                                    <router-link
+                                                            :to="{
+                                                                name: 'custom-booking-show',
+                                                                params: {
+                                                                    code: item.payment_code,
+                                                                },
+                                                            }"
+                                                        >
+                                                        #{{ index + 1 }}
+                                                    </router-link>                                                    
                                                 </td>
 
                                                 <td
@@ -316,17 +330,13 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 text-center text-sm"
                                                 >
-                                                    <span
+                                                <span
                                                         class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
-                                                        :class="
-                                                            item.status ===
-                                                            'Completed'
-                                                                ? 'text-alert-green bg-[#E6F5EE]'
-                                                                : item.status ===
-                                                                    'Pending'
-                                                                  ? 'text-alert-red bg-alert-red/10'
-                                                                  : 'text-alert-yellow bg-[#FEEFEE]'
-                                                        "
+                                                        :class="{
+                                                            'text-alert-green bg-[#E6F5EE]': item.status.toLowerCase() === 'completed',
+                                                            'text-alert-red bg-alert-red/10': item.status.toLowerCase() === 'pending',
+                                                            'text-alert-yellow bg-alert-yellow/10': item.status.toLowerCase() === 'started'
+                                                        }"
                                                     >
                                                         {{ item.status }}
                                                     </span>

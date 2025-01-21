@@ -23,6 +23,12 @@ const customPaymentService = customPayment();
 const isCopied = ref(false);
 onBeforeMount(async () => {
     await customPaymentService.mapFields();
+    if (customPaymentService.isUpdate) {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
 });
 
 function copyToClipboard() {
@@ -202,7 +208,7 @@ function copyToClipboard() {
                                         Choose Tour
                                     </label>
                                 </div>
-                                <div class="flex-1">
+                                <div class="flex-1" :class="{'pointer-events-none':customPaymentService.isUpdate}">
                                     <v-select
                                         :options="customPaymentService.trips"
                                         label="name"

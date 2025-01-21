@@ -142,8 +142,10 @@ const updateBooking = async () => {
                                 <ArrowLeftSvg />
                             </router-link>
                             <h2 class="text-3xl">
-                                #{{ booking.source?.booking_code }} -
-                                {{ booking.source?.lead_traveler.full_name }}
+                                #{{ booking.type=='custom-booking'?booking.source?.booking_code:booking.source?.invoice_code }} -
+                                {{ booking.source?.lead_traveler?.honorific }}
+                                {{ booking.source?.lead_traveler?.first_name }}
+                                {{ booking.source?.lead_traveler?.last_name }}
                             </h2>
                             <span
                                 v-if="booking.payment?.status == 'Pending'"

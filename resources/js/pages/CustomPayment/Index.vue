@@ -220,8 +220,7 @@ watch(
                                             class="px-6 py-3 border-b text-left border-base-20 tablet-md:w-[264px] text-base-70 font-medium text-sm"
                                         >
                                           
-                                                Title
-                                       
+                                            Tour Title                                       
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"

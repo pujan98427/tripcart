@@ -6,7 +6,7 @@
                     <div class="relative inputField flex-1">
                         <input
                             class="peer w-full h-[54px] bg-transparent placeholder:text-base-50 text-[rgb(var(--base-color-100))] text-sm border border-[rgb(var(--base-color-20))] rounded px-3 py-2 transition duration-300 ease-in-out focus:placeholder:text-white focus:border-[rgb(var(--primary-color-100))] openInput focus:!outline-none focus:!shadow-none"
-                            placeholder="Full Name"
+                            placeholder="First Name"
                             id="first_name"
                             type="text"
                             name="first_name"
