@@ -135,6 +135,7 @@ class AgencyCacheService extends BaseCacheService
                     }
                     $best_google_rating  = 0;
                     $worst_google_rating = 5;
+                    $rating_schemas_google = [];
                     foreach ($review_data['data']['reviews'] as $reviewdata) {
                         $rating = (int) $reviewdata['review_rate'];
                         // Update best rating if current rating is higher
