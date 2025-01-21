@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Booking;
+use App\Models\BookingDate;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -28,19 +29,26 @@ class UpcomingTourResource extends JsonResource
         $totalAmount = [];
         $tripId = $this->trip_id;
         $startDate = $this->starts_at;
-        $bookings_data = Booking::with('leadTraveller')->withCount('travellers')->where('trip_id', $tripId)->where('starts_at', $startDate)->get();
-        foreach ($bookings_data as $value) {
-            $totalTravellers[] = $value->travellers_count;
-            $travellers[] = [
-                'booking_id' => $value->slug,
-                'lead_traveller' => $value->leadTraveller,
-                'travellers_count' => $value->travellers_count,
-            ];
-            $totalAmount[] = $value->amount;
-        }
 
         // Get booking date
         $bookingDate = $this->bookingDate;
+        $date = $bookingDate->date;
+        $time = $bookingDate->time;
+
+        $bookingIds = BookingDate::where('date',  $date)->where('time', $time)->pluck('booking_id')->toArray();
+
+        $booking_data = Booking::whereIn('id', $bookingIds)
+            ->with(['leadTraveller'])
+            ->withCount('travellers')->get();
+
+        foreach ($booking_data as $value) {
+            $totalTravellers[] = count($value->travellers);
+            $travellers[] = [
+                'booking_id' => $value->slug,
+                'lead_traveller' => $value->leadTraveller,
+                'travellers_count' => count($value->travellers),
+            ];
+        }
 
         return [
             'id'         => $this->slug,
