@@ -44,9 +44,11 @@ class CounterComponent extends Component
         $this->isSubAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
-        if ($isInitialCategory) {
+
+        for($i=0; $i<$counter;$i++){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
+            $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
         }
         if ($oldCount && $oldCount > 0) {
             $this->travellerCount = $oldCount;

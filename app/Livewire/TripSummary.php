@@ -66,7 +66,7 @@ class TripSummary extends Component
         $this->params          = $params;
         $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
-        $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
+        $categories->each(fn($category) => $this->travellerDetail[$category->id] = $category->counter);
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
@@ -92,7 +92,7 @@ class TripSummary extends Component
                 }
             }
         } else {
-            $this->updateTravelerCount($categories[0]['id']);
+            $this->updateTravelerCount($categories[0]['id'],'update');
         }
         if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
@@ -114,6 +114,11 @@ class TripSummary extends Component
     {
         $this->dispatch('update-deposit-amount');
 
+        if ($type === 'update') {
+            $this->calculateGroupDiscount($id);
+            $this->generateSubtotalAndDiscount();
+            return;
+        }
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
             $this->calculateGroupDiscount($id);
