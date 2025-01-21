@@ -869,7 +869,7 @@ function errorMessage(
                                                     v-model="discount.group_size"
                                                     type="number"
                                                     min="0"
-                                                    placeholder="3"
+                                                    placeholder="0"
                                                     v-numericOnly
                                                 />
                                                 <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`]" />
