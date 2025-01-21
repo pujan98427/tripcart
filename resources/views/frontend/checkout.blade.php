@@ -223,7 +223,7 @@
                                                             <label
                                                                 class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
                                                                 for="{{ $paymentGateway['type'] }}">
-                                                                {{ $paymentGateway->label->payment_label ?? $paymentGateway->name }}
+                                                                {{ $paymentGateway->label->payment_label ? ($translations[$paymentGateway->label->payment_label] ?? $paymentGateway->label->payment_label) : $paymentGateway->name }}
                                                             </label>
                                                         </span>
 
