@@ -318,9 +318,9 @@ class RepeatDateService
 //            if selling price is not changed
             if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
                 return self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice);
+            } else {
+                return self::getGroupDiscountDetails($tripDateDefaultPrice, $crossedPrice);
             }
-        } else {
-            return self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice);
         }
     }
 
