@@ -559,7 +559,7 @@ onBeforeMount(() => {
                         >
                             <span class="inline-flex items-center gap-3">
                                 <span
-                                    class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
+                                    class="min-w-5 text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
                                 >
                                     <component
                                         :is="item.icon"
