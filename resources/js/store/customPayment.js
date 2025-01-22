@@ -11,7 +11,11 @@ export const customPayment = defineStore("customPayment", () => {
     const router = useRouter();
     const authStore = useAuthStore();
     const trips = ref([]);
-    const infoMessage = ref("With Custom Tours, tailor your trip by adjusting dates, activities, or accommodations. Choose between Custom Booking Payment or Invoice Payment for added convenience.");
+    const infoMessage = ref("Create custom payment links for bookings by selecting tours, dates, and pricing for individuals or groups. Copy the link and share it with customers to receive payments.");
+    const toolTips = ref({
+        GroupPayment:"Number of travelers divided by price equals the individual price for each traveler. For e.g.: if the price is $800 and the number of travelers is 4, each traveler will pay $200.",
+        IndividualPayment:"The price shown is per traveler. For example, if the price is $200 per traveler and there are 4 travelers, the total payment will be $800 for the group."
+    });
     const paymentTabs = ref([
         { title: "Custom Booking", slug: "custom-booking", is_default: true },
         { title: "Invoice", slug: "invoice", is_default: false },
@@ -384,6 +388,7 @@ export const customPayment = defineStore("customPayment", () => {
         trips,
         currentTab,
         infoMessage,
+        toolTips,
         $reset,
         paymentTabs,
         paymentPreferences,

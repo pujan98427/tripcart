@@ -423,7 +423,7 @@ function copyToClipboard() {
                                 :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
-                                    class="basis-[280px] inline-flex items-center gap-1.5"
+                                    class="basis-[280px] "
                                 >
                                     <label
                                         class="text-sm font-semibold text-base-100"
@@ -431,43 +431,55 @@ function copyToClipboard() {
                                         Payment Preference
                                     </label>
                                 </div>
-                                <div class="max-w-[350px] w-full">
-                                    <fieldset
-                                        class="p-1 rounded flex items-center bg-base-20 space-x-1"
-                                    >
-                                        <span
-                                            class="block flex-1"
-                                            v-for="(
-                                                preference, preferenceIndex
-                                            ) in customPaymentService.paymentPreferences"
-                                            :key="preferenceIndex"
+                                
+                                
+                                <div class=" w-full flex-1">
+                                    <div class="max-w-[350px]">
+                                        <fieldset
+                                            class="p-1 rounded  flex items-center bg-base-20 space-x-1"
                                         >
-                                            <input
-                                                v-model="
-                                                    customPaymentService
-                                                        .formField.payment_type
-                                                "
-                                                :id="preference.slug"
-                                                name="payment_preference"
-                                                class="hidden peer"
-                                                type="radio"
-                                                :value="preference.value"
-                                            />
-                                            <label
-                                                :for="preference.slug"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                            <span
+                                                class="block flex-1"
+                                                v-for="(
+                                                    preference, preferenceIndex
+                                                ) in customPaymentService.paymentPreferences"
+                                                :key="preferenceIndex"
                                             >
-                                                {{ preference.title }}
-                                            </label>
-                                        </span>
-                                        <ValidationError
-                                            :errors="
-                                                customPaymentService
-                                                    .validationErrors
-                                                    ?.payment_type
-                                            "
-                                        />
-                                    </fieldset>
+                                                <input
+                                                    v-model="
+                                                        customPaymentService
+                                                            .formField.payment_type
+                                                    "
+                                                    :id="preference.slug"
+                                                    name="payment_preference"
+                                                    class="hidden peer"
+                                                    type="radio"
+                                                    :value="preference.value"
+                                                />
+                                                <label
+                                                    :for="preference.slug"
+                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                                >
+                                                    {{ preference.title }}
+                                                </label>
+                                            </span>
+                                            <ValidationError
+                                                :errors="
+                                                    customPaymentService
+                                                        .validationErrors
+                                                        ?.payment_type
+                                                "
+                                            />
+                                        </fieldset>
+
+                                    </div>
+                                    
+                                    <span class="mt-2 inline-block text-xs text-base-70"  v-if="customPaymentService.formField.payment_type==0">
+                                        {{ customPaymentService.toolTips.GroupPayment }}
+                                    </span>
+                                    <span class="mt-2 inline-block text-xs text-base-70"  v-else-if="customPaymentService.formField.payment_type==1">
+                                        {{ customPaymentService.toolTips.IndividualPayment }}
+                                    </span>
                                 </div>
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4" :class="{'pointer-events-none':(customPaymentService.currentTab == 'custom-booking' && customPaymentService.updateMode.booking || customPaymentService.currentTab == 'invoice' && customPaymentService.updateMode.invoice)}">
