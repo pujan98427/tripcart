@@ -79,6 +79,7 @@ class AgencyCacheService extends BaseCacheService
                     }
                     $best_tripadvisor_rating  = 0;
                     $worst_tripadvisor_rating = 5;
+                    $rating_schemas_tripadvisor = [];
                     foreach ($review_data['data'] as $reviewdata) {
                         $rating                       = (int) $reviewdata['rating'];
                         $rating_schemas_tripadvisor[] = [
@@ -191,6 +192,7 @@ class AgencyCacheService extends BaseCacheService
                 $best_trustpilot_rating  = 0;
                 $worst_trustpilot_rating = 5;
                 if (isset($review_data['data'])) {
+                    $rating_schemas_trustpilot = [];
                     foreach ($review_data['data']['rating_distribution'] as $rating => $count) {
                         $sum_of_ratings += $rating * $count;
                     }

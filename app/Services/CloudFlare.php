@@ -228,18 +228,29 @@ class CloudFlare
         $url = str_replace("{zoneId}", $zoneId, $this->URL['addCustomHostname']);
         $domain = $this->cleanDomain($domain);
 
-        $payload = [
-            'hostname' => $domain,
-        ];
-        try {
-            $response = Http::withHeaders($this->headers)->post($url, $payload);
-            if (!$response['success']) {
-                return $response["errors"];
+        $domains = [$domain, "www.$domain"];
+        foreach ($domains as $hostname) {
+            $payload = [
+                'hostname' => $hostname,
+            ];
+
+            try {
+                $response = Http::withHeaders($this->headers)->post($url, $payload);
+                if (!$response['success']) {
+                    $results[$hostname] = [
+                        'success' => false,
+                        'errors' => $response['errors'] ?? 'Unknown error occurred.',
+                    ];
+                }
+                $results[$hostname] = [
+                    'success' => true,
+                    'data' => json_decode($response->body(), true),
+                ];
+            } catch (\Exception $e) {
+                Log::error($e->getMessage());
             }
-            return json_decode($response->body());
-        } catch (\Exception $e) {
-            Log::error($e->getMessage());
         }
+        return $results;
     }
     /**
      * Remove custom hostname from tripcart.site zone
@@ -248,16 +259,21 @@ class CloudFlare
      * @return void
      */
     public function removeCustomHostname($zoneId, $hostnameId){
+        foreach ($hostnameId as $hostname) {
+            $url = str_replace("{zoneId}", $zoneId, $this->URL['removeCustomHostname']);
+            $url = str_replace("{customHostnameId}", $hostname, $url);
 
-        $url = str_replace("{zoneId}", $zoneId, $this->URL['removeCustomHostname']);
-        $url = str_replace("{customHostnameId}", $hostnameId, $url);
-
-        try {
-            $response = Http::withHeaders($this->headers)->delete($url);
-            return json_decode($response->body());
-        } catch (\Exception $e) {
-            Log::error($e->getMessage());
+            try {
+                $response = Http::withHeaders($this->headers)->delete($url);
+                $results[$hostname] = [
+                    'success' => true,
+                    'data' => json_decode($response->body(), true),
+                ];
+            } catch (\Exception $e) {
+                Log::error($e->getMessage());
+            }
         }
+        return $results;
     }
 
     /**
