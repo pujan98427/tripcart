@@ -162,11 +162,11 @@ class EmailTemplateFormattingService
                 'sender_address'=>'notifications@ontripcart.com',
             ];
             $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
+            $agency = Agency::where('id', $user->agency_id)->first();
             if ($headerImage===null) {
-                $agency = Agency::where('user_id', $user->id)->first();
                 $headerText = $agency->title;
-                $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
             }
+            $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
             $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
         }
         $email_header_footer_setting = [

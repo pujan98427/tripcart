@@ -80,7 +80,7 @@ class TripActivityCacheService extends BaseCacheService
         $this->redisService->delete($activity->slug);
         $this->redisService->delete("$activity->slug-galleries");
         $this->redisService->delete("$activity->slug-trips");
-
+        $this->redisService->flushAll('homepage-activities-list-*');
         $this->seoMetaHeader();
         $this->cacheActivityList($activity);
     }

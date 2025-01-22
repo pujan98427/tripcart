@@ -6,23 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Primary Meta Tags -->
-    <title>Tripcart: Travel & Tour Booking Platform</title>
+    <title>Tripcart - The Easiest Way to Build Tour Booking Websites</title>
     <meta name="title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta name="description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta name="description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://app.tripcart.com/" />
-    <meta property="og:title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta property="og:description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta property="og:title" content="Tripcart - The Easiest Way to Build Tour Booking Websites" />
+    <meta property="og:description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
     <meta property="og:image" content="{{ asset('images/tripcart_meta.png') }}" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content="website" />
     <meta property="twitter:url" content="https://app.tripcart.com/" />
-    <meta property="twitter:title" content="Tripcart: Travel & Tour Booking Platform" />
-    <meta property="twitter:description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
+    <meta property="twitter:title" content="Tripcart - The Easiest Way to Build Tour Booking Websites" />
+    <meta property="twitter:description" content="Create tour booking websites, manage bookings and receive payments from customers worldwide. 30 days trial. No Credit card required." />
     <meta property="twitter:image" content="{{ asset('images/tripcart_meta.png') }}" />
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="904">
     <!-- Favicon and Apple Touch Icon -->
     <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>
     <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>

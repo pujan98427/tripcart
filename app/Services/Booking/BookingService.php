@@ -9,6 +9,7 @@ use App\Models\Booking;
 use App\Models\BookingDate;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use App\Models\Coupon;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Carbon\Carbon;
@@ -24,9 +25,9 @@ class BookingService extends SetterService
      * @param string|null $discount
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null): bool
     {
-        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon);
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
@@ -51,7 +52,8 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId): Booking
+
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType, $booking_fee, $depositAmount = 0, $dateId, $customerNote, $coupon_discount, $group_size = null): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -68,7 +70,10 @@ class BookingService extends SetterService
             'deposit_amount'     => $depositAmount,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
-            'is_payment_settled' => 0
+            'is_payment_settled' => 0,
+            'coupon_discount'    => $coupon_discount,
+            'customer_note'      => $customerNote,
+            'group_size'         => $group_size,
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -77,21 +82,22 @@ class BookingService extends SetterService
         return $booking;
     }
 
-    public static function bookingDate($booking, $dateId):void{
-        $time = request()->has('time') && request('time')?request('time'):null;
-        BookingDate::create(['booking_id'=>$booking->id,'trip_date_id'=>$dateId,'date'=>request('on'),'time'=>$time]);
+    public static function bookingDate($booking, $dateId): void
+    {
+        $time = request()->has('time') && request('time') ? request('time') : null;
+        BookingDate::create(['booking_id' => $booking->id, 'trip_date_id' => $dateId, 'date' => request('on'), 'time' => $time]);
     }
 
     public static function bookingCount($booking): void
     {
         $bookingDate = BookingDate::where('booking_id', $booking->id)->first();
-        if(!$bookingDate){
+        if (!$bookingDate) {
             return;
         }
 
-        if($bookingDate->time){
+        if ($bookingDate->time) {
             $startsAt = "$bookingDate->date $bookingDate->time";
-        }else{
+        } else {
             $startsAt = "$bookingDate->date";
         }
 
@@ -106,7 +112,7 @@ class BookingService extends SetterService
             $startsAt = "$bookingDate->date 00:00:00";
         }
 
-        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $booking->trip_id, 'trip_date_id' => $bookingDate->trip_date_id, 'starts_at'=> $startsAt])->first();
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $booking->trip_id, 'trip_date_id' => $bookingDate->trip_date_id, 'starts_at' => $startsAt])->first();
 
         if ($bookingStatus) {
             // Increment the booking count if a record exists
@@ -206,7 +212,7 @@ class BookingService extends SetterService
 
     public static function getAvailableBookingCount($tripId, $tripDateId, $startAt): int
     {
-        $startAt = count(explode(" ",$startAt))==2?$startAt:"$startAt 00:00:00";
+        $startAt = count(explode(" ", $startAt)) == 2 ? $startAt : "$startAt 00:00:00";
         return DB::table('trip_booking_status')
             ->where([
                 'trip_id' => $tripId,
@@ -223,26 +229,26 @@ class BookingService extends SetterService
         // Setting the max pax of primary category if max pax of date is not set
         if (!isset($tripDate->total_pax)) {
             $primaryCategory = TripPriceCategory::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))
-            ->where('is_default', true)
-            ->first();
+                ->where('is_default', true)
+                ->first();
             $primaryCategoryPrice = $primaryCategory ? TripPrice::where('trip_price_category_id', $primaryCategory->id)
-            ->where('trip_id', $trip->id)
-            ->first() : null;
+                ->where('trip_id', $trip->id)
+                ->first() : null;
             $totalPax = $primaryCategoryPrice ? $primaryCategoryPrice->max_pax : null;
         }
         // If total pax is 0, then availability count is 0
-        if($tripDate->total_pax == 0){
+        if ($tripDate->total_pax == 0) {
             $availabilityCount = $tripDate->total_pax;
-        }else{
+        } else {
             $availabilityCount = $totalPax ? (int)$totalPax - $bookingsCount : null;
         }
 
-        if($getBookedCount){
+        if ($getBookedCount) {
             return [
                 'availableSeats' => $availabilityCount,
                 'bookedSeats'    => $bookingsCount,
             ];
-        }else{
+        } else {
             return $availabilityCount;
         }
     }
