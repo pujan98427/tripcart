@@ -354,6 +354,12 @@ export const customPayment = defineStore("customPayment", () => {
                     code: bookingCode.value,
                 },
             });
+            setTimeout(()=>{
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            },10);
         } catch (error) {
             validationErrors.value = error.response.data.errors;
             toast.error("Kindly ensure all required fields are completed.");
