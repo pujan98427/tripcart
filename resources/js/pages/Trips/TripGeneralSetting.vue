@@ -328,6 +328,7 @@ const updateTrip = async (payload: any): void => {
     form.append("destinations", JSON.stringify(generalTrip.value.destinations));
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -378,6 +379,7 @@ const updateTrip = async (payload: any): void => {
             }
         }        
     } catch (error) {
+        isCatchError=true;
         apiResource.keepHit("tour-general-update", {
             timeout: 0,
             state: false,
@@ -387,7 +389,7 @@ const updateTrip = async (payload: any): void => {
         }
     } finally {
         tripStore.$resetLoading()
-        if (showToast) {
+        if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
     }

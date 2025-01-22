@@ -132,6 +132,7 @@ function save(payload:any): void {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
@@ -148,6 +149,7 @@ function save(payload:any): void {
             }            
         })
         .catch((error) => {
+            isCatchError=true;
             apiResource.keepHit('tour-info-update',{timeout:0,state:false})
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
@@ -157,7 +159,7 @@ function save(payload:any): void {
             }
         }).finally(() => {
             useTrip.$resetLoading()
-            if (showToast) {
+            if (showToast && !isCatchError) {
                 emitEvent('tripSavedEventHandler');
             }
         });        

@@ -295,6 +295,7 @@ function savePricing(payload: any): void {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -323,6 +324,7 @@ function savePricing(payload: any): void {
             };
         })
         .catch((error: AxiosError) => {
+            isCatchError=true;
             apiResource.keepHit("tour-price-update", {
                 timeout: 0,
                 state: false,
@@ -331,7 +333,7 @@ function savePricing(payload: any): void {
             toast.error("Error while saving price");
         }).finally(() => {
             useTrip.$resetLoading()
-            if (showToast) {
+            if (showToast && !isCatchError) {
                 emitEvent("tripSavedEventHandler");
             }
         });        
