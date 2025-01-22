@@ -367,11 +367,7 @@ async function saveDate(payload: any): void {
         datesError.value = {};
         if (!is_updated) {
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if (showToast) {
-            // toast.success("Saved successfully");
-            emitEvent("tripSavedEventHandler");
-        }
+        }        
     } catch (error) {
         apiResource.keepHit("tour-date-update", { timeout: 0, state: false });
         if (error.response.status === 422) {
@@ -380,6 +376,9 @@ async function saveDate(payload: any): void {
         toast.error("Unable to save trip date");
     } finally {
         useTrip.$resetLoading();
+        if (showToast) {
+            emitEvent("tripSavedEventHandler");
+        }
     }
 }
 

@@ -315,10 +315,7 @@ function savePricing(payload: any): void {
             });
             if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
-            }
-            if (showToast) {
-                emitEvent("tripSavedEventHandler");
-            }
+            }            
             priceError.value = [] as PriceErrorInterface;
             oldDepositData.value = {
                 type: depositType.value,
@@ -332,8 +329,12 @@ function savePricing(payload: any): void {
             });
             priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
-        });
-        useTrip.$resetLoading()
+        }).finally(() => {
+            useTrip.$resetLoading()
+            if (showToast) {
+                emitEvent("tripSavedEventHandler");
+            }
+        });        
 }
 
 /**

@@ -78,17 +78,15 @@ const updateOtherInfo = async (payload:any) => {
         tripStore.markTripAsSaved();
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if (showToast) {            
-            // toast.success("Saved successfully");
-            emitEvent('tripSavedEventHandler');
-        }
+        }        
     } catch (error) {
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})
         toast.error("Unable to save other info");
-    }
-    finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast) {            
+            emitEvent('tripSavedEventHandler');
+        }
     }
 };
 watch(

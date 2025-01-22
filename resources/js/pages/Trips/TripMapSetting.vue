@@ -70,6 +70,7 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 const createMapSetting = async (payload:any): void => {
+    let showToast = true;
     try{
         if(apiResource.hitStatus('tour-map-update')){
             return;
@@ -88,7 +89,7 @@ const createMapSetting = async (payload:any): void => {
         ) {
             form.append("previous_image_id", map.value.originalImageId ?? "");
         }
-        let showToast = true;
+        
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
@@ -100,17 +101,15 @@ const createMapSetting = async (payload:any): void => {
         apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if(showToast){
-            // toast.success("Saved successfully");
-            emitEvent('tripSavedEventHandler');
-        }
+        }        
     }catch (error) {
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
-    }
-    finally{
+    } finally {
         tripStore.$resetLoading()
+        if(showToast){
+            emitEvent('tripSavedEventHandler');
+        }
     }
 };
 

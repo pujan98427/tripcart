@@ -146,7 +146,7 @@ async function update(is_toaster = true) {
                 toast.error("Unable to save room setting");
             }
         }
-    }finally{
+    } finally {
         tripStore.$resetLoading()
     }
 }
