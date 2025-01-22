@@ -338,13 +338,13 @@ function selectThisImage(image, socialType = null) {
                                             are looking for?
                                         </h3>
 
-                                        <Button
-                                            class="py-[11px] px-6"
-                                            @click="
-                                                requestPaymentGateway = true
-                                            "
-                                            >Request Payment Gateway
-                                        </Button>
+                                        <a
+                                            href="#"
+                                            target="_blank"
+                                            class="group rounded text-sm border font-medium transition-all text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100 py-[11px] px-6 cursor-pointer"
+                                        >
+                                            Request Payment Gateway
+                                        </a>
                                     </div>
                                 </div>
                             </div>
