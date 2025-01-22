@@ -18,16 +18,18 @@ import { customPayment } from "@/store/customPayment";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 
 const customPaymentService = customPayment();
 const isCopied = ref(false);
 onBeforeMount(async () => {
-    customPaymentService.currentTab = 'custom-booking';
+    customPaymentService.currentTab = "custom-booking";
     await customPaymentService.mapFields();
     if (customPaymentService.isUpdate) {
         window.scrollTo({
             top: document.body.scrollHeight,
-            behavior: 'smooth'
+            behavior: "smooth",
         });
     }
 });
@@ -173,7 +175,10 @@ function copyToClipboard() {
                                         class="border-t border-base-20 mb-2 min-h-[120px]"
                                     >
                                         <Editor
-                                            v-if="!customPaymentService.loadingStatus.mapping"
+                                            v-if="
+                                                !customPaymentService
+                                                    .loadingStatus.mapping
+                                            "
                                             :note="
                                                 customPaymentService.formField
                                                     .description
@@ -199,7 +204,10 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -240,7 +248,10 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -277,7 +288,10 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -313,7 +327,10 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -384,7 +401,10 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -420,23 +440,23 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
-                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
+                                :class="{
+                                    'pointer-events-none':
+                                        customPaymentService.updateMode.booking,
+                                }"
                             >
-                                <div
-                                    class="basis-[280px] "
-                                >
+                                <div class="basis-[280px]">
                                     <label
                                         class="text-sm font-semibold text-base-100"
                                     >
                                         Payment Preference
                                     </label>
                                 </div>
-                                
-                                
-                                <div class=" w-full flex-1">
+
+                                <div class="w-full flex-1">
                                     <div class="max-w-[350px]">
                                         <fieldset
-                                            class="p-1 rounded  flex items-center bg-base-20 space-x-1"
+                                            class="p-1 rounded flex items-center bg-base-20 space-x-1"
                                         >
                                             <span
                                                 class="block flex-1"
@@ -448,7 +468,8 @@ function copyToClipboard() {
                                                 <input
                                                     v-model="
                                                         customPaymentService
-                                                            .formField.payment_type
+                                                            .formField
+                                                            .payment_type
                                                     "
                                                     :id="preference.slug"
                                                     name="payment_preference"
@@ -471,18 +492,48 @@ function copyToClipboard() {
                                                 "
                                             />
                                         </fieldset>
-
                                     </div>
-                                    
-                                    <span class="mt-2 inline-block text-xs text-base-70"  v-if="customPaymentService.formField.payment_type==0">
-                                        {{ customPaymentService.toolTips.GroupPayment }}
+
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                        v-if="
+                                            customPaymentService.formField
+                                                .payment_type == 0
+                                        "
+                                    >
+                                        {{
+                                            customPaymentService.toolTips
+                                                .GroupPayment
+                                        }}
                                     </span>
-                                    <span class="mt-2 inline-block text-xs text-base-70"  v-else-if="customPaymentService.formField.payment_type==1">
-                                        {{ customPaymentService.toolTips.IndividualPayment }}
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                        v-else-if="
+                                            customPaymentService.formField
+                                                .payment_type == 1
+                                        "
+                                    >
+                                        {{
+                                            customPaymentService.toolTips
+                                                .IndividualPayment
+                                        }}
                                     </span>
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4" :class="{'pointer-events-none':(customPaymentService.currentTab == 'custom-booking' && customPaymentService.updateMode.booking || customPaymentService.currentTab == 'invoice' && customPaymentService.updateMode.invoice)}">
+                            <div
+                                class="flex flex-col tablet-md:flex-row gap-4"
+                                :class="{
+                                    'pointer-events-none':
+                                        (customPaymentService.currentTab ==
+                                            'custom-booking' &&
+                                            customPaymentService.updateMode
+                                                .booking) ||
+                                        (customPaymentService.currentTab ==
+                                            'invoice' &&
+                                            customPaymentService.updateMode
+                                                .invoice),
+                                }"
+                            >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -520,7 +571,20 @@ function copyToClipboard() {
                                 </div>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 pb-8 mb-8" :class="{'pointer-events-none':(customPaymentService.currentTab == 'custom-booking' && customPaymentService.updateMode.booking || customPaymentService.currentTab == 'invoice' && customPaymentService.updateMode.invoice)}">
+                        <div
+                            class="border-b border-base-20 pb-8 mb-8"
+                            :class="{
+                                'pointer-events-none':
+                                    (customPaymentService.currentTab ==
+                                        'custom-booking' &&
+                                        customPaymentService.updateMode
+                                            .booking) ||
+                                    (customPaymentService.currentTab ==
+                                        'invoice' &&
+                                        customPaymentService.updateMode
+                                            .invoice),
+                            }"
+                        >
                             <h2
                                 class="text-xl font-semibold text-base-100 mb-4"
                             >
@@ -708,6 +772,143 @@ function copyToClipboard() {
                             }}
                         </Button>
                     </form>
+                    <!-- <EmptyCase v-if="!customPaymentService?.paymentList?.length" :title="customPaymentService.emptyMessage.title"> </EmptyCase> -->
+                    <div
+                        v-if="customPaymentService?.paymentList?.data?.length"
+                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
+                            <thead class="w-full">
+                                <tr
+                                    class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                >
+                                    <th
+                                        class="px-6 py-3 text-base-70 text-left font-medium text-sm"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                        >
+                                            S.N
+                                        </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                    >
+                                        Name
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                    >
+                                        Email
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
+                                    >
+                                        Amount
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
+                                    >
+                                        Payment Date
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
+                                    >
+                                        Status
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
+                                    ></th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <template
+                                    v-for="(item, index) in customPaymentService
+                                        .paymentList.data"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                    >
+                                        <td
+                                            class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle"
+                                        >
+                                            {{ index + 1 }}
+                                        </td>
+
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap text-sm"
+                                        >
+                                            <router-link
+                                                class="align-middle hover:text-primary-100 inline-block overflow-hidden"
+                                                :to="{
+                                                    name: 'custom-booking-show',
+                                                    params: {
+                                                        code: item.payment_code,
+                                                    },
+                                                }"
+                                            >
+                                                {{ item.traveler.name }}
+                                            </router-link>
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap text-sm"
+                                        >
+                                            {{ item.traveler.email }}
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 text-sm text-center whitespace-nowrap"
+                                        >
+                                            {{ item.currency }}{{ item.amount }}
+                                        </td>
+
+                                        <td
+                                            class="px-6 py-4 text-sm text-center whitespace-nowrap"
+                                        >
+                                            {{ item.payment_date }}
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 text-center text-sm"
+                                        >
+                                            <span
+                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize whitespace-nowrap"
+                                                :class="{
+                                                    'text-alert-green bg-[#E6F5EE]':
+                                                        item.status.toLowerCase() ===
+                                                        'completed',
+                                                    'text-alert-red bg-alert-red/10':
+                                                        item.status.toLowerCase() ===
+                                                        'pending',
+                                                    'text-alert-yellow bg-alert-yellow/10':
+                                                        item.status.toLowerCase() ===
+                                                        'started',
+                                                }"
+                                            >
+                                                {{ item.status }}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="space-x-4">
+                                                <router-link
+                                                    class="align-middle hover:text-primary-100 inline-block overflow-hidden"
+                                                    :to="{
+                                                        name: 'custom-booking-show',
+                                                        params: {
+                                                            code: item.payment_code,
+                                                        },
+                                                    }"
+                                                >
+                                                    <PreviewLink />
+                                                </router-link>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
         </main>

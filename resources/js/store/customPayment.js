@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { fetchBasicTours } from "@/services/trip";
-import { customBooking, updateCustomBooking, showCustomPayment } from "@/services/custom-booking";
+import { customBooking, updateCustomBooking, showCustomPayment, fetchPaymentList } from "@/services/custom-booking";
 import { useAuthStore } from "@/store/useAuthStore";
 export const customPayment = defineStore("customPayment", () => {
     const toast = createToaster();
@@ -11,6 +11,9 @@ export const customPayment = defineStore("customPayment", () => {
     const router = useRouter();
     const authStore = useAuthStore();
     const trips = ref([]);
+    const emptyMessage = ref({
+        title: "No Custom payment data available",
+    });
     const infoMessage = ref("Create custom payment links for bookings by selecting tours, dates, and pricing for individuals or groups. Copy the link and share it with customers to receive payments.");
     const toolTips = ref({
         GroupPayment:"Number of travelers divided by price equals the individual price for each traveler. For e.g.: if the price is $800 and the number of travelers is 4, each traveler will pay $200.",
@@ -48,6 +51,7 @@ export const customPayment = defineStore("customPayment", () => {
         tourFetching: false,
         timeWatcher: false,
         booking: false,
+        paymentFetching: false,
     });
     const formField = ref({
         booking_code: "",
@@ -81,7 +85,7 @@ export const customPayment = defineStore("customPayment", () => {
     const isUpdate = computed(() => {
         return route.name === "custom-payment-update";
     });
-
+    const paymentList = ref([]);
     watch(
         () => timeSlot.value,
         (time, oldValue) => {
@@ -120,6 +124,7 @@ export const customPayment = defineStore("customPayment", () => {
     );
 
     const $reset = async () => {
+        paymentList.value=[];
         updateMode.value = {
             booking: false,
             invoice: false
@@ -266,7 +271,7 @@ export const customPayment = defineStore("customPayment", () => {
                     } else if(currentTab.value == "invoice") {
                         updateMode.value.invoice = true;
                         bookingCode.value = response.data.data.booking.invoice_code;
-                    }
+                    }                    
                 }
             } catch (error) {
                 if (currentTab.value == "custom-booking") {
@@ -276,6 +281,7 @@ export const customPayment = defineStore("customPayment", () => {
                 }        
             } finally {
                 loadingStatus.value.mapping = false;
+                await fetchPayments();
             }
         }
     };
@@ -319,6 +325,19 @@ export const customPayment = defineStore("customPayment", () => {
             };
         }
     };
+    const fetchPayments = async () => {        
+        loadingStatus.value.paymentFetching = true;
+        paymentList.value = [];
+        try {
+            const response = await fetchPaymentList(formField.value.payment_flag);
+            paymentList.value = response.data;
+        } catch (error) {
+            paymentList.value = [];
+        } finally {
+            loadingStatus.value.paymentFetching = false;
+        }
+    };
+    
     const fetchTours = async () => {
         loadingStatus.value.tourFetching = true;
         trips.value = [];
@@ -383,6 +402,7 @@ export const customPayment = defineStore("customPayment", () => {
     };
 
     return {
+        paymentList,
         updateMode,
         isUpdate,
         mapFields,
@@ -390,6 +410,7 @@ export const customPayment = defineStore("customPayment", () => {
         currency,
         trips,
         currentTab,
+        emptyMessage,
         infoMessage,
         toolTips,
         $reset,

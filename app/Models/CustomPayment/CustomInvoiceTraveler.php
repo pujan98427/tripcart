@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class CustomInvoiceTraveler extends Model
 {
     use HasFactory;
-    protected $fillable = ['custom_invoice_id', 'first_name', 'last_name', 'email', 'notes', 'is_lead_traveler'];
+    protected $fillable = ['custom_invoice_id', 'first_name', 'last_name', 'email', 'notes', 'is_lead_traveler', 'payment_code'];
 }

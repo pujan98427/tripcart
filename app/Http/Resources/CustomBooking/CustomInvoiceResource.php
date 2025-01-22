@@ -17,12 +17,13 @@ class CustomInvoiceResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'payment_flag' => $this->payment_flag,
             'invoice_code' => $this->invoice_code,
             'title' => $this->title,
             'description' => is_string($this->description) ? json_decode($this->description): $this->description,
             'price' => $this->price,
             'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),
-            'general_traveler' => new TravelerResource($this->whenLoaded('generalTraveler')),
+            'general_traveler' => TravelerResource::collection($this->whenLoaded('generalTravelers')),
             'payment_link'=>trailSlash($this->useAgencyHomePage(userAgency())) . "payments/$this->payment_flag"
         ];
     }

@@ -212,7 +212,7 @@ class CustomBookingRepository
         }
     }
 
-    public function updateGeneralTravelers($generalTravellers)
+    public function updateGeneralTravelers($type, $bookingCode, $generalTravellers)
     {
         try {
             $generalTravellers = collect($generalTravellers);
@@ -228,7 +228,7 @@ class CustomBookingRepository
         }
     }
 
-    public function updateCustomBooking($booking)
+    public function updateCustomBooking($type, $bookingCode, $booking)
     {
         try {
             $booking = collect($booking);

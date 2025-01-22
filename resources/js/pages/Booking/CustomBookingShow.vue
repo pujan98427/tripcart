@@ -115,8 +115,15 @@ const formattedDescription = computed(() => {
 });
 
 const updateBooking = async () => {
+    let code = '';
+    if(booking.value.type=='custom-booking'){
+        code = booking.value.source.booking_code
+    }else if(booking.value.type=='invoice'){
+        code = booking.value.source.invoice_code
+    }
+    
     const response = await updateCustomBookingDetails(
-        booking.value.source.booking_code,
+        code,
         booking.value,
     );
     if (response.status === 200) {
@@ -226,8 +233,7 @@ const updateBooking = async () => {
                                             "
                                         /> -->
                                     </div>
-
-                                    <div class="">
+                                    <div v-if="booking.type=='custom-booking'">
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
@@ -251,7 +257,7 @@ const updateBooking = async () => {
                                         /> -->
                                     </div>
 
-                                    <div class="">
+                                    <div v-if="booking.type=='custom-booking'">
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"

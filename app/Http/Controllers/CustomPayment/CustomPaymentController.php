@@ -81,9 +81,9 @@ class CustomPaymentController extends Controller
             'data' => $this->customPaymentService->details($paymentCode)
         ], 'success');
     }
-    public function lists($paymentType, $bookingCode)
+    public function lists($paymentFlag)
     {
-        return $this->customPaymentService->lists($paymentType, $bookingCode);
+        return $this->customPaymentService->lists($paymentFlag);
     }
     public function destroy($bookingCode)
     {

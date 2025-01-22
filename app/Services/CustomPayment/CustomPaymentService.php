@@ -5,6 +5,7 @@ namespace App\Services\CustomPayment;
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResources;
+use App\Http\Resources\CustomPayment\CustomPaymentListResource;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
@@ -60,22 +61,13 @@ class CustomPaymentService
             ];
         }
     }
-    public function lists($paymentType, $bookingCode): array
+    public function lists($paymentFlag)
     {
-        switch ($paymentType) {
-            case 'custom-booking':
-                return CustomBooking::with(['trip', 'leadTraveler', 'generalTravelers', 'payments'])
-                    ->where('booking_code', $bookingCode)
-                    ->first();
-
-            case 'invoice':
-                return CustomInvoice::with(['leadTraveler', 'generalTravelers', 'payments'])
-                    ->where('invoice_code', $bookingCode)
-                    ->first();
-            default:
-                return [];
-        }
+        $payments = CustomPayment::where('payment_flag', $paymentFlag)->paginate(10);
+        return CustomPaymentListResource::collection($payments);
     }
+
+
 
     /**
      * Save payment details.
@@ -86,6 +78,7 @@ class CustomPaymentService
      */
     public function save(string $paymentID, $request)
     {
+        $generateFlag = generateFlag(10);
         $booking = $this->getResourceByFlag($paymentID);
         switch ($booking['type']) {
             case 'custom-booking':
@@ -95,7 +88,8 @@ class CustomPaymentService
                     'last_name' => $request->last_name,
                     'email' => $request->email,
                     'notes' => $request->note,
-                    'is_lead_traveler' => false
+                    'is_lead_traveler' => false,
+                    'payment_code' => $generateFlag
                 ]);
                 break;
             case 'invoice':
@@ -105,13 +99,14 @@ class CustomPaymentService
                     'last_name' => $request->last_name,
                     'email' => $request->email,
                     'notes' => $request->note,
-                    'is_lead_traveler' => false
+                    'is_lead_traveler' => false,
+                    'payment_code' => $generateFlag
                 ]);
                 break;
         }
         return CustomPayment::create([
             'agency_id'    => agency('id'),
-            'payment_code' => generateFlag(10),
+            'payment_code' => $generateFlag,
             'payment_flag' => $paymentID,
             'trip_id'      => $booking['type'] === 'custom-booking' ? $booking['data']['trip_id'] : null,
             'session_id'   => session()->getId(),

@@ -479,8 +479,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('/filters', 'filters')->name('filters');
             Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
             Route::get('/{payment_code}/details', 'details')->name('details');
+            Route::get('/{payment_flag}/lists', 'lists')->name('lists');
             Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
-            Route::get('/{payment_type}/{booking_code}/lists', 'lists')->name('lists');
             Route::delete('/{booking_code}', 'destroy')->name('destroy');
         });
     Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {

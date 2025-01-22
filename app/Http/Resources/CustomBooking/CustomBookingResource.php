@@ -24,6 +24,7 @@ class CustomBookingResource extends JsonResource
             ];
         }
         return [
+            'payment_flag' => $this->payment_flag,
             'booking_code' => $this->booking_code,
             'title' => $this->title,
             'trip' => $trip,
