@@ -185,6 +185,7 @@ const saveItineraries = async (payload: any): void => {
     }
     apiResource.keepHit("tour-itinerary-update", { timeout: 0, state: true });
     let showToast = true;
+    let isCatchError = false;
     try {
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
@@ -218,6 +219,7 @@ const saveItineraries = async (payload: any): void => {
             checkIfTripExists(generalTrip.value?.slug ?? "");
         }        
     } catch (error) {
+        isCatchError=true;
         apiResource.keepHit("tour-itinerary-update", {
             timeout: 0,
             state: false,
@@ -226,7 +228,7 @@ const saveItineraries = async (payload: any): void => {
         validationErrors.value = error.response.data.errors;
     } finally {
         tripStore.$resetLoading()
-        if (showToast) {
+        if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
     }

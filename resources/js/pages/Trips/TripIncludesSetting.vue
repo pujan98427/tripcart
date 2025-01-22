@@ -49,6 +49,7 @@ const createIncludeExcludes = async (payload:any): void => {
     }
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
     let showToast = true;
+    let isCatchError = false;
     try {
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
@@ -70,11 +71,12 @@ const createIncludeExcludes = async (payload:any): void => {
             checkIfTripExists(generalTrip.value.slug);
         }        
     } catch (error) {
+        isCatchError=true;
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
     } finally {
         tripStore.$resetLoading()
-        if (showToast) {
+        if (showToast && !isCatchError) {
             emitEvent('tripSavedEventHandler');
         }
     }

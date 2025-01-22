@@ -327,6 +327,7 @@ async function saveDate(payload: any): void {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -369,6 +370,7 @@ async function saveDate(payload: any): void {
             checkIfTripExists(generalTrip.value.slug);
         }        
     } catch (error) {
+        isCatchError = true;
         apiResource.keepHit("tour-date-update", { timeout: 0, state: false });
         if (error.response.status === 422) {
             datesError.value = error.response.data.errors;
@@ -376,7 +378,7 @@ async function saveDate(payload: any): void {
         toast.error("Unable to save trip date");
     } finally {
         useTrip.$resetLoading();
-        if (showToast) {
+        if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
     }
