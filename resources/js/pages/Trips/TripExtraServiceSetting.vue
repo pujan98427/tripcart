@@ -20,12 +20,10 @@ import "vue-select/dist/vue-select.css";
 import { storeToRefs } from "pinia";
 import ValidationError from "@/components/ValidationError.vue";
 import { useEventBus } from "@/eventBus";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
 
-const apiResource = apiResourceStatus();
 const serviceIndex = ref("");
 
 import {
@@ -408,10 +406,6 @@ const createTripExtraService = (payload: any) => {
             : is_updated;
     }
     if (selectExtraServices.value.length) {
-        if (apiResource.hitStatus("tour-addons-update")) {
-            return;
-        }
-        apiResource.keepHit("tour-addons-update", { timeout: 0, state: true });
         axios
             .post(
                 `/trip-extra-service/${generalTrip.value.slug}`,
@@ -421,20 +415,12 @@ const createTripExtraService = (payload: any) => {
                 },
             )
             .then((response: AxiosResponse) => {
-                apiResource.keepHit("tour-addons-update", {
-                    timeout: 1000,
-                    state: false,
-                });
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
                 }                
             })
             .catch((error: AxiosError) => {
                 isCatchError = true;
-                apiResource.keepHit("tour-addons-update", {
-                    timeout: 0,
-                    state: false,
-                });
             }).finally(() => {
                 useTrip.$resetLoading();
                 if (showToast && !isCatchError) {
@@ -442,32 +428,17 @@ const createTripExtraService = (payload: any) => {
                 }
             });
     } else {
-        if (apiResource.hitStatus("tour-addons-clear-service")) {
-            return;
-        }
-        apiResource.keepHit("tour-addons-clear-service", {
-            timeout: 0,
-            state: true,
-        });
         axios
             .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`, {
                 is_published: is_published,
             })
             .then((response: AxiosResponse) => {
-                apiResource.keepHit("tour-addons-clear-service", {
-                    timeout: 1000,
-                    state: false,
-                });
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
                 }
             })
             .catch((error: AxiosError) => {
                 isCatchError = true
-                apiResource.keepHit("tour-addons-clear-service", {
-                    timeout: 0,
-                    state: false,
-                });
             }).finally(() => {
                 useTrip.$resetLoading();
                 if (showToast && !isCatchError) {

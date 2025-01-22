@@ -34,7 +34,6 @@ import {
     deleteBlockDates,
 } from "@/services/trip";
 import { useEventBus } from "@/eventBus";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import DeleteModal from "@/components/DeleteModal.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
@@ -42,8 +41,6 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import MoonSvg from "@/svgs/MoonSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
-
-const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -319,11 +316,6 @@ const convertTo12HourFormat = (timeStr = "") => {
  * Store date
  */
 async function saveDate(payload: any): void {
-    if (apiResource.hitStatus("tour-date-update")) {
-        return;
-    }
-    apiResource.keepHit("tour-date-update", { timeout: 0, state: true });
-
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
@@ -360,18 +352,12 @@ async function saveDate(payload: any): void {
         if (dates.value != response.data.dates) {
             dates.value = reformTripDates(response.data?.dates);
         }
-
-        apiResource.keepHit("tour-date-update", {
-            timeout: 1000,
-            state: false,
-        });
         datesError.value = {};
         if (!is_updated) {
             checkIfTripExists(generalTrip.value.slug);
         }        
     } catch (error) {
         isCatchError = true;
-        apiResource.keepHit("tour-date-update", { timeout: 0, state: false });
         if (error.response.status === 422) {
             datesError.value = error.response.data.errors;
         }

@@ -13,8 +13,6 @@ import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { checkTripExists, createTripInfo, getTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
-import { apiResourceStatus } from "@/store/apiResourceStatus";
-const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
@@ -124,11 +122,6 @@ const getGlobaltripInfos = async () => {
 };
 
 const save = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-info-update')){
-        return;
-    }
-    apiResource.keepHit('tour-info-update',{timeout:0,state:true})
-
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
@@ -143,14 +136,12 @@ const save = async (payload:any): void => {
     const response = await useTrip
         .saveInfo()
         .then((response) => {
-            apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }            
         })
         .catch((error) => {
             isCatchError=true;
-            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
                 infoError.value = error.response.data.errors;
@@ -158,10 +149,12 @@ const save = async (payload:any): void => {
                 toast.error("Unable to save Tour Info.");
             }
         }).finally(() => {
-            useTrip.$resetLoading()
-            if (showToast && !isCatchError) {
-                emitEvent('tripSavedEventHandler');
-            }
+            setTimeout(()=>{
+                useTrip.$resetLoading()
+                if (showToast && !isCatchError) {
+                    emitEvent('tripSavedEventHandler');
+                }
+            },500)
         });        
 }
 
