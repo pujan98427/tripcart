@@ -71,6 +71,16 @@ class DepartureAvailability extends Component
                 $date_block['translated_end_day'] = $translations[$date_block['end']['day']];
                 $date_explode = explode(' ', $date_block['end']['date']);
                 $date_block['translated_end_date'] = $date_explode[0].' '.$translations[$date_explode[1]].' '.$date_explode[2];
+
+//                update price and discount_percentage
+                $date_block['price']['discount_percentage'] = $date_block['price']['discount'] ? roundOff((($date_block['price']['discount'] / $date_block['price']['crossed'])) * 100) : 0;
+//                manipulate group_size_details
+                if (!empty($date_block['price']['group_size_details'])) {
+                    foreach ($date_block['price']['group_size_details'] as &$group_size_detail) {
+                        $group_size_detail['discount_percentage'] = $date_block['price']['crossed'] ? roundOff((($date_block['price']['crossed'] - $group_size_detail['price']) / $date_block['price']['crossed']) * 100) : 0;
+                    }
+                    unset($group_size_detail);
+                }
             }
         }
         unset($date_block);
