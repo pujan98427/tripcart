@@ -22,6 +22,7 @@ import ValidationError from "@/components/ValidationError.vue";
 const customPaymentService = customPayment();
 const isCopied = ref(false);
 onBeforeMount(async () => {
+    customPaymentService.currentTab = 'custom-booking';
     await customPaymentService.mapFields();
     if (customPaymentService.isUpdate) {
         window.scrollTo({
@@ -198,6 +199,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -208,7 +210,7 @@ function copyToClipboard() {
                                         Choose Tour
                                     </label>
                                 </div>
-                                <div class="flex-1" :class="{'pointer-events-none':customPaymentService.isUpdate}">
+                                <div class="flex-1">
                                     <v-select
                                         :options="customPaymentService.trips"
                                         label="name"
@@ -238,6 +240,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -274,6 +277,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -309,6 +313,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -379,6 +384,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -414,6 +420,7 @@ function copyToClipboard() {
                                     customPaymentService.currentTab ==
                                     'custom-booking'
                                 "
+                                :class="{'pointer-events-none':customPaymentService.updateMode.booking}"
                             >
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
@@ -463,7 +470,7 @@ function copyToClipboard() {
                                     </fieldset>
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex flex-col tablet-md:flex-row gap-4" :class="{'pointer-events-none':(customPaymentService.currentTab == 'custom-booking' && customPaymentService.updateMode.booking || customPaymentService.currentTab == 'invoice' && customPaymentService.updateMode.invoice)}">
                                 <div
                                     class="basis-[280px] inline-flex items-center gap-1.5"
                                 >
@@ -501,7 +508,7 @@ function copyToClipboard() {
                                 </div>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 pb-8 mb-8">
+                        <div class="border-b border-base-20 pb-8 mb-8" :class="{'pointer-events-none':(customPaymentService.currentTab == 'custom-booking' && customPaymentService.updateMode.booking || customPaymentService.currentTab == 'invoice' && customPaymentService.updateMode.invoice)}">
                             <h2
                                 class="text-xl font-semibold text-base-100 mb-4"
                             >

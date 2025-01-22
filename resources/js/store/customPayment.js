@@ -34,6 +34,11 @@ export const customPayment = defineStore("customPayment", () => {
         start_at: "",
         end_at: "",
     });
+    
+    const updateMode = ref({
+        booking: false,
+        invoice: false
+    });
     const loadingStatus = ref({
         mapping: false,
         tourFetching: false,
@@ -110,6 +115,10 @@ export const customPayment = defineStore("customPayment", () => {
     );
 
     function $reset() {
+        updateMode.value = {
+            booking: false,
+            invoice: false
+        };
         timeSlot.value = {
             hour: "",
             minute: "",
@@ -202,7 +211,6 @@ export const customPayment = defineStore("customPayment", () => {
         return `${hours}:${minutes}`;
     };
 
-
     const convertTo12HourFormat = (timeStr = "") => {
         if (timeStr) {
             let [hours, minutes] = timeStr.split(":").map(Number);
@@ -245,15 +253,22 @@ export const customPayment = defineStore("customPayment", () => {
                     formField.value = { ...response.data.data.booking };
                     paymentLink.value = response.data.data.booking.payment_link;
                     if (currentTab.value == "custom-booking") {
+                        updateMode.value.booking = true;
                         bookingCode.value = response.data.data.booking.booking_code;
                         dateSlot.value.start_at = response.data.data.booking.start_at ? new Date(response.data.data.booking.start_at) : "";
                         dateSlot.value.end_at = response.data.data.booking.end_at ? new Date(response.data.data.booking.end_at) : "";
                         timeSlot.value = convertTo12HourFormat(response.data.data.booking.time);
-                    } else {
+                    } else if(currentTab.value == "invoice") {
+                        updateMode.value.invoice = true;
                         bookingCode.value = response.data.data.booking.invoice_code;
                     }
                 }
             } catch (error) {
+                if (currentTab.value == "custom-booking") {
+                    updateMode.value.booking = false;
+                } else if(currentTab.value == "invoice") {
+                    updateMode.value.invoice = false;
+                }        
             } finally {
                 loadingStatus.value.mapping = false;
             }
@@ -261,6 +276,10 @@ export const customPayment = defineStore("customPayment", () => {
     };
 
     const defineFields = async () => {
+        updateMode.value = {
+            booking: false,
+            invoice: false
+        };
         paymentLink.value = "";
         bookingCode.value = isUpdate.value ? route.params.code : "";
         if (currentTab.value == "custom-booking") {
@@ -357,6 +376,7 @@ export const customPayment = defineStore("customPayment", () => {
     };
 
     return {
+        updateMode,
         isUpdate,
         mapFields,
         loadingStatus,
