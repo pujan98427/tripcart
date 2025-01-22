@@ -118,7 +118,7 @@ export const customPayment = defineStore("customPayment", () => {
         { deep: true }
     );
 
-    function $reset() {
+    const $reset = async () => {
         updateMode.value = {
             booking: false,
             invoice: false
@@ -153,7 +153,7 @@ export const customPayment = defineStore("customPayment", () => {
         };
         paymentLink.value = "";
         bookingCode.value = "";
-    }
+    };
 
     const validateTime = (flag = "") => {
         const counter = timeSlot.value[flag];
@@ -280,11 +280,7 @@ export const customPayment = defineStore("customPayment", () => {
     };
 
     const defineFields = async () => {
-        updateMode.value = {
-            booking: false,
-            invoice: false
-        };
-        paymentLink.value = "";
+        await $reset();
         bookingCode.value = isUpdate.value ? route.params.code : "";
         if (currentTab.value == "custom-booking") {
             formField.value = {
