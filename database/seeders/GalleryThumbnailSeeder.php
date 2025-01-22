@@ -42,7 +42,6 @@ class GalleryThumbnailSeeder extends Seeder
 
     public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
         $fileLocation = $image;
-        \Log::info($fileLocation);
         file_exists( $storagePath) || mkdir( $storagePath,  775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
