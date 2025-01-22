@@ -285,7 +285,7 @@ class AgencyController extends Controller
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
                     $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
-                } 
+                }
 
                 $agency->cloudflare_zone_id = null;
                 $agency->save();
@@ -353,12 +353,9 @@ class AgencyController extends Controller
         $inquiryForm = $this->getForm(TripInquiryForm::class);
         $soldOutForm = $this->getForm(TripSoldOutForm::class);
         $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
-        // $roundOffDiscount = AgencyValue::query()
-        //     ->where('agency_id', userAgency('id'))
-        //     ->where('key', 'round_off_discount')
-        //     ->first()->value ?? 0;
-        $itineraryToggle = userAgency()->getValue("itinerary_toggle") ?? 0;
-        $roundOffDiscount = userAgency()->getValue("round_off_discount") ?? 0;
+        $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
+        $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
         return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
     }
 
