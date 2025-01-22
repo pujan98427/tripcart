@@ -16,6 +16,7 @@ import MultiDelete from "@/components/MultiDelete.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { createToaster } from "@/toast";
 import { useRouter } from "vue-router";
+import PreviewLink from "@/components/PreviewLink.vue";
 import {
     customPaymentLists,
     deleteCustomPayment,
@@ -408,6 +409,7 @@ watch(
                                                     class="px-6 py-4 whitespace-nowrap"
                                                 >
                                                     <span class="space-x-4">
+                                                        <PreviewLink v-if="!payment.isCompleted" :url="`${payment.payment_link}/`"/>
                                                         <router-link
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             :to="{

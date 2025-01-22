@@ -492,7 +492,7 @@
                         <h2 class="text-tc_2xl mb-4">
                             {{ $translations['Traveller'] }} {{ $loop->iteration }}:
                             @if ($traveller->email || $loop->index === 0)
-                                {{ $translations['The leader'] }}
+                                {{ $translations['Lead Traveller'] }}
                             @endif
                         </h2>
                         <div

@@ -9,11 +9,9 @@ import { onMounted, ref, watch } from "vue";
 import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
-import { useAccountStore } from "@/store/account.store.ts";
 
 import { customBookingLists } from "@/services/custom-booking";
 
-const accountStore = useAccountStore();
 const toast = createToaster();
 const isLoading = ref(true);
 const debounceFn = useDebounceFn(() => {
@@ -230,11 +228,7 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 text-sm text-center whitespace-nowrap"
                                                 >
-                                                    {{
-                                                        accountStore
-                                                            .companyProfile
-                                                            .currency
-                                                    }}
+                                                    {{item.currency}}
                                                     {{ item.amount }}
                                                 </td>
 
@@ -314,11 +308,7 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 text-sm text-center whitespace-nowrap"
                                                 >
-                                                    {{
-                                                        accountStore
-                                                            .companyProfile
-                                                            .currency
-                                                    }}
+                                                    {{item.currency}}
                                                     {{ item.amount }}
                                                 </td>
 

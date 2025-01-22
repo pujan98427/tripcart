@@ -38,7 +38,7 @@ class CustomPaymentResource extends JsonResource
             'time' => $this->time,
             'max_travelers' => $this->max_travelers,
             'current_travelers' => $this->current_travelers,
-            'isCompleted' => $this->max_travelers === $this->current_travelers,
+            'isCompleted' => $this->current_travelers >= $this->max_travelers,
             'payment_type' => $this->payment_type,
             'price' => $this->price,
             'lead_traveler' => new TravelerResource($this->whenLoaded('leadTraveler')),

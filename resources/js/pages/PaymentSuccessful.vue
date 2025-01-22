@@ -165,7 +165,7 @@ onMounted(() => {
                 </div>
                 <div class="max-w-[603px] mx-auto mt-14">
                     <h2 class="text-3xl mb-4">
-                        Passenger 1: The leader
+                        Passenger 1: Lead Traveller
                     </h2>
                     <div class="border-b border-base-30"></div>
                     <div class="flex items-center justify-between mt-6">

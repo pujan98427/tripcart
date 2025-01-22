@@ -182,11 +182,13 @@
                                 </div>
                             @endif
                             @if ($booking['end_at'])
-                                <div class="">
-                                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                                        <x-svgs.ArrowCircleRightSvg />
-                                    </span>
-                                </div>
+                                @if ($booking['start_at'])
+                                    <div class="">
+                                        <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                                            <x-svgs.ArrowCircleRightSvg />
+                                        </span>
+                                    </div>
+                                @endif
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Ends on'] }}:
@@ -197,11 +199,13 @@
                                 </div>
                             @endif
                             @if ($booking['time'])
-                                <div class="">
-                                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
-                                        <x-svgs.ArrowCircleRightSvg />
-                                    </span>
-                                </div>
+                                @if ($booking['end_at'] || $booking['start_at'])
+                                    <div class="">
+                                        <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                                            <x-svgs.ArrowCircleRightSvg />
+                                        </span>
+                                    </div>
+                                @endif
                                 <div class="max-w-[156px]">
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Time'] }}:
@@ -219,7 +223,7 @@
                     <h2 class="text-tc_2xl mb-4">
                         {{ $translations['Traveller'] }} 1:
                         @if ($booking['lead_traveler'])
-                            {{ $translations['The leader'] }}
+                            {{ $translations['Lead Traveller'] }}
                         @endif
                     </h2>
                     <div class="border-b border-[rgb(var(--base-color-30))]"></div>
