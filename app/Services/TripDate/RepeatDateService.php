@@ -306,7 +306,7 @@ class RepeatDateService
             'crossed'             => $crossedPrice,
             'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
             'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
-            'group_discount_type' => $group_discount_type,
+            'group_discount_type' => $group_discount_type ?? $tripDateDefaultPrice->group_discount_type,
             'group_size_details'  => $group_size_details,
         ];
 
