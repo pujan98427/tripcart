@@ -62,7 +62,7 @@ function closeOffCanvas(): void {
 }
 
 const emptyMessage = ref<EmptyMessage>({
-    title: "You haven't created any tour yet.",
+    title: "You don't have any upcoming tours.",
 });
 const tours = ref<UpcomingTourList>(null);
 const getUpcomingTours = async () => {
@@ -140,11 +140,12 @@ onMounted(() => {
                         </div>
                         <div v-else>
                             <EmptyCase
-                                v-if="false && !loading"
+                                v-if="!loading && tours.data.length === 0"
                                 :title="emptyMessage.title"
                                 class="border rounded-lg border-base-20"
                             ></EmptyCase>
                             <div
+                                v-else
                                 class="small-v-scroll max-[992px]:overflow-x-auto"
                             >
                                 <ul class="space-y-5">
