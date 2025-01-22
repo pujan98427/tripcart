@@ -12,6 +12,10 @@ trait Cacheable
         });
 
         static::updated(function ($model) {
+//            check if model has slug attribute
+            if (!array_key_exists('slug', $model->getAttributes())) {
+                (new RedisModelCacheHandler($model))->handle();
+            }
             // Check if the slug has changed
             $originalSlug = $model->getOriginal('slug');
             if ($originalSlug && $originalSlug !== $model->slug) {
