@@ -75,7 +75,8 @@ export const customPayment = defineStore("customPayment", () => {
     const paymentLink = ref("");
     const bookingCode = ref("");
     const currency = computed(() => {
-        return authStore?.user?.currency ?? "";
+        const currencySymbol= authStore?.user?.currency ?? "";
+        return currencySymbol=='$'?'USD$':currencySymbol;
     });
     const isUpdate = computed(() => {
         return route.name === "custom-payment-update";
