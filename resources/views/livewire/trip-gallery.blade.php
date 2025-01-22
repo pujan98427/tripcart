@@ -3,7 +3,7 @@
         <div
             class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2 max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
         >
-            @foreach ($slide_galleries as $index => $gallery)
+            @foreach ($slide_galleries->slice(0, 5) as $index => $gallery)
                 <a
                     class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] main-image {{ $index >= 5 ? "hidden" : "" }}"
                     aria-label="link"

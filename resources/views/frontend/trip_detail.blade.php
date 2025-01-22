@@ -65,6 +65,42 @@
     <livewire:trip-gallery
         :galleries="$galleries"
         :slide_galleries="$slide_galleries"
+        counter="default"
+    />
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="one"
+    />
+
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="two"
+    />
+
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="three"
+    />
+
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="four"
+    />
+
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="five"
+    />
+
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        counter="six"
     />
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">

@@ -1,130 +1,64 @@
 <script setup lang="ts">
+import { ref,watch, computed } from "vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import CheckedSvg from "@/svgs/CheckedSvg.vue";
-import CopySvg from "@/svgs/CopySvg.vue";
+
 import Layout from "@/layouts/Layout.vue";
-import SearchField from "@/components/SearchField.vue";
-import { onMounted, ref } from "vue";
-import VSelect from "vue-select";
-import "vue-select/dist/vue-select.css";
-import TableLoader from "@/components/TableLoader.vue";
-import EmptyCase from "@/components/EmptyCase.vue";
-import { RouterLink } from "vue-router";
-import { deleteMultipleCoupons, getCoupons } from "@/services/Coupon";
-import { CouponList } from "@/services/Coupon/type";
-import { watch } from "vue";
-import { useDebounceFn } from "@vueuse/core";
-import { useRouter } from "vue-router";
-import MultiDelete from "@/components/MultiDelete.vue";
-import DeleteModal from "@/components/DeleteModal.vue";
-import { createToaster } from "@/toast";
+import { valueOrDefault } from "chart.js/dist/helpers/helpers.core";
 
-const router = useRouter();
-const toast = createToaster();
-const loading = ref(false);
-const filter = ref({
-    status: "",
-    search: "",
-    page: 1,
-});
-const couponList = ref<CouponList>(<CouponList>{});
-const emptyMessage = ref({
-    title: "No Coupons available",
-});
-const copied = ref(null);
-const filterOptions = [
-    { value: "", label: "All" },
-    { value: "active", label: "Active" },
-    { value: "inactive", label: "Inactive" },
-    { value: "expired", label: "Expired" },
-];
+const tripBannerSelected = ref('trip_banner_default');
 
-const getCouponList = async () => {
-    loading.value = true;
-    const response = await getCoupons(filter.value);
-    couponList.value = response.data;
-    loading.value = false;
-};
-const addNewCoupon = () => {
-    router.push({
-        name: "create-coupon",
-    });
-};
-const copyToClipboard = (text: string, index: number): void => {
-    navigator.clipboard
-        .writeText(text)
-        .then(() => {
-            copied.value = index;
-            setTimeout(() => {
-                copied.value = null;
-            }, 2000);
-        })
-        .catch((err) => {
-            console.error("Failed to copy text: ", err);
-        });
-};
-
-// Multi Delete
-const isAllSelected = ref(false);
-const isAllChecked = ref(false);
-const checkedCoupons = ref([]);
-const showDeleteModal = ref(false);
-const deleteSubmitting = ref(false);
-const checkAllCoupons = () => {
-    isAllSelected.value = !isAllSelected.value;
-    if (isAllSelected.value) {
-        checkedCoupons.value = couponList.value.data
-            .filter((coupon) => coupon.usage_count < 1) // Filter out coupons that don't meet the condition
-            .map((coupon) => coupon.id); // Map to get only the IDs
-    } else {
-        checkedCoupons.value = [];
-    }
-};
-const toggleDeleteModal = (id) => {
-    showDeleteModal.value = !showDeleteModal.value;
-};
-const cancelDeleteSelected = () => {
-    checkedCoupons.value = [];
-    isAllSelected.value = false;
-};
-const confirmDelete = async () => {
-    try {
-        deleteSubmitting.value = true;
-        let formData;
-        if (checkedCoupons.value.length > 0) {
-            formData = { couponId: checkedCoupons.value };
-        }
-        const response = await deleteMultipleCoupons(formData);
-        if (response) {
-            showDeleteModal.value = false;
-            checkedCoupons.value = [];
-            isAllSelected.value = false;
-            toast.success(response.data.message);
-            await getCouponList();
-        }
-    } catch (e) {
-        toast.error(e.response.data.message);
-    } finally {
-        deleteSubmitting.value = false;
-    }
-};
-
-const debounceFn = useDebounceFn(async () => {
-    await getCouponList();
-}, 500);
-onMounted(() => {
-    getCouponList();
-});
-watch(
-    filter,
-    () => {
-        debounceFn();
+const bannerCustomizationLists =[
+    {
+        id: 'trip_banner_default',
+        value: 'trip_banner_default',
+        name: 'trip_banner',
+        image: '/images/customization/banner_default.jpg'
     },
-    { deep: true },
-);
+    {
+        id: 'trip_banner_one',
+        value: 'trip_banner_one',
+        name: 'trip_banner',
+        image: '/images/customization/banner_1.jpg'
+    },
+    {
+        id: 'trip_banner_two',
+        value: 'trip_banner_two',
+        name: 'trip_banner',
+        image: '/images/customization/banner_2.jpg'
+    },
+    {
+        id: 'trip_banner_three',
+        value: 'trip_banner_three',
+        name: 'trip_banner',
+        image: '/images/customization/banner_3.jpg'
+    },
+    {
+        id: 'trip_banner_four',
+        value: 'trip_banner_four',
+        name: 'trip_banner',
+        image: '/images/customization/banner_4.jpg'
+    },
+    {
+        id: 'trip_banner_five',
+        value: 'trip_banner_five',
+        name: 'trip_banner',
+        image: '/images/customization/banner_5.jpg'
+    },
+    {
+        id: 'trip_banner_six',
+        value: 'trip_banner_six',
+        name: 'trip_banner',
+        image: '/images/customization/banner_6.jpg'
+    },
+]
+
+const selectedOption = computed(() => {
+  return bannerCustomizationLists.find(option => option.value === tripBannerSelected.value);
+});
+
+
 </script>
 
 <template>
@@ -133,30 +67,49 @@ watch(
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
-                    <div class=" mb-6">
-                        <h1 class="text-3xl">Banner</h1>
+                <div class="py-8 bg-white">
+                    <div class="max-w-[1200px] mx-auto">
+                        <h1 class="text-3xl">Tour Banner {{ tripBannerSelected }}</h1>
                     </div>
-                    <!-- <div v-if="loading" class="-mt-6">
+                    <div class="border-t border-base-30 my-6"></div>
+
+                    <div class="max-w-[1200px] mx-auto">
+                        <!-- <div v-if="loading" class="-mt-6">
                         <TableLoader />
                     </div> -->
-                    <div >
-                        
+                    <div class="grid grid-cols-4 gap-5"
+                    >
+                        <template v-for="(bannerCustomizationList,index) in bannerCustomizationLists" :key="index">
+                            <fieldset
+                                class=" rounded-lg flex items-center gap-5  "
+                            >
+                                <span  class="" >
+                                    <input
+                                        :id="bannerCustomizationList.id"
+                                        :name="bannerCustomizationList.name"
+                                        class="hidden peer"
+                                        type="radio"
+                                        v-model="tripBannerSelected"
+                                        :value="bannerCustomizationList.value"
+                                    />
+                                    <label
+                                        :for="bannerCustomizationList.id"
+                                        class="gap-2 border border-primary-20  inline-block rounded-lg cursor-pointer text-sm  font-medium peer-checked:font-semibold peer-checked:border-primary-100 peer-checked:shadow-17 hover:shadow-17 peer-hover:border-primary-100 hover:bg-white transition-all duration-300 w-full text-center ease-in-out "
+                                    >
+                                        <img class="rounded-lg"
+                                            :src="bannerCustomizationList.image"
+                                            :alt="bannerCustomizationList.id" />
+                                    </label>
+                                </span>
+
+                                
+                            </fieldset>
+                        </template>
+                    </div>
                     </div>
                 </div>
             </section>
         </main>
-        <DeleteModal
-            :submitting="deleteSubmitting"
-            v-if="showDeleteModal"
-            @confirm-delete="confirmDelete"
-            @cancel-delete="showDeleteModal = false"
-        />
-        <MultiDelete
-            v-if="checkedCoupons.length > 0"
-            :image-ids="checkedCoupons"
-            @delete-clicked="toggleDeleteModal"
-            @delete-cancelled="cancelDeleteSelected"
-        ></MultiDelete>
+      
     </Layout>
 </template>
