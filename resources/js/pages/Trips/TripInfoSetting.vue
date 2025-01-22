@@ -145,11 +145,7 @@ function save(payload:any): void {
             apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
-            }
-            if (showToast) {
-                // toast.success("Infos saved successfully");
-                emitEvent('tripSavedEventHandler');
-            }
+            }            
         })
         .catch((error) => {
             apiResource.keepHit('tour-info-update',{timeout:0,state:false})
@@ -159,8 +155,12 @@ function save(payload:any): void {
             } else {
                 toast.error("Unable to save Tour Info.");
             }
-        });
-        useTrip.$resetLoading()
+        }).finally(() => {
+            useTrip.$resetLoading()
+            if (showToast) {
+                emitEvent('tripSavedEventHandler');
+            }
+        });        
 }
 
 function toggleTripInfoModal() {

@@ -376,12 +376,7 @@ const updateTrip = async (payload: any): void => {
             if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }
-        }
-
-        if (showToast) {
-            // toast.success(message);
-            emitEvent("tripSavedEventHandler");
-        }
+        }        
     } catch (error) {
         apiResource.keepHit("tour-general-update", {
             timeout: 0,
@@ -390,8 +385,11 @@ const updateTrip = async (payload: any): void => {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
-    }finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast) {
+            emitEvent("tripSavedEventHandler");
+        }
     }
 };
 
