@@ -123,7 +123,7 @@ const getGlobaltripInfos = async () => {
     }
 };
 
-function save(payload:any): void {
+const save = async (payload:any): void => {
     if(apiResource.hitStatus('tour-info-update')){
         return;
     }
@@ -140,7 +140,7 @@ function save(payload:any): void {
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     infoError.value = [];
-    useTrip
+    const response = await useTrip
         .saveInfo()
         .then((response) => {
             apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
