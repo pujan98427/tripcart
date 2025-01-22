@@ -215,7 +215,7 @@ function paginationData(pagination_param, page_no) {
                                                     class="px-6 py-4 text-sm min-w-[200px] overflow-hidden"
                                                 >
                                                     <span class="line-clamp-2">
-                                                        {{ item.title }}
+                                                        {{ item.booking.title }}
                                                     </span>
                                                 </td>
 
@@ -302,7 +302,7 @@ function paginationData(pagination_param, page_no) {
                                                     class="px-6 py-4 text-sm min-w-[200px] overflow-hidden"
                                                 >
                                                     <span class="line-clamp-2">
-                                                        {{ item.title }}
+                                                        {{ item.invoice.title }}
                                                     </span>
                                                 </td>
 
