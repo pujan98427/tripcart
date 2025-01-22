@@ -426,11 +426,7 @@ const createTripExtraService = (payload: any) => {
                 });
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
-                }
-                if (showToast) {
-                    // toast.success('Created Successfully');
-                    emitEvent("tripSavedEventHandler");
-                }
+                }                
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
@@ -438,6 +434,11 @@ const createTripExtraService = (payload: any) => {
                     timeout: 0,
                     state: false,
                 });
+            }).finally(() => {
+                useTrip.$resetLoading();
+                if (showToast) {
+                    emitEvent("tripSavedEventHandler");
+                }
             });
     } else {
         if (apiResource.hitStatus("tour-addons-clear-service")) {
@@ -459,10 +460,6 @@ const createTripExtraService = (payload: any) => {
                 if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
                 }
-                if (showToast) {
-                    // toast.success('Created Successfully');
-                    emitEvent("tripSavedEventHandler");
-                }
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
@@ -470,9 +467,13 @@ const createTripExtraService = (payload: any) => {
                     timeout: 0,
                     state: false,
                 });
+            }).finally(() => {
+                useTrip.$resetLoading();
+                if (showToast) {
+                    emitEvent("tripSavedEventHandler");
+                }
             });
-    }
-    useTrip.$resetLoading()
+    }    
 };
 
 /*

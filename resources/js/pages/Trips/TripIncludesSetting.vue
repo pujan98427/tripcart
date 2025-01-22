@@ -48,8 +48,8 @@ const createIncludeExcludes = async (payload:any): void => {
         return;
     }
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
+    let showToast = true;
     try {
-        let showToast = true;
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if(typeof payload=='object'){
@@ -68,17 +68,15 @@ const createIncludeExcludes = async (payload:any): void => {
         apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if (showToast) {
-            // toast.success("Saved successfully");
-            emitEvent('tripSavedEventHandler');
-        }
+        }        
     } catch (error) {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
-    }
-    finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast) {
+            emitEvent('tripSavedEventHandler');
+        }
     }
 };
 const checkIfTripExists = async (slug = "") => {

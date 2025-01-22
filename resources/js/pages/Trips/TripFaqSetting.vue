@@ -126,10 +126,7 @@ function save(payload:any): void {
                 if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
                 }
-                if (canEmit) {
-                    // toast.success(response.data.message);
-                    emitEvent('tripSavedEventHandler');
-                } else {
+                if (!canEmit) {
                     toast.success("Faqs arranged successfully");
                 }
             }
@@ -143,8 +140,12 @@ function save(payload:any): void {
             } else {
                 toast.error("Unable to save FAQ.");
             }
-        });
-        useTrip.$resetLoading()
+        }).finally(() => {
+            useTrip.$resetLoading()
+            if (canEmit) {
+                emitEvent('tripSavedEventHandler');
+            }
+        });        
 }
 
 function arrange(): void {

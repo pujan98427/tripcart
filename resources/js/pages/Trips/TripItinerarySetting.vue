@@ -184,8 +184,8 @@ const saveItineraries = async (payload: any): void => {
         return;
     }
     apiResource.keepHit("tour-itinerary-update", { timeout: 0, state: true });
+    let showToast = true;
     try {
-        let showToast = true;
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if (typeof payload == "object") {
@@ -216,11 +216,7 @@ const saveItineraries = async (payload: any): void => {
         });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");
-        }
-        if (showToast) {
-            // toast.success("Saved successfully");
-            emitEvent("tripSavedEventHandler");
-        }
+        }        
     } catch (error) {
         apiResource.keepHit("tour-itinerary-update", {
             timeout: 0,
@@ -228,9 +224,11 @@ const saveItineraries = async (payload: any): void => {
         });
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
-    }
-    finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast) {
+            emitEvent("tripSavedEventHandler");
+        }
     }
 };
 
