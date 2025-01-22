@@ -91,7 +91,7 @@
             </div>
 
             @if($booking->group_size)
-                <div class="flex  justify-between">
+                <div class="flex justify-between">
                     <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] ">
                     <span class="  mr-3">
                         <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
