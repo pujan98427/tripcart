@@ -203,20 +203,13 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
-    function saveInfo() {
-        return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
-                    infos: infos.value,
-                    is_published: tripCheckerStack.value.is_published
-                });
-
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
+    async function saveInfo() {
+        return await axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
+            infos: infos.value,
+            is_published: tripCheckerStack.value.is_published
         });
     }
+    
 
     /**
      * Trip dates
