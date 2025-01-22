@@ -299,14 +299,15 @@ class RepeatDateService
         static::$dateGroupDiscounts = $groupDiscounts;
         $sellingPrice               = (int) $tripDateDefaultPrice->selling_price;
         $crossedPrice               = (int) $tripDateDefaultPrice->crossed_price;
-        static::$datePrice          = [
+//        assign group discount type and group size details for group size discount
+        [$group_discount_type, $group_size_details] = static::getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice);
+        static::$datePrice = [
             'selling'             => $sellingPrice,
             'crossed'             => $crossedPrice,
             'discount'            => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
             'discount_percentage' => $crossedPrice !== 0 ? roundOff((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
-            'group_discount_type' => $tripDateDefaultPrice->group_discount_type,
-            'group_size_details'  => static::getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice,
-                $crossedPrice),
+            'group_discount_type' => $group_discount_type,
+            'group_size_details'  => $group_size_details,
         ];
 
         return new static;
@@ -314,12 +315,19 @@ class RepeatDateService
 
     private static function getGroupSizeDetails($tripDateDefaultPrice, $tripDefaultPrice, $crossedPrice)
     {
-        if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value) {
+        if ($tripDateDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value ||
+            ($tripDefaultPrice->group_discount_type === GroupDiscountType::GROUP_SIZE_DISCOUNT->value && $tripDefaultPrice->selling_price == $tripDateDefaultPrice->selling_price)) {
 //            if selling price is not changed
             if ($tripDateDefaultPrice->selling_price == $tripDefaultPrice->selling_price) {
-                return self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice);
+                return [
+                    $tripDefaultPrice->group_discount_type,
+                    self::getGroupDiscountDetails($tripDefaultPrice, $crossedPrice)
+                ];
             } else {
-                return self::getGroupDiscountDetails($tripDateDefaultPrice, $crossedPrice);
+                return [
+                    $tripDateDefaultPrice->group_discount_type,
+                    self::getGroupDiscountDetails($tripDateDefaultPrice, $crossedPrice)
+                ];
             }
         }
     }
