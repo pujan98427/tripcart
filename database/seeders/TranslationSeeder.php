@@ -198,6 +198,7 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
                 array('string' => 'seat','English' => 'seat','Spanish' => 'asiento','German' => 'Sitz','French' => 'siège','Japanese' => '席'),               
                 array('string' => 'Lead Traveller', 'English' => 'Lead Traveller', 'Spanish' => 'Viajero Principal', 'German' => 'Hauptreisender', 'French' => 'Voyageur Principal', 'Japanese' => '主な旅行者'),
+                array('string' => 'Your booking has been successfully made!', 'English' => 'Your booking has been successfully made!', 'Spanish' => '¡Su reserva se ha realizado con éxito!', 'German' => 'Ihre Buchung wurde erfolgreich vorgenommen!', 'French' => 'Votre réservation a été effectuée avec succès !', 'Japanese' => 'ご予約が正常に完了しました！'),
             );
         foreach ($translations as $translation) {
             $create_translations = Translation::updateOrCreate(
