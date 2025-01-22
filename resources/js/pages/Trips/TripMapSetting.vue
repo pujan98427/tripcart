@@ -71,6 +71,7 @@ const checkIfTripExists = async (slug = "") => {
 };
 const createMapSetting = async (payload:any): void => {
     let showToast = true;
+    let isCatchError = false;
     try{
         if(apiResource.hitStatus('tour-map-update')){
             return;
@@ -103,11 +104,12 @@ const createMapSetting = async (payload:any): void => {
             checkIfTripExists(generalTrip.value.slug);
         }        
     }catch (error) {
+        isCatchError=true
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
     } finally {
         tripStore.$resetLoading()
-        if(showToast){
+        if(showToast && !isCatchError){
             emitEvent('tripSavedEventHandler');
         }
     }

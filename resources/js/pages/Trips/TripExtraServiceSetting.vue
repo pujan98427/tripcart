@@ -396,6 +396,7 @@ const createTripExtraService = (payload: any) => {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -429,14 +430,14 @@ const createTripExtraService = (payload: any) => {
                 }                
             })
             .catch((error: AxiosError) => {
-                // toast.error('Failed to save extra info');
+                isCatchError = true;
                 apiResource.keepHit("tour-addons-update", {
                     timeout: 0,
                     state: false,
                 });
             }).finally(() => {
                 useTrip.$resetLoading();
-                if (showToast) {
+                if (showToast && !isCatchError) {
                     emitEvent("tripSavedEventHandler");
                 }
             });
@@ -462,14 +463,14 @@ const createTripExtraService = (payload: any) => {
                 }
             })
             .catch((error: AxiosError) => {
-                // toast.error('Failed to save extra info');
+                isCatchError = true
                 apiResource.keepHit("tour-addons-clear-service", {
                     timeout: 0,
                     state: false,
                 });
             }).finally(() => {
                 useTrip.$resetLoading();
-                if (showToast) {
+                if (showToast && !isCatchError) {
                     emitEvent("tripSavedEventHandler");
                 }
             });

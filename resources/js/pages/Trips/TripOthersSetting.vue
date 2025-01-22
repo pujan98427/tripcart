@@ -61,6 +61,7 @@ const updateOtherInfo = async (payload:any) => {
     apiResource.keepHit('tour-others-update',{timeout:0,state:true})
 
     let showToast = true;
+    let isCatchError = false;
     try {
         const form = new FormData();
         form.append("other_info", JSON.stringify(generalTrip.value.other_info));
@@ -80,11 +81,12 @@ const updateOtherInfo = async (payload:any) => {
             checkIfTripExists(generalTrip.value.slug);
         }        
     } catch (error) {
+        isCatchError=true
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})
         toast.error("Unable to save other info");
     } finally {
         tripStore.$resetLoading()
-        if (showToast) {            
+        if (showToast && !isCatchError) {            
             emitEvent('tripSavedEventHandler');
         }
     }
