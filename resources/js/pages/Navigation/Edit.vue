@@ -15,6 +15,7 @@ import { useRoute } from "vue-router";
 import {getMenuBySlug, updateMenuItem, getNavigationList} from '@/services/navigation'
 import { MenuItem } from "@/services/navigation/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { isValidCustomLink } from "@/helpers/validatorHelper";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
@@ -40,6 +41,7 @@ const newMenu = ref<MenuItem>({
     custom_link: "",
     gid: "",
 });
+const customLinkError = ref<string | null>(null);
 
 const computedMenuTitle = computed<string>(() => {
     if (menuTitle.value.trim() === "") {
@@ -84,16 +86,19 @@ function closeOffcanvas(): void {
         custom_link: "",
         gid: "",
     };
+    customLinkError.value = null;
     toggleMenuEntry.value = false;
 }
-
 
 /**
  * Adding new menu item
  */
 function saveNewMenu(): void {
-    console.log(newMenu.value);
-    
+
+    if (newMenu.value.custom_link && !isValidCustomLink(newMenu.value.custom_link)) {
+        customLinkError.value = "The custom link field must be a valid URL";
+        return;
+    }
     if (updateItemIndex.value === false) {
         menuItems.value.push({
             name: newMenu.value.name,
@@ -278,6 +283,7 @@ onMounted(() => {
                         v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
+                        v-model:validation_error="customLinkError"
                         @save="saveNewMenu"
                     />
                 </transition>

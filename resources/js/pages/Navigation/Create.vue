@@ -13,6 +13,7 @@ import Subdued from "@/components/Subdued.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { getNavigationList, saveMenu } from "@/services/navigation";
+import { isValidCustomLink } from "@/helpers/validatorHelper";
 
 const router = useRouter();
 const asyncOffcanvas = defineAsyncComponent(
@@ -20,6 +21,7 @@ const asyncOffcanvas = defineAsyncComponent(
 );
 
 const availableMenuItem = ref<Array<MenuItemType>>([]);
+const customLinkError = ref<string | null>(null);
 const toast = createToaster();
 
 async function fetchAvailableMenuItems() {
@@ -55,7 +57,7 @@ function closeOffcanvas(): void {
         custom_link: "",
         gid: "",
     };
-
+    customLinkError.value = null;
     toggleMenuEntry.value = false;
 }
 
@@ -81,6 +83,10 @@ const newMenu = ref<MenuItemType>({
 const updateItemIndex = ref<Array<number | string> | false>(false);
 
 function saveNewMenu(): void {
+    if (newMenu.value.custom_link && !isValidCustomLink(newMenu.value.custom_link)) {
+        customLinkError.value = "The custom link field must be a valid URL";
+        return;
+    }
     if (updateItemIndex.value === false) {
         menuItems.value.push({
             name: newMenu.value.name,
@@ -299,6 +305,7 @@ function errorMessage(
                         v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
+                        v-model:validation_error="customLinkError"
                         :error="menuError"
                         @save="saveNewMenu"
                     />
