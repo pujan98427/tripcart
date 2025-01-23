@@ -17,6 +17,7 @@ Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class,
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
 
 Route::get('/generate-thumbnail', [GalleryController::class, 'generateThumbnail'])->name('thumbnail');
+Route::get('/generate-missing-thumbnail', [GalleryController::class, 'generateMissingThumbnail'])->name('missingthumbnail');
 Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
 Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
 

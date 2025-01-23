@@ -127,8 +127,6 @@ class GalleryController extends Controller
     {
         // Get all gallery images
         $gallery = Gallery::get();
-        // File::deleteDirectory('storage/mobile-thumbnails');
-        // mkdir('storage/mobile-thumbnails', 0777, true);
         foreach ($gallery as $image) {
             $fileLocation = 'storage/' . storageOrigin('gallery', $image->user_id) . '/' . $image->image;
             if(!$image->thumbnail){
@@ -145,7 +143,7 @@ class GalleryController extends Controller
                 }
                 $image->save();
             }
-            if (!$image->mobile_thumbnail) {
+            // if (!$image->mobile_thumbnail) {
                 if (file_exists($fileLocation)) {
                     $file = file_get_contents($fileLocation);
                     $manager = new ImageManager(new Driver());
@@ -161,8 +159,8 @@ class GalleryController extends Controller
                     $image->mobile_thumbnail = null;
                 }
                 $image->save();
-            }
+            // }
         }
-        return ApiResponse::success([], "Mobile Thumbnail generated successfully");
+        return ApiResponse::success([], "Missing Thumbnail generated successfully");
     }
 }
