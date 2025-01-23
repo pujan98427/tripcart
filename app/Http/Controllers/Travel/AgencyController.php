@@ -12,6 +12,7 @@ use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\CustomForm;
 use App\Models\Gallery;
+use App\Models\Galleryable;
 use App\Notifications\CustomDomainRequestMail;
 use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
@@ -437,8 +438,8 @@ class AgencyController extends Controller
                 foreach ($galleries as $image) {
                     $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
                     if (file_exists($fileLocation)) {
-                        if (file_exists('storage/thumbnails/' . $image->image)) {
-                            unlink('storage/thumbnails/' . $image->image);
+                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
+                            unlink('storage/tour-thumbnails/' . $image->image);
                         }
                         $file = file_get_contents($fileLocation);
                         $manager = new ImageManager(new Driver());
@@ -446,14 +447,10 @@ class AgencyController extends Controller
                         $thumbnailImage->resize(279, 371, function ($constraint) {
                             $constraint->aspectRatio();
                         });
-                        $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
-
-                        $image->thumbnail = $thumbnailPath;
-                    } else {
-                        $image->thumbnail = null;
+                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
                     }
-                    $image->save();
                 }
             }
             return ApiResponse::success([], 'Gallery layout saved successfully');
