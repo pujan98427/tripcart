@@ -83,7 +83,7 @@ async function initializeEditor(editorId, blocksId) {
     );
 
     // Get the different block types used in the overall editor
-    const blockTypes = data?.blocks ? data.blocks.map((block) => block.type) : [];
+    const blockTypes = data?.blocks.map((block) => block.type);
     // Get only unique block types from used components
     const uniqueBlockTypes = [...new Set(blockTypes)];
 
