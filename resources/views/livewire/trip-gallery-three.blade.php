@@ -5,7 +5,7 @@
         >
             @foreach ($slide_galleries->slice(0, 5) as $index => $gallery)
                 <a
-                    class="relative image-link group   max-h-[282px] first:max-h-[569px] main-image "
+                    class="relative image-link group   max-h-[371px]  main-image "
                     aria-label="link"
                     data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}"
@@ -13,7 +13,7 @@
                     @if ($index > 0 && isset($gallery["thumbnail_image"]))
                         <img
                             @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail   object-cover cursor-pointer tour-image h-[371px]"
+                        class="w-full thumbnail   object-cover cursor-pointer tour-image "
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"

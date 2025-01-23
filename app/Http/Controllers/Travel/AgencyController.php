@@ -367,6 +367,12 @@ class AgencyController extends Controller
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
         return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
     }
+    public function getCustomizationData()
+    {
+        $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+        $tripGalleryLayout = $agencyValues->where('key', 'trip_gallery_layout')->first()->value ?? 'trip-gallery-default';
+        return ApiResponse::successObject([ 'tripGalleryLayout' => $tripGalleryLayout], 'Customization data fetched successfully');
+    }
 
     private function getForm($formClass)
     {
@@ -403,6 +409,13 @@ class AgencyController extends Controller
                 ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
                 ['value' => ($request->itineraryToggle ?? false)]
             );
+
+                 //            update gallery  layout
+                 AgencyValue::query()
+                 ->updateOrCreate(
+                     ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
+                     ['value' => $request->tripGalleryLayout]
+                 );
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {

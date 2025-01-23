@@ -1,64 +1,103 @@
 <script setup lang="ts">
-import { ref,watch, computed } from "vue";
+import { ref, watch, onBeforeMount, computed } from "vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import Button from "@/components/Button.vue";
-
+import { getCustomizationData, saveTourHighlight } from "@/services/trip";
 import Layout from "@/layouts/Layout.vue";
-import { valueOrDefault } from "chart.js/dist/helpers/helpers.core";
+import { createToaster } from "@/toast";
 
-const tripBannerSelected = ref('trip_banner_default');
+const toast = createToaster();
+const tripBannerSelected = ref("trip-gallery-default");
 
-const bannerCustomizationLists =[
+const bannerCustomizationLists = [
     {
-        id: 'trip_banner_default',
-        value: 'trip_banner_default',
-        name: 'trip_banner',
-        image: '/images/customization/banner_default.jpg'
+        id: "trip_banner_default",
+        title: "Trip Banner Default",
+        value: "trip-gallery-default",
+        name: "trip_banner",
+        image: "/images/customization/banner_default.jpg",
     },
     {
-        id: 'trip_banner_one',
-        value: 'trip_banner_one',
-        name: 'trip_banner',
-        image: '/images/customization/banner_1.jpg'
+        id: "trip_banner_one",
+        title: "Trip Banner One",
+        value: "trip-gallery-one",
+        name: "trip_banner",
+        image: "/images/customization/banner_1.jpg",
     },
     {
-        id: 'trip_banner_two',
-        value: 'trip_banner_two',
-        name: 'trip_banner',
-        image: '/images/customization/banner_2.jpg'
+        id: "trip_banner_two",
+        title: "Trip Banner Two",
+        value: "trip-gallery-two",
+        name: "trip_banner",
+        image: "/images/customization/banner_2.jpg",
     },
     {
-        id: 'trip_banner_three',
-        value: 'trip_banner_three',
-        name: 'trip_banner',
-        image: '/images/customization/banner_3.jpg'
+        id: "trip_banner_three",
+        title: "Trip Banner Three",
+        value: "trip-gallery-three",
+        name: "trip_banner",
+        image: "/images/customization/banner_3.jpg",
     },
     {
-        id: 'trip_banner_four',
-        value: 'trip_banner_four',
-        name: 'trip_banner',
-        image: '/images/customization/banner_4.jpg'
+        id: "trip_banner_four",
+        title: "Trip Banner Four",
+        value: "trip-gallery-four",
+        name: "trip_banner",
+        image: "/images/customization/banner_4.jpg",
     },
     {
-        id: 'trip_banner_five',
-        value: 'trip_banner_five',
-        name: 'trip_banner',
-        image: '/images/customization/banner_5.jpg'
+        id: "trip_banner_five",
+        title: "Trip Banner Five",
+        value: "trip-gallery-five",
+        name: "trip_banner",
+        image: "/images/customization/banner_5.jpg",
     },
     {
-        id: 'trip_banner_six',
-        value: 'trip_banner_six',
-        name: 'trip_banner',
-        image: '/images/customization/banner_6.jpg'
+        id: "trip_banner_six",
+        title: "Trip Banner Six",
+        value: "trip-gallery-six",
+        name: "trip_banner",
+        image: "/images/customization/banner_6.jpg",
     },
-]
+];
 
-const selectedOption = computed(() => {
-  return bannerCustomizationLists.find(option => option.value === tripBannerSelected.value);
+computed(() => {
+    return bannerCustomizationLists.find(
+        (option) => option.value === tripBannerSelected.value,
+    );
 });
 
+async function getBannerData() {
+    try {
+        const response = await getCustomizationData();
+        if (response) {
+            tripBannerSelected.value = response.data.data.tripGalleryLayout;
+        }
+    } catch (error) {
+        console.log(error);
+    }
+}
+async function saveBannerSelection() {
+    try {
+        await saveTourHighlight({
+            tripGalleryLayout: tripBannerSelected.value,
+        });
+        toast.success("Saved!");
+    } catch (error) {
+        console.error("Error saving banner selection:", error);
+    }
+}
 
+// Watch for changes in the selected banner and save to the API
+watch(tripBannerSelected, async (newValue, oldValue) => {
+    if (newValue !== oldValue) {
+        await saveBannerSelection();
+    }
+});
+
+onBeforeMount(async () => {
+    await getBannerData();
+});
 </script>
 
 <template>
@@ -67,23 +106,23 @@ const selectedOption = computed(() => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="py-8 bg-white">
-                    <div class="max-w-[1200px] mx-auto">
-                        <h1 class="text-3xl">Tour Banner {{ tripBannerSelected }}</h1>
+                <div class="max-w-[1200px] mx-auto p-8">
+                    <div class="">
+                        <h1 class="text-3xl">Tour Banner</h1>
                     </div>
                     <div class="border-t border-base-30 my-6"></div>
 
-                    <div class="max-w-[1200px] mx-auto">
-                        <!-- <div v-if="loading" class="-mt-6">
-                        <TableLoader />
-                    </div> -->
-                    <div class="grid grid-cols-4 gap-5"
-                    >
-                        <template v-for="(bannerCustomizationList,index) in bannerCustomizationLists" :key="index">
+                    <div class="grid grid-cols-4 gap-5">
+                        <template
+                            v-for="(
+                                bannerCustomizationList, index
+                            ) in bannerCustomizationLists"
+                            :key="index"
+                        >
                             <fieldset
-                                class=" rounded-lg flex items-center gap-5  "
+                                class="rounded-lg  flex items-center gap-5 overflow-hidden"
                             >
-                                <span  class="" >
+                                <span class="">
                                     <input
                                         :id="bannerCustomizationList.id"
                                         :name="bannerCustomizationList.name"
@@ -94,22 +133,34 @@ const selectedOption = computed(() => {
                                     />
                                     <label
                                         :for="bannerCustomizationList.id"
-                                        class="gap-2 border border-primary-20  inline-block rounded-lg cursor-pointer text-sm  font-medium peer-checked:font-semibold peer-checked:border-primary-100 peer-checked:shadow-17 hover:shadow-17 peer-hover:border-primary-100 hover:bg-white transition-all duration-300 w-full text-center ease-in-out "
+                                        class="gap-2 border relative group border-primary-20 inline-block rounded-lg cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:border-primary-100 peer-checked:shadow-17 hover:shadow-17 peer-hover:border-primary-100 hover:bg-white transition-all duration-300 w-full text-center ease-in-out"
                                     >
-                                        <img class="rounded-lg"
+                                        <img
+                                            class="rounded-lg"
                                             :src="bannerCustomizationList.image"
-                                            :alt="bannerCustomizationList.id" />
+                                            :alt="bannerCustomizationList.id"
+                                        />
+                                        <div
+                                    class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-1 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none custom-transition"
+                                >
+                                    <div
+                                        class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
+                                    >
+                                        <div
+                                            class="text-center text-sm font-semibold"
+                                        >
+                                            {{ bannerCustomizationList.title }}
+                                        </div>
+                                    </div>
+                                </div>
                                     </label>
                                 </span>
-
                                 
                             </fieldset>
                         </template>
                     </div>
-                    </div>
                 </div>
             </section>
         </main>
-      
     </Layout>
 </template>
