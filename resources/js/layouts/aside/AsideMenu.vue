@@ -32,6 +32,7 @@ import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
+import CouponSvg from "@/svgs/CouponSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -239,7 +240,7 @@ const allMenuItems = [
     {
         type: "LEVEL_1",
         label: "Coupons",
-        icon: FileSvg,
+        icon: CouponSvg,
         to: { name: "coupons" },
         activeRoutes: ["create-coupon", "edit-coupon"],
     },
@@ -751,9 +752,9 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss">
-.d-menu-list-content:hover .icon {
-    animation: pulse 1s infinite;
-}
+// .d-menu-list-content:hover .icon {
+//     animation: pulse 1s infinite;
+// }
 .rotate-0 {
     transform: rotate(0deg) !important;
 }
