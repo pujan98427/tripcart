@@ -1,7 +1,7 @@
 <div>
-    <div class="relative trip-gallery px-2">
+    <div class="relative trip-gallery px-2 trip-gallery-three">
         <div
-            class="md:grid md:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
+            class="md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
         >
             @foreach ($slide_galleries->slice(0, 5) as $index => $gallery)
                 <a
@@ -10,10 +10,10 @@
                     data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}"
                 >
-                    @if ($index > 0 && isset($gallery["thumbnail_image"]))
+                    @if ( isset($gallery["thumbnail_image"]))
                         <img
                             @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail   object-cover cursor-pointer tour-image "
+                        class=" thumbnail   object-cover cursor-pointer tour-image "
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -22,7 +22,7 @@
                         />
                     @else
                         <img
-                            class="w-full thumbnail  h-[371px] object-cover cursor-pointer tour-image h-full"
+                            class=" thumbnail  h-[371px] object-cover cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -82,3 +82,69 @@
         @endif
     </div>
 </div>
+<script src="{{ asset("js/fslightbox.js") }}" defer></script>
+<script>
+    // Preloading the featured image
+    document.addEventListener('DOMContentLoaded', function () {
+        // Preloading the featured image
+        const imagegalleries = @json($galleries);
+        if (Object.keys(imagegalleries).length > 0) {
+            const preloadFeaturedImage = document.createElement('link');
+            preloadFeaturedImage.rel = 'preload';
+            preloadFeaturedImage.as = 'image';
+            preloadFeaturedImage.href = imagegalleries[0].image;
+            document.head.appendChild(preloadFeaturedImage);
+        }
+
+        // Event delegation for image links
+        const targets = document.querySelectorAll('.image-link');
+        if (targets) {
+            targets.forEach((target) => {
+                target.addEventListener('click', function () {
+                    const images = JSON.parse(target.dataset.images);
+                    const imageDetail = target.dataset.imageDetail
+                        ? JSON.parse(target.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
+
+        // Event listener for "Show all photos" button
+        const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
+
+        if (showAllPhotosButtons) {
+            showAllPhotosButtons.forEach((showAllPhotosButton) => {
+                showAllPhotosButton.addEventListener('click', function () {
+                    const images = JSON.parse(showAllPhotosButton.dataset.images);
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail
+                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
+
+        function openGallery(images, imageDetail = '') {
+            let startIndex = 0;
+
+            if (imageDetail) {
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
+                }
+            }
+
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
+            lightbox.props.startIndex = startIndex;
+            lightbox.open(startIndex);
+        }
+
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('slideshowgallery', () => {
+                document.getElementById('openGallery').click();
+            });
+        });
+    });
+</script>

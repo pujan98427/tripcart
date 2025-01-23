@@ -1,5 +1,5 @@
 <div>
-    <div class="relative trip-gallery ">
+    <div class="relative trip-gallery trip-gallery-six">
         <div
             class="  max-[767px]:[&>*:not(:first-child)]:hidden  gallery-images"
         >
@@ -12,7 +12,7 @@
                 >
                   
                         <img
-                            class="w-full thumbnail max-h-[640px]  object-cover cursor-pointer tour-image "
+                            class=" thumbnail mx-auto max-h-[640px]  object-cover cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -85,3 +85,70 @@
         @endif
     </div>
 </div>
+<script src="{{ asset("js/fslightbox.js") }}" defer></script>
+<script>
+    // Preloading the featured image
+    document.addEventListener('DOMContentLoaded', function () {
+        // Preloading the featured image
+        const imagegalleries = @json($galleries);
+        if (Object.keys(imagegalleries).length > 0) {
+            const preloadFeaturedImage = document.createElement('link');
+            preloadFeaturedImage.rel = 'preload';
+            preloadFeaturedImage.as = 'image';
+            preloadFeaturedImage.href = imagegalleries[0].image;
+            document.head.appendChild(preloadFeaturedImage);
+        }
+
+        // Event delegation for image links
+        const targets = document.querySelectorAll('.image-link');
+        if (targets) {
+            targets.forEach((target) => {
+                target.addEventListener('click', function () {
+                    const images = JSON.parse(target.dataset.images);
+                    const imageDetail = target.dataset.imageDetail
+                        ? JSON.parse(target.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
+
+        // Event listener for "Show all photos" button
+        const showAllPhotosButtons = document.querySelectorAll('.gallery-btn');
+
+        if (showAllPhotosButtons) {
+            showAllPhotosButtons.forEach((showAllPhotosButton) => {
+                showAllPhotosButton.addEventListener('click', function () {
+                    const images = JSON.parse(showAllPhotosButton.dataset.images);
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail
+                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
+                        : null;
+                    openGallery(images, imageDetail);
+                });
+            });
+        }
+
+        function openGallery(images, imageDetail = '') {
+            let startIndex = 0;
+
+            if (imageDetail) {
+                const index = images.indexOf(imageDetail.image);
+                if (index !== -1) {
+                    startIndex = index;
+                }
+            }
+
+            var lightbox = new FsLightbox();
+            lightbox.props.sources = images;
+            lightbox.props.startIndex = startIndex;
+            lightbox.open(startIndex);
+        }
+
+        document.addEventListener('livewire:init', () => {
+            Livewire.on('slideshowgallery', () => {
+                document.getElementById('openGallery').click();
+            });
+        });
+    });
+</script>
+
