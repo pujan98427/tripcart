@@ -27,12 +27,15 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::before(function ($user, $ability) {
-            return $user->getUserType() == UserType::TRAVELADMIN->value;
+            if ($user->id == $user->agency->user_id) {
+                return true;
+            }
+            return false;
         });
         VerifyEmail::toMailUsing(
             function ($notifiable, $url) {
                 return (new MailMessage)
-                    ->subject("Verify Your ".config('app.name', 'Tripcart')." Account")
+                    ->subject("Verify Your " . config('app.name', 'Tripcart') . " Account")
                     ->markdown('mail.user-registered-email', [
                         'notifiable' => $notifiable,
                         'url' => $url
