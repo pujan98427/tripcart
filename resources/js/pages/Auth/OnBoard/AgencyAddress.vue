@@ -123,14 +123,6 @@ async function getCountryCode(e = null, value = null) {
 
     selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
-    // let code = selectedCode.value[0];
-    // // console.log(code.id);
-
-    // let country = store.countries.find((i) => i.id === code.id);
-    // formData.value.country = country.id;
-    // // console.log(country);
-    // // let country = store.countries.find((i) => i.id === formData.value.country);
-
     if (selectedCode.value.length) {
         formData.value.phone_code = "+" + input;
     }
@@ -224,7 +216,9 @@ async function getCountryCode(e = null, value = null) {
                                                 :value="index"
                                                 :selected="index === 0"
                                             >
-                                                {{ item.flag_emoji }}
+                                                {{
+                                                    item.flag_emoji ?? item.iso3
+                                                }}
                                             </option>
                                         </select>
                                     </span>
