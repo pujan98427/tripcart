@@ -22,8 +22,7 @@ class GalleryThumbnailSeeder extends Seeder
             if(!$gallery->thumbnail){
                 $path = storageOrigin('gallery', $gallery->user_id) . DIRECTORY_SEPARATOR . $gallery->image;
                 if (Storage::disk('public')->exists($path)) {
-                    $full_path = 'storage' . DIRECTORY_SEPARATOR . $path;
-                    $thumbnailPath = $this->makeThumbnail($full_path, 'storage/thumbnails/', 300, null , $gallery->user_id);
+                    $thumbnailPath = $this->makeThumbnail($gallery->full_path, 'storage/thumbnails/', 300, null , $gallery->user_id);
                     $gallery->thumbnail = $thumbnailPath;
                     $gallery->save();
                 }
@@ -32,7 +31,7 @@ class GalleryThumbnailSeeder extends Seeder
             if (!$gallery->mobile_thumbnail) {
                 $path = storageOrigin('gallery', $gallery->user_id) . DIRECTORY_SEPARATOR . $gallery->image;
                 if (Storage::disk('public')->exists($path)) {
-                    $mobileThumbnailPath = $this->makeThumbnail($path, 'storage/mobile-thumbnails/', 500, 340);
+                    $mobileThumbnailPath = $this->makeThumbnail($gallery->full_path, 'storage/mobile-thumbnails/', 500, 340);
                     $gallery->mobile_thumbnail = $mobileThumbnailPath;
                     $gallery->save();
                 }
@@ -42,7 +41,6 @@ class GalleryThumbnailSeeder extends Seeder
 
     public static function makeThumbnail($image, $storagePath, $scaleWidth, $scaleHeigtht = null){
         $fileLocation = $image;
-        file_exists( $storagePath) || mkdir( $storagePath,  775, true);
         $manager = new ImageManager(new Driver());
         $thumbnailImage = $manager->read($fileLocation);
         if($scaleHeigtht){
