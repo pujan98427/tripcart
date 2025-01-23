@@ -84,8 +84,13 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             $trip = $this->redisService->get($slug);
             if (!$trip) {
-                $this->tourCacheService->updateCache(Trip::where('agency_id', $agency->id)->whereSlug($slug)->first());
-                $trip = $this->redisService->get($slug);
+                $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
+                if ($trip){
+                    $this->tourCacheService->updateCache($trip);
+                    $trip = $this->redisService->get($slug);
+                }else{
+                    abort(404);
+                }
             }
             if ($trip) {
                 if ((bool) $trip['is_published'] == !$isPreview) {

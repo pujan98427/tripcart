@@ -199,13 +199,13 @@ const fetchTripData = async () => {
     }
 };
 
-watchEffect(() => {
-    if (authStore.user.agency_domain && generalTrip.value.slug) {
-        generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-            seoData.value.trip ?? ""
-        }/${generalTrip.value.slug}/`;
-    }
-});
+// watchEffect(() => {
+//     if (authStore.user.agency_domain && generalTrip.value.slug && (seoData.value.trip ?? "")) {
+//         generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+//             seoData.value.trip ?? ""
+//         }/${generalTrip.value.slug}/`;
+//     }
+// });
 
 const getDurations = async () => {
     try {
@@ -366,7 +366,7 @@ const updateTrip = async (payload: any): void => {
             if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }
-        }        
+        }
     } catch (error) {
         isCatchError=true;
         if (error.response.status === 422) {
@@ -1278,7 +1278,7 @@ const selectedEditorTools = getAllTools();
             </div>
         </div>
         <!-- Excerpt field -->
-        
+
         <div class="mt-6">
             <label
                 class="text-sm font-semibold text-base-100 block"
