@@ -378,6 +378,10 @@ export async function saveTourHighlight(formData) {
     return await Api().post("save-trip-highlight", formData);
 }
 
+export async function saveGalleryLayout(formData) {
+    return await Api().post("save-gallery-layout", formData);
+}
+
 export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }

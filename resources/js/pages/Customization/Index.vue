@@ -2,7 +2,7 @@
 import { ref, watch, onBeforeMount, computed } from "vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import { getCustomizationData, saveTourHighlight } from "@/services/trip";
+import { getCustomizationData, saveGalleryLayout } from "@/services/trip";
 import Layout from "@/layouts/Layout.vue";
 import { createToaster } from "@/toast";
 
@@ -79,7 +79,7 @@ async function getBannerData() {
 }
 async function saveBannerSelection() {
     try {
-        await saveTourHighlight({
+        await saveGalleryLayout({
             tripGalleryLayout: tripBannerSelected.value,
         });
         toast.success("Saved!");

@@ -11,6 +11,7 @@ use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\CustomForm;
+use App\Models\Gallery;
 use App\Notifications\CustomDomainRequestMail;
 use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
@@ -29,6 +30,8 @@ use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class AgencyController extends Controller
 {
@@ -410,14 +413,50 @@ class AgencyController extends Controller
                 ['value' => ($request->itineraryToggle ?? false)]
             );
 
-                 //            update gallery  layout
-                 AgencyValue::query()
-                 ->updateOrCreate(
-                     ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
-                     ['value' => $request->tripGalleryLayout]
-                 );
-
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function saveGalleryLayout(Request $request)
+    {
+        try {
+            /*
+             * Auth user Agency
+             */
+            $agency = userAgency();
+            //update gallery  layout
+            AgencyValue::query()
+            ->updateOrCreate(
+                ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
+                ['value' => $request->tripGalleryLayout]
+            );
+            if ($request->tripGalleryLayout == 'trip-gallery-three') {
+                $galleries = Gallery::where('agency_id', $agency->id)->get();
+                foreach ($galleries as $image) {
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
+                    if (file_exists($fileLocation)) {
+                        if (file_exists('storage/thumbnails/' . $image->image)) {
+                            unlink('storage/thumbnails/' . $image->image);
+                        }
+                        $file = file_get_contents($fileLocation);
+                        $manager = new ImageManager(new Driver());
+                        $thumbnailImage = $manager->read($file);
+                        $thumbnailImage->resize(279, 371, function ($constraint) {
+                            $constraint->aspectRatio();
+                        });
+                        $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                        $thumbnailImage->save($thumbnailPath);
+
+                        $image->thumbnail = $thumbnailPath;
+                    } else {
+                        $image->thumbnail = null;
+                    }
+                    $image->save();
+                }
+            }
+            return ApiResponse::success([], 'Gallery layout saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
