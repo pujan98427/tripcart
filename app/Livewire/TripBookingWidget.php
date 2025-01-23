@@ -22,7 +22,6 @@ class TripBookingWidget extends Component
     public $contact_name = '';
     public $contact_desc = '';
     public $contact_img = '';
-    public $contact_icon = '';
 
     public $isChooseDateButtonEnabled = false;
 
@@ -44,7 +43,6 @@ class TripBookingWidget extends Component
         $contact_name,
         $contact_desc,
         $contact_img,
-        $contact_icon
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
         $this->tripType                       = $tripType;
@@ -66,7 +64,6 @@ class TripBookingWidget extends Component
         $this->contact_name                   = $contact_name;
         $this->contact_desc                   = $contact_desc;
         $this->contact_img                    = $contact_img;
-        $this->contact_icon                   = $contact_icon;
     }
 
     public function render()

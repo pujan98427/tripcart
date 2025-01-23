@@ -165,26 +165,8 @@
                         {{ $contact_desc }}
                     </p>
                 @endif
-                <a href="tel:{{ $contact_number }}" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
-                    @switch($contact_icon)
-                        @case("whatsapp")
-                            <x-svgs.EasyIcon />
-
-                            @break
-                        @case("viber")
-                            <x-svgs.MediumIcon />
-    
-                            @break
-                        @case("Hard")
-                            <x-svgs.HardIcon />
-    
-                            @break
-                        @case("Challenging")
-                            <x-svgs.MediumIcon />
-    
-                            @break
-                        @default
-                    @endswitch
+                <a href="tel:{{ $contact_number }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                <x-svgs.WhatsappSvg/>
                     {{ $contact_number }}
                 </a>
             </div>

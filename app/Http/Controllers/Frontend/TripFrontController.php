@@ -197,7 +197,6 @@ class TripFrontController extends Controller
                         "contact_name"        => 'Sophia Reynolds',  
                         "contact_desc"        => 'Quick Help, Anytime!',  
                         "contact_img"         => 'test',
-                        "contact_icon"        => 'whatsapp' 
                     ]);
                 }
             }

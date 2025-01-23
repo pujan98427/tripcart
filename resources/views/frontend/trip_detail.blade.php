@@ -110,7 +110,6 @@
                                 :contact_name="$contact_name"
                                 :contact_desc="$contact_desc"
                                 :contact_img="$contact_img"
-                                :contact_icon="$contact_icon"
                             />
                         </div>
                     </div>
@@ -263,7 +262,6 @@
                         :contact_name="$contact_name"
                         :contact_desc="$contact_desc"
                         :contact_img="$contact_img"
-                        :contact_icon="$contact_icon"
                     />
 
                 </div>
