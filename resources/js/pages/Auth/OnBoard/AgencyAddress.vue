@@ -25,7 +25,7 @@ interface ErrorInterface {
     zipCode?: Array<string>;
 }
 const validationError = ref<ErrorInterface>({});
-
+const selectedPhoneCode = ref(null);
 const formData = ref({
     country: null,
     streetAddress: "",
@@ -123,6 +123,14 @@ async function getCountryCode(e = null, value = null) {
 
     selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
+    // let code = selectedCode.value[0];
+    // // console.log(code.id);
+
+    // let country = store.countries.find((i) => i.id === code.id);
+    // formData.value.country = country.id;
+    // // console.log(country);
+    // // let country = store.countries.find((i) => i.id === formData.value.country);
+
     if (selectedCode.value.length) {
         formData.value.phone_code = "+" + input;
     }
@@ -196,14 +204,31 @@ async function getCountryCode(e = null, value = null) {
                                 @keypress="getCountryCode"
                             />
                             <div
-                                class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
+                                class="absolute inset-y-0 start-0 flex items-center z-20 ps-4"
+                                :class="
+                                    selectedCode && selectedCode.length > 1
+                                        ? ''
+                                        : 'pointer-events-none'
+                                "
                             >
-                                <span
-                                    class="mb-1"
+                                <template
                                     v-if="selectedCode && selectedCode.length"
                                 >
-                                    {{ selectedCode[0].flag_emoji }}</span
-                                >
+                                    <span class="mb-1">
+                                        <select>
+                                            <option
+                                                v-for="(
+                                                    item, index
+                                                ) in selectedCode"
+                                                :key="index"
+                                                :value="index"
+                                                :selected="index === 0"
+                                            >
+                                                {{ item.flag_emoji }}
+                                            </option>
+                                        </select>
+                                    </span>
+                                </template>
                             </div>
                         </div>
                         <Input
