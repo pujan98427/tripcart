@@ -49,7 +49,7 @@ class TripBookingWidget extends Component
         $this->review_count                   = $review_count;
         $this->preview                        = $preview;
         $this->rating_value                   = $rating_value ? round($rating_value, 1) : 0;
-        if ($this->pricing['starting_price']) {
+        if (($this->pricing['starting_price']) ?? false) {
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }
     }
