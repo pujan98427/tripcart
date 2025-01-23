@@ -144,6 +144,53 @@
         </x-button>
         @endif
     </div>
+    @if ($contact_number)
+    <div class="bg-[rgb(var(--white-color))] mt-8 px-6 py-8 rounded-[32px] shadow-6 border border-[rgb(var(--base-color-20))]">
+        <div class="grid gap-3 text-center text-[rgb(var(--base-color-100))]">
+            @if ($contact_img)
+            <img
+                loading="lazy"
+                src="/images/blocks/blog/blog-5.jpg"
+                class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
+            />
+            @endif
+            @if ($contact_name)
+                <span class="text-tc_base font-semibold leading-7">
+                    {{ $contact_name }}
+                </span>
+            @endif
+            <div class="space-y-1">
+                @if ($contact_desc)
+                    <p class="text-tc_sm leading-6 ">
+                        {{ $contact_desc }}
+                    </p>
+                @endif
+                <a href="tel:{{ $contact_number }}" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                    @switch($contact_icon)
+                        @case("whatsapp")
+                            <x-svgs.EasyIcon />
+
+                            @break
+                        @case("viber")
+                            <x-svgs.MediumIcon />
+    
+                            @break
+                        @case("Hard")
+                            <x-svgs.HardIcon />
+    
+                            @break
+                        @case("Challenging")
+                            <x-svgs.MediumIcon />
+    
+                            @break
+                        @default
+                    @endswitch
+                    {{ $contact_number }}
+                </a>
+            </div>
+        </div>
+    </div>
+    @endif
     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
     <div class="space-y-8 booking-review-widget mt-10">
         @if ($tripadvisor_reviews)

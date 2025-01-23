@@ -106,6 +106,11 @@
                                 :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count"
                                 :rating_value="$rating_value"
+                                :contact_number="$contact_number"
+                                :contact_name="$contact_name"
+                                :contact_desc="$contact_desc"
+                                :contact_img="$contact_img"
+                                :contact_icon="$contact_icon"
                             />
                         </div>
                     </div>
@@ -254,6 +259,11 @@
                         :trustpilot_reviews="$trustpilot_reviews"
                         :review_count="$review_count"
                         :rating_value="$rating_value"
+                        :contact_number="$contact_number"
+                        :contact_name="$contact_name"
+                        :contact_desc="$contact_desc"
+                        :contact_img="$contact_img"
+                        :contact_icon="$contact_icon"
                     />
 
                 </div>

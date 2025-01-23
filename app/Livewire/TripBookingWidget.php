@@ -18,6 +18,11 @@ class TripBookingWidget extends Component
     public $trustpilot_reviews;
     public $review_count;
     public $rating_value;
+    public $contact_number = '';
+    public $contact_name = '';
+    public $contact_desc = '';
+    public $contact_img = '';
+    public $contact_icon = '';
 
     public $isChooseDateButtonEnabled = false;
 
@@ -34,7 +39,12 @@ class TripBookingWidget extends Component
         $trustpilot_reviews,
         $review_count,
         $rating_value,
-        $preview = false
+        $preview = false,
+        $contact_number,
+        $contact_name,
+        $contact_desc,
+        $contact_img,
+        $contact_icon
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
         $this->tripType                       = $tripType;
@@ -52,6 +62,11 @@ class TripBookingWidget extends Component
         if (($this->pricing['starting_price']) ?? false) {
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }
+        $this->contact_number                 = $contact_number;
+        $this->contact_name                   = $contact_name;
+        $this->contact_desc                   = $contact_desc;
+        $this->contact_img                    = $contact_img;
+        $this->contact_icon                   = $contact_icon;
     }
 
     public function render()

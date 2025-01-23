@@ -192,7 +192,12 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
-                        "tripId"              => $trip['id']
+                        "tripId"              => $trip['id'],
+                        "contact_number"      => '+977-9812345678',  
+                        "contact_name"        => 'Sophia Reynolds',  
+                        "contact_desc"        => 'Quick Help, Anytime!',  
+                        "contact_img"         => 'test',
+                        "contact_icon"        => 'whatsapp' 
                     ]);
                 }
             }
