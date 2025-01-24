@@ -493,8 +493,8 @@ onBeforeMount(async () => {
                                 </div>
                                 <div class=" w-full">
                                     <select-file ref="agentImage" @file-selected="selectAgentPhoto" class="!z-[9999999]" />
-                                    <div class="mt-1" v-if="!selectedImage && displayWhatsAppInfo">
-                                        <div class="rounded p-4 cursor-pointer text-center border border-dark w-full"
+                                    <div v-if="!selectedImage && displayWhatsAppInfo">
+                                        <div class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
                                              @click="$refs.agentImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
@@ -504,11 +504,11 @@ onBeforeMount(async () => {
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="mt-2" v-if="selectedImage && displayWhatsAppInfo">
-                                        <div class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
-                                            <img :src="selectedImage.path" class="rounded-lg w-full h-full object-cover object-center" />
+                                    <div class="flex items-center justify-start gap-3" v-if="selectedImage && displayWhatsAppInfo">
+                                        <div class="group">
+                                            <img :src="selectedImage.path" class="rounded-full w-14 h-14 object-cover object-center aspect-square" />
                                         </div>
-                                        <div class="mt-4 flex items-center justify-center gap-4">
+                                        <div class="flex items-center justify-center gap-4">
                                             <Button @click="$refs.agentImage.openDialog()">
                                                 Replace
                                             </Button>
