@@ -13,6 +13,7 @@ use App\Models\CustomPayment\CustomInvoiceTraveler;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\PaymentGateway;
 use App\Traits\AgencyHomePage;
+use Illuminate\Support\Facades\DB;
 
 class CustomPaymentService
 {
@@ -26,7 +27,23 @@ class CustomPaymentService
      */
     public function filters($request)
     {
-        $payments = CustomPayment::filterByUserAgency()->with(['booking.leadTraveler', 'booking.leadTraveler', 'invoice.leadTraveler'])->orderByDesc('created_at')->paginate(10);
+        $searchKey = $request->has('search_key')?$request->search_key:'';
+        $payments = CustomPayment::filterByUserAgency()->with(['booking.leadTraveler', 'invoice.leadTraveler'])
+            ->where(function ($query) use ($searchKey) {
+                $query->when($searchKey, function ($query, $searchKey) {
+                    $query->whereHas('booking.leadTraveler', function ($q) use ($searchKey) {
+                        $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
+                    })
+                    ->orWhereHas('invoice.leadTraveler', function ($q) use ($searchKey) {
+                        $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
+                    })
+                    ->orWhereHas('booking.trip', function ($q) use ($searchKey) {
+                        $q->where('name', 'like', '%' . $searchKey . '%');
+                    })
+                    ->orWhere('amount', 'like', '%' . $searchKey . '%');
+                });
+            })
+            ->orderByDesc('created_at')->paginate(10);
         return CustomPaymentResources::collection($payments);
     }
     public function show(string $paymentFlag): array

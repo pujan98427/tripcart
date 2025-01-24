@@ -22,7 +22,7 @@ const debounceFn = useDebounceFn(() => {
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_booking: "",
+    search_key: "",
     sort_by: "id",
     sort_type: "desc",
 });
@@ -45,12 +45,12 @@ const emptyMessage = ref({
 async function fetchBookings() {
     try {
         isLoading.value = true;
-        const response = await customBookingLists({ params: filters.value });
+        const response = await customBookingLists({ ...filters.value });
         bookings.value = response.data;
         if (
             filters.value.page != 1 &&
             response.data.length < 1 &&
-            filters.value.search_booking.length > 0
+            filters.value.search_key.length > 0
         ) {
             isLoading.value = true;
             filters.value.page = 1;
@@ -64,9 +64,9 @@ async function fetchBookings() {
         isLoading.value = false;
         if (
             bookings.value.data.length < 1 &&
-            filters.value.search_booking.length > 0
+            filters.value.search_key.length > 0
         ) {
-            emptyMessage.value.title = `${filters.value.search_booking} doesn't exist`;
+            emptyMessage.value.title = `${filters.value.search_key} doesn't exist`;
         }
     }
 }
@@ -100,7 +100,7 @@ function paginationData(pagination_param, page_no) {
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
                         <SearchField
-                            v-model="filters.search_booking"
+                            v-model="filters.search_key"
                             class="max-w-[320px]"
                         />
                     </div>
