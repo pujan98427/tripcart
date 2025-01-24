@@ -5,7 +5,6 @@ import List from "@editorjs/list";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
@@ -33,7 +32,6 @@ const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const { emitEvent, onEvent, offEvent } = useEventBus();
-const apiResource = apiResourceStatus();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -180,12 +178,9 @@ const emits = defineEmits<{
 }>();
 
 const saveItineraries = async (payload: any): void => {
-    if (apiResource.hitStatus("tour-itinerary-update")) {
-        return;
-    }
-    apiResource.keepHit("tour-itinerary-update", { timeout: 0, state: true });
+    let showToast = true;
+    let isCatchError = false;
     try {
-        let showToast = true;
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if (typeof payload == "object") {
@@ -210,27 +205,18 @@ const saveItineraries = async (payload: any): void => {
             itineraries: itinerariesList.value,
             is_published: is_published,
         });
-        apiResource.keepHit("tour-itinerary-update", {
-            timeout: 1000,
-            state: false,
-        });
         if (!is_updated) {
             checkIfTripExists(generalTrip.value?.slug ?? "");
-        }
-        if (showToast) {
-            // toast.success("Saved successfully");
-            emitEvent("tripSavedEventHandler");
-        }
+        }        
     } catch (error) {
-        apiResource.keepHit("tour-itinerary-update", {
-            timeout: 0,
-            state: false,
-        });
+        isCatchError=true;
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
-    }
-    finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast && !isCatchError) {
+            emitEvent("tripSavedEventHandler");
+        }
     }
 };
 

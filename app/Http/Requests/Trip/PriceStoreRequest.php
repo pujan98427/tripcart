@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Trip;
 
 use App\Enums\DepositType;
+use App\Enums\GroupDiscountType;
 use App\Enums\SellingType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,23 +27,29 @@ class PriceStoreRequest extends FormRequest
     {
         $input = $this->all();
         return [
-            'pricing.*.for' => ['required', 'string'],
-            'pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
-            'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
-            'pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
-            'pricing.*.minPax' => ['required', 'integer', 'min:1', function ($attribute, $value, $fail) {
-                $index = explode('.', $attribute)[1];
-                $currentIndexMaxPax = $this->input("pricing." . $index . ".maxPax");
-                if ($currentIndexMaxPax && $value > $currentIndexMaxPax) {
-                    $fail('Min pax must be less than max pax');
+            'pricing.*.for'                  => ['required', 'string'],
+            'pricing.*.sellingPrice'         => ['required', 'numeric', 'min:0'],
+            'pricing.*.sellingType'          => ['required', 'string', Rule::in(SellingType::toArray())],
+            'pricing.*.crossedPrice'         => ['nullable', 'numeric', 'min:0'],
+            'pricing.*.minPax'               => [
+                'required', 'integer', 'min:1', function ($attribute, $value, $fail) {
+                    $index              = explode('.', $attribute)[1];
+                    $currentIndexMaxPax = $this->input("pricing.".$index.".maxPax");
+                    if ($currentIndexMaxPax && $value > $currentIndexMaxPax) {
+                        $fail('Min pax must be less than max pax');
+                    }
                 }
-            }],
-            'pricing.*.maxPax' => ['nullable'],
+            ],
+            'pricing.*.maxPax'               => ['nullable'],
             'pricing.*.groupDiscountEnabled' => ['required', 'boolean'],
-            'pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
-            'pricing.*.discounts.*.max' => ['nullable', 'integer', 'min:2'],
-            'pricing.*.discounts.*.amount' => ['nullable', 'numeric', 'min:0'],
-            'deposit_value' => [
+            'pricing.*.groupDiscountType'    => ['required_if:pricing.*.groupDiscountEnabled,true', 'string', Rule::in(GroupDiscountType::toArray())],
+            'pricing.*.discounts.*.min'      => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_RANGE_DISCOUNT->value, 'integer', 'min:1'],
+            'pricing.*.discounts.*.max'      => ['nullable', 'integer', 'min:2'],
+            'pricing.*.discounts.*.amount'   => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_RANGE_DISCOUNT->value],
+            'pricing.*.groupSizeDiscounts.*.group_name' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value,],
+            'pricing.*.groupSizeDiscounts.*.group_size' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value],
+            'pricing.*.groupSizeDiscounts.*.amount' => ['required_if:pricing.*.groupDiscountType,'.GroupDiscountType::GROUP_SIZE_DISCOUNT->value],
+            'deposit_value'                  => [
                 'nullable',
                 'numeric',
                 'min:0',
@@ -58,17 +65,37 @@ class PriceStoreRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'pricing.*.for' => 'price category',
-            'pricing.*.sellingPrice' => 'selling price',
-            'pricing.*.sellingType' => 'selling type',
-            'pricing.*.crossedPrice' => 'crossed price',
-            'pricing.*.minPax' => 'min pax',
-            'pricing.*.maxPax' => 'max pax',
-            'pricing.*.groupDiscountEnabled' => 'group discount',
-            'pricing.*.discounts.*.min' => 'minimum number of person',
-            'pricing.*.discounts.*.max' => 'maximum number of person',
-            'pricing.*.discounts.*.amount' => 'amount',
-            'deposit_value' => 'deposit amount',
+            'pricing.*.for'                             => 'price category',
+            'pricing.*.sellingPrice'                    => 'selling price',
+            'pricing.*.sellingType'                     => 'selling type',
+            'pricing.*.crossedPrice'                    => 'crossed price',
+            'pricing.*.minPax'                          => 'min pax',
+            'pricing.*.maxPax'                          => 'max pax',
+            'pricing.*.groupDiscountEnabled'            => 'group discount',
+            'pricing.*.discounts.*.min'                 => 'minimum number of person',
+            'pricing.*.discounts.*.max'                 => 'maximum number of person',
+            'pricing.*.discounts.*.amount'              => 'amount',
+            'pricing.*.groupSizeDiscounts.*.group_name' => 'group name',
+            'pricing.*.groupSizeDiscounts.*.group_size' => 'group size',
+            'pricing.*.groupSizeDiscounts.*.amount'     => 'amount',
+            'deposit_value'                             => 'deposit amount',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'pricing.*.minPax.min'                                  => 'The min pax must be at least 1.',
+            'pricing.*.discounts.*.min.min'                         => 'The minimum number of person must be at least 1.',
+            'pricing.*.discounts.*.max.min'                         => 'The maximum number of person must be at least 2.',
+            'pricing.*.discounts.*.amount.min'                      => 'The amount must be at least 0.',
+            'pricing.*.groupSizeDiscounts.*.group_size.min'         => 'The group size must be at least 1.',
+            'pricing.*.groupSizeDiscounts.*.amount.min'             => 'The amount must be at least 0.',
+            'pricing.*.groupSizeDiscounts.*.amount.required_if'     => 'The amount field is required.',
+            'pricing.*.groupSizeDiscounts.*.group_name.required_if' => 'The group name field is required.',
+            'pricing.*.groupSizeDiscounts.*.group_name.string'      => 'The group name must be a string.',
+            'pricing.*.groupSizeDiscounts.*.group_size.required_if' => 'The group size field is required.',
+
         ];
     }
 }

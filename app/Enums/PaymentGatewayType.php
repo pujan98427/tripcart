@@ -10,4 +10,5 @@ enum PaymentGatewayType: string
     case BANK_TRANSFER = 'bank_transfer';
     case CYBERSOURCE = 'cybersource';
     case NABIL_BANK = 'nabil_bank';
+    case AUTHORIZE_NET = 'authorize_net';
 }

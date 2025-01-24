@@ -10,6 +10,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\CustomPayment\CustomPaymentController;
@@ -329,6 +330,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      * Booking APIs
      */
     Route::get('bookings', [BookingController::class, 'index']);
+    Route::get('bookings/upcoming-tours', [BookingController::class, 'getUpcomingTours']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
     Route::put('bookings/{slug}/mark-as-complete', [BookingController::class, 'markAsComplete']);
@@ -487,5 +489,13 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
         Route::post('/{payment_type}', 'store');
         Route::post('/{payment_type}/{booking_code}', 'update');
+    });
+    Route::prefix('coupon')->group(function () {
+        Route::get('/list', [CouponController::class, 'index']);
+        Route::post('/save', [CouponController::class, 'store']);
+        Route::get('/get/{id}', [CouponController::class, 'display']);
+        Route::get('/check-coupon-unique/{coupon}', [CouponController::class, 'checkUniqueCoupon']);
+        Route::get('/get-create-meta', [CouponController::class, 'getCreateMeta']);
+        Route::post('/delete-coupon', [CouponController::class, 'deleteCoupon']);
     });
 });

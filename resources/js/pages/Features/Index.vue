@@ -17,6 +17,9 @@ import {
     updateStatus,
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
+import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
+import HardIconSvg from "@/svgs/HardIconSvg.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -25,6 +28,7 @@ const enabledFeatures = ref({
     custom_script: false,
     custom_css: false,
     reCaptcha: false,
+    group_size: false,
 });
 
 onMounted(() => {
@@ -80,13 +84,13 @@ const updateFeatureStatus = (section, value) => {
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <ReverseRightSvg class="text-primary-100"/>
-                                    <h3 class="  mt-2">Redirection</h3>
+                                    <h3 class="mt-2">Redirection</h3>
                                     <p class="mt-2 text-sm text-base-70">Easily manage the redirection for your website to fix errors and boosts site ranking.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
-                                
+
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect', enabledFeatures.redirection)" /> 
+                                    <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect', enabledFeatures.redirection)" />
                                     <router-link v-if="enabledFeatures.redirection" :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
@@ -95,11 +99,11 @@ const updateFeatureStatus = (section, value) => {
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <CodeBrowserSvg class="text-primary-100"/>
-                                    <h3 class="  mt-2">Custom Scripts</h3>
+                                    <h3 class="mt-2">Custom Scripts</h3>
                                     <p class="mt-2 text-sm text-base-70">Add custom scripts to header, body and footer of your website.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
-                                
+
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script', enabledFeatures.custom_script)" />
                                     <router-link v-if="enabledFeatures.custom_script" :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
@@ -111,31 +115,47 @@ const updateFeatureStatus = (section, value) => {
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <CssSvg class="text-primary-100"/>
-                                    <h3 class="  mt-2">Custom CSS</h3>
+                                    <h3 class="mt-2">Custom CSS</h3>
                                     <p class="mt-2 text-sm text-base-70">Add custom CSS to override your site's default styling.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
-                                
+
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css', enabledFeatures.custom_css)" /> 
+                                    <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css', enabledFeatures.custom_css)" />
                                     <router-link v-if="enabledFeatures.custom_css"  :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" >Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
-                            
+
                             <!-- //ReCaptcha -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <reCaptchaSvg class="text-primary-100"/>
-                                    <h3 class="  mt-2">reCaptcha Integration</h3>
+                                    <h3 class="mt-2">reCaptcha Integration</h3>
                                     <p class="mt-2 text-sm text-base-70">Add reCaptcha to protect forms from bots and spam submission.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
-                                
+
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha', enabledFeatures.reCaptcha)" /> 
+                                    <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha', enabledFeatures.reCaptcha)" />
                                     <router-link v-if="enabledFeatures.reCaptcha" :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                     <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
+                                </div>
+                            </div>
+
+                            <!-- Group Size -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <UserCircleSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Group Size</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature allows you to define group sizes for your tours.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.group_size" @update:model-value="updateFeatureStatus('group_size', enabledFeatures.group_size)" />
+<!--                                    <router-link v-if="enabledFeatures.group_size" :to="{ name: 'group-size' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>-->
+<!--                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>-->
                                 </div>
                             </div>
 

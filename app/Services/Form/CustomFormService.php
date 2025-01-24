@@ -51,7 +51,7 @@ class CustomFormService
         }
     }
 
-    public function showClient($inquiryForm)
+    public function showClient($inquiryForm, $soldOutForm=null)
     {
         try {
             $form = CustomForm::query()
@@ -72,6 +72,7 @@ class CustomFormService
                     ->with('customFormFields', $form->fields)
                     ->with('siteKey',$siteKey)
                     ->with('recaptchaVersion',$recaptchaVersion)
+                    ->with('soldOutForm',$soldOutForm)
                     ->render();
                 return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
             }

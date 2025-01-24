@@ -22,7 +22,7 @@
 
 </head>
 
-<body class="antialiased trip-search">
+<body class="antialiased trip-search  {{'trip_category-'. $title??''}}" id="{{'trip_category-'. $title??''}}">
     @if($customHeaders && $customHeaders->custom_scripts_body)
         {!! json_decode($customHeaders->custom_scripts_body) !!}
     @endif

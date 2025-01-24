@@ -11,9 +11,7 @@ import { onMounted,onUnmounted, ref, reactive, watch } from "vue";
 import {useRouter} from "vue-router";
 import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
@@ -70,11 +68,9 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 const createMapSetting = async (payload:any): void => {
+    let showToast = true;
+    let isCatchError = false;
     try{
-        if(apiResource.hitStatus('tour-map-update')){
-            return;
-        }
-        apiResource.keepHit('tour-map-update',{timeout:0,state:true})
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("title", map.value?.title?? "");
@@ -88,7 +84,7 @@ const createMapSetting = async (payload:any): void => {
         ) {
             form.append("previous_image_id", map.value.originalImageId ?? "");
         }
-        let showToast = true;
+        
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
@@ -97,20 +93,17 @@ const createMapSetting = async (payload:any): void => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
-        apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if(showToast){
-            // toast.success("Saved successfully");
+        }        
+    }catch (error) {
+        isCatchError=true
+        validationError.value = error.response.data.errors;
+    } finally {
+        tripStore.$resetLoading()
+        if(showToast && !isCatchError){
             emitEvent('tripSavedEventHandler');
         }
-    }catch (error) {
-        apiResource.keepHit('tour-map-update',{timeout:0,state:false})
-        validationError.value = error.response.data.errors;
-    }
-    finally{
-        tripStore.$resetLoading()
     }
 };
 

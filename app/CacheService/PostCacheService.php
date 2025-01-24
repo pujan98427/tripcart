@@ -148,7 +148,7 @@ class PostCacheService extends BaseCacheService
         $this->redisService->delete($model->slug);
         $this->redisService->flushAll('paginated_posts_*');
         $this->redisService->flushAll('posts_*');
-
+        $this->redisService->flushAll('homepage-post-list-*');
         $this->cacheAllPosts($model->agency_id);
     }
 }

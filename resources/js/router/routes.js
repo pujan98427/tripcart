@@ -246,12 +246,21 @@ let routes = [
         meta: {
             title: "Custom Payment",
         },
-    },{
+    },
+    {
         path: "/custom/payment/:code",
         name: "custom-payment-update",
         component: importPageFromDir("CustomPayment", "Create"),
         meta: {
             title: "Custom Payment",
+        }
+    },
+    {
+        path: "/bookings/upcoming-tours",
+        name: "upcoming-tours",
+        component: importPageFromDir("Booking", "UpcomingTours"),
+        meta: {
+            title: "Upcoming Tours",
         },
     },
     {
@@ -412,6 +421,32 @@ let routes = [
         meta: {
             title: "Agencies",
             auth: true,
+        },
+    },
+    {
+        path: "/coupons",
+        name: "coupons",
+        component: importPageFromDir("Coupons", "Index"),
+        meta: {
+            title: "Coupons",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/create",
+        name: "create-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Create Coupon",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/edit/:id",
+        name: "edit-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Update Coupon",
         },
     },
 ];
