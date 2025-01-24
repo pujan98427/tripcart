@@ -39,7 +39,7 @@ const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
 const rooms = ref([]);
-const booking_fee = ref([]);
+const booking_fee = ref<BookingFee>([]);
 const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
@@ -128,6 +128,13 @@ interface PriceDetails {
     label: string;
     price: number;
     cost: number;
+}
+
+interface BookingFee {
+    amount: number;
+    label: string;
+    show_booking_fee: boolean;
+    tooltip: string;
 }
 
 interface PriceCategories {
@@ -1299,27 +1306,27 @@ const markAsComplete = (): void => {
                                         </div>
 
                                         <!-- Booking Fee Section -->
-                                        <div v-if="booking_fee" class="flex items-center justify-between">
+                                        <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
                                             <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                               {{ booking_fee.label }}
-                                              <span
+                                                <span
                                                   v-if="booking_fee.tooltip"
                                                   class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
-                                              >
-                                                  <HelpToolSvg />
-                                                <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                 >
-                                                  <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
-                                                <span>
-                                                    {{ booking_fee.tooltip }}
-                                                  </span>
+                                                   <HelpToolSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                    <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                        <span>
+                                                        {{ booking_fee.tooltip }}
+                                                    </span>
+                                                    </span>
                                                 </span>
-                                                </span>
-                                                </span>
-                                                <strong class="font-semibold text-base-100 text-sm">
-                                                    {{ currency }}{{ booking_fee.amount }}
-                                                </strong>
+                                            </span>
+                                            <strong class="font-semibold text-base-100 text-sm">
+                                                {{ currency }}{{ booking_fee.amount }}
+                                            </strong>
                                         </div>
                                         
                                         <div v-if="booking.coupon_discount" class="flex items-center justify-between">
