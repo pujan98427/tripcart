@@ -241,7 +241,7 @@
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
                 const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
-                let matchedDate = this.datePricesFlatMap.filter(item => item.available >= totalTravelers).find((item) => {
+                let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
@@ -260,7 +260,7 @@
                     timeSlots: timeSlots,
                     booking: booking,
                     priceCategories: priceCategories,
-                });                
+                });
             },
             getNoOfDays() {
                 let daysInMonth = new Date(
@@ -303,7 +303,7 @@
                 const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
 
                 // Step 2: Filter datePricesFlatMap based on availability
-                const filteredDates = this.datePricesFlatMap.filter(item => item.available >= totalTravelers);
+                const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
 
                 // Step 3: Calculate prices for each date based on priceCategories
                 const datePricesByTravelers = filteredDates.map(date => {
