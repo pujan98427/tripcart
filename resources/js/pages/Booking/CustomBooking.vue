@@ -185,8 +185,8 @@ function paginationData(pagination_param, page_no) {
                                                                 },
                                                             }"
                                                         >
-                                                        #{{ index + 1 }}
-                                                    </router-link>           
+                                                        #{{ bookings.meta.total - ((bookings.meta.current_page - 1) * bookings.meta.per_page + index) }}
+                                                    </router-link>
                                                 </td>
 
                                                 <td
@@ -269,7 +269,7 @@ function paginationData(pagination_param, page_no) {
                                                             }"
                                                         >
                                                         #{{ index + 1 }}
-                                                    </router-link>                                                    
+                                                    </router-link>
                                                 </td>
 
                                                 <td

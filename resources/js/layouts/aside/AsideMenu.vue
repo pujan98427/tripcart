@@ -243,6 +243,13 @@ const allMenuItems = [
     },
     {
         type: "LEVEL_1",
+        label: "Custom Payment",
+        icon: PieChartSvg,
+        to: { name: "custom-payment" },
+        activeRoutes: ["custom-payment-create"],
+    },
+    {
+        type: "LEVEL_1",
         label: "Leads",
         icon: FileSvg,
         to: { name: "leads" },
