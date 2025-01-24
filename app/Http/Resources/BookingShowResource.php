@@ -90,7 +90,7 @@ class BookingShowResource extends JsonResource
             'amount'                     => $this->amount,
             'manually_completed'         => $this->manually_completed,
             'manually_completed_by_user' => $this->manuallyCompletedByUser ? $this->manuallyCompletedByUser->full_name : null,
-            'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('d M, Y') : null,
+            'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('F d, Y') : null,
             'coupon_discount'            => $this->coupon_discount,
         ];
     }
