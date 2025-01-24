@@ -1033,15 +1033,16 @@
                                                     @if ($trip->defaultPrice)
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-
-                                                                <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
-                                                                     {{ $translations['Price/day'] }}
-                                                                </p>
-                                                                <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))]">
-                                                                    @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
-                                                                    @endif
-                                                                </strong>
+                                                                @if($trip->type!="single day")
+                                                                    <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
+                                                                        {{ $translations['Price/day'] }}
+                                                                    </p>
+                                                                    <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
+                                                                        @if ($trip->defaultPrice !== null && $trip->duration_value_day)
+                                                                            {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        @endif
+                                                                    </strong>
+                                                                @endif
                                                                 <p class="mt-2 text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
