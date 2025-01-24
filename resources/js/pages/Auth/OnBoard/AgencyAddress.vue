@@ -197,38 +197,37 @@ async function getCountryCode(e = null, value = null) {
                                 v-model="formData.phone_code"
                                 type="text"
                                 name="hs-leading-icon"
-                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded text-sm openInput focus:border-secondary-100"
+                                class="max-w-[90px] w-full  !rounded-r-[0] py-3  rounded text-sm openInput focus:border-secondary-100"
+                                :class="selectedCode?.length > 1 ? '!pl-11 !pr-2':'!pl-9 !pr-4'"
                                 placeholder="Code"
                                 @keyup="getCountryCode"
                                 @keydown="getCountryCode"
                                 @keypress="getCountryCode"
                             />
                             <div
-                                class="absolute inset-y-0 start-0 flex items-center z-20 ps-4"
+                                class="absolute inset-y-0 start-0 flex items-center z-20 "
                                 :class="
                                     selectedCode && selectedCode.length > 1
-                                        ? ''
-                                        : 'pointer-events-none'
+                                        ? 'ps-1'
+                                        : 'pointer-events-none ps-2'
                                 "
                             >
-                                <template
-                                    v-if="selectedCode && selectedCode.length"
-                                >
-                                    <span class="mb-1">
-                                        <select>
-                                            <option
-                                                v-for="(
-                                                    item, index
-                                                ) in selectedCode"
-                                                :key="index"
-                                                :value="index"
-                                                :selected="index === 0"
-                                            >
-                                                {{ item.flag_emoji }}
-                                            </option>
-                                        </select>
-                                    </span>
-                                </template>
+                                <span class="mb-1" v-if="selectedCode && selectedCode.length">
+                                    <select class=" bg-transparent focus:!outline-none focus:!shadow-none"
+                                    :class="selectedCode.length > 1 ?'':'appearance-none'">
+                                    <template v-for="(
+                                                item, index
+                                            ) in selectedCode">
+                                        <option
+                                            :value="index"
+                                            :selected="index === 0"
+                                        >
+                                            {{ item.flag_emoji }}
+                                        </option>
+
+                                    </template>
+                                    </select>
+                                </span>
                             </div>
                         </div>
                         <Input
