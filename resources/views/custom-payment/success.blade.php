@@ -221,9 +221,9 @@
                 <div class="max-w-[603px] px-6 mx-auto">
                     <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                     <h2 class="text-tc_2xl mb-4">
-                        {{ $translations['Traveller'] }} 1:
+                        {{ $translations['Traveller'] }} 1
                         @if ($booking['lead_traveler'])
-                            {{ $translations['Lead Traveller'] }}
+                            ({{ $translations['Lead Traveller'] }})
                         @endif
                     </h2>
                     <div class="border-b border-[rgb(var(--base-color-30))]"></div>

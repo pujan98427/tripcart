@@ -586,15 +586,7 @@ const markAsComplete = (): void => {
                                             Traveller {{ index + 1 }}
                                             <template
                                                 v-if="!traveller.is_newly_added"
-                                            >
-                                                ({{
-                                                    index == 0
-                                                        ? "Lead Traveller"
-                                                        : traveller.child
-                                                            ? "Child"
-                                                            : "Adult"
-                                                }})
-                                            </template>
+                                            >({{ index == 0 ? "Lead Traveller" : traveller.child ? "Child" : "Adult" }})</template>
                                         </h4>
                                         <div class="">
                                             <label class="font-semibold">

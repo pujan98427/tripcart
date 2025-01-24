@@ -194,9 +194,9 @@
     <div class="border-b border-base-30 my-8"></div>
     @foreach ($booking->travellers as $traveller)
         <p>
-            <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}:</strong>
+            <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}</strong>
             @if ($traveller->email || $loop->index === 0)
-                <span class="text-tc_xl">Lead Traveller</span>
+                <span class="text-tc_xl">(Lead Traveller)</span>
             @endif
         </p>
         <div class="border-b border-base-30 mt-4 mb-6"></div>

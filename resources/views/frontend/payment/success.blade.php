@@ -490,9 +490,9 @@
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
                         ></div>
                         <h2 class="text-tc_2xl mb-4">
-                            {{ $translations['Traveller'] }} {{ $loop->iteration }}:
+                            {{ $translations['Traveller'] }} {{ $loop->iteration }}
                             @if ($traveller->email || $loop->index === 0)
-                                {{ $translations['Lead Traveller'] }}
+                                ({{ $translations['Lead Traveller'] }})
                             @endif
                         </h2>
                         <div
