@@ -41,7 +41,7 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
                     @if ( isset($gallery["thumbnail_image"]))
                         <img
                             @if(\Agent::isMobile()) loading="lazy" @endif
-                        class=" thumbnail max-h-[371px]  object-cover cursor-pointer tour-image "
+                        class=" thumbnail max-h-[371px] [height:revert-layer]  cursor-pointer tour-image "
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
@@ -50,7 +50,7 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
                         />
                     @else
                         <img
-                            class=" thumbnail max-h-[371px] object-cover cursor-pointer tour-image "
+                            class=" thumbnail max-h-[371px] [height:revert-layer]  cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
