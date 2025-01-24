@@ -63,6 +63,7 @@ abstract class Payment
             'payment_gateway_id' => $this->paymentGateway->id,
             'status' => $status,
             'token' => $token,
+            'currency' => agency('currency'),
         ])->save();
         $this->booking = $this->booking->refresh();
         return $this->booking;
