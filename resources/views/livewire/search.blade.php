@@ -1043,7 +1043,7 @@
                                                                         @endif
                                                                     </strong>
                                                                 @endif
-                                                                <p class="mt-2 text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
+                                                                <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
                                                                     @else
