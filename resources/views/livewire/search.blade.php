@@ -1050,14 +1050,14 @@
                                                                         {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
                                                                     @endif
                                                                 </p>
-                                                                <strong class="font-semibold actual-duration text-tc_sm">
+                                                                <p class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $trip->hours ? "$trip->hours hrs":""}}
                                                                         {{ $trip->minutes ? "$trip->minutes min":""}}
                                                                     @else
                                                                         {{ $trip->duration_value_day }}
                                                                     @endif
-                                                                </strong>
+                                                                </p>
                                                             </div>
 
                                                             <div class="md:max-w-[105px] price-info md:w-full md:text-right">
