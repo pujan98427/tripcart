@@ -19,6 +19,9 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Input from "@/components/Input.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
@@ -32,6 +35,23 @@ const roundOffDiscount = ref(1);
 const itineraryToggle = ref(0);
 const soldOutButtonLabel = ref("Sold Out");
 const buttonLabel = ref("Ask a Question");
+const displayWhatsAppInfo = ref(false);
+const whatsAppInfo = ref({
+    name: "",
+    photoId: "",
+    tagline: "",
+    number: "",
+});
+
+const selectedImage = ref(null);
+function selectAgentPhoto(image) {
+    selectedImage.value = image;
+    whatsAppInfo.value.photoId = image.id;
+}
+const removeSelectedImage = () => {
+    selectedImage.value = null;
+    whatsAppInfo.value.photoId = "";
+};
 
 async function getTripHighlight() {
     try {
@@ -91,6 +111,8 @@ async function submitForm() {
             sold_out_button_label: soldOutButtonLabel.value,
             roundOffDiscount: roundOffDiscount.value,
             itineraryToggle: itineraryToggle.value,
+            displayWhatsAppInfo: displayWhatsAppInfo.value,
+            whatsAppInfo: whatsAppInfo.value,
         });
         if (response) {
             toast.success("Saved!");
@@ -209,6 +231,8 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
+
+                        <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
                         <label
                             class="text-base font-semibold text-base-100 block"
@@ -262,6 +286,8 @@ onBeforeMount(async () => {
                                 />
                             </div>
                         </div>
+                        <!--end sold out form-->
+
                         <div class="border-t border-base-30 pb-2"></div>
                         <div class="flex md:items-center flex-col tablet-md:flex-row gap-4">
                             <div
@@ -359,6 +385,139 @@ onBeforeMount(async () => {
                                 </fieldset>
                             </div>
                         </div>
+
+                        <!-- whatsapp-->
+                        <div class="border-t border-base-30"></div>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Display WhatsApp Info
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <switch-toggle
+                                    v-model="displayWhatsAppInfo"/>
+                            </div>
+                        </div>
+
+                        <template v-if="displayWhatsAppInfo">
+
+                            <label
+                                class="text-base font-semibold text-base-100 block"
+                            >
+                                WhatsApp Quick Help
+                            </label>
+                            <subdued>
+                                These information display below the pricing section display on the right on the tour page.
+                            </subdued>
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Agent Name
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.name"
+                                        type="text"
+                                        placeholder="Enter Agent Name"
+                                    />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Tagline
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.tagline"
+                                        type="text"
+                                        placeholder="Enter Tagline"
+                                    />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        WhatsApp Number
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <Input
+                                        v-model="whatsAppInfo.number"
+                                        type="text"
+                                        placeholder="Enter WhatsApp Number"
+                                    />
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col items-center tablet-md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        class="text-sm font-semibold text-base-100 block"
+                                        for="email_address"
+                                    >
+                                        Agent Photo
+                                    </label>
+                                </div>
+                                <div class=" w-full">
+                                    <select-file ref="agentImage" @file-selected="selectAgentPhoto" class="!z-[9999999]" />
+                                    <div class="mt-1" v-if="!selectedImage && displayWhatsAppInfo">
+                                        <div class="rounded p-4 cursor-pointer text-center border border-dark w-full"
+                                             @click="$refs.agentImage.openDialog()">
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2" v-if="selectedImage && displayWhatsAppInfo">
+                                        <div class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
+                                            <img :src="selectedImage.path" class="rounded-lg w-full h-full object-cover object-center" />
+                                        </div>
+                                        <div class="mt-4 flex items-center justify-center gap-4">
+                                            <Button @click="$refs.agentImage.openDialog()">
+                                                Replace
+                                            </Button>
+
+                                            <Button :danger="true" @click="removeSelectedImage">
+                                                Delete
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <!--end whats app-->
+
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1
                                 v-if="submitting"
