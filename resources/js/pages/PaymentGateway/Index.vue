@@ -339,7 +339,7 @@ function selectThisImage(image, socialType = null) {
                                         </h3>
 
                                         <a
-                                            href="#"
+                                            href="https://tripcart.com/request-payment-gateway-integration/"
                                             target="_blank"
                                             class="group rounded text-sm border font-medium transition-all text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100 py-[11px] px-6 cursor-pointer"
                                         >
