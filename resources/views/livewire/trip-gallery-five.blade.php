@@ -1,35 +1,24 @@
 <div>
-    <div class="relative trip-gallery">
+    <div class="relative trip-gallery trip-gallery-five">
         <div
-            class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2 max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
+            class="  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
         >
-            @foreach ($slide_galleries as $index => $gallery)
+            @foreach ($slide_galleries->slice(0, 1) as $index => $gallery)
                 <a
-                    class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] main-image {{ $index >= 5 ? "hidden" : "" }}"
+                    class="relative image-link group text-center block  main-image "
                     aria-label="link"
                     data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}"
                 >
-                    @if ($index > 0 && isset($gallery["thumbnail_image"]))
+                  
                         <img
-                            @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
-                            src="{{ $gallery["thumbnail_image"] }}"
-                            width="{{ $gallery["image_width"] }}"
-                            height="{{ $gallery["image_height"] }}"
-                            alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                            title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                        />
-                    @else
-                        <img
-                            class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-full"
+                            class=" thumbnail  max-h-[640px] mx-auto object-cover cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
                             alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
                             title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
                         />
-                    @endif
 
                     <span
                         class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] custom-transition"

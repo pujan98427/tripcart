@@ -11,6 +11,8 @@ use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\CustomForm;
+use App\Models\Gallery;
+use App\Models\Galleryable;
 use App\Notifications\CustomDomainRequestMail;
 use App\Services\Booking\BookingService;
 use App\Services\CloudFlare;
@@ -29,6 +31,8 @@ use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class AgencyController extends Controller
 {
@@ -293,7 +297,7 @@ class AgencyController extends Controller
                 if (!blank($agency->cloudflare_zone_id)) {
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, [$agency->cloudflare_nameserver_1, $agency->cloudflare_nameserver_2]);
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
                 }
 
                 $agency->cloudflare_zone_id = null;
@@ -367,6 +371,12 @@ class AgencyController extends Controller
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
         return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
     }
+    public function getCustomizationData()
+    {
+        $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+        $tripGalleryLayout = $agencyValues->where('key', 'trip_gallery_layout')->first()->value ?? 'trip-gallery-default';
+        return ApiResponse::successObject([ 'tripGalleryLayout' => $tripGalleryLayout], 'Customization data fetched successfully');
+    }
 
     private function getForm($formClass)
     {
@@ -405,6 +415,45 @@ class AgencyController extends Controller
             );
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function saveGalleryLayout(Request $request)
+    {
+        try {
+            /*
+             * Auth user Agency
+             */
+            $agency = userAgency();
+            //update gallery  layout
+            AgencyValue::query()
+            ->updateOrCreate(
+                ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
+                ['value' => $request->tripGalleryLayout]
+            );
+            if ($request->tripGalleryLayout == 'trip-gallery-three') {
+                $galleries = Gallery::where('agency_id', $agency->id)->get();
+                foreach ($galleries as $image) {
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
+                    if (file_exists($fileLocation)) {
+                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
+                            unlink('storage/tour-thumbnails/' . $image->image);
+                        }
+                        $file = file_get_contents($fileLocation);
+                        $manager = new ImageManager(new Driver());
+                        $thumbnailImage = $manager->read($file);
+                        $thumbnailImage->resize(279, 371, function ($constraint) {
+                            $constraint->aspectRatio();
+                        });
+                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
+                        $thumbnailImage->save($thumbnailPath);
+                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
+                    }
+                }
+            }
+            return ApiResponse::success([], 'Gallery layout saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }

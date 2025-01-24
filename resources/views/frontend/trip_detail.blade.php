@@ -61,11 +61,13 @@
     @livewire("header")
 
     {{-- Image gallery Section --}}
-
+{{-- @dd($agency->getValue('trip_gallery_layout')) --}}
     <livewire:trip-gallery
         :galleries="$galleries"
         :slide_galleries="$slide_galleries"
+        :counter="$agency->getValue('trip_gallery_layout')"
     />
+
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
