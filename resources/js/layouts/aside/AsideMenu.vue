@@ -292,6 +292,14 @@ const allMenuItems = [
                 onboarding: true,
             },
             {
+                label: "Customization",
+                icon: false,
+                to: { name: "customization" },
+                title: "Customization",
+                description: "Manage website menus",
+                onboarding: false,
+            },
+            {
                 label: "Menu",
                 icon: false,
                 to: { name: "navigation" },
