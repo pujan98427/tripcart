@@ -21,6 +21,7 @@ import {
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import Subdued from "@/components/Subdued.vue";
 
 const store = useAccountStore();
 const toast = createToaster();
@@ -175,11 +176,12 @@ const updateTranslation = useDebounceFn(async (keyword) => {
                     <TableLoader />
                 </div>
                 <div class="translation" v-else>
-                    <h2 class="text-3xl text-base-90">Translation</h2>
-                    <p class="text-base-70 text-sm mt-2">
+                    <h1 class="text-3xl text-base-90">Translation</h1>
+                    
+                    <Subdued>
                         You can translate the text into your local language
                         here.
-                    </p>
+                    </Subdued>
                     <div
                         class="border-t border-base-20 my-6 mx-[calc(50%_-_50vw)] w-screen"
                     ></div>
