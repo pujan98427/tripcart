@@ -5,6 +5,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { getCustomizationData, saveGalleryLayout } from "@/services/trip";
 import Layout from "@/layouts/Layout.vue";
 import { createToaster } from "@/toast";
+import Subdued from "@/components/Subdued.vue";
 
 const toast = createToaster();
 const tripBannerSelected = ref("trip-gallery-default");
@@ -106,58 +107,73 @@ onBeforeMount(async () => {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1200px] mx-auto p-8">
-                    <div class="">
-                        <h1 class="text-3xl">Tour Banner</h1>
+                <div class="py-8">
+                    <div class="max-w-[1200px] px-8 mx-auto">
+                        <h1 class="text-3xl text-base-90">Customization</h1>
+                        <Subdued>
+                            Customize the page to enhance the customer
+                            experience by showcasing tailored visuals.
+                        </Subdued>
                     </div>
                     <div class="border-t border-base-30 my-6"></div>
 
-                    <div class="grid grid-cols-4 gap-5">
-                        <template
-                            v-for="(
-                                bannerCustomizationList, index
-                            ) in bannerCustomizationLists"
-                            :key="index"
-                        >
-                            <fieldset
-                                class="rounded-lg  flex items-center gap-5 overflow-hidden"
+                    <div class="max-w-[1200px] mx-auto px-8">
+                        <h2 class="text-xl text-base-90 mb-3">Tour Banner</h2>
+                        <div class="grid grid-cols-4 gap-5">
+                            <template
+                                v-for="(
+                                    bannerCustomizationList, index
+                                ) in bannerCustomizationLists"
+                                :key="index"
                             >
-                                <span class="">
-                                    <input
-                                        :id="bannerCustomizationList.id"
-                                        :name="bannerCustomizationList.name"
-                                        class="hidden peer"
-                                        type="radio"
-                                        v-model="tripBannerSelected"
-                                        :value="bannerCustomizationList.value"
-                                    />
-                                    <label
-                                        :for="bannerCustomizationList.id"
-                                        class="gap-2 border relative group border-primary-20 inline-block rounded-lg cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:border-primary-100 peer-checked:shadow-17 hover:shadow-17 peer-hover:border-primary-100 hover:bg-white transition-all duration-300 w-full text-center ease-in-out"
-                                    >
-                                        <img
-                                            class="rounded-lg"
-                                            :src="bannerCustomizationList.image"
-                                            :alt="bannerCustomizationList.id"
-                                        />
-                                        <div
-                                    class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-1 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none custom-transition"
+                                <fieldset
+                                    class="rounded-lg flex items-center gap-5"
                                 >
-                                    <div
-                                        class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
-                                    >
-                                        <div
-                                            class="text-center text-sm font-semibold"
+                                    <span class="">
+                                        <input
+                                            :id="bannerCustomizationList.id"
+                                            :name="bannerCustomizationList.name"
+                                            class="hidden peer"
+                                            type="radio"
+                                            v-model="tripBannerSelected"
+                                            :value="
+                                                bannerCustomizationList.value
+                                            "
+                                        />
+                                        <label
+                                            :for="bannerCustomizationList.id"
+                                            class="gap-2 border relative group border-primary-20 inline-block rounded-lg cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:border-primary-100 peer-checked:shadow-17 hover:shadow-17 peer-hover:border-primary-100 hover:bg-white transition-all duration-300 w-full text-center ease-in-out peer-checked:[box-shadow:0px_0px_0px_4px_#dceafc,0px_1px_2px_0px_rgba(42,_133,_255,_0.05);] peer-hover:[box-shadow:0px_0px_0px_4px_#dceafc,0px_1px_2px_0px_rgba(42,_133,_255,_0.05);]"
                                         >
-                                            {{ bannerCustomizationList.title }}
-                                        </div>
-                                    </div>
-                                </div>
-                                    </label>
-                                </span>
-                                
-                            </fieldset>
-                        </template>
+                                            <img
+                                                class="rounded-lg"
+                                                :src="
+                                                    bannerCustomizationList.image
+                                                "
+                                                :alt="
+                                                    bannerCustomizationList.id
+                                                "
+                                            />
+                                            <div
+                                                class="absolute  origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0   property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none custom-transition"
+                                                :class="tripBannerSelected === bannerCustomizationList.value ? 'visible opacity-100 scale-100 translate-y-0' : 'scale-[0.97] translate-y-1 invisible opacity-0'"
+                                            >
+                                                <div
+                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
+                                                >
+                                                    <div
+                                                        class="text-center text-sm font-semibold"
+                                                    >
+                                                        {{
+                                                            bannerCustomizationList.title
+                                                        }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </span>
+                                </fieldset>
+                            </template>
+                        </div>
                     </div>
                 </div>
             </section>
