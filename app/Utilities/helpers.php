@@ -18,6 +18,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Facades\File;
 
 /**
  * Generate the throttle key.
@@ -745,5 +746,27 @@ if (!function_exists('agencySubscriptionTime')) {
         $currentDate = Carbon::now();
         $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
         return $subscriptionDurationInMonths;
+    }
+}
+
+if (!function_exists('currencyDetails')) {
+    function currencyDetails($searchValue = '')
+    {
+        $path = public_path('js/currencies.json');
+        $currencies = File::get($path);
+        $currenciesCollection = collect(json_decode($currencies, true));
+
+        if ($searchValue) {
+            return $currenciesCollection->first(function ($currency) use ($searchValue) {
+                return (
+                    strtolower($currency['label']) === strtolower($searchValue) || 
+                    strtolower($currency['symbol']) === strtolower($searchValue) || 
+                    strtolower($currency['code']) === strtolower($searchValue) ||
+                    str_replace(' ', '', strtolower($currency['code'] . " " . $currency['symbol'])) === str_replace(' ', '', strtolower($searchValue))
+                );
+            });
+        }
+
+        return $currenciesCollection;
     }
 }
