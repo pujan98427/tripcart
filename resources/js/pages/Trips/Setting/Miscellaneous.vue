@@ -73,6 +73,11 @@ async function fetchInquiryForm() {
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
             itineraryToggle.value = response.data.data?.itineraryToggle;
             const inquiryData = response.data.data?.inquiryForm.form;
+            if (response.data.data?.whatsAppInfo){
+                whatsAppInfo.value = response.data.data?.whatsAppInfo;
+                displayWhatsAppInfo.value = response.data.data?.whatsAppInfo?.length > 0;
+            }
+
             if (inquiryData) {
                 inquiryForm.value = {
                     title: inquiryData.title,

@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class ContactNumber extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
     protected $fillable = ['agency_id', 'type', 'name', 'number', 'tagline'];
 
     public function agency()
@@ -17,7 +17,7 @@ class ContactNumber extends Model
         return $this->belongsTo(Agency::class);
     }
 
-    public function gallery(): MorphOne
+    public function galleryable(): MorphOne
     {
         return $this->morphOne(Galleryable::class, 'galleryable');
     }

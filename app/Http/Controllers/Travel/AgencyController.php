@@ -368,7 +368,15 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
+        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type', ContactNumberType::WHATSAPP->value)->first();
+        return ApiResponse::successObject([
+            'inquiryForm' => $inquiryForm,
+            'soldOutForm' => $soldOutForm,
+            'customForms' => $customForms,
+            'roundOffDiscount' => $roundOffDiscount,
+            'itineraryToggle' => $itineraryToggle,
+            'whatsAppInfo' => $whatsAppInfo,
+        ], 'Form data fetched successfully');
     }
 
     private function getForm($formClass)
@@ -430,7 +438,7 @@ class AgencyController extends Controller
                         'tagline' => $info['tagline'] ?? '',
                     ]
                 );
-
+            $contactNumber->galleryable?->delete();
             if (($info['photoId']) ?? false) {
                 GalleryService::storeGalleryAssociations($info['photoId'], $contactNumber->id, ContactNumber::class);
             }
@@ -440,7 +448,7 @@ class AgencyController extends Controller
                 ->where('type', ContactNumberType::WHATSAPP->value)
                 ->first();
             if ($contactNumber) {
-                $contactNumber->gallery?->delete();
+                $contactNumber->galleryable?->delete();
                 $contactNumber->delete();
             }
         }
