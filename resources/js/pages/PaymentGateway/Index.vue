@@ -475,11 +475,7 @@ function selectThisImage(image, socialType = null) {
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a
-                        :href="
-                            gateway.name == 'Stripe'
-                                ? 'https://docs.tripcart.com/article/payment-gateways/'
-                                : 'https://docs.tripcart.com/article/payment-gateways/'
-                        "
+                        href="https://docs.tripcart.com/docs-category/payment-gateways/"
                         class="text-primary-100"
                         target="_blank"
                         rel="noopener noreferrer nofollow"

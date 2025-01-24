@@ -276,9 +276,9 @@ class AgencyController extends Controller
                     * Get zone id and nameservers from Cloudflare
                     * and save to agency
                     */
-                
+
                 if (isset($cloudFlareResponse)) {
-                    for ($i=0; $i < 2; $i++) { 
+                    for ($i=0; $i < 2; $i++) {
                         if (isset($cloudFlareResponse[$i]['data']['result']->id)) {
                             if ($i ==0) {
                                 $agency->cloudflare_nameserver_1 = $cloudFlareResponse[$i]['data']['result']->id;

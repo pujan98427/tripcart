@@ -32,70 +32,73 @@
                 <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                     <div class="space-y-2 py-6">
                         <ul class="mobile-menu font-medium" role="list">
-                            @foreach ($mobileNavigations as $navigation)
-                                <li class="relative group text-base-90 {{ count($navigation['links']) ? 'has-children' : '' }}"
-                                    @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
-                                    @if (count($navigation['links']) < 1)
-                                        <a href="{{ $navigation['link'] }}"
-                                            class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-                                            aria-label="{{ $navigation['link'] }}">
-                                            {{ $navigation['name'] }}
-                                        </a>
-                                    @else
-                                        <span
-                                            class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                            @if (isset($mobileNavigations) and !blank($mobileNavigations))
+                                @foreach ($mobileNavigations as $navigation)
+                                    <li class="relative group text-base-90 {{ count($navigation['links']) ? 'has-children' : '' }}"
+                                        @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
+                                        @if (count($navigation['links']) < 1)
                                             <a href="{{ $navigation['link'] }}"
                                                 class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="{{ $navigation['link'] }}">
                                                 {{ $navigation['name'] }}
                                             </a>
-                                            <span class="inline-block rotate-180 menu-toggle"
-                                                x-on:click="showSubmenu = !showSubmenu">
-                                                <x-svgs.ChevronDownSvg />
+                                        @else
+                                            <span
+                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                <a href="{{ $navigation['link'] }}"
+                                                    class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
+                                                    aria-label="{{ $navigation['link'] }}">
+                                                    {{ $navigation['name'] }}
+                                                </a>
+                                                <span class="inline-block rotate-180 menu-toggle"
+                                                    x-on:click="showSubmenu = !showSubmenu">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
                                             </span>
-                                        </span>
-                                        <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''" role="list">
-                                            @foreach ($navigation['links'] as $secondLevel)
-                                                <li class="relative group {{ count($secondLevel['links']) ? 'has-children' : '' }}"
-                                                    @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif>
-                                                    @if (count($secondLevel['links']) > 0)
-                                                        <span
-                                                            class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                            <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''" role="list">
+                                                @foreach ($navigation['links'] as $secondLevel)
+                                                    <li class="relative group {{ count($secondLevel['links']) ? 'has-children' : '' }}"
+                                                        @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif>
+                                                        @if (count($secondLevel['links']) > 0)
+                                                            <span
+                                                                class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                                                <a href="{{ $secondLevel['link'] }}"
+                                                                    class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                    aria-label="{{ $secondLevel['name'] }}">
+                                                                    {{ $secondLevel['name'] }}
+                                                                </a>
+                                                                <span class="inline-block rotate-180 menu-toggle"
+                                                                    x-on:click="secondSubmenu = !secondSubmenu">
+                                                                    <x-svgs.ChevronDownSvg />
+                                                                </span>
+                                                            </span>
+                                                            <ul class="sub-menu"
+                                                                :class="secondSubmenu ? 'show-list' : ''"
+                                                                role="list">
+                                                                @foreach ($secondLevel['links'] as $thirdLevel)
+                                                                    <li class="relative group text-tc_sm">
+                                                                        <a href="{{ $thirdLevel['link'] }}"
+                                                                            class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                            aria-label="{{ $thirdLevel['link'] }}">
+                                                                            {{ $thirdLevel['name'] }}
+                                                                        </a>
+                                                                    </li>
+                                                                @endforeach
+                                                            </ul>
+                                                        @else
                                                             <a href="{{ $secondLevel['link'] }}"
                                                                 class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
                                                                 aria-label="{{ $secondLevel['name'] }}">
                                                                 {{ $secondLevel['name'] }}
                                                             </a>
-                                                            <span class="inline-block rotate-180 menu-toggle"
-                                                                x-on:click="secondSubmenu = !secondSubmenu">
-                                                                <x-svgs.ChevronDownSvg />
-                                                            </span>
-                                                        </span>
-                                                        <ul class="sub-menu" :class="secondSubmenu ? 'show-list' : ''"
-                                                            role="list">
-                                                            @foreach ($secondLevel['links'] as $thirdLevel)
-                                                                <li class="relative group text-tc_sm">
-                                                                    <a href="{{ $thirdLevel['link'] }}"
-                                                                        class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
-                                                                        aria-label="{{ $thirdLevel['link'] }}">
-                                                                        {{ $thirdLevel['name'] }}
-                                                                    </a>
-                                                                </li>
-                                                            @endforeach
-                                                        </ul>
-                                                    @else
-                                                        <a href="{{ $secondLevel['link'] }}"
-                                                            class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
-                                                            aria-label="{{ $secondLevel['name'] }}">
-                                                            {{ $secondLevel['name'] }}
-                                                        </a>
-                                                    @endif
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    @endif
-                                </li>
-                            @endforeach
+                                                        @endif
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                    </li>
+                                @endforeach
+                            @endif
                         </ul>
                     </div>
                 </div>
