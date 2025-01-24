@@ -402,8 +402,10 @@ class TripSummary extends Component
 
                     if ($coupon->value_type === 'percentage') {
                         $discount = $this->travellerTotalPrice * ($value / 100);
-                    } else {
+                    } elseif ($coupon->value_type === 'fixed') {
                         $discount = $value;
+                    } else {
+                        $discount = 0;
                     }
 
                     /**
