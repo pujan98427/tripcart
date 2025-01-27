@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Travel;
 
+use App\Enums\ContactNumberType;
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
@@ -10,27 +11,29 @@ use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
+use App\Models\ContactNumber;
 use App\Models\CustomForm;
-use App\Models\Gallery;
-use App\Models\Galleryable;
-use App\Notifications\CustomDomainRequestMail;
-use App\Services\Booking\BookingService;
-use App\Services\CloudFlare;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use App\Response\ApiResponse;
-use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
-use Symfony\Component\HttpFoundation\Response;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
 use App\Models\UserAgency;
+use App\Models\Gallery;
+use App\Models\Galleryable;
+use App\Notifications\CustomDomainRequestMail;
+use App\Response\ApiResponse;
+use App\Services\Booking\BookingService;
+use App\Services\CloudFlare;
+use App\Services\GalleryService;
 use App\Services\InitialResourceCreatorService;
 use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\Response;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 
@@ -369,7 +372,15 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
-        return ApiResponse::successObject(['inquiryForm' => $inquiryForm, 'soldOutForm' => $soldOutForm, 'customForms' => $customForms, 'roundOffDiscount' => $roundOffDiscount,'itineraryToggle' => $itineraryToggle], 'Form data fetched successfully');
+        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type', ContactNumberType::WHATSAPP->value)->first();
+        return ApiResponse::successObject([
+            'inquiryForm' => $inquiryForm,
+            'soldOutForm' => $soldOutForm,
+            'customForms' => $customForms,
+            'roundOffDiscount' => $roundOffDiscount,
+            'itineraryToggle' => $itineraryToggle,
+            'whatsAppInfo' => $whatsAppInfo,
+        ], 'Form data fetched successfully');
     }
     public function getCustomizationData()
     {
@@ -398,16 +409,20 @@ class AgencyController extends Controller
             $agency_slug = slug($agency->title);
 
             // Saving inquiry and sold out form
-            $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", 'inquiryForm', TripInquiryForm::class, 'button_label');
-            $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", 'soldOutForm', TripSoldOutForm::class, 'sold_out_button_label');
+            $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", TripInquiryForm::class, 'button_label');
+            $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug" , TripSoldOutForm::class, 'sold_out_button_label');
 
-            //            update round off discount
+            //store whatsapp number
+            $this->storeWhatsAppNumber($request, $agency);
+
+
+            //update round off discount
             AgencyValue::query()
                 ->updateOrCreate(
                     ['agency_id' => $agency->id, 'key' => 'round_off_discount'],
                     ['value' => ($request->roundOffDiscount ?? false)]
                 );
-                 //            update itinerary toggle
+            //update itinerary toggle
             AgencyValue::query()
             ->updateOrCreate(
                 ['agency_id' => $agency->id, 'key' => 'itinerary_toggle'],
@@ -417,6 +432,35 @@ class AgencyController extends Controller
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    private function storeWhatsAppNumber($request, $agency): void
+    {
+        if ($request['displayWhatsAppInfo']) {
+            $info = $request->whatsAppInfo;
+            $contactNumber = ContactNumber::query()
+                ->updateOrCreate(
+                    ['agency_id' => $agency->id, 'type' => ContactNumberType::WHATSAPP->value],
+                    [
+                        'name' => $info['name'] ?? '',
+                        'number' => $info['number'] ?? '',
+                        'tagline' => $info['tagline'] ?? '',
+                    ]
+                );
+            $contactNumber->galleryable?->delete();
+            if (($info['photoId']) ?? false) {
+                GalleryService::storeGalleryAssociations($info['photoId'], $contactNumber->id, ContactNumber::class);
+            }
+        } else {
+            $contactNumber = ContactNumber::query()
+                ->where('agency_id', $agency->id)
+                ->where('type', ContactNumberType::WHATSAPP->value)
+                ->first();
+            if ($contactNumber) {
+                $contactNumber->galleryable?->delete();
+                $contactNumber->delete();
+            }
         }
     }
 
@@ -462,7 +506,7 @@ class AgencyController extends Controller
     public function saveFormData($request, $agencyId, $formCacheName, $formType, $className, $btnLabel)
     {
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where(['agency_id' => $agencyId, 'slug' => $request->$formType['slug']])->first()) {
-            $form = $className::updateOrCreate(
+            $className::updateOrCreate(
                 ['agency_id' => $agencyId],
                 ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']
             );
