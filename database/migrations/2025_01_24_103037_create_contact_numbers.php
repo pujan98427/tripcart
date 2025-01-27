@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string("type");
             $table->string("name")->nullable();
             $table->string("number")->nullable();
+            $table->text('initial_message')->nullable();
             $table->text('tagline')->nullable();
             $table->timestamps();
         });

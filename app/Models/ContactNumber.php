@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 class ContactNumber extends Model
 {
     use HasFactory, Cacheable;
-    protected $fillable = ['agency_id', 'type', 'name', 'number', 'tagline'];
+    protected $fillable = ['agency_id', 'type', 'name', 'number', 'tagline', 'initial_message'];
 
     public function agency()
     {

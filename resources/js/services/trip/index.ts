@@ -374,8 +374,8 @@ export async function getCustomizationData() {
     return await Api().get("get-customization-data");
 }
 
-export async function saveTourHighlight(formData) {
-    return await Api().post("save-trip-highlight", formData);
+export async function saveMiscellaneous(formData) {
+    return await Api().post("save-miscellaneous", formData);
 }
 
 export async function saveGalleryLayout(formData) {
