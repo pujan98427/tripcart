@@ -248,12 +248,15 @@
                 let timeSlots = [];
                 let booking = '';
                 let priceCategories = {};
+                this.price = '';
+                let priceDispatch=''
                 if (matchedDate) {
                     this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
                         const sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
                         acc += sellingPrice * count;
                         return acc;
                     }, 0);
+                    priceDispatch = `${currency}${this.price}`;
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
@@ -261,7 +264,7 @@
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
-                    price: `${currency}${this.price}`,
+                    price: priceDispatch,
                     timeSlots: timeSlots,
                     booking: booking,
                     priceCategories: priceCategories,

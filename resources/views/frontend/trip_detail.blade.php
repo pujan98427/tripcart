@@ -442,7 +442,7 @@
                     <h2 class="text-tc_base filter-title">Booking</h2>
 
                     <button class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
-                        x-on:click="toggleDate = !toggleDate">
+                        x-on:click="toggleDate = !toggleDate; resetData()">
                         <x-svgs.CrossSvg />
                     </button>
                 </div>
@@ -709,6 +709,20 @@
             categories: priceCategories,
             counterEvent: mapCounterEvent(priceCategories),
             animating: false,
+            resetData() {
+                this.selectedDate = '';
+                this.pCategories = {};
+                this.selectedPrice = '';
+                this.timeSlots = [];
+                this.booking = '';
+                this.bookingTime = 'Time';
+                Object.keys(this.counterEvent).forEach((el, index)=>{
+                    this.counterEvent[el]=index===0?1:0;
+                })
+                setTimeout(() => {
+                    this.$dispatch('counter-event-updated', this.counterEvent);
+                }, 300);
+            },
             changeCounter(label, value) {
                 const normalizedLabel = label.replaceAll(' ', '');
                 if (this.counterEvent[normalizedLabel] !== undefined) {
