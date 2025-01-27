@@ -122,4 +122,46 @@ class GalleryController extends Controller
         }
         return ApiResponse::success([], "Thumbnail generated successfully");
     }
+
+    public function generateMissingThumbnail()
+    {
+        // Get all gallery images
+        $gallery = Gallery::get();
+        foreach ($gallery as $image) {
+            $fileLocation = 'storage/' . storageOrigin('gallery', $image->user_id) . '/' . $image->image;
+            if(!$image->thumbnail){
+                if (file_exists($fileLocation)) {
+                    $file = file_get_contents($fileLocation);
+                    $manager = new ImageManager(new Driver());
+                    $thumbnailImage = $manager->read($file);
+                    $thumbnailImage->scale(width: 300);
+                    $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                    $thumbnailImage->save($thumbnailPath);
+                    $image->thumbnail = $thumbnailPath;
+                } else {
+                    $image->thumbnail = null;
+                }
+                $image->save();
+            }
+            if (file_exists($fileLocation)) {
+                if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
+                    unlink('storage/mobile-thumbnails/' . $image->image);
+                }
+                $file = file_get_contents($fileLocation);
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($file);
+                $thumbnailImage->resize(500, 340, function ($constraint) {
+                    $constraint->aspectRatio();
+                });
+                $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image->mobile_thumbnail = $thumbnailPath;
+            } else {
+                $image->mobile_thumbnail = null;
+            }
+            $image->save();
+        }
+        return ApiResponse::success([], "Missing Thumbnail generated successfully");
+    }
 }
