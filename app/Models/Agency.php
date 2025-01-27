@@ -267,14 +267,14 @@ class Agency extends Model
 
     public function getValue($key)
     {
-        return $this->agencyValues->where("key", $key)->first()->value ?? 1;
+        return $this->agencyValues->where("key", $key)->first()->value ?? null;
     }
 
     public function emaillogs()
     {
         return $this->hasMany(EmailLog::class);
     }
-  
+
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);
