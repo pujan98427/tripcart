@@ -588,7 +588,7 @@
                                                 <span x-text="formatTimeWithMeridian(slot.time)"></span>
                                                 <template x-if="slot.status=='Available'">
                                                     <span x-text="`- {{ $translations['seat'] }} {{ $translations['available'] }}`"
-                                                        class="text-alert-green"></span>
+                                                        class="text-alert-green capitalize"></span>
                                                 </template>
                                                 <template x-if="slot.status!='Available'">
                                                     <span x-text="`- {{ $translations['Sold Out'] }}`"
@@ -693,8 +693,15 @@
                 hour = parseInt(hour, 10);
                 const meridian = hour >= 12 ? 'PM' : 'AM';
                 hour = hour % 12 || 12;
+
+                // Pad the hour with a leading zero if it's less than 10
+                hour = String(hour).padStart(2, '0');
+                
+                // Log for debugging
+                console.log(`${hour}:${minute} ${meridian}`);
+                
                 return `${hour}:${minute} ${meridian}`;
-            },
+            }
         };
     }
 
