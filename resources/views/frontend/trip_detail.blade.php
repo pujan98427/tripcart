@@ -696,10 +696,6 @@
 
                 // Pad the hour with a leading zero if it's less than 10
                 hour = String(hour).padStart(2, '0');
-                
-                // Log for debugging
-                console.log(`${hour}:${minute} ${meridian}`);
-                
                 return `${hour}:${minute} ${meridian}`;
             }
         };
