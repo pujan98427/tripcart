@@ -267,7 +267,7 @@ class Agency extends Model
 
     public function getValue($key)
     {
-        return $this->agencyValues->where("key", $key)->first()->value ?? null;
+        return $this->agencyValues->where("key", $key)->first()->value ?? 1;
     }
 
     public function emaillogs()

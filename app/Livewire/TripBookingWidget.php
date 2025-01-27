@@ -55,6 +55,9 @@ class TripBookingWidget extends Component
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }
         $this->whatsapp_info = $contact_numbers->where('type', 'whatsapp')->first();
+        if ($this->whatsapp_info) {
+            $this->whatsapp_info->whatsapp_link = 'https://api.whatsapp.com/send?phone=' . $this->whatsapp_info->number . ($this->whatsapp_info->initial_message ? '&text=' . $this->whatsapp_info->initial_message : '');
+        }
     }
 
     public function render()
