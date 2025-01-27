@@ -372,16 +372,13 @@ class AgencyController extends Controller
     */
     public function getFormData()
     {
-        $inquiryForm      = $this->getForm(TripInquiryForm::class);
-        $soldOutForm      = $this->getForm(TripSoldOutForm::class);
-        $customForms      = CustomForm::select('title', 'slug')->where([
-            'agency_id' => userAgency('id'), 'is_active' => true
-        ])->get();
-        $agencyValues     = AgencyValue::where('agency_id', userAgency('id'))->get();
-        $itineraryToggle  = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
-        $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 0;
-        $whatsAppInfo     = ContactNumber::where('agency_id', userAgency('id'))->where('type',
-            ContactNumberType::WHATSAPP->value)->first();
+        $inquiryForm = $this->getForm(TripInquiryForm::class);
+        $soldOutForm = $this->getForm(TripSoldOutForm::class);
+        $customForms = CustomForm::select('title', 'slug')->where(['agency_id' => userAgency('id'), 'is_active' => true])->get();
+        $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+        $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
+        $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
+        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type', ContactNumberType::WHATSAPP->value)->first();
         return ApiResponse::successObject([
             'inquiryForm'      => $inquiryForm,
             'soldOutForm'      => $soldOutForm,
@@ -504,8 +501,8 @@ class AgencyController extends Controller
                         $file           = file_get_contents($fileLocation);
                         $manager        = new ImageManager(new Driver());
                         $thumbnailImage = $manager->read($file);
-                        $thumbnailImage->resize(279, 371, function ($constraint) {
-                            $constraint->aspectRatio();
+                        $thumbnailImage->resize(318, 423, function ($constraint) {
+                            $constraint->aspectRatio(4/3);
                         });
                         $thumbnailPath = 'storage/tour-thumbnails/'.$image->image;
                         $thumbnailImage->save($thumbnailPath);
