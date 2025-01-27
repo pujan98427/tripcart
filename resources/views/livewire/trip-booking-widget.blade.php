@@ -166,7 +166,7 @@
                         {{ $whatsapp_info->tagline }}
                     </p>
                 @endif
-                <a href="tel:{{ $whatsapp_info->number }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                <a href="{{ url('https://api.whatsapp.com/send/?phone='. $whatsapp_info->number) }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
                 <x-svgs.WhatsappSvg/>
                     {{ $whatsapp_info->number }}
                 </a>
