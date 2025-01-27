@@ -13,7 +13,7 @@
                     @if ($index > 0 && isset($gallery["thumbnail_image"]))
                         <img
                             @if(\Agent::isMobile()) loading="lazy" @endif
-                        class="w-full thumbnail md:rounded-r-xl max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]"
+                        class="w-full thumbnail  max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image h-[280px]{{ $index === 1 ? " md:rounded-tr-xl" : "" }} {{ $index === 2 ? " md:rounded-br-xl" : "" }}"
                             src="{{ $gallery["thumbnail_image"] }}"
                             width="{{ $gallery["image_width"] }}"
                             height="{{ $gallery["image_height"] }}"
