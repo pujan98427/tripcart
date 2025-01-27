@@ -143,26 +143,24 @@ class GalleryController extends Controller
                 }
                 $image->save();
             }
-            // if (!$image->mobile_thumbnail) {
-                if (file_exists($fileLocation)) {
-                    if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
-                        unlink('storage/mobile-thumbnails/' . $image->image);
-                    }
-                    $file = file_get_contents($fileLocation);
-                    $manager = new ImageManager(new Driver());
-                    $thumbnailImage = $manager->read($file);
-                    $thumbnailImage->resize(500, 340, function ($constraint) {
-                        $constraint->aspectRatio();
-                    });
-                    $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
-                    $thumbnailImage->save($thumbnailPath);
-
-                    $image->mobile_thumbnail = $thumbnailPath;
-                } else {
-                    $image->mobile_thumbnail = null;
+            if (file_exists($fileLocation)) {
+                if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
+                    unlink('storage/mobile-thumbnails/' . $image->image);
                 }
-                $image->save();
-            // }
+                $file = file_get_contents($fileLocation);
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($file);
+                $thumbnailImage->resize(500, 340, function ($constraint) {
+                    $constraint->aspectRatio();
+                });
+                $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image->mobile_thumbnail = $thumbnailPath;
+            } else {
+                $image->mobile_thumbnail = null;
+            }
+            $image->save();
         }
         return ApiResponse::success([], "Missing Thumbnail generated successfully");
     }
