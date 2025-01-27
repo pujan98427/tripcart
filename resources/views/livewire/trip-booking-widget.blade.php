@@ -144,6 +144,37 @@
         </x-button>
         @endif
     </div>
+
+    @if ($whatsapp_info)
+    <div class="bg-[rgb(var(--white-color))] mt-8 px-6 py-8 rounded-[32px] shadow-6 border border-[rgb(var(--base-color-20))]">
+        <div class="grid gap-3 text-center text-[rgb(var(--base-color-100))]">
+            @if ($whatsapp_info->galleryable)
+            <img
+                loading="lazy"
+                src="/{{ $whatsapp_info->galleryable->image->full_path }}"
+                class="block rounded-full h-14 w-14 aspect-square object-cover mx-auto"
+            />
+            @endif
+            @if ($whatsapp_info->name)
+                <span class="text-tc_base font-semibold leading-7">
+                    {{ $whatsapp_info->name }}
+                </span>
+            @endif
+            <div class="space-y-1">
+                @if ($whatsapp_info->tagline)
+                    <p class="text-tc_sm leading-6 ">
+                        {{ $whatsapp_info->tagline }}
+                    </p>
+                @endif
+                <a href="{{ url('https://api.whatsapp.com/send/?phone='. $whatsapp_info->number) }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                <x-svgs.WhatsappSvg/>
+                    {{ $whatsapp_info->number }}
+                </a>
+            </div>
+        </div>
+    </div>
+    @endif
+
     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
     <div class="space-y-8 booking-review-widget mt-10">
         @if ($tripadvisor_reviews)
