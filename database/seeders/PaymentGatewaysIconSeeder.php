@@ -43,7 +43,12 @@ class PaymentGatewaysIconSeeder extends Seeder
                 'type' => 'nabil_bank',
                 'icon' => 'images/payment/nabil_bank.png',
                 'sort_order'=> 6
-            ]
+            ],
+            [
+                'type' => 'himalayan_bank',
+                'icon' => 'images/payment/himalayan_bank.png',
+                'sort_order'=> 7
+            ],
         ];
 
         array_walk($paymentGateways, fn($paymentGateway) => PaymentGateway::where('type', $paymentGateway['type'])->update(['icon' => $paymentGateway['icon'], 'sort_order' => $paymentGateway['sort_order']]));
