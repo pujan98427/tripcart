@@ -145,6 +145,9 @@ class GalleryController extends Controller
             }
             // if (!$image->mobile_thumbnail) {
                 if (file_exists($fileLocation)) {
+                    if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
+                        unlink('storage/mobile-thumbnails/' . $image->image);
+                    }
                     $file = file_get_contents($fileLocation);
                     $manager = new ImageManager(new Driver());
                     $thumbnailImage = $manager->read($file);
