@@ -47,7 +47,7 @@
 <div class="h-full ">
     {{-- x-data="{ widgetSticky: false }" :class="{ 'sticky top-6': widgetSticky }" --}}
     <div
-        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
+        class=" rounded-[32px]  px-6  pb-6 border bg-[rgb(var(--white-color))] relative transition-all duration-300 ease-in-out border-[rgb(var(--base-color-30))] z-[1] shadow-6  booking-widget {{ !($rating_value && $review_count) || !$whatsapp_info  ? 'sticky top-6' : ''}} {{ ($pricing['starting_price'] > $pricing['discount_price']) ? 'pt-8' : 'pt-6' }}">
         @if ($pricing['discount_percentage'] > 0)
             <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
                 before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
@@ -145,6 +145,7 @@
         @endif
     </div>
 
+    @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews || $whatsapp_info)
     @if ($whatsapp_info)
     <div class="bg-[rgb(var(--white-color))] mt-8 px-6 py-8 rounded-[32px] shadow-6 border border-[rgb(var(--base-color-20))]">
         <div class="grid gap-3 text-center text-[rgb(var(--base-color-100))]">
@@ -166,7 +167,7 @@
                         {{ $whatsapp_info->tagline }}
                     </p>
                 @endif
-                <a href="{{ url('https://api.whatsapp.com/send/?phone='. $whatsapp_info->number) }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
+                <a href="{{ $whatsapp_info->whatsapp_link }}" target="_blank" rel="nofollow noopener" class="flex items-center justify-center gap-2 text-tc_3xl font-semibold leading-9 hover:text-[rgb(var(--primary-color-100))] transition-colors">
                 <x-svgs.WhatsappSvg/>
                     {{ $whatsapp_info->number }}
                 </a>
@@ -174,8 +175,6 @@
         </div>
     </div>
     @endif
-
-    @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
     <div class="space-y-8 booking-review-widget mt-10">
         @if ($tripadvisor_reviews)
         <div class="flex items-center  gap-4">
@@ -296,8 +295,8 @@
 
         @endif
 
-        <div class="max-lg:hidden sticky-point"></div>
     </div>
+    <div class="max-lg:hidden sticky-point"></div>
     @endif
 </div>
 @if(!blank($highlight))
@@ -311,7 +310,7 @@
 </script>
 @endpush
 @endif
-@if($rating_value && $review_count)
+@if(($rating_value && $review_count) || $whatsapp_info)
 @push("scripts")
 <script>
     document.addEventListener('DOMContentLoaded', () => {

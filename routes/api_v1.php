@@ -152,7 +152,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
     Route::get('get-form-data', [AgencyController::class, 'getFormData']);
     Route::get('get-customization-data', [AgencyController::class, 'getCustomizationData']);
-    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
+    Route::post('save-miscellaneous', [AgencyController::class, 'storeMiscellaneous']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
     Route::post('save-gallery-layout', [AgencyController::class, 'saveGalleryLayout']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
