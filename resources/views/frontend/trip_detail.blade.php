@@ -113,7 +113,7 @@
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]" />
-                    </div>
+                
                     @if ($hasTripDescription)
                         <section
                             id="overview"
