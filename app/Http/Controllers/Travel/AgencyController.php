@@ -17,6 +17,8 @@ use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
 use App\Models\TripSoldOutForm;
 use App\Models\UserAgency;
+use App\Models\Gallery;
+use App\Models\Galleryable;
 use App\Notifications\CustomDomainRequestMail;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
@@ -32,6 +34,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class AgencyController extends Controller
 {
@@ -296,7 +300,7 @@ class AgencyController extends Controller
                 if (!blank($agency->cloudflare_zone_id)) {
                     $zoneId = config('travel-sass.zone_id');
                     $cloudFlare = new CloudFlare();
-                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, [$agency->cloudflare_nameserver_1, $agency->cloudflare_nameserver_2]);
+                    $cloudFlareResponse = $cloudFlare->removeCustomHostname($zoneId, $agency->cloudflare_zone_id);
                 }
 
                 $agency->cloudflare_zone_id = null;
@@ -378,6 +382,12 @@ class AgencyController extends Controller
             'whatsAppInfo' => $whatsAppInfo,
         ], 'Form data fetched successfully');
     }
+    public function getCustomizationData()
+    {
+        $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
+        $tripGalleryLayout = $agencyValues->where('key', 'trip_gallery_layout')->first()->value ?? 'trip-gallery-default';
+        return ApiResponse::successObject([ 'tripGalleryLayout' => $tripGalleryLayout], 'Customization data fetched successfully');
+    }
 
     private function getForm($formClass)
     {
@@ -454,7 +464,46 @@ class AgencyController extends Controller
         }
     }
 
-    public function saveFormData($request, $agencyId, $formType, $className, $btnLabel)
+    public function saveGalleryLayout(Request $request)
+    {
+        try {
+            /*
+             * Auth user Agency
+             */
+            $agency = userAgency();
+            //update gallery  layout
+            AgencyValue::query()
+            ->updateOrCreate(
+                ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
+                ['value' => $request->tripGalleryLayout]
+            );
+            if ($request->tripGalleryLayout == 'trip-gallery-three') {
+                $galleries = Gallery::where('agency_id', $agency->id)->get();
+                foreach ($galleries as $image) {
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
+                    if (file_exists($fileLocation)) {
+                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
+                            unlink('storage/tour-thumbnails/' . $image->image);
+                        }
+                        $file = file_get_contents($fileLocation);
+                        $manager = new ImageManager(new Driver());
+                        $thumbnailImage = $manager->read($file);
+                        $thumbnailImage->resize(279, 371, function ($constraint) {
+                            $constraint->aspectRatio();
+                        });
+                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
+                        $thumbnailImage->save($thumbnailPath);
+                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
+                    }
+                }
+            }
+            return ApiResponse::success([], 'Gallery layout saved successfully');
+        } catch (Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function saveFormData($request, $agencyId, $formCacheName, $formType, $className, $btnLabel)
     {
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where(['agency_id' => $agencyId, 'slug' => $request->$formType['slug']])->first()) {
             $className::updateOrCreate(
