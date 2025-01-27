@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\CustomPayment\CustomPayment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -43,7 +44,6 @@ class SequenceEntry extends Model
         return $this->belongsTo(EmailSequenceEmail::class, 'sequence_email_id');
     }
 
-    // Define the scope to handle both cases
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
@@ -52,5 +52,15 @@ class SequenceEntry extends Model
     public function emailLog()
     {
         return $this->hasOne(EmailLog::class);
+    }
+
+    public function scopeFilterByBooking($query)
+    {
+        return $query->where('resourceable_type', Booking::class);
+    }
+    
+    public function scopeFilterByCustomBooking($query)
+    {
+        return $query->where('resourceable_type', CustomPayment::class);
     }
 }

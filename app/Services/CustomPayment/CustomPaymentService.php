@@ -6,6 +6,7 @@ use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResources;
 use App\Http\Resources\CustomPayment\CustomPaymentListResource;
+use App\Jobs\Email\ProcessCustomPaymentSequenceEntries;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomBookingTraveler;
 use App\Models\CustomPayment\CustomInvoice;
@@ -195,14 +196,14 @@ class CustomPaymentService
                 ];
         }
     }
-    public function incrementCounterByFlag(CustomPayment $booking)
+    public function incrementCounterByFlag(CustomPayment $payment)
     {
-        $prefix = strtolower(substr(trim($booking->payment_flag), 0, 3));
+        $prefix = strtolower(substr(trim($payment->payment_flag), 0, 3));
         switch ($prefix) {
             case 'bok':
-                $customBooking = CustomBooking::where('payment_flag', $booking->payment_flag)
-                    ->where(function ($query) use ($booking) {
-                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
+                $customBooking = CustomBooking::with(['trip','leadTraveler'])->where('payment_flag', $payment->payment_flag)
+                    ->where(function ($query) use ($payment) {
+                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $payment->payment_code);
                     })
                     ->first();
                 if ($customBooking) {
@@ -211,22 +212,34 @@ class CustomPaymentService
                     } else {
                         $customBooking->current_travelers = ++$customBooking->current_travelers;
                     }
-                    $customBooking->payment_code = $booking->payment_code;
+                    $customBooking->payment_code = $payment->payment_code;
                     $customBooking->save();
+                    $this->processPaymentSequenceEntries('booking',$payment, $customBooking->refresh());
                 }
                 break;
             case 'inv':
-                $invoice = CustomInvoice::where('payment_flag', $booking->payment_flag)
-                    ->where(function ($query) use ($booking) {
-                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $booking->payment_code);
+                $invoice = CustomInvoice::with(['leadTraveler'])->where('payment_flag', $payment->payment_flag)
+                    ->where(function ($query) use ($payment) {
+                        $query->whereNull('payment_code')->orWhere('payment_code', '!=', $payment->payment_code);
                     })
                     ->first();
                 if ($invoice) {
                     $invoice->current_travelers = ++$invoice->current_travelers;
                     $invoice->save();
+                    $this->processPaymentSequenceEntries('invoice',$payment, $invoice->refresh());
                 }
                 break;
         }
+    }
+
+    public function processPaymentSequenceEntries($type, $payment, $source){
+        $traveller = [];
+        if($type=='booking'){
+            $traveller = CustomBookingTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code',$payment->payment_code)->first();
+        }else if($type=='invoice'){
+            $traveller = CustomInvoiceTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code',$payment->payment_code)->first();
+        }
+        ProcessCustomPaymentSequenceEntries::dispatch($type, $payment, $source, $traveller);
     }
 
     /**

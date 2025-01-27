@@ -241,7 +241,7 @@
                     <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
                         :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']"
                         :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
-                        :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" />
+                        :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles"/>
                 </section>
                 @endif
 

@@ -6,6 +6,7 @@ use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
 use App\Models\Bookkeeping;
+use App\Models\CustomPayment\CustomPayment;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
 use App\Models\EmailSequenceGlobal;
@@ -26,18 +27,20 @@ class EmailTemplateFormattingService
     {
         $customer = json_decode($entry?->customer_details);
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
-            $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
-
+            $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();    
             if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
                 $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
             }else{
                 $globalEmailSequence = null;
             }
-            //get the formatted email after keyword replacement
-            $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
+            if($entry->resourceable_type==CustomPayment::class){
+                $formattedEmailContent = static::replaceEmailCustomPaymentKeyWords($entry);
+            }else{
+                $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
+            }
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
         }
+        
     }
 
     private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
@@ -100,6 +103,78 @@ class EmailTemplateFormattingService
             $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{tour_start_date}'],
             $fillUpTable['{tour_end_date}'],
+            $fillUpTable['{site_name}']??'Tripcart',
+        ];
+
+        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
+
+        $formattedSubject = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->subject
+        );
+
+        $formattedBody = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->body
+        );
+
+        $emailBody = str_ireplace('<p><br></p>', '', $formattedBody);
+
+        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
+    }
+    
+    private static function replaceEmailCustomPaymentKeyWords($sequenceEntryInstance): array
+    {
+        $clientName = static::resolveClientName($sequenceEntryInstance);
+        $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
+        $currency = $booking_details?$booking_details['currency']:null;
+        $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
+        $bookedAt = $booking_details?$booking_details['booked_at']:null;
+        $rate = $booking_details?$booking_details['rate']:null;
+        $traveler_size = $booking_details?$booking_details['traveler_size']:null;
+        $amount = $booking_details?$booking_details['amount']:null;
+        $sequenceEmailType = $booking_details?$booking_details['sequenceEmailType']:null;
+        $booking_title = $booking_details?$booking_details['booking_title']:null;
+        $order_no = $booking_details?$booking_details['order_no']:null;
+        $trip = $booking_details?$booking_details['trip']:null;
+        $lead_traveler = $booking_details?$booking_details['lead_traveler']:null;
+        $general_traveler = $booking_details?$booking_details['general_traveler']:null;
+        $agency = Agency::find($sequenceEntryInstance->agency_id);
+        $fillUpTable = [
+            '{customer_first_name}' => $clientName['first_name'],
+            '{customer_full_name}' => $clientName['full_name'],
+            '{customer_last_name}' => $clientName['last_name'],
+            '{booking_title}' => $booking_title,
+            '{booking_details}' =>$sequenceEmailType=='admin'?Blade::render(
+                'mail.custom_booking_details',
+                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','lead_traveler','general_traveler')
+            ):Blade::render(
+                'mail.custom_booking_details_customer',
+                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','lead_traveler','general_traveler')
+            ),
+            '{tour_booked_date}' => $bookedAt,
+            '{site_name}' => $agency?$agency->title:'Tripcart',
+        ];
+
+        $keyWordsArray = [
+            '{customer_first_name}',
+            '{customer_full_name}',
+            '{customer_last_name}',
+            '{booking_title}',
+            '{booking_details}',
+            '{tour_booked_date}',
+            '{site_name}',
+        ];
+
+        $keyWordsPlacementArray = [
+            $fillUpTable['{customer_first_name}'] ?? 'Customer',
+            $fillUpTable['{customer_full_name}'] ?? 'Customer Name',
+            $fillUpTable['{customer_last_name}'] ?? 'Name',
+            $fillUpTable['{booking_title}'] ?? 'Custom Booking',
+            $fillUpTable['{booking_details}'] ?? 'Booking Details',
+            $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{site_name}']??'Tripcart',
         ];
 
@@ -267,6 +342,36 @@ class EmailTemplateFormattingService
         }
         if (property_exists($decodedBookingDetails, 'currency')) {
             $booking_details['currency'] = $decodedBookingDetails->currency;
+        }
+        if (property_exists($decodedBookingDetails, 'amount')) {
+            $booking_details['amount'] = $decodedBookingDetails->amount;
+        }
+        if (property_exists($decodedBookingDetails, 'status')) {
+            $booking_details['status'] = $decodedBookingDetails->status;
+        }
+        if (property_exists($decodedBookingDetails, 'rate')) {
+            $booking_details['rate'] = $decodedBookingDetails->rate;
+        }
+        if (property_exists($decodedBookingDetails, 'traveler_size')) {
+            $booking_details['traveler_size'] = $decodedBookingDetails->traveler_size;
+        }
+        if (property_exists($decodedBookingDetails, 'booked_at')) {
+            $booking_details['booked_at'] = $decodedBookingDetails->booked_at;
+        }
+        if (property_exists($decodedBookingDetails, 'order_no')) {
+            $booking_details['order_no'] = $decodedBookingDetails->order_no;
+        }
+        if (property_exists($decodedBookingDetails, 'sequenceEmailType')) {
+            $booking_details['sequenceEmailType'] = $decodedBookingDetails->sequenceEmailType;
+        }
+        if (property_exists($decodedBookingDetails, 'booking_title')) {
+            $booking_details['booking_title'] = $decodedBookingDetails->booking_title;
+        }
+        if (property_exists($decodedBookingDetails, 'lead_traveler')) {
+            $booking_details['lead_traveler'] = $decodedBookingDetails->lead_traveler;
+        }
+        if (property_exists($decodedBookingDetails, 'general_traveler')) {
+            $booking_details['general_traveler'] = $decodedBookingDetails->general_traveler;
         }
 
         return $booking_details;
