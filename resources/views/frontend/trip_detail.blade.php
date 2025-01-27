@@ -92,7 +92,6 @@
                             :hours="$hours"
                             :minutes="$minutes"
                         />
-
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
                                 :tripType="$tripType"
@@ -108,6 +107,7 @@
                                 :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count"
                                 :rating_value="$rating_value"
+                                :contact_numbers="$contactNumbers"
                             />
                         </div>
                     </div>
@@ -256,6 +256,7 @@
                         :trustpilot_reviews="$trustpilot_reviews"
                         :review_count="$review_count"
                         :rating_value="$rating_value"
+                        :contact_numbers="$contactNumbers"
                     />
 
                 </div>

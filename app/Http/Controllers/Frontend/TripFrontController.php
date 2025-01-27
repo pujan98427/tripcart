@@ -9,6 +9,7 @@ use App\CacheService\TripHighlightCacheService;
 use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
 use App\Http\Controllers\Controller;
+use App\Models\ContactNumber;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripHighlight;
@@ -127,6 +128,7 @@ class TripFrontController extends Controller
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
+                    $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();
                     $formId          = $inquiryFormData['formId'];
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
                     $soldOutFormId   = $soldOutFormData['formId'];
@@ -192,7 +194,8 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
-                        "tripId"              => $trip['id']
+                        "tripId"              => $trip['id'],
+                        "contactNumbers"      => $contactNumbers,
                     ]);
                 }
             }
@@ -216,5 +219,15 @@ class TripFrontController extends Controller
         $formData = TripSoldOutForm::filterByAgency()->first();
         $this->soldOutFormService->updateCache($formData);
         return $this->redisService->get("trip-sold-out-form");
+    }
+
+    private function ContactNumbers()
+    {
+        $contactNumbers = ContactNumber::query()
+            ->where('agency_id', agency()->id)
+            ->get();
+
+        $this->redisService->set("contact-numbers", $contactNumbers);
+        return $contactNumbers;
     }
 }

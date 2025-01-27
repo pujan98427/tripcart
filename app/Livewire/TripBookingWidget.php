@@ -18,6 +18,7 @@ class TripBookingWidget extends Component
     public $trustpilot_reviews;
     public $review_count;
     public $rating_value;
+    public $whatsapp_info;
 
     public $isChooseDateButtonEnabled = false;
 
@@ -34,7 +35,8 @@ class TripBookingWidget extends Component
         $trustpilot_reviews,
         $review_count,
         $rating_value,
-        $preview = false
+        $preview = false,
+        $contact_numbers,
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
         $this->tripType                       = $tripType;
@@ -52,6 +54,7 @@ class TripBookingWidget extends Component
         if (($this->pricing['starting_price']) ?? false) {
             $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
         }
+        $this->whatsapp_info = $contact_numbers->where('type', 'whatsapp')->first();
     }
 
     public function render()
