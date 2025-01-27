@@ -507,9 +507,6 @@ class AgencyController extends Controller
                             $constraint->aspectRatio();
                             $constraint->upsize();
                         });
-<<<<<<< HEAD
-                        $thumbnailPath = 'storage/tour-thumbnails/'.$image->image;
-=======
                         $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
                         $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
 
@@ -517,7 +514,6 @@ class AgencyController extends Controller
                         $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
 
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
->>>>>>> 448fa6bd7 (style: fixed image crop size)
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
                     }
