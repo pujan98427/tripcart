@@ -501,13 +501,57 @@ class AgencyController extends Controller
                         $file           = file_get_contents($fileLocation);
                         $manager        = new ImageManager(new Driver());
                         $thumbnailImage = $manager->read($file);
-                        $thumbnailImage->resize(318, 423, function ($constraint) {
-                            $constraint->aspectRatio(4/3);
+                        $targetWidth = 318;
+                        $targetHeight = 423;
+                        $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
                         });
+<<<<<<< HEAD
                         $thumbnailPath = 'storage/tour-thumbnails/'.$image->image;
+=======
+                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
+                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
+
+                        // Crop the image to the exact target size
+                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+
+                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
+>>>>>>> 448fa6bd7 (style: fixed image crop size)
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
                     }
+                    
+                }
+            }
+            else{
+                $galleries = Gallery::where('agency_id', $agency->id)->get();
+                foreach ($galleries as $image) {
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
+                    if (file_exists($fileLocation)) {
+                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
+                            unlink('storage/tour-thumbnails/' . $image->image);
+                        }
+                        $file = file_get_contents($fileLocation);
+                        $manager = new ImageManager(new Driver());
+                        $thumbnailImage = $manager->read($file);
+                        $targetWidth = 500;
+                        $targetHeight = 500;
+                        $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        });
+                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
+                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
+
+                        // Crop the image to the exact target size
+                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+                        
+                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
+                        $thumbnailImage->save($thumbnailPath);
+                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
+                    }
+                    
                 }
             }
             return ApiResponse::success([], 'Gallery layout saved successfully');
