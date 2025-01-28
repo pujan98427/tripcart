@@ -130,7 +130,7 @@
                             <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeDuration ? '' : 'hide'">
                                 <div class="mt-4">
-                                    <div class="">
+                                    <div class="duration-section">
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
@@ -213,7 +213,7 @@
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
                                 :class="activePrice ? '' : 'hide'">
-                                <div class="mt-4">
+                                <div class="price-section mt-4">
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
@@ -526,7 +526,7 @@
                                                 <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeDuration ? '' : 'hide'">
                                                     <div class="mt-4">
-                                                        <div class="">
+                                                        <div class="duration-section">
                                                             <div class="pr-[18px] pl-[7px]">
                                                                 <div class="durationSlider" wire:ignore></div>
                                                             </div>
@@ -567,7 +567,7 @@
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     :class="activePrice ? '' : 'hide'">
-                                                    <div class="mt-4">
+                                                    <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
@@ -1224,6 +1224,10 @@
         // Duration noUiSlider
         const durationSliders = document.querySelectorAll('.durationSlider');
         durationSliders.forEach(function(durationSlider) {
+            const parentElement = durationSlider.closest('.duration-section');
+            const leastDurationElement = parentElement.querySelector('.least-duration');
+            const maxDurationElement = parentElement.querySelector('.max-duration');
+
             noUiSlider.create(durationSlider, {
                 start: [0, {{ $durations->last() }}],
                 step: 1,
@@ -1233,6 +1237,11 @@
                     min: 0,
                     max: {{ $durations->last() }},
                 },
+            });
+            // Update UI immediately when the slider value changes
+            durationSlider.noUiSlider.on('update', function (values) {
+                leastDurationElement.textContent = Math.round(values[0]);
+                maxDurationElement.textContent = Math.round(values[1]);
             });
             durationSlider.noUiSlider.on('set', setFilterDurations);
         });
@@ -1253,6 +1262,10 @@
         // Price noUiSlider
         const priceSliders = document.querySelectorAll('.priceSlider');
         priceSliders.forEach(function(priceSlider) {
+            const parentElement = priceSlider.closest('.price-section');
+            const leastPriceElement = parentElement.querySelector('.least-price');
+            const maxPriceElement = parentElement.querySelector('.max-price');
+
             noUiSlider.create(priceSlider, {
                 start: [0, {{ $maxPrice }}],
                 step: 50,
@@ -1261,6 +1274,11 @@
                     min: 0,
                     max: {{ $maxPrice ?? 0 }},
                 },
+            });
+            // Update UI immediately when the slider value changes
+            priceSlider.noUiSlider.on('update', function (values) {
+                leastPriceElement.textContent = Math.round(values[0]);
+                maxPriceElement.textContent = Math.round(values[1]);
             });
             priceSlider.noUiSlider.on('set', setFilterPrices);
         });
