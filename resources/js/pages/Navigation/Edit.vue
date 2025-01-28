@@ -92,6 +92,8 @@ function closeOffcanvas(): void {
  * Adding new menu item
  */
 function saveNewMenu(): void {
+    console.log(newMenu.value);
+    
     if (updateItemIndex.value === false) {
         menuItems.value.push({
             name: newMenu.value.name,
@@ -119,7 +121,7 @@ function saveNewMenu(): void {
         if (updateItemIndex.value.length === 3) {
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].custom_link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].custom_link = newMenu.value.custom_link;
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }

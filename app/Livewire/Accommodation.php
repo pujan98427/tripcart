@@ -4,9 +4,9 @@ namespace App\Livewire;
 
 use App\Models\Translation;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Livewire\Attributes\On;
+use App\Services\Redis\Client\RedisService;
 
 class Accommodation extends Component
 {
@@ -19,6 +19,7 @@ class Accommodation extends Component
     public int $travellerCount = 1;
     public int $nomadTraveller = 1;
     public mixed $selectedRoomIndex = null;
+    public bool $showAccommodationDetail = true;
     /**
      * Mount the component with initial data.
      *
@@ -30,10 +31,28 @@ class Accommodation extends Component
     public function mount(Collection $tripRooms, string $currency, $oldData): void
     {
         $oldTripRooms = collect($oldData['trip_rooms'] ?? []);
-        if ($agency = agency()) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
+            $this->showAccommodationDetail = true;
         }
 
         // Convert collection to array and add quantity = 0 to all trip rooms
@@ -72,9 +91,11 @@ class Accommodation extends Component
 
     public function toggleAccommodationDetail($index)
     {
+        $this->showAccommodationDetail = false;
         $this->selectedRoomIndex = $index;
         $desc = $this->tripRooms[$index]['global_room_setting']['long_description'] ?? '';
         $this->dispatch('accommodationDetailToggleEvent', $desc);
+        $this->showAccommodationDetail = true;
     }
 
     /**
@@ -87,11 +108,27 @@ class Accommodation extends Component
     #[On('update-traveller-count')]
     public function updateTravellerCount(string $type, mixed $id = null): void
     {
-        // Make all trip rooms quantity = 0
-        if ($agency = agency()) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
         }
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity']                 = 0;

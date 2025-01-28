@@ -3,7 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Translation;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Redis\Client\RedisService;
 use Livewire\Component;
 
 class DepartureAvailability extends Component
@@ -22,22 +22,41 @@ class DepartureAvailability extends Component
     public $currency = '';
     public $inquiryFormInfo = [];
     public $soldOutFormInfo = [];
+    public $groupSizeTitles = [];
 
-    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo)
+    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles)
     {
-        $this->pricing = $pricing;
-        $this->dates = $dates;
-        $this->currency = $currency;
-        $this->groupDiscounts = $groupDiscounts;
-        $this->cutOfTime = $cutOfTime;
-        $this->cutOfUnit = $cutOfUnit;
-        $this->isPreview = $isPreview;
+        $this->pricing         = $pricing;
+        $this->dates           = $dates;
+        $this->currency        = $currency;
+        $this->groupDiscounts  = $groupDiscounts;
+        $this->cutOfTime       = $cutOfTime;
+        $this->cutOfUnit       = $cutOfUnit;
+        $this->isPreview       = $isPreview;
         $this->inquiryFormInfo = $inquiryFormInfo;
         $this->soldOutFormInfo = $soldOutFormInfo;
-        if ($agency = agency()) {
-            $translations = Cache::get('agencyTranslations_' . $agency->id);
-        }else{
-            $translations = Translation::pluck('english','keywords')->toArray();
+        $this->groupSizeTitles = $groupSizeTitles;
+        $redisService = new RedisService();
+        $translations = $redisService->get('translations');
+        if (empty($translations)) {
+            $agencyTranslations = [];
+            if ($agency = agency()) {
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
+            }
+            //check if agencyTranslation is empty array or not
+            if (empty($agencyTranslations)) {
+                $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+            }
+            $redisService->set('translations', $agencyTranslations);
+            $translations = $redisService->get('translations');
         }
         foreach ($this->dates['selectors'] as &$selector) {
             $date_explode = explode(' ', $selector['label']);
@@ -52,6 +71,16 @@ class DepartureAvailability extends Component
                 $date_block['translated_end_day'] = $translations[$date_block['end']['day']];
                 $date_explode = explode(' ', $date_block['end']['date']);
                 $date_block['translated_end_date'] = $date_explode[0].' '.$translations[$date_explode[1]].' '.$date_explode[2];
+
+//                update price and discount_percentage
+                $date_block['price']['discount_percentage'] = $date_block['price']['discount'] ? roundOff((($date_block['price']['discount'] / $date_block['price']['crossed'])) * 100) : 0;
+//                manipulate group_size_details
+                if (!empty($date_block['price']['group_size_details'])) {
+                    foreach ($date_block['price']['group_size_details'] as &$group_size_detail) {
+                        $group_size_detail['discount_percentage'] = $date_block['price']['crossed'] ? roundOff((($date_block['price']['crossed'] - $group_size_detail['price']) / $date_block['price']['crossed']) * 100) : 0;
+                    }
+                    unset($group_size_detail);
+                }
             }
         }
         unset($date_block);

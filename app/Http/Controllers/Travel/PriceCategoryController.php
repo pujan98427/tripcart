@@ -8,10 +8,8 @@ use App\Http\Resources\Travel\SwiftPriceCategoryResource;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
-use Egulias\EmailValidator\Result\Reason\UnableToGetDNSRecord;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class PriceCategoryController extends Controller
@@ -19,10 +17,7 @@ class PriceCategoryController extends Controller
     public function index()
     {
         $agency = userAgency();
-        
-        return Cache::remember('travel_price_category' . $agency->id, 1 * 24 * 60 * 60, function () use($agency) {
-            return PriceCategoryResource::collection(TripPriceCategory::where('agency_id', $agency->id)->get());
-        });
+        return PriceCategoryResource::collection(TripPriceCategory::where('agency_id', $agency->id)->get());
     }
 
     public function pricing()
@@ -52,8 +47,6 @@ class PriceCategoryController extends Controller
             'is_system_populated' => 0,
             'status' => 1
         ]);
-
-        Cache::forget('travel_price_category' . $agency->id);
 
         return ApiResponse::created('Created successfully');
     }
@@ -107,9 +100,6 @@ class PriceCategoryController extends Controller
         }
 
         $category->save();
-
-        Cache::forget('travel_price_category' . $agency->id);
-
         return ApiResponse::created($message);
     }
 
@@ -123,9 +113,6 @@ class PriceCategoryController extends Controller
         }
 
         $category->delete();
-
-        Cache::forget('travel_price_category' . $agency->id);
-
         return ApiResponse::noContent();
     }
 }

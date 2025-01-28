@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusType;
-use App\Services\Cache\TripCacheService;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -13,6 +13,8 @@ use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
 {
+    use Cacheable;
+
     protected $fillable = [
         'user_id',
         'agency_id',
@@ -32,7 +34,10 @@ class Booking extends Model
         'deposit_amount',
         'manually_completed',
         'manually_completed_by',
-        'manually_completed_at'
+        'manually_completed_at',
+        'coupon_discount',
+        'customer_note',
+        'group_size'
     ];
 
     protected $casts = [
@@ -74,7 +79,7 @@ class Booking extends Model
 
     public function incompletedPayment(): HasOne
     {
-        return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
+        return $this->hasOne(Payment::class)->whereIn('status', [PaymentStatusType::PENDING, PaymentStatusType::CANCELED]);
     }
 
     public function bookingDate(): HasOne
@@ -113,16 +118,6 @@ class Booking extends Model
             return $this->is_payment_settled ? ucfirst($this->completedPayment->status->value) : "Partial Paid";
         }
         return 'Pending';
-    }
-
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByTrip($model->trip);
-        });
     }
 
     public function manuallyCompletedByUser(): BelongsTo

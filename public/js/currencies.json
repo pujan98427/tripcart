@@ -593,5 +593,10 @@
         "label": "Bermudian Dollar",
         "symbol": "BMD$",
         "code": "bmd"
+    },
+    {
+        "label": "Papua New Guinean kina",
+        "symbol": "K",
+        "code": "pgk"
     }
 ]

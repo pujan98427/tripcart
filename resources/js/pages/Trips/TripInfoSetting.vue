@@ -13,8 +13,6 @@ import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { checkTripExists, createTripInfo, getTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
-import { apiResourceStatus } from "@/store/apiResourceStatus";
-const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
@@ -46,6 +44,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false});
     }
+    useTrip.$resetLoading()
 });
 interface InfoError {
     value?: Array<string>;
@@ -122,15 +121,11 @@ const getGlobaltripInfos = async () => {
     }
 };
 
-function save(payload:any): void {
-    if(apiResource.hitStatus('tour-info-update')){
-        return;
-    }
-    apiResource.keepHit('tour-info-update',{timeout:0,state:true})
-
+const save = async (payload:any): void => {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
@@ -138,27 +133,29 @@ function save(payload:any): void {
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     infoError.value = [];
-    useTrip
+    const response = await useTrip
         .saveInfo()
         .then((response) => {
-            apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
-            }
-            if (showToast) {
-                // toast.success("Infos saved successfully");
-                emitEvent('tripSavedEventHandler');
-            }
+            }            
         })
         .catch((error) => {
-            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
+            isCatchError=true;
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
                 infoError.value = error.response.data.errors;
             } else {
                 toast.error("Unable to save Tour Info.");
             }
-        });
+        }).finally(() => {
+            setTimeout(()=>{
+                useTrip.$resetLoading()
+                if (showToast && !isCatchError) {
+                    emitEvent('tripSavedEventHandler');
+                }
+            },500)
+        });        
 }
 
 function toggleTripInfoModal() {

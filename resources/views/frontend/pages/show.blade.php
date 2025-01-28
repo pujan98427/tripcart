@@ -1,4 +1,4 @@
-@extends("layouts.master", ["class" => "pages"])
+@extends("layouts.master", ["class" => "pages " . "page-id-" . ($pageable["id"])])
 @section("meta")
     @include("frontend.partials.meta-headers", ["section_title" => ucwords($page->title)])
 @endsection
@@ -52,7 +52,7 @@
 {{-- @endpush --}}
 @section("content")
     <div class="shadow-11">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("header")
     </div>
     <div
         class="header-bg page-banner bg-base-10 {{ $page->featured_image ? "has-featured-image" : "" }}"

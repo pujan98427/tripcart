@@ -1,4 +1,4 @@
-@extends('layouts.master', ['class' => 'single-post'])
+@extends('layouts.master', ['class' => 'single-post ' . 'post-id-' . ($pageable["id"])])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($post->title)])
 @endsection
@@ -49,7 +49,7 @@
 @endpush
 @section('content')
     <div class="shadow-11">
-        @livewire('header', ['navigations' => $navigations])
+        @livewire('header')
     </div>
 
     <div class="page-banner ">

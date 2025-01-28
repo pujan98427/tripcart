@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Services\Cache\AgencyCacheService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -71,15 +70,5 @@ class AgencyNavigation extends Model
                 'link' => '/pages/privacy-policy'
             ],
         ];
-    }
-
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            AgencyCacheService::clearCacheByAgencyNavigation($model);
-        });
-        static::deleted(function ($model) {
-            AgencyCacheService::clearCacheByAgencyNavigation($model);
-        });
     }
 }

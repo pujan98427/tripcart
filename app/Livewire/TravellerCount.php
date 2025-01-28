@@ -21,6 +21,10 @@ class TravellerCount extends Component
     public $showCategory = false;
     public $loopIndex = 0;
     public $oldData = [];
+    public $showGroupDiscountsMessage = false;
+    /**
+     * @var false|mixed
+     */
 
     public function mount(
         $category,
@@ -30,13 +34,15 @@ class TravellerCount extends Component
         $showCategory,
         $isFirstCategory,
         $loopIndex,
-        $oldData
+        $oldData,
+        $showGroupDiscount,
     ): void {
         $this->category     = $category;
         $this->prices       = $prices;
         $this->tripPrices   = $tripPrices;
         $this->currency     = $currency;
         $this->showCategory = $showCategory;
+        $this->showGroupDiscountsMessage = $showGroupDiscount;
         if ($oldData && array_key_exists($loopIndex,
                 $oldData['category']) && $oldData['category'][$loopIndex]['quantity']) {
             $this->oldData = $oldData['category'][$loopIndex]['quantity'];

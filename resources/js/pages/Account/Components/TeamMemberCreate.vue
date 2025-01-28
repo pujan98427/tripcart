@@ -142,7 +142,7 @@ onBeforeMount(async () => {
                             >Email</label
                         >
                         <Input
-                            :disabled="!can('travel_admin')"
+                            :disabled="!can('travel_admin') && !can('admin_access')"
                             v-model="userData.email"
                             type="email"
                             class="mt-1.5"
@@ -166,7 +166,7 @@ onBeforeMount(async () => {
                 </div>
             </div>
             <!-- form field -->
-            <template v-if="can('travel_admin')">
+            <template v-if="can('travel_admin') || can('admin_access')">
                 <div class="border-t border-base-30"></div>
 
                 <!-- form field -->

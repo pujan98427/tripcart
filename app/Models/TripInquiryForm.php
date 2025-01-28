@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use App\Services\Cache\TripCacheService;
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TripInquiryForm extends Model
 {
-    use HasFactory;
+    use HasFactory, Cacheable;
     protected $fillable = ['agency_id', 'custom_form_id', 'button_label'];
 
     public function CustomForm()
@@ -19,14 +19,5 @@ class TripInquiryForm extends Model
     public function scopeFilterByAgency($query)
     {
         return $query->where('agency_id', agency('id'));     
-    }
-    protected static function booted()
-    {
-        static::saved(function ($model) {
-            TripCacheService::clearCacheByInquiryForm($model);
-        });
-        static::deleted(function ($model) {
-            TripCacheService::clearCacheByInquiryForm($model);
-        });
     }
 }

@@ -58,7 +58,7 @@ const storeGlobalRoomSettings = async () => {
         await saveGlobalRoomSettings(clonedSettings);
         const response = await getGlobalRoomSettings();
         globalRoomSettings.value = response.data.data;
-        toast.success("Saved !!!");
+        toast.success("Saved!");
     } catch (error) {
         if (error.response.status === 422) {
             toast.error(error.response.data.message);
@@ -358,6 +358,7 @@ const cancelDelete = (): void => {
                         <Modal
                             v-if="AccommodationModal"
                             :sticky="true"
+                            :maxHeight="'h-auto'"
                             :title="currentRoom.room_type"
                             @close-modal="
                                 AccommodationModal = !AccommodationModal
@@ -391,7 +392,7 @@ const cancelDelete = (): void => {
 </template>
 <style>
 .accommodation-editor .codex-editor__redactor {
-    padding-bottom: 200px !important;
+    padding-bottom: 30px !important;
 }
 
 .accommodation-editor .ce-popover {

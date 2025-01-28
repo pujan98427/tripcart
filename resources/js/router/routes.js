@@ -216,6 +216,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/upcoming-tours",
+        name: "upcoming-tours",
+        component: importPageFromDir("Booking", "UpcomingTours"),
+        meta: {
+            title: "Upcoming Tours",
+        },
+    },
+    {
         path: "/leads",
         name: "leads",
         component: importPageFromDir("Leads", "Index"),
@@ -373,6 +381,32 @@ let routes = [
         meta: {
             title: "Agencies",
             auth: true,
+        },
+    },
+    {
+        path: "/coupons",
+        name: "coupons",
+        component: importPageFromDir("Coupons", "Index"),
+        meta: {
+            title: "Coupons",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/create",
+        name: "create-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Create Coupon",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/edit/:id",
+        name: "edit-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Update Coupon",
         },
     },
 ];

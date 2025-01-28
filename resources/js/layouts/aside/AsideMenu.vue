@@ -32,6 +32,7 @@ import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
+import CouponSvg from "@/svgs/CouponSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -202,17 +203,46 @@ const allMenuItems = [
         ],
     },
     {
-        type: "LEVEL_1",
+        type: "LEVEL_2",
         label: "Booking",
         icon: BookingSvg,
-        to: { name: "booking-report" },
-        activeRoutes: ["single-booking-report"],
+        permission: "travel_admin | manage_tours",
+        activeRoutes: [
+            "booking-report",
+            "single-booking-report",
+            "upcoming-tours",
+        ],
+        submenu: [
+            {
+                label: "All Bookings",
+                icon: false,
+                to: { name: "booking-report" },
+                title: "All Bookings",
+                description: "View all bookings",
+                onboarding: false,
+            },
+            {
+                label: "Upcoming Tours",
+                icon: false,
+                to: { name: "upcoming-tours" },
+                title: "Upcoming Departures",
+                description: "View upcoming tours",
+                onboarding: false,
+            },
+        ],
     },
     {
         type: "LEVEL_1",
         label: "Leads",
         icon: FileSvg,
         to: { name: "leads" },
+    },
+    {
+        type: "LEVEL_1",
+        label: "Coupons",
+        icon: CouponSvg,
+        to: { name: "coupons" },
+        activeRoutes: ["create-coupon", "edit-coupon"],
     },
     { type: "DIVIDER", label: "" },
     {
@@ -343,7 +373,6 @@ const allMenuItems = [
                 description: "Manage tools and features",
                 onboarding: false,
             },
-            
         ],
     },
     {
@@ -723,9 +752,9 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss">
-.d-menu-list-content:hover .icon {
-    animation: pulse 1s infinite;
-}
+// .d-menu-list-content:hover .icon {
+//     animation: pulse 1s infinite;
+// }
 .rotate-0 {
     transform: rotate(0deg) !important;
 }

@@ -15,7 +15,9 @@ export const useTripStore = defineStore("useTripStore", () => {
     const tripCheckerStack = ref({
         slug: "",
         is_back: false,
-        is_published: false
+        is_published: false,
+        draft_loading:false,
+        save_loading:false,
     });
     const useAuth = useAuthStore();
 
@@ -201,20 +203,13 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
-    function saveInfo() {
-        return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
-                    infos: infos.value,
-                    is_published: tripCheckerStack.value.is_published
-                });
-
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
+    async function saveInfo() {
+        return await axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
+            infos: infos.value,
+            is_published: tripCheckerStack.value.is_published
         });
     }
+    
 
     /**
      * Trip dates
@@ -297,6 +292,12 @@ export const useTripStore = defineStore("useTripStore", () => {
         selectExtraServices.value = [];
     }
 
+
+    function $resetLoading(){
+        tripCheckerStack.value.draft_loading = false;
+        tripCheckerStack.value.save_loading = false;
+    }
+
     const priceCategories = ref([]);
 
     function fetchCategories(immediate = false) {
@@ -325,6 +326,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         generalTrip,
         getGeneralTripSlug,
         tripCheckerStack,
+        $resetLoading,
         itinerariesList,
         includesExcludes,
         faqs,

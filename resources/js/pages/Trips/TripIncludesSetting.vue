@@ -3,7 +3,6 @@ import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { onMounted,onUnmounted, ref, watch } from "vue";
@@ -21,7 +20,6 @@ const toast = createToaster();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
-const apiResource = apiResourceStatus();
 const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
@@ -44,12 +42,9 @@ const emits = defineEmits<{
 }>();
 
 const createIncludeExcludes = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-includes-update')){
-        return;
-    }
-    apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
+    let showToast = true;
+    let isCatchError = false;
     try {
-        let showToast = true;
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if(typeof payload=='object'){
@@ -65,17 +60,17 @@ const createIncludeExcludes = async (payload:any): void => {
             excludes_list: includesExcludes.value.excludes_list,
             is_published:is_published
         });
-        apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
         if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
-        }
-        if (showToast) {
-            // toast.success("Saved successfully");
+        }        
+    } catch (error) {
+        isCatchError=true;
+        validationError.value = error.response.data.errors;
+    } finally {
+        tripStore.$resetLoading()
+        if (showToast && !isCatchError) {
             emitEvent('tripSavedEventHandler');
         }
-    } catch (error) {
-        apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
-        validationError.value = error.response.data.errors;
     }
 };
 const checkIfTripExists = async (slug = "") => {
@@ -117,6 +112,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         createIncludeExcludes({is_toster:false});
     }
+    tripStore.$resetLoading()
 });
 watch(
     includesExcludes,

@@ -64,6 +64,7 @@ onUnmounted(() => {
     if (!tripCheckerStack.value.is_back) {
         update(false);
     }
+    tripStore.$resetLoading()
 });
 
 const getCurrencies = async () => {
@@ -145,6 +146,8 @@ async function update(is_toaster = true) {
                 toast.error("Unable to save room setting");
             }
         }
+    } finally {
+        tripStore.$resetLoading()
     }
 }
 </script>

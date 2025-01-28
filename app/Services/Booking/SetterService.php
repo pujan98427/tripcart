@@ -38,18 +38,37 @@ class SetterService
             $groupDiscounts = $filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->groupDiscounts : ($filteredDatePrice->selling_price == $filteredTripPrice->selling_price ? $filteredTripPrice->groupDiscounts : []);
 //            $sellingPrice   = (int) ($filteredDatePrice?->groupDiscounts->count() ? $filteredDatePrice->selling_price : $filteredTripPrice->selling_price);
             $sellingPrice   =  $filteredDatePrice->selling_price ?? $filteredTripPrice->selling_price;
+            $crossedPrice = $filteredDatePrice->crossed_price;
 
             foreach ($groupDiscounts as $discount) {
-                if ((int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
-                    $discountAmount = (int) $sellingPrice - (int) $discount->price;
+//            for group range discount where group name is null
+                if (is_null($discount->group_name) && (int) $category['quantity'] >= $discount->min_person && ($discount->max_person === null || (int) $category['quantity'] <= $discount->max_person)) {
+                    if ($crossedPrice) {
+                        $discountAmount = (int) $crossedPrice - (int) $discount->price;
+                    }
                     break;
                 }
+
+                // for group size discount where group name is not null
+                if (!is_null($discount->group_name) && !is_null(request()->query('group_size_title')) && ($discount->group_name == request()->query('group_size_title'))) {
+                    if ($crossedPrice) {
+                        $discountAmount = (int) $crossedPrice - (int) $discount->price;
+                    }
+                    break;
+                }
+            }
+
+
+
+//            if there is no group discount, then calculate the discount based on the crossed price if available
+            if (!$discountAmount && $crossedPrice) {
+                $discountAmount = (int) $crossedPrice - (int) $sellingPrice;
             }
 
             static::$bookingAccounting->push([
                 'accountable_id'   => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
-                'base_price'       => $category['price'],
+                'base_price'       => $category['price'] - $discountAmount,
                 'discount_amount'  => $discountAmount,
                 'quantity'         => (int) $category['quantity']
             ]);

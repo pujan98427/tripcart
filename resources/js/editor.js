@@ -1,80 +1,122 @@
 import EditorJS from "@editorjs/editorjs";
-import Header from "@editorjs/header";
-import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
-import RawTool from "@editorjs/raw";
-import Quote from "@editorjs/quote";
-import Table from "@editorjs/table";
-import Checklist from "@editorjs/checklist";
-import NestedList from "@editorjs/nested-list";
-import Embed from "@editorjs/embed";
-import GalleryImage from "./editorjs/GalleryImage";
-import CustomForm from "./editorjs/CustomForm";
-import Marker from "@editorjs/marker";
-import Alert from "editorjs-alert";
-import Iframe from "@hammaadhrasheedh/editorjs-iframe";
 
-class CustomEditorJSEmbed extends Embed {
-    render() {
-        this.element = Embed.prototype.render.call(this);
+// Define an object mapping block types to their corresponding dynamic import functions
+const blocksUsed = {
+    header: () => import("@editorjs/header"),
+    delimiter: () => import("@editorjs/delimiter"),
+    link: () => import("@editorjs/link"),
+    RawTool: () => import("@editorjs/raw"),
+    quote: () => import("@editorjs/quote"),
+    table: () => import("@editorjs/table"),
+    checklist: () => import("@editorjs/checklist"),
+    image: () => import("./editorjs/GalleryImage"),
+    nestedList: () => import("@editorjs/nested-list"),
+    list: () => import("@editorjs/nested-list"),
+    embed: async () => {
+        const Embed = await import("@editorjs/embed");
+        return {
+            default: class CustomEditorJSEmbed extends Embed.default {
+                render() {
+                    this.element = Embed.default.prototype.render.call(this);
 
-        if (!this.data.caption) {
-            this.element.removeChild(this.element.lastChild);
-        }
+                    if (!this.data.caption) {
+                        this.element.removeChild(this.element.lastChild);
+                    }
 
-        return this.element;
+                    return this.element;
+                }
+            },
+        };
+    },
+    customForm: () => import("./editorjs/CustomForm"),
+    marker: () => import("@editorjs/marker"),
+    alert: () => import("editorjs-alert"),
+    iframe: () => import("@hammaadhrasheedh/editorjs-iframe"),
+};
+
+// Getting tools in formatted way 
+function getModuleValues(module, blockName) {
+    let values = null;
+    switch (blockName) {
+    case "table":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+        };
+        break;
+        
+    case "image":
+        values = {
+            class: module.default || module,
+            config: { readOnly: true },
+        };
+        break;
+        
+    case "marker":
+        values = {
+            class: module.default || module,
+            shortcut: "CMD+SHIFT+M",
+        };
+        break;
+        
+    case "list":
+        values = {
+            class: module.default || module,
+            inlineToolbar: true,
+            config: {
+                defaultStyle: "unordered",
+            },
+        };
+        break;
+        
+    default:
+        values = {
+            class: module.default || module,
+        };
+        break;
     }
+    return values;
 }
 
-function initializeEditor(blocks = {}) {
-    if (Object.keys(blocks).length === 0) {
-        blocks = document.getElementById("blocks").value;
+// Function to fetch and configure tools dynamically based on the block names used in the editor
+async function getBlockConfig(blockNames) {
+    const result = {};
+    for (const blockName of blockNames) {
+        if (blocksUsed[blockName]) {
+            // Import the componnets dynamically
+            const module = await blocksUsed[blockName]();
+            result[blockName] = getModuleValues(module, blockName);
+        }
     }
+    
+    return result;
+}
+
+// Function to initialize the EditorJS instance
+async function initializeEditor(blocks = {}) {
     let dataBlock = {};
-    if (typeof blocks !== "object") {
-        dataBlock = JSON.parse(blocks.replace("&quot;", "") || "{}");
-    }else{
-        dataBlock = blocks;
+    
+    if (Object.keys(blocks).length === 0) {
+        const blocksData = document.getElementById("blocks").value || "{}";
+        dataBlock = JSON.parse(blocksData.replace("&quot;", "") || "{}");
+    } else {
+        dataBlock = JSON.parse(blocks);
     }
+
+    // Get the different block types used in the overall editor
+    const blockTypes = dataBlock.blocks.map((block) => block.type);
+
+    // Get only unique block types from used components
+    const uniqueBlockTypes = [...new Set(blockTypes)];
+    
+    // Get the used tools dynamically in required format 
+    const tools = await getBlockConfig(uniqueBlockTypes);
+
     window.editor = new EditorJS({
         holder: "editorjs",
-
-        // onChange: async function () {
-        //     const data = await editor.save();
-        //
-        //     document.getElementById("blocks").value = JSON.stringify(data);
-        // },
         readOnly: true,
         data: dataBlock,
-        tools: {
-            header: Header,
-            delimiter: Delimiter,
-            link: LinkTool,
-            RawTool: RawTool,
-            quote: Quote,
-            table: {
-                class: Table,
-                inlineToolbar: true,
-            },
-            checklist: Checklist,
-            image: { class: GalleryImage, config: { readOnly: true } },
-            nestedList: NestedList,
-            list: {
-                class: NestedList,
-                inlineToolbar: true,
-                config: {
-                    defaultStyle: "unordered",
-                },
-            },
-            embed: CustomEditorJSEmbed,
-            customForm: { class: CustomForm, config: { readOnly: true } },
-            Marker: {
-                class: Marker,
-                shortcut: 'CMD+SHIFT+M',
-            },
-            alert: Alert,
-            iframe: Iframe,
-        },
+        tools: tools,
     });
 }
 

@@ -6,21 +6,27 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Models\BlogPage;
-use App\Models\CustomForm;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
+    protected RedisService $redisService;
+
+    public function __construct()
+    {
+        $this->redisService    = new RedisService();
+    }
+
     public function index(): AnonymousResourceCollection
     {
         return PageResource::collection(BlogPage::filteredBlogPageList());
@@ -40,8 +46,6 @@ class PageController extends Controller
             if ($request->filled('gallery_id')) {
                 GalleryService::storeGalleryAssociations($request->gallery_id, $page->id, BlogPage::class);
             }
-            Cache::forget("posts_list_" . auth()->user()->slug);
-
             DB::commit();
 
             return ApiResponse::success([
@@ -85,7 +89,8 @@ class PageController extends Controller
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
         }
-
+        $this->redisService->delete('navigation');
+        $this->redisService->flushAll("navigation-*");
         return ApiResponse::success(['page' => $blogPage], 'Blog page updated successfully');
     }
 
@@ -96,7 +101,8 @@ class PageController extends Controller
                 ['galleryable_id', $post->id],
                 ['galleryable_type', BlogPage::class],
             ])->delete();
-
+            $this->redisService->delete('navigation');
+            $this->redisService->flushAll("navigation-*");
             $post->delete();
         }
 
@@ -109,8 +115,6 @@ class PageController extends Controller
         if ($galleryableId = BlogPage::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
-        Cache::forget("pages_list_" . authUserDomainKey());
-
         ApiResponse::noContent();
     }
 
@@ -118,10 +122,6 @@ class PageController extends Controller
     {
         $agency = userAgency();
         BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', $agency->id)->delete();
-        Cache::forget("pages_list_" . authUserDomainKey());
-        foreach ($request->blog_page_slugs as $page_slug) {
-            Cache::forget($page_slug);
-        }
         ApiResponse::noContent();
     }
 

@@ -1,4 +1,6 @@
-@extends("layouts.master", ["class" => "trip-detail-page"])
+@extends("layouts.master", [
+    "class" => "trip-detail-page " . "trip-id-" . ($tripId)
+])
 @section("meta")
     @include(
         "frontend.partials.meta-headers",
@@ -56,7 +58,7 @@
     </style>
 @endpush
 @section("content")
-    @livewire("header", ["navigations" => $navigations])
+    @livewire("header")
 
     {{-- Image gallery Section --}}
 
@@ -157,6 +159,7 @@
                                 :itineraries="$itineraries"
                                 :durationType="$durationType"
                                 :galleries="$galleries"
+                                :agency="$agency"
                             />
                         </section>
                     @endif
@@ -187,6 +190,7 @@
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :soldOutFormInfo="$soldOutFormInfo"
+                                :groupSizeTitles="$groupSizeTitles"
                             />
                         </section>
                     @endif
@@ -199,7 +203,7 @@
 
                     @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
                         <section
-                            id="reviews"
+                            id="tripcart-review"
                             class="lg:mb-16 mb-8 scroll-mt-16"
                         >
                             <livewire:trip-review
@@ -236,82 +240,99 @@
 
                 <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
 
-                        <livewire:trip-booking-widget
-                            :tripType="$tripType"
-                            :preview="$preview"
-                            :pricing="$pricing"
-                            :currency="$currency"
-                            :highlight="$highlight"
-                            :inquiryFormInfo="$inquiryFormInfo"
-                            :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                            :index="2"
-                            :tripadvisor_reviews="$tripadvisor_reviews"
-                            :google_reviews="$google_reviews"
-                            :trustpilot_reviews="$trustpilot_reviews"
-                            :review_count="$review_count"
-                            :rating_value="$rating_value"
-                        />
+                    <livewire:trip-booking-widget
+                        :tripType="$tripType"
+                        :preview="$preview"
+                        :pricing="$pricing"
+                        :currency="$currency"
+                        :highlight="$highlight"
+                        :inquiryFormInfo="$inquiryFormInfo"
+                        :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                        :index="2"
+                        :tripadvisor_reviews="$tripadvisor_reviews"
+                        :google_reviews="$google_reviews"
+                        :trustpilot_reviews="$trustpilot_reviews"
+                        :review_count="$review_count"
+                        :rating_value="$rating_value"
+                    />
 
                 </div>
             </div>
         </div>
-        <div
-            class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
-        >
-            <div class="flex py-4 px-5 items-center justify-between">
-                <div class="">
-                    <span class="text-tc_xs font-semibold mb-1">
+        @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
+            <div
+                class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+                x-data="{ pricingBox: false }"
+                @scroll.window="pricingBox = true"
+                x-show="pricingBox"
+                x-transition:enter="transition-transform duration-300 ease-in-out"
+                x-transition:enter-start="opacity-0 transform translate-y-full"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition-transform duration-700 ease"
+                x-transition:leave-start="opacity-100 transform translate-y-0"
+                x-transition:leave-end="opacity-0 transform translate-y-full"
+                x-cloak
+            >
+                <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
+                    @if($pricing["discount_price"] || $pricing["starting_price"])
+                        <div class="">
+                            @if($pricing['starting_price'] > $pricing['discount_price'])
+                                <span class="text-tc_xs font-semibold mb-1">
                         {{ $translations['From'] }}
                         <del class="text-[rgb(var(--base-color-40))]">
                             {{ $currency }}{{ $pricing["starting_price"] }}
                         </del>
                     </span>
-                    <strong class="text-tc_lg block">
-                        {{ $currency }}{{ $pricing["discount_price"] }}
-                    </strong>
-                </div>
-                <div class="">
-                    @if($tripType == 'single day')
-                        @if($preview==true)
-
-                            <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                Choose your date
-                            </x-button>
-                        @else
-                            <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                Choose your date
-                            </x-button>
-                        @endif
-                    @else
-                        <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                            Choose your date
-                        </x-button>
+                            @endif
+                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                {{ $currency }}{{ $pricing["discount_price"] }}
+                            </strong>
+                        </div>
                     @endif
+                    @if ($dates && count($dates['dates']) > 0)
+                        <div class="">
+                            @if($tripType == 'single day')
+                                @if($preview==true)
 
-                    {{--
-                        @if ($isChooseDateButtonEnabled)
-                        @if ($tripType == "single day")
-                        <x-button
-                        x-on:click="toggleDate = !toggleDate"
-                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                        >
-                        Choose your date
-                        </x-button>
-                        @else
-                        <x-button
-                        link="true"
-                        href="#availability"
-                        class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                        >
-                        Choose your date
-                        </x-button>
-                        @endif
-                        @endif
-                    --}}
+                                    <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                        Choose your date
+                                    </x-button>
+                                @else
+                                    <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                        Choose your date
+                                    </x-button>
+                                @endif
+                            @else
+                                <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                    Choose your date
+                                </x-button>
+                            @endif
+
+                            {{--
+                                @if ($isChooseDateButtonEnabled)
+                                @if ($tripType == "single day")
+                                <x-button
+                                x-on:click="toggleDate = !toggleDate"
+                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                >
+                                Choose your date
+                                </x-button>
+                                @else
+                                <x-button
+                                link="true"
+                                href="#availability"
+                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                >
+                                Choose your date
+                                </x-button>
+                                @endif
+                                @endif
+                            --}}
+                        </div>
+                    @endif
                 </div>
             </div>
-        </div>
-
+        @endif
         @if ($inquiryFormInfo)
             <div
                 class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
@@ -636,16 +657,16 @@
                         class="border-b border-[rgb(var(--base-color-30))] my-6"
                     ></div>
                     <template x-if="selectedPrice">
-                    <div
-                        class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
-                    >
-                        <strong class="font-semibold">{{ $translations['Price'] }}</strong>
-                        <strong
-                            x-text="selectedPrice"
-                            class="font-semibold whitespace-nowrap"
-                        ></strong>
-                    </div>
-                </template>
+                        <div
+                            class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
+                        >
+                            <strong class="font-semibold">{{ $translations['Price'] }}</strong>
+                            <strong
+                                x-text="selectedPrice"
+                                class="font-semibold whitespace-nowrap"
+                            ></strong>
+                        </div>
+                    </template>
                     <div class="px-8 mt-5">
                         <a
                             aria-label="link"
@@ -746,4 +767,3 @@
     </script>
     @vite("resources/js/multi_editor.js")
 @endpush
-

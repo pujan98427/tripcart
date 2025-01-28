@@ -8,7 +8,7 @@ use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Cache;
+
 class TripResource extends JsonResource
 {
     /**
@@ -18,10 +18,10 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        if($this->type=="single day"){
-            $title     = $this->name;
-        }else{
-            $title     = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
+        if ($this->type == "single day") {
+            $title = $this->name;
+        } else {
+            $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
         }
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $this->user_id);
@@ -29,36 +29,41 @@ class TripResource extends JsonResource
         $groupDiscounts = [];
         if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
             $groupDiscounts = $this->prices->flatMap(function ($price) {
-                return $price->groupDiscounts->map(function ($groupDiscount) {
+                return $price->groupDiscounts
+                    ->filter(fn($groupDiscount) => $groupDiscount->is_active)
+                    ->map(function ($groupDiscount) {
                     return [
-                        'id' => $groupDiscount->discountable_id,
+                        'id'         => $groupDiscount->discountable_id,
                         'min_person' => $groupDiscount->min_person,
                         'max_person' => $groupDiscount->max_person,
                         'price'      => $groupDiscount->price,
+                        'group_name' => $groupDiscount->group_name,
                     ];
                 });
             });
         }
 
-        $trip_date_service_cache_name = "trip_date_service_{$this->id}";
-        if (Cache::has($trip_date_service_cache_name)) {
-            $trip_date_service = Cache::get($trip_date_service_cache_name);
-        }else{
-            $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
-                                    ->setBufferTime($this->buffer_time)
-                                    ->setTripSlug($this->slug)
-                                    ->queryDomain($this->agency_id)
-                                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                                    ->dates($this->id) : '';
-            Cache::put($trip_date_service_cache_name, $trip_date_service, now()->addDay());
-        }
+        $trip_date_service = $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            ->setBufferTime($this->buffer_time)
+            ->setTripSlug($this->slug)
+            ->queryDomain($this->agency_id)
+            ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+            ->dates($this->id) : '';
+
+        $trip_group_size_titles = $this->prices->first() ? $this->prices->first()->groupSizeTitles() : [];
         $mapGallery = ($this->map && $this->map->galleries && count($this->map->galleries)) ? $this->map->galleries[0] : null;
         return [
+            'id'                 => $this->id,
+            'name'               => $this->name,
+            'slug'               => $this->slug,
             'type'               => $this->type,
+            'duration_type'      => $this->duration_type,
+            'duration_value_day' => $this->duration_value_day,
             'hours'              => $this->hours,
             'minutes'            => $this->minutes,
             'title'              => $title,
             'description'        => $this->description,
+            'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
             'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
                 return [
@@ -86,13 +91,13 @@ class TripResource extends JsonResource
                 'discount_price'      => $pricing ? $pricing->selling_price : null,
                 'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? roundOff(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],
-            'hasIncludeExcludes' => $this->include_excludes && ($this->include_excludes->include_excludes || $this->include_excludes->excludes_title),
+            'hasIncludeExcludes' => $this->include_excludes && ($this->listHasItems($this->include_excludes->includes_list) || $this->listHasItems($this->include_excludes->excludes_list)),
             'includeExcludes'    => $this->include_excludes ?
                 [
-                    'includes_title' => $this->include_excludes->includes_title,
+                    'includes_title' => $this->include_excludes->includes_title ?? ($this->listHasItems($this->include_excludes->includes_list) ? 'Includes' : null),
                     'includes_list'  => $this->include_excludes->includes_list,
+                    'excludes_title' => $this->include_excludes->excludes_title ?? ($this->listHasItems($this->include_excludes->excludes_list) ? 'Excludes' : null),
                     'excludes_list'  => $this->include_excludes->excludes_list,
-                    'excludes_title' => $this->include_excludes->excludes_title
                 ]
                 : null,
             'faq_section_title'  => $this->faq_section_title,
@@ -106,10 +111,12 @@ class TripResource extends JsonResource
             'other_info'         => $this->other_info,
             'galleries'          => $galleries,
             'slide_galleries'    => $galleries->slice(0, 5),
-            'duration_type'      => $this->duration_type,
             'groupDiscounts'     => $groupDiscounts,
             'cutOfDetail'        => $this->cutOfDetail,
-            'dates'              => $trip_date_service
+            'dates'              => $trip_date_service,
+            'difficulty_level'   => $this->difficultyLevel,
+            'is_published'       => $this->is_published,
+            'group_size_titles'  => $trip_group_size_titles,
         ];
     }
 
@@ -118,24 +125,26 @@ class TripResource extends JsonResource
         $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
 
             $thumbnail_image = null;
-            if(data_get($item, 'pivot.thumbnail_path')){
+            if (data_get($item, 'pivot.thumbnail_path')) {
                 $thumbnail_image = App::Environment() === 'local' ? asset($item->pivot->thumbnail_path) : secure_asset($item->pivot->thumbnail_path);
-            } else if($item->image){
-                $thumbnail_image = GalleryService::getFullStorageImagePath($item->full_path);
+            } else {
+                if ($item->image) {
+                    $thumbnail_image = GalleryService::getFullStorageImagePath($item->full_path);
+                }
             }
 
             $mobileThumbnail = null;
-            if($item->mobile_thumbnail){
+            if ($item->mobile_thumbnail) {
                 $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($item->mobile_thumbnail);
             }
             return [
-                'id'            => $item->id,
-                'image'         => $item->image ? GalleryService::getFullStorageImagePath($item->full_path) : null,
-                'image_title'   => $item->title,
-                'image_caption' => $item->caption,
-                'image_width'   => $item->width,
-                'image_height'  => $item->height,
-                'thumbnail_image' => $thumbnail_image,
+                'id'               => $item->id,
+                'image'            => $item->image ? GalleryService::getFullStorageImagePath($item->full_path) : null,
+                'image_title'      => $item->title,
+                'image_caption'    => $item->caption,
+                'image_width'      => $item->width,
+                'image_height'     => $item->height,
+                'thumbnail_image'  => $thumbnail_image,
                 'mobile_thumbnail' => $mobileThumbnail,
             ];
         });
@@ -208,5 +217,16 @@ class TripResource extends JsonResource
             }
         }
         return $formatted_faqs;
+    }
+
+    /**
+     * @param $excludes_list
+     * check if list has items
+     * @return bool
+     */
+    private function listHasItems($excludes_list): bool
+    {
+        $list = json_decode($excludes_list);
+        return $list && count($list->blocks[0]->data->items) > 0;
     }
 }

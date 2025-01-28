@@ -1,7 +1,9 @@
-<div>
+<div x-data="{enable_switch: @entangle('expandItinerary')}">
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
-        <div class="flex items-center gap-2 itinerary-btn" x-data="{enable_switch: false}">
+ 
+        @if($shouldShowItineraryButton)
+        <div class="flex items-center gap-2 itinerary-btn" >
             <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">{{ $translations['Expand all'] }}</span>
             <button type="button"
                     @click="enable_switch = !enable_switch; $dispatch('state-show-all-itineraries', enable_switch)"
@@ -15,8 +17,8 @@
                       class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[rgb(var(--white-color))] shadow ring-0 transition duration-200 ease-in-out"></span>
             </button>
         </div>
+         @endif 
     </div>
-
     <div
         class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[12px] [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[16px] sm:[&>*:not(:last-child)]:before:left-[24px]">
         @foreach($itineraries as $index => $itinerary)
