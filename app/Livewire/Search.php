@@ -399,7 +399,7 @@ class Search extends Component
         $this->reset('filterDurations');
         $this->reset('filterPrices');
         $this->reset('minPrice');
-        $this->reset('maxPrice');
+        $this->maxPrice = $this->filterPrices ? (int) $this->filterPrices[1] : $this->maxPrice;
         $this->resetPage();
         $this->applySearch();
     }

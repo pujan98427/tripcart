@@ -227,7 +227,7 @@
                                             {{ $filterPrices ? (int) $filterPrices[0] : $minPrice }}
                                         </span>
                                         <span class="py-1 max-price border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
-                                            {{ $filterPrices ? (int) $filterPrices[1] : $maxPrice }}
+                                            {{ $filterPrices ? (int) $filterPrices[1] : (int)$maxPrice }}
                                         </span>
                                     </div>
                                 </div>
@@ -1141,7 +1141,7 @@
                                                                         <span class="italic">
                                                                             ({{ $nextDeparture['available'] }}
                                                                             {{ $nextDeparture['available'] == 1 ? $translations['seat'] : $translations['seats'] }}
-                                                                            {{ $translations['available'] }} )
+                                                                            {{ $translations['available'] }})
                                                                         </span>
                                                                     </li>
                                                                 @endforeach
