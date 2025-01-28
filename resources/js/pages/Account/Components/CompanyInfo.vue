@@ -108,31 +108,57 @@ onMounted(async () => {
                     >
                 </div>
                 <div class="flex-1 5">
-                    <div class="flex max-w-[419px] w-full">
+                    <div class=" md:max-w-[48%] w-full">
                         <div class="relative mt-1.5">
                             <div class="absolute">
                                 <Input
                                     v-model="companyProfile.phone_code"
                                     type="text"
                                     name="hs-leading-icon"
-                                    class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded text-sm"
+                                    class="max-w-[100px] w-full  !rounded-r-[0]  rounded text-sm"
+                                    :class="
+                                    selectedCode?.length > 1
+                                        ? '!pl-14 !pr-2'
+                                        : '!pl-9 !pr-4'
+                                "
                                     placeholder="Code"
                                     @keyup="getCountryCode"
                                     @keydown="getCountryCode"
                                     @keypress="getCountryCode"
                                 />
                                 <div
-                                    class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
+                                class="absolute inset-y-0 start-0 flex items-center z-20"
+                                :class="
+                                    selectedCode && selectedCode.length > 1
+                                        ? 'ps-1'
+                                        : 'pointer-events-none ps-3'
+                                "
+                            >
+                                <span
+                                    class=""
+                                    v-if="selectedCode && selectedCode.length"
                                 >
-                                    <span
-                                        class="mb-1"
-                                        v-if="
-                                            selectedCode && selectedCode.length
+                                    <select
+                                        class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
+                                        :class="
+                                            selectedCode.length > 1
+                                                ? ''
+                                                : 'appearance-none '
                                         "
                                     >
-                                        {{ selectedCode[0].flag_emoji }}</span
-                                    >
-                                </div>
+                                        <option
+                                            v-for="(
+                                                item, index
+                                            ) in selectedCode"
+                                            :value="index"
+                                            :selected="index === 0"
+                                            :key="index"
+                                        >
+                                            {{ item.flag_emoji ?? item.iso3 }}
+                                        </option>
+                                    </select>
+                                </span>
+                            </div>
                             </div>
                             <Input
                                 v-model="companyProfile.phone_number"
