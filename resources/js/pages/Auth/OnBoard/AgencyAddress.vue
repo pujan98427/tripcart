@@ -25,7 +25,7 @@ interface ErrorInterface {
     zipCode?: Array<string>;
 }
 const validationError = ref<ErrorInterface>({});
-
+const selectedPhoneCode = ref(null);
 const formData = ref({
     country: null,
     streetAddress: "",
@@ -189,21 +189,49 @@ async function getCountryCode(e = null, value = null) {
                                 v-model="formData.phone_code"
                                 type="text"
                                 name="hs-leading-icon"
-                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded text-sm openInput focus:border-secondary-100"
+                                class="max-w-[90px] w-full text-center !rounded-r-[0] py-3 rounded text-sm openInput focus:border-secondary-100"
+                                :class="
+                                    selectedCode?.length > 1
+                                        ? '!pl-11 !pr-2'
+                                        : '!pl-9 !pr-4'
+                                "
                                 placeholder="Code"
                                 @keyup="getCountryCode"
                                 @keydown="getCountryCode"
                                 @keypress="getCountryCode"
                             />
                             <div
-                                class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
+                                class="absolute inset-y-0 start-0 flex items-center z-20"
+                                :class="
+                                    selectedCode && selectedCode.length > 1
+                                        ? 'ps-1'
+                                        : 'pointer-events-none ps-2'
+                                "
                             >
                                 <span
                                     class="mb-1"
                                     v-if="selectedCode && selectedCode.length"
                                 >
-                                    {{ selectedCode[0].flag_emoji }}</span
-                                >
+                                    <select
+                                        class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
+                                        :class="
+                                            selectedCode.length > 1
+                                                ? ''
+                                                : 'appearance-none '
+                                        "
+                                    >
+                                        <option
+                                            v-for="(
+                                                item, index
+                                            ) in selectedCode"
+                                            :value="index"
+                                            :selected="index === 0"
+                                            :key="index"
+                                        >
+                                            {{ item.flag_emoji ?? item.iso3 }}
+                                        </option>
+                                    </select>
+                                </span>
                             </div>
                         </div>
                         <Input
@@ -290,7 +318,6 @@ async function getCountryCode(e = null, value = null) {
         </form>
     </div>
 </template>
-
 <style>
 .onboarding.vs--open .vs__dropdown-toggle {
     outline: 1px solid #0ab451;

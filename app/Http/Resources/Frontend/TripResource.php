@@ -151,13 +151,27 @@ class TripResource extends JsonResource
         $itinerary_gallery = collect([]);
         foreach ($trip->itineraries as $itinerary) {
             foreach ($itinerary->galleries as $gallery) {
+                $thumbnail_image = null;
+                if (data_get($gallery, 'pivot.thumbnail_path')) {
+                    $thumbnail_image = App::Environment() === 'local' ? asset($gallery->pivot->thumbnail_path) : secure_asset($gallery->pivot->thumbnail_path);
+                } else {
+                    if ($gallery->image) {
+                        $thumbnail_image = GalleryService::getFullStorageImagePath($gallery->full_path);
+                    }
+                }
+                $mobileThumbnail = null;
+                if ($gallery->mobile_thumbnail) {
+                    $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($gallery->mobile_thumbnail);
+                }
                 $itinerary_gallery->push([
                     'id'            => $gallery->id,
                     'image'         => $gallery->image ? GalleryService::getFullStorageImagePath($gallery->full_path) : null,
                     'image_title'   => $gallery->title,
                     'image_caption' => $gallery->caption,
                     'image_width'   => $gallery->width,
-                    'image_height'  => $gallery->height
+                    'image_height'  => $gallery->height,
+                    'thumbnail_image'  => $thumbnail_image,
+                    'mobile_thumbnail' => $mobileThumbnail,
                 ]);
             }
         }

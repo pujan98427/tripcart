@@ -122,4 +122,54 @@ class GalleryController extends Controller
         }
         return ApiResponse::success([], "Thumbnail generated successfully");
     }
+
+    public function generateMissingThumbnail()
+    {
+        // Get all gallery images
+        $gallery = Gallery::get();
+        foreach ($gallery as $image) {
+            $fileLocation = 'storage/' . storageOrigin('gallery', $image->user_id) . '/' . $image->image;
+            if(!$image->thumbnail){
+                if (file_exists($fileLocation)) {
+                    $file = file_get_contents($fileLocation);
+                    $manager = new ImageManager(new Driver());
+                    $thumbnailImage = $manager->read($file);
+                    $thumbnailImage->scale(width: 300);
+                    $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                    $thumbnailImage->save($thumbnailPath);
+                    $image->thumbnail = $thumbnailPath;
+                } else {
+                    $image->thumbnail = null;
+                }
+                $image->save();
+            }
+            if (file_exists($fileLocation)) {
+                if (file_exists('storage/mobile-thumbnails/' . $image->image)) {
+                    unlink('storage/mobile-thumbnails/' . $image->image);
+                }
+                $file = file_get_contents($fileLocation);
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($file);
+                $targetWidth = 500;
+                $targetHeight = 375;
+                $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                });
+                $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
+                $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
+
+                // Crop the image to the exact target size
+                $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+                $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image->mobile_thumbnail = $thumbnailPath;
+            } else {
+                $image->mobile_thumbnail = null;
+            }
+            $image->save();
+        }
+        return ApiResponse::success([], "Missing Thumbnail generated successfully");
+    }
 }

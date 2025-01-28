@@ -4,7 +4,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, onBeforeMount, onMounted, onUnmounted, ref } from "vue";
+import { computed, onBeforeMount, onMounted, onUnmounted, ref, watchEffect } from "vue";
 import { onBeforeRouteLeave, useRouter, useRoute } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";
 import TripFaqSetting from "./TripFaqSetting.vue";
@@ -22,7 +22,7 @@ import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
-const { emitEvent, onEvent, offEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -31,7 +31,6 @@ const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
 const showTripUrl = ref(false);
-const useTrip = useTripStore();
 const router = useRouter();
 const route = useRoute();
 
@@ -103,10 +102,10 @@ onBeforeRouteLeave((to, from, next) => {
     offEvent("removeSeoSelectedImage");
 
     if (to.name === "402") {
-        useTrip.$reset();
+        tripStore.$reset();
         next();
     } else {
-        useTrip.$reset();
+        tripStore.$reset();
         next();
     }
     return;
@@ -146,17 +145,32 @@ const updateSelectedImages = (image, socialType = null): void => {
 const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
-const tripUrl = computed(() => {
-    const { agency_domain } = authStore.user;
-    const { is_published } = tripCheckerStack.value;
-    const tripPath = seoData.value?.trip ?? '';
-    const { slug } = generalTrip.value;
+// const tripUrl = computed(() => {
+//     const { agency_domain } = authStore.user;
+//     const { is_published } = tripCheckerStack.value;
+//     const tripPath = seoData.value?.trip ?? '';
+//     const { slug } = generalTrip.value;
+//
+//     if (is_published) {
+//         return `${agency_domain}/${tripPath}/${slug}/`;
+//     }
+//
+//     return `${agency_domain}/preview/${tripPath}/${slug}/`;
+// });
 
-    if (is_published) {
-        return `${agency_domain}/${tripPath}/${slug}/`;
+watchEffect(() => {
+    if (authStore.user.agency_domain && generalTrip.value.slug && (seoData.value.trip ?? "")) {
+        const { is_published } = tripCheckerStack.value;
+        if (is_published) {
+            generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+                seoData.value.trip ?? ""
+            }/${generalTrip.value.slug}/`;
+        } else {
+            generalTrip.value.tripLink = `${authStore.user.agency_domain}/preview/${
+                seoData.value.trip ?? ""
+            }/${generalTrip.value.slug}/`;
+        }
     }
-
-    return `${agency_domain}/preview/${tripPath}/${slug}/`;
 });
 
 </script>
@@ -166,7 +180,7 @@ const tripUrl = computed(() => {
             :page-id="generalTrip.id ? generalTrip.id : null"
             :seoSelectedImage="seoSelectedImage"
             :showPostCategory="false"
-            :trip-url="tripUrl"
+            :trip-url="generalTrip.tripLink"
             :seoTripData="seoData.trip"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
@@ -206,13 +220,13 @@ const tripUrl = computed(() => {
                 </div>
                 <div
                     class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] z-[9999] rounded-lg py-3 px-6"
-                    v-if="showTripUrl && useTrip.generalTrip.tripLink"
+                    v-if="showTripUrl && generalTrip.tripLink"
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.
                         <PreviewLink
                             v-if="tripCheckerStack.is_published"
-                            :url="useTrip.generalTrip.tripLink"
+                            :url="generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                         >
                             <template #linkContent> View Tour </template>
