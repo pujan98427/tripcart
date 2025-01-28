@@ -361,22 +361,6 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-        foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount(['trips' => function ($builder) {
-                $builder->where('is_published', true);
-            }]);
-        }
-
-        $this->activities->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-
-        $this->difficultyLevels->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
     }
 
     public function updated()
