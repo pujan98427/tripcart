@@ -6,6 +6,7 @@ use App\Http\Resources\Frontend\TripResource;
 use App\Models\Trip;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
+use App\Services\TripDate\NextDepartureService;
 use App\Traits\ValidatesClassName;
 use Illuminate\Support\Facades\Log;
 
@@ -37,6 +38,7 @@ class TripCacheService extends BaseCacheService
             if ($tourDetails) {
                 $trip = (new TripResource($tourDetails))->resolve();
                 $this->redisService->set($tour->slug, $trip);
+                $this->nextDepartures($tourDetails);
                 $this->separateRelations($tourDetails);
                 $this->pagable($tour);
                 $this->seoMetaHeader($tourDetails);
@@ -50,6 +52,17 @@ class TripCacheService extends BaseCacheService
         }
     }
 
+    public function nextDepartures($tour): void
+    {
+        $pricing   = $tour->prices->where('is_default', 1)->first();
+        $dates = $pricing ? NextDepartureService::setDuration($tour->duration_value_day, $tour->duration_type)
+            ->setBufferTime($tour->buffer_time)
+            ->setTripSlug($tour->slug)
+            ->queryDomain($tour->agency_id)
+            ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+            ->dates($tour->id, 3) : '';
+        $this->redisService->set("$tour->slug-next-departures", $dates);
+    }
     public function separateRelations($tour): void
     {
         $this->redisService->set("$tour->slug-seo-setting", $tour->seoSetting);
@@ -124,6 +137,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-related-tours");
         $this->redisService->delete("$tour->slug-user-trip-info");
         $this->redisService->delete("$tour->slug-custom-trip-info");
+        $this->redisService->delete("$tour->slug-next-departures");
         $this->redisService->flushAll("homepage-tour-list-*");
     }
 }
