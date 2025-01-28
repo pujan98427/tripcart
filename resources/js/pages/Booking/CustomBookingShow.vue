@@ -131,6 +131,24 @@ const updateBooking = async () => {
         editable.value = false;
     }
 };
+
+const time24to12= (time24) =>{
+    // Convert to a Date object
+    let timeParts = time24.split(":");
+    let date = new Date();
+    date.setHours(timeParts[0], timeParts[1], timeParts[2]);
+
+    // Format to 12-hour format with AM/PM
+    let hours = date.getHours();
+    let minutes = date.getMinutes();
+    let ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12; // Convert to 12-hour format
+    hours = hours.toString().padStart(2, "0"); // Add leading zero if needed
+    minutes = minutes.toString().padStart(2, "0");
+
+    return `${hours}:${minutes} ${ampm}`;
+}
 </script>
 
 <template>
@@ -571,7 +589,7 @@ const updateBooking = async () => {
                                         class="my-4 border-base-30 border-b"
                                     ></div>
                                     <div class="space-y-1.5">
-                                        <div
+                                        <div v-if="booking.source.trip.hours || booking.source.trip.minutes"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -638,7 +656,7 @@ const updateBooking = async () => {
                                                 }}
                                             </strong>
                                         </div>
-                                        <div
+                                        <div v-if="booking.source.time"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -647,7 +665,7 @@ const updateBooking = async () => {
                                                 Time:
                                             </label>
                                             <strong class="flex-1">
-                                                {{ booking.source.time ?? "-" }}
+                                                {{ time24to12(booking.source.time) }}
                                             </strong>
                                         </div>
                                         <div
@@ -677,8 +695,7 @@ const updateBooking = async () => {
                                 >
                                     <p class="">Total:</p>
                                     <p class="text-xl">
-                                        {{ booking.payment.currency }}
-                                        {{ booking.source.price }}
+                                        {{ booking.payment.currency }}{{ booking.source.price }}
                                     </p>
                                 </div>
                             </div>
