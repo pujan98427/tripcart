@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
+use Stripe\Subscription;
 
 class StripeCheckoutController extends Controller
 {
@@ -168,10 +169,10 @@ class StripeCheckoutController extends Controller
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
             'plan_id' => sha1(auth()->user()->agency_id),
-            'plan_name' => $plan->title.' - '.(str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
+            'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
 
-        $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);
+        $subscription = Subscription::retrieve($checkoutSession->subscription);
         $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
 
         $subscriptionData = [
@@ -258,5 +259,38 @@ class StripeCheckoutController extends Controller
             } catch (\Exception $e) {
             }
         });
+    }
+
+    public function cancelSubscription(Request $request)
+    {
+        // $request->validate([
+        //     'subscription_id' => 'required|string',
+        // ]);
+
+        $subscriptionId = 'sub_1QkIVnKxjqwIuBDwwif0vkI4';
+
+        // try {
+        // Set the Stripe secret key
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+
+        // Cancel the subscription immediately
+        // $subscription = Subscription::retrieve($subscriptionId);
+        // // dd($subscription);
+        // $subscription->delete();
+        $subscription = Subscription::update($subscriptionId, [
+            'cancel_at_period_end' => true,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Subscription canceled successfully.',
+            'subscription' => $subscription,
+        ]);
+        // } catch (\Exception $e) {
+        //     return response()->json([
+        //         'success' => false,
+        //         'message' => 'Failed to cancel subscription: ' . $e->getMessage(),
+        //     ], 500);
+        // }
     }
 }

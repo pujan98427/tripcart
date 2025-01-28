@@ -10,7 +10,7 @@ import PlaneUpSvg from "@/svgs/PlaneUpSvg.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
-import { getPlan } from "@/services/invoice";
+import { cancelSubscription, getPlan } from "@/services/invoice";
 import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
@@ -65,17 +65,24 @@ const CheckoutTo = (url) => {
             items: [
                 {
                     item_id: useAuth.user._agency_key,
-                    item_name: plan_info.name+ " - " + (isYearlyPlan.value?"Yearly":"Monthly"),
+                    item_name:
+                        plan_info.name +
+                        " - " +
+                        (isYearlyPlan.value ? "Yearly" : "Monthly"),
                     currency: "USD",
-                    price: (isYearlyPlan.value
+                    price: isYearlyPlan.value
                         ? parseFloat(plan_info.annual_charge)
-                        : parseFloat(plan_info.monthly_charge)),
-                    quantity: 1
-                }
-            ]
-        }
+                        : parseFloat(plan_info.monthly_charge),
+                    quantity: 1,
+                },
+            ],
+        },
     });
     window.location.href = url;
+};
+
+const cancelSubscriptionPlan = async () => {
+    const response = await cancelSubscription();
 };
 </script>
 
@@ -85,7 +92,9 @@ const CheckoutTo = (url) => {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-
+        <a href="#" @click.prevent="cancelSubscriptionPlan"
+            >Cancel Subscription</a
+        >
         <div
             class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
             v-if="useAuth.user?.is_subscribed === false"
@@ -124,7 +133,6 @@ const CheckoutTo = (url) => {
                         has been expired.</span
                     >
                     Get first 3 months for just $1/month.
-               
                 </p>
             </div>
         </div>

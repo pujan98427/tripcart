@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
+use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
@@ -429,6 +430,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('invoices/{id}', [InvoiceController::class, 'show']);
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
+        Route::get('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
     });
 
     /**
