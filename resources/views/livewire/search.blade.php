@@ -878,13 +878,13 @@
                                                                             @if ((\Agent::isMobile() && $index > 0) || (\Agent::isDesktop() && $index > 1))
                                                                                 <img loading="lazy"
                                                                                     src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"
-                                                                                    class="rounded-2xl top-0 thumbnail left-0 absolute align-top h-full  block w-full"
+                                                                                    class="rounded-2xl top-0 thumbnail left-0 absolute align-top h-full object-cover block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
                                                                                     height="{{ $image->height }}" />
                                                                             @else
                                                                                 <img src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"
-                                                                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top h-full  block w-full"
+                                                                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top object-cover h-full  block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
                                                                                     height="{{ $image->height }}" />

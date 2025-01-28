@@ -505,7 +505,6 @@ class AgencyController extends Controller
                         $targetHeight = 423;
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
-                            $constraint->upsize();
                         });
                      
 
@@ -531,10 +530,7 @@ class AgencyController extends Controller
                         $targetHeight = 500;
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
-                            $constraint->upsize();
                         });
-                       
-                        
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
