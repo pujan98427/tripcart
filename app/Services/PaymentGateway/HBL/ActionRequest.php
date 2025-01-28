@@ -54,7 +54,7 @@ abstract class ActionRequest
 
     public function __construct()
     {
-        
+
         $handler = HandlerStack::create();
 
         // remove the middleware
@@ -101,7 +101,6 @@ abstract class ActionRequest
                 ]
             ),
         );
-        \Log::info(SecurityData::$AccessToken);
 
         $this->claimCheckerManager = new ClaimCheckerManager(
             checkers: [
