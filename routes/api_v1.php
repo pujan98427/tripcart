@@ -430,7 +430,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('invoices/{id}', [InvoiceController::class, 'show']);
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
-        Route::get('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
+        Route::post('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
     });
 
     /**

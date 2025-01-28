@@ -266,25 +266,26 @@ class StripeCheckoutController extends Controller
 
     public function cancelSubscription(Request $request)
     {
-        $agency = userAgency();
-        $subscription = $agency->subscriptions()->latest()->first();
-        $subscriptionId = $subscription->subscription_id;
-
+        $request->validate([
+            'cancel' => 'required|boolean',
+        ]);
         try {
-            Stripe::setApiKey(env('STRIPE_SECRET'));
+            $cancelStatus = $request->cancel;
+            $agency = userAgency();
+            $subscription = $agency->subscriptions()->latest()->first();
+            $subscriptionId = $subscription->subscription_id;
 
-            /**
-             * Cancel the subscription immediately
-             */
-            // $subscription = Subscription::retrieve($subscriptionId);
-            // $subscription->delete();
+            Stripe::setApiKey(env('STRIPE_SECRET'));
 
             /**
              * Cancel the subscription at the end of the current period
              */
-            $subscription = Subscription::update($subscriptionId, [
-                'cancel_at_period_end' => true,
+            $stripeSubscription = Subscription::update($subscriptionId, [
+                'cancel_at_period_end' => $cancelStatus,
             ]);
+
+            $subscription->is_canceled = $cancelStatus;
+            $subscription->save();
 
             return ApiResponse::success([], 'Subscription canceled successfully.', 200);
         } catch (\Exception $e) {

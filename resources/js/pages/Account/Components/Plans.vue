@@ -15,6 +15,9 @@ import { useRoute, useRouter } from "vue-router";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { createToaster } from "@/toast";
+
+const toast = createToaster();
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
@@ -80,9 +83,21 @@ const CheckoutTo = (url) => {
     });
     window.location.href = url;
 };
-
-const cancelSubscriptionPlan = async () => {
-    const response = await cancelSubscription();
+const cancelLoading = ref(false);
+const cancelSubscriptionPlan = async (payload) => {
+    try {
+        cancelLoading.value = true;
+        const response = await cancelSubscription(payload);
+        if (response.status === 200) {
+            getPlans();
+            window.scrollTo(0, 0);
+        }
+        toast.success(response.data.message);
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        cancelLoading.value = false;
+    }
 };
 </script>
 
@@ -92,9 +107,15 @@ const cancelSubscriptionPlan = async () => {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-        <a href="#" @click.prevent="cancelSubscriptionPlan"
-            >Cancel Subscription</a
-        >
+        <div class="flex justify-between pt-8" v-if="activePlan.is_canceled">
+            Keep your subscription
+            <Button
+                :loading="cancelLoading"
+                @click.prevent="cancelSubscriptionPlan({ cancel: false })"
+            >
+                Keep Subscription
+            </Button>
+        </div>
         <div
             class="bg-[#FFF5EB] border border-[#E3B98E] mt-12 px-6 py-4 rounded-lg mb-6"
             v-if="useAuth.user?.is_subscribed === false"
@@ -578,6 +599,15 @@ const cancelSubscriptionPlan = async () => {
                     </li>
                 </ul>
             </div>
+        </div>
+        <div class="flex justify-between pt-8" v-if="!activePlan.is_canceled">
+            Cancel your subscription
+            <Button
+                :loading="cancelLoading"
+                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+            >
+                Cancel Subscription
+            </Button>
         </div>
     </div>
 </template>
