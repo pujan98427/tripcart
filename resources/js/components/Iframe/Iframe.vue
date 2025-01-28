@@ -14,17 +14,9 @@ onMounted(() => {
 
     if (!iframe) return;
 
-    const loadHandler = () => {
-        insertHeadContent(iframe);
-    };
-
-    if (navigator.userAgent.indexOf("Firefox") > 0) {
-        iframe.addEventListener("load", loadHandler);
-    } else {
-        nextTick(() => {
+        setTimeout(() => {
             insertHeadContent(iframe);
-        });
-    }
+        }, 0);
 });
 
 const insertHeadContent = (iframe: HTMLIFrameElement) => {
