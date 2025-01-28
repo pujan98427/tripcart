@@ -4,6 +4,7 @@ namespace App\CacheService;
 
 use App\Http\Resources\Frontend\TripResource;
 use App\Models\Trip;
+use App\Models\TripPrice;
 use App\Services\Redis\Agency\RedisService;
 use App\Services\Tour\TourService;
 use App\Services\TripDate\NextDepartureService;
@@ -32,12 +33,12 @@ class TripCacheService extends BaseCacheService
      */
     public function updateCache($tour): void
     {
-
         try {
             $tourDetails = $this->tourService->tripDetail($tour);
             if ($tourDetails) {
                 $trip = (new TripResource($tourDetails))->resolve();
                 $this->redisService->set($tour->slug, $trip);
+                $this->tripMinMaxPrice($tourDetails->agency_id);
                 $this->nextDepartures($tourDetails);
                 $this->separateRelations($tourDetails);
                 $this->pagable($tour);
@@ -46,6 +47,7 @@ class TripCacheService extends BaseCacheService
                 $this->relatedTours($tour);
                 $this->userTripInfo($tour);
                 $this->customTripInfo($tour);
+                $this->durationValueDay($tour->agency_id);
             }
         } catch (\Exception $e) {
             $this->resetCache($tour);
@@ -114,6 +116,33 @@ class TripCacheService extends BaseCacheService
         $customTripInfo = $this->tourService->customTripInfo($tour);
         $this->redisService->set("$tour->slug-custom-trip-info", $customTripInfo);
     }
+    public function durationValueDay($agency_id): void
+    {
+        $durations = Trip::query()
+            ->where('agency_id', $agency_id)
+            ->where('duration_value_day', '<>', null)
+            ->where('is_published', true)
+            ->select('duration_value_day')
+            ->orderBy('duration_value_day')
+            ->groupBy('duration_value_day')
+            ->get()
+            ->pluck('duration_value_day');
+        $this->redisService->set("duration_days_value", $durations);
+    }
+    public function tripMinMaxPrice($agency_id): void
+    {
+        $prices = TripPrice::whereHas(
+            'Trip',
+            function ($query) use ($agency_id) {
+                $query->whereAgencyId($agency_id);
+                $query->where('is_published', true);
+            }
+        )
+            ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
+            ->where('is_default', true)
+            ->first();
+        $this->redisService->set("trip-min-max-price", $prices);
+    }
     public function resetCache($tour): void
     {
         $this->redisService->delete($tour->slug);
@@ -138,6 +167,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-user-trip-info");
         $this->redisService->delete("$tour->slug-custom-trip-info");
         $this->redisService->delete("$tour->slug-next-departures");
+        $this->redisService->delete("trip-min-max-price");
         $this->redisService->flushAll("homepage-tour-list-*");
     }
 }

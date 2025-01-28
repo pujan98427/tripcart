@@ -21,7 +21,7 @@ class ActivityIndexResource extends JsonResource
             "name"          => $this->name,
             "slug"          => $this->slug,
             "user_id"       => $this->user_id,
-            'trips_count'   => $this->trips->count(),
+            'trips_count'   => $this->trips_count,
             'image'         => $firstGallery ? GalleryService::getFullStorageImagePath($firstGallery->full_path) : null,
             'image_title'   => $firstGallery ? $firstGallery->title : null,
             'image_caption' => $firstGallery ? $firstGallery->caption : null,
