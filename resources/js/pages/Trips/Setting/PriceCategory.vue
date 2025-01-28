@@ -47,8 +47,8 @@ const categories = ref<Array<CategoryInterface>>([]);
 
 const sorting = ref<"asc" | "desc">("asc");
 const ageGroups = ref({
-    adult: "18 years and older",
-    child: "0–17 years",
+    adult: "24-50 Age",
+    child: "0–17 Age",
 });
 function sortCategories(__categories: Array<CategoryInterface>): void {
     categories.value = __categories.sort(
