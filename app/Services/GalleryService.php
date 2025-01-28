@@ -54,7 +54,7 @@ class GalleryService
         if($scaleHeigtht){
             $thumbnailImage->resize($scaleWidth, $scaleHeigtht, function ($constraint) {
                 $constraint->aspectRatio();
-            })->crop($scaleWidth, $scaleHeigtht);
+            });
         }else{
             $thumbnailImage->scale(width: $scaleWidth);
         }

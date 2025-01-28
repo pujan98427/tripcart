@@ -507,11 +507,7 @@ class AgencyController extends Controller
                             $constraint->aspectRatio();
                             $constraint->upsize();
                         });
-                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
-                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
-
-                        // Crop the image to the exact target size
-                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+                     
 
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
@@ -537,11 +533,7 @@ class AgencyController extends Controller
                             $constraint->aspectRatio();
                             $constraint->upsize();
                         });
-                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
-                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
-
-                        // Crop the image to the exact target size
-                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+                       
                         
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
