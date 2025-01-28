@@ -16,6 +16,7 @@ class TripActivityService
                 $query->where('is_active', 1);
             },
             'galleries',
+            "seoSetting", "seoSocialSetting.galleries"
         ]);
     }
 
