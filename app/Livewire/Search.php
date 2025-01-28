@@ -21,7 +21,7 @@ use Livewire\WithPagination;
 class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
-
+    
     public $seoTripSlug;
     public $seoDestinationSlug;
     public $seoActivitySlug;
