@@ -1,4 +1,6 @@
-@extends("layouts.master", ["class" => "trip-detail-page"])
+@extends("layouts.master", [
+    "class" => "trip-detail-page " . "trip-id-" . ($tripId)
+])
 @section("meta")
     @include(
         "frontend.partials.meta-headers",
@@ -59,11 +61,13 @@
     @livewire("header")
 
     {{-- Image gallery Section --}}
-
+{{-- @dd($agency->getValue('trip_gallery_layout')) --}}
     <livewire:trip-gallery
         :galleries="$galleries"
         :slide_galleries="$slide_galleries"
+        :counter="$agency->getValue('trip_gallery_layout')"
     />
+
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
@@ -88,7 +92,6 @@
                             :hours="$hours"
                             :minutes="$minutes"
                         />
-
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
                                 :tripType="$tripType"
@@ -104,6 +107,7 @@
                                 :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count"
                                 :rating_value="$rating_value"
+                                :contact_numbers="$contactNumbers"
                             />
                         </div>
                     </div>
@@ -188,6 +192,7 @@
                                 :isPreview="isset($preview) ? $preview : false"
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :soldOutFormInfo="$soldOutFormInfo"
+                                :groupSizeTitles="$groupSizeTitles"
                             />
                         </section>
                     @endif
@@ -251,6 +256,7 @@
                         :trustpilot_reviews="$trustpilot_reviews"
                         :review_count="$review_count"
                         :rating_value="$rating_value"
+                        :contact_numbers="$contactNumbers"
                     />
 
                 </div>
@@ -259,6 +265,16 @@
         @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
             <div
                 class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+                x-data="{ pricingBox: false }"
+                @scroll.window="pricingBox = true"
+                x-show="pricingBox"
+                x-transition:enter="transition-transform duration-300 ease-in-out"
+                x-transition:enter-start="opacity-0 transform translate-y-full"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition-transform duration-700 ease"
+                x-transition:leave-start="opacity-100 transform translate-y-0"
+                x-transition:leave-end="opacity-0 transform translate-y-full"
+                x-cloak
             >
                 <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
                     @if($pricing["discount_price"] || $pricing["starting_price"])

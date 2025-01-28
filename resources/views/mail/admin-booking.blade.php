@@ -89,6 +89,22 @@
                 </p>
                 <p class="  w-2/4 text-right">{{ $paymentProcessor }}</p>
             </div>
+
+            @if($booking->group_size)
+                <div class="flex  justify-between">
+                    <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] ">
+                    <span class="  mr-3">
+                        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.3332 5.33332H1.6665M9.1665 8.66666H4.99984M1.6665 3.83332L1.6665 10.1667C1.6665 11.1001 1.6665 11.5668 1.84816 11.9233C2.00795 12.2369 2.26292 12.4919 2.57652 12.6517C2.93304 12.8333 3.39975 12.8333 4.33317 12.8333L15.6665 12.8333C16.5999 12.8333 17.0666 12.8333 17.4232 12.6517C17.7368 12.4919 17.9917 12.2369 18.1515 11.9233C18.3332 11.5668 18.3332 11.1001 18.3332 10.1667V3.83332C18.3332 2.8999 18.3332 2.43319 18.1515 2.07667C17.9917 1.76307 17.7368 1.5081 17.4232 1.34831C17.0666 1.16666 16.5999 1.16666 15.6665 1.16666L4.33317 1.16666C3.39975 1.16666 2.93304 1.16666 2.57652 1.34831C2.26292 1.5081 2.00795 1.76307 1.84816 2.07667C1.6665 2.43319 1.6665 2.8999 1.6665 3.83332Z"
+                                stroke="#4A5578" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                        Group Size:
+                    </p>
+                    <p class="  w-2/4 text-right">{{ $booking->group_size }}</p>
+                </div>
+            @endif
         </div>
         <hr class="mt-6 mb-8">
         <strong class="text-tc_lg  leading-[1.5]">
@@ -196,5 +212,11 @@
                 <hr class="my-6"></hr>
             @endforeach
         </div>
+        @if($booking->customer_note)
+            <div class="mt-6">
+                <span class="[rgb(var(--base-color-80))] ">Additional Notes</span>
+                <strong class=" block mt-2">{{ $booking->customer_note }}</strong>
+            </div>
+        @endif
     </div>
 </x-mail::message>

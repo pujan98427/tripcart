@@ -338,13 +338,13 @@ function selectThisImage(image, socialType = null) {
                                             are looking for?
                                         </h3>
 
-                                        <Button
-                                            class="py-[11px] px-6"
-                                            @click="
-                                                requestPaymentGateway = true
-                                            "
-                                            >Request Payment Gateway
-                                        </Button>
+                                        <a
+                                            href="https://tripcart.com/request-payment-gateway-integration/"
+                                            target="_blank"
+                                            class="group rounded text-sm border font-medium transition-all text-white border-primary-100 shadow-1 bg-primary-100 hover:bg-white hover:text-primary-100 py-[11px] px-6 cursor-pointer"
+                                        >
+                                            Request Payment Gateway
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -475,11 +475,7 @@ function selectThisImage(image, socialType = null) {
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a
-                        :href="
-                            gateway.name == 'Stripe'
-                                ? 'https://docs.tripcart.com/article/payment-gateways/'
-                                : 'https://docs.tripcart.com/article/payment-gateways/'
-                        "
+                        href="https://docs.tripcart.com/docs-category/payment-gateways/"
                         class="text-primary-100"
                         target="_blank"
                         rel="noopener noreferrer nofollow"

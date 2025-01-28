@@ -704,12 +704,11 @@ if (!function_exists('nextBill')) {
 if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
-//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
-
-        if ($agency->getValue("round_off_discount") == 1) {
+        $roundOffDiscount = is_null($agency->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
+        if ($roundOffDiscount == 1) {
             return ceil($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');

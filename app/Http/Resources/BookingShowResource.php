@@ -32,8 +32,10 @@ class BookingShowResource extends JsonResource
                 'hours'           => $this->trip->hours,
                 'minutes'         => $this->trip->minutes,
                 'slug'            => $this->trip->slug,
-                'duration'        => $this->trip->duration_value_day.' '.Str::plural($this->trip->duration_type,
-                        $this->trip->duration_value_day),
+                'duration'        => $this->trip->duration_value_day . ' ' . Str::plural(
+                    $this->trip->duration_type,
+                    $this->trip->duration_value_day
+                ),
                 'group_discount'  => $this->trip->group_discount,
                 'group_discounts' => $this->trip->groupDiscounts->map(function ($discount) {
                     return [
@@ -47,8 +49,11 @@ class BookingShowResource extends JsonResource
             'date'                       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
-                'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day,
-                    $this->trip->duration_type),
+                'end'    => $this->provisionEndDate(
+                    $this->starts_at,
+                    $this->trip->duration_value_day,
+                    $this->trip->duration_type
+                ),
             ],
             'travelers'                  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
@@ -75,6 +80,7 @@ class BookingShowResource extends JsonResource
             ],
             "booking_id"                 => $this->booking_id ?? $this->slug,
             'note'                       => $this->note,
+            'customer_note'              => $this->customer_note,
             'status'                     => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : ($this->incompletedPayment ? ucfirst($this->incompletedPayment->status->value) : null),
             'payment'                    => $this->provisionPayment($this->completedPayment),
             'incompletepayment'          => $this->provisionPayment($this->incompletedPayment),
@@ -84,7 +90,8 @@ class BookingShowResource extends JsonResource
             'amount'                     => $this->amount,
             'manually_completed'         => $this->manually_completed,
             'manually_completed_by_user' => $this->manuallyCompletedByUser ? $this->manuallyCompletedByUser->full_name : null,
-            'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('d M, Y') : null,
+            'manually_completed_at'      => $this->manually_completed_at ? $this->manually_completed_at->format('F d, Y') : null,
+            'coupon_discount'            => $this->coupon_discount,
         ];
     }
 
@@ -104,7 +111,7 @@ class BookingShowResource extends JsonResource
         }
 
         return [
-            'name'        => $leader->honorific.' '.$leader->full_name,
+            'name'        => $leader->honorific . ' ' . $leader->full_name,
             'email'       => $leader->email ?? '',
             'phone'       => $leader->phone ?? '',
             'nationality' => $leader->nationality ?? '',

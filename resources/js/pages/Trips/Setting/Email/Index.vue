@@ -23,20 +23,15 @@ const tabNavigation = [
         value: "settings",
         file: Settings,
     },
-    // {
-    //     label: "Email Log",
-    //     value: "emailLog",
-    //     file: EmailLog,
-    // },
-    {
-        label: "Email Logs",
-        value: "emailLogs",
-        file: EmailLog,
-    },
     {
         label: "Email Header/Footer",
         value: "emailHeaderFooter",
         file: EmailHeaderFooter,
+    },
+    {
+        label: "Email Logs",
+        value: "emailLogs",
+        file: EmailLog,
     },
 ];
 

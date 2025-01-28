@@ -39,7 +39,7 @@ const showMarkAsCompleteModal = ref(false);
 const nationalities = ref([]);
 const add_ons = ref([]);
 const rooms = ref([]);
-const booking_fee = ref([]);
+const booking_fee = ref<BookingFee>([]);
 const currency = ref(null);
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
 const price_details = ref<PriceDetails[]>([]);
@@ -54,6 +54,7 @@ const booking = ref<Booking>({
         group_discounts: {}
     },
     note: "",
+    customer_note: "",
     status: "",
     mark_complete: false,
     date: {
@@ -108,7 +109,8 @@ const booking = ref<Booking>({
         paid: 0,
         due_amount: 0,
         updated: ""
-    }
+    },
+    coupon_discount: null,
 });
 const payment = ref({});
 const loading = ref(false);
@@ -128,6 +130,13 @@ interface PriceDetails {
     cost: number;
 }
 
+interface BookingFee {
+    amount: number;
+    label: string;
+    show_booking_fee: boolean;
+    tooltip: string;
+}
+
 interface PriceCategories {
     slug: string;
     label: string;
@@ -143,6 +152,7 @@ interface Booking {
         group_discounts: object;
     };
     note: string;
+    customer_note: string,
     status: string;
     mark_complete: boolean;
     date: {
@@ -198,6 +208,7 @@ interface Booking {
         due_amount: number;
         updated: string;
     };
+    coupon_discount: null;
 }
 
 // watch booking.value.travelers.list.length and update total travellers
@@ -399,7 +410,7 @@ const markAsComplete = (): void => {
         <main>
             <AsideMenu />
             <section class=" pl-[282px] overflow-x-hidden">
-                <div class="max-w-[1200px] pt-6 px-8 bg-white mx-auto">
+                <div class="max-w-[1200px] py-6 px-8 bg-white mx-auto">
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center">
                             <router-link
@@ -1064,9 +1075,22 @@ const markAsComplete = (): void => {
                                     </div>
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                        This Booking has been marked as completed by {{ booking.manually_completed_by_user}} at {{ booking.manually_completed_at}}
+                                        This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                     </AlertBox>
 
+                                    <div class="space-y-4 mt-12" v-if="booking.customer_note">
+                                        <label class="font-semibold text-xl"
+                                        >Customer Notes
+                                        </label>
+                                        <textarea
+                                            v-autoResize
+                                            rows="2"
+                                            readonly="true"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                                            :value="booking.customer_note"
+                                        ></textarea>
+                                    </div>
+                                    
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
                                         >Notes
@@ -1281,29 +1305,35 @@ const markAsComplete = (): void => {
                                             </p>
                                         </div>
 
-
-
                                         <!-- Booking Fee Section -->
-                                        <div v-if="booking_fee" class="flex items-center justify-between">
+                                        <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
                                             <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                               {{ booking_fee.label }}
-                                              <span
+                                                <span
                                                   v-if="booking_fee.tooltip"
                                                   class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
-                                              >
-                                                  <HelpToolSvg />
-                                                <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
                                                 >
-                                                  <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
-                                                <span>
-                                                    {{ booking_fee.tooltip }}
-                                                  </span>
+                                                   <HelpToolSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                    >
+                                                    <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                        <span>
+                                                        {{ booking_fee.tooltip }}
+                                                    </span>
+                                                    </span>
                                                 </span>
-                                                </span>
-                                                </span>
+                                            </span>
+                                            <strong class="font-semibold text-base-100 text-sm">
+                                                {{ currency }}{{ booking_fee.amount }}
+                                            </strong>
+                                        </div>
+                                        
+                                        <div v-if="booking.coupon_discount" class="flex items-center justify-between">
+                                            <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
+                                              Coupon Discount</span>
                                                 <strong class="font-semibold text-base-100 text-sm">
-                                                    {{ currency }}{{ booking_fee.amount }}
+                                                    -{{ currency }}{{ booking.coupon_discount }}
                                                 </strong>
                                         </div>
                                     </div>
@@ -1399,7 +1429,13 @@ const markAsComplete = (): void => {
                         certain you want to finalize this action?
                     </p>
                     <div class="mt-6">
-                        <Button @button-clicked="markAsComplete">Confirm!</Button>
+                        <Button :disabled="loading" @click.once="markAsComplete">
+                            <spinner-svg1
+                                v-if="loading"
+                                class="mr-1 inline mb-0.5"
+                            />
+                            Confirm!
+                        </Button>
                     </div>
                 </div>
             </Modal>

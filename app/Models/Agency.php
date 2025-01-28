@@ -35,6 +35,8 @@ class Agency extends Model
         'setup_widget_complete',
         'website_configured',
         'language_id',
+        'cloudflare_nameserver_1',
+        'cloudflare_nameserver_2',
     ];
 
     public function seo(): HasOne
@@ -272,7 +274,7 @@ class Agency extends Model
     {
         return $this->hasMany(EmailLog::class);
     }
-  
+
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);

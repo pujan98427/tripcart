@@ -100,7 +100,7 @@ async function initializeEditor(blocks = {}) {
         const blocksData = document.getElementById("blocks").value || "{}";
         dataBlock = JSON.parse(blocksData.replace("&quot;", "") || "{}");
     } else {
-        dataBlock = blocks;
+        dataBlock = JSON.parse(blocks);
     }
 
     // Get the different block types used in the overall editor

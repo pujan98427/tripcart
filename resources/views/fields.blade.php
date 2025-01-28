@@ -1,4 +1,4 @@
-@php($formId = "CustomForm" . ($customFormFields->first() ? $customFormFields->first()->custom_form_id : \Illuminate\Support\Str::random(5)))
+@php($formId = "CustomForm" .(isset($soldOutForm)?$soldOutForm:''). ($customFormFields->first() ? $customFormFields->first()->custom_form_id : \Illuminate\Support\Str::random(5)))
 @if (app()->environment("production"))
     @php($url = str_replace("http://", "https://", route("page.form")))
 @else
@@ -21,8 +21,8 @@
         name="custom_form_id"
         value="{{ $customFormFields->first() ? $customFormFields->first()->custom_form_id : null }}"
     />
-    <div class="flex gap-4">
-        <div class="flex-1 pb-4 space-y-6">
+    <div class="flex gap-4 pb-4">
+        <div class="flex-1 p-5 md:p-8 bg-base-10 rounded-lg border border-base-30 space-y-6">
             @foreach ($customFormFields as $field)
                 <div>
                     <div class="">
@@ -150,7 +150,7 @@
                         data-form-id="recaptcha{{ $formId }}"
                     @endif
                     @click="spinner=true"
-                    class="{{ $recaptchaVersion ? "g-recaptcha" : "" }} py-2.5 px-6 tour-btn inline-flex items-center gap-3 text-center group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                    class="{{ $recaptchaVersion ? "g-recaptcha" : "" }} py-3 px-6 tour-btn inline-flex items-center gap-3 text-center leading-4 group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                 >
                     {{ in_array(Route::currentRouteName(), ["trip.detail"]) ? "Send the Question" : "Submit" }}
                     <span x-show="spinner">

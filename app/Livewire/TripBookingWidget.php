@@ -18,35 +18,46 @@ class TripBookingWidget extends Component
     public $trustpilot_reviews;
     public $review_count;
     public $rating_value;
+    public $whatsapp_info;
 
     public $isChooseDateButtonEnabled = false;
 
-    public function mount($tripType, 
-                        $pricing, 
-                        $currency, 
-                        $highlight, 
-                        $inquiryFormInfo, 
-                        $isChooseDateButtonEnabled, 
-                        $index,
-                        $tripadvisor_reviews,
-                        $google_reviews,
-                        $trustpilot_reviews,
-                        $review_count,
-                        $rating_value, $preview = false): void
-    {
-        $this->isChooseDateButtonEnabled  = $isChooseDateButtonEnabled;
-        $this->tripType                   = $tripType;
-        $this->pricing                    = $pricing;
-        $this->currency                   = $currency;
-        $this->highlight                  = $highlight;
-        $this->index                      = $index;
-        $this->inquiryFormInfo            = $inquiryFormInfo;
-        $this->tripadvisor_reviews        = $tripadvisor_reviews;
-        $this->google_reviews             = $google_reviews;
-        $this->trustpilot_reviews         = $trustpilot_reviews;
-        $this->review_count               = $review_count;
-        $this->preview                   = $preview;
-        $this->rating_value               = $rating_value?round($rating_value, 1):0;
+    public function mount(
+        $tripType,
+        $pricing,
+        $currency,
+        $highlight,
+        $inquiryFormInfo,
+        $isChooseDateButtonEnabled,
+        $index,
+        $tripadvisor_reviews,
+        $google_reviews,
+        $trustpilot_reviews,
+        $review_count,
+        $rating_value,
+        $preview = false,
+        $contact_numbers,
+    ): void {
+        $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
+        $this->tripType                       = $tripType;
+        $this->pricing                        = $pricing;
+        $this->currency                       = $currency;
+        $this->highlight                      = $highlight;
+        $this->index                          = $index;
+        $this->inquiryFormInfo                = $inquiryFormInfo;
+        $this->tripadvisor_reviews            = $tripadvisor_reviews;
+        $this->google_reviews                 = $google_reviews;
+        $this->trustpilot_reviews             = $trustpilot_reviews;
+        $this->review_count                   = $review_count;
+        $this->preview                        = $preview;
+        $this->rating_value                   = $rating_value ? round($rating_value, 1) : 0;
+        if (($this->pricing['starting_price']) ?? false) {
+            $this->pricing['discount_percentage'] = roundOff(($this->pricing['starting_price'] - $this->pricing['discount_price']) / $this->pricing['starting_price'] * 100);
+        }
+        $this->whatsapp_info = $contact_numbers->where('type', 'whatsapp')->first();
+        if ($this->whatsapp_info) {
+            $this->whatsapp_info->whatsapp_link = 'https://api.whatsapp.com/send?phone=' . $this->whatsapp_info->number . ($this->whatsapp_info->initial_message ? '&text=' . $this->whatsapp_info->initial_message : '');
+        }
     }
 
     public function render()

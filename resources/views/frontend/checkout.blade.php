@@ -3,7 +3,40 @@
     Checkout
 @endsection
 @push('styles')
-    @vite('resources/js/checkout-editor.js')
+    @vite('resources/js/editor.js')
+    <style>
+        .page-loader {
+            width: 50px;
+            aspect-ratio: 1;
+            display: grid;
+            color: #fff;
+            background: radial-gradient(farthest-side, currentColor calc(100% - 6px), #0000 calc(100% - 5px) 0);
+            -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 13px), #000 calc(100% - 12px));
+            border-radius: 50%;
+            animation: l19 2s infinite linear;
+        }
+
+        .page-loader::before,
+        .page-loader::after {
+            content: "";
+            grid-area: 1/1;
+            background:
+                linear-gradient(currentColor 0 0) center,
+                linear-gradient(currentColor 0 0) center;
+            background-size: 100% 10px, 10px 100%;
+            background-repeat: no-repeat;
+        }
+
+        .page-loader::after {
+            transform: rotate(45deg);
+        }
+
+        @keyframes l19 {
+            100% {
+                transform: rotate(1turn)
+            }
+        }
+    </style>
 @endpush
 @section('content')
     @php
@@ -39,7 +72,7 @@
                             @foreach ($priceCategories as $index => $category)
                                 <livewire:traveller-count :prices="$date->prices" :category="$category" :trip-prices="$trip->prices"
                                     :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first" :loopIndex="$index"
-                                    :oldData="old()" />
+                                    :oldData="old()" :showGroupDiscount="(bool) !isset($params['group_size']) || !$loop->first" />
                             @endforeach
                         </div>
                     </div>
@@ -95,6 +128,22 @@
                             :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
                     </div>
 
+                    {{-- Additional notes from customer --}}
+                    <div
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                            {{ $translations['Additional Notes'] }}
+                        </h3>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+
+                        <textarea rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
+                            placeholder="Enter your notes here..." name="customerNote" form="checkout-form"></textarea>
+                    </div>
+
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
@@ -122,133 +171,161 @@
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
+                                <livewire:coupon-discount>
+                                    <input type="hidden" name="reference"
+                                        value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-                                <input type="hidden" name="reference"
-                                    value="{{ request()->has('reference') ? request()->reference : '' }}" />
+                                    @if ($acceptDepositPayment and $depositPayment)
+                                        <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
+                                    @endif
+                                    @php
+                                        $payment_gateway_id = $defaultConsent
+                                            ? $defaultConsent['payment_gateway_id']
+                                            : $paymentGateways[0]['id'] ?? null;
+                                        if (
+                                            $payment_gateway_id &&
+                                            count($paymentGateways) &&
+                                            !in_array(
+                                                $payment_gateway_id,
+                                                collect($paymentGateways)->pluck('id')->toArray(),
+                                            )
+                                        ) {
+                                            $payment_gateway_id = $paymentGateways[0]->id;
+                                        }
+                                    @endphp
 
-                                @if ($acceptDepositPayment and $depositPayment)
-                                    <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
-                                @endif
-                                @php
-                                    $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
-                                    if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
-                                        $payment_gateway_id = $paymentGateways[0]->id;
-                                    }
-                                @endphp
+                                    <div class="border-t my-8 border-base-30"></div>
+                                    @if ($paymentGateways && count($paymentGateways) > 0)
+                                        <div class="">
+                                            <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                                {{ $translations['Select Your Payment Method'] }}
+                                                <span class="text-alert-red">
+                                                    *
+                                                </span>
+                                            </label>
 
-                                <div class="border-t my-8 border-base-30"></div>
-                                @if ($paymentGateways && count($paymentGateways) > 0)
-                                    <div class="">
-                                        <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                            {{ $translations['Select Your Payment Method'] }}
-                                            <span class="text-alert-red">
-                                                *
-                                            </span>
-                                        </label>
-                                        
-                                        @foreach ($paymentGateways as $paymentGateway)
-                                            <div class="gap-4 space-y-4 mt-3">
-                                                <span key="index"
-                                                    class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                                    <span class="inline-flex gap-4 items-center">                                                        
-                                                        <label
-                                                            class="relative flex items-center rounded-full cursor-pointer">
-                                                            <input type="radio" name="payment_type"
-                                                                onclick="changePaymentMethod()"
-                                                                id="{{ $paymentGateway['type'] }}"
-                                                                value="{{ $paymentGateway->type }}"
-                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
-                                                                @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
-                                                            <span
-                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
-                                                        </label>
-                                                        <label
-                                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
-                                                            for="{{ $paymentGateway['type'] }}">
-                                                            {{ $paymentGateway->label->payment_label ?? $paymentGateway->name }}
-                                                        </label>
+                                            @foreach ($paymentGateways as $paymentGateway)
+                                                <div class="gap-4 space-y-4 mt-3">
+                                                    <span key="index"
+                                                        class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
+                                                        <span class="inline-flex gap-4 items-center">
+                                                            <label
+                                                                class="relative flex items-center rounded-full cursor-pointer">
+                                                                <input type="radio" name="payment_type"
+                                                                    onclick="changePaymentMethod()"
+                                                                    id="{{ $paymentGateway['type'] }}"
+                                                                    value="{{ $paymentGateway->type }}"
+                                                                    class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                                    @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
+                                                                <span
+                                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                            </label>
+                                                            <label
+                                                                class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
+                                                                for="{{ $paymentGateway['type'] }}">
+                                                                {{ $paymentGateway->label->payment_label ? ($translations[$paymentGateway->label->payment_label] ?? $paymentGateway->label->payment_label) : $paymentGateway->name }}
+                                                            </label>
+                                                        </span>
+
+                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                                            <img loading="lazy" width="125" height="125"
+                                                                class="max-h-125"
+                                                                src="{{ asset('images/payment/payByCard.png') }}"
+                                                                alt="stripe image" />
+                                                        @endif
+
+                                                        @if ($paymentGateway->name == 'Nabil Bank')
+                                                            <img loading="lazy" width="125" height="125"
+                                                                class="max-h-125"
+                                                                src="{{ asset('images/payment/visa&master&union.png') }}"
+                                                                alt="nabil bank image" />
+                                                        @endif
+
+                                                        @if ($paymentGateway->name == 'Cybersource')
+                                                            <img loading="lazy" width="85" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/visa&master.png') }}"
+                                                                alt="cybersource image" />
+                                                        @endif
+
+                                                        @if (
+                                                            $paymentGateway->name != 'Stripe' &&
+                                                                $paymentGateway->name != 'Nabil Bank' &&
+                                                                $paymentGateway->name != 'Authorize.Net' &&
+                                                                $paymentGateway->name != 'Cybersource')
+                                                            <img loading="lazy" width="32" height="32"
+                                                                class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
+                                                                alt="payment image" />
+                                                        @endif
                                                     </span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                            <div class="mt-6">
+                                                <div class="inline-flex items-center">
+                                                    <span class="inline-flex items-center">
+                                                        <input type="hidden" name="consent" value="0">
+                                                        <input class="hidden simple-checkbox" type="checkbox"
+                                                            value="1" name="consent" id="consent" />
+                                                        <label for="consent"
+                                                            class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
-                                                    @if ($paymentGateway->name == 'Stripe')
-                                                        <img loading="lazy" width="125" height="125" class="max-h-125"
-                                                            src="{{ asset('images/payment/payByCard.png') }}"
-                                                            alt="stripe image" />
-                                                    @endif
-
-                                                    @if ($paymentGateway->name == 'Nabil Bank')
-                                                        <img loading="lazy" width="125" height="125" class="max-h-125"
-                                                            src="{{ asset('images/payment/visa&master&union.png') }}"
-                                                            alt="nabil bank image" />
-                                                    @endif
-
-                                                    @if ($paymentGateway->name == 'Cybersource')
-                                                        <img loading="lazy" width="85" height="28"
-                                                            class="max-h-[28px] object-contain"
-                                                            src="{{ asset('images/payment/visa&master.png') }}"
-                                                            alt="cybersource image" />
-                                                    @endif
-
-                                                    @if (
-                                                        $paymentGateway->name != 'Stripe' &&
-                                                            $paymentGateway->name != 'Nabil Bank' &&
-                                                            $paymentGateway->name != 'Cybersource')
-                                                        <img loading="lazy" width="32" height="32" class="max-h-32"
-                                                            src="{{ asset($paymentGateway['icon']) }}"
-                                                            alt="payment image" />
-                                                    @endif
-                                                </span>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                        <div class="mt-6">
-                                            <div class="inline-flex items-center">
-                                                <span class="inline-flex items-center">
-                                                    <input type="hidden" name="consent" value="0">
-                                                    <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                        name="consent" id="consent" />
-                                                    <label for="consent"
-                                                        class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
-
-                                                </span>
-                                                <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                                    {{ $defaultConsent->privacy_consent }}
-                                                    <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                                        class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                        target="_blank" aria-label="link">
-                                                        {{ optional($defaultConsent->termsConditionPage)->title }}
-                                                    </a>
-                                                    @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                        and
-                                                    @endif
-
-                                                    @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                        <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                    </span>
+                                                    <label
+                                                        class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                        {{ $defaultConsent->privacy_consent }}
+                                                        <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                             class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                             target="_blank" aria-label="link">
-                                                            {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                            {{ optional($defaultConsent->termsConditionPage)->title }}
                                                         </a>
-                                                    @endif
-                                                    .
-                                                </label>
+                                                        @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                            and
+                                                        @endif
+
+                                                        @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                            <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                                class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                                target="_blank" aria-label="link">
+                                                                {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                            </a>
+                                                        @endif
+                                                        .
+                                                    </label>
+                                                </div>
+                                                <x-validationError props="consent" />
+                                                @error('consent')
+                                                    <div class="text-red-500 mb-2">{{ $message }}</div>
+                                                @enderror
                                             </div>
-                                            <x-validationError props="consent" />
-                                            @error('consent')
-                                                <div class="text-red-500 mb-2">{{ $message }}</div>
-                                            @enderror
+                                        @endif
+                                        <div class="mt-6 booking-button">
+                                            <x-button class="py-3 w-full px-4" id="paymentButton">
+                                                {{ $translations['Book Now'] }}
+                                            </x-button>
+                                            @if ($show_authorize_button)
+                                                <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
+                                                    data-billingaddressoptions="{'show':true, 'required':false}"
+                                                    data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
+                                                    data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
+                                                    data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
+                                                    data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                                                    data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
+                                                    data-responsehandler="anetResponseHandler" style="display: none;">
+                                                    <input class="hidden" type="text" id="transaction_details"
+                                                        name="transaction_details" />
+                                                    {{ $translations['Book Now'] }}
+                                                </x-button>
+                                            @endif
                                         </div>
                                     @endif
-
-                                    <div class="mt-6 booking-button">
-                                        <x-button class="py-3 w-full px-4">
-                                            {{ $translations['Book Now'] }}
-                                        </x-button>
-                                    </div>
-                                @endif                                
                             </form>
+                            <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
                         </div>
                     </div>
                 </div>
+
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
@@ -256,148 +333,200 @@
                 </div>
             </div>
         </div>
+        <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
+            x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+            x-transition:leave-start="transform opacity-100 scale-100"
+            x-transition:leave-end="transform opacity-0 scale-95">
+            <div class="page-loader"></div>
+
+        </div>
     </div>
+
+
 
 @endsection
 
 @push('scripts')
+    @if (env('APP_DEBUG') == false)
+        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
+            id="authorizenet-acceptui-js"></script>
+    @else
+        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
+        </script>
+    @endif
+    <script>
+        const checkoutLoader = document.querySelector('.loader');
+        window.anetResponseHandler = response => {
+            if (response.messages.resultCode === "Error") {
+                var i = 0;
+                while (i < response.messages.message.length) {
+                    alert(
+                        response.messages.message[i].code + ": " +
+                        response.messages.message[i].text
+                    );
+                    i = i + 1;
+                }
+                clearFormData();
+            } else {
+                paymentFormUpdate(response.opaqueData);
+                checkoutLoader.style.display = "flex";
+            }
+        }
+
+        function paymentFormUpdate(opaqueData) {
+            document.querySelector('#paymentButton').style.display = 'block';
+            document.querySelector('#Authorize-net').style.display = 'none';
+            document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
+            document.getElementById('checkout-form').submit();
+        }
+
+        function clearFormData() {
+            document.querySelector('input[name="transaction_details"]').value = '';
+        }
+    </script>
     <script>
         const accommodation = {{ $accommodation ? 'true' : 'false' }};
-        document
-            .querySelector('.booking-button button[type=submit]')
-            .addEventListener('click', function(event) {
-                event.preventDefault();
 
-                // Get the container element
-                const container = document.getElementById('checkout-container');
-                // Select all input and select elements except those with id starting with 'accommodation_'
-                const elements = Array.from(
-                    container.querySelectorAll('input, select'),
-                ).filter((element) => {
-                    return !(
-                        element.tagName.toLowerCase() === 'input' &&
-                        element.id.startsWith('accommodation_')
-                    );
-                });
-                let hasErrors = false;
-                let firstErrorElement = null;
+        function validationCheck() {
+            const container = document.getElementById('checkout-container');
+            // Select all input and select elements except those with id starting with 'accommodation_'
+            const elements = Array.from(
+                container.querySelectorAll('input, select'),
+            ).filter((element) => {
+                return !(
+                    element.tagName.toLowerCase() === 'input' &&
+                    element.id.startsWith('accommodation_')
+                );
+            });
+            let hasErrors = false;
+            let firstErrorElement = null;
 
-                // Helper function to show or hide error messages
-                function handleError(element, message) {
-                    const elementID = element.getAttribute('id');
-                    const span = container.querySelector(
-                        `span[data-for="${elementID}"]`,
-                    );
-                    const errorWrapperElement = document.getElementById(
-                        `error-${elementID}-wrapper`,
-                    );
-
-                    if (span) {
-                        span.textContent = message || '';
-                        errorWrapperElement.classList.toggle(
-                            'hidden',
-                            !message,
-                        );
-                        if (message && !firstErrorElement) {
-                            firstErrorElement = element; // Capture the first element with an error
-                        }
-                    }
-                }
-
-                // Validate room capacity and number of travelers
-                const roomCapacityInputs = document.querySelectorAll(
-                    'select[data-room-capacity]',
+            // Helper function to show or hide error messages
+            function handleError(element, message) {
+                const elementID = element.getAttribute('id');
+                const span = container.querySelector(
+                    `span[data-for="${elementID}"]`,
+                );
+                const errorWrapperElement = document.getElementById(
+                    `error-${elementID}-wrapper`,
                 );
 
-                // Disable the room capacity validation if accommodation is not available
-                if (roomCapacityInputs.length && accommodation) {
-                    const totalTravellers = parseInt(
-                        document.getElementById('total-traveller').innerHTML,
-                        10,
+                if (span) {
+                    span.textContent = message || '';
+                    errorWrapperElement.classList.toggle(
+                        'hidden',
+                        !message,
                     );
-                    let totalGuests = 0;
+                    if (message && !firstErrorElement) {
+                        firstErrorElement = element; // Capture the first element with an error
+                    }
+                }
+            }
 
-                    roomCapacityInputs.forEach((input) => {
-                        // const roomCapacity = parseInt(
-                        //     input.getAttribute('data-room-capacity'),
-                        //     10,
-                        // );
-                        // const quantity = parseInt(input.value, 10);
-                        // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
-                        //     totalGuests += roomCapacity * quantity;
-                        // }
-                        const selectedGuests = parseInt(input.value, 10);
-                        totalGuests += selectedGuests;
-                    });
-                    let element = document.getElementById('accommodation_0');
-                    if (totalGuests !== totalTravellers) {
+            // Validate room capacity and number of travelers
+            const roomCapacityInputs = document.querySelectorAll(
+                'select[data-room-capacity]',
+            );
+
+            // Disable the room capacity validation if accommodation is not available
+            if (roomCapacityInputs.length && accommodation) {
+                const totalTravellers = parseInt(
+                    document.getElementById('total-traveller').innerHTML,
+                    10,
+                );
+                let totalGuests = 0;
+
+                roomCapacityInputs.forEach((input) => {
+                    // const roomCapacity = parseInt(
+                    //     input.getAttribute('data-room-capacity'),
+                    //     10,
+                    // );
+                    // const quantity = parseInt(input.value, 10);
+                    // if (!isNaN(quantity) && !isNaN(roomCapacity)) {
+                    //     totalGuests += roomCapacity * quantity;
+                    // }
+                    const selectedGuests = parseInt(input.value, 10);
+                    totalGuests += selectedGuests;
+                });
+                let element = document.getElementById('accommodation_0');
+                if (totalGuests !== totalTravellers) {
+                    hasErrors = true;
+                    handleError(
+                        element,
+                        'Please select the required number of rooms.',
+                    );
+                } else {
+                    handleError(element);
+                }
+            }
+
+            // Validate input and select elements
+            elements.forEach((element) => {
+                const isRequired = element.hasAttribute('required');
+                const value = element.value.trim();
+                const elementID = element.getAttribute('id');
+
+                if (elementID) {
+                    if (isRequired && !value) {
                         hasErrors = true;
                         handleError(
                             element,
-                            'Please select the required number of rooms.',
+                            `The ${formatLabelFromId(elementID)} field is required.`,
+                        );
+                    } else if (
+                        elementID.includes('name') &&
+                        /\d/.test(value)
+                    ) {
+                        hasErrors = true;
+                        handleError(
+                            element,
+                            `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
+                        );
+                    } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
+                        hasErrors = true;
+                        handleError(
+                            element,
+                            `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
                         );
                     } else {
                         handleError(element);
                     }
                 }
+            });
 
-                // Validate input and select elements
-                elements.forEach((element) => {
-                    const isRequired = element.hasAttribute('required');
-                    const value = element.value.trim();
-                    const elementID = element.getAttribute('id');
+            const consent = document.getElementById('consent');
+            if (consent && !consent.checked) {
+                hasErrors = true;
+                handleError(
+                    consent,
+                    'Please accept the terms and conditions and privacy policy.',
+                );
+            }
 
-                    if (elementID) {
-                        if (isRequired && !value) {
-                            hasErrors = true;
-                            handleError(
-                                element,
-                                `The ${formatLabelFromId(elementID)} field is required.`,
-                            );
-                        } else if (
-                            elementID.includes('name') &&
-                            /\d/.test(value)
-                        ) {
-                            hasErrors = true;
-                            handleError(
-                                element,
-                                `The ${formatLabelFromId(elementID)} field should not contain numbers.`,
-                            );
-                        } else if (elementID.includes('phone') && !/^\+?[0-9]{7,14}$/.test(value)) {
-                            hasErrors = true;
-                            handleError(
-                                element,
-                                `The ${formatLabelFromId(elementID)} field should be a valid phone number.`,
-                            );
-                        } else {
-                            handleError(element);
-                        }
-                    }
+            // Scroll to and focus the first error element if any errors exist
+            if (hasErrors && firstErrorElement) {
+                firstErrorElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
                 });
+                firstErrorElement.focus();
+            }
+            return hasErrors;
+        }
+        document
+            .querySelector('.booking-button button[type=submit]')
+            .addEventListener('click', function(event) {
+                event.preventDefault();
+                // Get the container element
 
-                const consent = document.getElementById('consent');
-                if (consent && !consent.checked) {
-                    hasErrors = true;
-                    handleError(
-                        consent,
-                        'Please accept the terms and conditions and privacy policy.',
-                    );
-                }
-
-                // Scroll to and focus the first error element if any errors exist
-                if (hasErrors && firstErrorElement) {
-                    firstErrorElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start',
-                    });
-                    firstErrorElement.focus();
-                }
-
-                // Submit the form if there are no errors
-                if (!hasErrors) {
+                if (!validationCheck()) {
                     document.getElementById('checkout-form').submit();
                 }
+                // Submit the form if there are no errors
+
             });
+
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
@@ -420,9 +549,30 @@
             let type = document.querySelector(
                 'input[name="payment_type"]:checked',
             ).value;
-            Livewire.dispatch('change-payment-method', {
-                type: type,
-            });
+            // if (!validationCheck()) {
+                if (type=='authorize_net') {
+                    if (!validationCheck()) {
+                        document.querySelector('#paymentButton').style.display = 'none';
+                        document.querySelector('#Authorize-net').style.display = 'block';
+                    }else{
+                        clearFormData();
+                        document.querySelector('#paymentButton').style.display = 'none';
+                        document.querySelector('#Authorize-net').style.display = 'block';
+                    }
+                } else {
+                    document.querySelector('#Authorize-net').style.display = 'none';
+                    document.querySelector('#paymentButton').style.display = 'block';
+                }
+                Livewire.dispatch('change-payment-method', {
+                    type: type,
+                });
         }
+        document.querySelector('#Authorize-net').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!validationCheck()) {
+
+                document.querySelector('#AcceptUI').click();
+            }
+        });
     </script>
 @endpush

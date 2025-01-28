@@ -3,7 +3,10 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
+use App\Http\Resources\Coupon\CouponResource;
 use App\Models\BookingFee;
+use App\Models\Coupon;
+use App\Models\CouponUseLog;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -16,6 +19,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Session;
 
 class TripSummary extends Component
@@ -48,6 +52,10 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $couponCode = '';
+    public $selectedCoupon = null;
+    public $couponDiscount = 0;
+    public $couponAlertMessage = null;
 
     public function mount(
         Trip $trip,
@@ -108,22 +116,36 @@ class TripSummary extends Component
         if (isset($oldData["trip_rooms"])) {
             $this->updateTripRoomPrice($tripRooms->toArray());
         }
+
+        if (request()->has('discount')) {
+            $this->couponCode = request()->discount;
+            $this->applyDiscountCoupon();
+        }
     }
 
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
-
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])) {
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            } else {
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
             return;
         }
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])) {
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            } else {
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
+            $this->applyDiscountCoupon();
         }
     }
 
@@ -294,9 +316,7 @@ class TripSummary extends Component
         }
     }
 
-
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
-
     {
         return view('livewire.trip-summary');
     }
@@ -341,5 +361,82 @@ class TripSummary extends Component
         } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
             $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
         }
+    }
+
+    public $leadEmail;
+    #[On('set-lead-email')]
+    public function setLeadEmail($email)
+    {
+        $this->leadEmail = $email;
+    }
+    /**
+     * Discount Coupon code
+     */
+    public function applyDiscountCoupon()
+    {
+        try {
+            if (empty($this->couponCode)) {
+                return;
+            }
+
+            $this->couponCode = strtoupper($this->couponCode);
+            $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
+            $value = $coupon->getDiscountValue($this->trip);
+
+            if (isset($coupon->one_time_use) and $coupon->one_time_use) {
+                $couponUseLog = CouponUseLog::where('coupon_id', $coupon->id)
+                    ->where('traveller_email', $this->leadEmail)->where('is_used', true)
+                    ->first();
+
+                if ($couponUseLog) {
+                    $this->couponAlertMessage = "The coupon code has already been used by this user.";
+                    return;
+                }
+            }
+
+            if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
+                $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$coupon->min_amount";
+            } else {
+                if ($value) {
+                    $this->selectedCoupon = json_encode(new CouponResource($coupon));
+
+                    if ($coupon->value_type === 'percentage') {
+                        $discount = $this->travellerTotalPrice * ($value / 100);
+                    } elseif ($coupon->value_type === 'fixed') {
+                        $discount = $value;
+                    } else {
+                        $discount = 0;
+                    }
+
+                    /**
+                     * Add coupon discount to travellerDiscount
+                     */
+                    $this->couponDiscount = ceil($discount);
+                    $this->travellerDiscount = $this->travellerDiscount + $this->couponDiscount;
+                    $this->couponAlertMessage = null;
+
+                    // Dispatch event to fill input on checkout page
+                    $this->dispatch('coupon-applied', ['coupon_code' => $this->couponCode, 'coupon_discount' => $this->couponDiscount]);
+                } else {
+                    $this->couponAlertMessage = 'The coupon code is invalid.';
+                }
+            }
+        } catch (ModelNotFoundException $e) {
+            $this->couponAlertMessage = 'The coupon code is invalid.';
+        }
+    }
+
+    public function removeCoupon()
+    {
+        // Ensure the travellerDiscount is reduced by the couponDiscount value
+        $this->travellerDiscount -= $this->couponDiscount;
+
+        // Reset coupon-related variables
+        $this->selectedCoupon = null;
+        $this->couponDiscount = 0;
+        $this->couponCode = '';
+
+        // Recalculate total values to ensure no discrepancy
+        $this->generateSubtotalAndDiscount();
     }
 }

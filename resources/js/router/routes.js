@@ -224,6 +224,14 @@ let routes = [
         },
     },
     {
+        path: "/bookings/upcoming-tours",
+        name: "upcoming-tours",
+        component: importPageFromDir("Booking", "UpcomingTours"),
+        meta: {
+            title: "Upcoming Tours",
+        },
+    },
+    {
         path: "/leads",
         name: "leads",
         component: importPageFromDir("Leads", "Index"),
@@ -346,6 +354,14 @@ let routes = [
         },
     },
     {
+        path: "/Customization",
+        name: "customization",
+        component: importPageFromDir("Customization", "Index"),
+        meta: {
+            title: "Customization",
+        },
+    },
+    {
         path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
@@ -381,6 +397,32 @@ let routes = [
         meta: {
             title: "Agencies",
             auth: true,
+        },
+    },
+    {
+        path: "/coupons",
+        name: "coupons",
+        component: importPageFromDir("Coupons", "Index"),
+        meta: {
+            title: "Coupons",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/create",
+        name: "create-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Create Coupon",
+            auth: true,
+        },
+    },
+    {
+        path: "/coupons/edit/:id",
+        name: "edit-coupon",
+        component: importPageFromDir("Coupons", "Create"),
+        meta: {
+            title: "Update Coupon",
         },
     },
 ];

@@ -389,7 +389,7 @@
                                     @if ($activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
                                             class="py-[11px] text-tc_xs px-6 w-full mt-6">
-                                            {{ $showAllActivityFiltersText }}
+                                            {{ $translations[$showAllActivityFiltersText] }}
                                         </x-button-primary-blue>
                                     @endif
                                 </div>
@@ -445,7 +445,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full mb-8 md:mb-12 ">
+                <div class="w-full mb-8 md:mb-12 " wire:loading.class="animate-pulse">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center justify-between">
                             <h1 class="text-tc_4xl page-title">
@@ -836,7 +836,7 @@
                     <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4">
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours']: $translations['tour'] }}
+                            {{ $trips->total() > 1 ? $translations['tours']: $translations['Tour'] }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
@@ -1033,33 +1033,34 @@
                                                     @if ($trip->defaultPrice)
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-
-                                                                <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
-                                                                     {{ $translations['Price/day'] }}
-                                                                </p>
-                                                                <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))]">
-                                                                    @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
-                                                                    @endif
-                                                                </strong>
-                                                                <p class="mt-2 text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
+                                                                @if($trip->type!="single day")
+                                                                    <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
+                                                                        {{ $translations['Price/day'] }}
+                                                                    </p>
+                                                                    <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
+                                                                        @if ($trip->defaultPrice !== null && $trip->duration_value_day)
+                                                                            {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        @endif
+                                                                    </strong>
+                                                                @endif
+                                                                <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
                                                                     @else
                                                                         {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
                                                                     @endif
                                                                 </p>
-                                                                <strong class="font-semibold actual-duration text-tc_sm">
+                                                                <p class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $trip->hours ? "$trip->hours hrs":""}}
                                                                         {{ $trip->minutes ? "$trip->minutes min":""}}
                                                                     @else
                                                                         {{ $trip->duration_value_day }}
                                                                     @endif
-                                                                </strong>
+                                                                </p>
                                                             </div>
 
-                                                            <div class="md:max-w-[100px] price-info md:w-full md:text-right">
+                                                            <div class="md:max-w-[105px] price-info md:w-full md:text-right">
                                                                 @if($trip->defaultPrice->crossed_price)
                                                                     <p class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
                                                                          {{ $translations['From'] }}

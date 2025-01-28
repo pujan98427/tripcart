@@ -4,6 +4,12 @@ interface GroupDiscountInterface {
     amount?: string;
 }
 
+interface GroupSizeDiscountInterface {
+    min: string | number;
+    max?: string | number;
+    amount?: string;
+}
+
 interface PricingInterface {
     for: string;
     crossedPrice: string | number;
@@ -11,6 +17,7 @@ interface PricingInterface {
     sellingType: string | number;
     isSellingPriceChanged: boolean;
     discounts: Array<GroupDiscountInterface>;
+    groupSizeDiscounts: Array<GroupSizeDiscountInterface>;
 }
 
 interface TimeSlotInterface {

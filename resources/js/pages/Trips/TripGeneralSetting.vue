@@ -8,7 +8,6 @@ import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -58,8 +57,6 @@ import PreviewLink from "@/components/PreviewLink.vue";
 const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-
-const apiResource = apiResourceStatus();
 
 const router = useRouter();
 const route = useRoute();
@@ -202,13 +199,13 @@ const fetchTripData = async () => {
     }
 };
 
-watchEffect(() => {
-    if (authStore.user.agency_domain && generalTrip.value.slug) {
-        generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-            seoData.value.trip ?? ""
-        }/${generalTrip.value.slug}/`;
-    }
-});
+// watchEffect(() => {
+//     if (authStore.user.agency_domain && generalTrip.value.slug && (seoData.value.trip ?? "")) {
+//         generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+//             seoData.value.trip ?? ""
+//         }/${generalTrip.value.slug}/`;
+//     }
+// });
 
 const getDurations = async () => {
     try {
@@ -300,10 +297,6 @@ const resetValidationErrors = () => {
 
 const updateTrip = async (payload: any): void => {
     slugAvailableMessage.value = null;
-    if (apiResource.hitStatus("tour-general-update")) {
-        return;
-    }
-    apiResource.keepHit("tour-general-update", { timeout: 0, state: true });
     let showToast = true;
     resetValidationErrors();
     const form = new FormData();
@@ -328,6 +321,7 @@ const updateTrip = async (payload: any): void => {
     form.append("destinations", JSON.stringify(generalTrip.value.destinations));
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -361,10 +355,6 @@ const updateTrip = async (payload: any): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
-        apiResource.keepHit("tour-general-update", {
-            timeout: 1000,
-            state: false,
-        });
         if (tripCheckerStack.value.slug != generalTrip.value.slug) {
             await router.push({
                 name: "trips-edit",
@@ -377,21 +367,16 @@ const updateTrip = async (payload: any): void => {
                 checkIfTripExists(generalTrip.value.slug);
             }
         }
-
-        if (showToast) {
-            // toast.success(message);
-            emitEvent("tripSavedEventHandler");
-        }
     } catch (error) {
-        apiResource.keepHit("tour-general-update", {
-            timeout: 0,
-            state: false,
-        });
+        isCatchError=true;
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
-    }finally{
+    } finally {
         tripStore.$resetLoading()
+        if (showToast && !isCatchError) {
+            emitEvent("tripSavedEventHandler");
+        }
     }
 };
 
@@ -1293,7 +1278,7 @@ const selectedEditorTools = getAllTools();
             </div>
         </div>
         <!-- Excerpt field -->
-        
+
         <div class="mt-6">
             <label
                 class="text-sm font-semibold text-base-100 block"
