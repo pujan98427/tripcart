@@ -505,13 +505,8 @@ class AgencyController extends Controller
                         $targetHeight = 423;
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
-                            $constraint->upsize();
                         });
-                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
-                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
-
-                        // Crop the image to the exact target size
-                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
+                     
 
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
@@ -535,14 +530,7 @@ class AgencyController extends Controller
                         $targetHeight = 500;
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
-                            $constraint->upsize();
                         });
-                        $cropX = ($thumbnailImage->width() - $targetWidth) / 2;
-                        $cropY = ($thumbnailImage->height() - $targetHeight) / 2;
-
-                        // Crop the image to the exact target size
-                        $thumbnailImage->crop($targetWidth, $targetHeight, (int)$cropX, (int)$cropY);
-                        
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
