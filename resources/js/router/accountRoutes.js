@@ -110,6 +110,8 @@ export default [
                 component: importFromComponentDir("Components", "Cache"),
                 meta: {
                     title: "Cache",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
 
