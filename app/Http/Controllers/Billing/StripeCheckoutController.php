@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Billing;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\PaymentPlan;
+use App\Response\ApiResponse;
 use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
+use Spatie\FlareClient\Api;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
 use Stripe\Subscription;
@@ -65,9 +67,9 @@ class StripeCheckoutController extends Controller
          * Check active subscription
          * Redirect user to 'Already Subscribed' page if subscription is available
          */
-        $subscribed = $user->subscriptions()->where('agency_id', userAgency('id'))->active()->latest()->first();
-        if ($subscribed) {
-            $subscribedPlan = $this->getPaymentPlan($subscribed->name);
+        $subscribed = $agency->subscriptions()->latest()->first();
+        if ($subscribed and ($subscribed->stripe_string == $planString)) {
+            $subscribedPlan = $this->getPaymentPlan($subscribed->stripe_string);
             return view('stripe.subscribed', compact('subscribedPlan'));
         }
 
@@ -137,6 +139,7 @@ class StripeCheckoutController extends Controller
         $plan = base64_encode(json_encode([
             'plan_id' => $planID,
             'plan_name' => $planName,
+            'proration_behavior' => 'create_prorations'
         ]));
         $session = Session::create([
             ...$discount,
@@ -263,34 +266,29 @@ class StripeCheckoutController extends Controller
 
     public function cancelSubscription(Request $request)
     {
-        // $request->validate([
-        //     'subscription_id' => 'required|string',
-        // ]);
+        $agency = userAgency();
+        $subscription = $agency->subscriptions()->latest()->first();
+        $subscriptionId = $subscription->subscription_id;
 
-        $subscriptionId = 'sub_1QkIVnKxjqwIuBDwwif0vkI4';
+        try {
+            Stripe::setApiKey(env('STRIPE_SECRET'));
 
-        // try {
-        // Set the Stripe secret key
-        Stripe::setApiKey(env('STRIPE_SECRET'));
+            /**
+             * Cancel the subscription immediately
+             */
+            // $subscription = Subscription::retrieve($subscriptionId);
+            // $subscription->delete();
 
-        // Cancel the subscription immediately
-        // $subscription = Subscription::retrieve($subscriptionId);
-        // // dd($subscription);
-        // $subscription->delete();
-        $subscription = Subscription::update($subscriptionId, [
-            'cancel_at_period_end' => true,
-        ]);
+            /**
+             * Cancel the subscription at the end of the current period
+             */
+            $subscription = Subscription::update($subscriptionId, [
+                'cancel_at_period_end' => true,
+            ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Subscription canceled successfully.',
-            'subscription' => $subscription,
-        ]);
-        // } catch (\Exception $e) {
-        //     return response()->json([
-        //         'success' => false,
-        //         'message' => 'Failed to cancel subscription: ' . $e->getMessage(),
-        //     ], 500);
-        // }
+            return ApiResponse::success([], 'Subscription canceled successfully.', 200);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], 'Failed to cancel subscription: ' . $e->getMessage(), 500);
+        }
     }
 }
