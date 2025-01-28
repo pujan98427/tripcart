@@ -186,21 +186,24 @@
                     </div>
                 </div>
             </template>
-            
-            <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
-                <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
-                    Additional Notes:
-                </h3>
-                <p class="text-tc_sm text-[rgb(var(--base-color-80))]">
-                    Please confirm if vegetarian meals are available and if early hotel check-in can be arranged. It would also be helpful to have details about airport pickup and nearby medical facilities at the destination.
-                </p>
-            </div>
+
+            <template x-if="selectedBooking.customer_note">
+                <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
+                    <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
+                        Additional Notes:
+                    </h3>
+                    <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note">
+                        Please confirm if vegetarian meals are available and if early hotel check-in can be arranged. It would also be helpful to have details about airport pickup and nearby medical facilities at the destination.
+                    </p>
+                </div>
+            </template>
+
 
             <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] mt-6">
                 <div class="text-[rgb(var(--base-color-100))]">
                     <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
                         Payment Due:
-                        <span>
+                        <span x-text="selectedBooking.due">
                             $10,000
                         </span>
                     </h3>
@@ -220,23 +223,10 @@
                         {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
                     </span>
                 </div>
-                {{-- <div>
+
+                <div>
                     <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                         @csrf
-
-                        <input type="hidden" name="reference"
-                            value="{{ request()->has('reference') ? request()->reference : '' }}" />
-
-                        @if ($acceptDepositPayment and $depositPayment)
-                            <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
-                        @endif
-                        @php
-                            $payment_gateway_id = $defaultConsent ? $defaultConsent['payment_gateway_id'] : $paymentGateways[0]['id'] ?? null;
-                            if ($payment_gateway_id && count($paymentGateways) && !in_array($payment_gateway_id, collect($paymentGateways)->pluck('id')->toArray())) {
-                                $payment_gateway_id = $paymentGateways[0]->id;
-                            }
-                        @endphp
-
                         <div class="border-t my-8 border-base-30"></div>
                         @if ($paymentGateways && count($paymentGateways) > 0)
                             <div class="">
@@ -246,20 +236,20 @@
                                         *
                                     </span>
                                 </label>
-                                
+
                                 @foreach ($paymentGateways as $paymentGateway)
                                     <div class="gap-4 space-y-4 mt-3">
                                         <span key="index"
-                                            class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
-                                            <span class="inline-flex gap-4 items-center">                                                        
+                                              class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
+                                            <span class="inline-flex gap-4 items-center">
                                                 <label
                                                     class="relative flex items-center rounded-full cursor-pointer">
                                                     <input type="radio" name="payment_type"
-                                                        onclick="changePaymentMethod()"
-                                                        id="{{ $paymentGateway['type'] }}"
-                                                        value="{{ $paymentGateway->type }}"
-                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
-                                                        @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
+{{--                                                           onclick="changePaymentMethod()"--}}
+                                                           id="{{ $paymentGateway['type'] }}"
+                                                           value="{{ $paymentGateway->type }}"
+                                                           class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                           @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
                                                     <span
                                                         class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                                 </label>
@@ -272,21 +262,21 @@
 
                                             @if ($paymentGateway->name == 'Stripe')
                                                 <img loading="lazy" width="125" height="125" class="max-h-125"
-                                                    src="{{ asset('images/payment/payByCard.png') }}"
-                                                    alt="stripe image" />
+                                                     src="{{ asset('images/payment/payByCard.png') }}"
+                                                     alt="stripe image" />
                                             @endif
 
                                             @if ($paymentGateway->name == 'Nabil Bank')
                                                 <img loading="lazy" width="125" height="125" class="max-h-125"
-                                                    src="{{ asset('images/payment/visa&master&union.png') }}"
-                                                    alt="nabil bank image" />
+                                                     src="{{ asset('images/payment/visa&master&union.png') }}"
+                                                     alt="nabil bank image" />
                                             @endif
 
                                             @if ($paymentGateway->name == 'Cybersource')
                                                 <img loading="lazy" width="85" height="28"
-                                                    class="max-h-[28px] object-contain"
-                                                    src="{{ asset('images/payment/visa&master.png') }}"
-                                                    alt="cybersource image" />
+                                                     class="max-h-[28px] object-contain"
+                                                     src="{{ asset('images/payment/visa&master.png') }}"
+                                                     alt="cybersource image" />
                                             @endif
 
                                             @if (
@@ -294,8 +284,8 @@
                                                     $paymentGateway->name != 'Nabil Bank' &&
                                                     $paymentGateway->name != 'Cybersource')
                                                 <img loading="lazy" width="32" height="32" class="max-h-32"
-                                                    src="{{ asset($paymentGateway['icon']) }}"
-                                                    alt="payment image" />
+                                                     src="{{ asset($paymentGateway['icon']) }}"
+                                                     alt="payment image" />
                                             @endif
                                         </span>
                                     </div>
@@ -307,16 +297,16 @@
                                         <span class="inline-flex items-center">
                                             <input type="hidden" name="consent" value="0">
                                             <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                name="consent" id="consent" />
+                                                   name="consent" id="consent" />
                                             <label for="consent"
-                                                class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
+                                                   class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                         </span>
                                         <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
                                             {{ $defaultConsent->privacy_consent }}
                                             <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                                class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                target="_blank" aria-label="link">
+                                               class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                               target="_blank" aria-label="link">
                                                 {{ optional($defaultConsent->termsConditionPage)->title }}
                                             </a>
                                             @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
@@ -325,8 +315,8 @@
 
                                             @if (optional($defaultConsent->privacyPolicyPage)->slug)
                                                 <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
-                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                                    target="_blank" aria-label="link">
+                                                   class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                   target="_blank" aria-label="link">
                                                     {{ optional($defaultConsent->privacyPolicyPage)->title }}
                                                 </a>
                                             @endif
@@ -335,19 +325,20 @@
                                     </div>
                                     <x-validationError props="consent" />
                                     @error('consent')
-                                        <div class="text-red-500 mb-2">{{ $message }}</div>
+                                    <div class="text-red-500 mb-2">{{ $message }}</div>
                                     @enderror
                                 </div>
                             @endif
 
                             <div class="mt-6 booking-button">
                                 <x-button class="py-3 w-full px-4">
-                                    {{ $translations['Book Now'] }}
+                                    Pay Now
                                 </x-button>
                             </div>
-                        @endif                                
+                        @endif
                     </form>
-                </div> --}}
+                </div>
+
             </div>
         </div>
         <div class="lg:max-w-[536px] w-full">
@@ -460,7 +451,7 @@
                     @endif
 
                 </div>
-            
+
                 <div class="my-3 border-[rgb(var(--base-color-30))] border-b"></div>
                 <div
                     class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2">
@@ -540,5 +531,4 @@
             </div>
         </div>
     </div>
-</div>
 </div>

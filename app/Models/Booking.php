@@ -128,4 +128,9 @@ class Booking extends Model
     {
         return $this->belongsTo(User::class, 'manually_completed_by');
     }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
 }

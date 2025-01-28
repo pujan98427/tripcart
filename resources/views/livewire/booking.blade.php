@@ -53,11 +53,11 @@
             return {
                 init() {
                     this.singleBooking = false;
-                    this.$watch('selectedBooking', (value) => {
-                        if (value) {
-                            Livewire.dispatch('updateBookingDetails', {booking: value});
-                        }
-                    });
+                    // this.$watch('selectedBooking', (value) => {
+                    //     if (value) {
+                    //         Livewire.dispatch('updateBookingDetails', {booking: value});
+                    //     }
+                    // });
                 },
                 // singleBooking: false,
                 selectedBooking: "",

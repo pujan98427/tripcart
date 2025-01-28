@@ -6,6 +6,7 @@ use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -25,61 +26,71 @@ class BookingDetails extends Component
     public $bookingFeeLabel;
     public $bookingFeeAmount;
     public $bookingFeeTooltip;
+    public $defaultConsent;
+    public int $payment_gateway_id = 0;
+    public $paymentGateways;
 
-    #[On('updateBookingDetails')]
-    public function updateBookingDetails($booking)
+//    #[On('updateBookingDetails')]
+//    public function updateBookingDetails($booking)
+//    {
+//        $booking              = \App\Models\Booking::find($booking['id']);
+//        $this->booking        = $booking;
+//        $this->currency       = $booking->agency->currency;
+//        $this->bookingDetails = $booking->load('bookkeepings.accountable');
+//        $booking->bookkeepings->each(function (Bookkeeping $bookKeeping) use (
+//            &$travellerSumAmount,
+//            &$extraServiceSumAmount,
+//            &$tripRoomSumAmount
+//        ) {
+//            if ($bookKeeping->accountable_type === TripPriceCategory::class) {
+//                $travellerSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
+//                $this->travellers[] = [
+//                    'label'          => $bookKeeping->accountable->label,
+//                    'quantity'       => $bookKeeping->quantity,
+//                    'price'          => $this->currency.$bookKeeping->base_price,
+//                    'discount_label' => roundOff((($bookKeeping->discount_amount / ($bookKeeping->base_price + $bookKeeping->discount_amount)) * 100)),
+//                    'total'          => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+//                ];
+//            }
+//
+//            if ($bookKeeping->accountable_type === TripRoomSetting::class) {
+//                $tripRoomSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
+//                $this->tripRooms[] = [
+//                    'room_type' => $bookKeeping->accountable?->globalRoomSetting?->room_type,
+//                    'quantity'  => $bookKeeping->quantity,
+//                    'price'     => $this->currency.$bookKeeping->base_price,
+//                    'total'     => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+//                ];
+//            }
+//
+//            if ($bookKeeping->accountable_type === ExtraServiceItem::class) {
+//                $extraServiceSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
+//                $this->addOns[]        = [
+//                    'title'    => $bookKeeping->accountable->title,
+//                    'quantity' => $bookKeeping->quantity,
+//                    'price'    => $this->currency.$bookKeeping->base_price,
+//                    'total'    => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
+//                ];
+//            }
+//
+//
+//        });
+//        $payment             = $booking->completedPayment ?? $booking->incompletedPayment;
+//        $bookingFee = $booking->agency->bookingfee;
+//        if ($bookingFee && $bookingFee->show_booking_fee == true) {
+//            $this->showBookingFee = true;
+//            $this->bookingFeeLabel = $bookingFee->booking_fee_label;
+//            $this->bookingFeeAmount = ceil((int)$booking->booking_fee);
+//            $this->bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
+//        }
+//        $this->paymentMethod = $payment->paymentGateway->name;
+//    }
+
+    public function mount(UserPaymentGatewayCredentialService $credentialService)
     {
-        $booking              = \App\Models\Booking::find($booking['id']);
-        $this->booking        = $booking;
-        $this->currency       = $booking->agency->currency;
-        $this->bookingDetails = $booking->load('bookkeepings.accountable');
-        $booking->bookkeepings->each(function (Bookkeeping $bookKeeping) use (
-            &$travellerSumAmount,
-            &$extraServiceSumAmount,
-            &$tripRoomSumAmount
-        ) {
-            if ($bookKeeping->accountable_type === TripPriceCategory::class) {
-                $travellerSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
-                $this->travellers[] = [
-                    'label'          => $bookKeeping->accountable->label,
-                    'quantity'       => $bookKeeping->quantity,
-                    'price'          => $this->currency.$bookKeeping->base_price,
-                    'discount_label' => roundOff((($bookKeeping->discount_amount / ($bookKeeping->base_price + $bookKeeping->discount_amount)) * 100)),
-                    'total'          => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
-                ];
-            }
-
-            if ($bookKeeping->accountable_type === TripRoomSetting::class) {
-                $tripRoomSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
-                $this->tripRooms[] = [
-                    'room_type' => $bookKeeping->accountable?->globalRoomSetting?->room_type,
-                    'quantity'  => $bookKeeping->quantity,
-                    'price'     => $this->currency.$bookKeeping->base_price,
-                    'total'     => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
-                ];
-            }
-
-            if ($bookKeeping->accountable_type === ExtraServiceItem::class) {
-                $extraServiceSumAmount += $bookKeeping->quantity * $bookKeeping->base_price;
-                $this->addOns[]        = [
-                    'title'    => $bookKeeping->accountable->title,
-                    'quantity' => $bookKeeping->quantity,
-                    'price'    => $this->currency.$bookKeeping->base_price,
-                    'total'    => $this->currency.$bookKeeping->quantity * $bookKeeping->base_price,
-                ];
-            }
-
-
-        });
-        $payment             = $booking->completedPayment ?? $booking->incompletedPayment;
-        $bookingFee = $booking->agency->bookingfee;
-        if ($bookingFee && $bookingFee->show_booking_fee == true) {
-            $this->showBookingFee = true;
-            $this->bookingFeeLabel = $bookingFee->booking_fee_label;
-            $this->bookingFeeAmount = ceil((int)$booking->booking_fee);
-            $this->bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
-        }
-        $this->paymentMethod = $payment->paymentGateway->name;
+        $this->defaultConsent = $credentialService->defaultConsent();
+        $this->payment_gateway_id = $this->defaultConsent ? $this->defaultConsent->payment_gateway_id : 0;
+        $this->paymentGateways = $credentialService->paymentGatewaysWithDefaultTop($this->payment_gateway_id);
     }
 
     public function render()
