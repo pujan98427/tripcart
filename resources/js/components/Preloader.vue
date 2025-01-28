@@ -2,11 +2,13 @@
 </script>
 
 <template>
-<div class="flex items-center justify-center min-h-screen" >
+<div class="flex items-center justify-center min-h-screen overflow-hidden" >
     <!-- <spinner-svg1/> -->
      <div class="relative">
-         <!-- <div class=" loader2 mb-6 "></div> -->
-         <div class="loader"></div> 
+         <!-- <div class="loader"></div>  -->
+         <div class="max-w-60">
+            <img src="/images/loader.gif" alt="">
+         </div>
 
      </div>
 </div>
@@ -14,7 +16,7 @@
 </template>
 <style >
 
-.loader {
+/* .loader {
   height: 15px;
   aspect-ratio: 6;
   display: flex;
@@ -35,7 +37,7 @@
     25%      {transform:scale(var(--_s,1)) translate(-25%) rotate(0)}
     50%      {transform:scale(var(--_s,1)) translate(-25%) rotate(1turn)}
     75%,100% {transform:scale(var(--_s,1)) translate(0)    rotate(1turn)}
-}
+} */
 
 /* second loader */
 
