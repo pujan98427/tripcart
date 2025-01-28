@@ -1,3 +1,5 @@
+import checkPermission from "@/middleware/checkPermission.js";
+
 function importFromTripsDir(dir, pageName) {
     return () =>
         import(`../pages/Trips/${dir}/${pageName}.vue`).then(
@@ -79,6 +81,8 @@ export default [
         component: importFromTrips("TripsList"),
         meta: {
             title: "All Tours",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -87,6 +91,8 @@ export default [
         component: importFromTrips("Create"),
         meta: {
             title: "Create Tours",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -95,6 +101,8 @@ export default [
         component: importFromTrips("Edit"),
         meta: {
             title: "Edit Tours",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
