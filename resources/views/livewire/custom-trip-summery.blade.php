@@ -21,24 +21,6 @@
         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
         @if ($type == "custom-booking")
             <div class="space-y-1.5">
-                @if ($detail->trip->duration_value_day || ($detail->trip->type == "single day" && ($detail->trip->hours || $detail->trip->minutes)))
-                    <div class="flex items-center gap-4 text-tc_xs lg:gap-12">
-                        <label class="max-w-[130px] w-full" for="">
-                            Duration:
-                        </label>
-                        <span
-                            class="flex-1 font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            @if ($detail->trip->type == "single day")
-                                {{ $detail->trip->hours ? $detail->trip->hours. "hrs" : "" }}
-                                {{ $detail->trip->minutes ? $detail->trip->minutes. "min" : "" }}
-                            @else
-                                {{ $detail->trip->duration_value_day }}
-                                {{ $detail->trip->duration_value_day > 1 ? $translations["Days"] : $translations["Day"] }}
-                            @endif
-                        </span>
-                    </div>
-                @endif
                 @if($detail->duration)
                 <div class="flex items-center text-tc_xs gap-4 lg:gap-12">
                     <label class="max-w-[130px] w-full" for="">Duration:</label>
