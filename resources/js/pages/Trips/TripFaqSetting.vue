@@ -18,7 +18,6 @@ import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
@@ -28,7 +27,6 @@ const location = useRoute();
 const router = useRouter();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
-const apiResource = apiResourceStatus();
 
 interface FAQ {
     id?: number;
@@ -88,12 +86,8 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 function save(payload:any): void {
-    if(apiResource.hitStatus('tour-faq-update')){
-        return;
-    }
-    apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
-
     let canEmit = true;
+    let isCatchError = false;
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
@@ -121,7 +115,6 @@ function save(payload:any): void {
     useTrip
         .saveFaq()
         .then((response) => {
-            apiResource.keepHit('tour-faq-update',{timeout:1000,state:false})
             if (showToast) {
                 if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
@@ -133,7 +126,7 @@ function save(payload:any): void {
             faqError.value = [];
         })
         .catch((error) => {
-            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
+            isCatchError=true;
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
                 faqError.value = error.response.data.errors;
@@ -142,7 +135,7 @@ function save(payload:any): void {
             }
         }).finally(() => {
             useTrip.$resetLoading()
-            if (canEmit) {
+            if (canEmit && !isCatchError) {
                 emitEvent('tripSavedEventHandler');
             }
         });        

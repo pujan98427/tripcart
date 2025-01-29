@@ -8,9 +8,7 @@ import { useRouter } from "vue-router";
 import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import { getAllTools } from "@/editorjs/editorTools.ts";
-const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
@@ -55,12 +53,8 @@ const checkIfTripExists = async (slug = "") => {
     }
 };
 const updateOtherInfo = async (payload:any) => {
-    if(apiResource.hitStatus('tour-others-update')){        
-        return;
-    }
-    apiResource.keepHit('tour-others-update',{timeout:0,state:true})
-
     let showToast = true;
+    let isCatchError = false;
     try {
         const form = new FormData();
         form.append("other_info", JSON.stringify(generalTrip.value.other_info));
@@ -72,7 +66,6 @@ const updateOtherInfo = async (payload:any) => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
-        apiResource.keepHit('tour-others-update',{timeout:1000,state:false})
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
@@ -80,11 +73,11 @@ const updateOtherInfo = async (payload:any) => {
             checkIfTripExists(generalTrip.value.slug);
         }        
     } catch (error) {
-        apiResource.keepHit('tour-others-update',{timeout:0,state:false})
+        isCatchError=true
         toast.error("Unable to save other info");
     } finally {
         tripStore.$resetLoading()
-        if (showToast) {            
+        if (showToast && !isCatchError) {            
             emitEvent('tripSavedEventHandler');
         }
     }

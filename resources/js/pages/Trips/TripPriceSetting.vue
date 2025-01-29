@@ -24,7 +24,6 @@ import {
     getTripPriceCategory,
 } from "@/services/trip";
 import { useEventBus } from "@/eventBus";
-import { apiResourceStatus } from "@/store/apiResourceStatus";
 import RadioToggle from "@/components/RadioToggle.vue";
 import { useAccountStore } from "@/store/account.store";
 import { getDepositAmount } from "@/services/trip";
@@ -34,7 +33,6 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
-const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
@@ -284,17 +282,10 @@ const emits = defineEmits<{
 }>();
 
 function savePricing(payload: any): void {
-    if (
-        apiResource.hitStatus("tour-price-update") ||
-        location.name === "plans"
-    ) {
-        return;
-    }
-    apiResource.keepHit("tour-price-update", { timeout: 0, state: true });
-
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
+    let isCatchError = false;
     if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
@@ -309,10 +300,6 @@ function savePricing(payload: any): void {
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
-            apiResource.keepHit("tour-price-update", {
-                timeout: 1000,
-                state: false,
-            });
             if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }            
@@ -323,15 +310,12 @@ function savePricing(payload: any): void {
             };
         })
         .catch((error: AxiosError) => {
-            apiResource.keepHit("tour-price-update", {
-                timeout: 0,
-                state: false,
-            });
+            isCatchError=true;
             priceError.value = error.response?.data?.errors;
             toast.error("Error while saving price");
         }).finally(() => {
             useTrip.$resetLoading()
-            if (showToast) {
+            if (showToast && !isCatchError) {
                 emitEvent("tripSavedEventHandler");
             }
         });        
