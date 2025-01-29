@@ -25,8 +25,15 @@ const filteredAgencies = ref([]);
 const { redirectIfAuthenticated } = useAuthHelper();
 const add_agency_submitting = ref(false);
 
-const openWebsite = (domain) => {
-    window.open(domain, "_blank");
+const openWebsite = (agency) => {
+    if (agency.custom_domain) {
+        window.open(agency.custom_domain, "_blank");
+        return;
+    }
+    window.open(
+        `${agency.full_domain}?sessionId='${agency.session_id}`,
+        "_blank",
+    );
 };
 
 const filter = async () => {
@@ -142,9 +149,7 @@ watch(
                                             <a
                                                 href="#"
                                                 @click.prevent="
-                                                    openWebsite(
-                                                        agency.full_domain,
-                                                    )
+                                                    openWebsite(agency)
                                                 "
                                                 >{{ agency.full_domain }}</a
                                             >
@@ -169,9 +174,7 @@ watch(
                                     </Button>
                                     <Button
                                         :outline="true"
-                                        @click.prevent="
-                                            openWebsite(agency.full_domain)
-                                        "
+                                        @click.prevent="openWebsite(agency)"
                                     >
                                         Visit Website
                                     </Button>
