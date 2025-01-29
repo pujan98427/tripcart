@@ -29,6 +29,11 @@ class TripActivityCacheService extends BaseCacheService
      * @param  $activity
      * @return void
      */
+    public function updateCacheBySlug($agency_id, $slug): void
+    {
+        $activity = TripActivity::with(["seoSetting", "seoSocialSetting.galleries"])->whereSlug($slug)->whereAgencyId($agency_id)->first();
+        $this->updateCache($activity);
+    }
     public function updateCache($activity): void
     {
         //cache activity details
@@ -37,7 +42,7 @@ class TripActivityCacheService extends BaseCacheService
         $this->separateRelations($relations);
 
         //cache activity list also
-        $this->cacheActivityList($activity);
+        $this->cacheActivityList($activity->agency_id);
         $this->seoMetaHeader();
         $this->updateAssociatedTrip($relations->trips??[]);
     }
@@ -54,17 +59,21 @@ class TripActivityCacheService extends BaseCacheService
         $this->redisService->set("activities-seo-meta-header", $seoMetaHeader);
     }
 
-    private function cacheActivityList($activity): void
+    public function cacheActivityList($agency_id): void
     {
         $activities           = TripActivity::query()
-            ->where('agency_id', $activity->agency_id)
+            ->where('agency_id', $agency_id)
             ->where('is_active', 1)
+            ->withCount(['trips' => function ($builder) {
+                $builder->where(['is_active'=> true, 'is_published'=> true]);
+            }])
             ->with([
                 'galleries',
                 'trips' => function ($query) {
-                    $query->where('is_active', 1);
+                    $query->where(['is_active'=> true, 'is_published'=> true]);
                 }
             ])->get();
+        $this->redisService->set('trip-activities', $activities);
         $formatted_activities = ActivityIndexResource::collection($activities);
         $this->redisService->set('activities_listing', $formatted_activities);
     }
@@ -80,8 +89,8 @@ class TripActivityCacheService extends BaseCacheService
         $this->redisService->delete($activity->slug);
         $this->redisService->delete("$activity->slug-galleries");
         $this->redisService->delete("$activity->slug-trips");
-        $this->redisService->flushAll('homepage-activities-list-*');
+        $this->redisService->flushAll('homepage-activities-list');
         $this->seoMetaHeader();
-        $this->cacheActivityList($activity);
+        $this->cacheActivityList($activity->agency_id);
     }
 }
