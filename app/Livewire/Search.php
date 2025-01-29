@@ -21,7 +21,7 @@ use Livewire\WithPagination;
 class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
-    
+
     public $seoTripSlug;
     public $seoDestinationSlug;
     public $seoActivitySlug;
@@ -88,7 +88,7 @@ class Search extends Component
             $this->filterDates = request()->get('date');
         }
         $agency = agency();
-        $this->roundOffDiscount = $agency->getValue("round_off_discount") ?? 0;
+        $this->roundOffDiscount = roundOffDiscount();
         $prices = $this->redisService->get("trip-min-max-price");
         if(!$prices){
             $this->tourService->tripMinMaxPrice($agency->id);
@@ -146,7 +146,7 @@ class Search extends Component
             if(!$destination){
                 $this->tripDestinationService->updateCacheBySlug($agency->id, $destinationSlug);
                 $destination = $this->redisService->get($destinationSlug);
-            }            
+            }
             if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
                abort(404);
             }
@@ -217,11 +217,11 @@ class Search extends Component
             $this->tourService->durationValueDay($agency->id);
             $this->durations = $this->redisService->get('duration_days_value');
         }
-        
+
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        
+
         $this->activities = $this->redisService->get('trip-activities');
         if(!$this->activities){
             $this->tripActivityService->cacheActivityList($agency->id);

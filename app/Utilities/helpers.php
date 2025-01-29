@@ -742,7 +742,7 @@ if (!function_exists('roundOffDiscount')){
     function roundOffDiscount(): int
     {
         $agency = userAgency() ? userAgency() : agency();
-        return is_null($agency->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
+        return is_null($agency?->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
     }
 }
 
@@ -767,8 +767,8 @@ if (!function_exists('currencyDetails')) {
         if ($searchValue) {
             return $currenciesCollection->first(function ($currency) use ($searchValue) {
                 return (
-                    strtolower($currency['label']) === strtolower($searchValue) || 
-                    strtolower($currency['symbol']) === strtolower($searchValue) || 
+                    strtolower($currency['label']) === strtolower($searchValue) ||
+                    strtolower($currency['symbol']) === strtolower($searchValue) ||
                     strtolower($currency['code']) === strtolower($searchValue) ||
                     str_replace(' ', '', strtolower($currency['code'] . " " . $currency['symbol'])) === str_replace(' ', '', strtolower($searchValue))
                 );
