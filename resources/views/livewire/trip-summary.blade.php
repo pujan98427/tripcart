@@ -1,4 +1,5 @@
 <div 
+x-data="{tripType: @entangle('type')}"
 class="space-y-6"
 :class="{
     '  md:flex-[0_0_380px] md:h-full  hidden lg:block ':  tripType === 'desktop',
@@ -127,7 +128,7 @@ class="space-y-6"
             this.divHeight = this.$refs.tripDetails.offsetHeight;
             this.isSticky = this.divHeight + 100 < this.windowHeight;
         },
-        tripType: @entangle('type')
+        
     }" x-init="updateSticky()" x-resize.window="updateSticky()" x-ref="tripDetails" :class="{
         ' sticky top-8 ': isSticky && tripType === 'desktop',
         '': !(isSticky && tripType === 'desktop')  }">
