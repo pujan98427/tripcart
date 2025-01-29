@@ -42,6 +42,6 @@ class TripItinerary extends Model
 
     public function galleries(): MorphToMany
     {
-        return $this->morphToMany(Gallery::class, 'galleryable');
+        return $this->morphToMany(Gallery::class, 'galleryable')->withPivot('thumbnail_path');
     }
 }

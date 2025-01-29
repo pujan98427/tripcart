@@ -111,8 +111,7 @@ onBeforeMount(async () => {
                     <div class="max-w-[1200px] px-8 mx-auto">
                         <h1 class="text-3xl text-base-90">Customization</h1>
                         <Subdued>
-                            Customize the page to enhance the customer
-                            experience by showcasing tailored visuals.
+                            Select from one of 7 banner layouts for your trip pages. The layout you choose will apply to all trip pages.
                         </Subdued>
                     </div>
                     <div class="border-t border-base-30 my-6"></div>

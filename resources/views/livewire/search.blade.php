@@ -884,7 +884,7 @@
                                                                                     height="{{ $image->height }}" />
                                                                             @else
                                                                                 <img src="{{ $image->mobile_thumbnail ? DIRECTORY_SEPARATOR . $image->mobile_thumbnail : DIRECTORY_SEPARATOR . $image->full_path }}"
-                                                                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                    class="rounded-2xl thumbnail top-0 left-0 absolute align-top object-cover h-full  block w-full"
                                                                                     alt="{{ $image->alt_text }}"
                                                                                     width="{{ $image->width }}"
                                                                                     height="{{ $image->height }}" />
@@ -1043,7 +1043,7 @@
                                                                         @endif
                                                                     </strong>
                                                                 @endif
-                                                                <p class="mt-2 text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
+                                                                <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
                                                                         {{ $translations['Duration'] }}
                                                                     @else
