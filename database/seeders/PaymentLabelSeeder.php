@@ -34,7 +34,6 @@ class PaymentLabelSeeder extends Seeder
             ['type' => 'cybersource', 'payment_label' => 'Credit/Debit Card with Cybersource'],
             ['type' => 'nabil_bank', 'payment_label' => 'Credit/Debit Card with Nabil Bank'],
             ['type' => 'book_now_and_pay_later', 'payment_label' => 'Book Now & Pay Later'],
-            ['type' => 'himalayan_bank', 'payment_label' => 'Credit/Debit Card with Himalayan Bank'],
         ];
     }
 
