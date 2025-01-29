@@ -6,7 +6,7 @@
     <!-- <spinner-svg1/> -->
      <div class="relative">
          <!-- <div class="loader"></div>  -->
-         <div class="max-w-60">
+         <div class="max-w-40">
             <img src="/images/loader.gif" alt="">
          </div>
 
