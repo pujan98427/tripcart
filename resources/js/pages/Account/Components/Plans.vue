@@ -107,13 +107,21 @@ const cancelSubscriptionPlan = async (payload) => {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-        <div class="flex justify-between pt-8" v-if="activePlan.is_canceled">
-            Keep your subscription
+       
+        <div class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6" v-if="activePlan.is_canceled">
+            <div class="flex-1">
+                <h4 class="text-lg font-semibold">Really Cancel Subscription</h4>
+                <p class="mt-1">Your subscription to <strong>[plan_name]</strong> expires on <strong>[expiry_date]</strong>. If you cancel your subscription, you can undo the action and keep your subscription active.
+
+                </p>
+
+            </div>
             <Button
                 :loading="cancelLoading"
+                class="max-w-[245px] px-6 py-4 md:whitespace-nowrap"
                 @click.prevent="cancelSubscriptionPlan({ cancel: false })"
             >
-                Keep Subscription
+            KEEP MY SUBSCRIPTION
             </Button>
         </div>
         <div
@@ -600,13 +608,19 @@ const cancelSubscriptionPlan = async (payload) => {
                 </ul>
             </div>
         </div>
-        <div class="flex justify-between pt-8" v-if="!activePlan.is_canceled">
-            Cancel your subscription
+        <div class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6" v-if="!activePlan.is_canceled">
+            <div class="flex-1">
+                <h4 class="text-lg font-semibold">Cancel Subscription</h4>
+                <p class="mt-1">Thinking of canceling your subscription plan? You can adjust or cancel it at any time.
+                </p>
+
+            </div>
             <Button
                 :loading="cancelLoading"
-                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+                class="max-w-[260px] md:whitespace-nowrap px-6 py-4"
+               @click.prevent="cancelSubscriptionPlan({ cancel: true })"
             >
-                Cancel Subscription
+            CANCEL MY SUBSCRIPTION
             </Button>
         </div>
     </div>
