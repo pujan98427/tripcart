@@ -3,6 +3,7 @@
 use App\Http\Controllers\Client\AuthController;
 use App\Http\Controllers\Client\ClientController;
 use App\Http\Controllers\Client\DashboardController;
+use App\Http\Controllers\Client\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,6 +24,7 @@ if ($agency) {
         Route::get("/set/{remember_token}/password", [ClientController::class, 'setPassword'])->name('set.password');
         Route::group(['middleware' => ['auth:client']], function () {
             Route::get("/dashboard", [DashboardController::class, 'index'])->name('dashboard');
+            Route::post("/due/payment", [PaymentController::class, 'pay'])->name('pay');
             Route::any("/out-attempt", [AuthController::class, 'logout'])->name('logout');
         });
     });

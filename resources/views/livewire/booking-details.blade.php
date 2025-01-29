@@ -38,12 +38,12 @@
                     Due
                     <strong class="font-semibold" x-text="selectedBooking.due">$10,000</strong>
                     needs to be paid by
-                    <strong class="font-semibold">15th December, 2024</strong>
+                    <strong class="font-semibold" x-text="selectedBooking.departure_date">15th December, 2024</strong>
                     .
                 </span>
             </div>
             <a
-                href=""
+                href="#checkout"
                 class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_sm leading-4 py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold">
                 Pay now
             </a>
@@ -199,53 +199,61 @@
             </template>
 
 
-            <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] mt-6">
-                <div class="text-[rgb(var(--base-color-100))]">
-                    <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
-                        Payment Due:
-                        <span x-text="selectedBooking.due">
+            <template x-if="selectedBooking.due_amount > 0">
+                <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] mt-6" id="checkout">
+                    <div class="text-[rgb(var(--base-color-100))]">
+                        <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
+                            Payment Due:
+                            <span x-text="selectedBooking.due">
                             $10,000
                         </span>
-                    </h3>
-                </div>
-                <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                <div
-                    class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-lg">
+                        </h3>
+                    </div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                    <div
+                        class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-lg">
                     <span class="">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                             xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
-                                fill="currentcolor" />
+                                  d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
+                                  fill="currentcolor" />
                         </svg>
                     </span>
-                    <span>
+                        <span>
                         {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
                     </span>
-                </div>
+                    </div>
 
-                <div>
-                    <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
-                        @csrf
-                        <div class="border-t my-8 border-base-30"></div>
-                        @if ($paymentGateways && count($paymentGateways) > 0)
-                            <div class="">
-                                <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
-                                    {{ $translations['Select Your Payment Method'] }}
-                                    <span class="text-alert-red">
+                    <div>
+                        <form action="{{ $submitUrl }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="booking_id" x-model="selectedBooking.id">
+                            <input type="text" name="ggg" value="ppp">
+                            <button type="submit">Send</button>
+                        </form>
+                        <form method="POST" action="{{ $submitUrl }}" id="checkout-form">
+                            @csrf
+                            <div class="border-t my-8 border-base-30"></div>
+                            @if ($paymentGateways && count($paymentGateways) > 0)
+                                <div class="">
+                                    <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                        {{ $translations['Select Your Payment Method'] }}
+                                        <span class="text-alert-red">
                                         *
                                     </span>
-                                </label>
+                                    </label>
 
-                                @foreach ($paymentGateways as $paymentGateway)
-                                    <div class="gap-4 space-y-4 mt-3">
+                                    @foreach ($paymentGateways as $paymentGateway)
+                                        <div class="gap-4 space-y-4 mt-3">
                                         <span key="index"
                                               class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
                                             <span class="inline-flex gap-4 items-center">
                                                 <label
                                                     class="relative flex items-center rounded-full cursor-pointer">
+                                                    <input type="hidden" name="booking_id" value="`${selectedBooking.id}`">
                                                     <input type="radio" name="payment_type"
-{{--                                                           onclick="changePaymentMethod()"--}}
+                                                           {{--                                                           onclick="changePaymentMethod()"--}}
                                                            id="{{ $paymentGateway['type'] }}"
                                                            value="{{ $paymentGateway->type }}"
                                                            class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
@@ -260,8 +268,9 @@
                                                 </label>
                                             </span>
 
-                                            @if ($paymentGateway->name == 'Stripe')
-                                                <img loading="lazy" width="125" height="125" class="max-h-125"
+                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                                <img loading="lazy" width="125" height="125"
+                                                     class="max-h-125"
                                                      src="{{ asset('images/payment/payByCard.png') }}"
                                                      alt="stripe image" />
                                             @endif
@@ -281,19 +290,20 @@
 
                                             @if (
                                                 $paymentGateway->name != 'Stripe' &&
-                                                    $paymentGateway->name != 'Nabil Bank' &&
-                                                    $paymentGateway->name != 'Cybersource')
+                                                $paymentGateway->name != 'Nabil Bank' &&
+                                                $paymentGateway->name != 'Authorize.Net' &&
+                                                $paymentGateway->name != 'Cybersource')
                                                 <img loading="lazy" width="32" height="32" class="max-h-32"
                                                      src="{{ asset($paymentGateway['icon']) }}"
                                                      alt="payment image" />
                                             @endif
                                         </span>
-                                    </div>
-                                @endforeach
-                            </div>
-                            @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
-                                <div class="mt-6">
-                                    <div class="inline-flex items-center">
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                    <div class="mt-6">
+                                        <div class="inline-flex items-center">
                                         <span class="inline-flex items-center">
                                             <input type="hidden" name="consent" value="0">
                                             <input class="hidden simple-checkbox" type="checkbox" value="1"
@@ -302,44 +312,44 @@
                                                    class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
 
                                         </span>
-                                        <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
-                                            {{ $defaultConsent->privacy_consent }}
-                                            <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
-                                               class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
-                                               target="_blank" aria-label="link">
-                                                {{ optional($defaultConsent->termsConditionPage)->title }}
-                                            </a>
-                                            @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
-                                                and
-                                            @endif
-
-                                            @if (optional($defaultConsent->privacyPolicyPage)->slug)
-                                                <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                {{ $defaultConsent->privacy_consent }}
+                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
                                                    target="_blank" aria-label="link">
-                                                    {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
-                                            @endif
-                                            .
-                                        </label>
+                                                @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                    and
+                                                @endif
+
+                                                @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                       class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                       target="_blank" aria-label="link">
+                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                    </a>
+                                                @endif
+                                                .
+                                            </label>
+                                        </div>
+                                        <x-validationError props="consent" />
+                                        @error('consent')
+                                        <div class="text-red-500 mb-2">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                    <x-validationError props="consent" />
-                                    @error('consent')
-                                    <div class="text-red-500 mb-2">{{ $message }}</div>
-                                    @enderror
+                                @endif
+
+                                <div class="mt-6 booking-button">
+                                    <x-button class="py-3 w-full px-4">
+                                        Pay Now
+                                    </x-button>
                                 </div>
                             @endif
-
-                            <div class="mt-6 booking-button">
-                                <x-button class="py-3 w-full px-4">
-                                    Pay Now
-                                </x-button>
-                            </div>
-                        @endif
-                    </form>
+                        </form>
+                    </div>
                 </div>
-
-            </div>
+            </template>
         </div>
         <div class="lg:max-w-[536px] w-full">
             <div class="  bg-[rgb(var(--base-color-10))] rounded-lg px-8 py-6">

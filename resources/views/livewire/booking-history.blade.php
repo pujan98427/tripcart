@@ -132,7 +132,8 @@
                             Due
                             <strong class="font-semibold" x-text="booking.due"></strong>
                             needs to be paid by
-                            <strong class="font-semibold" x-text="booking.departure_date"></strong>. <a href="" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">Pay now</a>
+                            <strong class="font-semibold" x-text="booking.departure_date"></strong>.
+                            <a href="#checkout" x-on:click="singleBooking = true; selectedBooking = booking" class="text-alert-yellow underline underline-offset-4 transition-all duration-300 ease-in-out hover:underline-offset-[6px] font-semibold">Pay now</a>
                         </span>
                     </div>
                 </template>
