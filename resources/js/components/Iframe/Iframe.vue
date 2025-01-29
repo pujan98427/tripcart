@@ -8,66 +8,65 @@ const iframeRef = ref<HTMLIFrameElement>();
 const hasLoad = ref(false);
 const iframeBody = ref();
 const { height: bodyHeight } = useElementSize(iframeBody);
+
 onMounted(() => {
-    nextTick(() => {
-        cloneParentHead();
-        props.styles?.forEach((el) => {
-            insertStyle(iframeRef.value, el);
-        });
+    const iframe = iframeRef.value;
 
-        // Add import files
-        props.importFiles?.forEach((file) => {
-            insertImportFile(iframeRef.value, file);
-        });
+    if (!iframe) return;
 
-        hasLoad.value = true;
-        nextTick(() => {
-            iframeBody.value = iframeRef.value?.contentWindow?.document.body;
-        });
-    });
+        setTimeout(() => {
+            insertHeadContent(iframe);
+        }, 0);
 });
 
-
-
-const cloneParentHead = () => {
-    const parentHead = iframeRef.value?.contentWindow?.parent.document.head;
-    const iframeHead = iframeRef.value?.contentDocument?.head;
+const insertHeadContent = (iframe: HTMLIFrameElement) => {
+    const iframeHead = iframe.contentDocument?.head;
+    const parentHead = iframe.contentWindow?.parent.document.head;
 
     if (parentHead && iframeHead) {
         const styles = parentHead.querySelectorAll("style, link[rel='stylesheet']");
-        styles.forEach((style) => {
+        styles.forEach(style => {
             iframeHead.appendChild(style.cloneNode(true));
         });
     }
+
+    // Insert Styles
+    props.styles?.forEach((el) => insertStyle(iframe, el));
+
+    // Insert Import Files
+    props.importFiles?.forEach((file) => insertImportFile(iframe, file));
+
+    hasLoad.value = true;
+    iframeBody.value = iframe.contentWindow?.document.body;
 };
 
-const insertStyle = (target: HTMLIFrameElement, style: string) => {
+const insertStyle = (iframe: HTMLIFrameElement, style: string) => {
     const styleEl = document.createElement("style");
     styleEl.innerHTML = style;
     styleEl.type = "text/css";
-    target?.contentWindow?.document
+    iframe?.contentWindow?.document
         .getElementsByTagName("head")
         .item(0)
         ?.appendChild(styleEl);
     return styleEl;
 };
 
-const insertImportFile = (target: HTMLIFrameElement, file: string) => {
-    const fileType = file.split('.').pop();
-    let fileEl;
+const insertImportFile = (iframe: HTMLIFrameElement, file: string) => {
+    const fileType = file.split(".").pop();
+    let fileEl: HTMLElement | null = null;
 
-    if (fileType === 'css') {
+    if (fileType === "css") {
         fileEl = document.createElement("link");
         fileEl.rel = "stylesheet";
         fileEl.href = file;
-    } else if (fileType === 'js') {
+    } else if (fileType === "js") {
         fileEl = document.createElement("script");
         fileEl.src = file;
         fileEl.type = "text/javascript";
     }
 
     if (fileEl) {
-        target?.contentWindow?.document
+        iframe?.contentWindow?.document
             .getElementsByTagName("head")
             .item(0)
             ?.appendChild(fileEl);
@@ -77,27 +76,25 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
 </script>
 
 <template>
-            <iframe
-                ref="iframeRef"
-                class="tripcart-iframe__body mx-auto transition duration-300 ease-in-out"
-               
-                :onload="onLoad"
-                sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
+    <iframe
+        ref="iframeRef"
+        class="tripcart-iframe__body mx-auto transition duration-300 ease-in-out"
+        sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
 
-            >
+    >
             <Teleport
                 v-if="hasLoad"
                 :to="iframeRef?.contentWindow?.document.head"
             >
             
-            </Teleport>
+        </Teleport>
             <Teleport
                 v-if="hasLoad"
                 :to="iframeRef?.contentWindow?.document.body"
             >
-                <slot />
-            </Teleport>
-            </iframe>
+            <slot />
+        </Teleport>
+    </iframe>
      
 </template>
 <style lang="scss" scoped>

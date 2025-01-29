@@ -61,34 +61,55 @@
 @section("content")
 @livewire("header")
 
-{{-- Image gallery Section --}}
+    {{-- Image gallery Section --}}
+    <livewire:trip-gallery
+        :galleries="$galleries"
+        :slide_galleries="$slide_galleries"
+        :counter="$agency->getValue('trip_gallery_layout')"
+    />
 
-<livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries" />
 
-<div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
-    <div class="container-1320 mx-auto">
-        <div class="mt-6">
-            @if ($breadcrumb_settings["enabled"])
-            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-            @endif
-        </div>
-        <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
-            <div class="flex-1">
-                <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
+    <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
+        <div class="container-1320 mx-auto">
+            <div class="mt-6">
+                @if ($breadcrumb_settings["enabled"])
+                    <livewire:bread-crumb
+                        :breadcrumbs="$breadcrumbs"
+                        :breadcrumb_settings="$breadcrumb_settings"
+                    />
+                @endif
+            </div>
+            <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
+                <div class="flex-1">
+                    <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                 {{-- Trip Info Section --}}
 
-                <div class="mb-10">
-                    <livewire:trip-info :tripInfos="$tripInfos" :tripType="$tripType" :hours="$hours"
-                        :minutes="$minutes" />
-
-                    <div class="lg:hidden mt-6">
-                        <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
-                            :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo"
-                            :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="1"
-                            :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
-                            :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count"
-                            :rating_value="$rating_value" />
+                    <div class="mb-10">
+                        <livewire:trip-info
+                            :tripInfos="$tripInfos"
+                            :tripType="$tripType"
+                            :hours="$hours"
+                            :minutes="$minutes"
+                        />
+                        <div class="lg:hidden mt-6">
+                            <livewire:trip-booking-widget
+                                :tripType="$tripType"
+                                :preview="$preview"
+                                :pricing="$pricing"
+                                :currency="$currency"
+                                :highlight="$highlight"
+                                :inquiryFormInfo="$inquiryFormInfo"
+                                :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                                :index="1"
+                                :tripadvisor_reviews="$tripadvisor_reviews"
+                                :google_reviews="$google_reviews"
+                                :trustpilot_reviews="$trustpilot_reviews"
+                                :review_count="$review_count"
+                                :rating_value="$rating_value"
+                                :contact_numbers="$contactNumbers"
+                            />
+                        </div>
                     </div>
                 </div>
 
@@ -235,6 +256,22 @@
                     <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                 </section>
                 @endif
+                    <livewire:trip-booking-widget
+                        :tripType="$tripType"
+                        :preview="$preview"
+                        :pricing="$pricing"
+                        :currency="$currency"
+                        :highlight="$highlight"
+                        :inquiryFormInfo="$inquiryFormInfo"
+                        :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                        :index="2"
+                        :tripadvisor_reviews="$tripadvisor_reviews"
+                        :google_reviews="$google_reviews"
+                        :trustpilot_reviews="$trustpilot_reviews"
+                        :review_count="$review_count"
+                        :rating_value="$rating_value"
+                        :contact_numbers="$contactNumbers"
+                    />
 
                 @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                 <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">

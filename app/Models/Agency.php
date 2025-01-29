@@ -274,7 +274,7 @@ class Agency extends Model
     {
         return $this->hasMany(EmailLog::class);
     }
-  
+
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);

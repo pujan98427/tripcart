@@ -386,6 +386,14 @@ let routes = [
         },
     },
     {
+        path: "/Customization",
+        name: "customization",
+        component: importPageFromDir("Customization", "Index"),
+        meta: {
+            title: "Customization",
+        },
+    },
+    {
         path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),

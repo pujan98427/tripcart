@@ -29,6 +29,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'tour', 'English' => 'tour', 'Spanish' => 'tour', 'German' => 'Tour', 'French' => 'visite', 'Japanese' => 'ツアー'),
                 array('string' => 'tours', 'English' => 'tours', 'Spanish' => 'tours', 'German' => 'Touren', 'French' => 'visites', 'Japanese' => 'ツアー'),
                 array('string' => 'grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
+                array('string' => 'Grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
                 array('string' => 'Sort & Filter', 'English' => 'Sort & Filter', 'Spanish' => 'Ordenar y Filtrar', 'German' => 'Sortieren & Filtern', 'French' => 'Trier et Filtrer', 'Japanese' => '並べ替えとフィルタ'),
                 array('string' => 'Clear all', 'English' => 'Clear all', 'Spanish' => 'Borrar todo', 'German' => 'Alles löschen', 'French' => 'Tout effacer', 'Japanese' => 'すべてクリア'),
                 array('string' => 'Duration', 'English' => 'Duration', 'Spanish' => 'Calificación', 'German' => 'Dauer', 'French' => 'Grade', 'Japanese' => '学年'),

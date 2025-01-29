@@ -9,6 +9,7 @@ use App\CacheService\TripHighlightCacheService;
 use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
 use App\Http\Controllers\Controller;
+use App\Models\ContactNumber;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -88,8 +89,13 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             $trip = $this->redisService->get($slug);
             if (!$trip) {
-                $this->tourCacheService->updateCache(Trip::where('agency_id', $agency->id)->whereSlug($slug)->first());
-                $trip = $this->redisService->get($slug);
+                $trip = Trip::where('agency_id', $agency->id)->whereSlug($slug)->first();
+                if ($trip){
+                    $this->tourCacheService->updateCache($trip);
+                    $trip = $this->redisService->get($slug);
+                }else{
+                    abort(404);
+                }
             }
             if ($trip) {
                 if ((bool) $trip['is_published'] == !$isPreview) {
@@ -131,6 +137,7 @@ class TripFrontController extends Controller
                     // Get the data for the inquiry form and sold out form
                     $inquiryFormData = $this->redisService->get("trip-inquiry-form") ?? $this->tripInquiryForm();
                     $soldOutFormData = $this->redisService->get("trip-sold-out-form") ?? $this->soldOutForm();
+                    $contactNumbers = $this->redisService->get("contact-numbers") ?? $this->ContactNumbers();
                     $formId          = $inquiryFormData['formId'];
                     $inquiryFormInfo = $inquiryFormData['formInfo'];
                     $soldOutFormId   = $soldOutFormData['formId'];
@@ -214,8 +221,9 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
-                        "priceCategories"=>$priceCategories,
-                        "tripId"              => $trip['id']
+                        "priceCategories"     => $priceCategories,
+                        "tripId"              => $trip['id'],
+                        "contactNumbers"      => $contactNumbers,
                     ]);
                 }
             }
@@ -239,5 +247,15 @@ class TripFrontController extends Controller
         $formData = TripSoldOutForm::filterByAgency()->first();
         $this->soldOutFormService->updateCache($formData);
         return $this->redisService->get("trip-sold-out-form");
+    }
+
+    private function ContactNumbers()
+    {
+        $contactNumbers = ContactNumber::query()
+            ->where('agency_id', agency()->id)
+            ->get();
+
+        $this->redisService->set("contact-numbers", $contactNumbers);
+        return $contactNumbers;
     }
 }

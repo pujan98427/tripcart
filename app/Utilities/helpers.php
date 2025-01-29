@@ -238,16 +238,16 @@ if (!function_exists('layoutSettings')) {
         $agencyID = agency('id');
 
         $results = DB::table('user_page_blocks')
-            ->where('agency_id', $agencyID)
-            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-            ->where(function ($query) {
-                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-            })
-            ->first();
+                ->where('agency_id', $agencyID)
+                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+                ->where(function ($query) {
+                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+                })
+                ->first();
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -729,8 +729,8 @@ if (!function_exists('roundOff')) {
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
-
-        if ($agency->getValue("round_off_discount") == 1) {
+        $roundOffDiscount = is_null($agency->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
+        if ($roundOffDiscount == 1) {
             return ceil($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');

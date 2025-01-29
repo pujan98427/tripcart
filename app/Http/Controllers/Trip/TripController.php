@@ -172,7 +172,7 @@ class TripController extends Controller
                     /**
                      * Create Tour Image Thumbnail
                      */
-                    $thumbnailPath = GalleryService::makeThumbnail($galleryImage->image, 'storage/tour-thumbnails/', 600, 400);
+                    $thumbnailPath = GalleryService::makeThumbnail($galleryImage->image, 'storage/tour-thumbnails/', 500, 500);
 
                     GalleryService::updateOrCreateGalleryAssociations([
                         'gallery_id'       => $galleryId,

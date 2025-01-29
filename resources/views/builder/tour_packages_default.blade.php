@@ -224,7 +224,7 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        {{ $translations['grade'] }}
+                                                        {{ $translations['Grade'] }}
                                                     </span>
                                                     {{ $trip->difficultyLevel->title }}
                                                 </span>
