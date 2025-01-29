@@ -16,11 +16,13 @@ import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
+import Modal from "@/components/Modal.vue";
 
 const toast = createToaster();
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(true);
+const cancellationModalToggle = ref(false);
 const changePlan = ref("");
 const agencySubscriptionTime = ref("");
 const router = useRouter();
@@ -97,8 +99,12 @@ const cancelSubscriptionPlan = async (payload) => {
         toast.error(error.response.data.message);
     } finally {
         cancelLoading.value = false;
+        cancellationModalToggle.value = false;
     }
 };
+function closeModal() {
+    cancellationModalToggle.value = false;
+}
 </script>
 
 <template>
@@ -107,21 +113,28 @@ const cancelSubscriptionPlan = async (payload) => {
         <div
             class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
-       
-        <div class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6" v-if="activePlan.is_canceled">
+
+        <div
+            class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
+            v-if="activePlan.is_canceled"
+        >
             <div class="flex-1">
-                <h4 class="text-lg font-semibold">Really Cancel Subscription</h4>
-                <p class="mt-1">Your subscription to <strong>[plan_name]</strong> expires on <strong>[expiry_date]</strong>. If you cancel your subscription, you can undo the action and keep your subscription active.
-
+                <h4 class="text-lg font-semibold">
+                    Really Cancel Subscription
+                </h4>
+                <p class="mt-1">
+            Your subscription to <strong>{{activePlan.title}}</strong> expires on
+                    <strong>{{activePlan.next_bill_date}}</strong>. If you cancel your
+                    subscription, you can undo the action and keep your
+                    subscription active.
                 </p>
-
             </div>
             <Button
                 :loading="cancelLoading"
                 class="max-w-[245px] px-6 py-4 md:whitespace-nowrap"
                 @click.prevent="cancelSubscriptionPlan({ cancel: false })"
             >
-            KEEP MY SUBSCRIPTION
+                KEEP MY SUBSCRIPTION
             </Button>
         </div>
         <div
@@ -349,12 +362,6 @@ const cancelSubscriptionPlan = async (payload) => {
                                         ? `$1/month for the first 3 months in your first year, then $${plan.annual_charge}/month. Billed annually.`
                                         : `$1/month for the first 3 months in your first year, then $${plan.monthly_charge}/month.`
                                 }}
-
-                                <!-- <template v-else>
-                                {{
-                                    isYearlyPlan ? "billed annually" : "/month"
-                                }}
-                            </template> -->
                             </p>
                         </template>
                         <div class="mt-4">
@@ -608,20 +615,56 @@ const cancelSubscriptionPlan = async (payload) => {
                 </ul>
             </div>
         </div>
-        <div class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6" v-if="!activePlan.is_canceled">
+        <div
+            class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6"
+            v-if="!activePlan.is_canceled"
+        >
             <div class="flex-1">
                 <h4 class="text-lg font-semibold">Cancel Subscription</h4>
-                <p class="mt-1">Thinking of canceling your subscription plan? You can adjust or cancel it at any time.
+                <p class="mt-1">
+                    Thinking of canceling your subscription plan? You can adjust
+                    or cancel it at any time.
                 </p>
-
             </div>
             <Button
                 :loading="cancelLoading"
                 class="max-w-[260px] md:whitespace-nowrap px-6 py-4"
-               @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+                @click.prevent="cancellationModalToggle = true"
             >
-            CANCEL MY SUBSCRIPTION
+                CANCEL MY SUBSCRIPTION
             </Button>
         </div>
     </div>
+    <Modal
+        v-if="cancellationModalToggle"
+         :max-height="'max-height-auto'"
+          max-width="max-w-[600px]"
+        title="Final Cancellation"
+        @closeModal="closeModal"
+    >
+    <div class="border-t border-base-30 mt-4 mb-6 "></div>
+        <p class="">
+            Are you sure you want to cancel your subscription to
+            <strong class="font-medium uppercase">{{activePlan.title}}?</strong>
+        </p>
+        <div
+                            class="flex items-center justify-end mt-6 space-x-4"
+                        >
+                            <Button
+                                class="w-full flex items-center justify-center"
+                                 :loading="cancelLoading"
+                                :danger="true"
+                               @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+                            >
+                               YES
+                            </Button>
+                            <Button
+                                class="w-full flex justify-center"
+                                @button-clicked="cancellationModalToggle = false"
+                            >
+                               No
+                            </Button>
+                        </div>
+    </Modal>
+  
 </template>
