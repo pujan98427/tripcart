@@ -702,12 +702,20 @@ if (!function_exists('roundOff')) {
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
-        $roundOffDiscount = is_null($agency->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
+        $roundOffDiscount = roundOffDiscount();
         if ($roundOffDiscount == 1) {
             return ceil($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
+    }
+}
+
+if (!function_exists('roundOffDiscount')){
+    function roundOffDiscount(): int
+    {
+        $agency = userAgency() ? userAgency() : agency();
+        return is_null($agency->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
     }
 }
 
