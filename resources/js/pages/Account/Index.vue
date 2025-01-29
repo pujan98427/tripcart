@@ -75,6 +75,7 @@ const allMenuItems = [
         type: "ITEM",
         label: "Cache Settings",
         to: { name: "cache-settings" },
+        permission: "admin_access | travel_admin",
     },
 ];
 

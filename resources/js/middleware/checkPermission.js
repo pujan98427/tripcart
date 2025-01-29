@@ -15,20 +15,22 @@ const checkPermission = async (to, from, next) => {
             return next();
         }
 
-        // Check if the user has all required permissions
+        /**
+         * Check if the user has all required permissions
+         * Or if the user has the travel_admin permission
+         */
         const hasPermission = requiredPermissions.every((permission) => {
             return userPermissions.includes(permission) || userPermissions.includes("travel_admin");
         });
 
         if (hasPermission) {
-            next(); // Proceed to the route
+            next();
         } else {
-            // Redirect to an unauthorized or error page
-            next({ name: "forbidden" }); // Ensure "unauthorized" is defined in your routes
+            // Redirect to an unauthorized page
+            next({ name: "forbidden" });
         }
     } catch (error) {
-        console.error("Error in checkPermission middleware:", error);
-        next({ name: "error" }); // Redirect to a general error page
+        next({ name: "NotFound" });
     }
 };
 

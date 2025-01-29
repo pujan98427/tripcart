@@ -46,7 +46,7 @@ const changeFlag = (e) => {
     const index = e.target.value;
     companyProfile.value.phone_code =
         "+" + selectedCode.value[index].phone_code;
-    alert(companyProfile.value.phone_code);
+    // alert(companyProfile.value.phone_code);
 };
 
 async function saveAgencyProfile() {
