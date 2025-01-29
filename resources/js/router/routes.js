@@ -6,6 +6,7 @@ import {
 import accountRoutes from "./accountRoutes.js";
 import onBoardRoutes from "@/router/onBoardRoutes.js";
 import tripRoutes from "./tripRoutes.js";
+import checkPermission from "@/middleware/checkPermission.js";
 
 let routes = [
     {
@@ -263,6 +264,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Index"),
         meta: {
             title: "Blog Pages",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -271,6 +274,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
             title: "Blog Pages",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -279,6 +284,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
             title: "Update Blog Page",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -287,6 +294,8 @@ let routes = [
         component: importPageFromDir("Post", "Index"),
         meta: {
             title: "Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -295,6 +304,8 @@ let routes = [
         component: importPageFromDir("Post", "Create"),
         meta: {
             title: "Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -303,6 +314,8 @@ let routes = [
         component: importPageFromDir("Post", "Create"),
         meta: {
             title: "Update Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -311,6 +324,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Index"),
         meta: {
             title: "Post Category",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -319,6 +334,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Create"),
         meta: {
             title: "Post Category",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -327,6 +344,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Update"),
         meta: {
             title: "Update PostCategory",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {

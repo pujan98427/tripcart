@@ -25,6 +25,8 @@ export default [
         component: importFromTripsDir("TripInfo", "Index"),
         meta: {
             title: "Tour Info",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -33,6 +35,8 @@ export default [
         component: importFromTripsDir("Activity", "Index"),
         meta: {
             title: "Activity",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -41,6 +45,8 @@ export default [
         component: importFromTripsDir("Activity", "Create"),
         meta: {
             title: "Create-Activity",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -49,6 +55,8 @@ export default [
         component: importFromTripsDir("Activity", "Create"),
         meta: {
             title: "Update-Activity",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -57,6 +65,8 @@ export default [
         component: importFromTripsDir("Destination", "Create"),
         meta: {
             title: "Create-Destination",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -65,6 +75,8 @@ export default [
         component: importFromTripsDir("Destination", "Update"),
         meta: {
             title: "Update-Destination",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -73,6 +85,8 @@ export default [
         component: importFromTripsDir("Setting", "DifficultyLevel"),
         meta: {
             title: "Difficulty Level",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -111,6 +125,8 @@ export default [
         component: importFromTrips("TripItinerarySetting"),
         meta: {
             title: "Trip Itinerary",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -119,6 +135,8 @@ export default [
         component: importFromTrips("TripIncludesSetting"),
         meta: {
             title: "Trip Include-Exclude",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -127,6 +145,8 @@ export default [
         component: importFromTrips("TripMapSetting"),
         meta: {
             title: "Trip Map",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -151,6 +171,8 @@ export default [
         component: importFromTripsDir("Setting", "Miscellaneous"),
         meta: {
             title: "Miscellaneous",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -167,6 +189,8 @@ export default [
         component: importFromTripsDir("Destination", "Index"),
         meta: {
             title: "Destination",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -175,6 +199,8 @@ export default [
         component: importFromTrips("CurrencySetting"),
         meta: {
             title: "Currency",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -183,6 +209,8 @@ export default [
         component: importFromTrips("BlockDates"),
         meta: {
             title: "Block Dates",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
 
@@ -193,6 +221,8 @@ export default [
         meta: {
             title: "Pricing Category",
             auth: true,
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -202,6 +232,8 @@ export default [
         meta: {
             title: "Add-ons",
             auth: true,
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -211,6 +243,8 @@ export default [
         meta: {
             title: "Create- Add-ons",
             auth: true,
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -220,6 +254,8 @@ export default [
         meta: {
             title: "Update - Add-ons",
             auth: true,
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -229,6 +265,8 @@ export default [
         meta: {
             title: "Global Room Setting",
             auth: true,
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
     {
@@ -245,6 +283,8 @@ export default [
         component: importFromTripsDir("Setting", "DepositPayment"),
         meta: {
             title: "Deposit Payment",
+            middleware: [checkPermission],
+            permissions: ["manage_tours"],
         },
     },
 ];
