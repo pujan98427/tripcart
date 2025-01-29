@@ -111,7 +111,7 @@
                             />
                         </div>
                     </div>
-                </div>
+                
 
                 @php
                 $hasTripDescription =
@@ -256,22 +256,6 @@
                     <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                 </section>
                 @endif
-                    <livewire:trip-booking-widget
-                        :tripType="$tripType"
-                        :preview="$preview"
-                        :pricing="$pricing"
-                        :currency="$currency"
-                        :highlight="$highlight"
-                        :inquiryFormInfo="$inquiryFormInfo"
-                        :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                        :index="2"
-                        :tripadvisor_reviews="$tripadvisor_reviews"
-                        :google_reviews="$google_reviews"
-                        :trustpilot_reviews="$trustpilot_reviews"
-                        :review_count="$review_count"
-                        :rating_value="$rating_value"
-                        :contact_numbers="$contactNumbers"
-                    />
 
                 @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                 <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
@@ -315,7 +299,7 @@
                     :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
                     :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
                     :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count"
-                    :rating_value="$rating_value" />
+                    :rating_value="$rating_value" :contact_numbers="$contactNumbers"/>
 
             </div>
         </div>
