@@ -35,11 +35,12 @@ use Jose\Component\Signature\JWSVerifier;
 use Jose\Component\Signature\Serializer\CompactSerializer as JWSCompactSerializer;
 use Jose\Component\Signature\Serializer\JWSSerializerManager;
 use App\Services\PaymentGateway\HBL\ContentEncryptionAlgorithmChecker;
+use Illuminate\Support\Facades\Config;
 use Psr\Http\Message\RequestInterface;
 
 abstract class ActionRequest
 {
-    private const PaymentEndpoint = "https://core.demo-paco.2c2p.com/";
+    private string $paymentEndpoint;
 
     protected Client $client;
 
@@ -55,6 +56,8 @@ abstract class ActionRequest
     public function __construct()
     {
 
+        $this->paymentEndpoint = Config::get('travel-sass.himalayan_bank_checkout_url', 'https://core.demo-paco.2c2p.com/');
+
         $handler = HandlerStack::create();
 
         // remove the middleware
@@ -63,7 +66,7 @@ abstract class ActionRequest
         }));
 
         $this->client = new Client([
-            'base_uri' => self::PaymentEndpoint,
+            'base_uri' => $this->paymentEndpoint,
             'handler' => $handler
         ]);
 
