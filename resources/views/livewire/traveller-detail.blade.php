@@ -24,15 +24,16 @@
         @endif
         @foreach ($travellers as $traveller_index => $traveller)
             <div class="space-y-4 md:space-y-6">
-                <h4 class="text-tc_lg inline-flex items-center gap-4">
+                <h4 class="text-tc_lg inline-flex items-center gap-2">
                     {{ $translations['Traveller'] }} {{ $loop->iteration }}
                     <span>
-                        @if ($loop->index === 0)
-                            ({{ $translations['Lead Traveller'] }})
-                        @elseif($show_category)
-                            ({{ $traveller }})
-                        @else
-                        @endif
+                    @if($loop->index === 0)
+                        ({{ $translations['Lead Traveller'] }})
+                    @elseif($show_category)
+                        ({{ $traveller}})
+                    @else
+
+                    @endif
                     </span>
                 </h4>
                 <div class="">

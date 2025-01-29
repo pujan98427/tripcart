@@ -17,6 +17,8 @@ class PriceCategoryResource extends JsonResource
         return [
             'name' => $this->label,
             'slug' => $this->slug,
+            'age_group' => $this->age_group,
+            'description' => $this->description,
             'isDefault' => $this->is_default,
             'status' => $this->status,
             'canDelete' => !$this->is_system_populated

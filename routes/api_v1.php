@@ -12,6 +12,8 @@ use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
+use App\Http\Controllers\CustomPayment\CustomBookingController;
+use App\Http\Controllers\CustomPayment\CustomPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -193,6 +195,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
+        Route::get('basic-list', [TripController::class, 'basicList']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);
@@ -469,8 +472,25 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     });
 
     /**
-     * Coupon APIs
+     * Custom Payments
      */
+    Route::controller(CustomPaymentController::class)
+        ->prefix('custom-payments')
+        ->as('custom-payments.')
+        ->group(function () {
+            Route::post('/', 'index')->name('index');
+            Route::post('/filters', 'filters')->name('filters');
+            Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
+            Route::get('/{payment_code}/details', 'details')->name('details');
+            Route::get('/{payment_flag}/lists', 'lists')->name('lists');
+            Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
+            Route::delete('/{booking_code}', 'destroy')->name('destroy');
+        });
+    Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {
+        Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
+        Route::post('/{payment_type}', 'store');
+        Route::post('/{payment_type}/{booking_code}', 'update');
+    });
     Route::prefix('coupon')->group(function () {
         Route::get('/list', [CouponController::class, 'index']);
         Route::post('/save', [CouponController::class, 'store']);

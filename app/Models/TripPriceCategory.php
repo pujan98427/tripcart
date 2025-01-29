@@ -18,6 +18,8 @@ class TripPriceCategory extends Model
         'label',
         'localized',
         'slug',
+        'age_group',
+        'description',
         'is_default',
         'is_system_populated',
         'status'

@@ -4,6 +4,7 @@
     @foreach ($tripInfos as $tripInfo)
         @if ($tripInfo['value'])
             @if(($tripInfo['name'] == 'Duration' && $tripType == 'single day'))
+                @if(($hours || $minutes))
                 <div class="flex gap-3  tripInfo-item ">
                     <div class="text-[rgb(var(--base-color-60))]">
                         @if ($tripInfo["slug"] == "difficulty")
@@ -48,6 +49,7 @@
                             </p>
                     </div>
                 </div>
+                @endif
             @else
                 <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
                     <div class="text-[rgb(var(--base-color-60))]">

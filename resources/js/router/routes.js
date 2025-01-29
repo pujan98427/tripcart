@@ -208,12 +208,52 @@ let routes = [
         },
     },
     {
+        path: "/bookings/custom-booking",
+        name: "custom-booking",
+        component: importPageFromDir("Booking", "CustomBooking"),
+        meta: {
+            title: "Custom Booking",
+        },
+    },
+    {
+        path: "/bookings/custom-booking/:code",
+        name: "custom-booking-show",
+        component: importPageFromDir("Booking", "CustomBookingShow"),
+        meta: {
+            title: "Custom Booking Detail",
+        },
+    },
+    {
         path: "/bookings/:slug",
         name: "single-booking-report",
         component: importPageFromDir("Booking", "Show"),
         meta: {
             title: "Booking Report",
         },
+    },
+    {
+        path: "/custom/payment",
+        name: "custom-payment",
+        component: importPageFromDir("CustomPayment", "Index"),
+        meta: {
+            title: "Custom Payment",
+        },
+    },
+    {
+        path: "/custom/payment/create",
+        name: "custom-payment-create",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        },
+    },
+    {
+        path: "/custom/payment/:code",
+        name: "custom-payment-update",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        }
     },
     {
         path: "/bookings/upcoming-tours",
