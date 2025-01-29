@@ -123,4 +123,9 @@ return [
      * Cybersource Checkout URL
      */
     'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/pay'),
+
+    /**
+     * Himalayan Bank Checkout URL
+     */
+    'himalayan_bank_checkout_url' => env('HIMALAYAN_BANK_CHECKOUT_URL', 'https://core.demo-paco.2c2p.com/'),
 ];

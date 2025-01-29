@@ -436,6 +436,14 @@ class CheckoutController extends Controller
             ];
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        } else if ($paymentType === 'himalayan_bank') {
+            $himalayanBankAcceptingPaymentCodes = [
+                "usd",
+                "npr",
+                "thb",
+            ];
+
+            return in_array($currencyCode, $himalayanBankAcceptingPaymentCodes);
         } else {
             return true;
         }
