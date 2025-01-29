@@ -45,7 +45,7 @@ class PaymentGatewaySeeder extends Seeder
                 'type' => 'book_now_and_pay_later',
                 'payment_label' => 'Book Now & Pay Later',
                 'description' => 'Allow booking without payment.'
-            ],
+            ]
         ];
         foreach ($paymentGateways as $paymentGatewayData) {
             // Create or update PaymentGateway
