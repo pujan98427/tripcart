@@ -66,6 +66,15 @@ class TripController extends Controller
         ], 200);
     }
 
+    public function basicList(){
+        try {
+            $trips = Trip::filterByUserAgency()->select('name', 'slug')->orderBy('name')->get();
+            return ApiResponse::success($trips);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     public function checkIfTripExists(string $slug)
     {
         $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();

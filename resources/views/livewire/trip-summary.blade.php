@@ -430,4 +430,20 @@
             </div>
         @endif
     </div>
+    @if($isMaxPaxReached)
+    <div id="toast-counter-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+        style="display: block">
+        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-red-300 border border-red-400">
+            <p>You have reached the maximum capacity for selected date.</p>
+        </div>
+    </div>
+    <script>
+        setTimeout(function () {
+                    var toastBody = document.getElementById('toast-counter-body');
+                    if (toastBody) {
+                        toastBody.style.display = 'none';
+                    }
+                }, 5000);
+    </script>    
+    @endif
 </div>

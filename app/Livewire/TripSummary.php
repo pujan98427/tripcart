@@ -52,11 +52,12 @@ class TripSummary extends Component
     public $paymentOption = 'full';
     public $depositType;
     public $depositValue;
+    public $isMaxPaxReached = false;
     public $couponCode = '';
     public $selectedCoupon = null;
     public $couponDiscount = 0;
     public $couponAlertMessage = null;
-
+    
     public function mount(
         Trip $trip,
         $params,
@@ -74,7 +75,7 @@ class TripSummary extends Component
         $this->params          = $params;
         $this->tripDates     = $tripDates;
         $this->dateWithPrice = $date;
-        $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
+        $categories->each(fn($category) => $this->travellerDetail[$category->id] = $category->counter);
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
@@ -100,7 +101,7 @@ class TripSummary extends Component
                 }
             }
         } else {
-            $this->updateTravelerCount($categories[0]['id']);
+            $this->updateTravelerCount($categories[0]['id'],'update');
         }
         if ($oldData && isset($oldData['extra'])) {
             foreach ($oldData['extra'] as $extraservice) {
@@ -126,6 +127,12 @@ class TripSummary extends Component
     #[On('update-traveller-count')] public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         $this->dispatch('update-deposit-amount');
+
+        if ($type === 'update') {
+            $this->calculateGroupDiscount($id);
+            $this->generateSubtotalAndDiscount();
+            return;
+        }
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
             if (isset($this->params["group_size"])) {
@@ -198,10 +205,13 @@ class TripSummary extends Component
         }
         if ($this->maxPax) {
             if ($total == $this->maxPax) {
+                // add condition for toast
+                $this->isMaxPaxReached = true;
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
             } else {
+                $this->isMaxPaxReached = false;
                 if ($total < $this->maxPax) {
                     $this->dispatch('update-is-allowed', true, 'add');
                     $this->dispatch('update-is-allowed', true, 'sub');
