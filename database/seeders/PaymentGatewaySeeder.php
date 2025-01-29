@@ -50,7 +50,7 @@ class PaymentGatewaySeeder extends Seeder
                 'name' => 'Himalayan Bank',
                 'type' => 'himalayan_bank',
                 'payment_label' => 'Credit/Debit Card',
-                'description' => 'Accept cards through himalayan bank card payment system.' // need to ask for confirmation
+                'description' => 'Accept cards through himalayan bank card payment system.',
             ],
         ];
         foreach ($paymentGateways as $paymentGatewayData) {
