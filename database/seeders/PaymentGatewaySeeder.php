@@ -46,12 +46,6 @@ class PaymentGatewaySeeder extends Seeder
                 'payment_label' => 'Book Now & Pay Later',
                 'description' => 'Allow booking without payment.'
             ],
-            [
-                'name' => 'Himalayan Bank',
-                'type' => 'himalayan_bank',
-                'payment_label' => 'Credit/Debit Card',
-                'description' => 'Accept cards through himalayan bank card payment system.',
-            ],
         ];
         foreach ($paymentGateways as $paymentGatewayData) {
             // Create or update PaymentGateway
