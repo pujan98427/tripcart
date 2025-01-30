@@ -33,7 +33,6 @@ async function getPlans() {
     plans.value = response.data.plans;
     activePlan.value = response.data.active_plan;
     agencySubscriptionTime.value = response.data.agency_subscription_time;
-    console.log(response.data);
 }
 
 const upgradablePlans = computed(() => {
