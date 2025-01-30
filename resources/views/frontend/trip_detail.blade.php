@@ -738,6 +738,9 @@
                     hour = parseInt(hour, 10);
                     const meridian = hour >= 12 ? 'PM' : 'AM';
                     hour = hour % 12 || 12; // Convert to 12-hour format
+
+                    // Pad the hour with a leading zero if it's less than 10
+                    hour = String(hour).padStart(2, '0');
                     return `${hour}:${minute} ${meridian}`;
                 },
             };
