@@ -134,7 +134,7 @@
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
                         ]" />
-                
+                </div>
                     @if ($hasTripDescription)
                         <section
                             id="overview"
@@ -237,222 +237,258 @@
                         </section>
                     @endif
                 </div>
-                @if ($hasTripDescription)
-                <section id="overview" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <x-overview :content="$tripDescription" title="" page="trip_description" />
-                </section>
-                @endif
 
-                @if ($itineraries && count($itineraries))
-                <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
-                    <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'"
-                        :tripType="$tripType" :itineraries="$itineraries" :durationType="$durationType"
-                        :galleries="$galleries" :agency="$agency" />
-                </section>
-                @endif
+                <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container" >
 
-                @if ($hasIncludeExcludes)
-                <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
-                    <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
-                </section>
-                @endif
+                    <livewire:trip-booking-widget
+                        :tripType="$tripType"
+                        :preview="$preview"
+                        :pricing="$pricing"
+                        :currency="$currency"
+                        :highlight="$highlight"
+                        :inquiryFormInfo="$inquiryFormInfo"
+                        :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                        :index="2"
+                        :tripadvisor_reviews="$tripadvisor_reviews"
+                        :google_reviews="$google_reviews"
+                        :trustpilot_reviews="$trustpilot_reviews"
+                        :review_count="$review_count"
+                        :rating_value="$rating_value"
+                        :contact_numbers="$contactNumbers"
+                    />
 
-                @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
-                <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
-                    <livewire:departure-availability :pricing="$pricing" :dates="$dates" :currency="$currency"
-                        :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']"
-                        :cutOfUnit="$cutOfDetail['cutoff_type']" :isPreview="isset($preview) ? $preview : false"
-                        :inquiryFormInfo="$inquiryFormInfo" :soldOutFormInfo="$soldOutFormInfo" :groupSizeTitles="$groupSizeTitles"/>
-                </section>
-                @endif
-
-                @if ($map && ($map["map_image"] || $map["iframe"]))
-                <section id="map" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <livewire:trip-map :map="$map" lazy />
-                </section>
-                @endif
-
-                @if ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews)
-                <section id="tripcart-review" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <livewire:trip-review :review_label="$review_label" :tripadvisor_reviews="$tripadvisor_reviews"
-                        :google_reviews="$google_reviews" :trustpilot_reviews="$trustpilot_reviews" />
-                </section>
-                @endif
-
-                @if ($faqs && count($faqs))
-                <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
-                </section>
-                @endif
-
-                @if ($other_info)
-                <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
-                    <x-overview :content="$other_info" title="" page="other_info" />
-                </section>
-                @endif
-            </div>
-
-            <div class="flex-[0_0_380px] hidden lg:block Booking-widget-container">
-
-                <livewire:trip-booking-widget :tripType="$tripType" :preview="$preview" :pricing="$pricing"
-                    :currency="$currency" :highlight="$highlight" :inquiryFormInfo="$inquiryFormInfo"
-                    :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2"
-                    :tripadvisor_reviews="$tripadvisor_reviews" :google_reviews="$google_reviews"
-                    :trustpilot_reviews="$trustpilot_reviews" :review_count="$review_count"
-                    :rating_value="$rating_value" :contact_numbers="$contactNumbers"/>
-
-            </div>
-        </div>
-    </div>
-    @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
-    <div
-        class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]">
-        <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"]
-            ? 'justify-between' :'justify-center'}}">
-            @if($pricing["discount_price"] || $pricing["starting_price"])
-            <div class="">
-                @if($pricing['starting_price'] > $pricing['discount_price'])
-                <span class="text-tc_xs font-semibold mb-1">
-                    {{ $translations['From'] }}
-                    <del class="text-[rgb(var(--base-color-40))]">
-                        {{ $currency }}{{ $pricing["starting_price"] }}
-                    </del>
-                </span>
-                @endif
-                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                    {{ $currency }}{{ $pricing["discount_price"] }}
-                </strong>
-            </div>
-            @endif
-            @if ($dates && count($dates['dates']) > 0)
-            <div class="">
-                @if($tripType == 'single day')
-                @if($preview==true)
-
-                <x-button
-                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
-                </x-button>
-                @else
-                <x-button x-on:click="toggleDate = !toggleDate"
-                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
-                </x-button>
-                @endif
-                @else
-                <x-button link="true" href="#availability"
-                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                    Choose your date
-                </x-button>
-                @endif
-
-                {{--
-                @if ($isChooseDateButtonEnabled)
-                @if ($tripType == "single day")
-                <x-button x-on:click="toggleDate = !toggleDate"
-                    class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5">
-                    Choose your date
-                </x-button>
-                @else
-                <x-button link="true" href="#availability"
-                    class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5">
-                    Choose your date
-                </x-button>
-                @endif
-                @endif
-                --}}
-            </div>
-            @endif
-        </div>
-    </div>
-    @endif
-    @if ($inquiryFormInfo)
-    <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0" x-transition:enter="transition ease-out duration-100"
-        x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
-        x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100"
-        x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="modal" x-show="modal">
-        <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
-            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                x-on:click="modal = !modal"></div>
-
-            <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
-                <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
-                    <h3 class="text-tc_lg">
-                        {{ $inquiryFormInfo["title"] }}
-                    </h3>
-                    <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                        x-on:click="modal = !modal">
-                        <x-svgs.CrossSvg />
-                    </button>
-                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-
-                    {!! $inquiryFormInfo["form"] !!}
-                    <input type="hidden" name="pageable_id" form="CustomForm{{$formId}}" value="{{ $pageable["id"]
-                        }}" />
-                    <input type="hidden" name="pageable_type" form="CustomForm{{$formId}}" value="{{ $pageable["type"]
-                        }}" />
                 </div>
             </div>
         </div>
-    </div>
-    @endif
+        @if ($dates && count($dates['dates']) > 0 || $pricing["discount_price"] || $pricing["starting_price"])
+            <div
+                class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
+                x-data="{ pricingBox: false }"
+                @scroll.window="pricingBox = true"
+                x-show="pricingBox"
+                x-transition:enter="transition-transform duration-300 ease-in-out"
+                x-transition:enter-start="opacity-0 transform translate-y-full"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition-transform duration-700 ease"
+                x-transition:leave-start="opacity-100 transform translate-y-0"
+                x-transition:leave-end="opacity-0 transform translate-y-full"
+                x-cloak
+            >
+                <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
+                    @if($pricing["discount_price"] || $pricing["starting_price"])
+                        <div class="">
+                            @if($pricing['starting_price'] > $pricing['discount_price'])
+                                <span class="text-tc_xs font-semibold mb-1">
+                        {{ $translations['From'] }}
+                        <del class="text-[rgb(var(--base-color-40))]">
+                            {{ $currency }}{{ $pricing["starting_price"] }}
+                        </del>
+                    </span>
+                            @endif
+                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                {{ $currency }}{{ $pricing["discount_price"] }}
+                            </strong>
+                        </div>
+                    @endif
+                    @if ($dates && count($dates['dates']) > 0)
+                        <div class="">
+                            @if($tripType == 'single day')
+                                @if($preview==true)
 
-    @if ($soldOutFormInfo)
-    <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0" x-transition:enter="transition ease-out duration-100"
-        x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
-        x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100"
-        x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="soldOutModal" x-show="soldOutModal">
-        <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
-            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                x-on:click="soldOutModal = !soldOutModal"></div>
+                                    <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                        Choose your date
+                                    </x-button>
+                                @else
+                                    <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                        Choose your date
+                                    </x-button>
+                                @endif
+                            @else
+                                <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                    Choose your date
+                                </x-button>
+                            @endif
 
-            <div class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
-                <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
-                    <h3 class="text-tc_lg">
-                        {{ $soldOutFormInfo["title"] }}
-                    </h3>
-                    <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
-                        x-on:click="soldOutModal = !soldOutModal">
-                        <x-svgs.CrossSvg />
-                    </button>
-                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-
-                    {!! $soldOutFormInfo["form"] !!}
-                    <input type="hidden" name="pageable_id" form="CustomForm{{$soldOutFormId}}" value="{{$pageable["id"] }}" />
-                    <input type="hidden" name="pageable_type" form="CustomForm{{$soldOutFormId}}" value="{{$pageable["type"] }}" />
+                            {{--
+                                @if ($isChooseDateButtonEnabled)
+                                @if ($tripType == "single day")
+                                <x-button
+                                x-on:click="toggleDate = !toggleDate"
+                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                >
+                                Choose your date
+                                </x-button>
+                                @else
+                                <x-button
+                                link="true"
+                                href="#availability"
+                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                >
+                                Choose your date
+                                </x-button>
+                                @endif
+                                @endif
+                            --}}
+                        </div>
+                    @endif
                 </div>
             </div>
-        </div>
-    </div>
-    @endif
+        @endif
+        @if ($inquiryFormInfo)
+            <div
+                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                x-cloak
+                x-init="modal"
+                x-show="modal"
+            >
+                <div
+                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
+                >
+                    <div
+                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        x-on:click="modal = !modal"
+                    ></div>
 
-    @if ($related_trips && count($related_trips) > 0)
-    <div class="container-1320 mx-auto mt-8 lg:mt-14">
-        <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
-            <x-related-trips :trips="$related_trips" :seoTripSlug="$seo->trip" :seoDestinationSlug="$seo->destination"
-                :currency="$currency" :title="$translations['Related Tours']" />
-        </section>
-    </div>
-    @endif
+                    <div
+                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                    >
+                        <div
+                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
+                        >
+                            <h3 class="text-tc_lg">
+                                {{ $inquiryFormInfo["title"] }}
+                            </h3>
+                            <button
+                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                                x-on:click="modal = !modal"
+                            >
+                                <x-svgs.CrossSvg />
+                            </button>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-6"
+                            ></div>
 
-    @if (session("message"))
-    <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-        style="display: block">
-        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
-            <p>{{ session("message") }}</p>
-        </div>
-    </div>
-    <script>
-        setTimeout(function () {
+                            {!! $inquiryFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$formId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        @if ($soldOutFormInfo)
+            <div
+                class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                x-cloak
+                x-init="soldOutModal"
+                x-show="soldOutModal"
+            >
+                <div
+                    class="flex justify-center relative z-1 items-center h-full w-full p-4"
+                >
+                    <div
+                        class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        x-on:click="soldOutModal = !soldOutModal"
+                    ></div>
+
+                    <div
+                        class="w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]"
+                    >
+                        <div
+                            class="bg-white relative rounded-2xl p-8 min-h-[440px]"
+                        >
+                            <h3 class="text-tc_lg">
+                                {{ $soldOutFormInfo["title"] }}
+                            </h3>
+                            <button
+                                class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                                x-on:click="soldOutModal = !soldOutModal"
+                            >
+                                <x-svgs.CrossSvg />
+                            </button>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-6"
+                            ></div>
+
+                            {!! $soldOutFormInfo["form"] !!}
+                            <input
+                                type="hidden"
+                                name="pageable_id"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["id"] }}"
+                            />
+                            <input
+                                type="hidden"
+                                name="pageable_type"
+                                form="CustomForm{{$soldOutFormId}}"
+                                value="{{ $pageable["type"] }}"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        @if ($related_trips && count($related_trips) > 0)
+            <div class="container-1320 mx-auto mt-8 lg:mt-14">
+                <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+                    <x-related-trips
+                        :trips="$related_trips"
+                        :seoTripSlug="$seo->trip"
+                        :seoDestinationSlug="$seo->destination"
+                        :currency="$currency"
+                        :title="$translations['Related Tours']"
+                    />
+                </section>
+            </div>
+        @endif
+
+        @if (session("message"))
+            <div
+                id="toast-body"
+                class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+                style="display: block"
+            >
+                <div
+                    class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]"
+                >
+                    <p>{{ session("message") }}</p>
+                </div>
+            </div>
+            <script>
+                setTimeout(function () {
                     var toastBody = document.getElementById('toast-body');
                     if (toastBody) {
                         toastBody.style.display = 'none';
                     }
                 }, 5000);
-    </script>
-    @endif
+            </script>
+        @endif
 
-    <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+        <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
         x-cloak :class="toggleDate ? '' : 'translate-x-full'">
         <div class="max-w-[485px] w-screen pointer-events-auto">
             <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
@@ -460,7 +496,7 @@
                 class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
                     class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
-                    <h2 class="text-tc_base filter-title">Booking</h2>
+                    <h2 class="text-tc_2xl filter-title">{{ $translations['Choose a Date'] }}</h2>
 
                     <button class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
                         x-on:click="toggleDate = !toggleDate; resetData()">
@@ -469,19 +505,6 @@
                 </div>
                 <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
 
-                <!-- <div class="px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Select a Package:
-                        </label>
-                        <select
-                            class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-md"
-                        >
-                            <option>Budget Package</option>
-                            <option>Luxurious Package</option>
-                        </select>
-                    </div> -->
                 <div class="px-8 space-y-2">
                     <template x-for="(category, index) in categories" :key="index">
                     <div class="flex items-center justify-between">
@@ -509,10 +532,10 @@
                             
                             </label>
                             <template x-if="pCategories[category.label.replaceAll(' ', '')]">
-                                <span class="text-tc_xs block">                                
+                                <span class="text-tc_xs block">
                                     from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
                                 </span>
-                            </template>   
+                            </template>
                         </div>
                         <div >
                             <div class="flex items-center gap-3">
@@ -642,139 +665,136 @@
             </div>
         </div>
     </div>
-</div>
+    </div>
 @endsection
 
 @push("scripts")
-<script>
-    let recaptchaLoaded = false;
+    <script>
+        let recaptchaLoaded = false;
 
-    function loadRecaptcha() {
-        if (!recaptchaLoaded) {
-            let script = document.createElement('script');
-            script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
-            script.defer = true;
-            document.body.appendChild(script);
-            recaptchaLoaded = true; // Ensure the script is only loaded once
-        }
-    }
-
-    // Callback function to render reCAPTCHA instances dynamically
-    function onRecaptchaLoadCallback() {
-        if (typeof grecaptcha !== 'undefined') {
-            // Find all elements with the .g-recaptcha class
-            document.querySelectorAll('.g-recaptcha').forEach((element) => {
-                const sitekey = element.getAttribute('data-sitekey');
-                const formId = element.getAttribute('data-form-id');
-
-                // Render reCAPTCHA only if it hasn't been rendered on this element yet
-                if (element && sitekey && !element.getAttribute('data-rendered')) {
-                    grecaptcha.render(element, {
-                        'sitekey': sitekey
-                    });
-
-                    // Mark the element as rendered to avoid duplicate renders
-                    element.setAttribute('data-rendered', 'true');
-                }
-            });
-        } else {
-            console.log("grecaptcha is not defined");
-        }
-    }
-
-    function onSubmitCustomForm{{ $formId }}(token) {
-        document.getElementById(`CustomForm{{ $formId }}`).submit();
-    }
-    function onSubmitCustomForm{{ $soldOutFormId }}(token) {
-        document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
-    }
-
-    function timeComponent() {
-        return {
-            open: false,
-            toggle() {
-                this.open = !this.open;
-                if (this.open) {
-                    this.$refs.button1.focus();
-                } else {
-                    this.close();
-                }
-            },
-            close(focusAfter = null) {
-                this.open = false;
-            },
-            selectTime(time) {
-                this.close();
-            },
-            formatTimeWithMeridian(time) {
-                if (time === 'Time') {
-                    return "{{ $translations['Time'] }}";
-                }
-                let [hour, minute] = time.split(':');
-                hour = parseInt(hour, 10);
-                const meridian = hour >= 12 ? 'PM' : 'AM';
-                hour = hour % 12 || 12;
-
-                // Pad the hour with a leading zero if it's less than 10
-                hour = String(hour).padStart(2, '0');
-                return `${hour}:${minute} ${meridian}`;
+        function loadRecaptcha() {
+            if (!recaptchaLoaded) {
+                let script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
+                script.defer = true;
+                document.body.appendChild(script);
+                recaptchaLoaded = true; // Ensure the script is only loaded once
             }
-        };
-    }
+        }
 
-    function initializeData(priceCategories) {
-        return {
-            selectedDate: '',
-            pCategories: {},
-            selectedPrice: '',
-            timeSlots: [],
-            booking: '',
-            bookingTime: 'Time',
-            categories: priceCategories,
-            counterEvent: mapCounterEvent(priceCategories),
-            animating: false,
-            resetData() {
-                this.selectedDate = '';
-                this.pCategories = {};
-                this.selectedPrice = '';
-                this.timeSlots = [];
-                this.booking = '';
-                this.bookingTime = 'Time';
-                Object.keys(this.counterEvent).forEach((el, index)=>{
-                    this.counterEvent[el]=index===0?1:0;
-                })
-                setTimeout(() => {
-                    this.$dispatch('counter-event-updated', this.counterEvent);
-                }, 300);
-            },
-            changeCounter(label, value) {
-                const normalizedLabel = label.replaceAll(' ', '');
-                if (this.counterEvent[normalizedLabel] !== undefined) {
-                    this.counterEvent[normalizedLabel] = value;
-                    this.animating = true; 
+        // Callback function to render reCAPTCHA instances dynamically
+        function onRecaptchaLoadCallback() {
+            if (typeof grecaptcha !== 'undefined') {
+                // Find all elements with the .g-recaptcha class
+                document.querySelectorAll('.g-recaptcha').forEach((element) => {
+                    const sitekey = element.getAttribute('data-sitekey');
+                    const formId = element.getAttribute('data-form-id');
+
+                    // Render reCAPTCHA only if it hasn't been rendered on this element yet
+                    if (element && sitekey && !element.getAttribute('data-rendered')) {
+                        grecaptcha.render(element, {
+                            'sitekey': sitekey
+                        });
+
+                        // Mark the element as rendered to avoid duplicate renders
+                        element.setAttribute('data-rendered', 'true');
+                    }
+                });
+            } else {
+                console.log("grecaptcha is not defined");
+            }
+        }
+
+        function onSubmitCustomForm{{ $formId }}(token) {
+            document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+        function onSubmitCustomForm{{ $soldOutFormId }}(token) {
+            document.getElementById(`CustomForm{{ $soldOutFormId }}`).submit();
+        }
+
+        function timeComponent() {
+            return {
+                open: false,
+                toggle() {
+                    this.open = !this.open;
+                    if (this.open) {
+                        this.$refs.button1.focus();
+                    } else {
+                        this.close();
+                    }
+                },
+                close(focusAfter = null) {
+                    this.open = false;
+                    // if (focusAfter) focusAfter.focus();
+                },
+                selectTime(time) {
+                    this.close();
+                },
+                formatTimeWithMeridian(time) {
+                    if (time === 'Time') {
+                        return "{{ $translations['Time'] }}";
+                    }
+                    let [hour, minute] = time.split(':');
+                    hour = parseInt(hour, 10);
+                    const meridian = hour >= 12 ? 'PM' : 'AM';
+                    hour = hour % 12 || 12; // Convert to 12-hour format
+                    return `${hour}:${minute} ${meridian}`;
+                },
+            };
+        }
+        function initializeData(priceCategories) {
+            return {
+                selectedDate: '',
+                pCategories: {},
+                selectedPrice: '',
+                timeSlots: [],
+                booking: '',
+                bookingTime: 'Time',
+                categories: priceCategories,
+                counterEvent: mapCounterEvent(priceCategories),
+                animating: false,
+                resetData() {
+                    this.selectedDate = '';
+                    this.pCategories = {};
+                    this.selectedPrice = '';
+                    this.timeSlots = [];
+                    this.booking = '';
+                    this.bookingTime = 'Time';
+                    Object.keys(this.counterEvent).forEach((el, index)=>{
+                        this.counterEvent[el]=index===0?1:0;
+                    })
                     setTimeout(() => {
-                        this.animating = false;
+                        this.$dispatch('counter-event-updated', this.counterEvent);
                     }, 300);
-                    this.$dispatch('counter-event-updated', this.counterEvent);
-                }
-            },
-            getBookingLink() {
-                if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
-                    const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
-                    return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
-                }
-                return 'javascript:void(0)';
-            },
-        };
-    }
+                },
+                changeCounter(label, value) {
+                    const normalizedLabel = label.replaceAll(' ', '');
+                    if (this.counterEvent[normalizedLabel] !== undefined) {
+                        this.counterEvent[normalizedLabel] = value;
+                        this.animating = true; 
+                        setTimeout(() => {
+                            this.animating = false;
+                        }, 300);
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }
+                },
+                getBookingLink() {
+                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
+                        const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
+                        return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                    }
+                    return 'javascript:void(0)';
+                },
+            };
+        }
 
-    function mapCounterEvent(priceCategories) {
-        return priceCategories.reduce((acc, item) => {
-            const key = item.label.replaceAll(' ', '');
-            acc[key] = item.counter || 0;
-            return acc;
-        }, {});
-    }
-</script>
-@vite("resources/js/multi_editor.js")
+        function mapCounterEvent(priceCategories) {
+            return priceCategories.reduce((acc, item) => {
+                const key = item.label.replaceAll(' ', '');
+                acc[key] = item.counter || 0;
+                return acc;
+            }, {});
+        }
+    </script>
+    @vite("resources/js/multi_editor.js")
 @endpush

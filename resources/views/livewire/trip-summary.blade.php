@@ -1,4 +1,5 @@
 <div 
+x-data="{tripType: @entangle('type')}"
 class="space-y-6"
 :class="{
     '  md:flex-[0_0_380px] md:h-full  hidden lg:block ':  tripType === 'desktop',
@@ -127,7 +128,7 @@ class="space-y-6"
             this.divHeight = this.$refs.tripDetails.offsetHeight;
             this.isSticky = this.divHeight + 100 < this.windowHeight;
         },
-        tripType: @entangle('type')
+        
     }" x-init="updateSticky()" x-resize.window="updateSticky()" x-ref="tripDetails" :class="{
         ' sticky top-8 ': isSticky && tripType === 'desktop',
         '': !(isSticky && tripType === 'desktop')  }">
@@ -139,7 +140,7 @@ class="space-y-6"
                 {{-- Coupon discount --}}
                 @if ($selectedCoupon)
                     <?php $selectedCoupon = json_decode($selectedCoupon); ?>
-                    <div x-show="$selectedCoupon" x-cloak 
+                    <div x-show="@entangle('$selectedCoupon')" x-cloak 
                         class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded"
                         x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="opacity-0 transform scale-90"
@@ -174,7 +175,7 @@ class="space-y-6"
                         </button>
                     </div>
                 @else
-                    <div class="discount-field-wrapper" x-show="$selectedCoupon" >
+                    <div class="discount-field-wrapper" x-show="@entangle('$selectedCoupon')" >
                         <span
                             class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2" x-show="!coupon" @click="coupon = !coupon" >
                             {{ $translations['Have a discount coupon?'] }}</span>
@@ -198,7 +199,7 @@ class="space-y-6"
                     </div>
                 @endif
                 
-                    <div x-show="$couponAlertMessage" x-transition:enter="transition ease-out duration-300"
+                    <div x-show="@entangle('$couponAlertMessage')" x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 transform scale-90"
                     x-transition:enter-end="opacity-100 transform scale-100"
                     x-transition:leave="transition ease-in duration-300"
@@ -407,7 +408,7 @@ class="space-y-6"
     
             @endif
     
-            <div class="flex r justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
+            <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
             <label class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}" 
                     for="">{{ $translations['Total'] }}: </label>
                 <span
@@ -419,6 +420,11 @@ class="space-y-6"
             </div>
     
             @if ($partialPayment)
+            <div class="" x-show="@entangle('partialPayment')" x-transition:enter-start="opacity-0 transform scale-90"
+            x-transition:enter-end="opacity-100 transform scale-100"
+            x-transition:leave="transition ease-in duration-300"
+            x-transition:leave-start="opacity-100 transform scale-100"
+            x-transition:leave-end="opacity-0 transform scale-90">
                 <div class="flex items-center justify-between gap-4 mt-3">
                     <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]" for="">{{ $translations['Deposit Today'] }}:</label>
                     <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
@@ -431,24 +437,26 @@ class="space-y-6"
                         {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
                     </span>
                 </div>
+            </div>
             @endif
         </div>
 
     </div>
-    @if($isMaxPaxReached)
-    <div id="toast-counter-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-        style="display: block">
-        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-red-300 border border-red-400">
-            <p>You have reached the maximum capacity for selected date.</p>
+   
+    <div x-data="{ showToast: false }" 
+     @max-pax-reached.window="showToast = true;  setTimeout(() => { showToast = false }, 5000)"
+     x-cloak>
+    <div x-show="showToast" 
+         x-transition:leave="transition-opacity ease-in duration-1000" 
+         x-transition:leave-start="opacity-100" 
+         x-transition:leave-end="opacity-0" 
+         class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
+        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
+            <p>{{ $translations['You have reached the maximum capacity for selected date'] ?? 'You have reached the maximum capacity for selected date' }}.</p>
         </div>
     </div>
-    <script>
-        setTimeout(function () {
-                    var toastBody = document.getElementById('toast-counter-body');
-                    if (toastBody) {
-                        toastBody.style.display = 'none';
-                    }
-                }, 5000);
-    </script>    
-    @endif
 </div>
+    
+</div>
+
+

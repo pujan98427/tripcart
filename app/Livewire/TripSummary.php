@@ -207,6 +207,7 @@ class TripSummary extends Component
             if ($total == $this->maxPax) {
                 // add condition for toast
                 $this->isMaxPaxReached = true;
+                $this->dispatch('maxPaxReached');
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
@@ -328,6 +329,10 @@ class TripSummary extends Component
 
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
     {
+        
+        if ($this->isMaxPaxReached) {
+            $this->dispatch('max-pax-reached');  // Dispatch event if condition met
+        }
         return view('livewire.trip-summary');
     }
 
