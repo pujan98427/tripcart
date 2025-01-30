@@ -22,6 +22,7 @@ const companyProfile = ref<Agency>(<Agency>{});
 const validationErrors = ref<UpdateAgencyValidation>(
     <UpdateAgencyValidation>{},
 );
+const phoneCode = ref("");
 async function getCountryCode(e = null, value = null) {
     let input;
     if (value) {
@@ -38,15 +39,14 @@ async function getCountryCode(e = null, value = null) {
     selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
     if (selectedCode.value.length) {
-        companyProfile.value.phone_code = "+" + input;
+        if (e !== null) {
+            companyProfile.value.phone_code_id = selectedCode.value[0].id;
+        }
+        phoneCode.value = "+" + input;
+    } else {
+        companyProfile.value.phone_code_id = null;
     }
 }
-
-const changeFlag = (e) => {
-    const index = e.target.value;
-    companyProfile.value.phone_code =
-        "+" + selectedCode.value[index].phone_code;
-};
 
 async function saveAgencyProfile() {
     try {
@@ -68,7 +68,9 @@ onMounted(async () => {
     await store.dispatchGetCountries();
     await store.dispatchGetAgencyProfile();
     companyProfile.value = store.companyProfile;
-    await getCountryCode(null, companyProfile.value.phone_code);
+    // companyProfile.value.phone_code_id = store.companyProfile.phone_code.id;
+    console.log(companyProfile.value);
+    await getCountryCode(null, companyProfile.value.phone_code.code);
 });
 </script>
 
@@ -118,7 +120,7 @@ onMounted(async () => {
                         <div class="relative mt-1.5">
                             <div class="absolute">
                                 <Input
-                                    v-model="companyProfile.phone_code"
+                                    v-model="phoneCode"
                                     type="text"
                                     name="hs-leading-icon"
                                     class="max-w-[100px] w-full !rounded-r-[0] rounded text-sm"
@@ -147,19 +149,21 @@ onMounted(async () => {
                                         "
                                     >
                                         <select
+                                            v-model="
+                                                companyProfile.phone_code_id
+                                            "
                                             class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
                                             :class="
                                                 selectedCode.length > 1
                                                     ? ''
                                                     : 'appearance-none '
                                             "
-                                            @change.prevent="changeFlag"
                                         >
                                             <option
                                                 v-for="(
                                                     item, index
                                                 ) in selectedCode"
-                                                :value="index"
+                                                :value="item.id"
                                                 :selected="index === 0"
                                                 :key="index"
                                             >

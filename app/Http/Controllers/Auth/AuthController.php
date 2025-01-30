@@ -285,11 +285,13 @@ class AuthController extends Controller
     public function updateAgencyProfile(UpdateAgencyProfileRequest $request): JsonResponse
     {
         DB::beginTransaction();
+        // dd($request->all());
         try {
             $authUser = auth()->user();
             $agency = $authUser->agency;
             $agency->title = $request->title;
-            $agency->phone_code = $request->phone_code;
+            // $agency->phone_code = $request->phone_code;
+            $agency->phone_code_id = $request->phone_code_id;
             $agency->phone_number = $request->phone_number;
             $agency->address1 = $request->address1;
             $agency->address2 = $request->address2;
