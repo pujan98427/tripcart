@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
 Route::get('/example', [RedisController::class, 'example'])->name('password.page');
 Route::get('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'getGuestPassword'])->name('password.page');
 Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
@@ -26,6 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
     Route::get('/checkout-error/{plan}', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
+
+/**
+ * Import data
+ */
+Route::get('/import', [\App\Http\Controllers\ImportController::class, 'index'])->name('import.index');
 
 require base_path('routes/dynamic.php');
 
