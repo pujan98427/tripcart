@@ -26,14 +26,14 @@ const { redirectIfAuthenticated } = useAuthHelper();
 const add_agency_submitting = ref(false);
 
 const openWebsite = (agency) => {
-    if (agency.custom_domain) {
+    if (agency.has_custom_domain) {
         window.open(agency.custom_domain, "_blank");
-        return;
+    } else {
+        window.open(
+            `${agency.full_domain}?sessionId=${agency.session_id}`,
+            "_blank",
+        );
     }
-    window.open(
-        `${agency.full_domain}?sessionId='${agency.session_id}`,
-        "_blank",
-    );
 };
 
 const filter = async () => {
