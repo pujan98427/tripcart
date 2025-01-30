@@ -39,10 +39,12 @@ export type CustomPayment = {
 export type CustomBooking = {
     source?: {
         booking_code: string;
+        booking_id: string;
         title: string;
         isCompleted: boolean;
         start_at?: string;
         end_at: string;
+        duration: number;
         max_travelers: string;
         payment_type: string;
         price: number;

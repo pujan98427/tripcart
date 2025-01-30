@@ -39,10 +39,12 @@ const editable = ref(true);
 const booking = ref<CustomBooking>({
     source: {
         booking_code: "",
+        booking_id: "",
         title: "",
         isCompleted: false,
         start_at: "",
         end_at: "",
+        duration: null,
         max_travelers: "",
         payment_type: "",
         price: null,
@@ -167,7 +169,7 @@ const time24to12= (time24) =>{
                                 <ArrowLeftSvg />
                             </router-link>
                             <h2 class="text-3xl">
-                                #{{ booking.type=='custom-booking'?booking.source?.booking_code:booking.source?.invoice_code }} -
+                                #{{ booking.type=='custom-booking'?booking.source?.booking_id:booking.source?.invoice_code }} -
                                 {{ booking.source?.lead_traveler?.honorific }}
                                 {{ booking.source?.lead_traveler?.first_name }}
                                 {{ booking.source?.lead_traveler?.last_name }}
@@ -589,7 +591,7 @@ const time24to12= (time24) =>{
                                         class="my-4 border-base-30 border-b"
                                     ></div>
                                     <div class="space-y-1.5">
-                                        <div v-if="booking.source.trip.hours || booking.source.trip.minutes"
+                                        <div v-if="booking.source.trip.type=='single day' && (booking.source.trip.hours || booking.source.trip.minutes)"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -607,6 +609,18 @@ const time24to12= (time24) =>{
                                                         ? `${booking.source.trip.minutes} mins`
                                                         : ""
                                                 }}
+                                            </strong>
+                                        </div>
+                                        <div v-if="booking.source.duration"
+                                            class="flex text-sm justify-between gap-3">
+                                            <label
+                                                class="basis-[135px] text-base-70"
+                                                >Duration:</label
+                                            >
+                                            <strong class="flex-1">
+                                                {{
+                                                    booking.source.duration
+                                                }}{{ booking.source.duration >1?' Days':' Day' }}
                                             </strong>
                                         </div>
                                         <div

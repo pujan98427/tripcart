@@ -23,6 +23,7 @@ class CustomPaymentResources extends JsonResource
             'status' => $this->status,
             'booking' => $this->booking ? [
                 'booking_code' => $this->booking->booking_code,
+                'booking_id' => $this->booking->booking_id,
                 'title' => $this->booking->title,
                 'description' => $this->booking->description,
                 'start_at' => $this->booking->start_at,

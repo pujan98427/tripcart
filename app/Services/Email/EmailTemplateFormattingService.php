@@ -6,6 +6,7 @@ use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
 use App\Models\Bookkeeping;
+use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
@@ -47,7 +48,7 @@ class EmailTemplateFormattingService
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
         $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
-        if($sequenceEntryInstance->resourceable_type==CustomPayment::class){
+        if($sequenceEntryInstance->resourceable_type==CustomBooking::class){
             $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
         }else{
             $booking = $sequenceEntryInstance->resourceable_type::with('bookingDate')->find($sequenceEntryInstance->resourceable_id);
