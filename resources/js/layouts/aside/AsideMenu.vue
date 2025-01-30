@@ -32,6 +32,7 @@ import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
+import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
 const { proxy } = getCurrentInstance();
 
@@ -208,8 +209,10 @@ const allMenuItems = [
         icon: BookingSvg,
         permission: "travel_admin | manage_tours",
         activeRoutes: [
-            "booking-report",
             "single-booking-report",
+            "custom-booking",
+            "booking-report",
+            "custom-booking-show",
             "upcoming-tours",
         ],
         submenu: [
@@ -222,6 +225,13 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "Custom Booking",
+                icon: false,
+                to: { name: "custom-booking" },
+                onboarding: false,
+                activeRoutes: ["custom-booking-show"],
+            },
+            {
                 label: "Upcoming Tours",
                 icon: false,
                 to: { name: "upcoming-tours" },
@@ -230,6 +240,13 @@ const allMenuItems = [
                 onboarding: false,
             },
         ],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Custom Payment",
+        icon: PieChartSvg,
+        to: { name: "custom-payment" },
+        activeRoutes: ["custom-payment-create"],
     },
     {
         type: "LEVEL_1",

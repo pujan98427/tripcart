@@ -17,6 +17,7 @@ class AgencyResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        // dd($this->phone_code_id);
         return [
             "id"                      => $this->id,
             "user_id"                 => $this->user_id,
@@ -36,7 +37,12 @@ class AgencyResource extends JsonResource
             "city"                    => $this->city,
             "state"                   => $this->state,
             "zipcode"                 => $this->zipcode,
-            "phone_code"              => $this->phone_code,
+            "phone_code_id"                 => $this->phone_code_id,
+            "phone_code"              => [
+                "id"   => $this->phoneCode->id ?? null,
+                "code" => $this->phoneCode->phone_code ?? null,
+                "flag" => $this->phoneCode->flag_emoji ?? null,
+            ],
             "phone_number"            => $this->phone_number,
             "cloudflare_nameserver_1" => $this->cloudflare_nameserver_1,
             "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,

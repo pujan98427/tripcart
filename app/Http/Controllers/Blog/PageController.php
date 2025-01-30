@@ -90,7 +90,7 @@ class PageController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
         }
         $this->redisService->delete('navigation');
-        $this->redisService->flushAll("navigation-*");
+        $this->redisService->flushAll("navigation");
         return ApiResponse::success(['page' => $blogPage], 'Blog page updated successfully');
     }
 
@@ -102,7 +102,7 @@ class PageController extends Controller
                 ['galleryable_type', BlogPage::class],
             ])->delete();
             $this->redisService->delete('navigation');
-            $this->redisService->flushAll("navigation-*");
+            $this->redisService->flushAll("navigation");
             $post->delete();
         }
 

@@ -96,7 +96,10 @@ class AgencyController extends Controller
         $request->validate([
             "stage"         => "required|string",
             "customDomain"  => [
-                "url", "nullable", "string", Rule::unique('agencies', 'custom_domain')->ignore(userAgency()->id)
+                "url",
+                "nullable",
+                "string",
+                Rule::unique('agencies', 'custom_domain')->ignore(userAgency()->id)
             ],
             "tourType"      => "required|string",
             "categories"    => "required|array",
@@ -136,10 +139,12 @@ class AgencyController extends Controller
             "city"          => "required|string",
             "state"         => "required|string",
             "zipCode"       => "required|string",
-            "phone_code"    => "required|string",
+            "phone_code_id" => "required|integer",
             "phone_number"  => "required|string",
             "country"       => "required",
             "timezone_id"   => "nullable|integer"
+        ], [
+            'phone_code_id.required' => 'Phone code is required.'
         ]);
 
         $agency = userAgency();
@@ -149,7 +154,7 @@ class AgencyController extends Controller
         $agency->state         = $request->state;
         $agency->zipcode       = $request->zipCode;
         $agency->country_id    = $request->country;
-        $agency->phone_code    = $request->phone_code;
+        $agency->phone_code_id = $request->phone_code_id;
         $agency->phone_number  = $request->phone_number;
         $agency->is_configured = true;
         $agency->save();
@@ -219,8 +224,11 @@ class AgencyController extends Controller
         return ApiResponse::success([
             'subdomain'         => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
-            'custom_domain'     => $agency->custom_domain ? preg_replace('/^https?:\/\//', '',
-                $agency->custom_domain) : null,
+            'custom_domain'     => $agency->custom_domain ? preg_replace(
+                '/^https?:\/\//',
+                '',
+                $agency->custom_domain
+            ) : null,
             'nameserver_1'      => $agency->cloudflare_nameserver_1,
             'nameserver_2'      => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
@@ -229,14 +237,17 @@ class AgencyController extends Controller
     public function updateDomain(Request $request)
     {
         if (RateLimiter::tooManyAttempts(throttleKey('domain-update'), 5)) {
-            return ApiResponse::error([], 'Too many requests, please try again later.',
-                Response::HTTP_TOO_MANY_REQUESTS);
+            return ApiResponse::error(
+                [],
+                'Too many requests, please try again later.',
+                Response::HTTP_TOO_MANY_REQUESTS
+            );
         }
         try {
             $agency = userAgency();
 
             if ($request->custom_domain && !preg_match('/^https?:\/\//', $request->custom_domain)) {
-                $request->merge(['custom_domain' => 'https://'.$request->input('custom_domain')]);
+                $request->merge(['custom_domain' => 'https://' . $request->input('custom_domain')]);
             }
 
             if ($request->custom_domain && preg_match('/\/$/', $request->custom_domain)) {
@@ -392,10 +403,14 @@ class AgencyController extends Controller
     public function getCustomizationData()
     {
         $agencyValues      = AgencyValue::where('agency_id', userAgency('id'))->get();
-        $tripGalleryLayout = $agencyValues->where('key',
-            'trip_gallery_layout')->first()->value ?? 'trip-gallery-default';
-        return ApiResponse::successObject(['tripGalleryLayout' => $tripGalleryLayout],
-            'Customization data fetched successfully');
+        $tripGalleryLayout = $agencyValues->where(
+            'key',
+            'trip_gallery_layout'
+        )->first()->value ?? 'trip-gallery-default';
+        return ApiResponse::successObject(
+            ['tripGalleryLayout' => $tripGalleryLayout],
+            'Customization data fetched successfully'
+        );
     }
 
     private function getForm($formClass)
@@ -413,16 +428,28 @@ class AgencyController extends Controller
              */
             $agency = userAgency();
 
-            $highlight = TripHighlight::updateOrCreate(['agency_id' => $agency->id],
-                ['description' => $request->description]);
+            $highlight = TripHighlight::updateOrCreate(
+                ['agency_id' => $agency->id],
+                ['description' => $request->description]
+            );
 
             $agency_slug = slug($agency->title);
 
             // Saving inquiry and sold out form
-            $this->saveFormData($request, $agency->id, "trip_inquiry_form_$agency_slug", TripInquiryForm::class,
-                'button_label');
-            $this->saveFormData($request, $agency->id, "trip_sold_out_form_$agency_slug", TripSoldOutForm::class,
-                'sold_out_button_label');
+            $this->saveFormData(
+                $request,
+                $agency->id,
+                "trip_inquiry_form_$agency_slug",
+                TripInquiryForm::class,
+                'button_label'
+            );
+            $this->saveFormData(
+                $request,
+                $agency->id,
+                "trip_sold_out_form_$agency_slug",
+                TripSoldOutForm::class,
+                'sold_out_button_label'
+            );
 
             //store whatsapp number
             $this->storeWhatsAppNumber($request, $agency);
@@ -493,10 +520,10 @@ class AgencyController extends Controller
             if ($request->tripGalleryLayout == 'trip-gallery-three') {
                 $galleries = Gallery::where('agency_id', $agency->id)->get();
                 foreach ($galleries as $image) {
-                    $fileLocation = 'storage/'.storageOrigin('gallery', auth()->user()->id).'/'.$image->image;
+                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
                     if (file_exists($fileLocation)) {
-                        if (file_exists('storage/tour-thumbnails/'.$image->image)) {
-                            unlink('storage/tour-thumbnails/'.$image->image);
+                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
+                            unlink('storage/tour-thumbnails/' . $image->image);
                         }
                         $file           = file_get_contents($fileLocation);
                         $manager        = new ImageManager(new Driver());
@@ -506,16 +533,14 @@ class AgencyController extends Controller
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
                         });
-                     
+
 
                         $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
                     }
-                    
                 }
-            }
-            else{
+            } else {
                 $galleries = Gallery::where('agency_id', $agency->id)->get();
                 foreach ($galleries as $image) {
                     $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
@@ -535,7 +560,6 @@ class AgencyController extends Controller
                         $thumbnailImage->save($thumbnailPath);
                         Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
                     }
-                    
                 }
             }
             return ApiResponse::success([], 'Gallery layout saved successfully');
@@ -547,8 +571,9 @@ class AgencyController extends Controller
     public function saveFormData($request, $agencyId, $formType, $className, $btnLabel)
     {
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where([
-                'agency_id' => $agencyId, 'slug' => $request->$formType['slug']
-            ])->first()) {
+            'agency_id' => $agencyId,
+            'slug' => $request->$formType['slug']
+        ])->first()) {
             $className::updateOrCreate(
                 ['agency_id' => $agencyId],
                 ['custom_form_id' => $customForm->id, 'button_label' => $request->$btnLabel ?? 'Ask a Question']

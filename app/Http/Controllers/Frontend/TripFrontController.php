@@ -12,13 +12,17 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
+use App\Models\TripDate;
+use App\Models\TripDatePrice;
 use App\Models\TripHighlight;
 use App\Models\TripInquiryForm;
+use App\Models\TripPriceCategory;
 use App\Models\TripSoldOutForm;
 use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 
 class TripFrontController extends Controller
 {
@@ -148,14 +152,32 @@ class TripFrontController extends Controller
                         $this->agencyService->updateReviewCache($agency);
                         $reviews = $this->redisService->get("reviews");
                     }
-
+                    $priceCategories=[];
+                    if($trip['type']=='single day'){
+                        $dateIDs = TripDate::where('trip_id', $trip['id'])->pluck('id');
+                        $priceCategories = TripPriceCategory::whereIn('id', function ($query) use ($dateIDs) {
+                            $query->select('trip_price_category_id')
+                                ->from('trip_date_prices')
+                                ->whereIn('trip_date_id', $dateIDs);
+                        })
+                        ->where('status', 1)
+                        ->where('agency_id', agency()->id)
+                        ->orderByDesc('is_default')
+                        ->select([
+                            'label',
+                            'age_group',
+                            'description',
+                            'localized',
+                            DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
+                        ])
+                        ->get();                    
+                    }
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
                         'seo'                 => $seo,
                         'faq_schemas'         => $faq_schemas,
                         'itineraries'         => $trip['itineraries'],
-                        //                    'decodedtripDescription' => $decodedDescription,
                         'breadcrumbs'         => $breadcrumbs,
                         'breadcrumb_settings' => $breadcrumbSettings,
                         'tripType'            => $trip['type'],
@@ -199,6 +221,7 @@ class TripFrontController extends Controller
                         "soldOutFormId"       => $soldOutFormId,
                         "siteKey"             => $siteKey,
                         "preview"             => $isPreview,
+                        "priceCategories"     => $priceCategories,
                         "tripId"              => $trip['id'],
                         "contactNumbers"      => $contactNumbers,
                     ]);

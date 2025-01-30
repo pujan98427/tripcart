@@ -284,4 +284,9 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyTranslation::class);
     }
+
+    public function phoneCode(): BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'phone_code_id');
+    }
 }
