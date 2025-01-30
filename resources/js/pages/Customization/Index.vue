@@ -6,7 +6,9 @@ import { getCustomizationData, saveGalleryLayout } from "@/services/trip";
 import Layout from "@/layouts/Layout.vue";
 import { createToaster } from "@/toast";
 import Subdued from "@/components/Subdued.vue";
+import ArticleLoader from "@/components/ArticleLoader.vue";
 
+const loader = ref(true);
 const toast = createToaster();
 const tripBannerSelected = ref("trip-gallery-default");
 
@@ -72,10 +74,14 @@ async function getBannerData() {
     try {
         const response = await getCustomizationData();
         if (response) {
+            loader.value = true;
             tripBannerSelected.value = response.data.data.tripGalleryLayout;
         }
     } catch (error) {
         console.log(error);
+    }
+    finally {
+        loader.value = false;
     }
 }
 async function saveBannerSelection() {
@@ -118,6 +124,7 @@ onBeforeMount(async () => {
 
                     <div class="max-w-[1200px] mx-auto px-8">
                         <h2 class="text-xl text-base-90 mb-3">Tour Banner</h2>
+                        <ArticleLoader v-if="loader" />
                         <div class="grid grid-cols-4 gap-5">
                             <template
                                 v-for="(
