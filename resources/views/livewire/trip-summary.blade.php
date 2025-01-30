@@ -408,7 +408,7 @@ class="space-y-6"
     
             @endif
     
-            <div class="flex r justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
+            <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
             <label class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}" 
                     for="">{{ $translations['Total'] }}: </label>
                 <span
