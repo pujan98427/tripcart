@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Billing;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\PaymentPlan;
+use App\Response\ApiResponse;
 use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
+use Spatie\FlareClient\Api;
 use Stripe\Stripe;
 use Stripe\Checkout\Session;
+use Stripe\Subscription;
 
 class StripeCheckoutController extends Controller
 {
@@ -64,9 +67,9 @@ class StripeCheckoutController extends Controller
          * Check active subscription
          * Redirect user to 'Already Subscribed' page if subscription is available
          */
-        $subscribed = $user->subscriptions()->where('agency_id', userAgency('id'))->active()->latest()->first();
-        if ($subscribed) {
-            $subscribedPlan = $this->getPaymentPlan($subscribed->name);
+        $subscribed = $agency->subscriptions()->latest()->first();
+        if ($subscribed and ($subscribed->stripe_string == $planString)) {
+            $subscribedPlan = $this->getPaymentPlan($subscribed->stripe_string);
             return view('stripe.subscribed', compact('subscribedPlan'));
         }
 
@@ -136,6 +139,7 @@ class StripeCheckoutController extends Controller
         $plan = base64_encode(json_encode([
             'plan_id' => $planID,
             'plan_name' => $planName,
+            'proration_behavior' => 'create_prorations'
         ]));
         $session = Session::create([
             ...$discount,
@@ -168,10 +172,10 @@ class StripeCheckoutController extends Controller
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
             'plan_id' => sha1(auth()->user()->agency_id),
-            'plan_name' => $plan->title.' - '.(str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
+            'plan_name' => $plan->title . ' - ' . (str_contains($customer->metadata->stripe_string, 'monthly') ? 'Monthly' : 'Annual'),
         ];
 
-        $subscription = \Stripe\Subscription::retrieve($checkoutSession->subscription);
+        $subscription = Subscription::retrieve($checkoutSession->subscription);
         $expires_at = Carbon::createFromTimestamp($subscription->current_period_end);
 
         $subscriptionData = [
@@ -258,5 +262,34 @@ class StripeCheckoutController extends Controller
             } catch (\Exception $e) {
             }
         });
+    }
+
+    public function cancelSubscription(Request $request)
+    {
+        $request->validate([
+            'cancel' => 'required|boolean',
+        ]);
+        try {
+            $cancelStatus = $request->cancel;
+            $agency = userAgency();
+            $subscription = $agency->subscriptions()->latest()->first();
+            $subscriptionId = $subscription->subscription_id;
+
+            Stripe::setApiKey(env('STRIPE_SECRET'));
+
+            /**
+             * Cancel the subscription at the end of the current period
+             */
+            $stripeSubscription = Subscription::update($subscriptionId, [
+                'cancel_at_period_end' => $cancelStatus,
+            ]);
+
+            $subscription->is_canceled = $cancelStatus;
+            $subscription->save();
+
+            return ApiResponse::success([], 'Subscription canceled successfully.', 200);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], 'Failed to cancel subscription: ' . $e->getMessage(), 500);
+        }
     }
 }
