@@ -33,6 +33,7 @@ async function getPlans() {
     plans.value = response.data.plans;
     activePlan.value = response.data.active_plan;
     agencySubscriptionTime.value = response.data.agency_subscription_time;
+    console.log(response.data);
 }
 
 const upgradablePlans = computed(() => {
@@ -123,10 +124,11 @@ function closeModal() {
                     Really Cancel Subscription
                 </h4>
                 <p class="mt-1">
-            Your subscription to <strong>{{activePlan.title}}</strong> expires on
-                    <strong>{{activePlan.next_bill_date}}</strong>. If you cancel your
-                    subscription, you can undo the action and keep your
-                    subscription active.
+                    Your subscription to
+                    <strong>{{ activePlan.title }}</strong> expires on
+                    <strong>{{ activePlan.next_bill_date }}</strong
+                    >. If you cancel your subscription, you can undo the action
+                    and keep your subscription active.
                 </p>
             </div>
             <Button
@@ -617,7 +619,7 @@ function closeModal() {
         </div>
         <div
             class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6"
-            v-if="!activePlan.is_canceled"
+            v-if="activePlan && !activePlan.is_canceled"
         >
             <div class="flex-1">
                 <h4 class="text-lg font-semibold">Cancel Subscription</h4>
@@ -627,7 +629,6 @@ function closeModal() {
                 </p>
             </div>
             <Button
-                :loading="cancelLoading"
                 class="max-w-[260px] md:whitespace-nowrap px-6 py-4"
                 @click.prevent="cancellationModalToggle = true"
             >
@@ -637,34 +638,33 @@ function closeModal() {
     </div>
     <Modal
         v-if="cancellationModalToggle"
-         :max-height="'max-height-auto'"
-          max-width="max-w-[600px]"
+        :max-height="'max-height-auto'"
+        max-width="max-w-[600px]"
         title="Final Cancellation"
         @closeModal="closeModal"
     >
-    <div class="border-t border-base-30 mt-4 mb-6 "></div>
+        <div class="border-t border-base-30 mt-4 mb-6"></div>
         <p class="">
             Are you sure you want to cancel your subscription to
-            <strong class="font-medium uppercase">{{activePlan.title}}?</strong>
+            <strong class="font-medium uppercase"
+                >{{ activePlan.title }}?</strong
+            >
         </p>
-        <div
-                            class="flex items-center justify-end mt-6 space-x-4"
-                        >
-                            <Button
-                                class="w-full flex items-center justify-center"
-                                 :loading="cancelLoading"
-                                :danger="true"
-                               @click.prevent="cancelSubscriptionPlan({ cancel: true })"
-                            >
-                               YES
-                            </Button>
-                            <Button
-                                class="w-full flex justify-center"
-                                @button-clicked="cancellationModalToggle = false"
-                            >
-                               No
-                            </Button>
-                        </div>
+        <div class="flex items-center justify-end mt-6 space-x-4">
+            <Button
+                class="w-full flex items-center justify-center"
+                :loading="cancelLoading"
+                :danger="true"
+                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+            >
+                YES
+            </Button>
+            <Button
+                class="w-full flex justify-center"
+                @button-clicked="cancellationModalToggle = false"
+            >
+                No
+            </Button>
+        </div>
     </Modal>
-  
 </template>
