@@ -226,14 +226,9 @@
                     </div>
 
                     <div>
-                        <form action="{{ $submitUrl }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="booking_id" x-model="selectedBooking.id">
-                            <input type="text" name="ggg" value="ppp">
-                            <button type="submit">Send</button>
-                        </form>
                         <form method="POST" action="{{ $submitUrl }}" id="checkout-form">
                             @csrf
+                            @method('POST')
                             <div class="border-t my-8 border-base-30"></div>
                             @if ($paymentGateways && count($paymentGateways) > 0)
                                 <div class="">
@@ -251,7 +246,8 @@
                                             <span class="inline-flex gap-4 items-center">
                                                 <label
                                                     class="relative flex items-center rounded-full cursor-pointer">
-                                                    <input type="hidden" name="booking_id" value="`${selectedBooking.id}`">
+                                                    <input type="hidden" name="booking_id" x-model="selectedBooking.id">
+
                                                     <input type="radio" name="payment_type"
                                                            {{--                                                           onclick="changePaymentMethod()"--}}
                                                            id="{{ $paymentGateway['type'] }}"

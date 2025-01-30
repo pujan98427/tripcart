@@ -79,6 +79,24 @@
                 <livewire:client-account-detail  />
             </div>
         </div>
+{{--        show session flash success message--}}
+        @if (session()->has('success'))
+            <div id="success-alert"
+                 class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+                 x-data="{ show: true }"
+                 x-show="show"
+                 x-init="setTimeout(() => show = false, 5000)"
+            >
+                <button @click="show = false" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+                    &times;
+                </button>
+                <div
+                    class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]"
+                >
+                    <p>{{ session("success") }}</p>
+                </div>
+            </div>
+        @endif
     </div>
 @endsection
 @push("scripts")

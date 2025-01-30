@@ -16,6 +16,7 @@ class Payment extends Model
         'session_id',
         'is_abandon_cart_email_sent',
         'abandon_cart_email_sent_at',
+        'is_due_payment',
     ];
 
     protected $casts = [

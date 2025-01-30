@@ -94,6 +94,17 @@ class PaymentController extends Controller
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
+//        if payment is due payment, then update the booking as paid and redirect to client dashboard
+        if ($paymentDetail && $paymentDetail->is_due_payment) {
+            $booking = $paymentDetail->booking;
+//            remove paying_due_amount flag
+            unset($booking->paying_due_amount);
+            $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
+            session()->flash('success', 'Your payment has been successfully completed.');
+
+            return redirect()->to(route('client.dashboard'));
+        }
+
         // update CouponUseLog status
         if ($paymentDetail) {
             $couponLog = CouponUseLog::where('booking_id', $paymentDetail->booking_id)->first();

@@ -26,7 +26,7 @@ class AuthorizeNet extends Payment
     public function processPayment(): string
     {
         $this->setConfig();
-        $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $orderAmount = $this->getPaymentAmount();
         $paymentGateway = $this->paymentGatewayRepository->firstOrFail(
             PaymentGatewayType::AUTHORIZE_NET->value
         );

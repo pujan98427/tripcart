@@ -65,12 +65,21 @@ abstract class Payment
     {
         $paymentData = [
             'payment_gateway_id' => $this->paymentGateway->id,
-            'booking_id' => $this->booking->id,
-            'status' => $status,
-            'token' => $token,
-            'session_id' => session()->getId()
+            'booking_id'         => $this->booking->id,
+            'status'             => $status,
+            'token'              => $token,
+            'is_due_payment'     => $this->booking->paying_due_amount ?? false,
+            'session_id'         => session()->getId()
         ];
 
         return $this->paymentRepository->create($paymentData);
+    }
+
+    public function getPaymentAmount()
+    {
+        if ($this->booking->paying_due_amount === true) {
+            return $this->booking->amount - $this->booking->paid_amount;
+        }
+        return $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
     }
 }

@@ -24,7 +24,6 @@ if ($agency) {
         Route::get("/set/{remember_token}/password", [ClientController::class, 'setPassword'])->name('set.password');
         Route::group(['middleware' => ['auth:client']], function () {
             Route::get("/dashboard", [DashboardController::class, 'index'])->name('dashboard');
-            Route::post("/due/payment", [PaymentController::class, 'pay'])->name('pay');
             Route::any("/out-attempt", [AuthController::class, 'logout'])->name('logout');
         });
     });
@@ -32,5 +31,7 @@ if ($agency) {
         Route::post("/forget-password-link", [ClientController::class, 'forgotPasswordLinker'])->name('forgot.password.link');
         Route::post("/save-password/{remember_token}", [ClientController::class, 'savePassword'])->name('save.password');
         Route::post("/in-attempt", [AuthController::class, 'login'])->name('login');
+        Route::post("/payment", [PaymentController::class, 'pay'])->name('pay');
     });
+
 }
