@@ -447,9 +447,12 @@ class="space-y-6"
      @max-pax-reached.window="showToast = true;  setTimeout(() => { showToast = false }, 5000)"
      x-cloak>
     <div x-show="showToast" 
-         x-transition:leave="transition-opacity ease-in duration-1000" 
-         x-transition:leave-start="opacity-100" 
-         x-transition:leave-end="opacity-0" 
+    x-transition:enter="transition transform ease-out duration-1000"
+    x-transition:enter-start="translate-x-full opacity-0"
+    x-transition:enter-end="translate-x-0 opacity-100"
+    x-transition:leave="transition transform ease-in duration-1000"
+    x-transition:leave-start="translate-x-0 opacity-100"
+    x-transition:leave-end="translate-x-full opacity-0"
          class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
         <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
             <p>{{ $translations['You have reached the maximum capacity for selected date'] ?? 'You have reached the maximum capacity for selected date' }}.</p>
