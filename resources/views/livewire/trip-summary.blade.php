@@ -420,6 +420,11 @@ class="space-y-6"
             </div>
     
             @if ($partialPayment)
+            <div class="" x-show="@entangle('partialPayment')" x-transition:enter-start="opacity-0 transform scale-90"
+            x-transition:enter-end="opacity-100 transform scale-100"
+            x-transition:leave="transition ease-in duration-300"
+            x-transition:leave-start="opacity-100 transform scale-100"
+            x-transition:leave-end="opacity-0 transform scale-90">
                 <div class="flex items-center justify-between gap-4 mt-3">
                     <label class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))]" for="">{{ $translations['Deposit Today'] }}:</label>
                     <span class="font-semibold text-tc_base text-[rgb(var(--base-color-100))]">
@@ -432,6 +437,7 @@ class="space-y-6"
                         {{ $currency }}{{ $this->travellerTotalGrandPrice - $depositAmount }}
                     </span>
                 </div>
+            </div>
             @endif
         </div>
 
