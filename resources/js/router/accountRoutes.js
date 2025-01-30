@@ -1,3 +1,5 @@
+import checkPermission from "@/middleware/checkPermission.js";
+
 function importFromAccountDir(pageName) {
     return () =>
         import(`../pages/Account/${pageName}.vue`).then(
@@ -32,6 +34,8 @@ export default [
                 component: importFromComponentDir("Components", "CompanyInfo"),
                 meta: {
                     title: "Company Info",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
             {
@@ -48,6 +52,8 @@ export default [
                 component: importFromComponentDir("Components", "TeamMember"),
                 meta: {
                     title: "Team Management",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             }, {
                 path: "/account/team-members/create",
@@ -55,6 +61,8 @@ export default [
                 component: importFromComponentDir("Components", "TeamMemberCreate"),
                 meta: {
                     title: "Team Management",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             }, {
                 path: "/account/team-members/edit/:id",
@@ -62,6 +70,8 @@ export default [
                 component: importFromComponentDir("Components", "TeamMemberCreate"),
                 meta: {
                     title: "Team Management",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
             {
@@ -70,6 +80,8 @@ export default [
                 component: importFromComponentDir("Components", "Plans"),
                 meta: {
                     title: "Plans",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
             {
@@ -78,6 +90,8 @@ export default [
                 component: importFromComponentDir("Components", "PaymentHistory"),
                 meta: {
                     title: "Payment History",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
             {
@@ -86,6 +100,8 @@ export default [
                 component: importFromComponentDir("Components", "Usage"),
                 meta: {
                     title: "Usage",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
             {
@@ -94,9 +110,11 @@ export default [
                 component: importFromComponentDir("Components", "Cache"),
                 meta: {
                     title: "Cache",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
                 },
             },
-           
+
         ],
     },
 ];

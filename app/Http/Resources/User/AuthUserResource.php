@@ -3,6 +3,7 @@
 namespace App\Http\Resources\User;
 
 use App\Enums\UserType;
+use App\Http\Resources\AgencyResourceMin;
 use App\Http\Resources\TimezoneResource;
 use App\Models\Agency;
 use App\Models\UserToggle;
@@ -36,6 +37,7 @@ class AuthUserResource extends JsonResource
             /**
              * if user is super admin then add travel_admin permission
              */
+            // dd($this->id, $agency->user_id);
             if ($this->id === $agency->user_id) {
                 $permissionsArray->permissions[] = UserType::TRAVELADMIN;
             }
@@ -107,7 +109,7 @@ class AuthUserResource extends JsonResource
             'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
             'plansAndUsages' => agencyUsages($this->agency_id),
-            'agencies' => AgencyResource::collection($this->agencies),
+            'agencies' => AgencyResourceMin::collection($this->agencies),
         ];
     }
 
