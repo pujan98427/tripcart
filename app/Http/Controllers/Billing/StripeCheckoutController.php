@@ -287,7 +287,13 @@ class StripeCheckoutController extends Controller
             $subscription->is_canceled = $cancelStatus;
             $subscription->save();
 
-            return ApiResponse::success([], 'Subscription canceled successfully.', 200);
+            $message = '';
+            if ($cancelStatus) {
+                $message = 'Subscription canceled successfully.';
+            } else {
+                $message = 'Subscription restored.';
+            }
+            return ApiResponse::success([], $message, 200);
         } catch (\Exception $e) {
             return ApiResponse::error([], 'Failed to cancel subscription: ' . $e->getMessage(), 500);
         }
