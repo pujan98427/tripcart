@@ -19,7 +19,7 @@ import { createToaster } from "@/toast";
 import Modal from "@/components/Modal.vue";
 
 const toast = createToaster();
-const activePlan = ref({});
+const activePlan = ref(null);
 let plans = ref([]);
 const isYearlyPlan = ref(true);
 const cancellationModalToggle = ref(false);
@@ -116,18 +116,16 @@ function closeModal() {
 
         <div
             class="flex justify-between items-center gap-4 mt-8 border border-primary-100 rounded-lg py-4 px-6"
-            v-if="activePlan.is_canceled"
+            v-if="activePlan?.is_canceled"
         >
             <div class="flex-1">
-                <h4 class="text-lg font-semibold">
-                    Really Cancel Subscription
-                </h4>
+                <h4 class="text-lg font-semibold">Subscription Canceled</h4>
                 <p class="mt-1">
-                    Your subscription to
+                    Your subscription to Tripcart
                     <strong>{{ activePlan.title }}</strong> expires on
                     <strong>{{ activePlan.next_bill_date }}</strong
-                    >. If you cancel your subscription, you can undo the action
-                    and keep your subscription active.
+                    >. Are you sure you want to cancel your subscription before
+                    it expires?
                 </p>
             </div>
             <Button
@@ -135,7 +133,7 @@ function closeModal() {
                 class="max-w-[245px] px-6 py-4 md:whitespace-nowrap"
                 @click.prevent="cancelSubscriptionPlan({ cancel: false })"
             >
-                KEEP MY SUBSCRIPTION
+                KEEP SUBSCRIPTION
             </Button>
         </div>
         <div
@@ -618,13 +616,12 @@ function closeModal() {
         </div>
         <div
             class="flex justify-between gap-4 items-center mt-8 border border-primary-100 rounded-lg py-4 px-6"
-            v-if="activePlan && !activePlan.is_canceled"
+            v-if="activePlan && !activePlan?.is_canceled"
         >
             <div class="flex-1">
                 <h4 class="text-lg font-semibold">Cancel Subscription</h4>
                 <p class="mt-1">
-                    Thinking of canceling your subscription plan? You can adjust
-                    or cancel it at any time.
+                    Do you wish to cancel your paid subscription?
                 </p>
             </div>
             <Button
