@@ -43,7 +43,7 @@ const emits = defineEmits<{
             <div
                 class="grid grid-cols-2 gap-y-3 text-sm leading-6 pb-4 border-b border-base-20"
             >
-                <template v-if="tour.duration || tour.hours || tour.minutes">
+                <template v-if="(tour.duration_type == 'multi day' && tour.duration) || (tour.duration_type=='single day' && (tour.hours || tour.minutes))">
                     <span class="text-base-70 mr-8">Duration:</span>
                     <span class="text-base-100 font-semibold">
                         <span v-if="tour.duration_type === 'single day'">
