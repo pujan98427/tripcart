@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
+use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
@@ -191,7 +192,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
-    Route::apiResource('trips', TripController::class)->middleware(['can:manage_tours']);
+    Route::apiResource('trips', TripController::class)->only('index');
+    Route::apiResource('trips', TripController::class)->except('index')->middleware(['can:manage_tours']);
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
@@ -432,6 +434,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('invoices/{id}', [InvoiceController::class, 'show']);
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
+        Route::post('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
     });
 
     /**
