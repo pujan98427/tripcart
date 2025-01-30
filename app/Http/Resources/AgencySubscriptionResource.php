@@ -32,6 +32,7 @@ class AgencySubscriptionResource extends JsonResource
             'is_expired' => $expirationDate->isPast(),
             'days' => $daysRemaining,
             'subscription_string' => $this->stripe_string,
+            'is_canceled' => $this->is_canceled,
         ], $bill, $features);
     }
 
