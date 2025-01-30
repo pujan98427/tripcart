@@ -1123,6 +1123,7 @@ const markAsComplete = (): void => {
                                 >
                                     <div
                                         class="flex text-sm justify-between gap-3"
+                                        v-if="booking.trip?.hours || booking.trip?.minutes"
                                     >
                                         <label class="basis-[135px] text-base-70 "
                                         >Duration:</label

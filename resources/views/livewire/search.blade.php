@@ -1054,10 +1054,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="md:max-w-[215px] w-full">
-                                                    @if ($trip->defaultPrice)
+                                                    @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-                                                                @if($trip->type!="single day")
+                                                                @if($trip->type!="single day" && $trip->duration_value_day)
                                                                     <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['Price/day'] }}
                                                                     </p>
@@ -1069,9 +1069,13 @@
                                                                 @endif
                                                                 <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
-                                                                        {{ $translations['Duration'] }}
+                                                                        @if ($trip->hours || $trip->minutes)
+                                                                            {{ $translations['Duration'] }}
+                                                                        @endif
                                                                     @else
-                                                                        {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
+                                                                        @if ($trip->duration_value_day)
+                                                                            {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
+                                                                        @endif
                                                                     @endif
                                                                 </p>
                                                                 <p class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">
