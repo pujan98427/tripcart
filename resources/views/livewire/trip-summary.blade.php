@@ -140,7 +140,7 @@ class="space-y-6"
                 {{-- Coupon discount --}}
                 @if ($selectedCoupon)
                     <?php $selectedCoupon = json_decode($selectedCoupon); ?>
-                    <div x-show="$selectedCoupon" x-cloak 
+                    <div x-show="@entangle('$selectedCoupon')" x-cloak 
                         class="applied-discount-wrapper text-alert-green bg-alert-green/5 text-tc_sm flex items-center justify-between py-2 pl-2 pr-1 gap-4 border border-alert-green rounded"
                         x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="opacity-0 transform scale-90"
@@ -175,7 +175,7 @@ class="space-y-6"
                         </button>
                     </div>
                 @else
-                    <div class="discount-field-wrapper" x-show="$selectedCoupon" >
+                    <div class="discount-field-wrapper" x-show="@entangle('$selectedCoupon')" >
                         <span
                             class="text-tc_xs leading-6 cursor-pointer text-[rgb(var(--primary-color-100))] font-medium underline underline-offset-4 mb-2" x-show="!coupon" @click="coupon = !coupon" >
                             {{ $translations['Have a discount coupon?'] }}</span>
@@ -199,7 +199,7 @@ class="space-y-6"
                     </div>
                 @endif
                 
-                    <div x-show="$couponAlertMessage" x-transition:enter="transition ease-out duration-300"
+                    <div x-show="@entangle('$couponAlertMessage')" x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 transform scale-90"
                     x-transition:enter-end="opacity-100 transform scale-100"
                     x-transition:leave="transition ease-in duration-300"
@@ -437,19 +437,20 @@ class="space-y-6"
 
     </div>
     @if($isMaxPaxReached)
-    <div id="toast-counter-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-        style="display: block">
-        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-red-300 border border-red-400">
-            <p>You have reached the maximum capacity for selected date.</p>
+        <div class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
+            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-red-300 border border-red-400">
+                <p>{{ isset($translations['You have reached the maximum capacity for selected date'])? $translations['You have reached the maximum capacity for selected date']:'You have reached the maximum capacity for selected date' }}.</p>
+            </div>
         </div>
-    </div>
-    <script>
-        setTimeout(function () {
-                    var toastBody = document.getElementById('toast-counter-body');
-                    if (toastBody) {
-                        toastBody.style.display = 'none';
-                    }
-                }, 5000);
-    </script>    
+        <script>
+            setTimeout(function () {
+                        var toastBodies = document.querySelectorAll('.toast-counter-summary');
+                        toastBodies.forEach(body => {
+                            if (body) {
+                                body.style.display = 'none';
+                            }
+                        });
+                    }, 5000);
+        </script>
     @endif
 </div>
