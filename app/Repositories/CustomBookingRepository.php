@@ -170,8 +170,10 @@ class CustomBookingRepository
                 $payload['trip_id'] = $trip->id;
             }
         }
+        $booking_count = CustomBooking::filterByUserAgency()->count();
         if ($isCreate) {
             $payload['booking_code'] = generateFlag(20);
+            $payload['booking_id'] = $booking_count + 1;
             $payload['payment_flag'] = "BoK" . generateFlag(10);
             $payload['agency_id'] = userAgency('id');
         }
