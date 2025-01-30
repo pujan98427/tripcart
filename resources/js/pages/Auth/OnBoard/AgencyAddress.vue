@@ -14,6 +14,7 @@ const store = useAccountStore();
 const authStore = useAuthStore();
 const submitting = ref(false);
 const router = useRouter();
+const phoneCode = ref("");
 
 interface ErrorInterface {
     country?: Array<string>;
@@ -34,6 +35,7 @@ const formData = ref({
     zipCode: "",
     timezone_id: 38,
     phone_code: "",
+    phone_code_id: null,
     phone_number: "",
 });
 const saveAgencyAddress = async () => {
@@ -77,22 +79,25 @@ onMounted(async () => {
     formData.value.state = store.companyProfile.state;
     formData.value.city = store.companyProfile.city;
     formData.value.zipCode = store.companyProfile.zipcode;
-
+    formData.value.phone_number = store.companyProfile.phone_number;
+    formData.value.phone_code_id = store.companyProfile.phone_code.id;
+    getCountryCode(null, store.companyProfile.phone_code.code);
     /**
      * Set Current country of user
      * Set phone code of user
      */
-    fetch("https://api.ipify.org?format=json")
-        .then((response) => response.json())
-        .then(async (data) => {
-            if (data) {
-                // const data = { ip: null };
-                setUserCountry(data);
-            }
-        })
-        .catch((error) => {
-            console.warn("Error fetching IP address");
-        });
+    if (!formData.value.country) {
+        fetch("https://api.ipify.org?format=json")
+            .then((response) => response.json())
+            .then(async (data) => {
+                if (data) {
+                    setUserCountry(data);
+                }
+            })
+            .catch((error) => {
+                console.warn("Error fetching IP address");
+            });
+    }
 
     /**
      * Set current timezone of user
@@ -124,7 +129,12 @@ async function getCountryCode(e = null, value = null) {
     selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
     if (selectedCode.value.length) {
-        formData.value.phone_code = "+" + input;
+        if (e !== null) {
+            formData.value.phone_code_id = selectedCode.value[0].id;
+        }
+        phoneCode.value = "+" + input;
+    } else {
+        formData.value.phone_code_id = null;
     }
 }
 </script>
@@ -186,7 +196,7 @@ async function getCountryCode(e = null, value = null) {
                     <div class="relative mt-1.5">
                         <div class="absolute">
                             <Input
-                                v-model="formData.phone_code"
+                                v-model="phoneCode"
                                 type="text"
                                 name="hs-leading-icon"
                                 class="max-w-[90px] w-full text-center !rounded-r-[0] py-3 rounded text-sm openInput focus:border-secondary-100"
@@ -213,6 +223,7 @@ async function getCountryCode(e = null, value = null) {
                                     v-if="selectedCode && selectedCode.length"
                                 >
                                     <select
+                                        v-model="formData.phone_code_id"
                                         class="bg-transparent focus:!outline-none text-sm focus:!shadow-none"
                                         :class="
                                             selectedCode.length > 1
@@ -224,7 +235,7 @@ async function getCountryCode(e = null, value = null) {
                                             v-for="(
                                                 item, index
                                             ) in selectedCode"
-                                            :value="index"
+                                            :value="item.id"
                                             :selected="index === 0"
                                             :key="index"
                                         >
@@ -241,7 +252,7 @@ async function getCountryCode(e = null, value = null) {
                             placeholder="phone number"
                         />
                         <ValidationError
-                            :errors="validationError.phone_code ?? []"
+                            :errors="validationError.phone_code_id ?? []"
                         />
                         <ValidationError
                             :errors="validationError.phone_number ?? []"

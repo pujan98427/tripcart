@@ -18,6 +18,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Facades\File;
 
 /**
  * Generate the throttle key.
@@ -60,6 +61,27 @@ if (!function_exists('dataVal')) {
     }
 }
 
+/**
+ * Generate a secure, alphanumeric payment flag.
+ *
+ * @param int $length
+ * @return string
+ */
+
+if (!function_exists('generateFlag')) {
+    function generateFlag(int $length = 10): string
+    {
+        $randomString = substr(str_shuffle(str_repeat(env('APP_KEY'), $length)), 0, $length);
+        $cleanString = preg_replace('/[^a-zA-Z0-9]/', '', $randomString);
+
+        if (strlen($cleanString) < $length) {
+            $additionalChars = str_shuffle(str_repeat('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', $length));
+            $cleanString .= substr($additionalChars, 0, $length - strlen($cleanString));
+        }
+
+        return substr($cleanString, 0, $length);
+    }
+}
 
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')
@@ -195,6 +217,9 @@ if (!function_exists('secureURL')) {
     function secureURL($url = '')
     {
         if ($url) {
+            if (isDevEnv()) {
+                return $url;
+            }
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
                 return preg_replace('/^http:/i', 'https:', $url);
@@ -213,16 +238,16 @@ if (!function_exists('layoutSettings')) {
         $agencyID = agency('id');
 
         $results = DB::table('user_page_blocks')
-            ->where('agency_id', $agencyID)
-            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-            ->where(function ($query) {
-                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-            })
-            ->first();
+                ->where('agency_id', $agencyID)
+                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+                ->where(function ($query) {
+                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+                })
+                ->first();
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -637,7 +662,8 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        return str_contains(hostOrigin(), '127.');
+//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
+        return str_contains(hostOrigin(), '127.') || env('APP_ENV', 'local') == 'local';
     }
 }
 if (!function_exists('booleanValToNum')) {
@@ -704,12 +730,20 @@ if (!function_exists('roundOff')) {
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
-
-        if ($agency->getValue("round_off_discount") == 1) {
+        $roundOffDiscount = roundOffDiscount();
+        if ($roundOffDiscount == 1) {
             return ceil($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
+    }
+}
+
+if (!function_exists('roundOffDiscount')){
+    function roundOffDiscount(): int
+    {
+        $agency = userAgency() ? userAgency() : agency();
+        return is_null($agency?->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
     }
 }
 
@@ -721,5 +755,27 @@ if (!function_exists('agencySubscriptionTime')) {
         $currentDate = Carbon::now();
         $subscriptionDurationInMonths = $createdAt->diffInMonths($currentDate);
         return $subscriptionDurationInMonths;
+    }
+}
+
+if (!function_exists('currencyDetails')) {
+    function currencyDetails($searchValue = '')
+    {
+        $path = public_path('js/currencies.json');
+        $currencies = File::get($path);
+        $currenciesCollection = collect(json_decode($currencies, true));
+
+        if ($searchValue) {
+            return $currenciesCollection->first(function ($currency) use ($searchValue) {
+                return (
+                    strtolower($currency['label']) === strtolower($searchValue) ||
+                    strtolower($currency['symbol']) === strtolower($searchValue) ||
+                    strtolower($currency['code']) === strtolower($searchValue) ||
+                    str_replace(' ', '', strtolower($currency['code'] . " " . $currency['symbol'])) === str_replace(' ', '', strtolower($searchValue))
+                );
+            });
+        }
+
+        return $currenciesCollection;
     }
 }

@@ -25,8 +25,15 @@ const filteredAgencies = ref([]);
 const { redirectIfAuthenticated } = useAuthHelper();
 const add_agency_submitting = ref(false);
 
-const openWebsite = (domain) => {
-    window.open(domain, "_blank");
+const openWebsite = (agency) => {
+    if (agency.has_custom_domain) {
+        window.open(agency.custom_domain, "_blank");
+    } else {
+        window.open(
+            `${agency.full_domain}?sessionId=${agency.session_id}`,
+            "_blank",
+        );
+    }
 };
 
 const filter = async () => {
@@ -86,7 +93,7 @@ watch(
         </header>
         <main class="">
             <section class="">
-                <div class="max-w-[1200px] p-8 bg-white mx-auto">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
                             <h2 class="text-3xl">Your Agencies</h2>
@@ -142,9 +149,7 @@ watch(
                                             <a
                                                 href="#"
                                                 @click.prevent="
-                                                    openWebsite(
-                                                        agency.full_domain,
-                                                    )
+                                                    openWebsite(agency)
                                                 "
                                                 >{{ agency.full_domain }}</a
                                             >
@@ -169,9 +174,7 @@ watch(
                                     </Button>
                                     <Button
                                         :outline="true"
-                                        @click.prevent="
-                                            openWebsite(agency.full_domain)
-                                        "
+                                        @click.prevent="openWebsite(agency)"
                                     >
                                         Visit Website
                                     </Button>

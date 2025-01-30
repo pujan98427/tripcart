@@ -3,6 +3,7 @@
 namespace App\Http\Resources\User;
 
 use App\Enums\UserType;
+use App\Http\Resources\AgencyResourceMin;
 use App\Http\Resources\TimezoneResource;
 use App\Models\Agency;
 use App\Models\UserToggle;
@@ -36,6 +37,7 @@ class AuthUserResource extends JsonResource
             /**
              * if user is super admin then add travel_admin permission
              */
+            // dd($this->id, $agency->user_id);
             if ($this->id === $agency->user_id) {
                 $permissionsArray->permissions[] = UserType::TRAVELADMIN;
             }
@@ -63,6 +65,7 @@ class AuthUserResource extends JsonResource
             }
         }
         $hasSubscription = $this->agencySubscriptions()->count() > 0;
+        $currencDetails = $agency && $agency->currency ? currencyDetails($agency->currency):[];
         return [
             'id' => $this->id,
             '_agency_key' => sha1($this->agency_id),
@@ -81,6 +84,7 @@ class AuthUserResource extends JsonResource
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
+            'currencDetails' => $currencDetails,
             'agency_domain' => $this->useAgencyHomePage($agency),
             'subdomain_url' => $agency?->getSubDomainAttribute(),
             'bio' => $this->bio,
@@ -105,7 +109,7 @@ class AuthUserResource extends JsonResource
             'setup_widget_complete' => $agency ? $agency->setup_widget_complete : false,
             'hide' => $this->toggleType(),
             'plansAndUsages' => agencyUsages($this->agency_id),
-            'agencies' => AgencyResource::collection($this->agencies),
+            'agencies' => AgencyResourceMin::collection($this->agencies),
         ];
     }
 

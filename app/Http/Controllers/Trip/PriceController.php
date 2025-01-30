@@ -15,6 +15,7 @@ use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PriceController extends Controller
@@ -164,6 +165,7 @@ class PriceController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
+            Log::error('Price update failed'.$e->getMessage());
             return ApiResponse::error([], 'An error occurred while saving the trip prices');
         }
 

@@ -595,15 +595,7 @@ const markAsComplete = (): void => {
                                             Traveller {{ index + 1 }}
                                             <template
                                                 v-if="!traveller.is_newly_added"
-                                            >
-                                                ({{
-                                                    index == 0
-                                                        ? "Lead Traveller"
-                                                        : traveller.child
-                                                            ? "Child"
-                                                            : "Adult"
-                                                }})
-                                            </template>
+                                            >({{ index == 0 ? "Lead Traveller" : traveller.child ? "Child" : "Adult" }})</template>
                                         </h4>
                                         <div class="">
                                             <label class="font-semibold">
@@ -1019,19 +1011,20 @@ const markAsComplete = (): void => {
                                             >Total Amount
                                             </label>
                                             <div class="flex">
+                                                <span
+                                                    class="border flex items-center border-base-30 rounded-l-lg px-3 font-medium py-2"
+                                                >{{ currency }}</span
+                                                >
                                                 <Input
                                                     placeholder="$6000"
                                                     type="number"
-                                                    class="min-h-[56px] rounded-r-[0]"
+                                                    class="min-h-[56px] rounded-l-[0]"
                                                     v-model="
                                                         booking.payment.total
                                                     "
                                                     readonly
                                                 />
-                                                <span
-                                                    class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                >{{ currency }}</span
-                                                >
+                                               
                                             </div>
                                         </div>
                                     </div>
@@ -1075,7 +1068,7 @@ const markAsComplete = (): void => {
                                     </div>
 
                                     <AlertBox v-if="booking.manually_completed" class="mt-4">
-                                        This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>
+                                        This booking was marked as complete by <span class="font-semibold">{{ booking.manually_completed_by_user}}</span> on <span class="font-semibold">{{ booking.manually_completed_at}}</span>.
                                     </AlertBox>
 
                                     <div class="space-y-4 mt-12" v-if="booking.customer_note">
@@ -1130,6 +1123,7 @@ const markAsComplete = (): void => {
                                 >
                                     <div
                                         class="flex text-sm justify-between gap-3"
+                                        v-if="booking.trip?.hours || booking.trip?.minutes"
                                     >
                                         <label class="basis-[135px] text-base-70 "
                                         >Duration:</label

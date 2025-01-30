@@ -186,6 +186,7 @@ class GenerateSitemap implements ShouldQueue
             'get-laravel-permission-to-vuejs',
             'robots',
             'generate-thumbnail',
+            'generate-missing-thumbnail',
             'cron'
         ];
 

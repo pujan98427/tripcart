@@ -156,7 +156,7 @@
                                         </li>
                                     @endif
 
-                                    @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
+                                    @if (($trip->type=='multi day' && $trip->duration_value_day) || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                         <li
                                             class="inline-flex items-center duration flex-nowrap"
                                         >
@@ -224,7 +224,7 @@
                                                     <span
                                                         class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
-                                                        {{ $translations['grade'] }}
+                                                        {{ $translations['Grade'] }}
                                                     </span>
                                                     {{ $trip->difficultyLevel->title }}
                                                 </span>
