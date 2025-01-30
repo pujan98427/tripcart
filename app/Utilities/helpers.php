@@ -685,7 +685,7 @@ if (!function_exists('currentSubscription')) {
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
-        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
+        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }
 
