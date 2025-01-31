@@ -21,8 +21,8 @@ class XenditPaymentGateway extends Seeder
             'name' => 'Xendit',
             'type' => 'xendit',
             'icon' => 'images/payment/xendit.png',
-            'payment_label' => 'Pay with Xendit', // update later
-            'description' => 'Accept payment throught xendit.', // update later
+            'payment_label' => 'Pay with Xendit',
+            'description' => 'Accept payment through xendit.',
             'sort_order' => 10,
         ];
 
