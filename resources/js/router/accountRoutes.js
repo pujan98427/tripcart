@@ -114,6 +114,16 @@ export default [
                     permissions: ["admin_access"],
                 },
             },
+            {
+                path: "/account/import",
+                name: "import",
+                component: importFromComponentDir("Components", "Import"),
+                meta: {
+                    title: "Cache",
+                    middleware: [checkPermission],
+                    permissions: ["admin_access"],
+                },
+            },
 
         ],
     },

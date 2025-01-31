@@ -3,42 +3,99 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
 
 class ImportController extends Controller
 {
-    public function index()
+    public function importPosts(Request $request)
     {
-        $response = file_get_contents('https://wptravelenginedemo.com/travel-monster/wp-json/wp/v2/posts');
-        $data = json_decode($response, true);
-        foreach ($data as $post) {
-            $title = $post['title']['rendered'];
-            $slug = Str::slug($title);
-            $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
+        $request->validate([
+            'url' => 'required|url',
+        ]);
+        try {
+            $url = $request->url;
 
-            $postData = new Post();
-            $postData->title = $title;
-            $postData->slug = $slug;
-            $postData->user_id = auth()->id();
-            $postData->agency_id = userAgency('id');
-            $postData->author_id = auth()->id();
-            $postData->description = json_encode($parsedBlocks);
-            $postData->save();
+            $response = file_get_contents($url);
+            $data = json_decode($response, true);
+            foreach ($data as $post) {
+                $title = $post['title']['rendered'];
+                $slug = Str::slug($title);
+                $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
+
+                if (Post::where('slug', $slug)->exists()) {
+                    continue;
+                }
+                $postData = new Post();
+                $postData->title = $title;
+                $postData->slug = $slug;
+                $postData->user_id = auth()->id();
+                $postData->agency_id = userAgency('id');
+                $postData->author_id = auth()->id();
+                $postData->description = json_encode($parsedBlocks);
+                $postData->save();
+            }
+            return ApiResponse::success([], 'Success');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
         }
-        return 'success';
     }
 
-    function parseEditorJSBlocks($htmlContent)
+    private function parseList($ulElement)
+    {
+        $items = [];
+
+        foreach ($ulElement->childNodes as $node) {
+            if ($node->nodeName === 'li') {
+
+                $content = '';
+                $subItems = [];
+
+                foreach ($node->childNodes as $child) {
+                    if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
+                        // Recursively process nested <ul>
+                        $subItems = $this->parseList($child);
+                    } elseif ($child->nodeType === XML_TEXT_NODE) {
+                        // Extract text content (trim to remove whitespace)
+                        $content .= trim($child->nodeValue);
+                    }
+                }
+
+                if (!empty($content)) {
+                    $items[] = [
+                        'content' => $content,
+                        'items' => $subItems
+                    ];
+                }
+            }
+        }
+        return $items;
+    }
+
+    private function parseEditorJSBlocks($htmlContent)
     {
         $document = new DOMDocument();
-        libxml_use_internal_errors(true); // Suppress warnings due to malformed HTML
+        libxml_use_internal_errors(true);
         $document->loadHTML('<?xml encoding="utf-8" ?>' . $htmlContent);
         libxml_clear_errors();
+
+        $body = $document->getElementsByTagName('body')->item(0);
+        if (!$body) {
+            return ['time' => time(), 'blocks' => [], 'version' => '2.27.0'];
+        }
+
+        $blocks = $this->parseNodes($body->childNodes);
+
+        return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
+    }
+
+    private function parseNodes($nodes)
+    {
         $blocks = [];
 
-        foreach ($document->getElementsByTagName('body')->item(0)->childNodes as $node) {
+        foreach ($nodes as $node) {
             if ($node->nodeType === XML_ELEMENT_NODE) {
                 switch ($node->nodeName) {
                     case 'h1':
@@ -69,28 +126,28 @@ class ImportController extends Controller
                         break;
                     case 'ul':
                     case 'ol':
-                        $items = [];
-                        foreach ($node->getElementsByTagName('li') as $li) {
-                            $items[] = trim($li->textContent);
-                        }
+                        $parsedList = $this->parseList($node);
                         $blocks[] = [
                             'type' => 'list',
                             'data' => [
                                 'style' => $node->nodeName === 'ul' ? 'unordered' : 'ordered',
-                                'items' => $items,
+                                'items' => $parsedList,
                             ],
                         ];
                         break;
                     case 'pre':
                         $blocks[] = [
-                            'type' => 'code',
-                            'data' => ['code' => trim($node->textContent)],
+                            'type' => 'RawTool',
+                            'data' => ['html' => trim($node->textContent)],
                         ];
                         break;
                     case 'table':
                         $rows = [];
                         foreach ($node->getElementsByTagName('tr') as $tr) {
                             $row = [];
+                            foreach ($tr->getElementsByTagName('th') as $th) {
+                                $row[] = trim($th->textContent);
+                            }
                             foreach ($tr->getElementsByTagName('td') as $td) {
                                 $row[] = trim($td->textContent);
                             }
@@ -98,21 +155,48 @@ class ImportController extends Controller
                                 $rows[] = $row;
                             }
                         }
-                        $blocks[] = [
-                            'type' => 'table',
-                            'data' => ['content' => $rows],
-                        ];
+                        if (!empty($rows)) {
+                            $blocks[] = [
+                                'type' => 'table',
+                                'data' => ['content' => $rows],
+                            ];
+                        }
                         break;
                     case 'img':
                         $blocks[] = [
                             'type' => 'image',
-                            'data' => ['url' => $node->getAttribute('src')],
+                            'data' => [
+                                // 'url' => $this->get_image_url($node->getAttribute('src')), save image to storage
+                                'url' => asset("/images/imagePlaceholder.svg"),
+                                'caption' => $node->getAttribute('alt'),
+                                'withBorder' => false,
+                                'withBackground' => false,
+                                'stretched' => false,
+                                'width' => $node->getAttribute('width') ?: '100%',
+                                'height' => $node->getAttribute('height') ?: 'auto',
+                            ],
                         ];
                         break;
+                    default:
+                        // Recursively process child nodes
+                        $blocks = array_merge($blocks, $this->parseNodes($node->childNodes));
                 }
             }
         }
-
-        return ['time' => time(), 'blocks' => $blocks, 'version' => '2.27.0'];
+        return $blocks;
     }
+
+    // private function get_image_url($url)
+    // {
+    //     $imageContent = file_get_contents($url);
+    //     $imageName = basename($url);
+    //     $path = storage_path('app/public/images/' . $imageName);
+    //     file_put_contents($path, $imageContent);
+
+    //     $gallery = new \App\Models\Gallery();
+    //     $gallery->path = 'images/' . $imageName;
+    //     $gallery->save();
+
+    //     return $gallery->path;
+    // }
 }

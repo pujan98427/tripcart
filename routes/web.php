@@ -28,11 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-error/{plan}', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
-/**
- * Import data
- */
-Route::get('/import', [\App\Http\Controllers\ImportController::class, 'index'])->name('import.index');
-
 require base_path('routes/dynamic.php');
 
 Route::get('/{capture_route?}', function () {

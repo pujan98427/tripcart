@@ -503,3 +503,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/delete-coupon', [CouponController::class, 'deleteCoupon']);
     });
 });
+
+/**
+ * Import data
+ */
+Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
