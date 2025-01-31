@@ -167,7 +167,7 @@
                 @if ($booking->bookingDate)
                     {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
                 @else
-                    {{ $booking->starts_at->format('j M, Y (D)') }}
+                    {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
                 @endif
             </strong>
         </div>
@@ -201,7 +201,7 @@
         <div class="w-2/4">
             <span class="text-base-70">Starts on:</span>
             <strong class="mt-2 font-semibold block">
-                {{ $booking->starts_at->format('j M, Y (D)') }}
+                {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
             </strong>
         </div>
         <div class="text-right">
