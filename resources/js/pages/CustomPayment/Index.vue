@@ -182,7 +182,7 @@ watch(
                         >
                             <table
                                 v-if="customPayments?.data?.length"
-                                class="w-full rounded-lg border border-base-20"
+                                class="w-full rounded-lg border border-base-20 "
                             >
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
@@ -212,11 +212,11 @@ watch(
                                                 </span>
                                         </th>
                                       
-                                        <th
-                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
+                                    <th
+                                            class="px-6 py-3 border-b  tablet-md:w-[200px]  text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Email
-                                        </th>
+                                        </th> 
                                         <th
                                             class="px-6 py-3 border-b whitespace-nowrap text-left border-base-20 tablet-md:w-[264px] text-base-70 font-medium text-sm"
                                         >
@@ -265,7 +265,7 @@ watch(
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0 even:bg-base-10"
                                             >
                                                 <td
-                                                    class="px-6 py-4 min-w-[198px] whitespace-nowrap  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[186px] whitespace-nowrap  relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                    <span class="flex  items-center gap-3">
                                                        <span
@@ -326,12 +326,10 @@ watch(
                                                 </td>
 
                                                
-                                                <td
-                                                    class="px-6 py-4 whitespace-nowrap  tablet-md:max-w-[186px] text-sm text-base-70 text-left"
+                                               <td
+                                                    class="px-6 py-4 group relative [word-break:break-word] tablet-md:w-[268px]  text-sm text-base-70 text-left"
                                                 >
-                                                    
-                                                    <span class="group relative">
-                                                    <span class="line-clamp-1">
+                                                    <span class="line-clamp-1 ">
                                                         {{
                                                             payment
                                                                 ?.lead_traveler
@@ -340,7 +338,7 @@ watch(
     
                                                     </span>
                                                     <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-full rounded-lg block custom-transition"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -352,18 +350,18 @@ watch(
                                                         }}
                                                         </span>
 
-                                                </span>
+                                               
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 p tablet-md:w-[264px]   text-sm text-base-70 text-left"
+                                                    class="px-6 py-4  tablet-md:w-[172px]  group relative  text-sm text-base-70 text-left"
                                                 >
-                                                <span class="group relative">
+                                              
                                                     <span class="line-clamp-1">
                                                         {{ payment.trip.name }}
     
                                                     </span>
                                                     <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-full rounded-lg block custom-transition"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -371,7 +369,7 @@ watch(
                                                             {{ payment.trip.name }}
                                                         </span>
 
-                                                </span>
+                                                
                                                
                                                 </td>
                                                 <td
