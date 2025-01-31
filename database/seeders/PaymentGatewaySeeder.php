@@ -54,7 +54,7 @@ class PaymentGatewaySeeder extends Seeder
                 [
                     'name' => $paymentGatewayData['name'],
                     'description' => $paymentGatewayData['description']
-                ]
+                ],
             );
 
             // Create or update PaymentLabel associated with this PaymentGateway
