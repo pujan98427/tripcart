@@ -409,6 +409,18 @@ class CheckoutController extends Controller
             ];
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        } else if ($paymentType === 'xendit') {
+            $xenditAcceptingPaymentCodes = [
+                "idr",
+                "php",
+                "usd",
+                "vnd",
+                "thb",
+                "myr",
+                "sgd",
+            ];
+
+            return in_array($currencyCode, $xenditAcceptingPaymentCodes);
         } else {
             return true;
         }
