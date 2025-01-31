@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('payments', function (Blueprint $table) {
+            $table->double('amount', 15, 2);
             $table->boolean('is_due_payment')->default(false);
         });
     }
@@ -22,6 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('payments', function (Blueprint $table) {
+            $table->dropColumn('amount');
             $table->dropColumn('is_due_payment');
         });
     }

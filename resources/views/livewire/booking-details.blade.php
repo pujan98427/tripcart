@@ -249,7 +249,7 @@
                                                     <input type="hidden" name="booking_id" x-model="selectedBooking.id">
 
                                                     <input type="radio" name="payment_type"
-                                                           {{--                                                           onclick="changePaymentMethod()"--}}
+                                                           x-on:click="changePaymentMethod"
                                                            id="{{ $paymentGateway['type'] }}"
                                                            value="{{ $paymentGateway->type }}"
                                                            class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
@@ -337,12 +337,21 @@
                                 @endif
 
                                 <div class="mt-6 booking-button">
-                                    <x-button class="py-3 w-full px-4">
-                                        Pay Now
+                                    <x-button class="py-3 w-full px-4" id="paymentButton">
+                                        {{ $translations['Pay Now'] ?? "Pay Now"  }}
                                     </x-button>
                                 </div>
                             @endif
                         </form>
+                        <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
+                    </div>
+                    <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
+                         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
+                         x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+                         x-transition:leave-start="transform opacity-100 scale-100"
+                         x-transition:leave-end="transform opacity-0 scale-95">
+                        <div class="page-loader"></div>
+
                     </div>
                 </div>
             </template>
@@ -538,3 +547,4 @@
         </div>
     </div>
 </div>
+

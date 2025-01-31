@@ -2,11 +2,13 @@
 
 namespace App\Livewire;
 
+use App\Enums\PaymentGatewayType;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
+use Illuminate\Support\Facades\Crypt;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -29,7 +31,8 @@ class BookingDetails extends Component
     public $defaultConsent;
     public int $payment_gateway_id = 0;
     public $paymentGateways;
-
+    public $show_authorize_button = false;
+    public $authorize_net_keys = [];
     #[On('updateBookingDetails')]
     public function updateBookingDetails($booking)
     {
@@ -86,20 +89,29 @@ class BookingDetails extends Component
         $this->paymentMethod = $payment->paymentGateway->name;
     }
 
+//    public function mount($defaultConsent, $paymentGateways, $payment_gateway_id)
+//    {
+//        $this->defaultConsent     = $defaultConsent;
+//        $this->payment_gateway_id = $payment_gateway_id;
+//        $this->paymentGateways    = $paymentGateways;
+//    }
+
     public function hydrate(UserPaymentGatewayCredentialService $credentialService)
     {
         $this->defaultConsent = $credentialService->defaultConsent();
         $this->payment_gateway_id = $this->defaultConsent ? $this->defaultConsent->payment_gateway_id : 0;
         $this->paymentGateways = $credentialService->paymentGatewaysWithDefaultTop($this->payment_gateway_id);
+
 //        exclude book now and pay later payment gateway
         $this->paymentGateways = $this->paymentGateways->filter(function ($paymentGateway) {
+           if ( $paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET){
+               $this->show_authorize_button = true;
+               foreach ($paymentGateway->credentialFields as $credentialField) {
+                   $this->authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+               }
+           }
             return $paymentGateway->type?->value != 'book_now_and_pay_later';
         });
-    }
-
-    public function pay()
-    {
-        dd($this->booking);
     }
 
     public function render()

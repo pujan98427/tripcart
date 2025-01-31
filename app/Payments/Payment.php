@@ -69,6 +69,7 @@ abstract class Payment
             'status'             => $status,
             'token'              => $token,
             'is_due_payment'     => $this->booking->paying_due_amount ?? false,
+            'amount'             => $this->getPaymentAmount(),
             'session_id'         => session()->getId()
         ];
 

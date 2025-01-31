@@ -2,12 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Enums\PaymentGatewayType;
 use App\Models\Agency;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
+use Illuminate\Support\Facades\Crypt;
 use Livewire\Component;
 
 class Booking extends Component
 {
-    public function render()
+    public function render(UserPaymentGatewayCredentialService $credentialService)
     {
         $agencyId = auth()->user()->agency_id;
         $agency   = Agency::find($agencyId);
@@ -39,6 +42,23 @@ class Booking extends Component
 
         $activeBookings = $bookings->where('starts_at', '>', now());
 
-        return view('livewire.booking', compact('activeBookings', 'bookings'));
+
+        $defaultConsent = $credentialService->defaultConsent();
+        $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
+        $paymentGateways = $credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
+//        exclude book now and pay later payment gateway
+        $show_authorize_button = false;
+        $authorize_net_keys = [];
+        $paymentGateways = $paymentGateways->filter(function ($paymentGateway) use (&$show_authorize_button, &$authorize_net_keys) {
+            if ( $paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET){
+                $show_authorize_button = true;
+                foreach ($paymentGateway->credentialFields as $credentialField) {
+                    $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                }
+            }
+            return $paymentGateway->type?->value != 'book_now_and_pay_later';
+        });
+
+        return view('livewire.booking', compact('activeBookings', 'bookings', 'defaultConsent', 'paymentGateways', 'payment_gateway_id', 'show_authorize_button', 'authorize_net_keys'));
     }
 }
