@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
+use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BlockDateController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
@@ -12,6 +13,8 @@ use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
+use App\Http\Controllers\CustomPayment\CustomBookingController;
+use App\Http\Controllers\CustomPayment\CustomPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -151,8 +154,10 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::post('block-dates', [BlockDateController::class, 'store']);
     Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
     Route::get('get-form-data', [AgencyController::class, 'getFormData']);
-    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
+    Route::get('get-customization-data', [AgencyController::class, 'getCustomizationData']);
+    Route::post('save-miscellaneous', [AgencyController::class, 'storeMiscellaneous']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::post('save-gallery-layout', [AgencyController::class, 'saveGalleryLayout']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
@@ -187,11 +192,12 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::post('deposit-payment', [TripController::class, 'saveDepositPayment']);
         });
     });
-    Route::apiResource('trips', TripController::class)->only(['index', 'show']);
-    Route::apiResource('trips', TripController::class)->except(['index', 'show'])->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->only('index');
+    Route::apiResource('trips', TripController::class)->except('index')->middleware(['can:manage_tours']);
 
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
+        Route::get('basic-list', [TripController::class, 'basicList']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);
@@ -428,6 +434,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('invoices/{id}', [InvoiceController::class, 'show']);
         Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
+        Route::post('/cancel-subscription', [StripeCheckoutController::class, 'cancelSubscription']);
     });
 
     /**
@@ -468,8 +475,25 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     });
 
     /**
-     * Coupon APIs
+     * Custom Payments
      */
+    Route::controller(CustomPaymentController::class)
+        ->prefix('custom-payments')
+        ->as('custom-payments.')
+        ->group(function () {
+            Route::post('/', 'index')->name('index');
+            Route::post('/filters', 'filters')->name('filters');
+            Route::post('/bulk-delete', 'bulkDelete')->name('bulk.destroy');
+            Route::get('/{payment_code}/details', 'details')->name('details');
+            Route::get('/{payment_flag}/lists', 'lists')->name('lists');
+            Route::get('/{payment_type}/{booking_code}', 'show')->name('show');
+            Route::delete('/{booking_code}', 'destroy')->name('destroy');
+        });
+    Route::controller(CustomBookingController::class)->prefix('custom-bookings')->group(function () {
+        Route::post('/update-traveller/{booking_code}', 'updateBookingDetails');
+        Route::post('/{payment_type}', 'store');
+        Route::post('/{payment_type}/{booking_code}', 'update');
+    });
     Route::prefix('coupon')->group(function () {
         Route::get('/list', [CouponController::class, 'index']);
         Route::post('/save', [CouponController::class, 'store']);

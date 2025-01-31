@@ -931,6 +931,7 @@ function errorMessage(
             <PaymentUpgradeAlert
                 :padding="true"
                 :margin="'mt-[66px]'"
+                 :buttonLabel="'Upgrade Now'"
                 v-if="!useAuth.user.plansAndUsages.deposit_payment"
                 >Deposit Payment feature is not available in your current plan.
                 Upgrade your plan to use this feature.</PaymentUpgradeAlert

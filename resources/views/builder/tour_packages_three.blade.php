@@ -110,7 +110,7 @@
                             <ul
                                 class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                             >
-                            @if ($trip->duration_value_day || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
+                                @if (($trip->type=='multi day' && $trip->duration_value_day) || ($trip->type=='single day' && ($trip->hours || $trip->minutes)))
                                     <li
                                         class="inline-flex text-tc_sm duration items-center flex-nowrap"
                                     >

@@ -54,7 +54,7 @@ class PostController extends Controller
                 GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
             }
             DB::commit();
-            $this->redisService->flushAll('homepage-post-list-*');
+            $this->redisService->flushAll('homepage-post-list');
             return ApiResponse::success([
                 'id'    => $post->id,
                 'label' => $post->title,
@@ -99,7 +99,7 @@ class PostController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);
         }
         $post->update($validatedData);
-        $this->redisService->flushAll('homepage-post-list-*');
+        $this->redisService->flushAll('homepage-post-list');
 
         return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
     }
@@ -111,7 +111,7 @@ class PostController extends Controller
                 ['galleryable_id', $post->id],
                 ['galleryable_type', Post::class],
             ])->delete();
-            $this->redisService->flushAll('homepage-post-list-*');
+            $this->redisService->flushAll('homepage-post-list');
 
             $post->delete();
         }
@@ -131,7 +131,7 @@ class PostController extends Controller
     {
         $agency = userAgency();
         Post::where('agency_id', $agency->id)->whereIn('slug', $request->post_slugs)->delete();
-        $this->redisService->flushAll('homepage-post-list-*');
+        $this->redisService->flushAll('homepage-post-list');
         ApiResponse::noContent();
     }
 

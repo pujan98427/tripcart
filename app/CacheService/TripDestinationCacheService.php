@@ -35,9 +35,23 @@ class TripDestinationCacheService extends BaseCacheService
      * @param $destination
      * @return void
      */
+    public function updateCacheBySlug($agencyId, $slug): void
+    {
+        $destination = TripDestination::query()
+                ->with(["seoSetting", "seoSocialSetting.galleries"])
+                ->where(
+                    [
+                        'slug' => $slug,
+                        'agency_id' => $agencyId
+                    ]
+                )
+                ->first();
+        $this->updateCache($destination);
+    }
     public function updateCache($destination): void
     {
         $this->redisService->set($destination->slug, $destination);
+        $this->agencyTripDestinations($destination->agency_id);
         $destinationDetails = $this->destinationService->destinationDetail($destination);
         if ($destinationDetails) {
             $this->separateRelations($destinationDetails);
@@ -49,6 +63,28 @@ class TripDestinationCacheService extends BaseCacheService
         }
     }
 
+    public function agencyTripDestinations($agency_id): void
+    {
+        $destinations = TripDestination::query()
+        ->where('agency_id', $agency_id)
+        ->where('parent_id', null)
+        ->with(
+            [
+                'childDestinations' => function ($query) {
+                    $query->withCount(['trips' => function ($builder) {
+                        $builder->where('is_published', true);
+                    }]);
+                }
+            ]
+        )
+        ->withCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
+        }])
+        ->get()
+        ->sortByDesc('created_by');
+        $this->redisService->set("trip-destinations", $destinations);
+    }
+    
     public function separateRelations($destination): void
     {
         $this->redisService->set("$destination->slug-seo-setting", $destination->seoSetting);
@@ -134,7 +170,7 @@ class TripDestinationCacheService extends BaseCacheService
         $this->redisService->delete("destination-list");
         $this->redisService->delete("destination-list-seo-meta-headers");
         $this->redisService->delete("$destination->slug-seo-meta-header");
-        $this->redisService->flushAll("homepage-destination-list-*");
+        $this->redisService->flushAll("homepage-destination-list");
 
         $this->seoMetaHeader($destination);
         $this->separateListRelations($destination);

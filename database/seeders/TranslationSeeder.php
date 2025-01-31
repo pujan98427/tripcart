@@ -29,6 +29,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'tour', 'English' => 'tour', 'Spanish' => 'tour', 'German' => 'Tour', 'French' => 'visite', 'Japanese' => 'ツアー'),
                 array('string' => 'tours', 'English' => 'tours', 'Spanish' => 'tours', 'German' => 'Touren', 'French' => 'visites', 'Japanese' => 'ツアー'),
                 array('string' => 'grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
+                array('string' => 'Grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
                 array('string' => 'Sort & Filter', 'English' => 'Sort & Filter', 'Spanish' => 'Ordenar y Filtrar', 'German' => 'Sortieren & Filtern', 'French' => 'Trier et Filtrer', 'Japanese' => '並べ替えとフィルタ'),
                 array('string' => 'Clear all', 'English' => 'Clear all', 'Spanish' => 'Borrar todo', 'German' => 'Alles löschen', 'French' => 'Tout effacer', 'Japanese' => 'すべてクリア'),
                 array('string' => 'Duration', 'English' => 'Duration', 'Spanish' => 'Calificación', 'German' => 'Dauer', 'French' => 'Grade', 'Japanese' => '学年'),
@@ -129,7 +130,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Deposit Today', 'English' => 'Deposit Today', 'Spanish' => 'Depósito hoy', 'German' => 'Anzahlung heute', 'French' => 'Acompte aujourd\'hui', 'Japanese' => '今日の頭金'),
                 array('string' => 'Amount Due', 'English' => 'Amount Due', 'Spanish' => 'Monto pendiente', 'German' => 'Restbetrag', 'French' => 'Montant dû ', 'Japanese' => '残額'),
                 array('string' => 'Thank You!', 'English' => 'Thank You!', 'Spanish' => '¡Gracias!', 'German' => 'Danke!', 'French' => 'Merci !', 'Japanese' => 'ありがとうございます'),
-                array('string' => 'Your trip has been booked!', 'English' => 'Your trip has been booked!', 'Spanish' => '¡Tu viaje ha sido reservado!', 'German' => 'Deine Reise wurde gebucht!', 'French' => 'Votre voyage a été réservé !', 'Japanese' => 'ご予約いただきありがとうございます'),
+                array('string' => 'Your tour has been booked!', 'English' => 'Your tour has been booked!', 'Spanish' => '¡Tu viaje ha sido reservado!', 'German' => 'Deine Reise wurde gebucht!', 'French' => 'Votre voyage a été réservé !', 'Japanese' => 'ご予約いただきありがとうございます'),
                 array('string' => 'Payment Summary', 'English' => 'Payment Summary', 'Spanish' => 'Resumen de pago', 'German' => 'Zahlungsübersicht', 'French' => 'Résumé du paiement ', 'Japanese' => '支払いの概要'),
                 array('string' => 'Traveller(s)', 'English' => 'Traveller(s)', 'Spanish' => 'Viajero(s)', 'German' => 'Reisender(in)', 'French' => 'Voyageur(s)', 'Japanese' => '旅行者(s)'),
                 array('string' => 'Accommodation(s)', 'English' => 'Accommodation(s)', 'Spanish' => 'Alojamiento(s)', 'German' => 'Unterkunft(e)', 'French' => 'Hébergement(s)', 'Japanese' => '宿泊施設(s)'),
@@ -197,6 +198,9 @@ class TranslationSeeder extends Seeder
                 array('string'=>'Blog', 'English' => 'Blog', 'Spanish' => 'Blog', 'German' => 'Der Blog', 'French' => 'Blog', 'Japanese' => 'ブログ'),
                 array('string'=>'Additional Notes', 'English' => 'Additional Notes', 'Spanish' => 'Notas Adicionales', 'German' => 'Zusätzliche Hinweise', 'French' => 'Notes Supplémentaires', 'Japanese' => '追加メモ'),
                 array('string'=>'Booked', 'English' => 'Booked', 'Spanish' => 'Reservado', 'German' => 'Gebucht', 'French' => 'Réservé', 'Japanese' => '予約済み'),
+                array('string' => 'seat','English' => 'seat','Spanish' => 'asiento','German' => 'Sitz','French' => 'siège','Japanese' => '席'),               
+                array('string' => 'Lead Traveller', 'English' => 'Lead Traveller', 'Spanish' => 'Viajero Principal', 'German' => 'Hauptreisender', 'French' => 'Voyageur Principal', 'Japanese' => '主な旅行者'),
+                array('string' => 'Your booking has been successfully made!', 'English' => 'Your booking has been successfully made!', 'Spanish' => '¡Su reserva se ha realizado con éxito!', 'German' => 'Ihre Buchung wurde erfolgreich vorgenommen!', 'French' => 'Votre réservation a été effectuée avec succès !', 'Japanese' => 'ご予約が正常に完了しました！'),
                 array('string'=>'Overview', 'English' => 'Overview', 'Spanish' => 'Descripción general', 'German' => 'Übersicht', 'French' => 'Aperçu', 'Japanese' => '概要'),
                 array('string'=>'Itinerary', 'English' => 'Itinerary', 'Spanish' => 'Itinerario', 'German' => 'Reiseroute', 'French' => 'Itinéraire', 'Japanese' => '旅程'),
                 array('string'=>'Cost', 'English' => 'Cost', 'Spanish' => 'Costo', 'German' => 'Kosten', 'French' => 'Coût', 'Japanese' => '地図'),
@@ -220,6 +224,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Book Now & Pay Later', 'English' => 'Book Now & Pay Later', 'Spanish' => 'Reserva ahora y paga después', 'German' => 'Jetzt buchen und später bezahlen', 'French' => 'Réservez maintenant et payez plus tard', 'Japanese' => '今すぐ予約して後で支払う'),
                 array('string' => 'Group Size', 'English' => 'Group Size', 'Spanish' => 'Tamaño del grupo', 'German' => 'Gruppengröße', 'French' => 'Taille du groupe', 'Japanese' => 'グループサイズ'),
                 array('string' => 'Select Group Size', 'English' => 'Select Group Size', 'Spanish' => 'Seleccionar tamaño del grupo', 'German' => 'Gruppengröße auswählen', 'French' => 'Sélectionner la taille du groupe', 'Japanese' => 'グループサイズを選択'),
+                array('string' => 'You have reached the maximum capacity for selected date', 'English' => 'You have reached the maximum capacity for selected date', 'Spanish' => 'Has alcanzado la capacidad máxima para la fecha seleccionada', 'German' => 'Sie haben die maximale Kapazität für das ausgewählte Datum erreicht', 'French' => 'Vous avez atteint la capacité maximale pour la date sélectionnée', 'Japanese' => '選択した日付の最大容量に達しました'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis
