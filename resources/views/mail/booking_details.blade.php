@@ -6,6 +6,7 @@
     <strong class="text-tc_lg text-left block ">Payment Summary:</strong>
     <div class="">
         <strong class="font-medium">Base Price</strong>
+        @if ($booking->bookkeepings)
         @foreach ($booking->bookkeepings as $keeping)
             @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                 <p class="flex">
@@ -25,6 +26,7 @@
                 </p>
             @endif
         @endforeach
+        @endif
     </div>
     @if ($extraServiceSum > 0)
         <div class="">
