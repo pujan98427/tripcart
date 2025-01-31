@@ -328,7 +328,7 @@ watch(
 
                                                
                                                 <td
-                                                    class="px-6 py-4 max-[1024px]:whitespace-nowrap tablet-md:w-[182px] text-sm text-base-70 text-left"
+                                                    class="px-6 py-4 tablet-md:w-[182px] text-sm text-base-70 text-left"
                                                 >
                                                     <span class="line-clamp-2">
                                                         {{
