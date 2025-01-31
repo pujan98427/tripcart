@@ -436,6 +436,18 @@ class CheckoutController extends Controller
             ];
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        } else if ($paymentType === 'xendit') {
+            $xenditAcceptingPaymentCodes = [
+                "idr",
+                "php",
+                "usd",
+                "vnd",
+                "thb",
+                "myr",
+                "sgd",
+            ];
+
+            return in_array($currencyCode, $xenditAcceptingPaymentCodes);
         } else if ($paymentType === 'himalayan_bank') {
             // Himalayan Bank accepts USD, NPR and THB is only for testing environment
             $himalayanBankAcceptingPaymentCodes = array_filter([
