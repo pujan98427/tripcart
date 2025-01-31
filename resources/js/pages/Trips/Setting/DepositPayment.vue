@@ -121,6 +121,7 @@ interface validationErrorsType {
 
                     <PaymentUpgradeAlert
                         v-if="!authStore.user.plansAndUsages.deposit_payment"
+                         :buttonLabel="'Upgrade Now'"
                     >
                         Deposit Payment feature is not available in your current
                         plan. Upgrade your plan to use this

@@ -96,7 +96,7 @@ async function storeRedirection() {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px] overflow-hidden">
-                <div class="max-w-[1200px] over px-8 py-4 bg-white mx-auto">
+                <div class="max-w-[1139px] over px-8 py-4 bg-white mx-auto">
                     <div class="">
                         <div class="flex items-center text-base-90 font-medium">
                             <router-link

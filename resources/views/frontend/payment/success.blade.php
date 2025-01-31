@@ -79,8 +79,8 @@
                                 stroke="#12B76A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
-                    <h2 class="text-tc_5xl mt-6">{{ $translations['Thank You!'] }}</h2>
-                    <p class="mt-2">{{ $translations['Your trip has been booked!'] }} 🎉</p>
+                    <h2 class="text-tc_5xl mt-6">{{$translations['Thank You!']}}</h2>
+                    <p class="mt-2">{{ $translations['Your tour has been booked!'] }} 🎉</p>
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto bg-[#F5F6F7] p-8 rounded-xl">
                     <h3 class="text-tc_2xl mb-4">{{ $translations['Payment Summary'] }}:</h3>
@@ -424,9 +424,9 @@
                     <div class="max-w-[603px] px-6 mx-auto">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <h2 class="text-tc_2xl mb-4">
-                            {{ $translations['Traveller'] }} {{ $loop->iteration }}:
+                            {{ $translations['Traveller'] }} {{ $loop->iteration }}
                             @if ($traveller->email || $loop->index === 0)
-                                {{ $translations['The leader'] }}
+                                ({{ $translations['Lead Traveller'] }})
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>

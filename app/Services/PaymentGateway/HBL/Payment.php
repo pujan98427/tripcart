@@ -1,0 +1,90 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\PaymentGateway\HBL;
+
+use Carbon\Carbon;
+use App\Services\PaymentGateway\HBL\ActionRequest;
+use App\Services\PaymentGateway\HBL\SecurityData;
+use Exception;
+
+class Payment extends ActionRequest
+{
+    public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
+    {
+        try {
+
+            $now = Carbon::now();
+            $orderNo = $now->getPreciseTimestamp(3);
+
+            $request = [
+                "apiRequest" => [
+                    "requestMessageID" => $this->Guid(),
+                    "requestDateTime" => $now->utc()->format('Y-m-d\TH:i:s.v\Z'),
+                    "language" => "en-US",
+                ],
+                "officeId" => $hbl->getConfig('officeId'),
+                "orderNo" => $orderNo,
+                "productDescription" => "Booking",
+                "paymentType" => "CC",
+                "paymentCategory" => "ECOM",
+                "mcpFlag" => "N",
+                "transactionAmount" => [
+                    "amountText" => str_pad((string)(($amt == null ? 0 : $amt) * 100), 12, "0", STR_PAD_LEFT),
+                    "currencyCode" => $curr,
+                    "decimalPlaces" => 2,
+                    "amount" => $amt
+                ],
+                "notificationURLs" => [
+                    "confirmationURL" => $success_url,
+                    "failedURL" => $failed_url,
+                    "cancellationURL" => $cancel_url,
+                    "backendURL" => $backend_url
+                ],
+                "customFieldList" => [
+                    [
+                        "fieldName" => "TestField",
+                        "fieldValue" => "This is test"
+                    ]
+                ]
+            ];
+
+            $payload = [
+                "request" => $request,
+                "iss" => SecurityData::$AccessToken,
+                "aud" => "PacoAudience",
+                "CompanyApiKey" => SecurityData::$AccessToken,
+                "iat" => $now->unix(),
+                "nbf" => $now->unix(),
+                "exp" => $now->addHour()->unix(),
+            ];
+
+            $stringPayload = json_encode($payload);
+            $signingKey = $this->GetPrivateKey($hbl->getConfig('merchantSigningPrivateKey'));
+            $encryptingKey = $this->GetPublicKey($hbl->getConfig('pacoEncryptionPublicKey'));
+
+            $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
+
+            //third-party http client https://github.com/guzzle/guzzle
+
+            $response = $this->client->post('api/1.0/Payment/prePaymentUi', [
+                'headers' => [
+                    'Accept' => 'application/jose',
+                    'CompanyApiKey' => SecurityData::$AccessToken,
+                    'Content-Type' => 'application/jose; charset=utf-8',
+                ],
+                'body' => $body,
+            ]);
+
+            $responseContent = $response->getBody()->getContents();
+            $decryptingKey = $this->GetPrivateKey($hbl->getConfig('merchantDecryptionPrivateKey'));
+            $signatureVerificationKey = $this->GetPublicKey($hbl->getConfig('pacoSigningPublicKey'));
+
+            return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
+        } catch (Exception $e) {
+            \Log::info($e->getMessage());
+            return $e->getMessage();
+        }
+    }
+}

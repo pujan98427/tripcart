@@ -12,4 +12,5 @@ enum PaymentGatewayType: string
     case NABIL_BANK = 'nabil_bank';
     case AUTHORIZE_NET = 'authorize_net';
     case XENDIT = 'xendit';
+    case HIMALAYAN_BANK = 'himalayan_bank';
 }

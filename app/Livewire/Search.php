@@ -79,7 +79,7 @@ class Search extends Component
                     'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
                 ])
             ])->filterByDomain()->first();
-        $this->roundOffDiscount = $agency->getValue("round_off_discount") ?? 0;
+        $this->roundOffDiscount = roundOffDiscount();
             $prices = TripPrice::whereHas(
                 'Trip',
                 function ($query) use ($agency) {
@@ -229,7 +229,7 @@ class Search extends Component
                 }])
                 ->get()
                 ->sortByDesc('created_by');
-        
+
             $this->durations = Trip::query()
                 ->where('agency_id', $agency->id)
                 ->where('duration_value_day', '<>', null)
@@ -242,11 +242,11 @@ class Search extends Component
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        
+
             $this->activities = TripActivity::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
-        
+
             $this->difficultyLevels = DifficultyLevel::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();

@@ -6,6 +6,7 @@ use App\Http\Resources\ReviewResource;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
+use App\Services\Redis\Agency\RedisService;
 use App\Services\ReviewRetrivalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
@@ -13,6 +14,10 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
+    public function __construct(
+        private readonly RedisService $redisService,
+    ) {}
+
     public function index(): JsonResponse
     {
         try {
@@ -69,6 +74,7 @@ class ReviewController extends Controller
         if ($validator->errors()->isNotEmpty()) {
             throw new ValidationException($validator);
         }
+        $this->redisService->delete('reviews');
 
         $review = Review::updateOrCreate([
             'agency_id' => userAgency('id'),

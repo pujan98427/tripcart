@@ -17,3 +17,7 @@ export async function downloadInvoiceData(id) {
 export async function getPlan() {
     return await Api().get("/billing");
 }
+
+export async function cancelSubscription(payload) {
+    return await Api().post("/billing/cancel-subscription", payload);
+}

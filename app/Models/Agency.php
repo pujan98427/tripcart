@@ -274,7 +274,7 @@ class Agency extends Model
     {
         return $this->hasMany(EmailLog::class);
     }
-  
+
     public function language(): BelongsTo
     {
         return $this->belongsTo(Language::class);
@@ -283,5 +283,10 @@ class Agency extends Model
     public function translations(): HasMany
     {
         return $this->hasMany(AgencyTranslation::class);
+    }
+
+    public function phoneCode(): BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'phone_code_id');
     }
 }
