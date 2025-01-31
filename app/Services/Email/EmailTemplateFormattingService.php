@@ -50,6 +50,8 @@ class EmailTemplateFormattingService
         $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
         if($sequenceEntryInstance->resourceable_type==CustomBooking::class){
             $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
+        }else if($sequenceEntryInstance->resourceable_type==CustomPayment::class){
+            $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
         }else{
             $booking = $sequenceEntryInstance->resourceable_type::with('bookingDate')->find($sequenceEntryInstance->resourceable_id);
         }

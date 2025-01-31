@@ -437,11 +437,12 @@ class CheckoutController extends Controller
 
             return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
         } else if ($paymentType === 'himalayan_bank') {
-            $himalayanBankAcceptingPaymentCodes = [
+            // Himalayan Bank accepts USD, NPR and THB is only for testing environment
+            $himalayanBankAcceptingPaymentCodes = array_filter([
                 "usd",
                 "npr",
-                "thb",
-            ];
+                (config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/') ? "thb" : null,
+            ]);
 
             return in_array($currencyCode, $himalayanBankAcceptingPaymentCodes);
         } else {
