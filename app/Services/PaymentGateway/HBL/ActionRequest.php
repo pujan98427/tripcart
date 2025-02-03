@@ -37,6 +37,7 @@ use Jose\Component\Signature\Serializer\JWSSerializerManager;
 use App\Services\PaymentGateway\HBL\ContentEncryptionAlgorithmChecker;
 use Illuminate\Support\Facades\Config;
 use Psr\Http\Message\RequestInterface;
+use App\Services\PaymentGateway\HBL\SecurityData;
 
 abstract class ActionRequest
 {
