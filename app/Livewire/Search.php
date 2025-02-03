@@ -291,7 +291,7 @@ class Search extends Component
             $redisService->set("defficulty-levels", $this->difficultyLevels);
             $this->difficultyLevels = $redisService->get("defficulty-levels");
         }
-        
+
 
         if (!blank(request('difficulty'))) {
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
@@ -453,7 +453,7 @@ class Search extends Component
         $this->reset('filterDurations');
         $this->reset('filterPrices');
         $this->reset('minPrice');
-        $this->reset('maxPrice');
+        // $this->reset('maxPrice');
         $this->resetPage();
         $this->applySearch();
     }
