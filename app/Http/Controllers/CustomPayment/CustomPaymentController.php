@@ -12,7 +12,6 @@ use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 
 class CustomPaymentController extends Controller
@@ -129,7 +128,7 @@ class CustomPaymentController extends Controller
 
     public function success($paymentCode, $paymentFlag, Request $request)
     {
-        $payment = CustomPayment::where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
+        $payment = CustomPayment::with(['bookingTraveler','invoiceTraveler'])->where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
         $resource = $this->customPaymentService->show($paymentFlag);
         if ($payment && $resource) {
             $this->paymentService->success($request->toArray(), $payment);
@@ -147,8 +146,14 @@ class CustomPaymentController extends Controller
                 }
             }
             $paymentGateway = $this->customPaymentService->paymentGateway($payment);
+            $travelerDetail= $payment->bookingTraveler?$payment->bookingTraveler:$payment->invoiceTraveler;
+            $honorific = $travelerDetail->honorific??'';
             return view('custom-payment.success', [
                 'payment' => $payment,
+                'traveler_detail' => [
+                    'name'=>trim("$honorific $travelerDetail->first_name  $travelerDetail->last_name"),
+                    'email'=>$travelerDetail->email
+                ],
                 'type' => $bookingType,
                 'booking' => $bookingData,
                 'rate' => $rate,

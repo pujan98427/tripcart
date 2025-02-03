@@ -254,6 +254,38 @@
                         </div>
                     </div>
                 </div>
+                <div class="max-w-[603px] px-6 mx-auto">
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                    <h2 class="text-tc_2xl mb-4">
+                        {{ $translations['Traveller'] }} 2
+                    </h2>
+                    <div class="border-b border-[rgb(var(--base-color-30))]"></div>
+                    <div class="flex justify-between mt-6">
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    {{ $translations['Full Name'] }}:
+                                </span>
+                                <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                    {{ $traveler_detail['name'] }}
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            @if ($traveler_detail['email'])
+                                <div>
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                        {{ $translations['Email Address'] }}:
+                                    </span>
+                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
+                                        {{ $traveler_detail['email'] }}
+                                    </strong>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
                 @if ($booking['lead_traveler']['notes'])
                     <div class="max-w-[603px] mx-auto px-6 mt-6 ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>

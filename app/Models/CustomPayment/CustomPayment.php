@@ -30,7 +30,6 @@ class CustomPayment extends Model
     {
         return $this->hasOne(CustomBookingTraveler::class, 'payment_code', 'payment_code');
     }
-
     public function invoiceTraveler(): HasOne
     {
         return $this->hasOne(CustomInvoiceTraveler::class, 'payment_code', 'payment_code');
