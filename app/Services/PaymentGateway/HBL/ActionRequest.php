@@ -218,6 +218,7 @@ abstract class ActionRequest
             ])
             ->build();
 
+        \Log::info("One step encryption completed");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jwe = $this->jweBuilder
             ->create()

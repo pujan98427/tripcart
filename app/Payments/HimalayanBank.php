@@ -24,6 +24,8 @@ class HimalayanBank extends Payment
         $amount          = $this->booking->deposit_amount ?: $this->booking->amount;
         SecurityData::$AccessToken = $this->config['apiKey'];
         SecurityData::$EncryptionKeyId = $this->config['encryptionKeyId'];
+        \Log::info("Access Token: " . SecurityData::$AccessToken);
+        \Log::info("Encryption Key Id: " . SecurityData::$EncryptionKeyId);
         $hblPayment = new HBLPayment();
         $joseResponse = $hblPayment->ExecutePaymentNow(
             $this->config['officeId'],
