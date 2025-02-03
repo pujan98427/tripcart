@@ -238,16 +238,16 @@ if (!function_exists('layoutSettings')) {
         $agencyID = agency('id');
 
         $results = DB::table('user_page_blocks')
-                ->where('agency_id', $agencyID)
-                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-                ->where(function ($query) {
-                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-                })
-                ->first();
+            ->where('agency_id', $agencyID)
+            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+            ->where(function ($query) {
+                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+            })
+            ->first();
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -307,7 +307,16 @@ if (!function_exists('basicPlanUsages')) {
     {
         $plan = PaymentPlan::select('features')->first();
         $features = collect($plan->features)
-            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
+            ->whereIn('slug', [
+                'files-storage',
+                'team-members',
+                'email-notifications',
+                'accommodation',
+                'deposit-payment',
+                'booking-fee',
+                'discount-coupon',
+                'custom-payment'
+            ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
                 return [$key => $feature['size']];
@@ -329,6 +338,8 @@ if (!function_exists('planUsagesMapper')) {
             $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
+            $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
+            $customPayment = config('travel-sass.allowed_discount_coupon_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -336,6 +347,8 @@ if (!function_exists('planUsagesMapper')) {
             $depositPayment = $features['deposit_payment_size'] ?? config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
+            $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
+            $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -397,7 +410,9 @@ if (!function_exists('planUsagesMapper')) {
             'team_used_percentage' => $team_used_percentage,
             'deposit_payment' => $depositPayment,
             'accommodation' => $accommodation,
-            'booking_fee' => $bookingFee
+            'booking_fee' => $bookingFee,
+            'coupon_discount' => $discountCoupon,
+            'custom_payment' => $customPayment,
         ];
     }
 }
@@ -562,10 +577,10 @@ if (!function_exists('agency')) {
             $agency = $redisService->get('agency');
             if (!$agency) {
                 $agency = Agency::filterByDomain()->first();
-                if($agency){
+                if ($agency) {
                     $cacheService->updateCache(Agency::filterByDomain()->first());
                     $agency = $redisService->get('agency');
-                }  
+                }
             }
             if (!$agency) {
                 return null;
@@ -737,7 +752,7 @@ if (!function_exists('roundOff')) {
     }
 }
 
-if (!function_exists('roundOffDiscount')){
+if (!function_exists('roundOffDiscount')) {
     function roundOffDiscount(): int
     {
         $agency = userAgency() ? userAgency() : agency();

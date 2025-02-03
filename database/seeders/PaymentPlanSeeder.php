@@ -140,7 +140,22 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 14,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
-
+                        [
+                            "title" => "Discount Coupon",
+                            "slug" => "discount-coupon",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 15,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
+                        [
+                            "title" => "Custom Payment",
+                            "slug" => "custom-payment",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 16,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
                     ]
                 ],
                 [
@@ -262,7 +277,22 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 14,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
-
+                        [
+                            "title" => "Discount Coupon",
+                            "slug" => "discount-coupon",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 15,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
+                        [
+                            "title" => "Custom Payment",
+                            "slug" => "custom-payment",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 16,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
                     ]
                 ],
                 [
@@ -384,7 +414,22 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 14,
                             "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
                         ],
-
+                        [
+                            "title" => "Discount Coupon",
+                            "slug" => "discount-coupon",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 15,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
+                        [
+                            "title" => "Custom Payment",
+                            "slug" => "custom-payment",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 16,
+                            "tooltip" => "Cover booking fees yourself or pass them on to your customers for more transparency. For e.g., if a booking fee is $5, you can either cover the cost yourself or add it to the total price."
+                        ],
                     ]
                 ],
             ];

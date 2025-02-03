@@ -98,7 +98,16 @@ class AgencySubscriptionResource extends JsonResource
             return [];
         }
         return collect($this->plan->features)
-            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
+            ->whereIn('slug', [
+                'files-storage',
+                'team-members',
+                'email-notifications',
+                'accommodation',
+                'deposit-payment',
+                'booking-fee',
+                'discount-coupon',
+                'custom-payment',
+            ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', data_get($feature, 'slug')) . "_size";
                 return [

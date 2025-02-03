@@ -291,7 +291,7 @@ class Search extends Component
             $redisService->set("defficulty-levels", $this->difficultyLevels);
             $this->difficultyLevels = $redisService->get("defficulty-levels");
         }
-        
+
 
         if (!blank(request('difficulty'))) {
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
