@@ -183,7 +183,7 @@ class TripFrontController extends Controller
                         'tripType'            => $trip['type'],
                         'hours'               => $trip['hours'],
                         'minutes'             => $trip['minutes'],
-                        'tripTitle'           => $trip['title'],
+                        'trip'              => $trip,
                         'durationType'        => $trip['duration_type'],
                         'itinerary_title'     => $trip['itinerary_title'],
                         'tripDescription'     => $trip['description'],
