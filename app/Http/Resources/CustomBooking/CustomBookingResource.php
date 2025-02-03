@@ -3,6 +3,7 @@
 namespace App\Http\Resources\CustomBooking;
 
 use App\Traits\AgencyHomePage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,11 +27,13 @@ class CustomBookingResource extends JsonResource
         return [
             'payment_flag' => $this->payment_flag,
             'booking_code' => $this->booking_code,
+            'booking_id' => $this->booking_id,
             'title' => $this->title,
             'trip' => $trip,
             'description' => is_string($this->description) ? json_decode($this->description) : $this->description,
             'start_at' => $this->start_at,
             'end_at' => $this->end_at,
+            'duration' => Carbon::parse($this->end_at)->diffInDays(Carbon::parse($this->start_at)),
             'time' => $this->time,
             'max_travelers' => $this->max_travelers,
             'current_travelers' => $this->current_travelers,

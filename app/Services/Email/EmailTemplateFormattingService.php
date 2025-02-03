@@ -6,6 +6,7 @@ use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
 use App\Models\Bookkeeping;
+use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
@@ -47,17 +48,19 @@ class EmailTemplateFormattingService
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
         $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
-        if($sequenceEntryInstance->resourceable_type==CustomPayment::class){
+        if($sequenceEntryInstance->resourceable_type==CustomBooking::class){
+            $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
+        }else if($sequenceEntryInstance->resourceable_type==CustomPayment::class){
             $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
         }else{
             $booking = $sequenceEntryInstance->resourceable_type::with('bookingDate')->find($sequenceEntryInstance->resourceable_id);
         }
-        $endsOn = $booking_details?$booking_details['ends_on']:null;
-        $currency = $booking_details?$booking_details['currency']:null;
-        $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
-        $tripRoomSum = $booking_details?($booking_details['trip_room_sum_amount'] ?? null) : null;
+        $endsOn = $booking_details && isset($booking_details['ends_on'])?$booking_details['ends_on']:null;
+        $currency = $booking_details && isset($booking_details['currency'])?$booking_details['currency']:null;
+        $extraServiceSum = $booking_details && isset($booking_details['extra_service_sum_amount'])?$booking_details['extra_service_sum_amount']:null;
+        $tripRoomSum = $booking_details && isset($booking_details['trip_room_sum_amount'])?($booking_details['trip_room_sum_amount'] ?? null) : null;
         $bookingFeeAmount = 0;
-        $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
+        $paymentProcessor = $booking_details && isset($booking_details['payment_processor'])?$booking_details['payment_processor']:null;
         $trip = $booking_details?$booking_details['trip']:null;
         $agency = Agency::where('user_id', $user->id)->first();
         $bookingFee = $agency->bookingfee;
