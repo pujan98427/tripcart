@@ -20,22 +20,24 @@ class ImportController extends Controller
 
             $response = file_get_contents($url);
             $data = json_decode($response, true);
-            foreach ($data as $post) {
-                $title = $post['title']['rendered'];
-                $slug = Str::slug($title);
-                $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
+            if ($data) {
+                foreach ($data as $post) {
+                    $title = $post['title']['rendered'];
+                    $slug = Str::slug($title);
+                    $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
 
-                if (Post::where('slug', $slug)->exists()) {
-                    continue;
+                    if (Post::where('slug', $slug)->exists()) {
+                        continue;
+                    }
+                    $postData = new Post();
+                    $postData->title = $title;
+                    $postData->slug = $slug;
+                    $postData->user_id = auth()->id();
+                    $postData->agency_id = userAgency('id');
+                    $postData->author_id = auth()->id();
+                    $postData->description = json_encode($parsedBlocks);
+                    $postData->save();
                 }
-                $postData = new Post();
-                $postData->title = $title;
-                $postData->slug = $slug;
-                $postData->user_id = auth()->id();
-                $postData->agency_id = userAgency('id');
-                $postData->author_id = auth()->id();
-                $postData->description = json_encode($parsedBlocks);
-                $postData->save();
             }
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
