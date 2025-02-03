@@ -10,6 +10,7 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
+use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -70,16 +71,14 @@ class Search extends Component
 
     public function mount(): void
     {
+        $redisService = new RedisService();
         if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
-            $agency = Agency::with([
-                'user.Seo',
-                'defaultOfManyMenu' => fn($q) => $q->with([
-                    'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-                ])
-            ])->filterByDomain()->first();
+        $agency = agency();
         $this->roundOffDiscount = roundOffDiscount();
+        $prices = $redisService->get('trip-prices');
+        if (!$prices) {
             $prices = TripPrice::whereHas(
                 'Trip',
                 function ($query) use ($agency) {
@@ -90,6 +89,9 @@ class Search extends Component
                 ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
                 ->where('is_default', true)
                 ->first();
+            $redisService->set('trip-prices', $prices);
+            $prices = $redisService->get('trip-prices');
+        }
         $this->minPrice = 0;
         $this->maxPrice = $prices->maxPrice;
 
@@ -111,9 +113,16 @@ class Search extends Component
         }
 
         if (!blank(request('activity'))) {
-            $activity = TripActivity::whereSlug(request('activity'))
-                ->whereAgencyId($agency->id)
-                ->first();
+            $activitySlug = request('activity');
+            $activity = $redisService->get("trip-activity-$activitySlug");
+            if (!$activity) {
+                $activity = TripActivity::whereSlug($activitySlug)
+                    ->with(["seoSetting", "seoSocialSetting.galleries"])
+                    ->whereAgencyId($agency->id)
+                    ->first();
+                $redisService->set("trip-activity-$activitySlug", $activity);
+                $activity = $redisService->get("trip-activity-$activitySlug");
+            }
             if ($activity) {
                 $this->filterActivities = [$activity->id];
             }
@@ -135,20 +144,26 @@ class Search extends Component
         $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
-            $destination = TripDestination::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries"])
-                ->where(
-                    [
-                        'slug' => $this->destinationChildSlug ? $this->destinationChildSlug : $this->destinationSlug,
-                        'agency_id' => $agency->id,
-                    ]
-                )
-                ->select('id', 'name', 'slug', 'description', 'parent_id')
-                ->first();
+            $destinationSlug = $this->destinationChildSlug ? $this->destinationChildSlug : $this->destinationSlug;
+            $destination = $redisService->get("trip-destination-$destinationSlug");
+            if (!$destination) {
+                $destination = TripDestination::query()
+                    ->with(["seoSetting", "seoSocialSetting.galleries"])
+                    ->where(
+                        [
+                            'slug' => $this->destinationChildSlug ? $this->destinationChildSlug : $this->destinationSlug,
+                            'agency_id' => $agency->id,
+                        ]
+                    )
+                    ->select('id', 'name', 'slug', 'description', 'parent_id')
+                    ->first();
+                $redisService->set("trip-destination-$destinationSlug", $destination);
+                $destination = $redisService->get("trip-destination-$destinationSlug");
+            }
 
-//            if trying to access child destination without parent destination and request param destination is null
+            //            if trying to access child destination without parent destination and request param destination is null
             if ($destination && $destination->parent_id !== null && is_null($this->destinationChildSlug) && is_null(request('destination'))) {
-               abort(404);
+                abort(404);
             }
             if (!$destination) {
                 abort(404);
@@ -167,28 +182,33 @@ class Search extends Component
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
 
-            $seoMataHeader = $destination->seoSetting?: new \stdClass();
+            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
             if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
                 $seoMataHeader->socialSettings = $destination->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            }else{
+            } else {
                 $mapper                = new DefaultSeoMapper();
                 $this->seoMataHeaders  = $mapper->toArray($destination);
             }
         }
 
         if (!empty($this->activitySlug)) {
-            $activity = TripActivity::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries"])
-                ->where(
-                    [
-                        'slug' => $this->activitySlug,
-                        'agency_id' => $agency->id,
-                    ]
-                )
-                ->select('id', 'slug', 'name', 'description')
-                ->first();
+            $activity = $redisService->get("trip-activity-$this->activitySlug");
+            if (!$activity) {
+                $activity = TripActivity::query()
+                    ->with(["seoSetting", "seoSocialSetting.galleries"])
+                    ->where(
+                        [
+                            'slug' => $this->activitySlug,
+                            'agency_id' => $agency->id,
+                        ]
+                    )
+                    ->select('id', 'slug', 'name', 'description')
+                    ->first();
+                $redisService->set("trip-activity-$this->activitySlug", $activity);
+                $activity = $redisService->get("trip-activity-$this->activitySlug");
+            }
 
             if (is_null($activity)) {
                 abort(404);
@@ -201,17 +221,19 @@ class Search extends Component
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
             }
-            $seoMataHeader = $activity->seoSetting?: new \stdClass();
+            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
             if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
                 $seoMataHeader->socialSettings = $activity->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            }else{
+            } else {
                 $mapper          = new DefaultSeoMapper();
                 $this->seoMataHeaders  = $mapper->toArray($activity);
             }
         }
 
+        $this->destinations = $redisService->get("destinations");
+        if (!$this->destinations) {
             $this->destinations = TripDestination::query()
                 ->where('agency_id', $agency->id)
                 ->where('parent_id', null)
@@ -230,6 +252,12 @@ class Search extends Component
                 ->get()
                 ->sortByDesc('created_by');
 
+            $redisService->set("destinations", $this->destinations);
+            $this->destinations = $redisService->get("destinations");
+        }
+
+        $this->durations = $redisService->get("duration_days_value");
+        if (!$this->durations) {
             $this->durations = Trip::query()
                 ->where('agency_id', $agency->id)
                 ->where('duration_value_day', '<>', null)
@@ -239,17 +267,31 @@ class Search extends Component
                 ->groupBy('duration_value_day')
                 ->get()
                 ->pluck('duration_value_day');
+            $redisService->set("duration_days_value", $this->durations);
+            $this->durations = $redisService->get("duration_days_value");
+        }
+
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-
+        $this->activities = $redisService->get("activities-with-count");
+        if (!$this->activities) {
             $this->activities = TripActivity::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
+            $redisService->set("activities-with-count", $this->activities);
+            $this->activities = $redisService->get("activities-with-count");
+        }
 
+        $this->difficultyLevels = $redisService->get("defficulty-levels");
+        if (!$this->difficultyLevels) {
             $this->difficultyLevels = DifficultyLevel::where('agency_id', $agency->id)->withCount(['trips' => function ($builder) {
                 $builder->where('is_published', true);
             }])->get();
+            $redisService->set("defficulty-levels", $this->difficultyLevels);
+            $this->difficultyLevels = $redisService->get("defficulty-levels");
+        }
+        
 
         if (!blank(request('difficulty'))) {
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
@@ -267,7 +309,7 @@ class Search extends Component
     public function render()
     {
         return view('livewire.search', ['trips' => $this->applySearch(), "params" => $this->params, 'monthLists' => $this->getMonthlyTripCounts()])
-            ->layout('components.layouts.app', ['title'=>$this->title]);
+            ->layout('components.layouts.app', ['title' => $this->title]);
     }
 
     private function applySearch()
@@ -303,8 +345,8 @@ class Search extends Component
             })->when(!empty($this->filterDates), function ($query) {
                 $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
-                $endOfMonth = Carbon::parse($year. '-'. $month . '-01')->endOfMonth()->format('Y-m-d');
-                $startOfMonth = Carbon::parse($year. '-'. $month . '-01')->startOfMonth()->format('Y-m-d');
+                $endOfMonth = Carbon::parse($year . '-' . $month . '-01')->endOfMonth()->format('Y-m-d');
+                $startOfMonth = Carbon::parse($year . '-' . $month . '-01')->startOfMonth()->format('Y-m-d');
                 $query->whereHas('dates', function ($q) use ($year, $month, $endOfMonth, $startOfMonth) {
                     $this->applyDateFilter($q, $year, $month, $endOfMonth, $startOfMonth);
                 });
