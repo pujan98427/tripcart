@@ -31,10 +31,11 @@ class EmailTemplateFormattingService
             }
             if($entry->resourceable_type==CustomPayment::class){
                 $formattedEmailContent = static::replaceEmailCustomPaymentKeyWords($entry);
+                static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
             }else{
                 $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-            }
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
+                static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
+            }            
         }
         
     }
