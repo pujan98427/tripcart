@@ -246,6 +246,7 @@ abstract class ActionRequest
      */
     protected function DecryptToken(string $token, JWK $decryptingKey, JWK $signatureVerificationKey): string
     {
+        \Log::info('Decryption initiated');
         $jwe = $this->jweLoader->loadAndDecryptWithKey($token, $decryptingKey, $recipient);
         $jws = $this->jwsLoader->loadAndVerifyWithKey($jwe->getPayload(), $signatureVerificationKey, $signature);
         $token = $jws->getPayload();

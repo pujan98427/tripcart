@@ -13,8 +13,10 @@ class Payment extends ActionRequest
 {
     public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
     {
+        set_time_limit(60);
         try {
 
+            \Log::info('HBL Payment Gateway Entry');
             $now = Carbon::now();
             $orderNo = $now->getPreciseTimestamp(3);
 
@@ -61,11 +63,13 @@ class Payment extends ActionRequest
             ];
 
             $stringPayload = json_encode($payload);
+            \Log::info('Initiate getting keys');
             $signingKey = $this->GetPrivateKey($hbl->getConfig('merchantSigningPrivateKey'));
             $encryptingKey = $this->GetPublicKey($hbl->getConfig('pacoEncryptionPublicKey'));
 
             $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
 
+            \Log::info('Payload encryption completed');
             //third-party http client https://github.com/guzzle/guzzle
 
             $response = $this->client->post('api/1.0/Payment/prePaymentUi', [
@@ -77,9 +81,12 @@ class Payment extends ActionRequest
                 'body' => $body,
             ]);
 
+            \Log::info('Response received successfully');
             $responseContent = $response->getBody()->getContents();
+            \Log::info('Response body received successfully');
             $decryptingKey = $this->GetPrivateKey($hbl->getConfig('merchantDecryptionPrivateKey'));
             $signatureVerificationKey = $this->GetPublicKey($hbl->getConfig('pacoSigningPublicKey'));
+            \Log::info('Received keys for decryption');
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
         } catch (Exception $e) {
