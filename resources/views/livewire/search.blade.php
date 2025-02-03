@@ -126,7 +126,7 @@
                                     <div class="mt-4">
                                         <div class="duration-section">
                                             <div class="pr-[18px] pl-[7px]">
-                                                <div class="durationSlider" wire:ignore></div>
+                                                <div class="durationSlider" wire:change="handleScrollToTop" wire:ignore></div>
                                             </div>
                                             <div
                                                 class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
@@ -174,7 +174,7 @@
                                         <li class="flex gap-3 items-center justify-between">
                                             <label class="inline-flex gap-3 items-center" for="{{ $month['date'] }}">
                                                 <span class="relative flex items-center rounded-full cursor-pointer">
-                                                    <input type="radio" wire:model.live="filterDates" type="radio"
+                                                    <input type="radio" wire:model.live="filterDates" wire:change="handleScrollToTop"  type="radio"
                                                         name="filterDate" id="{{ $month['date'] }}"
                                                         value="{{ $month['date'] }}"
                                                         class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))]" />
@@ -222,7 +222,7 @@
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     <div class="price-section mt-4">
                                         <div class="pr-[18px] pl-[7px]">
-                                            <div class="priceSlider" wire:ignore></div>
+                                            <div class="priceSlider" wire:change="handleScrollToTop" wire:ignore></div>
                                         </div>
 
                                         <?php $minPrice = $minPrice ?? 0;
@@ -277,7 +277,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
-                                                        <input wire:model.live="parentFilterDestinations"
+                                                        <input wire:model.live="parentFilterDestinations" wire:change="handleScrollToTop"
                                                             value="{{ $destination->id }}"
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
@@ -299,7 +299,7 @@
                                                         <div class="flex items-center justify-between">
                                                             <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
-                                                                    <input wire:model.live="filterDestinations"
+                                                                    <input wire:model.live="filterDestinations" wire:change="handleScrollToTop"
                                                                         value="{{ $childDestination->id }}"
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
@@ -368,7 +368,7 @@
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox" type="checkbox"
-                                                        wire:model.live="filterActivities"
+                                                        wire:model.live="filterActivities" wire:change="handleScrollToTop"
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -390,7 +390,7 @@
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
                                                         <input class="hidden simple-checkbox" type="checkbox"
-                                                            wire:model.live="filterActivities"
+                                                            wire:model.live="filterActivities" wire:change="handleScrollToTop"
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
@@ -449,7 +449,7 @@
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterDifficultyLevels"
+                                                    <input wire:model.live="filterDifficultyLevels" wire:change="handleScrollToTop"
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
                                                         {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
@@ -573,7 +573,7 @@
                                                     <div class="mt-4">
                                                         <div class="duration-section">
                                                             <div class="pr-[18px] pl-[7px]">
-                                                                <div class="durationSlider" wire:ignore></div>
+                                                                <div class="durationSlider" wire:change="handleScrollToTop" wire:ignore></div>
                                                             </div>
                                                             <div
                                                                 class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
@@ -623,7 +623,7 @@
                                                     x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
-                                                            <div class="priceSlider" wire:ignore></div>
+                                                            <div class="priceSlider" wire:change="handleScrollToTop" wire:ignore></div>
                                                         </div>
                                                         <div
                                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
@@ -682,7 +682,7 @@
                                                                     <div class="inline-flex items-center">
                                                                         <span class="inline-flex items-center">
                                                                             <input class="hidden simple-checkbox"
-                                                                                wire:model.live="parentFilterDestinations"
+                                                                                wire:model.live="parentFilterDestinations" wire:change="handleScrollToTop"
                                                                                 value="{{ $destination->id }}"
                                                                                 type="checkbox"
                                                                                 id="{{ $destination->slug }}-mobile" />
@@ -709,7 +709,7 @@
                                                                                     <span
                                                                                         class="inline-flex items-center">
                                                                                         <input
-                                                                                            wire:model.live="filterDestinations"
+                                                                                            wire:model.live="filterDestinations" wire:change="handleScrollToTop"
                                                                                             value="{{ $childDestination->id }}"
                                                                                             class="hidden simple-checkbox"
                                                                                             type="checkbox"
@@ -776,7 +776,7 @@
                                                                 <div class="inline-flex items-center">
                                                                     <span class="inline-flex items-center">
                                                                         <input class="hidden simple-checkbox"
-                                                                            wire:model.live="filterActivities"
+                                                                            wire:model.live="filterActivities" wire:change="handleScrollToTop"
                                                                             value="{{ $activity->id }}"
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
@@ -928,7 +928,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="p-6 space-y-6 shadow-2 rounded-3xl w-full my-6" wire:loading>
+                    <div class="p-6 space-y-6 shadow-2 rounded-3xl w-full my-6" wire:loading >
                         @for ($i = 0; $i < 4; $i++)
                             <div class=" flex md:flex-row flex-col gap-6 animate-pulse  ">
                                 <div class="md:max-w-[321px] rounded-2xl w-full bg-gray-300"></div>
@@ -951,7 +951,7 @@
                             </div>
                         @endfor
                     </div>
-                    <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove>
+                    <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove  >
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
                             {{ $trips->total() > 1 ? $translations['tours'] : $translations['Tour'] }}
@@ -1415,6 +1415,7 @@
             Livewire.dispatch('set-filter-prices', {
                 filterPrices: values,
             });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
@@ -1437,5 +1438,13 @@
             });
             Livewire.dispatch('clear-filters');
         }
+       const handleScrollToTop = () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            Livewire.on('scrollToTopEvent', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
     </script>
 @endpush
