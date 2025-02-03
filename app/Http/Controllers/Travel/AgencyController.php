@@ -389,7 +389,12 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
-        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type', ContactNumberType::WHATSAPP->value)->first();
+        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type',
+            ContactNumberType::WHATSAPP->value)->first();
+        $whatsAppInfo->photo = $whatsAppInfo->galleryable->image;
+        $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable->image->full_path);
+
+
         return ApiResponse::successObject([
             'inquiryForm'      => $inquiryForm,
             'soldOutForm'      => $soldOutForm,
