@@ -21,6 +21,7 @@ use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
 use App\Notifications\Client\AccountCreationNotification;
+use App\Notifications\Client\DuePayment;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
@@ -94,15 +95,13 @@ class PaymentController extends Controller
         $payment = Payment::with('booking.trip')->where('id', $paymentId)->firstOrFail();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
+        if (!$paymentDetail && isset($payment->booking->trip->slug)) {
+            return redirect(route('trip.detail', $payment->booking->trip->slug));
+        }
+
 //        if payment is due payment, then update the booking as paid and redirect to client dashboard
         if ($paymentDetail && $paymentDetail->is_due_payment) {
-            $booking = $paymentDetail->booking;
-//            remove paying_due_amount flag
-            unset($booking->paying_due_amount);
-            $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
-            session()->flash('success', 'Your payment has been successfully completed.');
-
-            return redirect()->to(route('client.dashboard'));
+            return $this->handleDuePaymentSuccess($paymentDetail);
         }
 
         // update CouponUseLog status
@@ -120,9 +119,6 @@ class PaymentController extends Controller
         }
 
         $agency = agency();
-        if (!$paymentDetail && isset($payment->booking->trip->slug)) {
-            return redirect(route('trip.detail', $payment->booking->trip->slug));
-        }
         $booking = Booking::with(['trip', 'travellers', 'bookingDate', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
@@ -142,7 +138,6 @@ class PaymentController extends Controller
 
             // if payment is PayPal or Stripe or Nabil Bank and deposit amount is 0(means full payment), then update the booking as paid
             $paymentGatewayType = $paymentDetail->paymentGateway->type;
-
             if ((in_array($paymentGatewayType->value, ["paypal", "stripe", "nabil_bank", "cybersource", "authorize_net"]))) {
                 $booking->paid_amount = $booking->deposit_amount;
                 if ($booking->deposit_amount == 0) {
@@ -272,5 +267,51 @@ class PaymentController extends Controller
             Log::error('Error decoding payment id', ['error' => $e->getMessage()]);
             return null;
         }
+    }
+
+    /**
+     * @param  Payment  $paymentDetail
+     * @return View
+     */
+    private function handleDuePaymentSuccess(Payment $payment): View
+    {
+        $booking = $payment->booking;
+//            remove paying_due_amount flag
+        unset($booking->paying_due_amount);
+        $booking->update(['is_payment_settled' => 1, 'paid_amount' => $booking->amount]);
+        $agency = agency();
+        $currency = $agency->currency;
+        $paymentProcessor = PaymentGateway::where('id', $payment->payment_gateway_id)->select('name','id')->first();
+        $paymentLabelData = PaymentLabel::where('payment_gateway_id', $paymentProcessor->id)->where('agency_id', $agency->id)->first();
+        if ($paymentLabelData) {
+            $paymentLabel = $paymentLabelData->payment_label;
+        }else{
+            $paymentLabel = $paymentProcessor->name;
+        }
+        $trip = $booking->trip;
+
+        $endsOn = Carbon::parse($booking->starts_at);
+
+        if (strtolower($trip->duration_type) === 'day') {
+            $endsOn->addDays($trip->duration_value_day - 1);
+        } else {
+            $endsOn->addHours($trip->duration_value_day - 1);
+        }
+
+//        fire DuePayment notification$notificationData = [
+        $notificationData = [
+            $booking->leadTraveller->full_name,
+            $payment,
+            $booking,
+            $paymentLabel,
+            $endsOn,
+            $trip,
+            $currency
+        ];
+
+        $booking->leadTraveller->notify(new DuePayment(...$notificationData));
+        $booking->agency->user->notify(new DuePayment(...array_merge($notificationData, ['admin'])));
+
+        return \view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
     }
 }
