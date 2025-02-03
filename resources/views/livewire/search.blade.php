@@ -59,21 +59,6 @@
         .noUi-handle .noUi-active {
             cursor: grabbing;
         }
-
-        .filter-content {
-            overflow-y: hidden;
-            max-height: 1500px !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-
-        .filter-content.hide {
-            max-height: 0 !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
     </style>
     @stack('styles')
 @endassets
@@ -127,8 +112,15 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDuration ? '' : 'hide'">
+                            <div class="transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                x-show="activeDuration" x-cloak
+                                x-transition:enter="ease-out duration-300"
+                               x-transition:enter-start="opacity-0 scale-y-75"
+                               x-transition:enter-end="opacity-100 scale-y-100"
+                               x-transition:leave="ease-in duration-200"
+                               x-transition:leave-start="opacity-100 scale-y-100"
+                               x-transition:leave-end="opacity-0 scale-y-75">
+                               <ul class="mt-4 date-list-wrapper space-y-6">
                                 <div class="mt-4">
                                     <div class="duration-section">
                                         <div class="pr-[18px] pl-[7px]">
@@ -167,8 +159,14 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDate ? '' : 'hide'">
+                            <div class="overflow-hidden transition-all text-tc_sm filter-content  ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                 x-show="activeDate" x-cloak
+                                 x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
                                 <ul class="mt-4 date-list-wrapper space-y-6">
                                     @foreach ($monthLists as $key => $month)
                                         <li class="flex gap-3 items-center justify-between">
@@ -211,8 +209,16 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                                :class="activePrice ? '' : 'hide'">
+                            <div class="transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
+                                x-show="activePrice" x-cloak
+                                x-transition:enter="ease-out duration-300"
+                               x-transition:enter-start="opacity-0 scale-y-75"
+                               x-transition:enter-end="opacity-100 scale-y-100"
+                               x-transition:leave="ease-in duration-200"
+                               x-transition:leave-start="opacity-100 scale-y-100"
+                               x-transition:leave-end="opacity-0 scale-y-75">
+                               <ul class="mt-4 date-list-wrapper space-y-6"
+                                >
                                 <div class="price-section mt-4">
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
@@ -252,8 +258,14 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDestination ? '' : 'hide'">
+                            <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                              x-show="activeDestination" x-cloak
+                                x-transition:enter="ease-out duration-300"
+                               x-transition:enter-start="opacity-0 scale-y-75"
+                               x-transition:enter-end="opacity-100 scale-y-100"
+                               x-transition:leave="ease-in duration-200"
+                               x-transition:leave-start="opacity-100 scale-y-100"
+                               x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 destination-list">
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
@@ -327,8 +339,14 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeActivities ? '' : 'hide'">
+                            <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                 x-show="activeActivities" x-cloak
+                                x-transition:enter="ease-out duration-300"
+                               x-transition:enter-start="opacity-0 scale-y-75"
+                               x-transition:enter-end="opacity-100 scale-y-100"
+                               x-transition:leave="ease-in duration-200"
+                               x-transition:leave-start="opacity-100 scale-y-100"
+                               x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 activity-list">
                                     @php
                                         $activityLimit = 0;
@@ -415,8 +433,14 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDifficulty ? '' : 'hide'">
+                            <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                x-show="activeDifficulty" x-cloak
+                                x-transition:enter="ease-out duration-300"
+                               x-transition:enter-start="opacity-0 scale-y-75"
+                               x-transition:enter-end="opacity-100 scale-y-100"
+                               x-transition:leave="ease-in duration-200"
+                               x-transition:leave-start="opacity-100 scale-y-100"
+                               x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 difficulty-list">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
@@ -476,9 +500,12 @@
                         <div class="flex gap-4 min-[1200px]:hidden items-center justify-between py-4">
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex px-6 text-tc_xs">
-                                    <span>
-                                        <x-svgs.FilterSvg />
+                                    class="py-[11px] mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
+                                    <span class="space-y-0.5 text-center">
+                                        {{-- <x-svgs.FilterSvg /> --}}
+                                        <span class="block w-5 mx-auto transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 h-0.5 bg-[rgb(var(--base-color-50))] " ></span>
+                                        <span class="block w-3 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
+                                        <span class="block w-1 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
                                     </span>
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
@@ -523,8 +550,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDuration ? '' : 'hide'">
+                                                <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                     x-show="activeDuration" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4">
                                                         <div class="duration-section">
                                                             <div class="pr-[18px] pl-[7px]">
@@ -565,8 +598,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
-                                                    :class="activePrice ? '' : 'hide'">
+                                                <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
+                                                    x-show="activePrice" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
@@ -607,8 +646,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all duration-[350ms] filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDestination ? '' : 'hide'">
+                                                <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                     x-show="activeDestination" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 destination-list">
                                                         @if (count($destinations))
                                                             @foreach ($destinations as $destination)
@@ -693,8 +738,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeActivities ? '' : 'hide'">
+                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                     x-show="activeActivities" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 activities-list">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
@@ -744,8 +795,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDate ? '' : 'hide'">
+                                                <div class="overflow-hidden transition-all text-tc_sm filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                   x-show="activeDate" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
@@ -782,8 +839,14 @@
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
-                                                <div class="overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    :class="activeDifficulty ? '' : 'hide'">
+                                                <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    x-show="activeDifficulty" x-cloak
+                                                    x-transition:enter="ease-out duration-300"
+                                                   x-transition:enter-start="opacity-0 scale-y-75"
+                                                   x-transition:enter-end="opacity-100 scale-y-100"
+                                                   x-transition:leave="ease-in duration-200"
+                                                   x-transition:leave-start="opacity-100 scale-y-100"
+                                                   x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 difficulty-list">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -1054,10 +1117,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="md:max-w-[215px] w-full">
-                                                    @if ($trip->defaultPrice)
+                                                    @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-                                                                @if($trip->type!="single day")
+                                                                @if($trip->type!="single day" && $trip->duration_value_day)
                                                                     <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['Price/day'] }}
                                                                     </p>
@@ -1069,9 +1132,13 @@
                                                                 @endif
                                                                 <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
                                                                     @if($trip->type=="single day")
-                                                                        {{ $translations['Duration'] }}
+                                                                        @if ($trip->hours || $trip->minutes)
+                                                                            {{ $translations['Duration'] }}
+                                                                        @endif
                                                                     @else
-                                                                        {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
+                                                                        @if ($trip->duration_value_day)
+                                                                            {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
+                                                                        @endif
                                                                     @endif
                                                                 </p>
                                                                 <p class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">

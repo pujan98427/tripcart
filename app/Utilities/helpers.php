@@ -561,12 +561,11 @@ if (!function_exists('agency')) {
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
             if (!$agency) {
-                if (isDevEnv()) {
-                    $cacheService->updateCache(Agency::first());
-                } else {
+                $agency = Agency::filterByDomain()->first();
+                if($agency){
                     $cacheService->updateCache(Agency::filterByDomain()->first());
-                }
-                $agency = $redisService->get('agency');
+                    $agency = $redisService->get('agency');
+                }  
             }
             if (!$agency) {
                 return null;
@@ -662,8 +661,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
-        return str_contains(hostOrigin(), '127.') || env('APP_ENV', 'local') == 'local';
+        return str_contains(hostOrigin(), '127.');
     }
 }
 if (!function_exists('booleanValToNum')) {
@@ -685,7 +683,7 @@ if (!function_exists('currentSubscription')) {
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
-        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
+        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }
 

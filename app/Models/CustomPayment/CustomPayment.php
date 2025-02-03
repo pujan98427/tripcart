@@ -2,6 +2,7 @@
 
 namespace App\Models\CustomPayment;
 
+use App\Models\Trip;
 use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -37,5 +38,9 @@ class CustomPayment extends Model
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
+    }
+    public function trip(): BelongsTo
+    {
+        return $this->belongsTo(Trip::class);
     }
 }

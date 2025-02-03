@@ -68,7 +68,7 @@ class TripController extends Controller
 
     public function basicList(){
         try {
-            $trips = Trip::filterByUserAgency()->select('name', 'slug')->orderBy('name')->get();
+            $trips = Trip::filterByUserAgency()->select('name', 'slug')->where('is_published',1)->where('is_active',1)->where('initial_factory',0)->orderBy('name')->get();
             return ApiResponse::success($trips);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);

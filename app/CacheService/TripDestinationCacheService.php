@@ -35,21 +35,9 @@ class TripDestinationCacheService extends BaseCacheService
      * @param $destination
      * @return void
      */
-    public function updateCacheBySlug($agencyId, $slug): void
-    {
-        $destination = TripDestination::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries"])
-                ->where(
-                    [
-                        'slug' => $slug,
-                        'agency_id' => $agencyId
-                    ]
-                )
-                ->first();
-        $this->updateCache($destination);
-    }
     public function updateCache($destination): void
     {
+        $this->redisService->set("trip-destination-$destination->slug", $destination->load(["seoSetting", "seoSocialSetting.galleries"]));
         $this->redisService->set($destination->slug, $destination);
         $this->agencyTripDestinations($destination->agency_id);
         $destinationDetails = $this->destinationService->destinationDetail($destination);
@@ -82,7 +70,7 @@ class TripDestinationCacheService extends BaseCacheService
         }])
         ->get()
         ->sortByDesc('created_by');
-        $this->redisService->set("trip-destinations", $destinations);
+        $this->redisService->set("destinations", $destinations);
     }
     
     public function separateRelations($destination): void

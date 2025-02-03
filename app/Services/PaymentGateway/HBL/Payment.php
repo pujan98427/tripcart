@@ -13,7 +13,6 @@ class Payment extends ActionRequest
 {
     public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
     {
-        set_time_limit(60);
         try {
 
             $now = Carbon::now();
