@@ -67,6 +67,7 @@ class Payment extends ActionRequest
             $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);
             $encryptingKey = $this->GetPublicKey($pacoEncryptionPublicKey);
 
+            \Log::info("Initiate payload encryption");
             $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
 
             \Log::info('Payload encryption completed');
