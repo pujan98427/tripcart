@@ -361,6 +361,7 @@ class Search extends Component
             })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
+            $this->handleScrollToTop();
     }
 
     private function applyDateFilter($query, $year, $month, $endOfMonth, $startOfMonth): void
@@ -432,7 +433,12 @@ class Search extends Component
             $builder->where('is_published', true);
         }]);
     }
-
+    public function handleScrollToTop()
+    {
+        $this->dispatch('scrollToTopEvent');
+    }
+    
+    
     public function updated()
     {
         $this->resetPage();
