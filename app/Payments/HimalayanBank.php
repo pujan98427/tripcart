@@ -26,7 +26,11 @@ class HimalayanBank extends Payment
         SecurityData::$EncryptionKeyId = $this->config['encryptionKeyId'];
         $hblPayment = new HBLPayment();
         $joseResponse = $hblPayment->ExecutePaymentNow(
-            $this,
+            $this->config['officeId'],
+            $this->config['merchantSigningPrivateKey'],
+            $this->config['merchantDecryptionPrivateKey'],
+            $this->config['pacoSigningPublicKey'],
+            $this->config['pacoEncryptionPublicKey'],
             $currency,
             $amount,
             $redirectUrls['success_url'],
