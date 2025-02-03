@@ -86,7 +86,7 @@
                             </strong>
 
                             <div>
-                                <button onclick="clearFilters()"
+                                <button onclick="clearFilters()" area-label="clear filters"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                     {{ $translations['Clear all'] }}
                                 </button>

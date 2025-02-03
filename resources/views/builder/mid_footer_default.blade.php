@@ -31,6 +31,8 @@
                                             <img
                                                 loading="lazy"
                                                 alt="Logo"
+                                                 width="{{ $logoMaxWidth }}"
+                                                height="40px"
                                                 class="mx-auto "
                                                 src="{{ $siteLogo }}"
                                             />

@@ -44,7 +44,7 @@
                 class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto"
             >
                 <button
-                    type="button"
+                    type="button" aria-label="button"
                     class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
                     @click="prevMonth()"
                 >
@@ -71,7 +71,7 @@
                     <span x-text="year" class="ml-1"></span>
                 </div>
                 <button
-                    type="button"
+                    type="button" aria-label="button"
                     class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
                     @click="nextMonth()"
                 >

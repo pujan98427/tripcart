@@ -501,7 +501,7 @@ $tripTitle = $trip['title']. ' - '.  ($trip['type'] == "single day" ?''  : $trip
                     class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
                     <h2 class="text-tc_2xl filter-title">{{ $translations['Booking'] }}</h2>
 
-                    <button class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
+                    <button aria-label="button" class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
                         x-on:click="toggleDate = !toggleDate; resetData()">
                         <x-svgs.CrossSvg />
                     </button>
