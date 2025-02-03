@@ -147,10 +147,11 @@ class CustomPaymentController extends Controller
             }
             $paymentGateway = $this->customPaymentService->paymentGateway($payment);
             $travelerDetail= $payment->bookingTraveler?$payment->bookingTraveler:$payment->invoiceTraveler;
+            $honorific = $travelerDetail->honorific??'';
             return view('custom-payment.success', [
                 'payment' => $payment,
                 'traveler_detail' => [
-                    'name'=>trim("$travelerDetail->honorific $travelerDetail->first_name  $travelerDetail->last_name"),
+                    'name'=>trim("$honorific $travelerDetail->first_name  $travelerDetail->last_name"),
                     'email'=>$travelerDetail->email
                 ],
                 'type' => $bookingType,
