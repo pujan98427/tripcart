@@ -120,7 +120,7 @@ class Search extends Component
                     ->with(["seoSetting", "seoSocialSetting.galleries"])
                     ->whereAgencyId($agency->id)
                     ->first();
-                $redisService->set("trip-activity-$activitySlug", $prices);
+                $redisService->set("trip-activity-$activitySlug", $activity);
                 $activity = $redisService->get("trip-activity-$activitySlug");
             }
             if ($activity) {
