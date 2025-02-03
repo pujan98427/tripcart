@@ -81,7 +81,7 @@ export const customPayment = defineStore("customPayment", () => {
     const currency = computed(() => {
         const currencDetails= authStore?.user?.currencDetails ?? {};
         if(currencDetails){
-            return `${currencDetails.code.toUpperCase()}${currencDetails.symbol}`
+            return `${currencDetails.symbol}`
         }
         return '';
     });

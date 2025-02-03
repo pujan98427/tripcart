@@ -12,7 +12,6 @@ use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 
 class CustomPaymentController extends Controller
