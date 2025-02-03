@@ -11,7 +11,7 @@ use Exception;
 
 class Payment extends ActionRequest
 {
-    public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
+    public function ExecutePaymentNow($officeId, $merchantSigningPrivateKey, $merchantDecryptionPrivateKey, $pacoSigningPublicKey, $pacoEncryptionPublicKey, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
     {
         set_time_limit(60);
         try {
@@ -26,7 +26,7 @@ class Payment extends ActionRequest
                     "requestDateTime" => $now->utc()->format('Y-m-d\TH:i:s.v\Z'),
                     "language" => "en-US",
                 ],
-                "officeId" => $hbl->getConfig('officeId'),
+                "officeId" => $officeId,
                 "orderNo" => $orderNo,
                 "productDescription" => "Booking",
                 "paymentType" => "CC",
@@ -64,8 +64,8 @@ class Payment extends ActionRequest
 
             $stringPayload = json_encode($payload);
             \Log::info('Initiate getting keys');
-            $signingKey = $this->GetPrivateKey($hbl->getConfig('merchantSigningPrivateKey'));
-            $encryptingKey = $this->GetPublicKey($hbl->getConfig('pacoEncryptionPublicKey'));
+            $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);
+            $encryptingKey = $this->GetPublicKey($pacoEncryptionPublicKey);
 
             $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
 
@@ -84,8 +84,8 @@ class Payment extends ActionRequest
             \Log::info('Response received successfully');
             $responseContent = $response->getBody()->getContents();
             \Log::info('Response body received successfully');
-            $decryptingKey = $this->GetPrivateKey($hbl->getConfig('merchantDecryptionPrivateKey'));
-            $signatureVerificationKey = $this->GetPublicKey($hbl->getConfig('pacoSigningPublicKey'));
+            $decryptingKey = $this->GetPrivateKey($merchantDecryptionPrivateKey);
+            $signatureVerificationKey = $this->GetPublicKey($pacoSigningPublicKey);
             \Log::info('Received keys for decryption');
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
