@@ -17,9 +17,9 @@ class DomainValidation
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $domain = domainName();
         $agency = agency();
         if (isDevEnv()) {
+            dd('here');
             return $agency?$next($request):Redirect::to(env('APP_URL'));
         }
         $available_domains = [];
