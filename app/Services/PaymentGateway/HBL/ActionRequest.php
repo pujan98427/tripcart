@@ -207,6 +207,7 @@ abstract class ActionRequest
      */
     protected function EncryptPayload(string $payload, JWK $signingKey, JWK $encryptingKey): string
     {
+        \Log::info("Payload encryption initiated");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jws = $this->jwsBuilder
             ->create()
@@ -217,6 +218,7 @@ abstract class ActionRequest
             ])
             ->build();
 
+        \Log::info("One step encryption completed");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jwe = $this->jweBuilder
             ->create()
@@ -229,7 +231,8 @@ abstract class ActionRequest
             ])
             ->addRecipient($encryptingKey)
             ->build();
-
+        
+        \Log::info("Payload encryption completed");
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
 
@@ -246,6 +249,7 @@ abstract class ActionRequest
      */
     protected function DecryptToken(string $token, JWK $decryptingKey, JWK $signatureVerificationKey): string
     {
+        \Log::info('Decryption initiated');
         $jwe = $this->jweLoader->loadAndDecryptWithKey($token, $decryptingKey, $recipient);
         $jws = $this->jwsLoader->loadAndVerifyWithKey($jwe->getPayload(), $signatureVerificationKey, $signature);
         $token = $jws->getPayload();

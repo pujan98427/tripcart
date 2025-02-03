@@ -5,17 +5,12 @@ namespace App\Services\Email;
 use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
-use App\Models\Bookkeeping;
 use App\Models\CustomPayment\CustomBooking;
 use App\Models\CustomPayment\CustomPayment;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
 use App\Models\EmailSequenceGlobal;
-use App\Models\ExtraServiceItem;
-use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
-use App\Models\Trip;
-use App\Models\TripPriceCategory;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Blade;
@@ -34,12 +29,8 @@ class EmailTemplateFormattingService
             }else{
                 $globalEmailSequence = null;
             }
-            if($entry->resourceable_type==CustomPayment::class){
-                $formattedEmailContent = static::replaceEmailCustomPaymentKeyWords($entry);
-            }else{
-                $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-            }
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
+            $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
         }
         
     }
@@ -389,8 +380,9 @@ class EmailTemplateFormattingService
      */
     public static function getFormattedEmailContent($entry, $user)
     {
-        $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
-
-        return $formattedEmailContent;
+        if($entry->resourceable_type==CustomPayment::class){
+            return static::replaceEmailCustomPaymentKeyWords($entry);
+        } 
+        return static::replaceEmailKeyWords($user, $entry);
     }
 }

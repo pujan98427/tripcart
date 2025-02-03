@@ -53,7 +53,7 @@
     @if($lead_traveler)
     <div class="border-b border-base-30 my-8"></div>
     <p>
-        <strong class="text-tc_xl text-base-100">Traveller</strong>
+        <strong class="text-tc_xl text-base-100">Traveller 1</strong>
         <span class="text-tc_xl">(Lead Traveller)</span>
     </p>
     <div class="border-b border-base-30 mt-4 mb-6"></div>
@@ -81,7 +81,7 @@
     @if($general_traveler)
     <div class="border-b border-base-30 my-8"></div>
     <p>
-        <strong class="text-tc_xl text-base-100">Traveller 1</strong>
+        <strong class="text-tc_xl text-base-100">Traveller 2</strong>
     </p>
     <div class="border-b border-base-30 mt-4 mb-6"></div>
     <div class="flex">

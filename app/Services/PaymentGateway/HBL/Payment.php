@@ -11,10 +11,12 @@ use Exception;
 
 class Payment extends ActionRequest
 {
-    public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
+    public function ExecutePaymentNow($officeId, $merchantSigningPrivateKey, $merchantDecryptionPrivateKey, $pacoSigningPublicKey, $pacoEncryptionPublicKey, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
     {
+        set_time_limit(60);
         try {
 
+            \Log::info('HBL Payment Gateway Entry');
             $now = Carbon::now();
             $orderNo = $now->getPreciseTimestamp(3);
 
@@ -24,7 +26,7 @@ class Payment extends ActionRequest
                     "requestDateTime" => $now->utc()->format('Y-m-d\TH:i:s.v\Z'),
                     "language" => "en-US",
                 ],
-                "officeId" => $hbl->getConfig('officeId'),
+                "officeId" => $officeId,
                 "orderNo" => $orderNo,
                 "productDescription" => "Booking",
                 "paymentType" => "CC",
@@ -61,11 +63,14 @@ class Payment extends ActionRequest
             ];
 
             $stringPayload = json_encode($payload);
-            $signingKey = $this->GetPrivateKey($hbl->getConfig('merchantSigningPrivateKey'));
-            $encryptingKey = $this->GetPublicKey($hbl->getConfig('pacoEncryptionPublicKey'));
+            \Log::info('Initiate getting keys');
+            $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);
+            $encryptingKey = $this->GetPublicKey($pacoEncryptionPublicKey);
 
+            \Log::info("Initiate payload encryption");
             $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
 
+            \Log::info('Payload encryption completed');
             //third-party http client https://github.com/guzzle/guzzle
 
             $response = $this->client->post('api/1.0/Payment/prePaymentUi', [
@@ -77,9 +82,12 @@ class Payment extends ActionRequest
                 'body' => $body,
             ]);
 
+            \Log::info('Response received successfully');
             $responseContent = $response->getBody()->getContents();
-            $decryptingKey = $this->GetPrivateKey($hbl->getConfig('merchantDecryptionPrivateKey'));
-            $signatureVerificationKey = $this->GetPublicKey($hbl->getConfig('pacoSigningPublicKey'));
+            \Log::info('Response body received successfully');
+            $decryptingKey = $this->GetPrivateKey($merchantDecryptionPrivateKey);
+            $signatureVerificationKey = $this->GetPublicKey($pacoSigningPublicKey);
+            \Log::info('Received keys for decryption');
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
         } catch (Exception $e) {

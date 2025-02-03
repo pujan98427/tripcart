@@ -1,6 +1,9 @@
 @extends("layouts.master", [
     "class" => "trip-detail-page " . "trip-id-" . ($tripId)
 ])
+@php
+$tripTitle = $trip['title']. ' - '.  ($trip['type'] == "single day" ?''  : $trip['duration_value_day'] .' '. $translations['Days'] )
+@endphp
 @section("meta")
 @include(
 "frontend.partials.meta-headers",
@@ -81,7 +84,7 @@
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
-                    <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
+                    <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
 
                 {{-- Trip Info Section --}}
 

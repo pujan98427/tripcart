@@ -443,6 +443,7 @@ class Search extends Component
     #[On('clear-filters')]
     public function clearFilters(): void
     {
+        $redisService = new RedisService();
         $this->reset('parentFilterDestinations');
         $this->reset('filterDestinations');
         $this->reset('filterActivities');
@@ -453,7 +454,10 @@ class Search extends Component
         $this->reset('filterDurations');
         $this->reset('filterPrices');
         $this->reset('minPrice');
-        // $this->reset('maxPrice');
+        $price = $redisService->get('trip-prices');
+        if($price){
+            $this->maxPrice = $price->maxPrice;
+        }
         $this->resetPage();
         $this->applySearch();
     }
