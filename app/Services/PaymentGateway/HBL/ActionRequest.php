@@ -207,6 +207,7 @@ abstract class ActionRequest
      */
     protected function EncryptPayload(string $payload, JWK $signingKey, JWK $encryptingKey): string
     {
+        \Log::info("Payload encryption initiated");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jws = $this->jwsBuilder
             ->create()
@@ -229,7 +230,8 @@ abstract class ActionRequest
             ])
             ->addRecipient($encryptingKey)
             ->build();
-
+        
+        \Log::info("Payload encryption completed");
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
 
