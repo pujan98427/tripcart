@@ -29,13 +29,8 @@ class EmailTemplateFormattingService
             }else{
                 $globalEmailSequence = null;
             }
-            if($entry->resourceable_type==CustomPayment::class){
-                $formattedEmailContent = static::replaceEmailCustomPaymentKeyWords($entry);
-                static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
-            }else{
-                $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
-                static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());    
-            }            
+            $formattedEmailContent = static::getFormattedEmailContent($entry, $user);
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
         }
         
     }
@@ -385,8 +380,9 @@ class EmailTemplateFormattingService
      */
     public static function getFormattedEmailContent($entry, $user)
     {
-        $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
-
-        return $formattedEmailContent;
+        if($entry->resourceable_type==CustomPayment::class){
+            return static::replaceEmailCustomPaymentKeyWords($entry);
+        } 
+        return static::replaceEmailKeyWords($user, $entry);
     }
 }
