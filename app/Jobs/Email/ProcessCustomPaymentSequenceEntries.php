@@ -73,7 +73,7 @@ class ProcessCustomPaymentSequenceEntries
             if ($sequence->is_active === 0) {
                 return;
             }
-            $time = DelayDateTimeService::timestamp(now())->specifyTime(1)->generate('minute');
+            $time = DelayDateTimeService::timestamp(now())->specifyTime($key+1)->generate('minute');
             if ($create_sequence) {
                 $extraBookingInfo = [];
                 if ($this->type == 'booking') {
