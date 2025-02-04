@@ -68,7 +68,6 @@ class Handler extends ExceptionHandler
                 return ApiResponse::error([], $message);
             }
         }
-dd($e);
 
         return parent::render($request, $e);
     }
