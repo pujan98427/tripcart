@@ -208,35 +208,29 @@ abstract class ActionRequest
      */
     protected function EncryptPayload(string $payload, JWK $signingKey, JWK $encryptingKey): string
     {
-        \Log::info("Payload encryption initiated");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
-        try {
-            $jws = $this->jwsBuilder
-                ->create()
-                ->withPayload($payload)
-                ->addSignature($signingKey, [
-                    "alg" => SecurityData::$JWSAlgorithm,
-                    "typ" => SecurityData::$TokenType,
-                ])
-                ->build();
+        $jws = $this->jwsBuilder
+            ->create()
+            ->withPayload($payload)
+            ->addSignature($signingKey, [
+                "alg" => SecurityData::$JWSAlgorithm,
+                "typ" => SecurityData::$TokenType,
+            ])
+            ->build();
 
-            \Log::info("One step encryption completed");
-            //used third-party php jwt framework : https://github.com/web-token/jwt-framework
-            $jwe = $this->jweBuilder
-                ->create()
-                ->withPayload($this->jwsCompactSerializer->serialize($jws))
-                ->withSharedProtectedHeader([
-                    "alg" => SecurityData::$JWEAlgorithm,
-                    "enc" => SecurityData::$JWEEncrptionAlgorithm,
-                    "kid" => SecurityData::$EncryptionKeyId,
-                    "typ" => SecurityData::$TokenType,
-                ])
-                ->addRecipient($encryptingKey)
-                ->build();
-        } catch (Exception $e) {
-            \Log::info($e->getMessage());
-        }
-        \Log::info("Payload encryption completed.");
+        //used third-party php jwt framework : https://github.com/web-token/jwt-framework
+        $jwe = $this->jweBuilder
+            ->create()
+            ->withPayload($this->jwsCompactSerializer->serialize($jws))
+            ->withSharedProtectedHeader([
+                "alg" => SecurityData::$JWEAlgorithm,
+                "enc" => SecurityData::$JWEEncrptionAlgorithm,
+                "kid" => SecurityData::$EncryptionKeyId,
+                "typ" => SecurityData::$TokenType,
+            ])
+            ->addRecipient($encryptingKey)
+            ->build();
+
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
 
@@ -253,7 +247,6 @@ abstract class ActionRequest
      */
     protected function DecryptToken(string $token, JWK $decryptingKey, JWK $signatureVerificationKey): string
     {
-        \Log::info('Decryption initiated');
         $jwe = $this->jweLoader->loadAndDecryptWithKey($token, $decryptingKey, $recipient);
         $jws = $this->jwsLoader->loadAndVerifyWithKey($jwe->getPayload(), $signatureVerificationKey, $signature);
         $token = $jws->getPayload();
