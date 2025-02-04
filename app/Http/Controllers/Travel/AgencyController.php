@@ -393,6 +393,7 @@ class AgencyController extends Controller
             ContactNumberType::WHATSAPP->value)->first();
         $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
         if ($whatsAppInfo->photo) {
+            $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
             $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
         }
 
