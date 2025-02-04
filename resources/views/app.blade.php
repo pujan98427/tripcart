@@ -80,6 +80,7 @@
         })(window, document, "clarity", "script", "nbok3vpb87");
     </script>
     <script type="text/javascript">
-        window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+        window.$crisp=[];window.CRISP_WEBSITE_ID="c27d2d31-2d92-4cb8-b918-8a6011d46904";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();
+    </script>
     @endif
 </html>
