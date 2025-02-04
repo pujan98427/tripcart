@@ -24,6 +24,7 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
 import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { switchAgency } from "@/services/auth";
@@ -242,6 +243,12 @@ const allMenuItems = [
         ],
     },
     {
+        type: "LEVEL_1",
+        label: "Customers",
+        icon: UserSvg,
+        to: { name: "customers" },
+       },
+       {
         type: "LEVEL_1",
         label: "Custom Payment",
         icon: PieChartSvg,

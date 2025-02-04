@@ -113,6 +113,7 @@ class EmailTemplateSeeder extends Seeder
             array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
         }
         $this->call([
+            ClientEmailTemplateSeeder::class,
             CustomBookingEmailTemplateSeeder::class
         ]);
     }

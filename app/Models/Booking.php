@@ -91,6 +91,10 @@ class Booking extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
+    }
 
     public function travellers(): HasMany
     {
@@ -125,8 +129,8 @@ class Booking extends Model
         return $this->belongsTo(User::class, 'manually_completed_by');
     }
 
-    public function agency()
+    public function payments(): HasMany
     {
-        return $this->belongsTo(Agency::class);
+        return $this->hasMany(Payment::class);
     }
 }

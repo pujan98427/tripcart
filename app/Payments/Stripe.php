@@ -22,8 +22,8 @@ class Stripe extends Payment
             $this->setConfig();
             \Stripe\Stripe::setApiKey($this->config['secret_key']);
 
-            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
             $payment = $this->createPayment(PaymentStatusType::STARTED);
+            $orderAmount = $this->getPaymentAmount();
 
             $currency  = BookingService::getCurrencyCode($this->booking, false);
             $session = Session::create([
@@ -104,8 +104,8 @@ class Stripe extends Payment
 
     private function verifyAmount(array $response): bool
     {
-        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        if ((float)$response['amount_total'] == (float)$bookingAmount * 100) {
+        $bookingAmount = $this->getPaymentAmount();
+        if (round((float)$response['amount_total'], 2) == round((float)$bookingAmount * 100, 2)) {
             return true;
         }
 

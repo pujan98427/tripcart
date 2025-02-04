@@ -2,7 +2,7 @@
 import { reactive, computed, watch, onMounted, ref } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { getSpecificNavigation } from "@/services/editor";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 const builderStore = useBuilderStore();
@@ -62,7 +62,7 @@ watch(props, () => {
                 >
                     <a
                         v-if="navigation.links && navigation.links.length < 1"
-                        :href="navigation.link"
+                        href="javascript:void(0);"
                         class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:text-[rgb(var(--primary-color-100))]"
                        
                         >{{ navigation.label }}</a
@@ -103,7 +103,7 @@ watch(props, () => {
                                 "
                             >
                                 <a
-                                    :href="secondLevel.link"
+                                    href="javascript:void(0);"
                                     class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
                                 >
                                     {{ secondLevel.label }}
@@ -122,7 +122,7 @@ watch(props, () => {
                                         class="relative group"
                                     >
                                         <a
-                                            :href="thirdLevel.link"
+                                            href="javascript:void(0);"
                                             class="px-3.5 py-2 block hover:text-primary-100"
                                             >{{ thirdLevel.label }}</a
                                         >
@@ -131,7 +131,7 @@ watch(props, () => {
                             </template>
                             <a
                                 v-else
-                                :href="secondLevel.link"
+                                href="javascript:void(0);"
                                 class="px-3.5 py-2 block hover:text-primary-100"
                                 >{{ secondLevel.label }}</a
                             >
@@ -163,7 +163,7 @@ watch(props, () => {
                 >
                     <a
                         v-if="navigation.links && navigation.links.length < 1"
-                        :href="navigation.link"
+                        href="javascript:void(0);"
                         class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-[rgb(var(--header-nav-text-color))]"
                         :class="
                             builderStore.userBlockLayouts[0].identifier ==
@@ -171,8 +171,12 @@ watch(props, () => {
                                 ? 'inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]'
                                 : 'group-hover:text-[rgb(var(--primary-color-100))]'
                            "
-                        >{{ navigation.label }}</a
-                    >
+                        >
+                            <span class="inline-block align-text-top mr-1" v-if="navigation.gid.includes(':id/client')">
+                                <UserCircleSvg />
+                            </span>
+                            {{ navigation.label }}
+                        </a>
                     <span
                         v-else
                         class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] cursor-pointer text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]"
@@ -219,7 +223,7 @@ watch(props, () => {
                                 "
                             >
                                 <a
-                                    :href="secondLevel.link"
+                                    href="javascript:void(0);"
                                     class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
                                 >
                                     {{ secondLevel.label }}
@@ -238,7 +242,7 @@ watch(props, () => {
                                         class="relative group"
                                     >
                                         <a
-                                            :href="thirdLevel.link"
+                                            href="javascript:void(0);"
                                             class="px-3.5 py-2 block hover:text-primary-100"
                                             >{{ thirdLevel.label }}</a
                                         >
@@ -247,7 +251,7 @@ watch(props, () => {
                             </template>
                             <a
                                 v-else
-                                :href="secondLevel.link"
+                                href="javascript:void(0);"
                                 class="px-3.5 py-2 block hover:text-primary-100"
                                 >{{ secondLevel.label }}</a
                             >

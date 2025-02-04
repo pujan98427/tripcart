@@ -66,7 +66,7 @@ class BookingService extends SetterService
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
             'booking_fee'        => (int)$booking_fee,
-            'paid_amount'        => $depositAmount,
+            'paid_amount'        => 0,
             'deposit_amount'     => $depositAmount,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,

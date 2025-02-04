@@ -11,6 +11,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
@@ -502,4 +503,17 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::get('/get-create-meta', [CouponController::class, 'getCreateMeta']);
         Route::post('/delete-coupon', [CouponController::class, 'deleteCoupon']);
     });
+
+    /**
+     * Customer APIs
+     */
+    Route::controller(CustomerController::class)
+        ->prefix('customers')
+        ->as('customers.')
+        ->group(function () {
+            Route::any('/', 'index')->name('index');
+            Route::delete('/{code}', 'destroy')->name('destroy');
+            Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
+        });
+
 });
