@@ -119,7 +119,7 @@ export default [
                 name: "import",
                 component: importFromComponentDir("Components", "Import"),
                 meta: {
-                    title: "Cache",
+                    title: "Import",
                     middleware: [checkPermission],
                     permissions: ["admin_access"],
                 },
