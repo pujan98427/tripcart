@@ -16,6 +16,7 @@ class CustomBooking extends Model
     protected $fillable = ['admin_notes', 'agency_id', 'booking_code','booking_id', 'title', 'description', 'trip_id', 'start_at', 'end_at', 'time', 'max_travelers', 'current_travelers', 'payment_type', 'price', 'payment_flag', 'payment_code', 'is_published'];
     protected $casts = [
         'description' => 'json',
+        'dob' => 'datetime',
     ];
     public function trip(): BelongsTo
     {
