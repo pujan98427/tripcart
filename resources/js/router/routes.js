@@ -215,17 +215,17 @@ let routes = [
         component: importPageFromDir("Customers", "Index"),
         meta: {
             title: "Customers",
-     },
-
-      {
+        },
+    },
+    {
         path: "/bookings/custom-booking",
         name: "custom-booking",
         component: importPageFromDir("Booking", "CustomBooking"),
         meta: {
             title: "Custom Booking",
         },
-      },
-      {
+    },
+    {
         path: "/bookings/custom-booking/:code",
         name: "custom-booking-show",
         component: importPageFromDir("Booking", "CustomBookingShow"),
