@@ -24,6 +24,7 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
 import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { switchAgency } from "@/services/auth";
@@ -32,6 +33,7 @@ import { useAccountStore } from "@/store/account.store";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
+import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
 const { proxy } = getCurrentInstance();
 
@@ -208,8 +210,10 @@ const allMenuItems = [
         icon: BookingSvg,
         permission: "travel_admin | manage_tours",
         activeRoutes: [
-            "booking-report",
             "single-booking-report",
+            "custom-booking",
+            "booking-report",
+            "custom-booking-show",
             "upcoming-tours",
         ],
         submenu: [
@@ -222,6 +226,13 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "Custom Booking",
+                icon: false,
+                to: { name: "custom-booking" },
+                onboarding: false,
+                activeRoutes: ["custom-booking-show"],
+            },
+            {
                 label: "Upcoming Tours",
                 icon: false,
                 to: { name: "upcoming-tours" },
@@ -230,6 +241,19 @@ const allMenuItems = [
                 onboarding: false,
             },
         ],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Customers",
+        icon: UserSvg,
+        to: { name: "customers" },
+       },
+       {
+        type: "LEVEL_1",
+        label: "Custom Payment",
+        icon: PieChartSvg,
+        to: { name: "custom-payment" },
+        activeRoutes: ["custom-payment-create"],
     },
     {
         type: "LEVEL_1",
@@ -290,6 +314,14 @@ const allMenuItems = [
                 description:
                     "A drag-and-drop interface to visually create your website. Access a variety of customization settings and configure your site's SEO settings. You also get access to a predefined library of layouts for every section of your website. You can edit the contents of these layouts as you see fit or add additional blocks to your website.",
                 onboarding: true,
+            },
+            {
+                label: "Customization",
+                icon: false,
+                to: { name: "customization" },
+                title: "Customization",
+                description: "Manage website menus",
+                onboarding: false,
             },
             {
                 label: "Menu",
@@ -560,7 +592,7 @@ onBeforeMount(() => {
                         >
                             <span class="inline-flex items-center gap-3">
                                 <span
-                                    class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
+                                    class="min-w-5 text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
                                 >
                                     <component
                                         :is="item.icon"
@@ -772,17 +804,24 @@ onBeforeMount(() => {
 }
 
 .d-menu-list .layout-submenu {
-    @apply px-4  ml-6 relative;
+    @apply px-4 ml-6 relative;
 
     &:before {
-        @apply absolute content-[''] h-[calc(100%_-_30px)] top-[47%] -left-[4px] -translate-y-2/4 border-l w-1 border-primary-20;
+        @apply absolute content-[''] top-2 -left-1 bottom-8 w-0.5 bg-[#DBE9F4] rounded;
     }
 
     li {
         @apply relative;
 
         &:before {
-            @apply absolute content-[''] h-5 top-[3px] -left-[20px] rounded-lg border-b-2 w-4 border-primary-20;
+            content: '';
+            position: absolute;
+            height: 14px;
+            width: 14px;
+            top: calc(50% - 2px);
+            transform: translateY(-50%);
+            left: -21px;
+            background: url("data:image/svg+xml,%3Csvg width='16' height='8' viewBox='0 0 16 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.68011 1.01891C2.22909 3.6471 5.79766 8.43378 15.6801 6.55489' stroke='%23DBE9F4' stroke-width='2'/%3E%3C/svg%3E%0A") no-repeat 50% 50%/100% auto;
         }
     }
 }

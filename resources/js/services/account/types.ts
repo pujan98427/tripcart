@@ -55,6 +55,8 @@ export type PlansAndUsages = {
     team_size: number;
     team_used: number;
     team_used_percentage: number;
+    coupon_discount: boolean;
+    custom_payment: boolean;
 };
 
 export type PublicProfile = {
@@ -102,7 +104,12 @@ export type Agency = {
     city?: string | null;
     state?: string | null;
     zipcode?: string | null;
-    phone_code?: string | null;
+    phone_code?: {
+        id: number | null;
+        code: string | null;
+        flag: string | null;
+    } | null;
+    phone_code_id?: number | null;
     phone_number?: string | null;
     country?: Country | null;
     language?: Language | null;

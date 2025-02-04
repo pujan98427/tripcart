@@ -18,11 +18,11 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        if ($this->type == "single day") {
-            $title = $this->name;
-        } else {
-            $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
-        }
+        // if ($this->type == "single day") {
+        //     $title = $this->name;
+        // } else {
+        //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
+        // }
         $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $this->user_id);
 
@@ -61,7 +61,7 @@ class TripResource extends JsonResource
             'duration_value_day' => $this->duration_value_day,
             'hours'              => $this->hours,
             'minutes'            => $this->minutes,
-            'title'              => $title,
+            'title'              => $this->name,
             'description'        => $this->description,
             'age_range'          => $this->age_range,
             'itinerary_title'    => $this->itinerary_title,
@@ -151,13 +151,27 @@ class TripResource extends JsonResource
         $itinerary_gallery = collect([]);
         foreach ($trip->itineraries as $itinerary) {
             foreach ($itinerary->galleries as $gallery) {
+                $thumbnail_image = null;
+                if (data_get($gallery, 'pivot.thumbnail_path')) {
+                    $thumbnail_image = App::Environment() === 'local' ? asset($gallery->pivot->thumbnail_path) : secure_asset($gallery->pivot->thumbnail_path);
+                } else {
+                    if ($gallery->image) {
+                        $thumbnail_image = GalleryService::getFullStorageImagePath($gallery->full_path);
+                    }
+                }
+                $mobileThumbnail = null;
+                if ($gallery->mobile_thumbnail) {
+                    $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($gallery->mobile_thumbnail);
+                }
                 $itinerary_gallery->push([
                     'id'            => $gallery->id,
                     'image'         => $gallery->image ? GalleryService::getFullStorageImagePath($gallery->full_path) : null,
                     'image_title'   => $gallery->title,
                     'image_caption' => $gallery->caption,
                     'image_width'   => $gallery->width,
-                    'image_height'  => $gallery->height
+                    'image_height'  => $gallery->height,
+                    'thumbnail_image'  => $thumbnail_image,
+                    'mobile_thumbnail' => $mobileThumbnail,
                 ]);
             }
         }

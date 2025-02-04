@@ -174,6 +174,7 @@ async function update(is_toaster = true) {
 
         <PaymentUpgradeAlert
             :padding="true"
+            :buttonLabel="'Upgrade Now'"
             v-if="!useAuth.user.plansAndUsages.accommodation"
             >Accommodation feature is not available in your current plan.
             Upgrade your plan to use this feature.</PaymentUpgradeAlert

@@ -28,31 +28,31 @@ class EmailNotificationController extends Controller
                                         ], 'Loaded successfully', Response::HTTP_OK);
     }
 
-    public function store(Request $reqest)
+    public function store(Request $request)
     {
         $agency = userAgency();
-        $reqest->validate([
+        $request->validate([
             'type' => 'required|in:admin,customer',
             'name' => 'required|string',
             'subject' => 'required|string',
             'body' => 'required|string',
         ]);
         $email_notification = EmailSequenceEmail::updateOrCreate([
-            'id'=>$reqest->id,
+            'id'=>$request->id,
             'agency_id' => $agency->id,
         ],[
             'user_id' => auth()->id(),
             'agency_id' => $agency->id,
-            'type' => $reqest->type=='admin'?'admin':'customer',
-            'name' => $reqest->name,
-            'subject' => $reqest->subject,
-            'body' => $reqest->body,
-            'is_scheduled' => $reqest->is_scheduled,
-            'trigger' => TriggerType::BookingConfirmed->value,
-            'trigger_timing' => $reqest->trigger_timing?:'after',
-            'trigger_duration' => $reqest->trigger_duration?:'1',
-            'trigger_unit' => $reqest->trigger_unit?:'minute',
-            'is_active' => $reqest->is_active,
+            'type' => $request->type=='admin'?'admin':'customer',
+            'name' => $request->name,
+            'subject' => $request->subject,
+            'body' => $request->body,
+            'is_scheduled' => $request->is_scheduled,
+            'trigger' => $request->trigger??TriggerType::BookingConfirmed->value,
+            'trigger_timing' => $request->trigger_timing?:'after',
+            'trigger_duration' => $request->trigger_duration?:'1',
+            'trigger_unit' => $request->trigger_unit?:'minute',
+            'is_active' => $request->is_active,
         ]);
         return ApiResponse::successObject($email_notification, 'Email notification created successfully', Response::HTTP_CREATED);
     }

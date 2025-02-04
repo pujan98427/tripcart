@@ -15,6 +15,7 @@ use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
+use App\Services\Booking\AcceptedCurrencyService;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
@@ -24,6 +25,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
 
@@ -113,11 +115,37 @@ class CheckoutController extends Controller
             abort(404, 'Tour date not found');
         }
 
+        $counters = [];
+        if ($request->has('counters')) {
+            $counters = json_decode(urldecode($request->counters), true);
+        }
+
+        $caseStatement = !empty($counters)
+            ? collect($counters)->map(function ($value, $label) {
+                $normalizedLabel = str_replace(' ', '', $label);
+                return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
+            })->implode(' ')
+            : null;
+
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', agency()->id)
-            ->orderBy('is_default', 'DESC')
-            ->get(['label', 'localized', 'id']);
+            ->orderByDesc('is_default')
+            ->select([
+                'id',
+                'label',
+                'age_group',
+                'description',
+                'localized',
+                DB::raw(
+                    $caseStatement
+                        ? "CASE $caseStatement ELSE 0 END AS counter"
+                        : "IF(is_default = 1, 1, 0) AS counter"
+                ),
+            ])
+            ->get();
+
+
 
         $params = $request->all();
 
@@ -300,10 +328,9 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
 
-        $checkCurrencyValidation = $this->isCurrencyAccepted($currencyCode, $request->get('payment_type'));
-
+        $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
             return view('frontend.payment.fail', [
                 'error' => 'Currency is not accepted by the payment gateway.',
@@ -341,85 +368,5 @@ class CheckoutController extends Controller
         }
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
-    }
-
-    /*
-    * Check if the currency is accepted by the payment gateway
-    */
-    private function isCurrencyAccepted($currencyCode, $paymentType)
-    {
-        if ($paymentType === 'stripe') {
-            $stripeAcceptingPaymentCodes = ['usd', 'aed', 'afn', 'all', 'amd', 'ang', 'aoa', 'ars', 'aud', 'awg', 'azn', 'bam', 'bbd', 'bdt', 'bgn', 'bhd', 'bif', 'bmd', 'bnd', 'bob', 'brl', 'bsd', 'bwp', 'byn', 'bzd', 'cad', 'cdf', 'chf', 'clp', 'cny', 'cop', 'crc', 'cve', 'czk', 'djf', 'dkk', 'dop', 'dzd', 'egp', 'etb', 'eur', 'fjd', 'fkp', 'gbp', 'gel', 'gip', 'gmd', 'gnf', 'gtq', 'gyd', 'hkd', 'hnl', 'hrk', 'htg', 'huf', 'idr', 'ils', 'inr', 'isk', 'jmd', 'jod', 'jpy', 'kes', 'kgs', 'khr', 'kmf', 'krw', 'kwd', 'kyd', 'kzt', 'lak', 'lbp', 'lkr', 'lrd', 'lsl', 'mad', 'mdl', 'mga', 'mkd', 'mmk', 'mnt', 'mop', 'mur', 'mvr', 'mwk', 'mxn', 'myr', 'mzn', 'nad', 'ngn', 'nio', 'nok', 'npr', 'nzd', 'omr', 'pab', 'pen', 'pgk', 'php', 'pkr', 'pln', 'pyg', 'qar', 'ron', 'rsd', 'rub', 'rwf', 'sar', 'sbd', 'scr', 'sek', 'sgd', 'shp', 'sle', 'sos', 'srd', 'std', 'szl', 'thb', 'tjs', 'tnd', 'top', 'try', 'ttd', 'twd', 'tzs', 'uah', 'ugx', 'uyu', 'uzs', 'vnd', 'vuv', 'wst', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw', 'usdc', 'btn', 'ghs', 'eek', 'lvl', 'svc', 'vef', 'ltl', 'sll', 'mro'];
-            return in_array($currencyCode, $stripeAcceptingPaymentCodes);
-        } elseif ($paymentType === 'paypal') {
-            $paypalAcceptingPaymentCodes = [
-                'aud',
-                'brl',
-                'cad',
-                'cny',
-                'czk',
-                'dkk',
-                'eur',
-                'hkd',
-                'huf',
-                'ils',
-                'jpy',
-                'myr',
-                'mxn',
-                'twd',
-                'nzd',
-                'nok',
-                'php',
-                'pln',
-                'gbp',
-                'sgd',
-                'sek',
-                'chf',
-                'thb',
-                'usd'
-            ];
-            return in_array($currencyCode, $paypalAcceptingPaymentCodes);
-        } else if ($paymentType === 'cybersource') {
-            $cyberSourceAcceptingPaymentCodes = [
-                "ars",
-                "aud",
-                "cad",
-                "clp",
-                "cny",
-                "cop",
-                "eur",
-                "hkd",
-                "inr",
-                "eur",
-                "kwd",
-                "myr",
-                "mxn",
-                "nzd",
-                "pen",
-                "eur",
-                "qar",
-                "sar",
-                "sgd",
-                "zar",
-                "eur",
-                "uah",
-                "aed",
-                "gbp",
-                "usd"
-            ];
-
-            return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
-        } else if ($paymentType === 'himalayan_bank') {
-            // Himalayan Bank accepts USD, NPR and THB is only for testing environment
-            $himalayanBankAcceptingPaymentCodes = array_filter([
-                "usd",
-                "npr",
-                (config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/') ? "thb" : null,
-            ]);
-
-            return in_array($currencyCode, $himalayanBankAcceptingPaymentCodes);
-        } else {
-            return true;
-        }
     }
 }

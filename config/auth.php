@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Client\ClientUser;
+
 return [
 
     /*
@@ -40,6 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'client' => [
+            'driver' => 'session',
+            'provider' => 'clients'
+        ],
     ],
 
     /*
@@ -63,8 +69,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
-        ],
-
+        ],  
+        'clients' => [
+            'driver' => 'eloquent',
+            'model' => ClientUser::class
+        ],      
         // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',
@@ -96,7 +105,7 @@ return [
             'table' => 'password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
-        ],
+        ]        
     ],
 
     /*

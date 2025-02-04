@@ -27,6 +27,7 @@
         type="{{ $type }}"
         id="{{ $id }}"
         {{ $attributes->merge(["class" => $class . " " . $baseClasses . " " . $finalClasses]) }}
+        aria-label="{{$id}}"
     >
         {{ $slot }}
     </button>

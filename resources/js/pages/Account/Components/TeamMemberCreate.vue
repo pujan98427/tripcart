@@ -57,6 +57,7 @@ async function storeUser() {
 
 function setAdminAccess(value: boolean) {
     userAccess.value.admin_access = value;
+    adminAccess.value = value;
     if (value === true) {
         userAccess.value.admin_access = true;
         userAccess.value.manage_tours = true;
@@ -142,7 +143,9 @@ onBeforeMount(async () => {
                             >Email</label
                         >
                         <Input
-                            :disabled="!can('travel_admin') && !can('admin_access')"
+                            :disabled="
+                                !can('travel_admin') && !can('admin_access')
+                            "
                             v-model="userData.email"
                             type="email"
                             class="mt-1.5"

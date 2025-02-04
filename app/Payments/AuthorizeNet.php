@@ -26,7 +26,7 @@ class AuthorizeNet extends Payment
     public function processPayment(): string
     {
         $this->setConfig();
-        $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $orderAmount = $this->getPaymentAmount();
         $paymentGateway = $this->paymentGatewayRepository->firstOrFail(
             PaymentGatewayType::AUTHORIZE_NET->value
         );
@@ -57,12 +57,14 @@ class AuthorizeNet extends Payment
         $controller = new AnetController\CreateTransactionController($request);
         $response = $controller->executeWithApiResponse($environment);
 
-        $paymentData = [
-            'payment_gateway_id' => $paymentGateway->id,
-            'booking_id' => $this->booking->id,
-            'status' => PaymentStatusType::PENDING
-        ];
-        $payment = $this->paymentRepository->create($paymentData);
+//        $paymentData = [
+//            'payment_gateway_id' => $paymentGateway->id,
+//            'booking_id' => $this->booking->id,
+//            'status' => PaymentStatusType::PENDING
+//        ];
+//        $payment = $this->paymentRepository->create($paymentData);
+        $payment = $this->createPayment(PaymentStatusType::PENDING);
+
         if ($response != null) {
             if ($response->getMessages()->getResultCode() == "Ok") {
                 $tresponse = $response->getTransactionResponse();

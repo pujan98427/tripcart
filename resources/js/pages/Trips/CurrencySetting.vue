@@ -110,6 +110,9 @@ const saveCurrency = async () => {
                                 selectOnTab
                                 placeholder="select currency"
                             >
+                                <template #selected-option="{ selected }">
+                                    <span>{{ savedCurrency.label + " (" + savedCurrency.symbol + ")" }}</span>
+                                </template>
                                 <template v-slot:no-options>
                                     <span></span>
                                 </template>

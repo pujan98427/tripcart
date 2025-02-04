@@ -11,6 +11,8 @@ use App\Models\SequenceEntry;
 use App\Models\Translation;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -18,6 +20,8 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use App\Services\Redis\Agency\RedisService as AgencyRedisService;
+use Illuminate\Support\Facades\File;
+
 /**
  * Generate the throttle key.
  *
@@ -59,6 +63,27 @@ if (!function_exists('dataVal')) {
     }
 }
 
+/**
+ * Generate a secure, alphanumeric payment flag.
+ *
+ * @param int $length
+ * @return string
+ */
+
+if (!function_exists('generateFlag')) {
+    function generateFlag(int $length = 10): string
+    {
+        $randomString = substr(str_shuffle(str_repeat(env('APP_KEY'), $length)), 0, $length);
+        $cleanString = preg_replace('/[^a-zA-Z0-9]/', '', $randomString);
+
+        if (strlen($cleanString) < $length) {
+            $additionalChars = str_shuffle(str_repeat('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', $length));
+            $cleanString .= substr($additionalChars, 0, $length - strlen($cleanString));
+        }
+
+        return substr($cleanString, 0, $length);
+    }
+}
 
 if (!function_exists('throttleKey')) {
     function throttleKey($key = '')
@@ -130,24 +155,24 @@ if (!function_exists('generateMonthlyArray')) {
             if (empty($translations)) {
                 $agencyTranslations = [];
                 if ($agency = agency()) {
-                        $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
-                            $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
-                        }])->get();
-                        $agencyTranslations = $translations->mapWithKeys(function ($translation) {
-                            // Check if agencyTranslations exists and has a translated_value
-                            $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
-                            // Use translated_value if present, otherwise fallback to the keyword
-                            return [$translation->keywords => $translatedValue ?? $translation->keywords];
-                        })->toArray();
+                    $translations = Translation::with(['agencyTranslations' => function ($query) use ($agency) {
+                        $query->where(['agency_id' => $agency->id, 'language_id' => $agency->language_id]);
+                    }])->get();
+                    $agencyTranslations = $translations->mapWithKeys(function ($translation) {
+                        // Check if agencyTranslations exists and has a translated_value
+                        $translatedValue = optional($translation->agencyTranslations->first())->translated_value;
+                        // Use translated_value if present, otherwise fallback to the keyword
+                        return [$translation->keywords => $translatedValue ?? $translation->keywords];
+                    })->toArray();
                 }
                 //check if agencyTranslation is empty array or not
                 if (empty($agencyTranslations)) {
-                    $agencyTranslations = Translation::pluck('english','keywords')->toArray();
+                    $agencyTranslations = Translation::pluck('english', 'keywords')->toArray();
                 }
                 $redisService->set('translations', $agencyTranslations);
                 $translations = $redisService->get('translations');
             }
-            $key= $translations[$startDate->format('F')].', '.$startDate->format('Y');
+            $key = $translations[$startDate->format('F')] . ', ' . $startDate->format('Y');
             $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
 
             // Add the formatted date to the array
@@ -194,6 +219,9 @@ if (!function_exists('secureURL')) {
     function secureURL($url = '')
     {
         if ($url) {
+            if (isDevEnv()) {
+                return $url;
+            }
             if (filter_var($url, FILTER_VALIDATE_URL)) {
                 // Check if the URL starts with http and replace it with https
                 return preg_replace('/^http:/i', 'https:', $url);
@@ -210,18 +238,18 @@ if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
         $agencyID = agency('id');
-        
-            $results = DB::table('user_page_blocks')
-                ->where('agency_id', $agencyID)
-                ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
-                ->where(function ($query) {
-                    $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
-                        ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
-                })
-                ->first();
+
+        $results = DB::table('user_page_blocks')
+            ->where('agency_id', $agencyID)
+            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+            ->where(function ($query) {
+                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+            })
+            ->first();
         // Checking if results exist and contain layout settings
         if (!$results || empty($results->layout_settings)) {
             return [];
@@ -239,7 +267,7 @@ if (!function_exists('layoutSettings')) {
 }
 
 if (!function_exists('isExceeded')) {
-    function isExceeded($feature = '',$agencyID= null)
+    function isExceeded($feature = '', $agencyID = null)
     {
         if ($feature) {
             $usages = agencyUsages($agencyID);
@@ -281,7 +309,16 @@ if (!function_exists('basicPlanUsages')) {
     {
         $plan = PaymentPlan::select('features')->first();
         $features = collect($plan->features)
-            ->whereIn('slug', ['files-storage', 'team-members', 'email-notifications', 'accommodation', 'deposit-payment', 'booking-fee'])
+            ->whereIn('slug', [
+                'files-storage',
+                'team-members',
+                'email-notifications',
+                'accommodation',
+                'deposit-payment',
+                'booking-fee',
+                'discount-coupon',
+                'custom-payment'
+            ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
                 return [$key => $feature['size']];
@@ -303,6 +340,8 @@ if (!function_exists('planUsagesMapper')) {
             $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
+            $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
+            $customPayment = config('travel-sass.allowed_discount_coupon_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -310,6 +349,8 @@ if (!function_exists('planUsagesMapper')) {
             $depositPayment = $features['deposit_payment_size'] ?? config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
+            $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
+            $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -371,7 +412,9 @@ if (!function_exists('planUsagesMapper')) {
             'team_used_percentage' => $team_used_percentage,
             'deposit_payment' => $depositPayment,
             'accommodation' => $accommodation,
-            'booking_fee' => $bookingFee
+            'booking_fee' => $bookingFee,
+            'coupon_discount' => $discountCoupon,
+            'custom_payment' => $customPayment,
         ];
     }
 }
@@ -534,13 +577,12 @@ if (!function_exists('agency')) {
             $redisService = new ClientRedisService;
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
-            if(!$agency){
-                if (isDevEnv()) {
-                    $cacheService->updateCache(Agency::first());
-                } else {
+            if (!$agency) {
+                $agency = Agency::filterByDomain()->first();
+                if ($agency) {
                     $cacheService->updateCache(Agency::filterByDomain()->first());
+                    $agency = $redisService->get('agency');
                 }
-                $agency = $redisService->get('agency');
             }
             if (!$agency) {
                 return null;
@@ -573,7 +615,7 @@ if (!function_exists('userAgency')) {
             $redisService = new AgencyRedisService;
             $cacheService = new AgencyCacheService;
             $agency = $redisService->get('agency');
-            if(!$agency){
+            if (!$agency) {
                 if ($field == 'id') {
                     return auth()->user()->agency_id;
                 }
@@ -636,6 +678,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
+//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
         return str_contains(hostOrigin(), '127.');
     }
 }
@@ -658,7 +701,7 @@ if (!function_exists('currentSubscription')) {
         new \Stripe\StripeClient(env('STRIPE_SECRET'));
         $agencyID = $agencyID ? $agencyID : userAgency('id');
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => $agencyID])->latest()->first();
-        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : [];
+        return $subscription ? AgencySubscriptionResource::make($subscription)->resolve() : null;
     }
 }
 
@@ -699,16 +742,24 @@ if (!function_exists('nextBill')) {
 if (!function_exists('roundOff')) {
     function roundOff($field = 0, $agency = null): float
     {
-//        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
+        //        $agencyRoundOffDiscount = $agency->agencyValues()->where("key", "round_off_discount")->first();
         if (is_null($agency)) {
             $agency = userAgency() ? userAgency() : agency();
         }
-
-        if ($agency->getValue("round_off_discount") == 1) {
+        $roundOffDiscount = roundOffDiscount();
+        if ($roundOffDiscount == 1) {
             return ceil($field);
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
+    }
+}
+
+if (!function_exists('roundOffDiscount')) {
+    function roundOffDiscount(): int
+    {
+        $agency = userAgency() ? userAgency() : agency();
+        return is_null($agency?->getValue("round_off_discount")) ? 1 : $agency->getValue("round_off_discount");
     }
 }
 
@@ -723,3 +774,51 @@ if (!function_exists('agencySubscriptionTime')) {
     }
 }
 
+
+
+if (!function_exists('authClientUser')) {
+    function authClientUser($key = '')
+    {
+        $authChecker = Auth::guard('client')->check();
+        if (!$key) {
+            return $authChecker ? Auth::guard('client')->user() : null;
+        }
+        if ($authChecker) {
+            $user = Auth::guard('client')->user();
+            if (in_array($key, ['first_name', 'last_name'])) {
+                $nameExplode = explode(' ', $user->name);
+                if ($key == 'first_name') {
+                    return isset($nameExplode[0]) ? $nameExplode[0] : null;
+                }
+                if ($key == 'last_name') {
+                    return isset($nameExplode[1]) ? $nameExplode[1] : (isset($nameExplode[0]) ? $nameExplode[0] : null);
+                }
+            }
+            return $user->{$key} ?? null;
+        }
+        return null;
+    }
+}
+
+
+if (!function_exists('currencyDetails')) {
+    function currencyDetails($searchValue = '')
+    {
+        $path = public_path('js/currencies.json');
+        $currencies = File::get($path);
+        $currenciesCollection = collect(json_decode($currencies, true));
+
+        if ($searchValue) {
+            return $currenciesCollection->first(function ($currency) use ($searchValue) {
+                return (
+                    strtolower($currency['label']) === strtolower($searchValue) ||
+                    strtolower($currency['symbol']) === strtolower($searchValue) ||
+                    strtolower($currency['code']) === strtolower($searchValue) ||
+                    str_replace(' ', '', strtolower($currency['code'] . " " . $currency['symbol'])) === str_replace(' ', '', strtolower($searchValue))
+                );
+            });
+        }
+
+        return $currenciesCollection;
+    }
+}

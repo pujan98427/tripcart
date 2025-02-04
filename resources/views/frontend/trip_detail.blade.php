@@ -1,71 +1,76 @@
 @extends("layouts.master", [
     "class" => "trip-detail-page " . "trip-id-" . ($tripId)
 ])
+@php
+$tripTitle = $trip['title']. ' - '.  ($trip['type'] == "single day" ?''  : $trip['duration_value_day'] .' '. $translations['Days'] )
+@endphp
 @section("meta")
-    @include(
-        "frontend.partials.meta-headers",
-        [
-            "section_title" => ucwords($tripTitle),
-            "dates" => isset($dates["dates"]) ? $dates["dates"] : [],
-        ]
-    )
+@include(
+"frontend.partials.meta-headers",
+[
+"section_title" => ucwords($tripTitle),
+"dates" => isset($dates["dates"]) ? $dates["dates"] : [],
+]
+)
 @endsection
 
 @push("styles")
-    <style>
-        .trip-detail-page .sticky-menu {
-            display: none;
-        }
+<style>
+    .trip-detail-page .sticky-menu {
+        display: none;
+    }
 
-        .booking-container .booking-item {
-            z-index: 2;
-            position: relative;
-        }
+    .booking-container .booking-item {
+        z-index: 2;
+        position: relative;
+    }
 
-        .booking-container .booking-item:hover ~ .booking-item,
-        .booking-container .booking-item:hover + .booking-item {
-            z-index: 1;
-        }
+    .booking-container .booking-item:hover~.booking-item,
+    .booking-container .booking-item:hover+.booking-item {
+        z-index: 1;
+    }
 
-        .editor-content h1 {
-            font-size: clamp(1.75em, 5vw, 2.66em);
-        }
+    .editor-content h1 {
+        font-size: clamp(1.75em, 5vw, 2.66em);
+    }
 
-        .editor-content h2 {
-            font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
-        }
+    .editor-content h2 {
+        font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+    }
 
-        .editor-content h3 {
-            font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
-        }
+    .editor-content h3 {
+        font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+    }
 
-        .editor-content h4 {
-            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
-        }
+    .editor-content h4 {
+        font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+    }
 
-        .editor-content h5 {
-            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
-        }
+    .editor-content h5 {
+        font-size: clamp(1.12em, 1vw + 0.75em, 1.223em) !important;
+    }
 
-        .editor-content h6 {
-            font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
-        }
-        .trip--map__container > iframe,
-        .trip--map__container > img {
-            width: 100%;
-            border-radius: 1em;
-        }
-    </style>
+    .editor-content h6 {
+        font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+    }
+
+    .trip--map__container>iframe,
+    .trip--map__container>img {
+        width: 100%;
+        border-radius: 1em;
+    }
+</style>
 @endpush
 @section("content")
-    @livewire("header")
+@livewire("header")
 
     {{-- Image gallery Section --}}
-
     <livewire:trip-gallery
         :galleries="$galleries"
         :slide_galleries="$slide_galleries"
+        :counter="$agency->getValue('trip_gallery_layout')"
     />
+
 
     <div x-data="{ modal: @json($errors->any()), soldOutModal : @json($errors->any()), toggleDate: false }">
         <div class="container-1320 mx-auto">
@@ -79,9 +84,9 @@
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
-                    <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
+                    <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
 
-                    {{-- Trip Info Section --}}
+                {{-- Trip Info Section --}}
 
                     <div class="mb-10">
                         <livewire:trip-info
@@ -90,7 +95,6 @@
                             :hours="$hours"
                             :minutes="$minutes"
                         />
-
                         <div class="lg:hidden mt-6">
                             <livewire:trip-booking-widget
                                 :tripType="$tripType"
@@ -106,23 +110,23 @@
                                 :trustpilot_reviews="$trustpilot_reviews"
                                 :review_count="$review_count"
                                 :rating_value="$rating_value"
+                                :contact_numbers="$contactNumbers"
                             />
                         </div>
                     </div>
+                
 
-                    @php
-                        $hasTripDescription =
-                            $tripDescription !== "" &&
-                            $tripDescription !== '""' &&
-                            $tripDescription !== null &&
-                            $tripDescription !== "null";
-                    @endphp
+                @php
+                $hasTripDescription =
+                $tripDescription !== "" &&
+                $tripDescription !== '""' &&
+                $tripDescription !== null &&
+                $tripDescription !== "null";
+                @endphp
 
-                    <div
-                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav"
-                    >
-                        <livewire:trip-detail-nav
-                            :trip="[
+                <div
+                    class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
+                    <livewire:trip-detail-nav :trip="[
                             'tripType' => $tripType,
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -132,9 +136,8 @@
                             'map' => ($map && ($map['iframe'] || $map['map_image'])) ? true : false,
                             'other_infos' => $other_info != 'null' && $other_info && json_decode($other_info)->blocks ? true : false,
                             'reviews' => ($tripadvisor_reviews || $google_reviews || $trustpilot_reviews) ? true : false,
-                        ]"
-                        />
-                    </div>
+                        ]" />
+                </div>
                     @if ($hasTripDescription)
                         <section
                             id="overview"
@@ -254,6 +257,7 @@
                         :trustpilot_reviews="$trustpilot_reviews"
                         :review_count="$review_count"
                         :rating_value="$rating_value"
+                        :contact_numbers="$contactNumbers"
                     />
 
                 </div>
@@ -487,206 +491,183 @@
             </script>
         @endif
 
-        <div
-            class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
-            x-cloak
-            :class="toggleDate ? '' : 'translate-x-full'"
-        >
-            <div class="max-w-[485px] w-screen pointer-events-auto">
+        <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300"
+        x-cloak :class="toggleDate ? '' : 'translate-x-full'">
+        <div class="max-w-[485px] w-screen pointer-events-auto">
+            <div x-data="initializeData({{json_encode($priceCategories)}})" @counter-event-changed.window="validateAvailability($event.detail)"
+                @date-selected.window="(e) => { selectedDate = e.detail.date; pCategories = e.detail.priceCategories; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
+                class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto">
                 <div
-                    x-data="{
-                        selectedDate: '',
-                        selectedPrice: '',
-                        timeSlots: [],
-                        booking: '',
-                        bookingTime: 'Time',
-                    }"
-                    @date-selected.window="(e) => { selectedDate = e.detail.date; selectedPrice = e.detail.price; timeSlots = e.detail.timeSlots; booking = e.detail.booking; bookingTime='Time'; }"
-                    class="bg-[rgb(var(--white-color))] pb-8 shadow-xl h-full small-scroll overflow-y-auto"
-                >
-                    <div
-                        class="flex items-center px-8 py-6 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]"
-                    >
-                        <h2 class="text-tc_2xl filter-title">{{ $translations['Choose a Date'] }}</h2>
+                    class="flex items-center px-8 py-4 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
+                    <h2 class="text-tc_2xl filter-title">{{ $translations['Booking'] }}</h2>
 
-                        <button
-                            class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
-                            x-on:click="toggleDate = !toggleDate"
-                        >
-                            <x-svgs.CrossSvg />
-                        </button>
-                    </div>
-                    <div
-                        class="border-b border-[rgb(var(--base-color-30))] mb-6"
-                    ></div>
+                    <button aria-label="button" class="text-[rgb(var(--base-color-100))] hover:text-alert-red"
+                        x-on:click="toggleDate = !toggleDate; resetData()">
+                        <x-svgs.CrossSvg />
+                    </button>
+                </div>
+                <div class="border-b border-[rgb(var(--base-color-30))] mb-4"></div>
 
-                    <!-- <div class="px-8">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            Select a Package:
-                        </label>
-                        <select
-                            class="sass-ui text-tc_xs border text-[rgb(var(--base-color-100))] border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-md"
-                        >
-                            <option>Budget Package</option>
-                            <option>Luxurious Package</option>
-                        </select>
-                    </div> -->
-
-                    <div class="mt-6 px-8">
-
+                <div class="px-8 space-y-2">
+                    <template x-for="(category, index) in categories" :key="index">
+                    <div class="flex items-center justify-between">
                         <div class="">
-                            <x-date-picker
-                                :dates="isset($dates['dates']) ? $dates['dates'] : []"
-                                :currency="$currency"
-                            />
+                            <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                                <span x-text="category.label"></span> 
+                                <template x-if="category.age_group">
+                                    <span>
+                                        (<span x-text="category.age_group"></span>)
+                                        
+                                    </span>
+                                </template>
+                                <template x-if="category.description">
+                                    <span
+                                    class="cursor-pointer inline-block text-[rgb(var(--base-color-50))] group relative">
+                                    <x-svgs.TooltipSvg />
+                                    <span
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-[-20px] w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal text-[16px] top-[calc(100%_+_20px)] rounded-lg block custom-transition">
+                                        <span
+                                            class="border-[12px] -top-6 inline-block drop-shadow-1 absolute max-md:right-[8%] border-transparent border-b-base-90"></span>
+                                        <span x-text="category.description"></span>
+                                    </span>
+                                </span>
+                                </template>
+                            
+                            </label>
+                            <template x-if="pCategories[category.label.replaceAll(' ', '')]">
+                                <span class="text-tc_xs block">
+                                    from <span x-text="'{{ $currency }}' + pCategories[category.label.replaceAll(' ', '')].selling_price"></span>
+                                </span>
+                            </template>
+                        </div>
+                        <div >
+                            <div class="flex items-center gap-3">
+                                <!-- Decrease Button -->
+                                <button
+                                    class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] font-semibold hover:border-[rgb(var(--primary-color-100))]"
+                                    @click="changeCounter(category.label, Math.max(0, counterEvent[category.label.replaceAll(' ', '')] - 1))"
+                                    :disabled="counterEvent[category.label.replaceAll(' ', '')] <= 0"
+                                    :class="{'opacity-50 cursor-not-allowed': counterEvent[category.label.replaceAll(' ', '')] === 0, 'hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]': counterEvent[category.label.replaceAll(' ', '')] > 0}">
+                                    ―
+                                </button>
+
+                                <!-- Counter Display -->
+                                <span
+                                    class="text-tc_sm text-[rgb(var(--base-color-100))] transition-transform duration-300 ease-out"
+                                    x-text="counterEvent[category.label.replaceAll(' ', '')]" :class="{'scale-105': animating}"></span>
+
+                                <!-- Increase Button -->
+                                <button
+                                    class="admin border-base-60 text-tc_xxs md:text-base-60 border flex items-center justify-center rounded-full w-7 h-7 hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                                    @click="changeCounter(category.label, counterEvent[category.label.replaceAll(' ', '')] + 1)">
+                                    <span class="w-4 h-4 inline-flex items-center justify-center">
+                                        <x-svgs.AddSvg />
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                     </div>
+                </template>
+                </div>
+                <div class="px-8">
+                    <div class="border-t border-base-30 mt-4 pt-4"></div>
+                </div>
+                <div class=" px-8">
+                    <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                        {{ $translations['Choose a Date'] }}
+                        <span class="text-alert-red">*</span>
+                    </label>
+                    <div class="mt-3">
+                        <x-date-picker :dates="isset($dates['dates']) ? $dates['dates'] : []" :currency="$currency" x-bind:counter-event="counterEvent"/>
+                    </div>
+                </div>
 
-                    <div class="mt-6 px-8" x-show="timeSlots && timeSlots.length">
-                        <label
-                            class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]"
-                        >
-                            {{ $translations['Choose a Time'] }}
-                            <span class="text-alert-red">*</span>
-                        </label>
+                <div class="mt-6 px-8" x-show="timeSlots && timeSlots.length">
+                    <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                        {{ $translations['Choose a Time'] }}
+                        <span class="text-alert-red">*</span>
+                    </label>
 
-                        <div
-                            class="relative mt-3 search-item text-tc_xs flex-1 border rounded-md"
-                            :class="{
+                    <div class="relative mt-3 search-item text-tc_xs flex-1 border rounded-md" :class="{
                                 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100': open,
                                 'border-base-30': !open,
                                 'cursor-not-allowed bg-base-10': !timeSlots || !timeSlots.length
-                            }"
-                            x-data="timeComponent()"
-                            x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
-                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
-                        >
-                            <span
-                                class="inline-block absolute top-[14px] left-2.5"
-                                :class=" !timeSlots || !timeSlots.length ? 'text-[rgb(var(--base-color-30))]' : 'text-[rgb(var(--base-color-100))]'"
-                            >
-                                <x-svgs.ClockSvg />
+                            }" x-data="timeComponent()"
+                        x-on:keydown.escape.prevent.stop="close(document.querySelector('.dropdown-button'))"
+                        x-on:click.outside="close(document.querySelector('.dropdown-button'))">
+                        <span class="inline-block absolute top-[14px] left-2.5"
+                            :class=" !timeSlots || !timeSlots.length ? 'text-[rgb(var(--base-color-30))]' : 'text-[rgb(var(--base-color-100))]'">
+                            <x-svgs.ClockSvg />
+                        </span>
+                        <button x-ref="button1" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
+                            class="dropdown-button rounded-md pl-9 pr-3 py-3.5 text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
+                            :class="{'cursor-not-allowed opacity-50': !timeSlots?.length}"
+                            :disabled="!timeSlots?.length">
+                            <span x-html="formatTimeWithMeridian(bookingTime)"></span>
+                            <span class="inline-block text-base-50 rotate-180">
+                                <x-svgs.ChevronDownSvg />
                             </span>
-                            <button
-                                x-ref="button1"
-                                x-on:click="toggle()"
-                                :aria-expanded="open.toString()"
-                                type="button"
-                                class="dropdown-button rounded-md pl-9 pr-3 py-3.5 text-[rgb(var(--base-color-100))] flex items-center justify-between font-medium gap-2 bg-white w-full"
-                                :class="{'cursor-not-allowed opacity-50': !timeSlots?.length}"
-                                :disabled="!timeSlots?.length"
-                            >
-                                <span
-                                    x-html="formatTimeWithMeridian(bookingTime)"
-                                ></span>
-                                <span
-                                    class="inline-block text-base-50 rotate-180"
-                                >
-                                    <x-svgs.ChevronDownSvg />
-                                </span>
-                            </button>
-                            <div
-                                x-ref="panel1"
-                                x-show="open"
-                                x-transition.origin.top.left
-                                x-on:click.outside="close(document.querySelector('.dropdown-button'))"
-                                style="display: none"
-                                class="dropdown-panel absolute left-0 top-[calc(100%_+_5px)] w-full rounded bg-white shadow-md z-[999]"
-                            >
-                                <div
-                                    class="cursor-pointer px-4 text-left border-[rgb(var(--base-color-30))]"
-                                >
-                                    <div
-                                        class="filter-item"
-                                        x-data="{ activePrice: true }"
-                                    >
-                                        <ul
-                                            class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 list-none w-full rounded bg-white shadow-md z-[999]"
-                                            x-show="open"
-                                            x-transition.origin.top.left
-                                            x-on:click.outside="close(document.querySelector('.dropdown-button'))"
-                                            x-on:click.away="close(document.querySelector('.dropdown-button'))"
-                                            style="display: none"
-                                        >
-                                            <template
-                                                x-for="(slot, index) in timeSlots"
-                                            >
-                                                <li
-                                                    :key="index"
-                                                    x-on:click="
+                        </button>
+                        <div x-ref="panel1" x-show="open" x-transition.origin.top.left
+                            x-on:click.outside="close(document.querySelector('.dropdown-button'))" style="display: none"
+                            class="dropdown-panel absolute left-0 top-[calc(100%_+_5px)] w-full rounded bg-white shadow-md z-[999]">
+                            <div class="cursor-pointer px-4 text-left border-[rgb(var(--base-color-30))]">
+                                <div class="filter-item" x-data="{ activePrice: true }">
+                                    <ul class="dropdown-panel absolute [&>*:not(:last-child)]:border-b left-0 list-none w-full rounded bg-white shadow-md z-[999]"
+                                        x-show="open" x-transition.origin.top.left
+                                        x-on:click.outside="close(document.querySelector('.dropdown-button'))"
+                                        x-on:click.away="close(document.querySelector('.dropdown-button'))"
+                                        style="display: none">
+                                        <template x-for="(slot, index) in timeSlots">
+                                            <li :key="index" x-on:click="
                                                         () => {
                                                             if (slot.status === 'Available') {
                                                                 selectTime(slot.time)
                                                                 bookingTime = slot.time
                                                             }
                                                         }
-                                                    "
-                                                    :class="{
+                                                    " :class="{
                                                         'bg-[rgba(var(--primary-color-100),0.1)]': bookingTime === slot.time,
                                                         'bg-[rgba(var(--base-color-100),0.1)] cursor-auto': slot.status!=='Available',
                                                         'hover:bg-[rgba(var(--primary-color-100),0.1)] cursor-pointer': slot.status=='Available'
                                                     }"
-                                                    class=" px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  text-[rgb(var(--base-color-100))]"
-                                                >
-                                                    <span
-                                                        x-text="formatTimeWithMeridian(slot.time)"
-                                                    ></span>
-                                                    <template x-if="slot.status=='Available'">
-                                                        <span
-                                                            x-text="`- {{ $translations['available'] }}`"
-                                                            class="text-alert-green"
-                                                        ></span>
-                                                    </template>
-                                                    <template x-if="slot.status!='Available'">
-                                                        <span
-                                                            x-text="`- {{ $translations['Sold Out'] }}`"
-                                                            class="text-alert-red"
-                                                        ></span>
-                                                    </template>
-                                                </li>
-                                            </template>
-                                        </ul>
-                                    </div>
+                                                class=" px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  text-[rgb(var(--base-color-100))]">
+                                                <span x-text="formatTimeWithMeridian(slot.time)"></span>
+                                                <template x-if="slot.status=='Available'">
+                                                    <span x-text="`- {{ $translations['available'] }}`"
+                                                        class="text-alert-green capitalize"></span>
+                                                </template>
+                                                <template x-if="slot.status!='Available'">
+                                                    <span x-text="`- {{ $translations['Sold Out'] }}`"
+                                                        class="text-alert-red"></span>
+                                                </template>
+                                            </li>
+                                        </template>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div
-                        class="border-b border-[rgb(var(--base-color-30))] my-6"
-                    ></div>
-                    <template x-if="selectedPrice">
-                        <div
-                            class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4"
-                        >
-                            <strong class="font-semibold">{{ $translations['Price'] }}</strong>
-                            <strong
-                                x-text="selectedPrice"
-                                class="font-semibold whitespace-nowrap"
-                            ></strong>
-                        </div>
-                    </template>
-                    <div class="px-8 mt-5">
-                        <a
-                            aria-label="link"
-                            :href="
-                                booking && (!timeSlots.length || (timeSlots.length && bookingTime !== 'Time'))
-                                ? `${booking}${bookingTime !== 'Time' ? `&time=${bookingTime}` : ''}`
-                                : 'javascript:void(0)'
-                            "
-                            class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
-                            :class="{
-                                'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length && bookingTime === 'Time')
-                            }"
-                            :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')"
-                        >
-                            {{ $translations['Book Now'] }}
-                        </a>
+                </div>
+                <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                <template x-if="selectedPrice">
+                    <div class="flex px-8 items-center justify-between text-[rgb(var(--base-color-100))] gap-4">
+                        <strong class="font-semibold">{{ $translations['Price'] }}</strong>
+                        <strong x-text="selectedPrice" class="font-semibold whitespace-nowrap"></strong>
                     </div>
+                </template>
+                <div class="px-8 mt-5">
+                    <a aria-label="link" :href="getBookingLink()"
+                        class="w-full px-6 py-3 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                        :class="{
+                                'cursor-not-allowed opacity-50': !selectedDate || (timeSlots.length && bookingTime === 'Time')
+                            }" :disabled="!selectedDate || (timeSlots.length && bookingTime === 'Time')">
+                        {{ $translations['Book Now'] }}
+                    </a>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 @endsection
 
@@ -760,9 +741,65 @@
                     hour = parseInt(hour, 10);
                     const meridian = hour >= 12 ? 'PM' : 'AM';
                     hour = hour % 12 || 12; // Convert to 12-hour format
+
+                    // Pad the hour with a leading zero if it's less than 10
+                    hour = String(hour).padStart(2, '0');
                     return `${hour}:${minute} ${meridian}`;
                 },
             };
+        }
+        function initializeData(priceCategories) {
+            return {
+                selectedDate: '',
+                pCategories: {},
+                selectedPrice: '',
+                timeSlots: [],
+                booking: '',
+                bookingTime: 'Time',
+                categories: priceCategories,
+                counterEvent: mapCounterEvent(priceCategories),
+                animating: false,
+                resetData() {
+                    this.selectedDate = '';
+                    this.pCategories = {};
+                    this.selectedPrice = '';
+                    this.timeSlots = [];
+                    this.booking = '';
+                    this.bookingTime = 'Time';
+                    Object.keys(this.counterEvent).forEach((el, index)=>{
+                        this.counterEvent[el]=index===0?1:0;
+                    })
+                    setTimeout(() => {
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }, 300);
+                },
+                changeCounter(label, value) {
+                    const normalizedLabel = label.replaceAll(' ', '');
+                    if (this.counterEvent[normalizedLabel] !== undefined) {
+                        this.counterEvent[normalizedLabel] = value;
+                        this.animating = true; 
+                        setTimeout(() => {
+                            this.animating = false;
+                        }, 300);
+                        this.$dispatch('counter-event-updated', this.counterEvent);
+                    }
+                },
+                getBookingLink() {
+                    if (this.booking && (!this.timeSlots.length || (this.timeSlots.length && this.bookingTime !== 'Time'))) {
+                        const counterEventQuery = encodeURIComponent(JSON.stringify(this.counterEvent));
+                        return `${this.booking}${this.bookingTime !== 'Time' ? `&time=${this.bookingTime}` : ''}&counters=${counterEventQuery}`;
+                    }
+                    return 'javascript:void(0)';
+                },
+            };
+        }
+
+        function mapCounterEvent(priceCategories) {
+            return priceCategories.reduce((acc, item) => {
+                const key = item.label.replaceAll(' ', '');
+                acc[key] = item.counter || 0;
+                return acc;
+            }, {});
         }
     </script>
     @vite("resources/js/multi_editor.js")

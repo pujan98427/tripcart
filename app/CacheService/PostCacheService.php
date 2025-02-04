@@ -146,9 +146,9 @@ class PostCacheService extends BaseCacheService
     public function resetCache($model): void
     {
         $this->redisService->delete($model->slug);
-        $this->redisService->flushAll('paginated_posts_*');
-        $this->redisService->flushAll('posts_*');
-        $this->redisService->flushAll('homepage-post-list-*');
+        $this->redisService->flushAll('paginated_posts');
+        $this->redisService->flushAll('posts');
+        $this->redisService->flushAll('homepage-post-list');
         $this->cacheAllPosts($model->agency_id);
     }
 }

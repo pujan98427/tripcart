@@ -234,5 +234,12 @@ class StoreService
                 'resource_id'   => $awayLink
             ];
         }
+        
+        if ("client" === $type) {
+            return [
+                'resource_type' => 'App\Models\Seo',
+                'resource_id'   => $id ? (int) $id : null
+            ];
+        }
     }
 }
