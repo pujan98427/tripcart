@@ -391,10 +391,12 @@ class AgencyController extends Controller
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
         $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type',
             ContactNumberType::WHATSAPP->value)->first();
-        $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
-        if ($whatsAppInfo->photo) {
-            $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
-            $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
+        if ($whatsAppInfo) {
+            $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
+            if ($whatsAppInfo->photo) {
+                $whatsAppInfo->photoId = $whatsAppInfo->photo->id;
+                $whatsAppInfo->photo->path = GalleryService::getFullStorageImagePath($whatsAppInfo->galleryable?->image?->full_path);
+            }
         }
 
 
