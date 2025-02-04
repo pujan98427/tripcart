@@ -17,7 +17,7 @@ class ImportController extends Controller
         ]);
         try {
             $url = $request->url;
-
+            $agencyId = userAgency('id');
             $response = file_get_contents($url);
             $data = json_decode($response, true);
             if ($data) {
@@ -26,7 +26,7 @@ class ImportController extends Controller
                     $slug = Str::slug($title);
                     $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
 
-                    if (Post::where('slug', $slug)->exists()) {
+                    if (Post::where('agency_id', $agencyId)->where('slug', $slug)->exists()) {
                         continue;
                     }
                     $postData = new Post();
