@@ -28,8 +28,8 @@ class TranslationSeeder extends Seeder
                 array('string' => 'View Details', 'English' => 'View Details', 'Spanish' => 'Ver detalles', 'German' => 'Details anzeigen', 'French' => 'Voir les détails', 'Japanese' => '詳細を見る'),
                 array('string' => 'tour', 'English' => 'tour', 'Spanish' => 'tour', 'German' => 'Tour', 'French' => 'visite', 'Japanese' => 'ツアー'),
                 array('string' => 'tours', 'English' => 'tours', 'Spanish' => 'tours', 'German' => 'Touren', 'French' => 'visites', 'Japanese' => 'ツアー'),
-                array('string' => 'grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
-                array('string' => 'Grade', 'English' => 'Grade', 'Spanish' => 'tours', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
+                array('string' => 'grade', 'English' => 'Grade', 'Spanish' => 'grado', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
+                array('string' => 'Grade', 'English' => 'Grade', 'Spanish' => 'grado', 'German' => 'Grad', 'French' => 'visites', 'Japanese' => 'ツアー'),
                 array('string' => 'Sort & Filter', 'English' => 'Sort & Filter', 'Spanish' => 'Ordenar y Filtrar', 'German' => 'Sortieren & Filtern', 'French' => 'Trier et Filtrer', 'Japanese' => '並べ替えとフィルタ'),
                 array('string' => 'Clear all', 'English' => 'Clear all', 'Spanish' => 'Borrar todo', 'German' => 'Alles löschen', 'French' => 'Tout effacer', 'Japanese' => 'すべてクリア'),
                 array('string' => 'Duration', 'English' => 'Duration', 'Spanish' => 'Calificación', 'German' => 'Dauer', 'French' => 'Grade', 'Japanese' => '学年'),
@@ -224,6 +224,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Book Now & Pay Later', 'English' => 'Book Now & Pay Later', 'Spanish' => 'Reserva ahora y paga después', 'German' => 'Jetzt buchen und später bezahlen', 'French' => 'Réservez maintenant et payez plus tard', 'Japanese' => '今すぐ予約して後で支払う'),
                 array('string' => 'Group Size', 'English' => 'Group Size', 'Spanish' => 'Tamaño del grupo', 'German' => 'Gruppengröße', 'French' => 'Taille du groupe', 'Japanese' => 'グループサイズ'),
                 array('string' => 'Select Group Size', 'English' => 'Select Group Size', 'Spanish' => 'Seleccionar tamaño del grupo', 'German' => 'Gruppengröße auswählen', 'French' => 'Sélectionner la taille du groupe', 'Japanese' => 'グループサイズを選択'),
+                array('string' => 'GO TO DASHBOARD', 'English' => 'GO TO DASHBOARD', 'Spanish' => 'IR AL TABLERO', 'German' => 'ZUM DASHBOARD GEHEN', 'French' => 'ALLER AU TABLEAU DE BORD', 'Japanese' => 'ダッシュボードへ'),
                 array('string' => 'You have reached the maximum capacity for selected date', 'English' => 'You have reached the maximum capacity for selected date', 'Spanish' => 'Has alcanzado la capacidad máxima para la fecha seleccionada', 'German' => 'Sie haben die maximale Kapazität für das ausgewählte Datum erreicht', 'French' => 'Vous avez atteint la capacité maximale pour la date sélectionnée', 'Japanese' => '選択した日付の最大容量に達しました'),
             );
         foreach ($translations as $translation) {

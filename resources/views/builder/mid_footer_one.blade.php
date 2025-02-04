@@ -32,6 +32,8 @@
                                                     loading="lazy"
                                                     alt="Logo"
                                                     class="mx-auto "
+                                                     width="{{ $logoMaxWidth }}"
+                                                height="40px"
                                                     src="{{ $siteLogo }}"
                                                 />
                                             @endif

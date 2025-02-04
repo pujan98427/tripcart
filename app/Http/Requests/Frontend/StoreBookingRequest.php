@@ -88,7 +88,7 @@ class StoreBookingRequest extends FormRequest
          */
         $agency = agency();
         $agencyUsages = agencyUsages($agency->id);
-        $accommodation = $agencyUsages['accommodation'];
+        $accommodation = $agencyUsages['accommodation'] ?? false;
 
         if ($accommodation) {
             $totalTravellers = array_sum(array_map(function ($category) {

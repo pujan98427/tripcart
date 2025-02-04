@@ -30,6 +30,7 @@ interface seoDataInterface {
     destination: string;
     activity: string;
     post_category: string;
+    client_account: string;
     post: string;
     page: string;
     is_breadcrumb_enabled: boolean;
@@ -42,6 +43,7 @@ interface validationErrorInterface {
     destination: Array<string>;
     activity: Array<string>;
     post_category: Array<string>;
+    client_account: Array<string>;
     post: Array<string>;
     page: Array<string>;
     is_breadcrumb_enabled: Array<string>;
@@ -54,6 +56,7 @@ const seoData = ref<seoDataInterface>({
     destination: "",
     activity: "",
     post_category: "",
+    client_account: "",
     post: "",
     page: "",
     is_breadcrumb_enabled: true,
@@ -66,6 +69,7 @@ const validationErrors = ref<validationErrorInterface>({
     destination: [],
     activity: [],
     post_category: [],
+    client_account: [],
     post: [],
     page: [],
     is_breadcrumb_enabled: [],
@@ -114,6 +118,8 @@ const updateSeoTrip = (type, slug) => {
         seoData.value.destination = generateSlug(slug);
     } else if (type == "post_category") {
         seoData.value.post_category = generateSlug(slug);
+    }else if (type == "client_account") {
+        seoData.value.client_account = generateSlug(slug);
     } else if (type == "post") {
         seoData.value.post = generateSlug(slug);
     } else if (type == "page") {
@@ -148,6 +154,12 @@ watch(
     () => seoData.value.post_category,
     debounce((newName) => {
         seoData.value.post_category = generateSlug(newName);
+    }, 600),
+);
+watch(
+    () => seoData.value.client_account,
+    debounce((newName) => {
+        seoData.value.client_account = generateSlug(newName);
     }, 600),
 );
 
@@ -403,6 +415,46 @@ const finalUrl = computed<string>(() => {
 
                                     <ValidationError
                                         :errors="validationErrors.post_category"
+                                    />
+                                </div>
+                            </div>
+                            <!-- Account  -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        for="client_account"
+                                        class="text-sm font-semibold text-base-100"
+                                    >
+                                        Account</label
+                                    >
+                                </div>
+
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="text-base-40 pointer-events-none !border-r-0 basis-[236px] bg-base-10 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.client_account}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'client_account',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0] mr-6"
+                                        />
+                                    </div>
+
+                                    <ValidationError
+                                        :errors="validationErrors.client_account"
                                     />
                                 </div>
                             </div>

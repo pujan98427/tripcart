@@ -49,12 +49,28 @@ class TripCacheService extends BaseCacheService
                 $this->userTripInfo($tour);
                 $this->customTripInfo($tour);
                 $this->durationValueDay($tour->agency_id);
+                $this->agencyTripPrice($tour->agency_id);
             }
         } catch (\Exception $e) {
             $this->resetCache($tour);
         }
     }
-
+    public function agencyTripPrice($agencyID = '')
+    {
+        if ($agencyID) {
+            $prices = TripPrice::whereHas(
+                'Trip',
+                function ($query) use ($agencyID) {
+                    $query->whereAgencyId($agencyID);
+                    $query->where('is_published', true);
+                }
+            )
+                ->selectRaw('MAX(CAST(selling_price AS DECIMAL(10, 2))) AS maxPrice, MIN(CAST(selling_price AS DECIMAL(10, 2))) AS minPrice')
+                ->where('is_default', true)
+                ->first();
+            $this->redisService->set('trip-prices', $prices);
+        }
+    }
     public function nextDepartures($tour): void
     {
         $pricing   = $tour->prices->where('is_default', 1)->first();
@@ -169,6 +185,7 @@ class TripCacheService extends BaseCacheService
         $this->redisService->delete("$tour->slug-custom-trip-info");
         $this->redisService->delete("$tour->slug-next-departures");
         $this->redisService->delete("trip-min-max-price");
+        $this->redisService->delete("trip-prices");
         $this->redisService->flushAll("homepage-tour-list");
     }
 }

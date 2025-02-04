@@ -73,7 +73,7 @@ class ProcessCustomPaymentSequenceEntries
             if ($sequence->is_active === 0) {
                 return;
             }
-            $time = DelayDateTimeService::timestamp(now())->specifyTime(1)->generate('minute');
+            $time = DelayDateTimeService::timestamp(now())->specifyTime($key+1)->generate('minute');
             if ($create_sequence) {
                 $extraBookingInfo = [];
                 if ($this->type == 'booking') {
@@ -101,17 +101,24 @@ class ProcessCustomPaymentSequenceEntries
                     $extraBookingInfo['rate'] = $this->source->price;
                     $extraBookingInfo['traveler_size'] = 1;
                 }
+                $customerDetails = [];
+                if ($sequence->type == 'admin') {
+                    $customerDetails = [
+                        'name' => $sequence->user->name ?? '',
+                        'email' => $sequence->user->email ?? ''
+                    ];
+                } else {
+                    $customerDetails = [
+                        'name' => $this->traveller->first_name . " " . $this->traveller->last_name,
+                        'email' => $this->traveller->email
+                    ];
+                }
                 $sequenceEntry = SequenceEntry::create([
                     'agency_id' => $this->payment->agency_id,
                     'user_id' => $sequence->user_id,
                     'resourceable_type' => $this->payment::class,
                     'resourceable_id' => $this->payment->id,
-                    'customer_details' => json_encode(
-                        [
-                            'name' => $this->traveller->first_name . " " . $this->traveller->last_name,
-                            'email' => $this->traveller->email
-                        ]
-                    ),
+                    'customer_details' => json_encode($customerDetails),
                     'booking_info' => json_encode(
                         [
                             'payment_processor' => $this->payment->paymentGateway->name ?? null,
@@ -122,7 +129,7 @@ class ProcessCustomPaymentSequenceEntries
                             'lead_traveler' => $this->source->leadTraveler ? [
                                 'name' => $this->source->leadTraveler->first_name . " " . $this->source->leadTraveler->last_name,
                                 'email' => $this->source->leadTraveler->email,
-                                'phone_number' => $this->source->leadTraveler->phone_number??null
+                                'phone_number' => $this->source->leadTraveler->phone_number ?? null
                             ] : [],
                             'general_traveler' => $this->traveller ? [
                                 'name' => $this->traveller->first_name . " " . $this->traveller->last_name,

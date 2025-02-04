@@ -85,6 +85,7 @@ async function fetchInquiryForm() {
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
+                selectedImage.value = response.data.data?.whatsAppInfo.photo;
                 displayWhatsAppInfo.value = whatsAppInfo.value ? true : false;
             }
 
@@ -532,7 +533,7 @@ onBeforeMount(async () => {
                                     <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
                                     <div v-if="!selectedImage && displayWhatsAppInfo">
                                         <div
-class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
                                              @click="$refs.agentImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />

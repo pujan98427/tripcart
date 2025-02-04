@@ -31,7 +31,7 @@ class TripPriceCacheService extends BaseCacheService
     {
         $tripPrice = $model->load('Trip');
         if ($tripPrice->Trip) {
-            $this->tripCacheService->updateCache($tripPrice->Trip);
+            $this->tripCacheService->updateCache($tripPrice->Trip);            
         }
     }
 

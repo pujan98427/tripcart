@@ -26,7 +26,7 @@ class CyberSource extends Payment
     public function processPayment()
     {
         $this->setConfig();
-        $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+        $orderAmount = $this->getPaymentAmount();
         $payment = $this->createPayment(PaymentStatusType::STARTED);
         $traveler = $this->booking->travellers[0];
         $nameParts = explode(" ", $traveler->full_name);
@@ -124,8 +124,8 @@ class CyberSource extends Payment
 
     private function verifyAmount($amount): bool
     {
-        $bookingAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
-        if ((float)$amount == (float)$bookingAmount) {
+        $bookingAmount = $this->getPaymentAmount();
+        if (round((float)$amount, 2) == round((float)$bookingAmount, 2)) {
             return true;
         }
         return false;

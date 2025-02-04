@@ -29,14 +29,10 @@ class TripActivityCacheService extends BaseCacheService
      * @param  $activity
      * @return void
      */
-    public function updateCacheBySlug($agency_id, $slug): void
-    {
-        $activity = TripActivity::with(["seoSetting", "seoSocialSetting.galleries"])->whereSlug($slug)->whereAgencyId($agency_id)->first();
-        $this->updateCache($activity);
-    }
     public function updateCache($activity): void
     {
         //cache activity details
+        $this->redisService->set("trip-activity-$activity->slug", $activity->load(["seoSetting", "seoSocialSetting.galleries"]));
         $this->redisService->set($activity->slug, $activity);
         $relations = $this->activityService->loadRelations($activity);
         $this->separateRelations($relations);
@@ -45,6 +41,7 @@ class TripActivityCacheService extends BaseCacheService
         $this->cacheActivityList($activity->agency_id);
         $this->seoMetaHeader();
         $this->updateAssociatedTrip($relations->trips??[]);
+        $this->updateActivitiseWithCount($activity->agency_id);
     }
 
     public function separateRelations($activity): void
@@ -83,12 +80,22 @@ class TripActivityCacheService extends BaseCacheService
             $this->tripCacheService->updateCache($trip);
         }
     }
+    
+    public function updateActivitiseWithCount($agencyId=''){
+        if($agencyId){
+            $activities = TripActivity::where('agency_id', $agencyId)->withCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
+            }])->get();
+            $this->redisService->set('activities-with-count', $activities);
+        }
+    }
 
     public function resetCache($activity): void
     {
         $this->redisService->delete($activity->slug);
         $this->redisService->delete("$activity->slug-galleries");
         $this->redisService->delete("$activity->slug-trips");
+        $this->redisService->delete("trip-activity-$activity->slug");
         $this->redisService->flushAll('homepage-activities-list');
         $this->seoMetaHeader();
         $this->cacheActivityList($activity->agency_id);
