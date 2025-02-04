@@ -214,6 +214,18 @@ class CustomBookingRepository
         }
     }
 
+    public function updateLeadTraveler($type, $bookingCode, $leadTraveler)
+    {
+        try {
+            $dob = $leadTraveler["dob"];
+            $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+            CustomBookingTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
+            return true;
+        } catch (\Exception $e) {
+            Log::error('Error updating general travelers: ' . $e->getMessage());
+        }
+    }
+    
     public function updateGeneralTravelers($type, $bookingCode, $generalTravellers)
     {
         try {
@@ -225,7 +237,6 @@ class CustomBookingRepository
             });
             return true;
         } catch (\Exception $e) {
-            dd($e->getMessage());
             Log::error('Error updating general travelers: ' . $e->getMessage());
         }
     }

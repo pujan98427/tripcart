@@ -27,7 +27,7 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
     }
 </style>
 <div>
-    <div class="relative trip-gallery px-2 trip-gallery-three">
+    <div class="relative trip-gallery px-2 trip-gallery-three md:mt-2">
         <div
             class="md:grid md:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
         >

@@ -34,7 +34,7 @@ const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
 const honorifics = ref([{ title: "Mr." }, { title: "Mrs." }, { title: "Ms." }]);
-const editable = ref(true);
+const editable = ref(false);
 
 const booking = ref<CustomBooking>({
     source: {
@@ -117,24 +117,21 @@ const formattedDescription = computed(() => {
 });
 
 const updateBooking = async () => {
-    let code = '';
-    if(booking.value.type=='custom-booking'){
-        code = booking.value.source.booking_code
-    }else if(booking.value.type=='invoice'){
-        code = booking.value.source.invoice_code
+    let code = "";
+    if (booking.value.type == "custom-booking") {
+        code = booking.value.source.booking_code;
+    } else if (booking.value.type == "invoice") {
+        code = booking.value.source.invoice_code;
     }
-    
-    const response = await updateCustomBookingDetails(
-        code,
-        booking.value,
-    );
+
+    const response = await updateCustomBookingDetails(code, booking.value);
     if (response.status === 200) {
         toast.success(response.data.message);
         editable.value = false;
     }
 };
 
-const time24to12= (time24) =>{
+const time24to12 = (time24) => {
     // Convert to a Date object
     let timeParts = time24.split(":");
     let date = new Date();
@@ -150,7 +147,7 @@ const time24to12= (time24) =>{
     minutes = minutes.toString().padStart(2, "0");
 
     return `${hours}:${minutes} ${ampm}`;
-}
+};
 </script>
 
 <template>
@@ -169,7 +166,12 @@ const time24to12= (time24) =>{
                                 <ArrowLeftSvg />
                             </router-link>
                             <h2 class="text-3xl">
-                                #{{ booking.type=='custom-booking'?booking.source?.booking_id:booking.source?.invoice_code }} -
+                                #{{
+                                    booking.type == "custom-booking"
+                                        ? booking.source?.booking_id
+                                        : booking.source?.invoice_code
+                                }}
+                                -
                                 {{ booking.source?.lead_traveler?.honorific }}
                                 {{ booking.source?.lead_traveler?.first_name }}
                                 {{ booking.source?.lead_traveler?.last_name }}
@@ -253,7 +255,9 @@ const time24to12= (time24) =>{
                                             "
                                         /> -->
                                     </div>
-                                    <div v-if="booking.type=='custom-booking'">
+                                    <div
+                                        v-if="booking.type == 'custom-booking'"
+                                    >
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
@@ -277,7 +281,9 @@ const time24to12= (time24) =>{
                                         /> -->
                                     </div>
 
-                                    <div v-if="booking.type=='custom-booking'">
+                                    <div
+                                        v-if="booking.type == 'custom-booking'"
+                                    >
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
@@ -337,180 +343,334 @@ const time24to12= (time24) =>{
                                     class="border-b border-base-30 mt-4 mb-6"
                                 ></div>
                                 <div class="space-y-6">
-                                    <h4 class="mt-6 text-lg">Traveller</h4>
-                                    <template
-                                        v-for="(traveller, index) in booking
-                                            .source.general_traveler"
-                                        :key="index"
+                                    <h4 class="mt-6 text-lg">Traveller 1 (Lead Traveller)</h4>
+                                    <div class="">
+                                        <label class="font-semibold">
+                                            Full Name
+                                            <span class="text-alert-red"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <div
+                                            class="flex gap-4 items-center mt-3"
+                                        >
+                                            <div>
+                                                <v-select
+                                                    v-model="
+                                                        booking.source.lead_traveler.honorific
+                                                    "
+                                                    :options="honorifics"
+                                                    class="min-w-[147px] nationality"
+                                                    label="title"
+                                                    :reduce="
+                                                        (honorific) =>
+                                                            honorific.title
+                                                    "
+                                                    :disabled="!editable"
+                                                >
+                                                    <template #no-options>
+                                                        <span>
+                                                            Select Title
+                                                        </span>
+                                                    </template>
+                                                </v-select>
+                                            </div>
+
+                                            <div class="flex-1">
+                                                <Input
+                                                    placeholder="First Name"
+                                                    type="text"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        booking.source.lead_traveler.first_name
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+                                            </div>
+                                            <div class="flex-1">
+                                                <Input
+                                                    placeholder="Last Name"
+                                                    type="text"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        booking.source.lead_traveler.last_name
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row"
                                     >
-                                        <div class="">
+                                        <div class="space-y-3 flex-1">
                                             <label class="font-semibold">
-                                                Full Name
+                                                Email Address
                                                 <span class="text-alert-red"
                                                     >*</span
                                                 >
                                             </label>
+                                            <Input
+                                                placeholder="Email Address"
+                                                type="email"
+                                                class="min-h-[56px]"
+                                                v-model="booking.source.lead_traveler.email"
+                                                :readonly="!editable"
+                                            />
+                                        </div>
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Phone Number
+                                            </label>
+                                            <Input
+                                                placeholder="Phone Number"
+                                                type="email"
+                                                class="min-h-[56px]"
+                                                v-model="
+                                                    booking.source.lead_traveler.phone_number
+                                                "
+                                                :readonly="!editable"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex gap-6 flex-col md:flex-row"
+                                    >
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Date of Birth
+                                            </label>
                                             <div
                                                 class="flex gap-4 items-center mt-3"
                                             >
-                                                <div>
-                                                    <v-select
-                                                        v-model="
-                                                            traveller.honorific
-                                                        "
-                                                        :options="honorifics"
-                                                        class="min-w-[147px] nationality"
-                                                        label="title"
-                                                        :reduce="
-                                                            (honorific) =>
-                                                                honorific.title
-                                                        "
-                                                        :disabled="!editable"
-                                                    >
-                                                        <template #no-options>
-                                                            <span>
-                                                                Select Title
-                                                            </span>
-                                                        </template>
-                                                    </v-select>
-                                                </div>
-
-                                                <div class="flex-1">
-                                                    <Input
-                                                        placeholder="First Name"
-                                                        type="text"
-                                                        class="min-h-[56px]"
-                                                        v-model="
-                                                            traveller.first_name
-                                                        "
-                                                        :readonly="!editable"
-                                                    />
-                                                </div>
-                                                <div class="flex-1">
-                                                    <Input
-                                                        placeholder="Last Name"
-                                                        type="text"
-                                                        class="min-h-[56px]"
-                                                        v-model="
-                                                            traveller.last_name
-                                                        "
-                                                        :readonly="!editable"
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="flex gap-4 md:gap-6 flex-col md:flex-row"
-                                        >
-                                            <div class="space-y-3 flex-1">
-                                                <label class="font-semibold">
-                                                    Email Address
-                                                    <span class="text-alert-red"
-                                                        >*</span
-                                                    >
-                                                </label>
                                                 <Input
-                                                    placeholder="Email Address"
-                                                    type="email"
-                                                    class="min-h-[56px]"
-                                                    v-model="traveller.email"
-                                                    :readonly="!editable"
-                                                />
-                                            </div>
-                                            <div class="space-y-3 flex-1">
-                                                <label class="font-semibold">
-                                                    Phone Number
-                                                </label>
-                                                <Input
-                                                    placeholder="Phone Number"
-                                                    type="email"
+                                                    placeholder="DD"
+                                                    type="number"
                                                     class="min-h-[56px]"
                                                     v-model="
-                                                        traveller.phone_number
+                                                        booking.source.lead_traveler.dob.day
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+
+                                                <Input
+                                                    placeholder="MM"
+                                                    type="number"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        booking.source.lead_traveler.dob.month
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+
+                                                <Input
+                                                    placeholder="YYYY"
+                                                    type="number"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        booking.source.lead_traveler.dob.year
                                                     "
                                                     :readonly="!editable"
                                                 />
                                             </div>
                                         </div>
+
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Nationality
+                                            </label>
+
+                                            <v-select
+                                                v-model="
+                                                    booking.source.lead_traveler.nationality
+                                                "
+                                                :options="nationalities"
+                                                class="w-full nationality"
+                                                label="Select Filter"
+                                                :disabled="!editable"
+                                            >
+                                                <template #no-options>
+                                                    <span
+                                                        >Select
+                                                        Nationality</span
+                                                    >
+                                                </template>
+                                            </v-select>
+                                        </div>
+                                    </div>
+                                    <hr class="border-base-30 my-6" />
+                                </div>
+                                <div class="space-y-6" v-for="(traveller, index) in booking
+                                            .source.general_traveler"
+                                        :key="index">
+                                    <h4 class="mt-6 text-lg">Traveller {{ index+2 }}</h4>
+                                    <div class="">
+                                        <label class="font-semibold">
+                                            Full Name
+                                            <span class="text-alert-red"
+                                                >*</span
+                                            >
+                                        </label>
                                         <div
-                                            class="flex gap-6 flex-col md:flex-row"
+                                            class="flex gap-4 items-center mt-3"
                                         >
-                                            <div class="space-y-3 flex-1">
-                                                <label class="font-semibold">
-                                                    Date of Birth
-                                                </label>
-                                                <div
-                                                    class="flex gap-4 items-center mt-3"
-                                                >
-                                                    <Input
-                                                        placeholder="DD"
-                                                        type="number"
-                                                        class="min-h-[56px]"
-                                                        v-model="
-                                                            traveller.dob.day
-                                                        "
-                                                        :readonly="!editable"
-                                                    />
-
-                                                    <Input
-                                                        placeholder="MM"
-                                                        type="number"
-                                                        class="min-h-[56px]"
-                                                        v-model="
-                                                            traveller.dob.month
-                                                        "
-                                                        :readonly="!editable"
-                                                    />
-
-                                                    <Input
-                                                        placeholder="YYYY"
-                                                        type="number"
-                                                        class="min-h-[56px]"
-                                                        v-model="
-                                                            traveller.dob.year
-                                                        "
-                                                        :readonly="!editable"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div class="space-y-3 flex-1">
-                                                <label class="font-semibold">
-                                                    Nationality
-                                                </label>
-
+                                            <div>
                                                 <v-select
                                                     v-model="
-                                                        traveller.nationality
+                                                        traveller.honorific
                                                     "
-                                                    :options="nationalities"
-                                                    class="w-full nationality"
-                                                    label="Select Filter"
+                                                    :options="honorifics"
+                                                    class="min-w-[147px] nationality"
+                                                    label="title"
+                                                    :reduce="
+                                                        (honorific) =>
+                                                            honorific.title
+                                                    "
                                                     :disabled="!editable"
                                                 >
                                                     <template #no-options>
-                                                        <span
-                                                            >Select
-                                                            Nationality</span
-                                                        >
+                                                        <span>
+                                                            Select Title
+                                                        </span>
                                                     </template>
                                                 </v-select>
                                             </div>
+
+                                            <div class="flex-1">
+                                                <Input
+                                                    placeholder="First Name"
+                                                    type="text"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        traveller.first_name
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+                                            </div>
+                                            <div class="flex-1">
+                                                <Input
+                                                    placeholder="Last Name"
+                                                    type="text"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        traveller.last_name
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+                                            </div>
                                         </div>
-                                        <div class="mt-8 relative">
-                                            <label
-                                                class="font-semibold text-base-90 absolute top-[14px] left-4"
-                                                >Additional Notes:
+                                    </div>
+                                    <div
+                                        class="flex gap-4 md:gap-6 flex-col md:flex-row"
+                                    >
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Email Address
+                                                <span class="text-alert-red"
+                                                    >*</span
+                                                >
                                             </label>
-                                            <textarea
-                                                rows="2"
-                                                readonly="true"
-                                                class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
-                                                :value="traveller.notes"
-                                            ></textarea>
+                                            <Input
+                                                placeholder="Email Address"
+                                                type="email"
+                                                class="min-h-[56px]"
+                                                v-model="traveller.email"
+                                                :readonly="!editable"
+                                            />
                                         </div>
-                                        <hr class="border-base-30 my-6" />
-                                    </template>
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Phone Number
+                                            </label>
+                                            <Input
+                                                placeholder="Phone Number"
+                                                type="email"
+                                                class="min-h-[56px]"
+                                                v-model="
+                                                    traveller.phone_number
+                                                "
+                                                :readonly="!editable"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex gap-6 flex-col md:flex-row"
+                                    >
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Date of Birth
+                                            </label>
+                                            <div
+                                                class="flex gap-4 items-center mt-3"
+                                            >
+                                                <Input
+                                                    placeholder="DD"
+                                                    type="number"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        traveller.dob.day
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+
+                                                <Input
+                                                    placeholder="MM"
+                                                    type="number"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        traveller.dob.month
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+
+                                                <Input
+                                                    placeholder="YYYY"
+                                                    type="number"
+                                                    class="min-h-[56px]"
+                                                    v-model="
+                                                        traveller.dob.year
+                                                    "
+                                                    :readonly="!editable"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-3 flex-1">
+                                            <label class="font-semibold">
+                                                Nationality
+                                            </label>
+
+                                            <v-select
+                                                v-model="
+                                                    traveller.nationality
+                                                "
+                                                :options="nationalities"
+                                                class="w-full nationality"
+                                                label="Select Filter"
+                                                :disabled="!editable"
+                                            >
+                                                <template #no-options>
+                                                    <span
+                                                        >Select
+                                                        Nationality</span
+                                                    >
+                                                </template>
+                                            </v-select>
+                                        </div>
+                                    </div>
+                                    <div class="mt-8 relative">
+                                        <label
+                                            class="font-semibold text-base-90 absolute top-[14px] left-4"
+                                            >Additional Notes:
+                                        </label>
+                                        <textarea
+                                            rows="2"
+                                            readonly="true"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
+                                            :value="traveller.notes"
+                                        ></textarea>
+                                    </div>
+                                    <hr class="border-base-30 my-6" />
                                 </div>
                             </div>
 
@@ -544,21 +704,28 @@ const time24to12= (time24) =>{
                                                 >Total Amount
                                             </label>
                                             <div class="flex">
-                                                <Input
-                                                    placeholder="$6000"
-                                                    type="number"
-                                                    class="min-h-[56px] rounded-r-[0]"
-                                                    v-model="
-                                                        booking.payment.amount
-                                                    "
-                                                    readonly
-                                                />
-                                                <span
-                                                    class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                    >{{
-                                                        booking.payment.currency
-                                                    }}</span
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                 >
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{
+                                                            booking.payment
+                                                                .currency
+                                                        }}</span
+                                                    >
+                                                    <Input
+                                                        v-model="
+                                                            booking.payment
+                                                                .amount
+                                                        "
+                                                        placeholder="$6000"
+                                                        
+                                                        class="w-full min-h-[54px] border-transparent"
+                                                        type="text"
+                                                        readonly
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -591,7 +758,13 @@ const time24to12= (time24) =>{
                                         class="my-4 border-base-30 border-b"
                                     ></div>
                                     <div class="space-y-1.5">
-                                        <div v-if="booking.source.trip.type=='single day' && (booking.source.trip.hours || booking.source.trip.minutes)"
+                                        <div
+                                            v-if="
+                                                booking.source.trip.type ==
+                                                    'single day' &&
+                                                (booking.source.trip.hours ||
+                                                    booking.source.trip.minutes)
+                                            "
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -611,16 +784,21 @@ const time24to12= (time24) =>{
                                                 }}
                                             </strong>
                                         </div>
-                                        <div v-if="booking.source.duration"
-                                            class="flex text-sm justify-between gap-3">
+                                        <div
+                                            v-if="booking.source.duration"
+                                            class="flex text-sm justify-between gap-3"
+                                        >
                                             <label
                                                 class="basis-[135px] text-base-70"
                                                 >Duration:</label
                                             >
                                             <strong class="flex-1">
-                                                {{
-                                                    booking.source.duration
-                                                }}{{ booking.source.duration >1?' Days':' Day' }}
+                                                {{ booking.source.duration
+                                                }}{{
+                                                    booking.source.duration > 1
+                                                        ? " Days"
+                                                        : " Day"
+                                                }}
                                             </strong>
                                         </div>
                                         <div
@@ -670,7 +848,8 @@ const time24to12= (time24) =>{
                                                 }}
                                             </strong>
                                         </div>
-                                        <div v-if="booking.source.time"
+                                        <div
+                                            v-if="booking.source.time"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -679,7 +858,11 @@ const time24to12= (time24) =>{
                                                 Time:
                                             </label>
                                             <strong class="flex-1">
-                                                {{ time24to12(booking.source.time) }}
+                                                {{
+                                                    time24to12(
+                                                        booking.source.time,
+                                                    )
+                                                }}
                                             </strong>
                                         </div>
                                         <div
@@ -709,7 +892,8 @@ const time24to12= (time24) =>{
                                 >
                                     <p class="">Total:</p>
                                     <p class="text-xl">
-                                        {{ booking.payment.currency }}{{ booking.source.price }}
+                                        {{ booking.payment.currency
+                                        }}{{ booking.source.price }}
                                     </p>
                                 </div>
                             </div>

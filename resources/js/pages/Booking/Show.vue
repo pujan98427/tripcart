@@ -1010,21 +1010,26 @@ const markAsComplete = (): void => {
                                             <label class="font-semibold"
                                             >Total Amount
                                             </label>
+                                           
                                             <div class="flex">
-                                                <span
-                                                    class="border flex items-center border-base-30 rounded-l-lg px-3 font-medium py-2"
-                                                >{{ currency }}</span
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                 >
-                                                <Input
-                                                    placeholder="$6000"
-                                                    type="number"
-                                                    class="min-h-[56px] rounded-l-[0]"
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{ currency }}</span
+                                                    >
+                                                    <Input
                                                     v-model="
                                                         booking.payment.total
                                                     "
-                                                    readonly
-                                                />
-                                               
+                                                        placeholder="$6000"
+                                                        
+                                                        class="w-full min-h-[54px] border-transparent"
+                                                        type="text"
+                                                        readonly
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1054,16 +1059,28 @@ const markAsComplete = (): void => {
                                             <label class="font-semibold"
                                             >Total Amount
                                             </label>
-                                            <Input
-                                                placeholder="$6000"
-                                                type="number"
-                                                class="min-h-[56px]"
-                                                v-model="
+                                            <div class="flex">
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
+                                                >
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{ currency }}</span
+                                                    >
+                                                    <Input
+                                                    v-model="
                                                     booking.incompletepayment
                                                         .total
                                                 "
-                                                readonly
-                                            />
+                                                        placeholder="$6000"
+                                                        
+                                                        class="w-full min-h-[54px] border-transparent"
+                                                        type="text"
+                                                        readonly
+                                                    />
+                                                </div>
+                                            </div>
+                                            
                                         </div>
                                     </div>
 
@@ -1086,7 +1103,7 @@ const markAsComplete = (): void => {
                                     
                                     <div class="space-y-4 mt-12">
                                         <label class="font-semibold text-xl"
-                                        >Notes
+                                        >Your Notes
                                         </label>
                                         <textarea
                                             v-autoResize
