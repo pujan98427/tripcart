@@ -219,7 +219,7 @@ class CustomBookingRepository
         try {
             $dob = $leadTraveler["dob"];
             $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
-            if($type=='custo-booking'){
+            if($type=='custom-booking'){
                 CustomBookingTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
             }else if($type=='invoice'){
                 CustomInvoiceTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
@@ -237,7 +237,7 @@ class CustomBookingRepository
             $generalTravellers->each(function ($traveller) use($type) {
                 $dob = $traveller["dob"];
                 $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
-                if($type=='custo-booking'){
+                if($type=='custom-booking'){
                     CustomBookingTraveler::where('id', $traveller['id'])->update($traveller);
                 }else if($type=='invoice'){
                     CustomInvoiceTraveler::where('id', $traveller['id'])->update($traveller);
@@ -252,7 +252,7 @@ class CustomBookingRepository
     public function updateCustomBooking($type, $bookingCode, $booking)
     {
         try {
-            if($type=='custo-booking'){
+            if($type=='custom-booking'){
                 $booking = collect($booking);
                 $booking = $booking->only([
                     'start_at',
