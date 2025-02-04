@@ -24,7 +24,7 @@ class PaymentController extends Controller
         $booking = Booking::where('id', $request->get('booking_id'))->first();
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
 
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {
