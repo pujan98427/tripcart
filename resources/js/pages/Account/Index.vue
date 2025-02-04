@@ -77,6 +77,12 @@ const allMenuItems = [
         to: { name: "cache-settings" },
         permission: "admin_access | travel_admin",
     },
+    {
+        type: "IMPORT",
+        label: "Imports",
+        to: { name: "import" },
+        permission: "admin_access | travel_admin",
+    },
 ];
 
 const route = useRoute();

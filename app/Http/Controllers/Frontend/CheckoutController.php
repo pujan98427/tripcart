@@ -114,7 +114,7 @@ class CheckoutController extends Controller
         if (!$date || $date->prices->count() < 1) {
             abort(404, 'Tour date not found');
         }
-        
+
         $counters = [];
         if ($request->has('counters')) {
             $counters = json_decode(urldecode($request->counters), true);
@@ -328,7 +328,7 @@ class CheckoutController extends Controller
         }
 
         // Validate that the requested currency code is accepted by the payment gateway
-        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $currencyCode = strtolower(BookingService::getCodeBasedOnSymbol($agency->currency));
 
         $checkCurrencyValidation = AcceptedCurrencyService::isCurrencyAccepted($currencyCode, $request->get('payment_type'));
         if (!$checkCurrencyValidation) {

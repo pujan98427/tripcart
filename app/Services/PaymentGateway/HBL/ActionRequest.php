@@ -79,7 +79,7 @@ abstract class ActionRequest
                 ]
             )
         );
-        
+
         $this->jwsLoader = new JWSLoader(
             serializerManager: new JWSSerializerManager(
                 serializers: [
@@ -117,7 +117,7 @@ abstract class ActionRequest
 
         $this->jweCompactSerializer = new JWECompactSerializer();
         $this->jweBuilder = new JWEBuilder(
-             new AlgorithmManager(
+            new AlgorithmManager(
                 algorithms: [
                     new RSAOAEP()
                 ]
@@ -210,7 +210,7 @@ abstract class ActionRequest
     {
         \Log::info("Payload encryption initiated");
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
-        try{
+        try {
             $jws = $this->jwsBuilder
                 ->create()
                 ->withPayload($payload)
@@ -236,7 +236,7 @@ abstract class ActionRequest
         } catch (Exception $e) {
             \Log::info($e->getMessage());
         }
-        \Log::info("Payload encryption completed");
+        \Log::info("Payload encryption completed.");
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
 
@@ -273,7 +273,7 @@ abstract class ActionRequest
             return com_create_guid();
         } else {
             $charId = strtoupper(md5(uniqid(rand(), true)));
-            $hyphen = chr(45);// "-"
+            $hyphen = chr(45); // "-"
             $guid = substr($charId, 0, 8) . $hyphen
                 . substr($charId, 8, 4) . $hyphen
                 . substr($charId, 12, 4) . $hyphen
