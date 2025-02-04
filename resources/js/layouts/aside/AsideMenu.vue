@@ -253,7 +253,7 @@ const allMenuItems = [
         label: "Custom Payment",
         icon: PieChartSvg,
         to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment-create"],
+        activeRoutes: ["custom-payment-create","custom-payment-update"],
     },
     {
         type: "LEVEL_1",

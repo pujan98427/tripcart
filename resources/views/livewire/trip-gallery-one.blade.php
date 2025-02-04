@@ -1,5 +1,5 @@
 <div>
-    <div class="relative trip-gallery container-1320 mx-auto trip-gallery-one">
+    <div class="relative trip-gallery container-1320 mx-auto trip-gallery-one mt-2">
         <div
             class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:nth-child(2)]:col-span-6  [&>*:not(:first-child,:nth-child(2))]:col-span-3 max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
         >

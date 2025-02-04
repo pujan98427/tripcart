@@ -21,6 +21,7 @@ class Booking extends Component
             ->select('bookings.*')
             ->where('bookings.agency_id', auth()->user()->agency_id)
             ->where('booking_travellers.email', auth()->user()->email)
+            ->orderByDesc('bookings.created_at')
             ->get()
             ->map(function ($booking) use ($agency, $seo) {
                 $booking->date_of_booking   = $booking->created_at->format('M d, Y');

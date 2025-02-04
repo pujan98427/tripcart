@@ -89,9 +89,11 @@ class CustomBookingService
 
     public function updateCustomBooking($bookingCode, $request)
     {
+        $leadTraveler = $request['source']['lead_traveler'];
         $generalTravelers = $request['source']['general_traveler'];
         $source = $request['source'];
         $this->customBookingRepository->updateCustomBooking($request->type, $bookingCode, $source);
+        $this->customBookingRepository->updateLeadTraveler($request->type, $bookingCode, $leadTraveler);
         $response = $this->customBookingRepository->updateGeneralTravelers($request->type, $bookingCode, $generalTravelers);
         if ($response) {
             return ApiResponse::success([], "Success");

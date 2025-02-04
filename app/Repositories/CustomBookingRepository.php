@@ -214,18 +214,37 @@ class CustomBookingRepository
         }
     }
 
+    public function updateLeadTraveler($type, $bookingCode, $leadTraveler)
+    {
+        try {
+            $dob = $leadTraveler["dob"];
+            $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+            if($type=='custom-booking'){
+                CustomBookingTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
+            }else if($type=='invoice'){
+                CustomInvoiceTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
+            }
+            return true;
+        } catch (\Exception $e) {
+            Log::error('Error updating general travelers: ' . $e->getMessage());
+        }
+    }
+    
     public function updateGeneralTravelers($type, $bookingCode, $generalTravellers)
     {
         try {
             $generalTravellers = collect($generalTravellers);
-            $generalTravellers->each(function ($traveller) {
+            $generalTravellers->each(function ($traveller) use($type) {
                 $dob = $traveller["dob"];
-                $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');;
-                CustomBookingTraveler::where('id', $traveller['id'])->update($traveller);
+                $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+                if($type=='custom-booking'){
+                    CustomBookingTraveler::where('id', $traveller['id'])->update($traveller);
+                }else if($type=='invoice'){
+                    CustomInvoiceTraveler::where('id', $traveller['id'])->update($traveller);
+                }
             });
             return true;
         } catch (\Exception $e) {
-            dd($e->getMessage());
             Log::error('Error updating general travelers: ' . $e->getMessage());
         }
     }
@@ -233,17 +252,19 @@ class CustomBookingRepository
     public function updateCustomBooking($type, $bookingCode, $booking)
     {
         try {
-            $booking = collect($booking);
-            $booking = $booking->only([
-                'start_at',
-                'end_at',
-                'admin_notes',
-                'booking_code',
-            ])->toArray();
-            $booking['start_at'] = Carbon::createFromDate($booking['start_at'])->format('Y-m-d');
-            $booking['end_at'] = Carbon::createFromDate($booking['end_at'])->format('Y-m-d');
-            CustomBooking::where('booking_code', $booking['booking_code'])->update($booking);
-            return true;
+            if($type=='custom-booking'){
+                $booking = collect($booking);
+                $booking = $booking->only([
+                    'start_at',
+                    'end_at',
+                    'admin_notes',
+                    'booking_code',
+                ])->toArray();
+                $booking['start_at'] = Carbon::createFromDate($booking['start_at'])->format('Y-m-d');
+                $booking['end_at'] = Carbon::createFromDate($booking['end_at'])->format('Y-m-d');
+                CustomBooking::where('booking_code', $booking['booking_code'])->update($booking);
+                return true;
+            }
         } catch (\Exception $e) {
             dd($e->getMessage());
             Log::error('Error updating general travelers: ' . $e->getMessage());

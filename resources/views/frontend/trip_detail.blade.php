@@ -2,7 +2,7 @@
     "class" => "trip-detail-page " . "trip-id-" . ($tripId)
 ])
 @php
-$tripTitle = $trip['title']. ' - '.  ($trip['type'] == "single day" ?''  : $trip['duration_value_day'] .' '. $translations['Days'] )
+$tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip['duration_value_day'] .' '. $translations['Days'] )
 @endphp
 @section("meta")
 @include(

@@ -65,7 +65,7 @@ class TripFrontController extends Controller
     {
         $isPreview = explode('/', $request->path())[0] == "preview";
         if ($isPreview && !session()->has('guest_session_id')) {
-            abort(404);
+            abort(404, 'Tour not found or unauthorized');
         }
         if (session()->has('payment-success-trip')) {
             session()->forget('payment-success-trip');
@@ -94,7 +94,7 @@ class TripFrontController extends Controller
                     $this->tourCacheService->updateCache($trip);
                     $trip = $this->redisService->get($slug);
                 }else{
-                    abort(404);
+                    abort(404, 'Tour does not exist');
                 }
             }
             if ($trip) {
@@ -170,7 +170,7 @@ class TripFrontController extends Controller
                             'localized',
                             DB::raw('CASE WHEN ROW_NUMBER() OVER (ORDER BY is_default DESC) = 1 THEN 1 ELSE 0 END as counter')
                         ])
-                        ->get();                    
+                        ->get();
                     }
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
@@ -228,7 +228,7 @@ class TripFrontController extends Controller
                 }
             }
         }
-        abort(404);
+        abort(404, 'Tour link does not exist');
     }
 
     public function search()
