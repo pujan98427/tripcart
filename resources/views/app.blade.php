@@ -72,6 +72,13 @@
 @endphp
 </body>
     @if (config('app.env') === 'production')
+        <script type="text/javascript">
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "nbok3vpb87");
+        </script>
         <script type="text/javascript" charset="utf-8">
             window.addEventListener('load', () => {
                 const widgetElement = document.createElement('charla-widget');
