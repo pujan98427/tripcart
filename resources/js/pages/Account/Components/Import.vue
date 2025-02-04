@@ -33,7 +33,7 @@ async function checkEndpoint(e) {
         return;
     }
     loading.value = true;
-    const urlPattern = /^https?:\/\/[^\/]+\/wp-json\/wp\/v2\/posts\/?$/;
+    const urlPattern = /\/wp-json\/wp\/v2\/posts\/?$/;
     if (!urlPattern.test(url)) {
         validationErrors.value = <ImportUrl>{
             post_url: ["Invalid URL format"],
