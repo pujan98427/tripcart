@@ -150,9 +150,12 @@ class GalleryController extends Controller
                 $file = file_get_contents($fileLocation);
                 $manager = new ImageManager(new Driver());
                 $thumbnailImage = $manager->read($file);
-                $thumbnailImage->resize(500, 340, function ($constraint) {
+                $targetWidth = 500;
+                $targetHeight = 500;
+                $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                     $constraint->aspectRatio();
                 });
+              
                 $thumbnailPath = 'storage/mobile-thumbnails/' . $image->image;
                 $thumbnailImage->save($thumbnailPath);
 

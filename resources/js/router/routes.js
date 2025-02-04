@@ -6,6 +6,7 @@ import {
 import accountRoutes from "./accountRoutes.js";
 import onBoardRoutes from "@/router/onBoardRoutes.js";
 import tripRoutes from "./tripRoutes.js";
+import checkPermission from "@/middleware/checkPermission.js";
 
 let routes = [
     {
@@ -208,11 +209,28 @@ let routes = [
         },
     },
     {
+
         path: "/customers",
         name: "customers",
         component: importPageFromDir("Customers", "Index"),
         meta: {
             title: "Customers",
+     },
+
+      {
+        path: "/bookings/custom-booking",
+        name: "custom-booking",
+        component: importPageFromDir("Booking", "CustomBooking"),
+        meta: {
+            title: "Custom Booking",
+        },
+      },
+      {
+        path: "/bookings/custom-booking/:code",
+        name: "custom-booking-show",
+        component: importPageFromDir("Booking", "CustomBookingShow"),
+        meta: {
+            title: "Custom Booking Detail",
         },
     },
     {
@@ -222,6 +240,30 @@ let routes = [
         meta: {
             title: "Booking Report",
         },
+    },
+    {
+        path: "/custom/payment",
+        name: "custom-payment",
+        component: importPageFromDir("CustomPayment", "Index"),
+        meta: {
+            title: "Custom Payment",
+        },
+    },
+    {
+        path: "/custom/payment/create",
+        name: "custom-payment-create",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        },
+    },
+    {
+        path: "/custom/payment/:code",
+        name: "custom-payment-update",
+        component: importPageFromDir("CustomPayment", "Create"),
+        meta: {
+            title: "Custom Payment",
+        }
     },
     {
         path: "/bookings/upcoming-tours",
@@ -271,6 +313,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Index"),
         meta: {
             title: "Blog Pages",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -279,6 +323,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
             title: "Blog Pages",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -287,6 +333,8 @@ let routes = [
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
             title: "Update Blog Page",
+            middleware: [checkPermission],
+            permissions: ["manage_pages"],
         },
     },
     {
@@ -295,6 +343,8 @@ let routes = [
         component: importPageFromDir("Post", "Index"),
         meta: {
             title: "Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -303,6 +353,8 @@ let routes = [
         component: importPageFromDir("Post", "Create"),
         meta: {
             title: "Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -311,6 +363,8 @@ let routes = [
         component: importPageFromDir("Post", "Create"),
         meta: {
             title: "Update Post",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -319,6 +373,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Index"),
         meta: {
             title: "Post Category",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -327,6 +383,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Create"),
         meta: {
             title: "Post Category",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {
@@ -335,6 +393,8 @@ let routes = [
         component: importPageFromDir("PostCategory", "Update"),
         meta: {
             title: "Update PostCategory",
+            middleware: [checkPermission],
+            permissions: ["manage_posts"],
         },
     },
     {

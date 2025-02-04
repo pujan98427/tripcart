@@ -1,6 +1,7 @@
 <div
-    x-data="app(@js($dates), @js($currency))"
+    x-data="app(@js($dates), @js($currency), counterEvent)"
     x-init="[initDate(), getNoOfDays()]"
+    @counter-event-updated.window="validateAvailability($event.detail)"
     x-cloak
 >
     <div class="relative z-[1]">
@@ -10,27 +11,40 @@
             x-ref="date"
             :value="datepickerValue"
         />
-        {{-- <input
+        <input
             type="text"
             x-on:click="showDatepicker = !showDatepicker"
             x-model="datepickerValue"
             x-on:keydown.escape="showDatepicker = false"
-            class="w-full pr-4 pl-10 py-4 font-medium leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border focus:outline-none focus:ring focus:ring-[rgb(var(--primary-color-100))]"
+            class="w-full pr-4 pl-10 py-4 font-medium leading-none text-[rgb(var(--base-color-100))] rounded-md text-tc_xs border focus:!outline-none "
             :class="showDatepicker ? 'shadow-[0px_1px_2px_0px_rgba(42,_133,_255,_0.05),_0px_0px_0px_4px_#DCEAFC] border-primary-100' : 'border-[rgb(var(--base-color-30))]'"
             placeholder="Date"
             readonly
-        /> --}}
-
-     
-
+        />
+        <div class="absolute top-1 left-0 px-3 py-2 z-50">
+            <svg
+                class="h-6 w-6 text-[rgb(var(--base-color-100))]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+            </svg>
+        </div>
         <div
-            class="bg-white mt-4 rounded-lg  p-4 w-full border border-base-30 "
+            class="bg-white rounded-lg mt-1  p-4 w-full border border-base-30 " x-show.transition="showDatepicker"
+            x-on:click.outside="showDatepicker = false"
         >
             <div
                 class="flex justify-between items-center mb-[18px] max-w-[280px] mx-auto"
             >
                 <button
-                    type="button"
+                    type="button" aria-label="button"
                     class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
                     @click="prevMonth()"
                 >
@@ -57,7 +71,7 @@
                     <span x-text="year" class="ml-1"></span>
                 </div>
                 <button
-                    type="button"
+                    type="button" aria-label="button"
                     class="text-[#344054] focus:outline-none focus:shadow-outline transition ease-in-out duration-100 inline-flex cursor-pointer hover:text-[rgb(var(--primary-color-100))]"
                     @click="nextMonth()"
                 >
@@ -153,9 +167,10 @@
         "{{ $translations['Sat'] }}",
     ];
 
-    function app(dates, currency) {
+    function app(dates, currency, counterEvent) {
         return {
             price: '',
+            counterEvent: counterEvent,
             showDatepicker: false,
             datepickerValue: '',
             selectedDate: '',
@@ -175,7 +190,7 @@
                 }
                 this.month = today.getMonth();
                 this.year = today.getFullYear();
-                // this.datepickerValue = this.formatDateForDisplay(today);
+                this.datepickerValue = this.formatDateForDisplay(today);
                 this.datePricesFlatMap = dates.flatMap((date) => date);
                 let datePrices = this.datePricesFlatMap.map((date) => {
                     return {
@@ -184,9 +199,9 @@
                     };
                 });
                 this.prices = Object.assign({}, ...datePrices);
-                // const [day, month, year] = this.datepickerValue.split('-');
-                // this.price = this.prices[`${year}-${month}-${day}`] ?? '';
-                // this.dispatchData();
+                const [day, month, year] = this.datepickerValue.split('-');
+                this.price = this.prices[`${year}-${month}-${day}`] ?? '';
+                this.dispatchData();
             },
             formatDateForDisplay(date) {
                 let formattedDate = ('0' + date.getDate()).slice(-2); // appends 0 (zero) in single digit date
@@ -225,22 +240,34 @@
             dispatchData() {
                 const [day, month, year] = this.datepickerValue.split('-');
                 let generatedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                let matchedDate = this.datePricesFlatMap.find((item) => {
+                const totalTravelers = Math.max(Object.values(this.counterEvent).reduce((sum, count) => sum + count, 0), 1);
+                let matchedDate = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers).find((item) => {
                     let startDate = item.start.start_at.split(' ')[0];
                     return startDate === generatedDate;
                 });
                 let timeSlots = [];
                 let booking = '';
+                let priceCategories = {};
+                this.price = '';
+                let priceDispatch=''
                 if (matchedDate) {
+                    this.price = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                        const sellingPrice = parseFloat(matchedDate.priceCategories?.[category]?.selling_price || 1);
+                        acc += sellingPrice * count;
+                        return acc;
+                    }, 0);
+                    priceDispatch = `${currency}${this.price}`;
                     let selectedDate = new Date(`${year}-${month}-${day}`);
                     timeSlots = matchedDate.timeSlots;
                     booking = matchedDate.booking;
+                    priceCategories = matchedDate.priceCategories;
                 }
                 this.$dispatch('date-selected', {
                     date: this.datepickerValue,
-                    price: this.price,
+                    price: priceDispatch,
                     timeSlots: timeSlots,
                     booking: booking,
+                    priceCategories: priceCategories,
                 });
             },
             getNoOfDays() {
@@ -279,6 +306,30 @@
                 }
                 this.getNoOfDays();
             },
+            validateAvailability(counterEvent) {
+                // Step 1: Calculate total travelers
+                const totalTravelers = Math.max(Object.values(counterEvent).reduce((sum, count) => sum + count, 0), 1);
+
+                // Step 2: Filter datePricesFlatMap based on availability
+                const filteredDates = this.datePricesFlatMap.filter(item => item.available === null || item.available >= totalTravelers);
+
+                // Step 3: Calculate prices for each date based on priceCategories
+                const datePricesByTravelers = filteredDates.map(date => {
+                    const totalPrice = Object.entries(counterEvent).reduce((acc, [category, count]) => {
+                        const sellingPrice = parseFloat(date.priceCategories?.[category]?.selling_price || 1);
+                        acc += sellingPrice * count;
+                        return acc;
+                    }, 0);
+
+                    return {
+                        [date.start.start_at.split(' ')[0]]: `${currency}${totalPrice}`, // Format the calculated price
+                    };
+                });
+
+                // Step 4: Merge the results into a single object
+                this.prices = Object.assign({}, ...datePricesByTravelers);
+                this.dispatchData();
+            }
         };
     }
 </script>

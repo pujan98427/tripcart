@@ -23,7 +23,7 @@ class UpdateAgencyProfileRequest extends FormRequest
     {
         return [
             'title' => 'required|string',
-            'phone_code' => 'required|string',
+            'phone_code_id' => 'required|integer',
             'phone_number' => 'required|string',
             'address1' => 'nullable|string',
             'address2' => 'nullable|string',
@@ -31,6 +31,13 @@ class UpdateAgencyProfileRequest extends FormRequest
             'state' => 'nullable|string',
             'country_id' => 'nullable',
             'zipcode' => 'nullable',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone_code_id.required' => 'The phone code is required.',
         ];
     }
 }

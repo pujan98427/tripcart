@@ -26,8 +26,8 @@ class MiscellaneousRequest extends FormRequest
         return [
             'displayWhatsAppInfo'          => 'required|boolean',
             'whatsAppInfo'                 => 'nullable|array',
-            'whatsAppInfo.name'            => 'required_if:displayWhatsAppInfo,true|string',
-            'whatsAppInfo.number'          => 'required_if:displayWhatsAppInfo,true|string|regex:/^\+?\d{1,3}-?\d{7,15}$/',// +1-234567890
+            'whatsAppInfo.name'            => 'required_if:displayWhatsAppInfo,true|nullable|string',
+            'whatsAppInfo.number'          => 'required_if:displayWhatsAppInfo,true|nullable|regex:/^\+?\d{1,3}-?\d{7,15}$/',// +1-234567890
             'whatsAppInfo.tagline'         => 'nullable|string',
             'whatsAppInfo.photoId'         => 'nullable|integer',
             'whatsAppInfo.initial_message' => 'nullable|string',
@@ -39,7 +39,7 @@ class MiscellaneousRequest extends FormRequest
         return [
             'whatsAppInfo.name.required_if'       => 'The name field is required.',
             'whatsAppInfo.name.string'            => 'The name field must be a string.',
-            'whatsAppInfo.number.required'        => 'The number field is required.',
+            'whatsAppInfo.number.required_if'     => 'The number field is required.',
             'whatsAppInfo.number.string'          => 'The number field must be a string.',
             'whatsAppInfo.number.regex'           => 'The number field is invalid.',
             'whatsAppInfo.tagline.string'         => 'The tagline field must be a string.',

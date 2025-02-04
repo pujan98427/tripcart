@@ -6,6 +6,7 @@
     <strong class="text-tc_lg text-left block ">Payment Summary:</strong>
     <div class="">
         <strong class="font-medium">Base Price</strong>
+        @if ($booking->bookkeepings)
         @foreach ($booking->bookkeepings as $keeping)
             @if ($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                 <p class="flex">
@@ -25,6 +26,7 @@
                 </p>
             @endif
         @endforeach
+        @endif
     </div>
     @if ($extraServiceSum > 0)
         <div class="">
@@ -164,7 +166,7 @@
                 @if ($booking->bookingDate)
                     {{ \Carbon\Carbon::parse($booking->bookingDate->date)->format('d M, Y (D)') }}
                 @else
-                    {{ $booking->starts_at->format('j M, Y (D)') }}
+                    {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
                 @endif
             </strong>
         </div>
@@ -198,7 +200,7 @@
         <div class="w-2/4">
             <span class="text-base-70">Starts on:</span>
             <strong class="mt-2 font-semibold block">
-                {{ $booking->starts_at->format('j M, Y (D)') }}
+                {{ $booking->starts_at?$booking->starts_at->format('j M, Y (D)'):$booking->start_at }}
             </strong>
         </div>
         <div class="text-right">
@@ -218,9 +220,9 @@
     <div class="border-b border-base-30 my-8"></div>
     @foreach ($booking->travellers as $traveller)
         <p>
-            <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}:</strong>
+            <strong class="text-tc_xl text-base-100">Traveller {{ $loop->iteration }}</strong>
             @if ($traveller->email || $loop->index === 0)
-                <span class="text-tc_xl">The leader</span>
+                <span class="text-tc_xl">(Lead Traveller)</span>
             @endif
         </p>
         <div class="border-b border-base-30 mt-4 mb-6"></div>

@@ -25,6 +25,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Session;
 
@@ -113,12 +114,38 @@ class CheckoutController extends Controller
         if (!$date || $date->prices->count() < 1) {
             abort(404, 'Tour date not found');
         }
+        
+        $counters = [];
+        if ($request->has('counters')) {
+            $counters = json_decode(urldecode($request->counters), true);
+        }
+
+        $caseStatement = !empty($counters)
+            ? collect($counters)->map(function ($value, $label) {
+                $normalizedLabel = str_replace(' ', '', $label);
+                return "WHEN REPLACE(label, ' ', '') = '$normalizedLabel' THEN " . intval($value);
+            })->implode(' ')
+            : null;
 
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->where('agency_id', agency()->id)
-            ->orderBy('is_default', 'DESC')
-            ->get(['label', 'localized', 'id']);
+            ->orderByDesc('is_default')
+            ->select([
+                'id',
+                'label',
+                'age_group',
+                'description',
+                'localized',
+                DB::raw(
+                    $caseStatement
+                        ? "CASE $caseStatement ELSE 0 END AS counter"
+                        : "IF(is_default = 1, 1, 0) AS counter"
+                ),
+            ])
+            ->get();
+
+
 
         $params = $request->all();
 
@@ -342,5 +369,4 @@ class CheckoutController extends Controller
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
-
 }

@@ -17,7 +17,11 @@ const menuItems = shallowRef([]);
 
 const allMenuItems = [
     { type: "Header", label: "Account Setting", icon: UserCircleSvg },
-    { type: "ITEM", label: "Personal Info", to: { name: "personal-info" } },
+    {
+        type: "ITEM",
+        label: "Personal Info",
+        to: { name: "personal-info" },
+    },
     {
         type: "ITEM",
         label: "Company Info",
@@ -73,7 +77,6 @@ const allMenuItems = [
         to: { name: "cache-settings" },
         permission: "admin_access | travel_admin",
     },
-    
 ];
 
 const route = useRoute();

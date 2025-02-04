@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomPayment\CustomPaymentController;
 use App\Http\Controllers\Frontend\ActivityController;
 use App\Http\Controllers\Frontend\AuthorController;
 use App\Http\Controllers\Frontend\CheckoutController;
@@ -28,6 +29,11 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::post('/checkout', [CheckoutController::class, 'store']);
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
+        Route::get("/{payment_flag}", [CustomPaymentController::class, 'payment'])->name('payments.custom');
+        Route::post("/{payment_flag}", [CustomPaymentController::class, 'paymentStore'])->name('payments.custom.store');
+        Route::match(['get', 'post'], 'success/{payment_code}/{payment_flag}', [CustomPaymentController::class, 'success'])->name('payments.custom.success');
+        Route::match(['get', 'post'], 'cancel/{payment_code}/{payment_flag}', [CustomPaymentController::class, 'cancel'])->name('payments.custom.cancel');
+        Route::match(['get', 'post'], 'declined/{payment_code}/{payment_flag}', [PaymentController::class, 'cancel'])->name('payments.custom.declined');
         Route::match(['get', 'post'], 'success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
         Route::match(['get', 'post'], 'cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
         Route::match(['get', 'post'], 'declined/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.declined');

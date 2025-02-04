@@ -72,6 +72,8 @@ return [
     'allowed_deposit_payment_size_to_trial_access' => env('ALLOWED_DEPOSIT_PAYMENT_SIZE_TO_TRIAL_ACCESS', 1),
     'allowed_accommodation_size_to_trial_access' => env('ALLOWED_ACCOMMODATION_SIZE_TO_TRIAL_ACCESS', 1),
     'allowed_booking_fee_size_to_trial_access' => env('ALLOWED_BOOKING_FEE_SIZE_TO_TRIAL_ACCESS', 1),
+    'allowed_discount_coupon_trial_access' => env('ALLOWED_DISCOUNT_COUPON_TRAIL_ACCESS', 1),
+    'allowed_custom_payment_trial_access' => env('ALLOWED_CUSTOM_PAYMENT_TRAIL_ACCESS', 1),
     /**
      * Tripcart user expired days
      */
@@ -105,12 +107,12 @@ return [
      *     Secondary Mail SMTP Config
      */
     'secondary_smtp_config' => [
-        'transport' => env('SECONDARY_MAIL_MAILER','smtp'),
-        'host' => env('SECONDARY_MAIL_HOST','smtp.maileroo.com'),
-        'port' => env('SECONDARY_MAIL_PORT','587'),
-        'encryption' => env('SECONDARY_MAIL_ENCRYPTION','tls'),
-        'username' => env('SECONDARY_MAIL_USERNAME','notifications@ontripcart.com'),
-        'password' => env('SECONDARY_MAIL_PASSWORD','54b690df89e35fd360bbdde1'),
+        'transport' => env('SECONDARY_MAIL_MAILER', 'smtp'),
+        'host' => env('SECONDARY_MAIL_HOST', 'smtp.maileroo.com'),
+        'port' => env('SECONDARY_MAIL_PORT', '587'),
+        'encryption' => env('SECONDARY_MAIL_ENCRYPTION', 'tls'),
+        'username' => env('SECONDARY_MAIL_USERNAME', 'notifications@ontripcart.com'),
+        'password' => env('SECONDARY_MAIL_PASSWORD', '54b690df89e35fd360bbdde1'),
     ],
     /**
      *     Google Tag Manager
@@ -123,4 +125,9 @@ return [
      * Cybersource Checkout URL
      */
     'cybersource_checkout_url' => env('CYBERSOURCE_CHECKOUT_URL', 'https://testsecureacceptance.cybersource.com/pay'),
+
+    /**
+     * Himalayan Bank Checkout URL
+     */
+    'himalayan_bank_checkout_url' => env('HIMALAYAN_BANK_CHECKOUT_URL', 'https://core.demo-paco.2c2p.com/'),
 ];

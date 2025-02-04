@@ -110,7 +110,7 @@ interface validationErrorsType {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="relative">
-                <div class="max-w-[1139px] w-full mx-auto p-8">
+                <div class="max-w-[1200px] w-full mx-auto p-8">
                     <h2 class="text-3xl text-base-90">Deposit Payment</h2>
                     <Subdued>
                         Configure deposit payments during checkout. Customers
@@ -121,6 +121,7 @@ interface validationErrorsType {
 
                     <PaymentUpgradeAlert
                         v-if="!authStore.user.plansAndUsages.deposit_payment"
+                        :buttonLabel="'Upgrade Now'"
                     >
                         Deposit Payment feature is not available in your current
                         plan. Upgrade your plan to use this

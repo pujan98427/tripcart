@@ -42,6 +42,8 @@ class PriceCategoryController extends Controller
         TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => Str::slugify(TripPriceCategory::class, $request->name)],[
             'user_id' => auth()->id(),            
             'label' => $request->name,
+            'age_group' => $request->age_group,
+            'description' => $request->description,
             'localized' => $request->name,
             'is_default' => 0,
             'is_system_populated' => 0,
@@ -66,10 +68,10 @@ class PriceCategoryController extends Controller
             $request->validate([
                 'name' => ['required', 'string', 'min:2', 'max:25']
             ]);
-
             $category->label = $request->name;
-            $category->localization = $request->name;
-
+            $category->localized = $request->name;
+            $category->age_group = $request->age_group;
+            $category->description = $request->description;
             $message = 'Updated successfully';
         }
 

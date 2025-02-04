@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\TripDate\NextDepartureService;
+use App\CacheService\TripCacheService;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\Pipeline;
+use App\Services\Redis\Client\RedisService;
 class Trip extends Model
 {
     use HasFactory, SoftDeletes, Cacheable;
@@ -225,14 +226,14 @@ class Trip extends Model
     }
     public function nextDepartures()
     {
-        $pricing   = $this->prices->where('is_default', 1)->first();
-            $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
-                    ->setBufferTime($this->buffer_time)
-                    ->setTripSlug($this->slug)
-                    ->queryDomain($this->agency_id)
-                    ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                    ->dates($this->id,3) : '';
-        return $dates;
+        $redisService = new RedisService;
+        $nextDepartures = $redisService->get("$this->slug-next-departures");
+        if(!$nextDepartures){
+            $tripCacheService = new TripCacheService;
+            $tripCacheService->nextDepartures($this);
+            $nextDepartures = $redisService->get("$this->slug-next-departures");
+        }
+        return $nextDepartures;
     }
 
     public function rooms()
