@@ -57,7 +57,7 @@ class TripSummary extends Component
     public $selectedCoupon = null;
     public $couponDiscount = 0;
     public $couponAlertMessage = null;
-    
+
     public function mount(
         Trip $trip,
         $params,
@@ -129,7 +129,11 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
 
         if ($type === 'update') {
-            $this->calculateGroupDiscount($id);
+            if (isset($this->params["group_size"])) {
+                $this->calculateGroupDiscount($id, $this->params["group_size"]);
+            } else {
+                $this->calculateGroupDiscount($id);
+            }
             $this->generateSubtotalAndDiscount();
             return;
         }
@@ -329,7 +333,7 @@ class TripSummary extends Component
 
     public function render(): View|\Illuminate\Foundation\Application|Factory|Application
     {
-        
+
         if ($this->isMaxPaxReached) {
             $this->dispatch('max-pax-reached');  // Dispatch event if condition met
         }
