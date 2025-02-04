@@ -31,7 +31,7 @@ class NabilBank extends Payment
     {
         $currency        = BookingService::getCurrencyCode($this->booking, true);
         $ISOCurrencyCode = constant("App\Constants\CurrencyCodes::$currency");
-        $amount          = $this->booking->deposit_amount ?: $this->booking->amount;
+        $amount          = $this->getPaymentAmount();
         $urls            = $this->getPaymentUrls($orderId);
         $description     = "Payment for ".$this->booking->trip->name;
         $merchantId      = $this->config['merchantId'];
@@ -130,8 +130,8 @@ class NabilBank extends Payment
 
     private function verifyAmount($purchaseAmount): bool
     {
-        $bookingAmount = $this->booking->deposit_amount ?: $this->booking->amount;
-        return (float) $purchaseAmount == (float) $bookingAmount * 100;
+        $bookingAmount = $this->getPaymentAmount();
+        return round((float) $purchaseAmount, 2) == round((float) $bookingAmount * 100, 2);
     }
 
     private function execute(string $xml): string|bool

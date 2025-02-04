@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use App\Jobs\Email\ProcessSequenceEntriesExecutionJob;
+use App\Jobs\ExpireClientRememberToken;
 use App\Jobs\Email\UpdatePaymentStatusJob;
 use App\Jobs\Email\SendIncompletePaymentEmailsJob;
 use App\Jobs\GenerateSitemap;
@@ -24,6 +25,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new SendIncompletePaymentEmailsJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
         // $schedule->command('send:trial-notifications')->dailyAt('01:00');
         $schedule->command('send:usages-notifications')->dailyAt('01:30');
+        $schedule->job(new ExpireClientRememberToken)->everyFiveMinutes()->withoutOverlapping();
     }
 
     /**

@@ -11,6 +11,8 @@ use App\Models\SequenceEntry;
 use App\Models\Translation;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -676,6 +678,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
+//        return str_contains(hostOrigin(), '127.') || env('APP_DEBUG', false) == true || env('APP_ENV', 'local') == 'local';
         return str_contains(hostOrigin(), '127.');
     }
 }
@@ -770,6 +773,33 @@ if (!function_exists('agencySubscriptionTime')) {
         return $subscriptionDurationInMonths;
     }
 }
+
+
+
+if (!function_exists('authClientUser')) {
+    function authClientUser($key = '')
+    {
+        $authChecker = Auth::guard('client')->check();
+        if (!$key) {
+            return $authChecker ? Auth::guard('client')->user() : null;
+        }
+        if ($authChecker) {
+            $user = Auth::guard('client')->user();
+            if (in_array($key, ['first_name', 'last_name'])) {
+                $nameExplode = explode(' ', $user->name);
+                if ($key == 'first_name') {
+                    return isset($nameExplode[0]) ? $nameExplode[0] : null;
+                }
+                if ($key == 'last_name') {
+                    return isset($nameExplode[1]) ? $nameExplode[1] : (isset($nameExplode[0]) ? $nameExplode[0] : null);
+                }
+            }
+            return $user->{$key} ?? null;
+        }
+        return null;
+    }
+}
+
 
 if (!function_exists('currencyDetails')) {
     function currencyDetails($searchValue = '')

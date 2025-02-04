@@ -136,7 +136,7 @@ class EmailTemplateFormattingService
         $sequenceEmailType = $booking_details?$booking_details['sequenceEmailType']:null;
         $booking_title = $booking_details?$booking_details['booking_title']:null;
         $order_no = $booking_details?$booking_details['order_no']:null;
-        $trip = $booking_details?$booking_details['trip']:null;
+        $trip = $booking_details && isset($booking_details['trip'])?$booking_details['trip']:null;
         $lead_traveler = $booking_details?$booking_details['lead_traveler']:null;
         $general_traveler = $booking_details?$booking_details['general_traveler']:null;
         $agency = Agency::find($sequenceEntryInstance->agency_id);
