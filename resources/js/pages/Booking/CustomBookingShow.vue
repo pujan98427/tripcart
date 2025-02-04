@@ -117,24 +117,21 @@ const formattedDescription = computed(() => {
 });
 
 const updateBooking = async () => {
-    let code = '';
-    if(booking.value.type=='custom-booking'){
-        code = booking.value.source.booking_code
-    }else if(booking.value.type=='invoice'){
-        code = booking.value.source.invoice_code
+    let code = "";
+    if (booking.value.type == "custom-booking") {
+        code = booking.value.source.booking_code;
+    } else if (booking.value.type == "invoice") {
+        code = booking.value.source.invoice_code;
     }
-    
-    const response = await updateCustomBookingDetails(
-        code,
-        booking.value,
-    );
+
+    const response = await updateCustomBookingDetails(code, booking.value);
     if (response.status === 200) {
         toast.success(response.data.message);
         editable.value = false;
     }
 };
 
-const time24to12= (time24) =>{
+const time24to12 = (time24) => {
     // Convert to a Date object
     let timeParts = time24.split(":");
     let date = new Date();
@@ -150,7 +147,7 @@ const time24to12= (time24) =>{
     minutes = minutes.toString().padStart(2, "0");
 
     return `${hours}:${minutes} ${ampm}`;
-}
+};
 </script>
 
 <template>
@@ -169,7 +166,12 @@ const time24to12= (time24) =>{
                                 <ArrowLeftSvg />
                             </router-link>
                             <h2 class="text-3xl">
-                                #{{ booking.type=='custom-booking'?booking.source?.booking_id:booking.source?.invoice_code }} -
+                                #{{
+                                    booking.type == "custom-booking"
+                                        ? booking.source?.booking_id
+                                        : booking.source?.invoice_code
+                                }}
+                                -
                                 {{ booking.source?.lead_traveler?.honorific }}
                                 {{ booking.source?.lead_traveler?.first_name }}
                                 {{ booking.source?.lead_traveler?.last_name }}
@@ -253,7 +255,9 @@ const time24to12= (time24) =>{
                                             "
                                         /> -->
                                     </div>
-                                    <div v-if="booking.type=='custom-booking'">
+                                    <div
+                                        v-if="booking.type == 'custom-booking'"
+                                    >
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
@@ -277,7 +281,9 @@ const time24to12= (time24) =>{
                                         /> -->
                                     </div>
 
-                                    <div v-if="booking.type=='custom-booking'">
+                                    <div
+                                        v-if="booking.type == 'custom-booking'"
+                                    >
                                         <label
                                             for="name"
                                             class="text-base-90 text-sm font-medium"
@@ -698,21 +704,28 @@ const time24to12= (time24) =>{
                                                 >Total Amount
                                             </label>
                                             <div class="flex">
-                                                <Input
-                                                    placeholder="$6000"
-                                                    type="number"
-                                                    class="min-h-[56px] rounded-r-[0]"
-                                                    v-model="
-                                                        booking.payment.amount
-                                                    "
-                                                    readonly
-                                                />
-                                                <span
-                                                    class="border flex items-center border-base-30 rounded-r-lg px-3 font-medium py-2"
-                                                    >{{
-                                                        booking.payment.currency
-                                                    }}</span
+                                                <div
+                                                    class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
                                                 >
+                                                    <span
+                                                        class="flex items-center text-base-100 whitespace-nowrap py-[13px] px-3  rounded-sm bg-base-20 text-[13px] font-medium"
+                                                        >{{
+                                                            booking.payment
+                                                                .currency
+                                                        }}</span
+                                                    >
+                                                    <Input
+                                                        v-model="
+                                                            booking.payment
+                                                                .amount
+                                                        "
+                                                        placeholder="$6000"
+                                                        
+                                                        class="w-full min-h-[54px] border-transparent"
+                                                        type="text"
+                                                        readonly
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -745,7 +758,13 @@ const time24to12= (time24) =>{
                                         class="my-4 border-base-30 border-b"
                                     ></div>
                                     <div class="space-y-1.5">
-                                        <div v-if="booking.source.trip.type=='single day' && (booking.source.trip.hours || booking.source.trip.minutes)"
+                                        <div
+                                            v-if="
+                                                booking.source.trip.type ==
+                                                    'single day' &&
+                                                (booking.source.trip.hours ||
+                                                    booking.source.trip.minutes)
+                                            "
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -765,16 +784,21 @@ const time24to12= (time24) =>{
                                                 }}
                                             </strong>
                                         </div>
-                                        <div v-if="booking.source.duration"
-                                            class="flex text-sm justify-between gap-3">
+                                        <div
+                                            v-if="booking.source.duration"
+                                            class="flex text-sm justify-between gap-3"
+                                        >
                                             <label
                                                 class="basis-[135px] text-base-70"
                                                 >Duration:</label
                                             >
                                             <strong class="flex-1">
-                                                {{
-                                                    booking.source.duration
-                                                }}{{ booking.source.duration >1?' Days':' Day' }}
+                                                {{ booking.source.duration
+                                                }}{{
+                                                    booking.source.duration > 1
+                                                        ? " Days"
+                                                        : " Day"
+                                                }}
                                             </strong>
                                         </div>
                                         <div
@@ -824,7 +848,8 @@ const time24to12= (time24) =>{
                                                 }}
                                             </strong>
                                         </div>
-                                        <div v-if="booking.source.time"
+                                        <div
+                                            v-if="booking.source.time"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label
@@ -833,7 +858,11 @@ const time24to12= (time24) =>{
                                                 Time:
                                             </label>
                                             <strong class="flex-1">
-                                                {{ time24to12(booking.source.time) }}
+                                                {{
+                                                    time24to12(
+                                                        booking.source.time,
+                                                    )
+                                                }}
                                             </strong>
                                         </div>
                                         <div
@@ -863,7 +892,8 @@ const time24to12= (time24) =>{
                                 >
                                     <p class="">Total:</p>
                                     <p class="text-xl">
-                                        {{ booking.payment.currency }}{{ booking.source.price }}
+                                        {{ booking.payment.currency
+                                        }}{{ booking.source.price }}
                                     </p>
                                 </div>
                             </div>
