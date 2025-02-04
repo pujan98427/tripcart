@@ -77,7 +77,6 @@ async function getTripHighlight() {
 async function fetchInquiryForm() {
     try {
         const response = await getFormData();
-        console.log(response.data.data?.whatsAppInfo);
         if (response) {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;

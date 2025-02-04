@@ -1,108 +1,80 @@
 <style>
     .main-image:before {
-        content:'';
+        content: '';
         position: absolute;
         display: flex;
         justify-content: center;
         align-items: center;
-        background:rgba(255,255,255,0);
-  background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%); /* FF3.6-15 */
-background: -webkit-linear-gradient(-45deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 75%,#7800a8 100%); /* Chrome10-25,Safari5.1-6 */
-background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 75%,#7800a8 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-  background-size: 400% 400%;
-  background-repeat: no-repeat;
-  cursor: pointer;
-  max-width: 100vw;
-  max-height: 100vh;
-  width: 317px;
-  height: 371px;
-  opacity: 0;
-  z-index: 1;
-  transition: .3s all;
-  /* background-position: 100% 100%; */
+        background: rgba(255, 255, 255, 0);
+        background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
+        /* FF3.6-15 */
+        background: -webkit-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
+        /* Chrome10-25,Safari5.1-6 */
+        background: linear-gradient(135deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
+        /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+        background-size: 400% 400%;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        max-width: 100vw;
+        max-height: 100vh;
+        width: 412px;
+        height: 371px;
+        opacity: 0;
+        z-index: 1;
+        transition: .3s all;
+        /* background-position: 100% 100%; */
     }
+
     .main-image:hover:before {
-    background-position: 100% 100%;
-    opacity: .5;
+        background-position: 100% 100%;
+        opacity: .5;
     }
 </style>
 <div>
-    <div class="relative trip-gallery px-2 trip-gallery-three">
+    <div class="relative trip-gallery px-2 trip-gallery-three md:mt-2">
         <div
-            class="md:grid md:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images"
-        >
+            class="md:grid md:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images">
             @foreach ($slide_galleries->slice(0, 5) as $index => $gallery)
-                <a
-                    class="relative overflow-hidden  image-link group z-[1] c-preview     main-image "
-                    aria-label="link"
-                    data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
-                    data-image-detail="{{ json_encode($gallery) }}"
-                >
-                    @if ( isset($gallery["thumbnail_image"]))
-                        <img
-                            @if(\Agent::isMobile()) loading="lazy" @endif
-                        class=" thumbnail max-h-[371px]   cursor-pointer tour-image "
-                            src="{{ $gallery["thumbnail_image"] }}"
-                            width="{{ $gallery["image_width"] }}"
-                            height="{{ $gallery["image_height"] }}"
-                            alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                            title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                        />
+                <a class="relative overflow-hidden  image-link group z-[1] c-preview     main-image " aria-label="link"
+                    data-images="{{ json_encode($galleries->pluck('image')->toArray()) }}"
+                    data-image-detail="{{ json_encode($gallery) }}">
+                    @if (isset($gallery['thumbnail_image']))
+                        <img @if (\Agent::isMobile()) loading="lazy" @endif
+                            class=" thumbnail max-h-[371px]   cursor-pointer tour-image "
+                            src="{{ $gallery['thumbnail_image'] }}" width="{{ $gallery['image_width'] }}"
+                            height="{{ $gallery['image_height'] }}"
+                            alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title'] ?? $gallery['image_caption'])) }}"
+                            title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption'] ?? $gallery['image_title'])) }}" />
                     @else
-                        <img
-                            class=" thumbnail    cursor-pointer tour-image "
-                            src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery["mobile_thumbnail"] : $gallery["image"] }}"
-                            width="{{ $gallery["image_width"] }}"
-                            height="{{ $gallery["image_height"] }}"
-                            alt="{{ ucwords(str_replace("-", " ", $gallery["image_title"] ?? $gallery["image_caption"])) }}"
-                            title="{{ ucwords(str_replace("-", " ", $gallery["image_caption"] ?? $gallery["image_title"])) }}"
-                        />
+                        <img class=" thumbnail    cursor-pointer tour-image "
+                            src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery['image'] }}"
+                            width="{{ $gallery['image_width'] }}" height="{{ $gallery['image_height'] }}"
+                            alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title'] ?? $gallery['image_caption'])) }}"
+                            title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption'] ?? $gallery['image_title'])) }}" />
                     @endif
 
                     <span
-                        class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] custom-transition"
-                    >
-                        <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
+                        class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))] w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] custom-transition">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M21 21L16.65 16.65M11 8V14M8 11H14M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
-                                stroke="currentcolor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            />
+                                stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
                 </a>
             @endforeach
         </div>
         @if ($galleries->count() > 0)
-            <button
-                id="openGallery"
+            <button id="openGallery"
                 class="absolute open-gallery bottom-10 right-4 shadow-1 z-10 md:bottom-6 md:right-10 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-lg px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
-                data-images="{{ json_encode($galleries->pluck("image")->toArray()) }}"
-                aria-label="Show all photos"
-            >
+                data-images="{{ json_encode($galleries->pluck('image')->toArray()) }}" aria-label="Show all photos">
                 <span>
-                    <svg
-                        width="21"
-                        height="21"
-                        viewBox="0 0 21 21"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M14.25 18.4158H6.52614C6.0213 18.4158 5.76887 18.4158 5.65199 18.3159C5.55056 18.2293 5.49674 18.0994 5.50721 17.9664C5.51927 17.8132 5.69776 17.6347 6.05474 17.2777L13.1405 10.1919C13.4705 9.8619 13.6355 9.69689 13.8258 9.63507C13.9932 9.58069 14.1735 9.58069 14.3408 9.63507C14.5311 9.69689 14.6961 9.8619 15.0261 10.1919L18.25 13.4158V14.4158M14.25 18.4158C15.6501 18.4158 16.3502 18.4158 16.885 18.1433C17.3554 17.9036 17.7378 17.5212 17.9775 17.0507C18.25 16.516 18.25 15.8159 18.25 14.4158M14.25 18.4158H7.25C5.84987 18.4158 5.1498 18.4158 4.61502 18.1433C4.14462 17.9036 3.76217 17.5212 3.52248 17.0507C3.25 16.516 3.25 15.8159 3.25 14.4158V7.41577C3.25 6.01564 3.25 5.31557 3.52248 4.7808C3.76217 4.31039 4.14462 3.92794 4.61502 3.68826C5.1498 3.41577 5.84987 3.41577 7.25 3.41577H14.25C15.6501 3.41577 16.3502 3.41577 16.885 3.68826C17.3554 3.92794 17.7378 4.31039 17.9775 4.7808C18.25 5.31557 18.25 6.01564 18.25 7.41577V14.4158M9.5 7.9991C9.5 8.91958 8.75381 9.66577 7.83333 9.66577C6.91286 9.66577 6.16667 8.91958 6.16667 7.9991C6.16667 7.07863 6.91286 6.33244 7.83333 6.33244C8.75381 6.33244 9.5 7.07863 9.5 7.9991Z"
-                            stroke="currentcolor"
-                            stroke-width="1.67"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
+                            stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
                 {{ $translations['Show all photos'] }}
@@ -110,10 +82,10 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
         @endif
     </div>
 </div>
-<script src="{{ asset("js/fslightbox.js") }}" defer></script>
+<script src="{{ asset('js/fslightbox.js') }}" defer></script>
 <script>
     // Preloading the featured image
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         // Preloading the featured image
         const imagegalleries = @json($galleries);
         if (Object.keys(imagegalleries).length > 0) {
@@ -128,11 +100,11 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
         const targets = document.querySelectorAll('.image-link');
         if (targets) {
             targets.forEach((target) => {
-                target.addEventListener('click', function () {
+                target.addEventListener('click', function() {
                     const images = JSON.parse(target.dataset.images);
-                    const imageDetail = target.dataset.imageDetail
-                        ? JSON.parse(target.dataset.imageDetail)
-                        : null;
+                    const imageDetail = target.dataset.imageDetail ?
+                        JSON.parse(target.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });
@@ -143,11 +115,11 @@ background: linear-gradient(135deg, #000000 0%,#000000 25%,#1e539e 50%,#ff3083 7
 
         if (showAllPhotosButtons) {
             showAllPhotosButtons.forEach((showAllPhotosButton) => {
-                showAllPhotosButton.addEventListener('click', function () {
+                showAllPhotosButton.addEventListener('click', function() {
                     const images = JSON.parse(showAllPhotosButton.dataset.images);
-                    const imageDetail = showAllPhotosButton.dataset.imageDetail
-                        ? JSON.parse(showAllPhotosButton.dataset.imageDetail)
-                        : null;
+                    const imageDetail = showAllPhotosButton.dataset.imageDetail ?
+                        JSON.parse(showAllPhotosButton.dataset.imageDetail) :
+                        null;
                     openGallery(images, imageDetail);
                 });
             });

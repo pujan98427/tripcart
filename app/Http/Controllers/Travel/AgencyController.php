@@ -389,8 +389,10 @@ class AgencyController extends Controller
         $agencyValues = AgencyValue::where('agency_id', userAgency('id'))->get();
         $itineraryToggle = $agencyValues->where('key', 'itinerary_toggle')->first()->value ?? false;
         $roundOffDiscount = $agencyValues->where('key', 'round_off_discount')->first()->value ?? 1;
-        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where('type',
-            ContactNumberType::WHATSAPP->value)->first();
+        $whatsAppInfo = ContactNumber::where('agency_id', userAgency('id'))->where(
+            'type',
+            ContactNumberType::WHATSAPP->value
+        )->first();
         if ($whatsAppInfo) {
             $whatsAppInfo->photo = $whatsAppInfo->galleryable?->image;
             if ($whatsAppInfo->photo) {
@@ -538,8 +540,8 @@ class AgencyController extends Controller
                         $file           = file_get_contents($fileLocation);
                         $manager        = new ImageManager(new Driver());
                         $thumbnailImage = $manager->read($file);
-                        $targetWidth = 318;
-                        $targetHeight = 423;
+                        $targetWidth = 363;
+                        $targetHeight = 371;
                         $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
                             $constraint->aspectRatio();
                         });
