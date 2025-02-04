@@ -25,7 +25,8 @@ class BookNowAndPayLater extends Payment
             $paymentData = [
                 'payment_gateway_id' => $paymentGateway->id,
                 'booking_id' => $this->booking->id,
-                'status' => PaymentStatusType::PENDING
+                'status' => PaymentStatusType::PENDING,
+                'amount' => $this->booking->amount,
             ];
 
             $payment = $this->paymentRepository->create($paymentData);
