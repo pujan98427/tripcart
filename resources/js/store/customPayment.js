@@ -83,7 +83,7 @@ export const customPayment = defineStore("customPayment", () => {
         if(currencDetails){
             return `${currencDetails.symbol}`
         }
-        return '';
+        return authStore?.user?.currency??'';
     });
     const isUpdate = computed(() => {
         return route.name === "custom-payment-update";
