@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\CustomPayment;
 
+use App\Enums\PaymentGatewayType;
 use App\Services\Payment\CustomPaymentService as PaymentService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
@@ -12,6 +13,7 @@ use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 
 class CustomPaymentController extends Controller
@@ -55,10 +57,24 @@ class CustomPaymentController extends Controller
                 $type = $details['type'];
                 $bookingDetail = $details['data'];
             }
+            $show_authorize_button = false;
+            $authorize_net_keys = null;
+            
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
             $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
-            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent'));
+            //check if paymentGateways has authorize.net
+            foreach ($paymentGateways as $paymentGateway) {
+                if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
+                    $show_authorize_button = true;
+                    $authorize_net_keys = [];
+                    foreach ($paymentGateway->credentialFields as $credentialField) {
+                        $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                    }
+                    break;
+                }
+            }
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys'));
         }
         abort(404);
     }
