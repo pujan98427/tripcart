@@ -1174,17 +1174,14 @@ const markAsComplete = (): void => {
                                                 }}
                                             </strong>
                                         </div>
-                                        <div
+                                        <div v-if="booking?.bookingDate?.time"
                                             class="flex text-sm justify-between gap-3"
                                         >
                                             <label class="basis-[135px] text-base-70">
                                                 Time:
                                             </label>
                                             <strong class="flex-1">
-                                                {{
-                                                    booking?.bookingDate?.time ??
-                                                    "-"
-                                                }}
+                                                {{ booking.bookingDate.time }}
                                             </strong>
                                         </div>
                                         <div
