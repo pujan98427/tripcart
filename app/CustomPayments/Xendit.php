@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Payments;
+namespace App\CustomPayments;
 
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
-use App\Models\Payment as PaymentModel;
-use App\Services\Booking\BookingService;
+use App\Models\CustomPayment\CustomPayment as PaymentModel;
+use App\Services\CustomBooking\BookingService;
 use Illuminate\Support\Facades\Http;
 
 class Xendit extends Payment
@@ -46,27 +46,27 @@ class Xendit extends Payment
 
     public function success(array $request, PaymentModel $payment): ?PaymentModel
     {
-        $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id);
-        return $payment;
+        $payment->fill(['status' => PaymentStatusType::COMPLETED])->save();
+        parent::incrementBookingCounter($payment);
+        return $payment->refresh();
     }
 
-    private function getPaymentUrls($orderId): array
+    private function getPaymentUrls($payment): array
     {
-        $encryptedOrderId = encrypt($orderId);
         return [
-            'success_redirect_url' => secureURL(route('payments.success', ['paymentId' => $encryptedOrderId])),
-            'failure_redirect_url'  => secureURL(route('payments.cancel', ['paymentId' => $encryptedOrderId])),
+            'success_redirect_url' => secureURL(route('payments.custom.success', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
+            'failure_redirect_url'  => secureURL(route('payments.custom.cancel', ['payment_code' => $payment->payment_code, 'payment_flag' => $payment->payment_flag])),
         ];
     }   
 
     private function getInvoiceData(PaymentModel $payment)
     {
-        $redirectUrls = $this->getPaymentUrls($payment->id);
+        $redirectUrls = $this->getPaymentUrls($payment);
         $currency        = BookingService::getCurrencyCode($this->booking, true);
 
         return [
             'external_id' => "Tour Booking",
-            'amount' => $this->booking->deposit_amount ?: $this->booking->amount,
+            'amount' => $this->booking->amount,
             'description' => 'Booking',
             'invoice_duration' => 86400, // 1 day
             'success_redirect_url' => $redirectUrls['success_redirect_url'],
