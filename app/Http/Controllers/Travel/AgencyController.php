@@ -451,14 +451,14 @@ class AgencyController extends Controller
             $this->saveFormData(
                 $request,
                 $agency->id,
-                "trip_inquiry_form_$agency_slug",
+                "inquiryForm",
                 TripInquiryForm::class,
                 'button_label'
             );
             $this->saveFormData(
                 $request,
                 $agency->id,
-                "trip_sold_out_form_$agency_slug",
+                "soldOutForm",
                 TripSoldOutForm::class,
                 'sold_out_button_label'
             );
