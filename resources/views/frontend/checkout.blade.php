@@ -128,7 +128,7 @@
                             :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
                     </div>
 
-                    {{-- Additional notes from customer --}}
+                    {{-- Special Request / Comments from customer --}}
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
@@ -136,7 +136,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Additional Notes'] }}
+                            {{ $translations['Special Request / Comments'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
