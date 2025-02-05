@@ -8,9 +8,11 @@ use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\App;
+use App\Traits\AgencyHomePage;
 
 class TripResource extends JsonResource
 {
+    use AgencyHomePage;
     /**
      * Transform the resource into an array.
      *
@@ -23,8 +25,10 @@ class TripResource extends JsonResource
         // } else {
         //     $title = $this->name.' - '.$this->duration_value_day.' '.$this->duration_type.($this->duration_value_day > 1 ? 's' : '');
         // }
+        $agency = userAgency() ?? agency();
+        $agency_path = $this->useAgencyHomePage();
         $pricing   = $this->prices->where('is_default', 1)->first();
-        $galleries = $this->getGalleryImages($this, $this->user_id);
+        $galleries = $this->getGalleryImages($this, $agency_path);
 
         $groupDiscounts = [];
         if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
@@ -120,26 +124,26 @@ class TripResource extends JsonResource
         ];
     }
 
-    public function getGalleryImages($trip, $user_id)
+    public function getGalleryImages($trip, $agency_path)
     {
-        $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
+        $trip_gallery      = $trip->galleries->map(function ($item) use ($agency_path) {
 
             $thumbnail_image = null;
             if (data_get($item, 'pivot.thumbnail_path')) {
-                $thumbnail_image = App::Environment() === 'local' ? asset($item->pivot->thumbnail_path) : secure_asset($item->pivot->thumbnail_path);
+                $thumbnail_image = $agency_path.'/'.($item->pivot->thumbnail_path);
             } else {
                 if ($item->image) {
-                    $thumbnail_image = GalleryService::getFullStorageImagePath($item->full_path);
+                    $thumbnail_image = $agency_path.'/'.$item->full_path;
                 }
             }
 
             $mobileThumbnail = null;
             if ($item->mobile_thumbnail) {
-                $mobileThumbnail = BuilderFrontendService::getImageSrcBasedOnEnv($item->mobile_thumbnail);
+                $mobileThumbnail = $agency_path.'/'.$item->mobile_thumbnail;
             }
             return [
                 'id'               => $item->id,
-                'image'            => $item->image ? GalleryService::getFullStorageImagePath($item->full_path) : null,
+                'image'            => $item->image ? $agency_path.'/'.$item->full_path : null,
                 'image_title'      => $item->title,
                 'image_caption'    => $item->caption,
                 'image_width'      => $item->width,
