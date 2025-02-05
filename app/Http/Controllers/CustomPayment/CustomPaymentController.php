@@ -181,7 +181,8 @@ class CustomPaymentController extends Controller
                 'payment' => $payment,
                 'traveler_detail' => [
                     'name'=>trim("$honorific $travelerDetail->first_name  $travelerDetail->last_name"),
-                    'email'=>$travelerDetail->email
+                    'email'=>$travelerDetail->email,
+                    'notes'=>$travelerDetail->notes
                 ],
                 'type' => $bookingType,
                 'booking' => $bookingData,
