@@ -1,52 +1,52 @@
-<style>
-    .main-image:before {
-        content: '';
-        position: absolute;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: rgba(255, 255, 255, 0);
-        background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
-        /* FF3.6-15 */
-        background: -webkit-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
-        /* Chrome10-25,Safari5.1-6 */
-        background: linear-gradient(135deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);
-        /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-        background-size: 400% 400%;
-        background-repeat: no-repeat;
-        cursor: pointer;
-        max-width: 100vw;
-        max-height: 100vh;
-        width: 412px;
-        height: 371px;
-        opacity: 0;
-        z-index: 1;
-        transition: .3s all;
-        /* background-position: 100% 100%; */
-    }
+{{--<style>--}}
+{{--    .main-image:before {--}}
+{{--        content: '';--}}
+{{--        position: absolute;--}}
+{{--        display: flex;--}}
+{{--        justify-content: center;--}}
+{{--        align-items: center;--}}
+{{--        background: rgba(255, 255, 255, 0);--}}
+{{--        background: -moz-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
+{{--        /* FF3.6-15 */--}}
+{{--        background: -webkit-linear-gradient(-45deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
+{{--        /* Chrome10-25,Safari5.1-6 */--}}
+{{--        background: linear-gradient(135deg, #000000 0%, #000000 25%, #1e539e 50%, #ff3083 75%, #7800a8 100%);--}}
+{{--        /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */--}}
+{{--        background-size: 400% 400%;--}}
+{{--        background-repeat: no-repeat;--}}
+{{--        cursor: pointer;--}}
+{{--        max-width: 100vw;--}}
+{{--        max-height: 100vh;--}}
+{{--        width: 412px;--}}
+{{--        height: 371px;--}}
+{{--        opacity: 0;--}}
+{{--        z-index: 1;--}}
+{{--        transition: .3s all;--}}
+{{--        /* background-position: 100% 100%; */--}}
+{{--    }--}}
 
-    .main-image:hover:before {
-        background-position: 100% 100%;
-        opacity: .5;
-    }
-</style>
+{{--    .main-image:hover:before {--}}
+{{--        background-position: 100% 100%;--}}
+{{--        opacity: .5;--}}
+{{--    }--}}
+{{--</style>--}}
 <div>
     <div class="relative trip-gallery px-2 trip-gallery-three md:mt-2">
         <div
             class="md:grid md:grid-cols-5 gap-2  max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px] gallery-images">
             @foreach ($slide_galleries->slice(0, 5) as $index => $gallery)
-                <a class="relative overflow-hidden  image-link group z-[1] c-preview     main-image " aria-label="link"
+                <a class="relative overflow-hidden  image-link group flex z-[1] c-preview     main-image " aria-label="link"
                     data-images="{{ json_encode($galleries->pluck('image')->toArray()) }}"
                     data-image-detail="{{ json_encode($gallery) }}">
                     @if (isset($gallery['thumbnail_image']))
                         <img @if (\Agent::isMobile()) loading="lazy" @endif
-                            class=" thumbnail max-h-[371px]   cursor-pointer tour-image "
+                            class=" thumbnail max-h-[371px]  m-auto cursor-pointer tour-image "
                             src="{{ $gallery['thumbnail_image'] }}" width="{{ $gallery['image_width'] }}"
                             height="{{ $gallery['image_height'] }}"
                             alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title'] ?? $gallery['image_caption'])) }}"
                             title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption'] ?? $gallery['image_title'])) }}" />
                     @else
-                        <img class=" thumbnail    cursor-pointer tour-image "
+                        <img class=" thumbnail m-auto   cursor-pointer tour-image "
                             src="{{ \Agent::isMobile() && isset($gallery['mobile_thumbnail']) && $gallery['mobile_thumbnail'] ? $gallery['mobile_thumbnail'] : $gallery['image'] }}"
                             width="{{ $gallery['image_width'] }}" height="{{ $gallery['image_height'] }}"
                             alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title'] ?? $gallery['image_caption'])) }}"
