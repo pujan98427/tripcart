@@ -218,7 +218,11 @@ class CustomBookingRepository
     {
         try {
             $dob = $leadTraveler["dob"];
-            $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+            if($dob['year'] && $dob['month'] && $dob['day']){
+                $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+            }else{
+                $leadTraveler["dob"] = null;
+            }
             if($type=='custom-booking'){
                 CustomBookingTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
             }else if($type=='invoice'){
@@ -236,7 +240,11 @@ class CustomBookingRepository
             $generalTravellers = collect($generalTravellers);
             $generalTravellers->each(function ($traveller) use($type) {
                 $dob = $traveller["dob"];
-                $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+                if($dob['year'] && $dob['month'] && $dob['day']){
+                    $traveller["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
+                }else{
+                    $traveller["dob"] = null;
+                }
                 if($type=='custom-booking'){
                     CustomBookingTraveler::where('id', $traveller['id'])->update($traveller);
                 }else if($type=='invoice'){
