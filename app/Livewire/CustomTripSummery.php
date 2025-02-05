@@ -17,7 +17,7 @@ class CustomTripSummery extends Component
         $detail =  json_decode($detail);
         if ($detail && isset($detail->payment_type)) {
             if ($detail->payment_type == 0) {
-                $detail->rate = $detail->price / $detail->max_travelers;
+                $detail->rate = floor($detail->price / $detail->max_travelers * 100) / 100;
                 $detail->traveler_size = $detail->max_travelers;
             } else if ($detail->payment_type == 1) {
                 $detail->rate = $detail->price;

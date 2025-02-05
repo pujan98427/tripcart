@@ -168,7 +168,7 @@ class CustomPaymentController extends Controller
             if ($bookingType == 'custom-booking') {
                 if ($bookingData['payment_type'] == 0) {
                     $traveler_size = $bookingData['max_travelers'];
-                    $rate = $bookingData['price'] / $traveler_size;
+                    $rate = floor($bookingData['price'] / $traveler_size * 100) / 100;
                 } else if ($bookingData['payment_type'] == 1) {
                     $rate = $bookingData['price'];
                     $traveler_size = 1;
