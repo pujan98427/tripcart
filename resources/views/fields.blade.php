@@ -39,7 +39,7 @@
                     @if (in_array($field->type, ["text", "email", "number", "phone"]))
                         <input
                             type="{{ $field->type }}"
-                            value="{{ old($field->slug) }}"
+                            value="{{ old($field->slug??'') }}"
                             placeholder="{{ $field->placeholder }}"
                             class="w-full mt-2 rounded shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-tc_xs py-2.5 px-4"
                             name="{{ $field->slug }}"
@@ -52,7 +52,7 @@
                             placeholder="{{ $field->placeholder }}"
                             name="{{ $field->slug }}"
                         >
-{{ old($field->slug) }}</textarea
+{{ old($field->slug??'') }}</textarea
                         >
                     @endif
 
@@ -65,7 +65,7 @@
                                         name="{{ $field->slug }}"
                                         id="{{ $field->slug }}"
                                         value="{{ dataVal($option,'label') }}"
-                                        {{ old($field->slug) == dataVal($option,'label') ? "checked" : "" }}
+                                        {{ old($field->slug??'') == dataVal($option,'label') ? "checked" : "" }}
                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                     />
                                     <label
@@ -90,7 +90,7 @@
                                             name="{{ $field->slug }}[]"
                                             value="{{ dataVal($option,'label') }}"
                                             id="{{ dataVal($option,'label') }}"
-                                            {{ old($field->slug) == dataVal($option,'label') ? "checked" : "" }}
+                                            {{ old($field->slug??'') == dataVal($option,'label') ? "checked" : "" }}
                                         />
                                         <label
                                             for="{{ dataVal($option,'label') }}"
@@ -119,7 +119,7 @@
                             @foreach ($field->options as $option)
                                 <option
                                     value="{{ dataVal($option,'label') }}"
-                                    {{ old($field->slug) == dataVal($option,'label') ? "selected" : "" }}
+                                    {{ old($field->slug??'') == dataVal($option,'label') ? "selected" : "" }}
                                 >
                                     {{ dataVal($option,'label') }}
                                 </option>
