@@ -347,7 +347,11 @@
                             class="flex items-center px-8 py-6 border-b border-base-30 mb-6 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
                         >
                             <h3 class="text-tc_2xl text-center">
+                                @if ($type == "custom-booking")
+                                {{ $bookingDetail['trip']['name'] }}
+                                @else
                                 {{ $bookingDetail['title'] }}
+                                @endif
                             </h3>
                             <button
                                 class="text-alert-red hover:opacity-70"
