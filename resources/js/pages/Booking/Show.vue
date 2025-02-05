@@ -1013,7 +1013,7 @@ const markAsComplete = (): void => {
                                                 <label class="font-semibold"
                                                 >Total Amount
                                                 </label>
-                                            
+
                                                 <div class="flex">
                                                     <div
                                                         class="flex items-center gap-1.5  pl-1 rounded border border-base-30"
@@ -1027,7 +1027,7 @@ const markAsComplete = (): void => {
                                                             booking.payment.total
                                                         "
                                                             placeholder="$6000"
-                                                            
+
                                                             class="w-full min-h-[54px] border-transparent"
                                                             type="text"
                                                             readonly
@@ -1076,14 +1076,14 @@ const markAsComplete = (): void => {
                                                             .total
                                                     "
                                                             placeholder="$6000"
-                                                            
+
                                                             class="w-full min-h-[54px] border-transparent"
                                                             type="text"
                                                             readonly
                                                         />
                                                     </div>
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
 
@@ -1103,7 +1103,7 @@ const markAsComplete = (): void => {
                                                 :value="booking.customer_note"
                                             ></textarea>
                                         </div>
-                                        
+
                                         <div class="space-y-4 mt-12">
                                             <label class="font-semibold text-xl"
                                             >Your Notes
@@ -1339,7 +1339,7 @@ const markAsComplete = (): void => {
                                                     {{ currency }}{{ booking_fee.amount }}
                                                 </strong>
                                             </div>
-                                            
+
                                             <div v-if="booking.coupon_discount" class="flex items-center justify-between">
                                                 <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
                                                 Coupon Discount</span>
