@@ -529,6 +529,7 @@ class AgencyController extends Controller
                     ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
                     ['value' => $request->tripGalleryLayout]
                 );
+            Gallery::where('agency_id', $agency->id)->get()->dd();
             if ($request->tripGalleryLayout == 'trip-gallery-three') {
                 $galleries = Gallery::where('agency_id', $agency->id)->get();
                 foreach ($galleries as $image) {
