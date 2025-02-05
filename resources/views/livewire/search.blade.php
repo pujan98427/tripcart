@@ -1207,9 +1207,12 @@
                                                                         @endphp
                                                                         {{ $translated_month }}
                                                                         <span class="italic">
-                                                                            ({{ $nextDeparture['available'] }}
-                                                                            {{ $nextDeparture['available'] == 1 ? $translations['seat'] : $translations['seats'] }}
-                                                                            {{ $translations['available'] }})
+                                                                            @php
+                                                                                $availableSeats = $nextDeparture['available'];
+                                                                                $seatLabel = $availableSeats == 1 ? $translations['seat'] : $translations['seats'];
+                                                                                $availableSeats .= " $seatLabel " . $translations['available'];
+                                                                            @endphp
+                                                                            ({{ trim($availableSeats) }})
                                                                         </span>
                                                                     </li>
                                                                 @endforeach
