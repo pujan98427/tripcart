@@ -73,101 +73,101 @@ abstract class ActionRequest
 
         $this->jwsCompactSerializer = new JWSCompactSerializer();
         $this->jwsBuilder = new JWSBuilder(
-            signatureAlgorithmManager: new AlgorithmManager(
-                algorithms: [
-                    new PS256()
-                ]
-            )
+			new AlgorithmManager(
+				array(
+					new PS256(),
+				)
+			)
         );
 
         $this->jwsLoader = new JWSLoader(
-            serializerManager: new JWSSerializerManager(
-                serializers: [
-                    new JWSCompactSerializer()
-                ]
-            ),
-            jwsVerifier: new JWSVerifier(
-                signatureAlgorithmManager: new AlgorithmManager(
-                    algorithms: [
-                        new PS256()
-                    ]
-                )
-            ),
-            headerCheckerManager: new HeaderCheckerManager(
-                checkers: [
-                    new AlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWSAlgorithm],
-                        protectedHeader: true
-                    ),
-                ],
-                tokenTypes: [
-                    new JWSTokenSupport(),
-                ]
-            ),
+			new JWSSerializerManager(
+				array(
+					new JWSCompactSerializer(),
+				)
+			),
+            new JWSVerifier(
+				new AlgorithmManager(
+					array(
+						new PS256(),
+					)
+				)
+			),
+			new HeaderCheckerManager(
+				array(
+					new AlgorithmChecker(
+						array( SecurityData::$JWSAlgorithm ),
+						true
+					),
+				),
+				array(
+					new JWSTokenSupport(),
+				)
+			),
         );
 
-        $this->claimCheckerManager = new ClaimCheckerManager(
-            checkers: [
-                new NotBeforeChecker(),
-                new ExpirationTimeChecker(),
-                new AudienceChecker(SecurityData::$AccessToken),
-                new IssuerChecker(["PacoIssuer"]),
-            ]
-        );
+        $this->claimCheckerManager  = new ClaimCheckerManager(
+			array(
+				new NotBeforeChecker(),
+				new ExpirationTimeChecker(),
+				new AudienceChecker( SecurityData::$AccessToken ),
+				new IssuerChecker( array( 'PacoIssuer' ) ),
+			)
+		);
 
         $this->jweCompactSerializer = new JWECompactSerializer();
-        $this->jweBuilder = new JWEBuilder(
-            new AlgorithmManager(
-                algorithms: [
-                    new RSAOAEP()
-                ]
-            ),
-            contentEncryptionAlgorithmManager: new AlgorithmManager(
-                algorithms: [
-                    new A128CBCHS256()
-                ]
-            ),
-            compressionManager: new CompressionMethodManager(
-                methods: []
-            )
-        );
-        $this->jweLoader = new JWELoader(
-            serializerManager: new JWESerializerManager(
-                serializers: [
-                    new JWECompactSerializer(),
-                ]
-            ),
-            jweDecrypter: new JWEDecrypter(
-                new AlgorithmManager(
-                    algorithms: [
-                        new RSAOAEP()
-                    ]
-                ),
-                contentEncryptionAlgorithmManager: new AlgorithmManager(
-                    algorithms: [
-                        new A128CBCHS256()
-                    ]
-                ),
-                compressionMethodManager: new CompressionMethodManager(
-                    methods: [],
-                )
-            ),
-            headerCheckerManager: new HeaderCheckerManager(
-                checkers: [
-                    new AlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWEAlgorithm],
-                        protectedHeader: true
-                    ),
-                    new ContentEncryptionAlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWEEncrptionAlgorithm],
-                        protectedHeader: true
-                    )
-                ],
-                tokenTypes: [
-                    new JWETokenSupport(),
-                ]
-            )
-        );
+        $this->jweBuilder           = new JWEBuilder(
+			new AlgorithmManager(
+				array(
+					new RSAOAEP(),
+				)
+			),
+			new AlgorithmManager(
+				array(
+					new A128CBCHS256(),
+				)
+			),
+			new CompressionMethodManager(
+				array()
+			)
+		);
+        $this->jweLoader            = new JWELoader(
+			new JWESerializerManager(
+				array(
+					new JWECompactSerializer(),
+				)
+			),
+			new JWEDecrypter(
+				new AlgorithmManager(
+					array(
+						new RSAOAEP(),
+					)
+				),
+				new AlgorithmManager(
+					array(
+						new A128CBCHS256(),
+					)
+				),
+				new CompressionMethodManager(
+					array(),
+				)
+			),
+			new HeaderCheckerManager(
+				array(
+					new AlgorithmChecker(
+						array( SecurityData::$JWEAlgorithm ),
+						true
+					),
+					new ContentEncryptionAlgorithmChecker(
+						array( SecurityData::$JWEEncrptionAlgorithm ),
+						true
+					),
+				),
+				array(
+					new JWETokenSupport(),
+				)
+			)
+		);
     }
 
     /**
