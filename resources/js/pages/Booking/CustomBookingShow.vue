@@ -506,7 +506,7 @@ const time24to12 = (time24) => {
                                     <div class="mt-8 relative" v-if="booking?.travellers?.[0]?.notes">
                                         <label
                                             class="font-semibold text-base-90 absolute top-[14px] left-4"
-                                            >Special Request / Comments:
+                                            >Special Requests/Comments:
                                         </label>
                                         <textarea
                                             rows="2"

@@ -75,7 +75,7 @@
 </div>
 @if(isset($general_traveler->notes) && $general_traveler->notes)
 <div class="mt-6">
-    <span class="text-base-70">Special Request / Comments</span>
+    <span class="text-base-70">Special Requests/Comments</span>
     <strong class="block mt-2">{!! $general_traveler->notes !!}</strong>
 </div>
 @endif
