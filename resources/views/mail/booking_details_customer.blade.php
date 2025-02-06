@@ -273,7 +273,7 @@
 </div>
 @if ($booking->customer_note)
     <div class="mt-6">
-        <span class="text-base-70">Special Request / Comments</span>
+        <span class="text-base-70">Special Requests/Comments</span>
         <strong class="block mt-2">
             {{ $booking->customer_note }}
         </strong>
