@@ -15,8 +15,9 @@ class CustomerService extends BaseService
      */
     public function getPaginate($perpage = 10)
     {
+        $agency = userAgency();
         $searchkey = request()->has('searchKey') ? request('searchKey') : '';
-        $query = Booking::with(['trip', 'leadTraveller']);
+        $query = Booking::whereAgencyId($agency->id)->with(['trip', 'leadTraveller']);
         if (!empty($searchkey)) {
             $query->where(function ($q) use ($searchkey) {
                 $q->whereHas('leadTraveller', function ($q1) use ($searchkey) {
@@ -39,7 +40,8 @@ class CustomerService extends BaseService
      */
     public function getAll()
     {
-        return Booking::with(['trip', 'leadTraveller'])->get();
+        $agency = userAgency();
+        return Booking::whereAgencyId($agency->id)->with(['trip', 'leadTraveller'])->get();
     }
 
     /**
@@ -50,7 +52,8 @@ class CustomerService extends BaseService
      */
     public function getById(int $id): ?Booking
     {
-        return Booking::find($id);
+        $agency = userAgency();
+        return Booking::whereAgencyId($agency->id)->find($id);
     }
 
     /**
@@ -61,8 +64,9 @@ class CustomerService extends BaseService
      */
     public function delete($code): bool
     {
+        $agency = userAgency();
         $bookingDetail = json_decode(base64_decode($code));
-        $booking = Booking::find($bookingDetail->booking_id);
+        $booking = Booking::whereAgencyId($agency->id)->find($bookingDetail->booking_id);
         if (!$booking) {
             return false;
         }
@@ -79,9 +83,10 @@ class CustomerService extends BaseService
     public function multiDestroy($codes): bool
     {
         $status = false;
+        $agency = userAgency();
         foreach ($codes as $code) {
             $bookingDetail = json_decode(base64_decode($code));
-            $booking = Booking::find($bookingDetail->booking_id);
+            $booking = Booking::whereAgencyId($agency->id)->find($bookingDetail->booking_id);
             if (!$booking) {
                 $status = false;
             }

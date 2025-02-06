@@ -11,13 +11,14 @@
             {{ $detail->title }}
             @endif
         </h3>
+        @if($detail->description && isset($detail->description->blocks[0]->data->text))
         <span
             x-on:click="customDetailToggle=!customDetailToggle"
             class="text-[rgb(var(--primary-color-100))] transition-all mt-1 inline-block font-medium duration-300 text-tc_xs cursor-pointer underline-offset-4 ease-in-out underline hover:underline-offset-[6px]"
         >
             View Details
         </span>
-
+        @endif
         <div class="border-b border-[rgb(var(--base-color-30))] my-3"></div>
         @if ($type == "custom-booking")
             <div class="space-y-1.5">

@@ -10,6 +10,7 @@ use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Http\Resources\InquiryFormResource;
 use App\Jobs\CheckDomainStatus;
 use App\Jobs\ProcessTripPriceCategoryJob;
+use App\Jobs\ResizeGalleryImageJob;
 use App\Models\Agency;
 use App\Models\AgencyValue;
 use App\Models\ContactNumber;
@@ -451,14 +452,14 @@ class AgencyController extends Controller
             $this->saveFormData(
                 $request,
                 $agency->id,
-                "trip_inquiry_form_$agency_slug",
+                "inquiryForm",
                 TripInquiryForm::class,
                 'button_label'
             );
             $this->saveFormData(
                 $request,
                 $agency->id,
-                "trip_sold_out_form_$agency_slug",
+                "soldOutForm",
                 TripSoldOutForm::class,
                 'sold_out_button_label'
             );
@@ -519,67 +520,23 @@ class AgencyController extends Controller
     public function saveGalleryLayout(Request $request)
     {
         try {
-            /*
-             * Auth user Agency
-             */
             $agency = userAgency();
-            //update gallery  layout
             AgencyValue::query()
                 ->updateOrCreate(
                     ['agency_id' => $agency->id, 'key' => 'trip_gallery_layout'],
                     ['value' => $request->tripGalleryLayout]
                 );
-            if ($request->tripGalleryLayout == 'trip-gallery-three') {
-                $galleries = Gallery::where('agency_id', $agency->id)->get();
-                foreach ($galleries as $image) {
-                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
-                    if (file_exists($fileLocation)) {
-                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
-                            unlink('storage/tour-thumbnails/' . $image->image);
-                        }
-                        $file           = file_get_contents($fileLocation);
-                        $manager        = new ImageManager(new Driver());
-                        $thumbnailImage = $manager->read($file);
-                        $targetWidth = 363;
-                        $targetHeight = 371;
-                        $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
-                            $constraint->aspectRatio();
-                        });
 
-
-                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
-                        $thumbnailImage->save($thumbnailPath);
-                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
-                    }
-                }
-            } else {
-                $galleries = Gallery::where('agency_id', $agency->id)->get();
-                foreach ($galleries as $image) {
-                    $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
-                    if (file_exists($fileLocation)) {
-                        if (file_exists('storage/tour-thumbnails/' . $image->image)) {
-                            unlink('storage/tour-thumbnails/' . $image->image);
-                        }
-                        $file = file_get_contents($fileLocation);
-                        $manager = new ImageManager(new Driver());
-                        $thumbnailImage = $manager->read($file);
-                        $targetWidth = 500;
-                        $targetHeight = 500;
-                        $thumbnailImage->resize($targetWidth, $targetHeight, function ($constraint) {
-                            $constraint->aspectRatio();
-                        });
-                        $thumbnailPath = 'storage/tour-thumbnails/' . $image->image;
-                        $thumbnailImage->save($thumbnailPath);
-                        Galleryable::whereGalleryId($image->id)->update(['thumbnail_path' => $thumbnailPath]);
-                    }
-                }
+            $galleries = Gallery::where('agency_id', $agency->id)->get();
+            foreach ($galleries as $image) {
+                ResizeGalleryImageJob::dispatch($image, $request->tripGalleryLayout);
             }
+
             return ApiResponse::success([], 'Gallery layout saved successfully');
         } catch (Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
     }
-
     public function saveFormData($request, $agencyId, $formType, $className, $btnLabel)
     {
         if ($request->has($formType) && !empty($request->$formType) && $customForm = CustomForm::where([

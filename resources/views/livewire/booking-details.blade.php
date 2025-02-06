@@ -190,7 +190,7 @@
             <template x-if="selectedBooking.customer_note">
                 <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
                     <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
-                        Additional Notes:
+                        Special Request / Comments:
                     </h3>
                     <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note">
                         Please confirm if vegetarian meals are available and if early hotel check-in can be arranged. It would also be helpful to have details about airport pickup and nearby medical facilities at the destination.

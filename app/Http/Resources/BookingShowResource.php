@@ -22,7 +22,7 @@ class BookingShowResource extends JsonResource
         if ($this->bookingDate) {
             $bookingDate = [
                 'date' => Carbon::parse($this->bookingDate->date)->format('d M, Y (D)'),
-                'time' => Carbon::parse($this->bookingDate->time)->format('h:i A'),
+                'time' => $this->bookingDate->time?Carbon::parse($this->bookingDate->time)->format('h:i A'):null,
             ];
         }
         return [

@@ -69,13 +69,13 @@
             </div>
         </div>
         <div class="container-1320 mx-auto  pt-8 pb-24">
-            <div class="" x-show="selectedTab == 0" wire:transition.scale.90.origin.left.top.duration.500ms >
+            <div class="" x-show="selectedTab == 0" x-cloak wire:transition.scale.90.origin.left.top.duration.500ms >
                 <livewire:booking  />
             </div>
-            <div class="" x-show="selectedTab == 1" wire:transition.scale.90.origin.left.top.duration.500ms >
+            <div class="" x-show="selectedTab == 1" x-cloak wire:transition.scale.90.origin.left.top.duration.500ms >
                <livewire:booking-address  />
             </div>
-            <div class="" x-show="selectedTab == 2" wire:transition.scale.90.origin.left.top.duration.500ms >
+            <div class="" x-show="selectedTab == 2" x-cloak  wire:transition.scale.90.origin.left.top.duration.500ms >
                 <livewire:client-account-detail  />
             </div>
         </div>
