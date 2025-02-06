@@ -1254,25 +1254,25 @@ const markAsComplete = (): void => {
                                                     Traveller(s):
                                                 </label>
                                                 <div v-for="(price_detail, index) in price_details" :key="index"
-                                                    class="flex justify-between items-center gap-4">
-                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ price_detail.label }}: {{ price_detail.quantity }} x
-                                                    {{ currency }}
-                                                    {{ price_detail.price}}
-                                                    <span
-                                                        v-if="price_detail.discount > 0"
-                                                        class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
-                                                    >
-                                                        <span v-if="roundOffDiscount == 0">
-                                                            {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
-                                                        </span>
-                                                        <span v-else>
-                                                            {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
-                                                        </span>
+                                                     class="flex justify-between items-center gap-4">
+                                                <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                {{ price_detail.label }}: {{ price_detail.quantity }} x
+                                                {{ currency }}
+                                                {{ price_detail.price}}
+                                                <span
+                                                    v-if="price_detail.discount > 0"
+                                                    class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                                >
+                                                    <span v-if="roundOffDiscount == 0">
+                                                        {{  parseFloat(Number((price_detail.discount / (parseFloat(price_detail.base_price) + parseFloat(price_detail.discount))) * 100).toFixed(2)) }}% Off
                                                     </span>
+                                                    <span v-else>
+                                                        {{ Math.ceil(Number((price_detail.discount / (parseFloat(price_detail.base_price) + parseFloat(price_detail.discount))) * 100)) }}% Off
                                                     </span>
+                                                </span>
+                                                </span>
                                                     <strong class="font-semibold text-base-100 text-sm">
-                                                        {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
+                                                        {{ currency }}{{ (price_detail.base_price) * price_detail.quantity }}
                                                     </strong>
                                                 </div>
                                             </p>
