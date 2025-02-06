@@ -137,8 +137,7 @@ class EmailTemplateFormattingService
         $booking_title = $booking_details?$booking_details['booking_title']:null;
         $order_no = $booking_details?$booking_details['order_no']:null;
         $trip = $booking_details && isset($booking_details['trip'])?$booking_details['trip']:null;
-        $lead_traveler = $booking_details?$booking_details['lead_traveler']:null;
-        $general_traveler = $booking_details?$booking_details['general_traveler']:null;
+        $travellers = $booking_details?$booking_details['travellers']:null;
         $agency = Agency::find($sequenceEntryInstance->agency_id);
         $fillUpTable = [
             '{customer_first_name}' => $clientName['first_name'],
@@ -147,10 +146,10 @@ class EmailTemplateFormattingService
             '{booking_title}' => $booking_title,
             '{booking_details}' =>$sequenceEmailType=='admin'?Blade::render(
                 'mail.custom_booking_details',
-                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','lead_traveler','general_traveler')
+                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','travellers')
             ):Blade::render(
                 'mail.custom_booking_details_customer',
-                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','lead_traveler','general_traveler')
+                compact('currency','amount','trip','paymentProcessor','rate','traveler_size','bookedAt','order_no','travellers')
             ),
             '{tour_booked_date}' => $bookedAt,
             '{site_name}' => $agency?$agency->title:'Tripcart',
@@ -365,11 +364,8 @@ class EmailTemplateFormattingService
         if (property_exists($decodedBookingDetails, 'booking_title')) {
             $booking_details['booking_title'] = $decodedBookingDetails->booking_title;
         }
-        if (property_exists($decodedBookingDetails, 'lead_traveler')) {
-            $booking_details['lead_traveler'] = $decodedBookingDetails->lead_traveler;
-        }
-        if (property_exists($decodedBookingDetails, 'general_traveler')) {
-            $booking_details['general_traveler'] = $decodedBookingDetails->general_traveler;
+        if (property_exists($decodedBookingDetails, 'travellers')) {
+            $booking_details['travellers'] = $decodedBookingDetails->travellers;
         }
 
         return $booking_details;

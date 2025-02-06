@@ -5,6 +5,7 @@ namespace App\Services\CustomPayment;
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResources;
+use App\Http\Resources\CustomBooking\TravelerMinResource;
 use App\Http\Resources\CustomBooking\TravelerResource;
 use App\Http\Resources\CustomPayment\CustomPaymentListResource;
 use App\Jobs\Email\ProcessCustomPaymentSequenceEntries;
@@ -240,13 +241,9 @@ class CustomPaymentService
 
     public function processPaymentSequenceEntries($type, $payment, $source)
     {
-        $traveller = [];
-        if ($type == 'booking') {
-            $traveller = CustomBookingTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code', $payment->payment_code)->first();
-        } else if ($type == 'invoice') {
-            $traveller = CustomInvoiceTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code', $payment->payment_code)->first();
-        }
-        // ProcessCustomPaymentSequenceEntries::dispatch($type, $payment, $source, $traveller);
+        $paymentWithTravelers = $payment->load(['bookingTravelers','invoiceTravelers']);
+        $travelersDetails = TravelerMinResource::collection($paymentWithTravelers->bookingTravelers??$paymentWithTravelers->invoiceTravelers);
+        ProcessCustomPaymentSequenceEntries::dispatch($type, $payment, $source, $travelersDetails);
     }
 
     /**
