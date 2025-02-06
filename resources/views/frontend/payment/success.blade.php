@@ -161,7 +161,7 @@
                                                     </span>
                                                     <strong
                                                         class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                                        {{ $currency }}{{ $extraServiceSum }}
+                                                        {{ $currency }}{{ $keeping->quantity * $keeping->base_price }}
                                                     </strong>
                                                 </div>
                                             @endif
