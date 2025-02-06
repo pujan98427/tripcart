@@ -3,7 +3,7 @@
          <x-empty-case title="No Bookings" description="No Bookings Yet."></x-empty-case>
      </template>
 
-     <template x-if="bookings.length > 0" x-for="(booking, index) in bookings">
+     <template x-else x-for="(booking, index) in bookings">
         <div class="">
             <div class="bg-[rgb(var(--white-color))] booking-list-item">
                 <div class="">

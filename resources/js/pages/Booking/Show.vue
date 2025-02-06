@@ -1367,6 +1367,7 @@ const markAsComplete = (): void => {
                                                 </p>
                                             </div>
                                             <div
+                                                v-if="payment.due_amount > 0"
                                                 class="flex items-center text-base-100 justify-between mt-2"
                                             >
                                                 <p class="text-sm text-base-70">Amount Due</p>
