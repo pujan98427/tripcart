@@ -157,7 +157,7 @@ class CustomPaymentController extends Controller
 
     public function success($paymentCode, $paymentFlag, Request $request)
     {
-        $payment = CustomPayment::with(['bookingTraveler','invoiceTraveler'])->where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
+        $payment = CustomPayment::with(['bookingTravelers','invoiceTravelers'])->where('payment_code', $paymentCode)->where('agency_id', agency('id'))->first();
         $resource = $this->customPaymentService->show($paymentFlag);
         if ($payment && $resource) {
             $this->paymentService->success($request->toArray(), $payment);
@@ -175,15 +175,16 @@ class CustomPaymentController extends Controller
                 }
             }
             $paymentGateway = $this->customPaymentService->paymentGateway($payment);
-            $travelerDetail= $payment->bookingTraveler?$payment->bookingTraveler:$payment->invoiceTraveler;
-            $honorific = $travelerDetail->honorific??'';
+            $travelerDetail= $payment->bookingTravelers?$payment->bookingTravelers:$payment->invoiceTravelers;
             return view('custom-payment.success', [
                 'payment' => $payment,
-                'traveler_detail' => [
-                    'name'=>trim("$honorific $travelerDetail->first_name  $travelerDetail->last_name"),
-                    'email'=>$travelerDetail->email,
-                    'notes'=>$travelerDetail->notes
-                ],
+                'traveler_details' => $travelerDetail?$travelerDetail->map(function ($traveler){
+                    return [
+                        'name' => trim("{$traveler->honorific} {$traveler->first_name} {$traveler->last_name}"),
+                        'email' => $traveler->email,
+                        'notes' => $traveler->notes,
+                    ];
+                }):[],
                 'type' => $bookingType,
                 'booking' => $bookingData,
                 'rate' => $rate,

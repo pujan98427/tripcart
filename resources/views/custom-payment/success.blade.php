@@ -218,10 +218,11 @@
                         </div>
                     </div>
                 @endif
+                @foreach ($traveler_details as $index=>$traveler)
                 <div class="max-w-[603px] px-6 mx-auto">
                     <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                     <h2 class="text-tc_2xl mb-4">
-                        {{ $translations['Traveller'] }} 1
+                        {{ $translations['Traveller'] }} {{++$index}}
                     </h2>
                     <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                     <div class="flex justify-between mt-6">
@@ -231,33 +232,34 @@
                                     {{ $translations['Full Name'] }}:
                                 </span>
                                 <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                    {{ $traveler_detail['name'] }}
+                                    {{ $traveler['name'] }}
                                 </strong>
                             </div>
                         </div>
 
                         <div class="space-y-6">
-                            @if ($traveler_detail['email'])
+                            @if ($traveler['email'])
                                 <div>
                                     <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
                                         {{ $translations['Email Address'] }}:
                                     </span>
                                     <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">
-                                        {{ $traveler_detail['email'] }}
+                                        {{ $traveler['email'] }}
                                     </strong>
                                 </div>
                             @endif
                         </div>
                     </div>
                 </div>
-                @if ($traveler_detail['notes'])
+                @endforeach
+                @if (isset($traveler_details[0]['notes']) && $traveler_details[0]['notes'])
                     <div class="max-w-[603px] mx-auto px-6 mt-6 ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <h3 class="text-tc_2xl leading-[1.5] mb-4">
                             {{ $translations['Special Request / Comments'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                        <p class="mt-6">{{ $traveler_detail['notes'] }}</p>
+                        <p class="mt-6">{{ $traveler_details[0]['notes'] }}</p>
                     </div>
                 @endif
                 <div class="max-w-[603px] px-6 mx-auto mt-6">
