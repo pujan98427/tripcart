@@ -227,7 +227,7 @@
                                                             </label>
                                                         </span>
 
-                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank')
                                                             <img loading="lazy" width="125" height="125"
                                                                 class="max-h-125"
                                                                 src="{{ asset('images/payment/payByCard.png') }}"
@@ -248,10 +248,20 @@
                                                                 alt="cybersource image" />
                                                         @endif
 
+
+                                                        @if ($paymentGateway->name == 'Xendit')
+                                                            <img loading="lazy" width="185" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/payWithXendit.png') }}"
+                                                                alt="xendit image" />
+                                                        @endif
+
                                                         @if (
                                                             $paymentGateway->name != 'Stripe' &&
                                                                 $paymentGateway->name != 'Nabil Bank' &&
                                                                 $paymentGateway->name != 'Authorize.Net' &&
+                                                                $paymentGateway->name != 'Himalayan Bank' &&
+                                                                $paymentGateway->name != 'Xendit' &&
                                                                 $paymentGateway->name != 'Cybersource')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
