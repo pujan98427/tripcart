@@ -88,6 +88,7 @@ const fetchReviewData = async () => {
     
     <template v-if="loading">
         <TableLoader />
+        
     </template>
     <form class="space-y-6" @submit.prevent="storeReviewData" v-else>
         <div class="flex flex-col tablet-md:flex-row gap-4">

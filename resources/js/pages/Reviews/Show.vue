@@ -1,229 +1,370 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import Button from '@/components/Button.vue';
+import { onUnmounted, ref } from "vue";
+import Button from "@/components/Button.vue";
 import CarbonReviewSvg from "@/svgs/CarbonReviewSvg.vue";
 import CarbonReview2Svg from "@/svgs/CarbonReview2Svg.vue";
+import SearchField from "@/components/SearchField.vue";
+import SelectField from "@/components/SelectField.vue";
+import Pagination from "@/components/Pagination.vue";
+import StarSvg from "@/svgs/StarSvg.vue";
+import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
+import TripAdvisorFullSvg from "@/svgs/TripAdvisorFullSvg.vue";
+import TrustPilotFullSvg from "@/svgs/TrustPilotFullSvg.vue";
+import GoogleFullSvg from "@/svgs/GoogleFullSvg.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
-const testimonials = [
+const showDropdown = ref<number | null>(null); 
+
+const tripList = ref([
+    { name: "Paris City Tour", slug: "paris-city-tour" },
+    { name: "Best of Turkey and Greece with island hopping - 4 Days", slug: "london-explorer" },
+    { name: "Taj Mahal and Wildlife with Royal Stay at Castles - 11 Days", slug: "rome-adventure" },
+]);
+const selectedTours = ref([]);
+// Close dropdown when clicking outside
+const toggleDropdown = (index: number) => {
+    if (showDropdown.value === index) {
+        showDropdown.value = null;
+    } else {
+        showDropdown.value = index;
+        
+        setTimeout(() => {
+            document.addEventListener("click", closeDropdown);
+        });
+    }
+};
+const closeDropdown = (event: Event) => {
+    const target = event.target as HTMLElement;
+    if (!target.closest(".destinationInput ") && !target.closest(".toursDropdown")) {
+        showDropdown.value = null;
+        document.removeEventListener("click", closeDropdown);
+    }
+};
+const selectedPlatfrom = ref({
+    value_type: "select_platform",
+    status: "active",
+});
+const testimonials = ref([
     {
+        title: "Easy and Stress-Free Vacation Planning",
         description: [
             "TripCart made our vacation planning so easy and stress-free. We found the best deals and had an amazing time! Highly recommend using TripCart for all your travel needs.",
         ],
         image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
         name: "Emily Johnson",
         date: "July 15, 2023",
+        platform: "tripadvisor",
+        selectedTours: []
     },
     {
+        title: "Discovering Hidden Gems", 
         description: [
             "Thanks to TripCart, we discovered hidden gems we would have never found on our own. The customer service was exceptional and very responsive.",
         ],
         image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
         name: "Michael Brown",
         date: "August 10, 2023",
+        platform: "google",
+        selectedTours: []
     },
     {
+        title: "Spot-On Recommendations",
         description: [
             "TripCart's recommendations were spot on. We had the best vacation ever! The booking process was seamless and very user-friendly.",
         ],
         image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Sarah Wilson",
+        name: "Sarah Wilson", 
         date: "September 5, 2023",
+        platform: "trustpilot",
+        selectedTours: []
     },
     {
+        title: "Time and Money Saver",
         description: [
             "We saved so much money and time using TripCart. Everything was perfectly organized. Will definitely use TripCart again for our next trip.",
         ],
         image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
         name: "David Lee",
         date: "October 20, 2023",
+        platform: "tripadvisor",
+        selectedTours: []
     },
     {
+        title: "Unforgettable Travel Experience",
         description: [
             "TripCart provided us with an unforgettable travel experience. The itinerary was perfect. The app is very intuitive and easy to use.",
         ],
         image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
         name: "Laura Martinez",
         date: "November 12, 2023",
+        platform: "google",
+        selectedTours: []
     },
     {
+        title: "Successful Family Trip",
         description: [
             "Our family trip was a huge success thanks to TripCart. Everything went smoothly. The travel tips and guides were very helpful.",
         ],
         image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
         name: "James Anderson",
         date: "December 1, 2023",
+        platform: "trustpilot",
+        selectedTours: []
     },
-];
-const testimonial1s = [
-    {
-        description: [
-            "TripCart made our vacation planning so easy and stress-free. We found the best deals and had an amazing time! Highly recommend using TripCart for all your travel needs.",
-        ],
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Emily Johnson",
-        date: "July 15, 2023",
-    },
-    {
-        description: [
-            "Thanks to TripCart, we discovered hidden gems we would have never found on our own. The customer service was exceptional and very responsive.",
-        ],
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Michael Brown",
-        date: "August 10, 2023",
-    },
-    {
-        description: [
-            "TripCart's recommendations were spot on. We had the best vacation ever! The booking process was seamless and very user-friendly.",
-        ],
-        image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Sarah Wilson",
-        date: "September 5, 2023",
-    },
-    {
-        description: [
-            "We saved so much money and time using TripCart. Everything was perfectly organized. Will definitely use TripCart again for our next trip.",
-        ],
-        image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "David Lee",
-        date: "October 20, 2023",
-    },
-    {
-        description: [
-            "TripCart provided us with an unforgettable travel experience. The itinerary was perfect. The app is very intuitive and easy to use.",
-        ],
-        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Laura Martinez",
-        date: "November 12, 2023",
-    },
-    {
-        description: [
-            "Our family trip was a huge success thanks to TripCart. Everything went smoothly. The travel tips and guides were very helpful.",
-        ],
-        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "James Anderson",
-        date: "December 1, 2023",
-    },
-];
+]);
+onUnmounted(() => {
+    document.removeEventListener("click", closeDropdown);
+});
 </script>
 <template>
     <div class="">
-        <div class="border flex divide-x-[1px] divide-solid divide-base-20 border-base-20 rounded-lg">
-            <div class=" flex justify-between grow  p-4">
+        <div
+            class="border flex divide-x-[1px] divide-solid divide-base-20 border-base-20 rounded-lg"
+        >
+            <div class="flex justify-between grow p-4">
                 <div class="">
-                    <label class="text-sm block text-base-100 font-medium">Average Score</label>
+                    <label class="text-sm block text-base-100 font-medium"
+                        >Average Score</label
+                    >
                     <strong class="text-2xl block mt-2 font-bold">4.8</strong>
                 </div>
-                <div class="bg-primary-100/[0.08] text-primary-100 w-12 rounded-full flex items-center justify-center h-12">
+                <div
+                    class="bg-primary-100/[0.08] text-primary-100 w-12 rounded-full flex items-center justify-center h-12"
+                >
                     <CarbonReviewSvg />
                 </div>
             </div>
-            <div class=" flex justify-between grow p-4">
+            <div class="flex justify-between grow p-4">
                 <div class="">
-                    <label class="text-sm block text-base-100 font-medium">Total Reviews</label>
+                    <label class="text-sm block text-base-100 font-medium"
+                        >Total Reviews</label
+                    >
                     <strong class="text-2xl block mt-2 font-bold">732</strong>
                 </div>
-                <div class="bg-alert-error/[0.08] text-alert-error w-12 rounded-full flex items-center justify-center h-12">
+                <div
+                    class="bg-alert-error/[0.08] text-alert-error w-12 rounded-full flex items-center justify-center h-12"
+                >
                     <CarbonReview2Svg />
                 </div>
             </div>
         </div>
 
         <!-- filter -->
-         <div class="">
-            <form></form>
-         </div>
-        <div class="flex justify-center">
-            <div class="flex items-center gap-4 p-6 rounded-full bg-base-10">
-                <div
-                    class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
-                >
-                    <span class="text-tc_2xl font-semibold">4.7</span>
-                </div>
-                <div class="flex items-center gap-4 sm:flex-row flex-col">
-                    <strong
-                        class="font-semibold block text-[rgb(var(--base-color-100))]"
+        <div class="mt-5">
+            <form class="flex gap-5">
+                <fieldset class="flex-1">
+                    <label class="text-sm block text-base-100 font-medium"
+                        >Search Reviews</label
                     >
-                        <TripadvisorFullSvg />
-                    </strong>
-                    <div class="flex items-center gap-2">
-                        <span class="relative">
-                            <span class="whitespace-nowrap -space-x-[2px]">
-                                <span
-                                    v-for="i in 5"
-                                    :key="i"
-                                    class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
-                                ></span>
-                            </span>
-                            <span
-                                class="absolute top-0 left-0 -space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                style="width: calc(4 / 5 * 100%)"
-                            >
-                                <span
-                                    v-for="i in 5"
-                                    :key="i"
-                                    class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
-                                ></span>
-                            </span>
-                        </span>
-                        <span>
-                            <a
-                                aria-label="link"
-                                target="_blank"
-                                rel="noopener noreferrer nofollow"
-                                class="border-b leading-[1.2] text-tc_sm border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
-                            >
-                                111 reviews
-                            </a>
-                        </span>
-                    </div>
-                </div>
-            </div>
+                    <SearchField class="mt-2 !w-full" />
+                </fieldset>
+                <fieldset class="grow max-w-[256px]">
+                    <label class="text-sm block text-base-100 font-medium"
+                        >Choose Platform</label
+                    >
+                    <SelectField
+                        :lists="[
+                            {
+                                value: 'select_platform',
+                                label: 'Select Platform',
+                            },
+                            {
+                                value: 'google',
+                                label: 'Google Reviews',
+                            },
+                            {
+                                value: 'tripadvisor',
+                                label: 'TripAdvisor Reviews',
+                            },
+                            {
+                                value: 'trustpilot',
+                                label: 'Trustpilot Reviews',
+                            },
+                        ]"
+                        v-model="selectedPlatfrom"
+                        valueKey="value"
+                        nameKey="label"
+                        class="mt-2 font-medium"
+                        listClass="font-medium"
+                    />
+                </fieldset>
+                <fieldset class="grow max-w-[256px]">
+                    <label class="text-sm block text-base-100 font-medium"
+                        >Filter By Score</label
+                    >
+                    <SelectField
+                        :lists="[
+                            {
+                                value: 'all',
+                                label: 'All Ratings',
+                            },
+                            {
+                                value: '5',
+                                label: '5 Stars',
+                            },
+                            {
+                                value: '4',
+                                label: '4 Stars',
+                            },
+                            {
+                                value: '3',
+                                label: '3 Stars',
+                            },
+                            {
+                                value: '2',
+                                label: '2 Stars',
+                            },
+                            {
+                                value: '1',
+                                label: '1 Star',
+                            },
+                        ]"
+                        v-model="selectedPlatfrom"
+                        valueKey="value"
+                        nameKey="label"
+                        class="mt-2 font-medium"
+                        listClass="font-medium"
+                    />
+                </fieldset>
+            </form>
         </div>
-        <div class="mt-12">
-            <div class="-mt-6 sm:columns-2 gap-6 lg:columns-3">
+
+        <div class="mt-8">
+            <div class="space-y-5 gap-6">
                 <div
-                    v-for="testimonial in testimonials"
+                    v-for="(testimonial, index) in testimonials"
                     :key="testimonial.name"
-                    class="pt-6 sm:inline-block sm:w-full"
+                    class="sm:inline-block sm:w-full"
                 >
-                    <figure
+                    <div
                         class="rounded-2xl border border-[rgb(var(--base-color-30))] p-6"
                     >
-                        <div
-                            class="flex items-center gap-4 sm:flex-row flex-col"
-                        >
-                            <div class="flex items-center gap-2">
-                                <span class="relative">
-                                    <span
-                                        class="whitespace-nowrap -space-x-[2px]"
+                        <div class="flex items-center justify-between">
+                            <figure class="flex items-center gap-x-4 max-w-[480px]">
+                                <img
+                                    class="size-16 rounded-full"
+                                    :src="testimonial.image"
+                                    :alt="testimonial.name"
+                                />
+                                <figurecaption>
+                                    <div
+                                        class="font-semibold text-[rgb(var(--base-color-100))]"
                                     >
+                                        {{ testimonial.name }}
+                                    </div>
+                                    <div
+                                        class="flex items-center mt-0.5 space-x-2 divide-x-[1px] divide-solid divide-base-30"
+                                    >
+                                        <span class="relative">
+                                            <span
+                                                class="whitespace-nowrap space-x-[2px]"
+                                            >
+                                                <span
+                                                    v-for="i in 5"
+                                                    :key="i"
+                                                    class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
+                                                ></span>
+                                            </span>
+                                            <span
+                                                class="absolute top-0 left-0 space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
+                                                style="
+                                                    width: calc(4 / 5 * 100%);
+                                                "
+                                            >
+                                                <span
+                                                    v-for="i in 5"
+                                                    :key="i"
+                                                    class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
+                                                ></span>
+                                            </span>
+                                        </span>
+                                        <div
+                                            class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
+                                        >
+                                            {{ testimonial.date }}
+                                        </div>
+                                    </div>
+                                </figurecaption>
+                            </figure>
+                            <div class=" flex items-center gap-4 justify-end flex-1">
+                                <div class="  relative">
+                                    <button
+                                        class="w-full border  px-4 py-3 flex items-center border-base-30 destinationInput rounded text-left customFocus pr-8"
+                                        type="button"
+                                        @click="toggleDropdown(index)"
+                                    >
+                                        <p class="text-base-70 text-sm inline-flex items-center gap-2 font-semibold">
+                                            <span class="" :class="testimonial.selectedTours.length > 0 ? 'text-alert-yellow' : 'text-base-50'">
+                                                <StarSvg />
+                                            </span>
+                                            Add To Tours
+                                        </p>
                                         <span
-                                            v-for="i in 5"
-                                            :key="i"
-                                            class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
-                                        ></span>
-                                    </span>
-                                    <span
-                                        class="absolute top-0 left-0 -space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                        style="width: calc(4 / 5 * 100%)"
+                                            :class="
+                                                showDropdown
+                                                    ? '[transform:rotate(180deg)_scale(0.75)] '
+                                                    : '[transform:rotate(0deg)_scale(0.75)] '
+                                            "
+                                            class="absolute transition-all duration-300  ease-in-out right-[14px] inline-block top-[18px] text-base-50"
+                                        >
+                                            <ChevronFatDownSvg />
+                                        </span>
+                                    </button>
+                                    <transition
+                                        enter-active-class="transition ease-out duration-100"
+                                        enter-from-class="transform opacity-0 scale-95"
+                                        enter-to-class="transform opacity-100 scale-100"
+                                        leave-active-class="transition ease-in duration-75"
+                                        leave-from-class="transform opacity-100 scale-100"
+                                        leave-to-class="transform opacity-0 scale-95"
                                     >
-                                        <span
-                                            v-for="i in 5"
-                                            :key="i"
-                                            class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
-                                        ></span>
-                                    </span>
-                                </span>
-                                <span>
-                                    <span
-                                        class="leading-[1.2] text-tc_sm text-[rgb(var(--base-color-100))]"
-                                        >(5)</span
-                                    >
-                                </span>
+                                        <div
+                                           v-if="showDropdown === index"
+                                            class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9999]"
+                                        >
+                                            <div v-for="trip in tripList" class="">
+                                                <label
+                                                    class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
+                                                    :for="trip.slug"
+                                                >
+                                                    <span
+                                                        class="inline-flex items-center"
+                                                    >
+                                                        <input
+                                                            :id="trip.slug"
+                                                            v-model="testimonials[index].selectedTours"
+                                                            :value="trip.name"
+                                                            class="hidden simple-checkbox2"
+                                                            type="checkbox"
+                                                        />
+                                                        <span
+                                                            :for="trip.slug"
+                                                            class="rounded-[3px] border border-base-30 w-4 h-4 cursor-pointer checkbox-toggle"
+                                                        ></span>
+                                                    </span>
+                                                    <span
+                                                        :for="trip.slug"
+                                                        class="text-base-100 line-clamp-1 ml-2 text-sm cursor-pointer font-medium checkbox-toggle"
+                                                    >
+                                                        {{ trip.name }}
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </transition>
+                                </div>
+                                <figure class="inline-block max-w-[110px] " :class="testimonial.platform === 'google' ? 'max-w-[80px]' : 'max-w-[110px]'">
+                                    <TripAdvisorFullSvg class="w-full" v-if="testimonial.platform === 'tripadvisor'" />
+                                    <GoogleFullSvg class="w-full" v-if="testimonial.platform === 'google'" />
+                                    <TrustPilotFullSvg class="w-full" v-if="testimonial.platform === 'trustpilot'" />
+                                </figure>
                             </div>
                         </div>
+
+                        <h3 class="text-lg font-semibold mt-4">
+                            {{ testimonial.title }}
+                        </h3>
                         <blockquote
-                            class="text-[rgb(var(--base-color-70))] reset mt-4"
+                            class="text-[rgb(var(--base-color-70))] reset mt-2"
                         >
                             <p
                                 v-for="paragraph in testimonial.description"
@@ -232,31 +373,10 @@ const testimonial1s = [
                                 {{ paragraph }}
                             </p>
                         </blockquote>
-                        <figcaption class="mt-6 flex items-center gap-x-4">
-                            <img
-                                class="size-16 rounded-full"
-                                :src="testimonial.image"
-                                :alt="testimonial.name"
-                            />
-                            <div>
-                                <div
-                                    class="font-semibold text-[rgb(var(--base-color-100))]"
-                                >
-                                    {{ testimonial.name }}
-                                </div>
-                                <div
-                                    class="text-tc_sm text-[rgb(var(--base-color-70))]"
-                                >
-                                    {{ testimonial.date }}
-                                </div>
-                            </div>
-                        </figcaption>
-                    </figure>
+                    </div>
                 </div>
-            </div>
-            <div class="mt-12 text-center">
-                <Button class="px-6 py-2.5">Load More</Button>
             </div>
         </div>
     </div>
+    <Pagination class="mt-8 !px-0" :meta="{}" :links="{}" />
 </template>
