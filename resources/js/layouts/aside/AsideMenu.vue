@@ -224,6 +224,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
+                activeRoutes: ["booking-report","single-booking-report"],
             },
             {
                 label: "Custom Booking",

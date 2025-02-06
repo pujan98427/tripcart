@@ -226,7 +226,7 @@ class TranslationSeeder extends Seeder
                 array('string' => 'Select Group Size', 'English' => 'Select Group Size', 'Spanish' => 'Seleccionar tamaño del grupo', 'German' => 'Gruppengröße auswählen', 'French' => 'Sélectionner la taille du groupe', 'Japanese' => 'グループサイズを選択'),
                 array('string' => 'GO TO DASHBOARD', 'English' => 'GO TO DASHBOARD', 'Spanish' => 'IR AL TABLERO', 'German' => 'ZUM DASHBOARD GEHEN', 'French' => 'ALLER AU TABLEAU DE BORD', 'Japanese' => 'ダッシュボードへ'),
                 array('string' => 'You have reached the maximum capacity for selected date', 'English' => 'You have reached the maximum capacity for selected date', 'Spanish' => 'Has alcanzado la capacidad máxima para la fecha seleccionada', 'German' => 'Sie haben die maximale Kapazität für das ausgewählte Datum erreicht', 'French' => 'Vous avez atteint la capacité maximale pour la date sélectionnée', 'Japanese' => '選択した日付の最大容量に達しました'),
-                array('string'=>'Special Request / Comments', 'English' => 'Special Request / Comments', 'Spanish' => 'Solicitud Especial / Comentarios', 'German' => 'Besondere Anfragen / Kommentare', 'French' => 'Demande Spéciale / Commentaires', 'Japanese' => '特別なリクエスト / コメント'),
+                array('string'=>'Special Requests/Comments', 'English' => 'Special Requests/Comments', 'Spanish' => 'Solicitud Especial / Comentarios', 'German' => 'Besondere Anfragen / Kommentare', 'French' => 'Demande Spéciale / Commentaires', 'Japanese' => '特別なリクエスト / コメント'),
             );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

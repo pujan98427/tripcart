@@ -1093,7 +1093,7 @@ const markAsComplete = (): void => {
 
                                         <div class="space-y-4 mt-12" v-if="booking.customer_note">
                                             <label class="font-semibold text-xl"
-                                            >Customer Notes
+                                            >Special Requests/Comments
                                             </label>
                                             <textarea
                                                 v-autoResize
@@ -1125,283 +1125,280 @@ const markAsComplete = (): void => {
                                     </div>
                                 </div>
                             </div>
-                            <div class=" max-w-[352px] w-full">
-                                <div
-                                    class="   bg-primary-10  rounded-lg p-6"
-                                    :class
-                                    ="
-                                        paymentComplete ? 'sticky top-[180px]' : ''
-                                    "
-                                >
-                                    <h4 class="text-xl text-base-90">
-                                        Booking Summary
-                                    </h4>
-                                    <div class="my-4 border-base-30 border-b"></div>
+                            <div class=" max-w-[352px] w-full ">
+                                <div class="sticky top-[180px]">
                                     <div
-                                        class="space-y-1.5"
-                                        v-if="booking.trip?.type == 'single day'"
+                                        class="   bg-primary-10  rounded-lg p-6 "
                                     >
+                                        <h4 class="text-xl text-base-90">
+                                            Booking Summary
+                                        </h4>
+                                        <div class="my-4 border-base-30 border-b"></div>
                                         <div
-                                            class="flex text-sm justify-between gap-3"
-                                            v-if="booking.trip?.hours || booking.trip?.minutes"
+                                            class="space-y-1.5"
+                                            v-if="booking.trip?.type == 'single day'"
                                         >
-                                            <label class="basis-[135px] text-base-70 "
-                                            >Duration:</label
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                                v-if="booking.trip?.hours || booking.trip?.minutes"
                                             >
-                                            <strong class="flex-1">
-                                                {{
-                                                    booking.trip.hours
-                                                        ? `${booking.trip.hours} hrs`
-                                                        : ""
-                                                }}
-                                                {{
-                                                    booking.trip.minutes
-                                                        ? `${booking.trip.minutes} mins`
-                                                        : ""
-                                                }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70">
-                                                Date:
-                                            </label>
-                                            <strong class="flex-1">
-                                                {{
-                                                    booking?.bookingDate?.date ??
-                                                    booking.date.start
-                                                }}
-                                            </strong>
-                                        </div>
-                                        <div v-if="booking?.bookingDate?.time"
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70">
-                                                Time:
-                                            </label>
-                                            <strong class="flex-1">
-                                                {{ booking.bookingDate.time }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70">
-                                                No. of Travellers:
-                                            </label>
-                                            <strong class="flex-1">
-                                                {{
-                                                    booking.travelers.total
-                                                }}</strong
-                                            >
-                                        </div>
-                                    </div>
-                                    <div v-else class="space-y-1.5">
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70 "
-                                            >Duration: </label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ booking.trip.duration }}</strong
-                                            >
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >Starts on:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ booking.date.start }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >Ends on:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{ booking.date.end }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[135px] text-base-70"
-                                            >No. of Travellers:</label
-                                            >
-                                            <strong class="flex-1">
-                                                {{
-                                                    booking.travelers.total
-                                                }}</strong
-                                            >
-                                        </div>
-                                    </div>
-                                    <div class="my-3 border-base-30 border-b"></div>
-                                    <h4 class="text-lg text-base-90">
-                                        Price Details
-                                    </h4>
-
-                                    <div class="space-y-2 mt-2">
-                                        <!-- Traveller(s) Section -->
-                                        <div>
-                                            <p class="text-base-100">
-                                                <label class="text-sm block font-semibold">
-                                                    Traveller(s):
-                                                </label>
-                                                <div v-for="(price_detail, index) in price_details" :key="index"
-                                                    class="flex justify-between items-center gap-4">
-                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                    {{ price_detail.label }}: {{ price_detail.quantity }} x
-                                                    {{ currency }}
-                                                    {{ price_detail.price}}
-                                                    <span
-                                                        v-if="price_detail.discount > 0"
-                                                        class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
-                                                    >
-                                                        <span v-if="roundOffDiscount == 0">
-                                                            {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
-                                                        </span>
-                                                        <span v-else>
-                                                            {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
-                                                        </span>
-                                                    </span>
-                                                    </span>
-                                                    <strong class="font-semibold text-base-100 text-sm">
-                                                        {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
-                                                    </strong>
-                                                </div>
-                                            </p>
-                                        </div>
-
-                                        <!-- Accommodation(s) Section -->
-                                        <div  v-if="rooms.length">
-                                            <label class="text-sm block font-semibold">
-                                                Accommodation(s):
-                                            </label>
-                                            <p v-for="(room, index) in rooms" :key="index"
-                                            class="flex justify-between  text-base-100">
-                                                <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                {{ room.quantity }}
-                                                {{ room.title }} x
-                                                {{ currency }}{{ room.base_price }}
-                                                </span>
-                                                <strong class="font-semibold text-base-100">
-                                                    {{ currency }}{{ room.base_price * room.quantity }}
+                                                <label class="basis-[135px] text-base-70 "
+                                                >Duration:</label
+                                                >
+                                                <strong class="flex-1">
+                                                    {{
+                                                        booking.trip.hours
+                                                            ? `${booking.trip.hours} hrs`
+                                                            : ""
+                                                    }}
+                                                    {{
+                                                        booking.trip.minutes
+                                                            ? `${booking.trip.minutes} mins`
+                                                            : ""
+                                                    }}
                                                 </strong>
-                                            </p>
+                                            </div>
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70">
+                                                    Date:
+                                                </label>
+                                                <strong class="flex-1">
+                                                    {{
+                                                        booking?.bookingDate?.date ??
+                                                        booking.date.start
+                                                    }}
+                                                </strong>
+                                            </div>
+                                            <div v-if="booking?.bookingDate?.time"
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70">
+                                                    Time:
+                                                </label>
+                                                <strong class="flex-1">
+                                                    {{ booking.bookingDate.time }}
+                                                </strong>
+                                            </div>
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70">
+                                                    No. of Travellers:
+                                                </label>
+                                                <strong class="flex-1">
+                                                    {{
+                                                        booking.travelers.total
+                                                    }}</strong
+                                                >
+                                            </div>
                                         </div>
-
-                                        <!-- Add-ons Section -->
-                                        <div class=" space-y-1">
-                                            <div v-if="add_ons.length">
+                                        <div v-else class="space-y-1.5">
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70 "
+                                                >Duration: </label
+                                                >
+                                                <strong class="flex-1">
+                                                    {{ booking.trip.duration }}</strong
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70"
+                                                >Starts on:</label
+                                                >
+                                                <strong class="flex-1">
+                                                    {{ booking.date.start }}
+                                                </strong>
+                                            </div>
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70"
+                                                >Ends on:</label
+                                                >
+                                                <strong class="flex-1">
+                                                    {{ booking.date.end }}
+                                                </strong>
+                                            </div>
+                                            <div
+                                                class="flex text-sm justify-between gap-3"
+                                            >
+                                                <label class="basis-[135px] text-base-70"
+                                                >No. of Travellers:</label
+                                                >
+                                                <strong class="flex-1">
+                                                    {{
+                                                        booking.travelers.total
+                                                    }}</strong
+                                                >
+                                            </div>
+                                        </div>
+                                        <div class="my-3 border-base-30 border-b"></div>
+                                        <h4 class="text-lg text-base-90">
+                                            Price Details
+                                        </h4>
+    
+                                        <div class="space-y-2 mt-2">
+                                            <!-- Traveller(s) Section -->
+                                            <div>
                                                 <p class="text-base-100">
                                                     <label class="text-sm block font-semibold">
-                                                        Add-ons
+                                                        Traveller(s):
                                                     </label>
-                                                    <div v-for="(add_on, index) in add_ons" :key="index"
+                                                    <div v-for="(price_detail, index) in price_details" :key="index"
                                                         class="flex justify-between items-center gap-4">
                                                         <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
-                                                        {{ add_on.title }}: {{ add_on.quantity }} x
-                                                        {{ currency }}{{ add_on.base_price }}
+                                                        {{ price_detail.label }}: {{ price_detail.quantity }} x
+                                                        {{ currency }}
+                                                        {{ price_detail.price}}
+                                                        <span
+                                                            v-if="price_detail.discount > 0"
+                                                            class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white"
+                                                        >
+                                                            <span v-if="roundOffDiscount == 0">
+                                                                {{ parseFloat(Number((price_detail.discount / price_detail.base_price) * 100).toFixed(2)) }}% Off
+                                                            </span>
+                                                            <span v-else>
+                                                                {{ Math.ceil(Number((price_detail.discount / price_detail.base_price) * 100)) }}% Off
+                                                            </span>
+                                                        </span>
                                                         </span>
                                                         <strong class="font-semibold text-base-100 text-sm">
-                                                            {{ currency }}{{ add_on.quantity * add_on.base_price }}
+                                                            {{ currency }}{{ (price_detail.base_price - price_detail.discount) * price_detail.quantity }}
                                                         </strong>
                                                     </div>
                                                 </p>
                                             </div>
-
-                                            <!-- Booking Fee Section -->
-                                            <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
-                                                <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
-                                                {{ booking_fee.label }}
-                                                    <span
-                                                    v-if="booking_fee.tooltip"
-                                                    class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
-                                                    >
-                                                    <HelpToolSvg />
+    
+                                            <!-- Accommodation(s) Section -->
+                                            <div  v-if="rooms.length">
+                                                <label class="text-sm block font-semibold">
+                                                    Accommodation(s):
+                                                </label>
+                                                <p v-for="(room, index) in rooms" :key="index"
+                                                class="flex justify-between  text-base-100">
+                                                    <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                    {{ room.quantity }}
+                                                    {{ room.title }} x
+                                                    {{ currency }}{{ room.base_price }}
+                                                    </span>
+                                                    <strong class="font-semibold text-base-100">
+                                                        {{ currency }}{{ room.base_price * room.quantity }}
+                                                    </strong>
+                                                </p>
+                                            </div>
+    
+                                            <!-- Add-ons Section -->
+                                            <div class=" space-y-1">
+                                                <div v-if="add_ons.length">
+                                                    <p class="text-base-100">
+                                                        <label class="text-sm block font-semibold">
+                                                            Add-ons
+                                                        </label>
+                                                        <div v-for="(add_on, index) in add_ons" :key="index"
+                                                            class="flex justify-between items-center gap-4">
+                                                            <span class="block mt-1 text-sm text-[rgb(var(--base-color-70))]">
+                                                            {{ add_on.title }}: {{ add_on.quantity }} x
+                                                            {{ currency }}{{ add_on.base_price }}
+                                                            </span>
+                                                            <strong class="font-semibold text-base-100 text-sm">
+                                                                {{ currency }}{{ add_on.quantity * add_on.base_price }}
+                                                            </strong>
+                                                        </div>
+                                                    </p>
+                                                </div>
+    
+                                                <!-- Booking Fee Section -->
+                                                <div v-if="booking_fee && booking_fee.show_booking_fee" class="flex items-center justify-between">
+                                                    <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
+                                                    {{ booking_fee.label }}
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                        v-if="booking_fee.tooltip"
+                                                        class="cursor-pointer text-[rgb(var(--base-color-50))] group relative"
                                                         >
-                                                        <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
-                                                            <span>
-                                                            {{ booking_fee.tooltip }}
-                                                        </span>
+                                                        <HelpToolSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                            >
+                                                            <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90"></span>
+                                                                <span>
+                                                                {{ booking_fee.tooltip }}
+                                                            </span>
+                                                            </span>
                                                         </span>
                                                     </span>
-                                                </span>
-                                                <strong class="font-semibold text-base-100 text-sm">
-                                                    {{ currency }}{{ booking_fee.amount }}
-                                                </strong>
-                                            </div>
-                                            
-                                            <div v-if="booking.coupon_discount" class="flex items-center justify-between">
-                                                <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
-                                                Coupon Discount</span>
                                                     <strong class="font-semibold text-base-100 text-sm">
-                                                        -{{ currency }}{{ booking.coupon_discount }}
+                                                        {{ currency }}{{ booking_fee.amount }}
                                                     </strong>
+                                                </div>
+                                                
+                                                <div v-if="booking.coupon_discount" class="flex items-center justify-between">
+                                                    <span class="inline-flex gap-2 text-sm text-[rgb(var(--base-color-70))]">
+                                                    Coupon Discount</span>
+                                                        <strong class="font-semibold text-base-100 text-sm">
+                                                            -{{ currency }}{{ booking.coupon_discount }}
+                                                        </strong>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="my-3 border-base-30 border-b"></div>
-                                    <div
-                                        class="flex items-center text-base-100 font-semibold justify-between mt-2"
-                                    >
-                                        <p class="">Total:</p>
-                                        <p class="text-xl">
-                                            {{ currency }}{{ booking.amount }}
-                                        </p>
-                                    </div>
-
-                                    <div >
                                         <div class="my-3 border-base-30 border-b"></div>
                                         <div
-                                            class="flex items-center text-base-100 justify-between mt-2"
+                                            class="flex items-center text-base-100 font-semibold justify-between mt-2"
                                         >
-                                            <p class="text-sm text-base-70">Paid Amount</p>
-                                            <p class=" font-semibold ">
-                                                {{ currency }}{{ payment.paid }}
+                                            <p class="">Total:</p>
+                                            <p class="text-xl">
+                                                {{ currency }}{{ booking.amount }}
                                             </p>
                                         </div>
-                                        <div
-                                            class="flex items-center text-base-100 justify-between mt-2"
-                                        >
-                                            <p class="text-sm text-base-70">Amount Due</p>
-                                            <p class=" font-semibold ">
-                                                {{ currency }}{{ payment.due_amount }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div v-if="!paymentComplete" class="mt-6 px-4">
-                                    <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
-                                            class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
-                                    >
-                                        <span
-                                            class="w-12 h-12 bg-white text-secondary-100 rounded-full flex items-center justify-center"
-                                        >
-                                            <svg
-                                                width="24"
-                                                height="24"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
+    
+                                        <div >
+                                            <div class="my-3 border-base-30 border-b"></div>
+                                            <div
+                                                class="flex items-center text-base-100 justify-between mt-2"
                                             >
-                                                <path
-                                                    d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
-                                                    fill="currentcolor"
-                                                />
-                                            </svg>
-                                        </span>
-                                        Mark Payment Complete
-                                    </button>
+                                                <p class="text-sm text-base-70">Paid Amount</p>
+                                                <p class=" font-semibold ">
+                                                    {{ currency }}{{ payment.paid }}
+                                                </p>
+                                            </div>
+                                            <div
+                                                class="flex items-center text-base-100 justify-between mt-2"
+                                            >
+                                                <p class="text-sm text-base-70">Amount Due</p>
+                                                <p class=" font-semibold ">
+                                                    {{ currency }}{{ payment.due_amount }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>    
+                                    <div v-if="!paymentComplete" class="mt-6 px-4">
+                                        <button @click="showMarkAsCompleteModal = !showMarkAsCompleteModal"
+                                                class="bg-secondary-100 inline-flex gap-3 hover:opacity-90 items-center text-white pl-2 pr-6 py-2 text-lg rounded-full"
+                                        >
+                                            <span
+                                                class="w-12 h-12 bg-white text-secondary-100 rounded-full flex items-center justify-center"
+                                            >
+                                                <svg
+                                                    width="24"
+                                                    height="24"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M0.818848 11.7609C4.16338 15.3797 7.40619 18.6375 10.5234 22.7578C13.9124 16.0172 17.3812 9.25312 23.1046 1.92796L21.5624 1.22156C16.7296 6.34687 12.9749 11.1984 9.71244 16.9641C7.44369 14.9203 3.77713 12.0281 1.53838 10.5422L0.818848 11.7609Z"
+                                                        fill="currentcolor"
+                                                    />
+                                                </svg>
+                                            </span>
+                                            Mark Payment Complete
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

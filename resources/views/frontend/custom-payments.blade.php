@@ -70,7 +70,7 @@
                                 >
                                     2
                                 </span>
-                                {{ $translations['Special Request / Comments'] }}
+                                {{ $translations['Special Requests/Comments'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
