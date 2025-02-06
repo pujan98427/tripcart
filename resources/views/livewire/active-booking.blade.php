@@ -1,9 +1,14 @@
+
 <div class="" x-data="initActiveBooking()">
-    <template x-for="(booking, index) in bookings">
+    <template x-if="bookings.length < 1">
+        <x-empty-case title="No Upcoming Tours" description="You have no upcoming tours at the moment."></x-empty-case>
+    </template>
+
+    <template x-if="bookings.lenth > 0" x-for="(booking, index) in bookings">
         <div class="">
             <div class="bg-[rgb(var(--white-color))] booking-list-item">
                 <div class="">
-                    <div class="flex tablet-md:flex-row flex-col gap-6">
+                    <div class="flex items-center tablet-md:flex-row flex-col gap-6">
                         <div class="relative tablet-md:max-w-[321px] w-full">
                             <div
                                 class="relative image-wrapper group z-[1] overflow-hidden"
@@ -12,13 +17,13 @@
                                     class="relative rounded-2xl w-full overflow-hidden"
                                 >
                                     <figure
-                                        class="overflow-hidden rounded-2xl pt-[81%] w-full h-full"
+                                        class="overflow-hidden rounded-2xl pt-[78%] w-full h-full"
                                     >
 
                                         <img
                                             loading="lazy"
-                                            :src="booking.mobile_thumbnail"
-                                            class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                            :src="booking.image"
+                                            class="rounded-2xl top-0 left-0 absolute align-top h-full  block w-full"
                                             alt="Default Image"
                                             width="2524"
                                             height="1685"
@@ -90,18 +95,20 @@
                                         - $1,500
                                     </span>
                                 </div>
-                                <div
-                                    class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
-                                >
-                                    <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Amount Due:</span>
-
-                                    <span
-                                        class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
-                                        x-text="booking.due"
+                                <template x-if="booking.due_amount > 0">
+                                    <div
+                                        class="flex tablet-md:gap-8 max-tablet-md:justify-between tablet-md:items-baseline dest-list text-tc_sm"
                                     >
+                                        <span class="text-[rgb(var(--base-color-70))] leading-6 tablet-md:max-xl:flex-[0_0_119px] xl:flex-[0_0_200px]">Amount Due:</span>
+
+                                        <span
+                                            class="font-semibold text-[rgb(var(--base-color-100))] leading-6"
+                                            x-text="booking.due"
+                                        >
                                         $1,700
                                     </span>
-                                </div>
+                                    </div>
+                                </template>
                             </div>
                         </div>
                         <div class="tablet-md:max-xl:max-w-[210px] xl:max-w-[270px]  w-full tablet-md:self-center">

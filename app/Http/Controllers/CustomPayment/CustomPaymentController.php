@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\CustomPayment;
 
+use App\Enums\PaymentGatewayType;
 use App\Services\Payment\CustomPaymentService as PaymentService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomPayment\PaymentRequest;
@@ -12,8 +13,9 @@ use App\Services\CustomPayment\CustomPaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
-
+use App\Services\Booking\BookingService;
 class CustomPaymentController extends Controller
 {
     use AgencyHomePage;
@@ -55,10 +57,25 @@ class CustomPaymentController extends Controller
                 $type = $details['type'];
                 $bookingDetail = $details['data'];
             }
+            $show_authorize_button = false;
+            $authorize_net_keys = null;
+            
             $defaultConsent = $this->credentialService->defaultConsent();
             $payment_gateway_id = $defaultConsent ? $defaultConsent->payment_gateway_id : 0;
             $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
-            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent'));
+            //check if paymentGateways has authorize.net
+            foreach ($paymentGateways as $paymentGateway) {
+                if ($paymentGateway->type == PaymentGatewayType::AUTHORIZE_NET) {
+                    $show_authorize_button = true;
+                    $authorize_net_keys = [];
+                    foreach ($paymentGateway->credentialFields as $credentialField) {
+                        $authorize_net_keys[$credentialField['field_name']] = Crypt::decryptString($credentialField->agencyCredential->value);
+                    }
+                    break;
+                }
+            }
+
+            return view('frontend.custom-payments', compact('type', 'bookingDetail', 'paymentGateways', 'defaultConsent','show_authorize_button','authorize_net_keys'));
         }
         abort(404);
     }
@@ -97,6 +114,18 @@ class CustomPaymentController extends Controller
 
     public function paymentStore($paymentID, PaymentRequest $request)
     {
+        $agency = agency();
+        $navigations = agency()->navigationMenuProvider();
+        $currencyCode = BookingService::getCodeBasedOnSymbol($agency->currency);
+        $checkCurrencyValidation = $this->isCurrencyAccepted(strtolower($currencyCode), $request->get('payment_type'));
+        if (!$checkCurrencyValidation) {
+            return view('frontend.payment.fail', [
+                'error' => 'Currency is not accepted by the payment gateway.',
+                'checkout' => request()->url(),
+                'navigations' => $navigations,
+                'home' => $this->useAgencyHomePage($agency)
+            ]);
+        }
         $bookingPayment = $this->customPaymentService->save($paymentID, $request);
         return redirect()->away($this->paymentService->processPayment($bookingPayment, $request->get('payment_type')));
     }
@@ -139,7 +168,7 @@ class CustomPaymentController extends Controller
             if ($bookingType == 'custom-booking') {
                 if ($bookingData['payment_type'] == 0) {
                     $traveler_size = $bookingData['max_travelers'];
-                    $rate = $bookingData['price'] / $traveler_size;
+                    $rate = floor($bookingData['price'] / $traveler_size * 100) / 100;
                 } else if ($bookingData['payment_type'] == 1) {
                     $rate = $bookingData['price'];
                     $traveler_size = 1;
@@ -152,7 +181,8 @@ class CustomPaymentController extends Controller
                 'payment' => $payment,
                 'traveler_detail' => [
                     'name'=>trim("$honorific $travelerDetail->first_name  $travelerDetail->last_name"),
-                    'email'=>$travelerDetail->email
+                    'email'=>$travelerDetail->email,
+                    'notes'=>$travelerDetail->notes
                 ],
                 'type' => $bookingType,
                 'booking' => $bookingData,
@@ -162,5 +192,97 @@ class CustomPaymentController extends Controller
             ]);
         }
         return redirect()->to(route('payments.fail'));
+    }
+
+    /*
+    * Check if the currency is accepted by the payment gateway
+    */
+    private function isCurrencyAccepted($currencyCode, $paymentType)
+    {
+        if ($paymentType === 'stripe') {
+            $stripeAcceptingPaymentCodes = ['usd', 'aed', 'afn', 'all', 'amd', 'ang', 'aoa', 'ars', 'aud', 'awg', 'azn', 'bam', 'bbd', 'bdt', 'bgn', 'bhd', 'bif', 'bmd', 'bnd', 'bob', 'brl', 'bsd', 'bwp', 'byn', 'bzd', 'cad', 'cdf', 'chf', 'clp', 'cny', 'cop', 'crc', 'cve', 'czk', 'djf', 'dkk', 'dop', 'dzd', 'egp', 'etb', 'eur', 'fjd', 'fkp', 'gbp', 'gel', 'gip', 'gmd', 'gnf', 'gtq', 'gyd', 'hkd', 'hnl', 'hrk', 'htg', 'huf', 'idr', 'ils', 'inr', 'isk', 'jmd', 'jod', 'jpy', 'kes', 'kgs', 'khr', 'kmf', 'krw', 'kwd', 'kyd', 'kzt', 'lak', 'lbp', 'lkr', 'lrd', 'lsl', 'mad', 'mdl', 'mga', 'mkd', 'mmk', 'mnt', 'mop', 'mur', 'mvr', 'mwk', 'mxn', 'myr', 'mzn', 'nad', 'ngn', 'nio', 'nok', 'npr', 'nzd', 'omr', 'pab', 'pen', 'pgk', 'php', 'pkr', 'pln', 'pyg', 'qar', 'ron', 'rsd', 'rub', 'rwf', 'sar', 'sbd', 'scr', 'sek', 'sgd', 'shp', 'sle', 'sos', 'srd', 'std', 'szl', 'thb', 'tjs', 'tnd', 'top', 'try', 'ttd', 'twd', 'tzs', 'uah', 'ugx', 'uyu', 'uzs', 'vnd', 'vuv', 'wst', 'xaf', 'xcd', 'xof', 'xpf', 'yer', 'zar', 'zmw', 'usdc', 'btn', 'ghs', 'eek', 'lvl', 'svc', 'vef', 'ltl', 'sll', 'mro'];
+            return in_array($currencyCode, $stripeAcceptingPaymentCodes);
+        } elseif ($paymentType === 'paypal') {
+            $paypalAcceptingPaymentCodes = [
+                'aud',
+                'brl',
+                'cad',
+                'cny',
+                'czk',
+                'dkk',
+                'eur',
+                'hkd',
+                'huf',
+                'ils',
+                'jpy',
+                'myr',
+                'mxn',
+                'twd',
+                'nzd',
+                'nok',
+                'php',
+                'pln',
+                'gbp',
+                'sgd',
+                'sek',
+                'chf',
+                'thb',
+                'usd'
+            ];
+            return in_array($currencyCode, $paypalAcceptingPaymentCodes);
+        } else if ($paymentType === 'cybersource') {
+            $cyberSourceAcceptingPaymentCodes = [
+                "ars",
+                "aud",
+                "cad",
+                "clp",
+                "cny",
+                "cop",
+                "eur",
+                "hkd",
+                "inr",
+                "eur",
+                "kwd",
+                "myr",
+                "mxn",
+                "nzd",
+                "pen",
+                "eur",
+                "qar",
+                "sar",
+                "sgd",
+                "zar",
+                "eur",
+                "uah",
+                "aed",
+                "gbp",
+                "usd"
+            ];
+
+            return in_array($currencyCode, $cyberSourceAcceptingPaymentCodes);
+        } else if ($paymentType === 'xendit') {
+            $xenditAcceptingPaymentCodes = [
+                "idr",
+                "php",
+                "usd",
+                "vnd",
+                "thb",
+                "myr",
+                "sgd",
+            ];
+
+            return in_array($currencyCode, $xenditAcceptingPaymentCodes);
+        } else if ($paymentType === 'himalayan_bank') {
+            // Himalayan Bank accepts USD, NPR and THB is only for testing environment
+            $himalayanBankAcceptingPaymentCodes = array_filter([
+                "usd",
+                "npr",
+                (config('travel-sass.himalayan_bank_checkout_url') === 'https://core.demo-paco.2c2p.com/') ? "thb" : null,
+            ]);
+
+            return in_array($currencyCode, $himalayanBankAcceptingPaymentCodes);
+        } else {
+            return true;
+        }
     }
 }

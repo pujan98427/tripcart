@@ -89,7 +89,7 @@ async function saveBannerSelection() {
         await saveGalleryLayout({
             tripGalleryLayout: tripBannerSelected.value,
         });
-        toast.success("Saved!");
+        toast.success("Saved successfully! Changes may take some time to appear.");
     } catch (error) {
         console.error("Error saving banner selection:", error);
     }

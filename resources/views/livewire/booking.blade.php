@@ -39,7 +39,7 @@
                         :class="{'tab': true, 'tab-active text-[rgb(var(--primary-color-100))]  border-[rgb(var(--primary-color-100))]': selectedBookingTab === 0,'border-transparent hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]  ': selectedBookingTab !== 0}"
                         @click="selectBookingTab(0)"
                     >
-                        Active Booking
+                        Upcoming Tours
                     </button>
                     <button
                         class="inline-flex items-center border-b px-1 py-3 text-xs font-semibold"
