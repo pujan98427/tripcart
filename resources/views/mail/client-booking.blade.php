@@ -213,7 +213,7 @@
             @endforeach
             @if($booking->customer_note)
                 <div class="mt-6">
-                    <span class="[rgb(var(--base-color-80))] ">Special Request / Comments</span>
+                    <span class="[rgb(var(--base-color-80))] ">Special Requests/Comments</span>
                     <strong class=" block mt-2">{{ $booking->customer_note }}</strong>
                 </div>
             @endif
