@@ -210,26 +210,32 @@ abstract class ActionRequest
     {
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jws = $this->jwsBuilder
-            ->create()
-            ->withPayload($payload)
-            ->addSignature($signingKey, [
-                "alg" => SecurityData::$JWSAlgorithm,
-                "typ" => SecurityData::$TokenType,
-            ])
-            ->build();
+			->create()
+			->withPayload( $payload )
+			->addSignature(
+				$signingKey,
+				array(
+					'alg' => SecurityData::$JWSAlgorithm,
+					'typ' => SecurityData::$TokenType,
+				)
+			)
+			->build();
+
 
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jwe = $this->jweBuilder
-            ->create()
-            ->withPayload($this->jwsCompactSerializer->serialize($jws))
-            ->withSharedProtectedHeader([
-                "alg" => SecurityData::$JWEAlgorithm,
-                "enc" => SecurityData::$JWEEncrptionAlgorithm,
-                "kid" => SecurityData::$EncryptionKeyId,
-                "typ" => SecurityData::$TokenType,
-            ])
-            ->addRecipient($encryptingKey)
-            ->build();
+			->create()
+			->withPayload( $this->jwsCompactSerializer->serialize( $jws ) )
+			->withSharedProtectedHeader(
+				array(
+					'alg' => SecurityData::$JWEAlgorithm,
+					'enc' => SecurityData::$JWEEncrptionAlgorithm,
+					'kid' => SecurityData::$EncryptionKeyId,
+					'typ' => SecurityData::$TokenType,
+				)
+			)
+			->addRecipient( $encryptingKey )
+			->build();
 
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
