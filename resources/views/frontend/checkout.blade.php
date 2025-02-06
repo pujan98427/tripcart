@@ -531,6 +531,7 @@
                 // Get the container element
 
                 if (!validationCheck()) {
+                    checkoutLoader.style.display = 'flex';
                     document.getElementById('checkout-form').submit();
                 }
                 // Submit the form if there are no errors
