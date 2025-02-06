@@ -4,7 +4,7 @@
         <x-empty-case title="No Upcoming Tours" description="You have no upcoming tours at the moment."></x-empty-case>
     </template>
 
-    <template x-if="bookings.lenth > 0" x-for="(booking, index) in bookings">
+    <template x-else x-for="(booking, index) in bookings">
         <div class="">
             <div class="bg-[rgb(var(--white-color))] booking-list-item">
                 <div class="">
