@@ -35,6 +35,7 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import FileSvg from "@/svgs/FileSvg.vue";
 import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -260,6 +261,12 @@ const allMenuItems = [
         label: "Leads",
         icon: FileSvg,
         to: { name: "leads" },
+    },
+    {
+        type: "LEVEL_1",
+        label: "Default SEO",
+        icon: RankSvg,
+        to: { name: "default-seo" },
     },
     {
         type: "LEVEL_1",
