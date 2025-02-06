@@ -49,7 +49,10 @@ class CustomPaymentController extends Controller
         $details = $this->customPaymentService->show($paymentFlag);
         if ($details['data']) {
             if ($details['type'] == 'custom-booking' && $details['data']['current_travelers'] >= $details['data']['max_travelers']) {
-                abort(404);
+                $agency = agency();
+                return view('frontend.payment.no-longer-link', [
+                    'home' => $this->useAgencyHomePage($agency)
+                ]);
             }
             $type = '';
             $bookingDetail = [];
