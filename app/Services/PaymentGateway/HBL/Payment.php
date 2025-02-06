@@ -78,9 +78,8 @@ class Payment extends ActionRequest
             $signatureVerificationKey = $this->GetPublicKey($pacoSigningPublicKey);
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
-        } catch (Exception $e) {
-            \Log::info($e->getMessage());
-            return $e->getMessage();
+        } catch (\Throwable $th) {
+            throw $th;
         }
     }
 }
