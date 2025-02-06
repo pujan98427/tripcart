@@ -28,6 +28,8 @@ const filters = ref({
     page: 1,
     search_lead: "",
     custom_form_id: "all",
+    sort_by: "id",
+    sort_type: "desc",
 });
 watch(
     filters,
@@ -147,7 +149,7 @@ function closeModal() {
         <main>
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="max-w-[1200px] p-8 bg-white mx-auto">
                     <div class="flex justify-between mb-6">
                         <div class="inline-flex items-center gap-3">
                             <h1 class="text-3xl">Leads</h1>
@@ -250,7 +252,7 @@ function closeModal() {
                                                             logModal =
                                                                 !logModal; viewLead = lead"
                                                     >
-                                                         <span class="line-clamp-1 hover:text-primary-100 cursor-pointer">
+                                                         <span class=" hover:text-primary-100 cursor-pointer">
                                                             {{ lead.name }}
                                                          </span>
                                                     </span>
@@ -261,13 +263,22 @@ function closeModal() {
                                                     {{ lead.email }}
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 text-sm text-base-100 w-[302px] text-left whitespace-nowrap hover:text-primary-100 cursor-pointer"
+                                                    class="px-6 py-4 text-sm group relative text-base-100 w-[302px] text-left  hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    <a
+                                                    <a class="line-clamp-1 overflow-hidden"
                                                         :href="`${authStore.user.agency_domain}/${lead.page_url}/`"
                                                         target="_blank">
                                                         {{ lead.page_title }}
                                                     </a>
+                                                    <span
+                                                        v-if="lead.page_title.length > 28"
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-[14px] font-normal top-full rounded-lg block custom-transition"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        {{ lead.page_title }}
+                                                    </span>
                                                 </td>
 
                                                 <td
@@ -400,8 +411,13 @@ function closeModal() {
                                 class="text-base-80 text-sm font-semibold"
                             >Page:</label
                             >
-                            <p class="text-sm  text-base-80 font-medium">
-                                {{  viewLead.page_title }}
+                            <p class="text-sm  text-base-80 font-medium hover:text-primary-100 cursor-pointer">
+                                <a
+                                    :href="`${authStore.user.agency_domain}/${viewLead.page_url}/`"
+                                    class="no-underline"
+                                    target="_blank">
+                                    {{ viewLead.page_title }}
+                                </a>
                             </p>
                         </div>
                     </div>
