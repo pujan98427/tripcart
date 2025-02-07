@@ -184,7 +184,7 @@ class CustomPaymentService
             case 'bok':
                 return [
                     'type' => 'custom-booking',
-                    'data' => CustomBooking::with(['trip'])
+                    'data' => CustomBooking::with(['trip','leadTraveler'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
@@ -192,7 +192,7 @@ class CustomPaymentService
             case 'inv':
                 return [
                     'type' => 'invoice',
-                    'data' => CustomInvoice::where('payment_flag', $paymentFlag)
+                    'data' => CustomInvoice::with(['leadTraveler'])->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
 
