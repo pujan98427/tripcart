@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch, onUnmounted } from "vue";
 import { createToaster } from "@/toast";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
@@ -19,11 +19,27 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
 import { getSeoData, updateSeoData } from "@/services/seo";
 import PreviewLink from "@/components/PreviewLink.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
+import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+import { useEventBus } from "@/eventBus";
+import { Image } from "@/services/gallery/types.ts";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+
+const { onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
 const loading = ref(true);
+const activeSeoSettingTab = ref(null);
+const defaultSeoModal = ref(false);
+const accountStore = useAccountStore();
+const defaultSeoSelectedImage = ref({ facebook: null, twitter: null });
+const defaultSeoSocialType = ref(null);
+const selectedImage = ref(null);
+const seoImage = ref(null);
+const customDefaultData = ref({});
 
 interface seoDataInterface {
     trip: string;
@@ -51,6 +67,18 @@ interface validationErrorInterface {
     homepage_label: Array<string>;
 }
 
+interface galleryFormDataInterface {
+    id: number | null;
+    title: string;
+    caption: string;
+    alt_text: string;
+    size: string;
+    height: string;
+    width: string;
+    path: string;
+    created_at: string;
+}
+
 const seoData = ref<seoDataInterface>({
     trip: "",
     destination: "",
@@ -62,6 +90,18 @@ const seoData = ref<seoDataInterface>({
     is_breadcrumb_enabled: true,
     breadcrumb_separator: "",
     homepage_label: "",
+});
+
+const galleryFormData = ref<galleryFormDataInterface>({
+    id: null,
+    title: "",
+    caption: "",
+    alt_text: "",
+    height: "",
+    width: "",
+    size: "",
+    path: "",
+    created_at: "",
 });
 
 const validationErrors = ref<validationErrorInterface>({
@@ -83,6 +123,29 @@ const fetchSeo = async (): void => {
         const response = await getSeoData();
         seoData.value = response.data.data;
         isSeoDataFetched.value = true;
+        customDefaultData.value = {
+            tour: {
+                url: `${finalUrl.value}/${seoData.value.trip ?? ''}/`,
+                title: 'Tour',
+                type: 'trip',
+                description: 'tour',
+                slug: seoData.value.trip,
+            },
+            blog: {
+                url: `${finalUrl.value}/${seoData.value.post ?? ''}/`,
+                title: 'Blog',
+                type: 'post',
+                description: 'blog',
+                slug: seoData.value.post,
+            },
+            account: {
+                url: `${finalUrl.value}/${seoData.value.client_account ?? ''}/`,
+                title: 'Account',
+                type: 'account',
+                description: 'account',
+                slug: seoData.value.client_account,
+            },
+        };
     } catch (error) {
         console.log(error.message);
     } finally {
@@ -90,7 +153,17 @@ const fetchSeo = async (): void => {
     }
 };
 
-onMounted(fetchSeo);
+onMounted(() => {
+    onEvent("removeDefaultSeoSelectedImage", (data) => {
+        removeDefaultSeoSelectedImage(data?.socialType);
+    });
+    fetchSeo();
+});
+
+
+onUnmounted(() => {
+    offEvent("removeDefaultSeoSelectedImage");
+});
 
 const updateSeo = async (): void => {
     try {
@@ -180,6 +253,44 @@ watch(
 const finalUrl = computed<string>(() => {
     return authStore.user.agency_domain;
 });
+
+/*
+* Default SEO Modal
+*/
+
+const toggleDefaultSeoModal = (type) => {
+    activeSeoSettingTab.value = type;
+    defaultSeoModal.value = !defaultSeoModal.value;
+};
+
+function closeDefaultSeoModal() {
+    document.body.classList.remove("overflow-hidden");
+    defaultSeoModal.value = false;
+    defaultSeoSocialType.value = null;
+    seoImage.value = null;
+    // remove the selected image while closing the modal
+    removeDefaultSeoSelectedImage('facebook');
+    removeDefaultSeoSelectedImage('twitter');
+}
+
+const removeDefaultSeoSelectedImage = (socialType) => {
+    defaultSeoSelectedImage.value[socialType] = null;
+};
+
+function selectThisImage(image: Image, socialType = null) {
+    defaultSeoSocialType.value = socialType;
+    if (defaultSeoSocialType.value) {
+        defaultSeoSelectedImage.value[defaultSeoSocialType.value] = image;
+    } else {
+        selectedImage.value = image;
+        galleryFormData.value = <Image>{};
+    }
+}
+
+function toggleSeoImageDialog(socialType) {
+    seoImage.value.openDialog(socialType);
+}
+
 </script>
 
 <template>
@@ -244,6 +355,13 @@ const finalUrl = computed<string>(() => {
                                         :errors="validationErrors.trip"
                                     />
                                 </div>
+                                <button
+                                    @click.prevent="toggleDefaultSeoModal('tour')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                             </div>
                             <!-- field  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -377,6 +495,13 @@ const finalUrl = computed<string>(() => {
                                         :errors="validationErrors.post"
                                     />
                                 </div>
+                                <button
+                                    @click.prevent="toggleDefaultSeoModal('blog')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                             </div>
                             <!-- post category  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -449,14 +574,24 @@ const finalUrl = computed<string>(() => {
                                                     $event.target.value,
                                                 )
                                             "
-                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0] mr-6"
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
+                                    <PreviewLink
+                                        :url="`${finalUrl}/${seoData.client_account ?? ''}/`"
+                                    />
 
                                     <ValidationError
                                         :errors="validationErrors.client_account"
                                     />
                                 </div>
+                                <button
+                                    @click.prevent="toggleDefaultSeoModal('account')"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                >
+                                    <span><RankSvg /></span>
+                                    SEO
+                                </button>
                             </div>
                         </div>
 
@@ -566,7 +701,25 @@ const finalUrl = computed<string>(() => {
                         </Button>
                     </form>
                 </div>
+                <PageSeoSetting
+                    v-if="defaultSeoModal && accountStore.companyProfile.id && activeSeoSettingTab"
+                    :description="customDefaultData[activeSeoSettingTab].description"
+                    :agency-id="accountStore.companyProfile.id"
+                    :seoSelectedImage="defaultSeoSelectedImage"
+                    :slug="customDefaultData[activeSeoSettingTab].slug"
+                    :title="customDefaultData[activeSeoSettingTab].title"
+                    :url="customDefaultData[activeSeoSettingTab].url"
+                    :page-type="customDefaultData[activeSeoSettingTab].type"
+                    @closeModal="closeDefaultSeoModal"
+                    @openSeoGallery="toggleSeoImageDialog"
+                    @selectSeoImage="selectThisImage"
+                />
             </section>
         </main>
+        <select-file
+            ref="seoImage"
+            title="Featured Image"
+            @file-selected="selectThisImage"
+        />
     </Layout>
 </template>
