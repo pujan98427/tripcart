@@ -2,26 +2,40 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Gallery;
+use App\Models\Galleryable;
 use App\Models\Post;
 use App\Response\ApiResponse;
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use DOMDocument;
 
 class ImportController extends Controller
 {
+    const DEFAULT_IMAGE = '/images/imagePlaceholder.svg';
+
     public function importPosts(Request $request)
     {
         $request->validate([
-            'url' => 'required|url',
+            'posts' => 'required|array',
+            'posts.*.title.rendered' => 'required|string',
+        ], [
+            'posts.*.title.rendered.required' => 'Format mismatch: title is required for each post.',
         ]);
+
         try {
-            $url = $request->url;
             $agencyId = userAgency('id');
-            $response = file_get_contents($url);
-            $data = json_decode($response, true);
+            $data = $request->posts;
+
             if ($data) {
                 foreach ($data as $post) {
+                    /**
+                     * Parse cover image from post and store it in gallery
+                     * Attach the image to the post
+                     */
+                    $featureMedia = $this->parseCoverImage($post);
+
                     $title = $post['title']['rendered'];
                     $slug = Str::slug($title);
                     $parsedBlocks = $this->parseEditorJSBlocks($post['content']['rendered']);
@@ -37,43 +51,23 @@ class ImportController extends Controller
                     $postData->author_id = auth()->id();
                     $postData->description = json_encode($parsedBlocks);
                     $postData->save();
+
+                    /**
+                     * Attach cover image to the post
+                     */
+                    if ($featureMedia) {
+                        $gallery = new Galleryable();
+                        $gallery->gallery_id = $featureMedia->id;
+                        $gallery->galleryable_id = $postData->id;
+                        $gallery->galleryable_type = Post::class;
+                        $gallery->save();
+                    }
                 }
             }
             return ApiResponse::success([], 'Success');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());
         }
-    }
-
-    private function parseList($ulElement)
-    {
-        $items = [];
-
-        foreach ($ulElement->childNodes as $node) {
-            if ($node->nodeName === 'li') {
-
-                $content = '';
-                $subItems = [];
-
-                foreach ($node->childNodes as $child) {
-                    if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
-                        // Recursively process nested <ul>
-                        $subItems = $this->parseList($child);
-                    } elseif ($child->nodeType === XML_TEXT_NODE) {
-                        // Extract text content (trim to remove whitespace)
-                        $content .= trim($child->nodeValue);
-                    }
-                }
-
-                if (!empty($content)) {
-                    $items[] = [
-                        'content' => $content,
-                        'items' => $subItems
-                    ];
-                }
-            }
-        }
-        return $items;
     }
 
     private function parseEditorJSBlocks($htmlContent)
@@ -168,12 +162,11 @@ class ImportController extends Controller
                         $blocks[] = [
                             'type' => 'image',
                             'data' => [
-                                // 'url' => $this->get_image_url($node->getAttribute('src')), save image to storage
-                                'url' => asset("/images/imagePlaceholder.svg"),
+                                'url' => $this->get_image_url($node->getAttribute('src')),
                                 'caption' => $node->getAttribute('alt'),
                                 'withBorder' => false,
                                 'withBackground' => false,
-                                'stretched' => false,
+                                'stretched' => true,
                                 'width' => $node->getAttribute('width') ?: '100%',
                                 'height' => $node->getAttribute('height') ?: 'auto',
                             ],
@@ -188,17 +181,64 @@ class ImportController extends Controller
         return $blocks;
     }
 
-    // private function get_image_url($url)
-    // {
-    //     $imageContent = file_get_contents($url);
-    //     $imageName = basename($url);
-    //     $path = storage_path('app/public/images/' . $imageName);
-    //     file_put_contents($path, $imageContent);
+    private function parseList($ulElement)
+    {
+        $items = [];
 
-    //     $gallery = new \App\Models\Gallery();
-    //     $gallery->path = 'images/' . $imageName;
-    //     $gallery->save();
+        foreach ($ulElement->childNodes as $node) {
+            if ($node->nodeName === 'li') {
 
-    //     return $gallery->path;
-    // }
+                $content = '';
+                $subItems = [];
+
+                foreach ($node->childNodes as $child) {
+                    if ($child->nodeName === 'ol' || $child->nodeName === 'ul') {
+                        // Recursively process nested <ul>
+                        $subItems = $this->parseList($child);
+                    } elseif ($child->nodeType === XML_TEXT_NODE) {
+                        // Extract text content (trim to remove whitespace)
+                        $content .= trim($child->nodeValue);
+                    }
+                }
+
+                if (!empty($content)) {
+                    $items[] = [
+                        'content' => $content,
+                        'items' => $subItems
+                    ];
+                }
+            }
+        }
+        return $items;
+    }
+
+    private function get_image_url($url)
+    {
+        try {
+            $image = GalleryService::storeUrlImages($url);
+            $url = GalleryService::getFullImagePath($image->image);
+            return $url;
+        } catch (\Exception $e) {
+            return asset(self::DEFAULT_IMAGE);
+        }
+    }
+
+    public function parseCoverImage($post)
+    {
+        try {
+            $galleryImage = null;
+            $mediaUrl = data_get($post, '_links.wp:featuredmedia.0.href');
+            if ($mediaUrl) {
+                $mediaResponse = file_get_contents($mediaUrl);
+                $mediaData = json_decode($mediaResponse, true);
+                $sourceUrl = data_get($mediaData, 'source_url');
+                if ($sourceUrl) {
+                    $galleryImage = GalleryService::storeUrlImages($sourceUrl);
+                }
+                return $galleryImage;
+            }
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
 }
