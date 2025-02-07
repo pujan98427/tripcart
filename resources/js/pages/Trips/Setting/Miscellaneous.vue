@@ -40,9 +40,9 @@ const displayWhatsAppInfo = ref(false);
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
-    tagline: "",
-    initial_message: "",
-    number: "",
+    tagline: "Need help? Talk to an expert.",
+    initial_message: "Hello, how can I help you?",
+    number: "+1-2345678901",
 });
 
 const validationErrors = ref({
@@ -477,7 +477,7 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.tagline"
                                         type="text"
-                                        placeholder="Making Travel Simple & Fun!"
+                                        placeholder="Need help? Talk to an expert."
                                     />
                                     <span
                                         class="mt-2 inline-block text-xs text-base-70"
@@ -503,7 +503,7 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.initial_message"
                                         type="text"
-                                        placeholder="Welcome! Let’s plan your perfect trip."
+                                        placeholder="Hello, how can I help you?"
                                     />
                                     <span
                                         class="mt-2 inline-block text-xs text-base-70"
@@ -529,8 +529,13 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.number"
                                         type="text"
-                                         placeholder="+1-1234567890"
+                                         placeholder="+1-2345678901"
                                     />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    Please add the phone number with country code like +1-2345679081
+                                    </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
                                 </div>
                             </div>
