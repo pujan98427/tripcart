@@ -32,6 +32,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import TripDepositAmout from "./TripDepositAmout.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -1006,100 +1007,15 @@ function errorMessage(
         <!-- // Deposit Payment -->
 
         <div class="border-b border-base-30 mt- my-6"></div>
-        <div
-            class="relative"
-            v-if="store.companyProfile.accept_deposit_payment"
-        >
-            <h2>Deposit Amount</h2>
-            <Subdued
-                >Changes made here will override global deposit payment
-                settings.</Subdued
-            >
-            <PaymentUpgradeAlert
-                :padding="true"
-                :margin="'mt-[66px]'"
-                :buttonLabel="'Upgrade Now'"
-                v-if="!useAuth.user.plansAndUsages.deposit_payment"
-                >Deposit Payment feature is not available in your current plan.
-                Upgrade your plan to use this feature.</PaymentUpgradeAlert
-            >
-            <div class="space-y-6 mt-6">
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            for="currency"
-                            class="text-sm font-semibold text-base-100"
-                        >
-                            Select Deposit Type
-                        </label>
-                    </div>
-                    <div class="w-full space-x-4">
-                        <RadioToggle
-                            v-model="depositType"
-                            name="customForm"
-                            label="Percentage"
-                            value="percentage"
-                            @change.prevent="globalDepositValue = ''"
-                        ></RadioToggle>
-                        <RadioToggle
-                            v-model="depositType"
-                            name="customForm"
-                            label="Fixed Amount"
-                            value="fixed_amount"
-                            @change.prevent="globalDepositValue = ''"
-                        ></RadioToggle>
-                    </div>
-                </div>
-
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            for="currency"
-                            class="text-sm font-semibold text-base-100"
-                        >
-                            Deposit
-                            <span
-                                v-text="
-                                    depositType === 'percentage'
-                                        ? 'Percentage'
-                                        : 'Fixed Amount'
-                                "
-                            ></span>
-                        </label>
-                    </div>
-                    <div class="w-full">
-                        <div class="flex">
-                            <span
-                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
-                                v-if="depositType !== 'percentage'"
-                            >
-                                <span v-if="currency.length > 0">{{
-                                    currency
-                                }}</span>
-                            </span>
-                            <Input
-                                v-model="depositValue"
-                                class="max-w-[256px] remove-spin-button"
-                                type="number"
-                                :placeholder="globalDepositValue"
-                                :class="
-                                    depositType === 'percentage'
-                                        ? 'rounded-r-[0]'
-                                        : 'rounded-l-[0]'
-                                "
-                            />
-                            <span
-                                class="border border-base-30 rounded-r px-3 font-medium py-2"
-                                v-if="depositType === 'percentage'"
-                                >%</span
-                            >
-                        </div>
-                        <ValidationError :errors="priceError.deposit_value" />
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-base-30 mt-6 mb-8"></div>
-        </div>
+        <TripDepositAmout
+            v-model:depositType="depositType"
+            v-model:depositValue="depositValue"
+            v-model:globalDepositValue="globalDepositValue"
+            :currency="currency"
+            :priceError="priceError"
+            :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
+            :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
+            />
     </div>
 </template>
 <style scoped>
