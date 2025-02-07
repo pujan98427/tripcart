@@ -673,7 +673,7 @@ const currentPackageCategory = ref(0);
                                         class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 class="text-sm font-semibold text-base-100"

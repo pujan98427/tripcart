@@ -10,10 +10,7 @@ const packageType = ref(0);
 
 <template>
     <div>
-        <h3 class="text-3xl font-semibold">Package</h3>
-        <div
-            class="border-t border-base-20 my-6 mx-[calc(50%_-_50vw)] w-screen"
-        ></div>
+       
 
         <div
             class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
