@@ -245,4 +245,10 @@ class Trip extends Model
     {
         return $query->where('agency_id', userAgency('id'));
     }
+
+    public function ratingReviews(): BelongsToMany
+    {
+        return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
+            ->withTimestamps();
+    }
 }
