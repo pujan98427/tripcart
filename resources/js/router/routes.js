@@ -282,14 +282,6 @@ let routes = [
         },
     },
     {
-        path: "/default-seo",
-        name: "default-seo",
-        component: importPageFromDir("DefaultSeo", "Index"),
-        meta: {
-            title: "Default SEO",
-        },
-    },
-    {
         path: "/translation",
         name: "translation",
         component: importPageFromDir("Translation", "Index"),
