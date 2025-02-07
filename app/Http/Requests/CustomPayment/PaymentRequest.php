@@ -22,7 +22,11 @@ class PaymentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'person.*.first_name' => ['required', 'string', 'min:2'],
+            'person.*.last_name' => ['required', 'string', 'min:2'],
+            'person.*.email' => ['nullable', 'email'],
+            'payment_type' => ['required'],
+            'note' => ['nullable', 'string', 'min:1'],
         ];
     }
 }

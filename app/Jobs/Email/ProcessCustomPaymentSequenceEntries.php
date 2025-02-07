@@ -42,7 +42,7 @@ class ProcessCustomPaymentSequenceEntries
      *
      * @var mixed
      */
-    protected mixed $traveller;
+    protected mixed $travellers;
 
     /**
      * Create a new job instance.
@@ -50,14 +50,14 @@ class ProcessCustomPaymentSequenceEntries
      * @param string $type
      * @param mixed $payment
      * @param mixed $source
-     * @param mixed $traveller
+     * @param mixed $travellers
      */
-    public function __construct(string $type, mixed $payment, mixed $source, mixed $traveller)
+    public function __construct(string $type, mixed $payment, mixed $source, mixed $travellers)
     {
         $this->type = $type;
         $this->payment = $payment;
         $this->source = $source;
-        $this->traveller = $traveller;
+        $this->travellers = $travellers;
     }
 
     /**
@@ -109,8 +109,8 @@ class ProcessCustomPaymentSequenceEntries
                     ];
                 } else {
                     $customerDetails = [
-                        'name' => $this->traveller->first_name . " " . $this->traveller->last_name,
-                        'email' => $this->traveller->email
+                        'name' => trim($this->source->leadTraveler->honorific . " " .$this->source->leadTraveler->first_name . " " . $this->source->leadTraveler->last_name),
+                        'email' => $this->source->leadTraveler->email
                     ];
                 }
                 $sequenceEntry = SequenceEntry::create([
@@ -126,16 +126,7 @@ class ProcessCustomPaymentSequenceEntries
                             'amount' => $this->payment->amount ?? null,
                             'status' => $this->payment->status ?? null,
                             'booked_at' => $this->payment->created_at->format('j M, Y (D)') ?? null,
-                            'lead_traveler' => $this->source->leadTraveler ? [
-                                'name' => $this->source->leadTraveler->first_name . " " . $this->source->leadTraveler->last_name,
-                                'email' => $this->source->leadTraveler->email,
-                                'phone_number' => $this->source->leadTraveler->phone_number ?? null
-                            ] : [],
-                            'general_traveler' => $this->traveller ? [
-                                'name' => $this->traveller->first_name . " " . $this->traveller->last_name,
-                                'email' => $this->traveller->email,
-                                'notes' => $this->traveller->notes
-                            ] : [],
+                            'travellers' => $this->travellers ?? [],
                             'order_no' => $this->payment->id,
                             'sequenceEmailType' => $sequence->type,
                             'booking_title' => $this->source->title

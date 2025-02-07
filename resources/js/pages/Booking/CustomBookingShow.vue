@@ -344,8 +344,7 @@ const time24to12 = (time24) => {
                                     <div
                                         class="border-b border-base-30 mt-4 mb-6"
                                     ></div>
-                                    <div class="space-y-6" v-for="(traveller, index) in booking
-                                                .source.general_traveler"
+                                    <div class="space-y-6" v-for="(traveller, index) in booking.travellers"
                                             :key="index">
                                         <h4 class="mt-6 text-lg">Traveller {{ index+1 }}</h4>
                                         <div class="">
@@ -501,20 +500,20 @@ const time24to12 = (time24) => {
                                                     </template>
                                                 </v-select>
                                             </div>
-                                        </div>
-                                        <div class="mt-8 relative">
-                                            <label
-                                                class="font-semibold text-base-90 absolute top-[14px] left-4"
-                                                >Special Request / Comments:
-                                            </label>
-                                            <textarea
-                                                rows="2"
-                                                readonly="true"
-                                                class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
-                                                :value="traveller.notes"
-                                            ></textarea>
-                                        </div>
-                                        <hr class="border-base-30 my-6" />
+                                        </div>                                        
+                                        <hr class="border-base-30 my-6" v-if="booking.travellers.length-1 > index"/>
+                                    </div>
+                                    <div class="mt-8 relative" v-if="booking?.travellers?.[0]?.notes">
+                                        <label
+                                            class="font-semibold text-base-90 absolute top-[14px] left-4"
+                                            >Special Requests/Comments:
+                                        </label>
+                                        <textarea
+                                            rows="2"
+                                            readonly="true"
+                                            class="mt-1.5 w-full border border-base-30 min-h-[126px] text-sm rounded shadow-1 pt-11 py-2.5 px-4"
+                                            :value="booking?.travellers[0].notes"
+                                        ></textarea>
                                     </div>
                                 </div>
 
@@ -582,6 +581,7 @@ const time24to12 = (time24) => {
                                                 rows="2"
                                                 class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"
                                                 v-model="booking.source.admin_notes"
+                                                :disabled="!editable"
                                             ></textarea>
                                         </div>
                                     </div>

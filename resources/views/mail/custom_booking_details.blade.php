@@ -50,32 +50,29 @@
 </div>
 <div class="hr mt-6"></div>
 <div class=" ">
-    @if($general_traveler)
-    <div class="border-b border-base-30 my-8"></div>
-    <p>
-        <strong class="text-tc_xl text-base-100">Traveller 1</strong>
-    </p>
+    @if(isset($travellers) && count($travellers)) @foreach ($travellers as $index=>$traveller)<div class="border-b border-base-30 my-8"></div>
+    <p><strong class="text-tc_xl text-base-100">Traveller {{++$index}}</strong></p>
     <div class="border-b border-base-30 mt-4 mb-6"></div>
     <div class="flex">
         <div class="w-2/4">
             <div>
                 <span class="text-base-70">Full Name:</span>
-                <strong class="font-semibold block mt-2">{{$general_traveler->name}}</strong>
+                <strong class="font-semibold block mt-2">{{$traveller->name}}</strong>
             </div>
         </div>
         <div class="w-2/4">
             <div>
                 <span class="text-base-70">Email Address:</span>
-                <strong class="block mt-2">{{$general_traveler->email}}</strong>
+                <strong class="block mt-2">{{$traveller->email}}</strong>
             </div>
         </div>
     </div>
-    @endif
+    @endforeach @endif
     <div class="border-b border-base-30 my-6"></div>
 </div>
-@if(isset($general_traveler->notes) && $general_traveler->notes)
+@if(isset($travellers[0]->notes) && $travellers[0]->notes)
 <div class="mt-6">
-    <span class="text-base-70">Special Request / Comments</span>
-    <strong class="block mt-2">{!! $general_traveler->notes !!}</strong>
+    <span class="text-base-70">Special Requests/Comments</span>
+    <strong class="block mt-2">{!! $travellers[0]->notes !!}</strong>
 </div>
 @endif
