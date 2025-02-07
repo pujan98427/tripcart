@@ -477,6 +477,7 @@
                                 {{ $title }}
                             </h1>
                             @if ($trips->total() > 0)
+                                <input type="text" wire:change="searchByKey($event.target.value)" placeholder="Search ..." class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                     class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded hidden min-[1201px]:block max-w-[260px]">
                                     <option value="created_at,desc"
