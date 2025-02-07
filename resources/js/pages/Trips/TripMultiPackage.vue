@@ -2,22 +2,23 @@
 import Accordion from "@/components/Accordion.vue";
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
-import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import Editor from "@/components/Editor.vue";
-import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import { usePackageStore } from "@/store/usePackageStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useTripStore } from "@/store/useTripStore.js";
+import { storeToRefs } from "pinia";
 
-const showGroupDiscount = ref(false);
-const acceptDepositPayment = ref(true);
-const depositType = ref("'percentage'");
-const depositAmount = ref("");
+const packageStore = usePackageStore();
+const useAuth = useAuthStore();
+const useTrip = useTripStore();
+const { generalTrip } = storeToRefs(useTrip);
 
 const currentPackageCategory = ref({
     label: "General",
@@ -29,8 +30,11 @@ const navigation = ref([
     { label: "Child", key: "child" },
     { label: "Details", key: "details" },
 ]);
-watch(depositType, (newType) => {
-    depositAmount.value = ""; // Reset amount when type changes
+
+onMounted(async () => {
+  await packageStore.fetchCurrency(useAuth.user.currency);
+  await packageStore.fetchFeatures();
+  await packageStore.fetchDepositAmount(generalTrip.value.slug);
 });
 </script>
 
@@ -342,14 +346,14 @@ watch(depositType, (newType) => {
                                 <div class="flex-1">
                                     <SwitchToggle
                                         label="Group Discount"
-                                        v-model="showGroupDiscount"
+                                        v-model="packageStore.groupSizeDiscountEnabled"
                                     />
                                 </div>
                             </div>
 
                             <div
                                 class="bg-base-20 p-6 mt-6 rounded-lg"
-                                v-if="showGroupDiscount"
+                                v-if="packageStore.groupSizeDiscountEnabled"
                             >
                                 <p class="text-sm text-base-70">
                                     Group discount for selling price - $100

@@ -33,17 +33,18 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import TripDepositAmout from "./TripDepositAmout.vue";
+import { usePackageStore } from "@/store/usePackageStore.js";
 
 const toast = createToaster();
+const packageStore = usePackageStore();
 const useTrip = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
-const currency = ref([]);
 const { emitEvent, onEvent, offEvent } = useEventBus();
-const groupSizeDiscountEnabled = ref(false);
+
 /**
  * Pricing
  */
@@ -107,8 +108,6 @@ const {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
 
-const globalDepositValue = ref("");
-
 const getCurrencies = async () => {
     try {
         const response = await getCurrency();
@@ -117,7 +116,7 @@ const getCurrencies = async () => {
         if (useAuth.user.currency != null) {
             currencies.map((data) => {
                 if (data.symbol === useAuth.user.currency) {
-                    currency.value =
+                    packageStore.currency =
                         data.code.toUpperCase() + " " + data.symbol;
                 }
             });
@@ -216,8 +215,8 @@ const fetchDepositAmount = async () => {
         const response = await getDepositAmount(generalTrip.value.slug);
         depositType.value = response.data.data.deposit_type;
         depositValue.value = response.data.data.deposit_value;
-        globalDepositValue.value = response.data.data.global_deposit_value;
-        setOldDepositData(depositType.value, depositValue.value);
+        packageStore.globalDepositValue = response.data.data.global_deposit_value;
+        packageStore.setOldDepositData(depositType.value, depositValue.value);
     } catch (error) {
         console.log(error);
     }
@@ -249,26 +248,25 @@ const store = useAccountStore();
 async function getFeatures() {
     try {
         const response = await getFeature();
-        groupSizeDiscountEnabled.value =
+        packageStore.groupSizeDiscountEnabled =
             response.data.is_feature_enabled.group_size;
     } catch (error) {
         console.log(error);
     }
 }
 
-// const currency = ref("");
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
-    await getCurrencies();
-    await getFeatures();
+    await packageStore.fetchCurrency(useAuth.user.currency);
+    await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
             savePricing({ ...data, is_toster: true });
         }
     });
 
-    await fetchDepositAmount();
+    await packageStore.fetchDepositAmount(generalTrip.value.slug);
 });
 
 onUnmounted(() => {
@@ -421,7 +419,7 @@ function populateDiscountField(pricingIndex: number): void {
 
     if (
         pricing.value[pricingIndex].groupSizeDiscounts.length == 0 &&
-        groupSizeDiscountEnabled.value
+        packageStore.groupSizeDiscountEnabled
     ) {
         pricing.value[pricingIndex].groupSizeDiscounts.push({
             group_name: "",
@@ -475,8 +473,8 @@ function errorMessage(
                                             class="text-sm font-semibold text-base-100"
                                         >
                                             {{ t("selling_price") }}
-                                            <span v-if="currency.length > 0"
-                                                >({{ currency }})</span
+                                            <span v-if="packageStore.currency.length > 0"
+                                                >({{ packageStore.currency }})</span
                                             >
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
@@ -539,8 +537,8 @@ function errorMessage(
                                         class="text-sm font-semibold text-base-100"
                                     >
                                         {{ t("crossed_price") }}
-                                        <span v-if="currency.length > 0"
-                                            >({{ currency }})</span
+                                        <span v-if="packageStore.currency.length > 0"
+                                            >({{ packageStore.currency }})</span
                                         >
                                         <span
                                             class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
@@ -681,7 +679,7 @@ function errorMessage(
                                 v-if="
                                     price.groupDiscountEnabled &&
                                     index == 0 &&
-                                    groupSizeDiscountEnabled
+                                    packageStore.groupSizeDiscountEnabled
                                 "
                                 class="flex flex-col tablet-md:flex-row gap-4"
                             >
@@ -1010,8 +1008,8 @@ function errorMessage(
         <TripDepositAmout
             v-model:depositType="depositType"
             v-model:depositValue="depositValue"
-            v-model:globalDepositValue="globalDepositValue"
-            :currency="currency"
+            v-model:globalDepositValue="packageStore.globalDepositValue"
+            :currency="packageStore.currency"
             :priceError="priceError"
             :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
             :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
