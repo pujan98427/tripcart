@@ -129,6 +129,9 @@ function autoSave(): void {
                 if (block.type === "customForm" && block.data.customFormId === "") {
                     return false;
                 }
+                if (block.type === "customerReview" && block.data.customerReviewIds.length === 0) {
+                    return false;
+                }
                 if (block.type === "image" && block.data === undefined) {
                     return false;
                 }

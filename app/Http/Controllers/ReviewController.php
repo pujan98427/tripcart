@@ -32,6 +32,29 @@ class ReviewController extends Controller
         }
     }
 
+    public function customerReviews(): JsonResponse
+    {
+        $reviews = [
+            [
+                'title' => 'TripAdvisor',
+                'slug' => 'tripadvisor',
+            ],
+            [
+                'title' => 'Google',
+                'slug' => 'google',
+            ],
+            [
+                'title' => 'Trustpilot',
+                'slug' => 'trustpilot',
+            ]
+        ];
+        $selectedReviews = ['tripadvisor','trustpilot'];
+        return response()->json([
+            'reviews' => $reviews,
+            // 'selectedReviews' => $selectedReviews,
+        ]);
+    }
+
     public function store(Request $request)
     {
         $this->validate($request, [

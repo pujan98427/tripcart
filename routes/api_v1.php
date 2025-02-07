@@ -354,6 +354,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
         Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
         Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
+        Route::post('blog-page/get-customer-review', [BlogPageController::class, 'getCustomerReview']);
         Route::get('/blocks', [BlockController::class, 'index']);
         Route::apiResource('/blog-pages', BlogPageController::class);
     });
@@ -472,6 +473,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      */
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
+        Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
         Route::post('/', [ReviewController::class, 'store']);
     });
 
