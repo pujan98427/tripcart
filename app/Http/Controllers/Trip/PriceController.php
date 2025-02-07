@@ -45,6 +45,9 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('homepage-post-list');
+        $this->redisService->flushAll('homepage-destination-list');
         $this->redisService->flushAll('homepage-tour-list');
 
         $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
@@ -188,6 +191,9 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('homepage-post-list');
+        $this->redisService->flushAll('homepage-destination-list');
         $this->redisService->flushAll('homepage-tour-list');
         // Prepare category mappings in a single query
         $categories = TripPriceCategory::where('agency_id', userAgency('id'))

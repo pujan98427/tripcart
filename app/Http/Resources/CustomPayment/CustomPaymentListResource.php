@@ -14,18 +14,20 @@ class CustomPaymentListResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $traveler = $this->bookingTraveler ?? $this->invoiceTraveler;
+        $travelers = $this->bookingTravelers ?? $this->invoiceTravelers;
 
         return [
             'payment_code' => $this->payment_code,
             'amount' => $this->amount,
             'currency' => $this->currency,
             'status' => $this->status,
-            'traveler' => $traveler ? [
-                'name' => trim("{$traveler->honorific} {$traveler->first_name} {$traveler->last_name}"),
-                'email' => $traveler->email,
-                'phone_number' => $traveler->phone_number,
-            ] : [],
+            'traveler_details' => $travelers ? $travelers->map(function ($traveler) {
+                return [
+                    'name' => trim("{$traveler->honorific} {$traveler->first_name} {$traveler->last_name}"),
+                    'email' => $traveler->email,
+                    'notes' => $traveler->notes,
+                ];
+            }) : [],
             'payment_date' => $this->created_at->format('d M, Y'),
         ];
     }

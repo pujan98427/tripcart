@@ -28,9 +28,10 @@ class Payment extends ActionRequest
                 "officeId" => $officeId,
                 "orderNo" => $orderNo,
                 "productDescription" => "Booking",
-                "paymentType" => "CC",
-                "paymentCategory" => "ECOM",
-                "mcpFlag" => "N",
+                "paymentType" => 'CC',
+                "paymentCategory" => 'ECOM',
+                "mcpFlag" => 'N',
+                'request3dsFlag'=> 'Y',
                 "transactionAmount" => [
                     "amountText" => str_pad((string)(($amt == null ? 0 : $amt) * 100), 12, "0", STR_PAD_LEFT),
                     "currencyCode" => $curr,
@@ -43,18 +44,12 @@ class Payment extends ActionRequest
                     "cancellationURL" => $cancel_url,
                     "backendURL" => $backend_url
                 ],
-                "customFieldList" => [
-                    [
-                        "fieldName" => "TestField",
-                        "fieldValue" => "This is test"
-                    ]
-                ]
             ];
 
             $payload = [
                 "request" => $request,
                 "iss" => SecurityData::$AccessToken,
-                "aud" => "PacoAudience",
+                "aud" => 'PacoAudience',
                 "CompanyApiKey" => SecurityData::$AccessToken,
                 "iat" => $now->unix(),
                 "nbf" => $now->unix(),
@@ -83,9 +78,8 @@ class Payment extends ActionRequest
             $signatureVerificationKey = $this->GetPublicKey($pacoSigningPublicKey);
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
-        } catch (Exception $e) {
-            \Log::info($e->getMessage());
-            return $e->getMessage();
+        } catch (\Throwable $th) {
+            throw $th;
         }
     }
 }

@@ -1118,10 +1118,7 @@
 
                                                                 <span
                                                                     class="inline-flex difficulty-level gap-2 text-tc_xs">
-                                                                    <a href='{{ url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug]) }}'
-                                                                        aria-label="{{ $trip->difficultyLevel->title }}"
-                                                                        class="hover:text-[rgba(var(--primary-color-100),0.9)]">
-                                                                        {{ $trip->difficultyLevel->title }}</a>
+                                                                        {{ $trip->difficultyLevel->title }}
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
