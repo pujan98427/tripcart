@@ -40,6 +40,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
@@ -473,6 +474,11 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
         Route::post('/', [ReviewController::class, 'store']);
+    });
+    Route::prefix('rating-reviews')->group(function () {
+        Route::get('/', [RatingReviewController::class, 'index']);
+        Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
+        Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
     });
 
     /**
