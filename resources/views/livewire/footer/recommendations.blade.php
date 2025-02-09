@@ -4,6 +4,7 @@
             class="flex items-center flex-wrap gap-4 recommendations {{ $classes }}"
         >
             @foreach ($recommendations as $recommendation)
+                @if ($recommendation)
                 <figure class="{{ $imageSize }}">
                     <a
                         href="{{ $recommendation[2]->value ? $recommendation[2]->value : "#" }}"
@@ -20,6 +21,7 @@
                         />
                     </a>
                 </figure>
+                @endif
             @endforeach
         </div>
     @endif
