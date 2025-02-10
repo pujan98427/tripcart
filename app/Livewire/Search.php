@@ -6,6 +6,8 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -297,6 +299,8 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
+        $this->seoMataHeaders = $this->seoMetaHeaders();
+
         $this->params = request()->query();
     }
 
@@ -407,6 +411,19 @@ class Search extends Component
 
 
         return $result;
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByTrip()->whereNull('seoable_id')->first() ?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByTrip()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 
 

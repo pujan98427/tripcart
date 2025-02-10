@@ -62,4 +62,8 @@ class PageSeoSetting extends Model
     {
         return $query->where('seoable_type', ClientUser::class);
     }
+    public function scopeFilterByTrip($query)
+    {
+        return $query->where('seoable_type', Trip::class);
+    }
 }
