@@ -178,7 +178,11 @@ class CustomPaymentController extends Controller
                 }
             }
             $paymentGateway = $this->customPaymentService->paymentGateway($payment);
-            $travelerDetail= $payment->bookingTravelers?$payment->bookingTravelers:$payment->invoiceTravelers;
+            if($bookingType == 'custom-booking'){
+                $travelerDetail = $payment->bookingTravelers;
+            }else if($bookingType == 'invoice'){
+                $travelerDetail = $payment->invoiceTravelers;
+            }
             return view('custom-payment.success', [
                 'payment' => $payment,
                 'traveler_details' => $travelerDetail?$travelerDetail->map(function ($traveler){
