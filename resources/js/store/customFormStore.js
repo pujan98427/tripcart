@@ -151,6 +151,9 @@ export const customFormStore = defineStore("customFormStore", () => {
     watch(() => formField.value.label, (newValue) => {
         if(!['name','email'].includes(formField.value.slug)){
             formField.value.slug = slug(newValue);
+            if(formField.value.slug === ''){
+                formField.value.slug = slug(Math.random().toString(36).substring(2, 15));
+            }
         }
     });
 
