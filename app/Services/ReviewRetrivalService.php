@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Log;
+use App\Models\Agency;
+use App\Jobs\SyncRatingReviews;
 
 class ReviewRetrivalService
 {
@@ -102,5 +104,10 @@ class ReviewRetrivalService
             ]
         ]);
         return json_decode($response->getBody(), true);
+    }
+
+    public function syncRatingReviews(Agency $agency)
+    {
+        SyncRatingReviews::dispatch($agency);
     }
 }

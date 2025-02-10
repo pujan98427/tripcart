@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RatingReviewResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'type' => $this->type,
+            'username' => $this->username,
+            'rating' => $this->rating,
+            'title' => $this->title,
+            'description' => $this->description,
+            'user_avatar' => $this->user_avatar,
+            'review_time' => $this->review_time->format('Y-m-d H:i:s'),
+            'images' => $this->whenLoaded('images', function() {
+                return $this->images->map(function($image) {
+                    return [
+                        'id' => $image->id,
+                        'image_path' => $image->image_path
+                    ];
+                });
+            }),
+            'trips' => $this->whenLoaded('trips', function() {
+                return $this->trips->map(function($trip) {
+                    return [
+                        'id' => $trip->id,
+                        'name' => $trip->name,
+                        'slug' => $trip->slug
+                    ];
+                });
+            })
+        ];
+    }
+} 
