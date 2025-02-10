@@ -52,7 +52,6 @@ export default class CustomerReview {
 
     save() {
         return {
-            html: this.data.html,
             customerReviewIds: this.data.customerReviewIds,
         };
     }

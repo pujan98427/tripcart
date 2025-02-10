@@ -238,6 +238,7 @@ const addForm = (args = null) => {
 const addCustomerReview = (args = null) => {
     customerReviewModal.value = true;
     _addCustomerReview.value = args;
+    selectedCustomerReview.value = args?.selectedCustomerReview??[];
 };
 
 function closeModal() {

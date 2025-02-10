@@ -214,6 +214,10 @@ class CustomFormService
                 }
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
             }
+            if ($block->type === "customerReview") {
+                $selectedReviews = $block->data?->customerReviewIds??[];
+                $block->data->html = view("frontend.reviews.customer-review", compact('selectedReviews'))->render();
+            }
             return $block;
         });
         $description->blocks = $blocks;
