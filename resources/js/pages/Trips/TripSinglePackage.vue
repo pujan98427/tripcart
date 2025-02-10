@@ -442,6 +442,7 @@ function errorMessage(
     }
     return [];
 }
+const currentPackageCategory = ref(0);
 </script>
 
 <template>
@@ -449,197 +450,267 @@ function errorMessage(
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <template v-if="useTrip.priceCategories.length">
-                <div
-                    class="flex items-start gap-4 flex-1"
-                    v-for="(price, index) in pricing"
-                    :key="price.for"
-                >
-                    <div class="flex-1">
-                        <div
-                            class="border-b border-base-30 my-4"
-                            v-if="index !== 0"
-                        ></div>
-                        <h2>{{ price.name }}</h2>
-                        <div class="mt-6 space-y-6">
-                            <div>
+                <div class="border-b border-base-20">
+                    <nav aria-label="Tabs" class="-mb-px flex space-x-5">
+                        <button
+                            v-for="(price, index) in pricing"
+                            :key="`tab-${index}`"
+                            @click.prevent="currentPackageCategory = index"
+                            :class="[
+                                currentPackageCategory == index
+                                    ? 'border-primary-100 text-primary-100'
+                                    : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
+                                'inline-flex items-center border-b  px-1 pb-3 text-sm font-semibold',
+                            ]"
+                        >
+                            {{ price.name }}
+                        </button>
+                    </nav>
+                </div>
+                <template v-for="(price, index) in pricing" :key="price.for">
+                    <div
+                        class="flex items-start gap-4 flex-1"
+                        v-if="currentPackageCategory == index"
+                    >
+                        <div class="flex-1">
+                            <div class="space-y-6">
+                                <div>
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-100"
+                                            >
+                                                {{ t("selling_price") }}
+
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer ml-1"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        :centerMode="true"
+                                                        class="!z-[99999]"
+                                                        :bottomMode="true"
+                                                        >Selling Price is the
+                                                        discounted amount
+                                                        charged at booking. It
+                                                        is shown alongside the
+                                                        Crossed Price to
+                                                        highlight the savings.
+                                                    </ToolTip>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div
+                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            >
+                                                <span
+                                                    v-if="currency.length > 0"
+                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                    >({{ currency }})</span
+                                                >
+                                                <Input
+                                                    class="w-full border-transparent"
+                                                    type="text"
+                                                    min="1"
+                                                    placeholder="250"
+                                                    v-model="price.sellingPrice"
+                                                    v-optimistic
+                                                    v-numericOnly
+                                                />
+                                                <!-- <div>
+                                                    <SelectField
+                                                        :lists="sellingTypes"
+                                                        valueKey="slug"
+                                                        nameKey="title"
+                                                        class="w-full"
+                                                        v-model="
+                                                            price.sellingType
+                                                        "
+                                                    />
+                                                </div> -->
+                                            </div>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'sellingPrice',
+                                                    )
+                                                "
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- field -->
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
+                                
                                     <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t("selling_price") }}
-                                            <span v-if="packageStore.currency.length > 0"
-                                                >({{ packageStore.currency }})</span
-                                            >
+                                            {{ t("crossed_price") }}
+                                            
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
+                                                    class=" "
                                                     :centerMode="true"
-                                                    class="!z-[99999]"
                                                     :bottomMode="true"
-                                                    >Selling Price is the
-                                                    discounted amount charged at
-                                                    booking. It is shown
-                                                    alongside the Crossed Price
-                                                    to highlight the savings.
-                                                </ToolTip>
+                                                    >Crossed Price is the
+                                                    original price of tours.
+                                                    This price is visually
+                                                    crossed out to highlight the
+                                                    discounted price. Make sure
+                                                    that this is higher than the
+                                                    Selling Price.</ToolTip
+                                                >
                                             </span>
                                         </label>
                                     </div>
                                     <div class="flex-1">
-                                        <div class="flex items-center gap-1.5">
-                                            <div class="w-full">
+                                        <div
+                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            >
+                                                <span
+                                                    v-if="currency.length > 0"
+                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                    >({{ currency }})</span
+                                                >
                                                 <Input
+                                                    class="w-full border-transparent"
                                                     type="text"
-                                                    placeholder="250"
-                                                    class="w-full"
                                                     min="1"
-                                                    v-model="price.sellingPrice"
+                                                    placeholder="320"
+                                                    v-model="price.crossedPrice"
                                                     v-optimistic
                                                     v-numericOnly
                                                 />
+                                              
                                             </div>
-                                            <div>
-                                                <SelectField
-                                                    :lists="sellingTypes"
-                                                    valueKey="slug"
-                                                    nameKey="title"
-                                                    class="w-full"
-                                                    v-model="price.sellingType"
-                                                />
-                                            </div>
-                                        </div>
+                                  
                                         <ValidationError
                                             :errors="
                                                 errorMessage(
                                                     index,
-                                                    'sellingPrice',
+                                                    'crossedPrice',
                                                 )
                                             "
                                         />
                                     </div>
                                 </div>
-                            </div>
-                            <!-- field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        {{ t("crossed_price") }}
-                                        <span v-if="packageStore.currency.length > 0"
-                                            >({{ packageStore.currency }})</span
-                                        >
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class=" "
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                                >Crossed Price is the original
-                                                price of tours. This price is
-                                                visually crossed out to
-                                                highlight the discounted price.
-                                                Make sure that this is higher
-                                                than the Selling Price.</ToolTip
-                                            >
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <Input
-                                        type="text"
-                                        placeholder="320"
-                                        class="w-full"
-                                        min="1"
-                                        v-model="price.crossedPrice"
-                                        v-optimistic
-                                        v-numericOnly
-                                    />
-                                    <ValidationError
-                                        :errors="
-                                            errorMessage(index, 'crossedPrice')
-                                        "
-                                    />
-                                </div>
-                            </div>
-                            <!-- field -->
+                                <!-- field -->
 
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        {{ t("min_pax") }}</label
-                                    >
-                                </div>
-                                <div
-                                    class="flex items-center gap-4 tablet-md:gap-20 flex-1"
+                                    class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
-                                        class="w-full basis-[220px] xl:max-w-[294px]"
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                        Number of Pax. </label
+                                        >
+                                    </div>
+                                    
+
+                                    <div class="flex-1 flex items-center gap-4">
+                                    <div class="">
+                                        <label
+                                            class="text-sm block font-medium text-base-100"
+                                            for="package_type"
+                                            >{{ t("min_pax") }}
+                                        </label>
                                         <Input
-                                            type="number"
-                                            placeholder="1"
-                                            class="w-full"
-                                            min="1"
-                                            v-model.number="price.minPax"
-                                            v-optimistic
-                                            v-numericOnly
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'minPax')
-                                            "
+                                        type="number"
+                                                placeholder="1"
+                                                class="max-w-[152px] mt-1.5"
+                                                min="1"
+                                                v-model.number="price.minPax"
+                                                v-optimistic
+                                                v-numericOnly
+                                           
                                         />
                                     </div>
+                                    <div class="">
+                                        <label
+                                            class="text-sm block font-medium text-base-100"
+                                            for="package_type"
+                                            > {{ t("max_pax") }}
+                                        </label>
+                                        <Input
+                                        type="number"
+                                                placeholder="1"
+                                                class="max-w-[152px] mt-1.5"
+                                                min="1"
+                                                v-model.number="price.minPax"
+                                                v-optimistic
+                                                v-numericOnly
+                                        />
+                                    </div>
+                                </div>
+                                </div>
+                                <!-- field -->
+
+                                <!--toggle group discount-->
+                                <div>
                                     <div
-                                        class="inline-flex items-center gap-1.5 flex-1"
+                                        class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="flex items-center basis-[164px] w-full"
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
                                         >
                                             <label
-                                                for="email_address"
                                                 class="text-sm font-semibold text-base-100"
                                             >
-                                                {{ t("max_pax") }}</label
+                                                Group Discount</label
                                             >
+                                            <span
+                                                class="inline-block text-base-50 hoverElement relative cursor-pointer"
+                                            >
+                                                <!-- <HelpToolSvg /> -->
+                                                <ToolTip>{{
+                                                    t("group_discount_info")
+                                                }}</ToolTip>
+                                            </span>
                                         </div>
-                                        <div class="flex-1">
-                                            <Input
-                                                type="number"
-                                                placeholder="Unlimited"
-                                                class="w-full"
-                                                min="1"
-                                                v-model="price.maxPax"
-                                                v-numericOnly
+                                        <div
+                                            class="flex items-center gap-1.5 flex-1"
+                                        >
+                                            <SwitchToggle
+                                                v-model="
+                                                    price.groupDiscountEnabled
+                                                "
+                                                @update:model-value="
+                                                    populateDiscountField(index)
+                                                "
                                             />
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!-- field -->
+                                <!--end toggle group discount-->
 
-                            <!--toggle group discount-->
-                            <div>
+                                <!-- field  -->
+                                <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
                                 <div
+                                    v-if="
+                                        price.groupDiscountEnabled &&
+                                        index == 0 &&
+                                        groupSizeDiscountEnabled
+                                    "
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
                                     <div
@@ -647,358 +718,334 @@ function errorMessage(
                                     >
                                         <label
                                             class="text-sm font-semibold text-base-100"
+                                            for="email_address"
+                                            >Group Options</label
                                         >
-                                            Group Discount</label
-                                        >
-                                        <span
-                                            class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                        >
-                                            <!-- <HelpToolSvg /> -->
-                                            <ToolTip>{{
-                                                t("group_discount_info")
-                                            }}</ToolTip>
-                                        </span>
                                     </div>
-                                    <div
-                                        class="flex items-center gap-1.5 flex-1"
-                                    >
-                                        <SwitchToggle
-                                            v-model="price.groupDiscountEnabled"
-                                            @update:model-value="
-                                                populateDiscountField(index)
-                                            "
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <!--end toggle group discount-->
-
-                            <!-- field  -->
-                            <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
-                            <div
-                                v-if="
-                                    price.groupDiscountEnabled &&
-                                    index == 0 &&
-                                    packageStore.groupSizeDiscountEnabled
-                                "
-                                class="flex flex-col tablet-md:flex-row gap-4"
-                            >
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        class="text-sm font-semibold text-base-100"
-                                        for="email_address"
-                                        >Group Options</label
-                                    >
-                                </div>
-                                <div class="flex-1 max-w-[500px]">
-                                    <fieldset
-                                        class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1"
-                                    >
-                                        <span class="block flex-1">
-                                            <input
-                                                :id="`group_discount_type_${price.for}_group_range_discount`"
-                                                :name="`group_discount_type_${price.for}`"
-                                                class="hidden peer"
-                                                type="radio"
-                                                value="group_range_discount"
-                                                v-model="
-                                                    price.groupDiscountType
-                                                "
-                                                @update:model-value="
-                                                    populateDiscountField(index)
-                                                "
-                                            />
-                                            <label
-                                                :for="`group_discount_type_${price.for}_group_range_discount`"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                            >
-                                                Group Discount
-                                            </label>
-                                        </span>
-                                        <span class="block flex-1">
-                                            <input
-                                                :id="`group_discount_type_${price.for}_group_size_discount`"
-                                                :name="`group_discount_type_${price.for}`"
-                                                class="hidden peer"
-                                                type="radio"
-                                                value="group_size_discount"
-                                                v-model="
-                                                    price.groupDiscountType
-                                                "
-                                                @update:model-value="
-                                                    populateDiscountField(index)
-                                                "
-                                            />
-                                            <label
-                                                :for="`group_discount_type_${price.for}_group_size_discount`"
-                                                class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                            >
-                                                Group Size
-                                            </label>
-                                        </span>
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <!-- field  -->
-
-                            <!--group range discount-->
-                            <div
-                                v-if="
-                                    price.groupDiscountEnabled &&
-                                    price.groupDiscountType ===
-                                        'group_range_discount'
-                                "
-                            >
-                                <div class="border-b border-base-30 my-4"></div>
-                                <p class="mt-4 text-sm text-base-70">
-                                    Group discount for selling price -
-                                    {{ price.sellingPrice ?? 0 }}
-                                </p>
-                                <div class="max-w-[527px] flex gap-5 mt-6">
-                                    <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
+                                    <div class="flex-1 max-w-[500px]">
+                                        <fieldset
+                                            class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1"
                                         >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("no_of_person") }}</label
-                                            >
-                                        </div>
-                                        <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
-                                                    discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.min"
-                                                    type="number"
-                                                    min="0"
-                                                    readonly
-                                                    tabindex="-1"
-                                                    v-numericOnly
-                                                />
-                                                <span
-                                                    class="text-black inline-block mx-3"
-                                                >
-                                                    -
-                                                </span>
-                                                <Input
-                                                    v-model="discount.max"
-                                                    type="number"
-                                                    min="0"
-                                                    placeholder="Unlimited"
+                                            <span class="block flex-1">
+                                                <input
+                                                    :id="`group_discount_type_${price.for}_group_range_discount`"
+                                                    :name="`group_discount_type_${price.for}`"
+                                                    class="hidden peer"
+                                                    type="radio"
+                                                    value="group_range_discount"
+                                                    v-model="
+                                                        price.groupDiscountType
+                                                    "
                                                     @update:model-value="
-                                                        updateDiscounts(
+                                                        populateDiscountField(
                                                             index,
-                                                            discountIndex,
                                                         )
                                                     "
-                                                    v-numericOnly
                                                 />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("price_person") }}</label
-                                            >
-                                        </div>
-                                        <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
-                                                    discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.amount"
-                                                    type="number"
-                                                    min="0"
+                                                <label
+                                                    :for="`group_discount_type_${price.for}_group_range_discount`"
+                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                                >
+                                                    Group Discount
+                                                </label>
+                                            </span>
+                                            <span class="block flex-1">
+                                                <input
+                                                    :id="`group_discount_type_${price.for}_group_size_discount`"
+                                                    :name="`group_discount_type_${price.for}`"
+                                                    class="hidden peer"
+                                                    type="radio"
+                                                    value="group_size_discount"
+                                                    v-model="
+                                                        price.groupDiscountType
+                                                    "
                                                     @update:model-value="
-                                                        validateGroupDiscount(
+                                                        populateDiscountField(
                                                             index,
-                                                            discountIndex,
                                                         )
                                                     "
-                                                    v-numericOnly
                                                 />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <the-derived-group-discount
-                                v-if="
-                                    price.groupDiscountEnabled &&
-                                    price.groupDiscountType ===
-                                        'group_range_discount'
-                                "
-                                :price-index="index"
-                            />
-                            <!--end group range discount-->
-
-                            <!--group size discount-->
-                            <div
-                                v-if="
-                                    price.groupDiscountEnabled &&
-                                    price.groupDiscountType ===
-                                        'group_size_discount'
-                                "
-                            >
-                                <div class="border-b border-base-30 my-4"></div>
-                                <div
-                                    class="max-w-[670px] text-left bg-white border border-base-20 rounded-lg mt-6"
-                                >
-                                    <table class="w-full rounded-lg">
-                                        <thead>
-                                            <tr
-                                                class="rounded-t-2xl bg-base-10"
-                                            >
-                                                <th
-                                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                                >
-                                                    Group Name
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                                <label
+                                                    :for="`group_discount_type_${price.for}_group_size_discount`"
+                                                    class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                                 >
                                                     Group Size
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                                >
-                                                    Price/Person
-                                                </th>
-                                                <th
-                                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                                >
-                                                    Action
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr
-                                                v-for="(
-                                                    discount, discountIndex
-                                                ) in price.groupSizeDiscounts"
-                                                :key="discountIndex"
-                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                </label>
+                                            </span>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <!-- field  -->
+
+                                <!--group range discount-->
+                                <div
+                                    v-if="
+                                        price.groupDiscountEnabled &&
+                                        price.groupDiscountType ===
+                                            'group_range_discount'
+                                    "
+                                >
+                                    <div
+                                        class="border-b border-base-30 my-4"
+                                    ></div>
+                                    <p class="mt-4 text-sm text-base-70">
+                                        Group discount for selling price -
+                                        {{ price.sellingPrice ?? 0 }}
+                                    </p>
+                                    <div class="max-w-[527px] flex gap-5 mt-6">
+                                        <div class="">
+                                            <div
+                                                class="inline-flex items-center gap-1.5 mb-1.5"
                                             >
-                                                <td class="px-6 py-4 w-[287px]">
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                    >{{
+                                                        t("no_of_person")
+                                                    }}</label
+                                                >
+                                            </div>
+                                            <div class="space-y-4">
+                                                <div
+                                                    class="flex items-center"
+                                                    v-for="(
+                                                        discount, discountIndex
+                                                    ) in price.discounts"
+                                                    :key="discountIndex"
+                                                >
                                                     <Input
-                                                        v-model="
-                                                            discount.group_name
-                                                        "
-                                                        type="text"
-                                                        tabindex="-1"
-                                                        placeholder="Enter Group Name"
-                                                    />
-                                                    <ValidationError
-                                                        :errors="
-                                                            priceError[
-                                                                `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`
-                                                            ]
-                                                        "
-                                                    />
-                                                </td>
-                                                <td class="px-6 py-4">
-                                                    <Input
-                                                        v-model="
-                                                            discount.group_size
-                                                        "
+                                                        v-model="discount.min"
                                                         type="number"
                                                         min="0"
-                                                        placeholder="0"
+                                                        readonly
+                                                        tabindex="-1"
                                                         v-numericOnly
                                                     />
-                                                    <ValidationError
-                                                        :errors="
-                                                            priceError[
-                                                                `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`
-                                                            ]
+                                                    <span
+                                                        class="text-black inline-block mx-3"
+                                                    >
+                                                        -
+                                                    </span>
+                                                    <Input
+                                                        v-model="discount.max"
+                                                        type="number"
+                                                        min="0"
+                                                        placeholder="Unlimited"
+                                                        @update:model-value="
+                                                            updateDiscounts(
+                                                                index,
+                                                                discountIndex,
+                                                            )
                                                         "
+                                                        v-numericOnly
                                                     />
-                                                </td>
-                                                <td class="px-6 py-4">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="">
+                                            <div
+                                                class="inline-flex items-center gap-1.5 mb-1.5"
+                                            >
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                    >{{
+                                                        t("price_person")
+                                                    }}</label
+                                                >
+                                            </div>
+                                            <div class="space-y-4">
+                                                <div
+                                                    class="flex items-center"
+                                                    v-for="(
+                                                        discount, discountIndex
+                                                    ) in price.discounts"
+                                                    :key="discountIndex"
+                                                >
                                                     <Input
                                                         v-model="
                                                             discount.amount
                                                         "
                                                         type="number"
                                                         min="0"
-                                                        :placeholder="
-                                                            price.sellingPrice
+                                                        @update:model-value="
+                                                            validateGroupDiscount(
+                                                                index,
+                                                                discountIndex,
+                                                            )
                                                         "
                                                         v-numericOnly
                                                     />
-                                                    <ValidationError
-                                                        :errors="
-                                                            priceError[
-                                                                `pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`
-                                                            ]
-                                                        "
-                                                    />
-                                                </td>
-                                                <td
-                                                    class="px-6 py-4 text-center"
-                                                >
-                                                    <span
-                                                        class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                        @click="
-                                                            price.groupSizeDiscounts.splice(
-                                                                discountIndex,
-                                                                1,
-                                                            )
-                                                        "
-                                                    >
-                                                        <DeleteSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Delete
-                                                        </span>
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+                                <the-derived-group-discount
+                                    v-if="
+                                        price.groupDiscountEnabled &&
+                                        price.groupDiscountType ===
+                                            'group_range_discount'
+                                    "
+                                    :price-index="index"
+                                />
+                                <!--end group range discount-->
 
-                                <ButtonOutline
-                                    class="mt-6"
-                                    @click="
-                                        price.groupSizeDiscounts.push({
-                                            group_name: ``,
-                                            group_size: null,
-                                            amount: null,
-                                        })
+                                <!--group size discount-->
+                                <div
+                                    v-if="
+                                        price.groupDiscountEnabled &&
+                                        price.groupDiscountType ===
+                                            'group_size_discount'
                                     "
                                 >
-                                    <span class="inline-flex">
-                                        <AddSvg />
-                                    </span>
-                                    Add More Options
-                                </ButtonOutline>
+                                    <div
+                                        class="border-b border-base-30 my-4"
+                                    ></div>
+                                    <div
+                                        class="max-w-[670px] text-left bg-white border border-base-20 rounded-lg mt-6"
+                                    >
+                                        <table class="w-full rounded-lg">
+                                            <thead>
+                                                <tr
+                                                    class="rounded-t-2xl bg-base-10"
+                                                >
+                                                    <th
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                                    >
+                                                        Group Name
+                                                    </th>
+                                                    <th
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                                    >
+                                                        Group Size
+                                                    </th>
+                                                    <th
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                                    >
+                                                        Price/Person
+                                                    </th>
+                                                    <th
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                                    >
+                                                        Action
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr
+                                                    v-for="(
+                                                        discount, discountIndex
+                                                    ) in price.groupSizeDiscounts"
+                                                    :key="discountIndex"
+                                                    class="rounded-2xl border-b border-base-20 last:border-b-0"
+                                                >
+                                                    <td
+                                                        class="px-6 py-4 w-[287px]"
+                                                    >
+                                                        <Input
+                                                            v-model="
+                                                                discount.group_name
+                                                            "
+                                                            type="text"
+                                                            tabindex="-1"
+                                                            placeholder="Enter Group Name"
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                priceError[
+                                                                    `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`
+                                                                ]
+                                                            "
+                                                        />
+                                                    </td>
+                                                    <td class="px-6 py-4">
+                                                        <Input
+                                                            v-model="
+                                                                discount.group_size
+                                                            "
+                                                            type="number"
+                                                            min="0"
+                                                            placeholder="0"
+                                                            v-numericOnly
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                priceError[
+                                                                    `pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`
+                                                                ]
+                                                            "
+                                                        />
+                                                    </td>
+                                                    <td class="px-6 py-4">
+                                                        <Input
+                                                            v-model="
+                                                                discount.amount
+                                                            "
+                                                            type="number"
+                                                            min="0"
+                                                            :placeholder="
+                                                                price.sellingPrice
+                                                            "
+                                                            v-numericOnly
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                priceError[
+                                                                    `pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`
+                                                                ]
+                                                            "
+                                                        />
+                                                    </td>
+                                                    <td
+                                                        class="px-6 py-4 text-center"
+                                                    >
+                                                        <span
+                                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                            @click="
+                                                                price.groupSizeDiscounts.splice(
+                                                                    discountIndex,
+                                                                    1,
+                                                                )
+                                                            "
+                                                        >
+                                                            <DeleteSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Delete
+                                                            </span>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <ButtonOutline
+                                        class="mt-6"
+                                        @click="
+                                            price.groupSizeDiscounts.push({
+                                                group_name: ``,
+                                                group_size: null,
+                                                amount: null,
+                                            })
+                                        "
+                                    >
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                                        Add More Options
+                                    </ButtonOutline>
+                                </div>
+                                <!--end group range discount-->
                             </div>
-                            <!--end group range discount-->
                         </div>
                     </div>
-                </div>
+                </template>
             </template>
         </div>
 
@@ -1011,9 +1058,13 @@ function errorMessage(
             v-model:globalDepositValue="packageStore.globalDepositValue"
             :currency="packageStore.currency"
             :priceError="priceError"
-            :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
-            :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
-            />
+            :isDepositPaymentEnabled="
+                store.companyProfile.accept_deposit_payment
+            "
+            :hasDepositPaymentFeature="
+                useAuth.user.plansAndUsages.deposit_payment
+            "
+        />
     </div>
 </template>
 <style scoped>
