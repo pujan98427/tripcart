@@ -370,6 +370,14 @@ class Search extends Component
                         ->orWhere(function ($query) use ($searchTerm) {
                             $query->whereRaw("JSON_SEARCH(description->'$.blocks[*].data.text', 'one', ?) IS NOT NULL", [$searchTerm]);
                         });
+                    $query->orWhereHas('activities', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        })
+                        ->orWhereHas('destinations', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        });
                 });
             })
             ->orderBy($this->sortField, $this->sortDirection)
