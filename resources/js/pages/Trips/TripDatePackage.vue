@@ -1,37 +1,7 @@
 <script setup lang="ts">
 import Accordion from "@/components/Accordion.vue";
-import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
-import Subdued from "@/components/Subdued.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import ToolTip from "@/components/ToolTip.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import draggable from "vuedraggable";
-import { ref, watch } from "vue";
-import Editor from "@/components/Editor.vue";
-import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
-const showGroupDiscount = ref(false);
-const acceptDepositPayment = ref(true);
-const depositType = ref("'percentage'");
-const depositAmount = ref("");
-
-const currentPackageCategory = ref({
-    label: "General",
-    key: "general",
-});
-const navigation = ref([
-    { label: "General", key: "general" },
-    { label: "Adult", key: "adult" },
-    { label: "Child", key: "child" },
-    { label: "Details", key: "details" },
-]);
-watch(depositType, (newType) => {
-    depositAmount.value = ""; // Reset amount when type changes
-});
 </script>
 
 <template>
