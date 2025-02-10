@@ -103,7 +103,7 @@ class TourService
                 $query->whereIn('trip_destinations.id', $tour['destinations']->pluck('id'));
             })
             ->whereNotIn('id', [$tour->id])
-            ->limit(6)
+            ->limit(7)
             ->orderBy('created_at', 'desc')
             ->get();
     }
