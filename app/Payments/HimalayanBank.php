@@ -25,21 +25,26 @@ class HimalayanBank extends Payment
         SecurityData::$AccessToken = $this->config['apiKey'];
         SecurityData::$EncryptionKeyId = $this->config['encryptionKeyId'];
         $hblPayment = new HBLPayment();
-        $joseResponse = $hblPayment->ExecutePaymentNow(
-            $this->config['officeId'],
-            $this->config['merchantSigningPrivateKey'],
-            $this->config['merchantDecryptionPrivateKey'],
-            $this->config['pacoSigningPublicKey'],
-            $this->config['pacoEncryptionPublicKey'],
-            $currency,
-            $amount,
-            $redirectUrls['success_url'],
-            $redirectUrls['fail_url'],
-            $redirectUrls['cancel_url'],
-            $redirectUrls['backend_url'],
-        );
-        $response_obj = json_decode($joseResponse);
-        return $response_obj->response->Data->paymentPage->paymentPageURL;
+        try {
+            $joseResponse = $hblPayment->ExecutePaymentNow(
+                $this->config['officeId'],
+                $this->config['merchantSigningPrivateKey'],
+                $this->config['merchantDecryptionPrivateKey'],
+                $this->config['pacoSigningPublicKey'],
+                $this->config['pacoEncryptionPublicKey'],
+                $currency,
+                $amount,
+                $redirectUrls['success_url'],
+                $redirectUrls['fail_url'],
+                $redirectUrls['cancel_url'],
+                $redirectUrls['backend_url'],
+            );
+            $response_obj = json_decode($joseResponse);
+            return $response_obj->response->Data->paymentPage->paymentPageURL;
+        } catch (\Exception $e) {
+            \Log::info($e->getMessage());
+        }
+        
     }
     
     public function setConfig(): void

@@ -96,13 +96,14 @@ class TourService
             ->where([
                 'initial_factory' => false,
                 'is_active'       => true,
+                'is_published'       => true,
                 'agency_id'       => $tour->agency_id,
             ])
             ->whereHas('destinations', function ($query) use ($tour) {
                 $query->whereIn('trip_destinations.id', $tour['destinations']->pluck('id'));
             })
-            ->whereNotIn('id', [$tour->id])
-            ->limit(6)
+//            ->whereNotIn('id', [$tour->id])
+            ->limit(7)
             ->orderBy('created_at', 'desc')
             ->get();
     }

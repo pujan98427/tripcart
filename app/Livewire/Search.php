@@ -12,6 +12,7 @@ use App\Models\TripDestination;
 use App\Models\TripPrice;
 use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -60,6 +61,7 @@ class Search extends Component
 
     public $userId;
 
+    public $searchKey = '';
     public $sortField = 'created_at';
     public $sortDirection = 'desc';
     public $sorting = 'created_at,desc';
@@ -359,6 +361,25 @@ class Search extends Component
                     $q->whereBetween('selling_price', $this->filterPrices);
                 });
             })
+            ->when(!empty($this->searchKey), function ($query) {
+                $searchTerm = "%{$this->searchKey}%";
+                $query->where(function ($query) use ($searchTerm) {
+                    $query->where('name', 'LIKE', $searchTerm)
+                        ->orWhere('slug', 'LIKE', $searchTerm)
+                        ->orWhere('excerpt', 'LIKE', $searchTerm)
+                        ->orWhere(function ($query) use ($searchTerm) {
+                            $query->whereRaw("JSON_SEARCH(description->'$.blocks[*].data.text', 'one', ?) IS NOT NULL", [$searchTerm]);
+                        });
+                    $query->orWhereHas('activities', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        })
+                        ->orWhereHas('destinations', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        });
+                });
+            })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
             $this->handleScrollToTop();
@@ -417,22 +438,7 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-        foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount(['trips' => function ($builder) {
-                $builder->where('is_published', true);
-            }]);
-        }
-
-        $this->activities->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-
-        $this->difficultyLevels->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
+        
     }
     public function handleScrollToTop()
     {
@@ -456,6 +462,7 @@ class Search extends Component
         $this->reset('filterActivities');
         $this->reset('filterDifficultyLevels');
         $this->reset('filterDates');
+        $this->reset('searchKey');
         $this->reset('sortField');
         $this->reset('sortDirection');
         $this->reset('filterDurations');
@@ -469,6 +476,12 @@ class Search extends Component
         $this->applySearch();
     }
 
+    public function searchByKey($searchKey): void
+    {
+        $this->resetPage();
+        $this->searchKey = trim($searchKey);
+    }
+    
     public function setSorting($sortData): void
     {
         $this->resetPage();
