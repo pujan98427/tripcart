@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Frontend;
 use App\CacheService\PostCacheService;
 use App\CacheService\TranslationCacheService;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
 use App\Models\Translation;
 use App\Services\Redis\Client\RedisService;
@@ -72,8 +75,22 @@ class PostController extends Controller
         } else {
             $paginated_posts = $paginatedCachedPosts;
         }
+        $seoMataHeaders = $this->seoMetaHeaders();
         $posts = $this->redisService->get('posts_'.($request->page ?? 1)) ?? collect([]);
         return view('livewire.blogs',
-            compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
+            compact('domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts', 'seoMataHeaders'));
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByPost()->whereNull('seoable_id')->first() ?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByPost()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 }
