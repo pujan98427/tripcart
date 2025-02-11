@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Routing\Pipeline;
+use App\QueryFilters\SearchReview;
+use App\QueryFilters\SearchType;
+use App\QueryFilters\SearchRating;
 
 class RatingReview extends Model
 {
@@ -43,5 +47,23 @@ class RatingReview extends Model
     {
         return $this->belongsToMany(Trip::class, 'rating_review_trips')
             ->withTimestamps();
+    }
+
+    public static function filteredRatingReviewList()
+    {
+        $reviews = RatingReview::query()
+            ->with(['images','trips'])
+            ->where('agency_id', userAgency('id'))
+            ->latest();
+
+        return app(Pipeline::class)
+            ->send($reviews)
+            ->through([
+                SearchReview::class,
+                SearchType::class,
+                SearchRating::class,
+            ])
+            ->thenReturn()
+            ->paginate(request()->input('perPage', 10));
     }
 } 

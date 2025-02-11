@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Subdued from "@/components/Subdued.vue";

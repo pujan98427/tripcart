@@ -18,6 +18,7 @@ class RatingReviewResource extends JsonResource
             'description' => $this->description,
             'user_avatar' => $this->user_avatar,
             'review_time' => $this->review_time->format('Y-m-d H:i:s'),
+            'selectedTours' => $this->trips->pluck('slug'),
             'images' => $this->whenLoaded('images', function() {
                 return $this->images->map(function($image) {
                     return [

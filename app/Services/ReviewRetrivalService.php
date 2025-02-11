@@ -106,7 +106,7 @@ class ReviewRetrivalService
         return json_decode($response->getBody(), true);
     }
 
-    public function syncRatingReviews(Agency $agency)
+    public static function syncRatingReviews(Agency $agency)
     {
         SyncRatingReviews::dispatch($agency);
     }

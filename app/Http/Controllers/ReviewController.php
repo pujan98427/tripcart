@@ -112,6 +112,7 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        ReviewRetrivalService::syncRatingReviews(userAgency());
         return response()->json([
             'message' => "Saved successfully"
         ], 200);

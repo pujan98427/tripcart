@@ -2,46 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RatingReview\IndexRequest;
+use App\Http\Resources\RatingReviewResource;
 use App\Models\RatingReview;
+use App\Services\RatingReviewService;
 use App\Models\Trip;
 use Illuminate\Http\Request;
-use App\Http\Resources\RatingReviewResource;
+
 
 class RatingReviewController extends Controller
 {
-    public function index(Request $request)
+
+    public function index()
     {
-        $query = RatingReview::query()
-            ->where('agency_id', userAgency('id'));
-
-        // Filter by rating
-        if ($request->has('rating')) {
-            $query->where('rating', $request->rating);
-        }
-
-        // Filter by type
-        if ($request->has('type')) {
-            $query->where('type', $request->type);
-        }
-
-        // Search in title, username, or description
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('username', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
-
-        // Sort by date or rating
-        $sortBy = $request->input('sort_by', 'review_time');
-        $sortOrder = $request->input('sort_order', 'desc');
-        $query->orderBy($sortBy, $sortOrder);
-
-        $reviews = $query->paginate($request->input('per_page', 10));
-
-        return RatingReviewResource::collection($reviews);
+        return RatingReviewResource::collection(RatingReview::filteredRatingReviewList());
     }
 
     public function assignToTrip(Request $request)

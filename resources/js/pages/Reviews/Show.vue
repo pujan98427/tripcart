@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
 import CarbonReviewSvg from "@/svgs/CarbonReviewSvg.vue";
 import CarbonReview2Svg from "@/svgs/CarbonReview2Svg.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import SearchField from "@/components/SearchField.vue";
 import SelectField from "@/components/SelectField.vue";
 import Pagination from "@/components/Pagination.vue";
@@ -11,15 +12,75 @@ import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import TripAdvisorFullSvg from "@/svgs/TripAdvisorFullSvg.vue";
 import TrustPilotFullSvg from "@/svgs/TrustPilotFullSvg.vue";
 import GoogleFullSvg from "@/svgs/GoogleFullSvg.vue";
+import { fetchBasicTours } from "@/services/trip";
+import { fetchPlatformReviews } from "@/services/review";
+import { formToJSON } from "axios";
+import { useDebounceFn } from "@vueuse/core";
+import EmptyCase from "@/components/EmptyCase.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
 const showDropdown = ref<number | null>(null); 
 
-const tripList = ref([
-    { name: "Paris City Tour", slug: "paris-city-tour" },
-    { name: "Best of Turkey and Greece with island hopping - 4 Days", slug: "london-explorer" },
-    { name: "Taj Mahal and Wildlife with Royal Stay at Castles - 11 Days", slug: "rome-adventure" },
-]);
+const loading = ref(true);
+const fetchTours = async () => {
+    tripList.value = [];
+    try {
+        const response = await fetchBasicTours();
+        if(response.status){
+            tripList.value = response.data.data;
+        }
+    } catch (error) {
+        tripList.value = [];
+    }
+};
+
+const emptyMessage = ref({
+    title: "No review available",
+});
+
+const reviews = ref([]);
+
+const fetchReviews = async () => {
+    try {
+        const response = await fetchPlatformReviews(filters.value);
+        if(response.status){
+            reviews.value = response.data;
+                if (
+                filters.value.page != 1 &&
+                response.data.data.length < 1 &&
+                filters.value.search_review.length > 0
+            ) {
+                loading.value = true;
+                filters.value.page = 1;
+            } else {
+                filters.value.page = response.data.meta.current_page;
+                loading.value = false;
+            }
+        }
+    } catch (error) {
+        reviews.value = [];
+    }
+    finally{
+        loading.value = false;
+        if (
+            reviews.value.data.length < 1 &&
+            filters.value.search_review.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_review} doesn't exist`;
+        }
+    }
+}
+const filters = ref({
+    search_rating: null,
+    search_type: null,
+    search_review: null,
+    sort_by: null,
+    sort_order: null,
+    page: null,
+    perPage: null,
+});
+
 const selectedTours = ref([]);
+const tripList = ref([]);
 // Close dropdown when clicking outside
 const toggleDropdown = (index: number) => {
     if (showDropdown.value === index) {
@@ -114,6 +175,41 @@ const testimonials = ref([
 onUnmounted(() => {
     document.removeEventListener("click", closeDropdown);
 });
+onMounted(() => {
+    fetchTours();
+    fetchReviews();
+});
+
+watch(
+    filters,
+    () => {
+        filters.value.page = 1;
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+const debounceFn = useDebounceFn(() => {
+    fetchReviews();
+}, 500);
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filters.value.page = filters.value.page - 1;
+            break;
+        case "page":
+            filters.value.page = page_no;
+            break;
+        case "next":
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
+
 </script>
 <template>
     <div class="">
@@ -155,7 +251,7 @@ onUnmounted(() => {
                     <label class="text-sm block text-base-100 font-medium"
                         >Search Reviews</label
                     >
-                    <SearchField class="mt-2 !w-full" />
+                    <SearchField class="mt-2 !w-full" v-model="filters.search_review"/>
                 </fieldset>
                 <fieldset class="grow max-w-[256px]">
                     <label class="text-sm block text-base-100 font-medium"
@@ -180,7 +276,7 @@ onUnmounted(() => {
                                 label: 'Trustpilot Reviews',
                             },
                         ]"
-                        v-model="selectedPlatfrom"
+                        v-model="filters.search_type"
                         valueKey="value"
                         nameKey="label"
                         class="mt-2 font-medium"
@@ -218,7 +314,7 @@ onUnmounted(() => {
                                 label: '1 Star',
                             },
                         ]"
-                        v-model="selectedPlatfrom"
+                        v-model="filters.search_rating"
                         valueKey="value"
                         nameKey="label"
                         class="mt-2 font-medium"
@@ -227,12 +323,20 @@ onUnmounted(() => {
                 </fieldset>
             </form>
         </div>
+        <div class="-mt-6" v-if="loading">
+            <TableLoader />
+        </div>
 
-        <div class="mt-8">
-            <div class="space-y-5 gap-6">
+        <div class="mt-8" v-else>
+            <EmptyCase
+                v-if="reviews.data?.length < 1 && !loading"
+                :title="emptyMessage.title"
+            >
+            </EmptyCase>
+            <div class="space-y-5 gap-6" v-else>
                 <div
-                    v-for="(testimonial, index) in testimonials"
-                    :key="testimonial.name"
+                    v-for="(review, index) in reviews.data"
+                    :key="review.id"
                     class="sm:inline-block sm:w-full"
                 >
                     <div
@@ -242,14 +346,14 @@ onUnmounted(() => {
                             <figure class="flex items-center gap-x-4 max-w-[480px]">
                                 <img
                                     class="size-16 rounded-full"
-                                    :src="testimonial.image"
-                                    :alt="testimonial.name"
+                                    :src="review.user_avatar"
+                                    :alt="review.username"
                                 />
-                                <figurecaption>
+                                <figcaption>
                                     <div
                                         class="font-semibold text-[rgb(var(--base-color-100))]"
                                     >
-                                        {{ testimonial.name }}
+                                        {{ review.username }}
                                     </div>
                                     <div
                                         class="flex items-center mt-0.5 space-x-2 divide-x-[1px] divide-solid divide-base-30"
@@ -280,20 +384,20 @@ onUnmounted(() => {
                                         <div
                                             class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                         >
-                                            {{ testimonial.date }}
+                                            {{ review.review_time }}
                                         </div>
                                     </div>
-                                </figurecaption>
+                                </figcaption>
                             </figure>
                             <div class=" flex items-center gap-4 justify-end flex-1">
                                 <div class="  relative">
                                     <button
                                         class="w-full border  px-4 py-3 flex items-center border-base-30 destinationInput rounded text-left customFocus pr-8"
                                         type="button"
-                                        @click="toggleDropdown(index)"
+                                        @click="toggleDropdown(review.id)"
                                     >
                                         <p class="text-base-70 text-sm inline-flex items-center gap-2 font-semibold">
-                                            <span class="" :class="testimonial.selectedTours.length > 0 ? 'text-alert-yellow' : 'text-base-50'">
+                                            <span class="" :class="review.trips && review.trips.length > 0 ? 'text-alert-yellow' : 'text-base-50'">
                                                 <StarSvg />
                                             </span>
                                             Add To Tours
@@ -318,10 +422,10 @@ onUnmounted(() => {
                                         leave-to-class="transform opacity-0 scale-95"
                                     >
                                         <div
-                                           v-if="showDropdown === index"
+                                           v-if="showDropdown === review.id"
                                             class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9999]"
                                         >
-                                            <div v-for="trip in tripList" class="">
+                                            <div v-for="(trip, index) in tripList" :key="index" class="">
                                                 <label
                                                     class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
                                                     :for="trip.slug"
@@ -331,8 +435,8 @@ onUnmounted(() => {
                                                     >
                                                         <input
                                                             :id="trip.slug"
-                                                            v-model="testimonials[index].selectedTours"
-                                                            :value="trip.name"
+                                                            v-model="review.selectedTours"
+                                                            :value="trip.slug"
                                                             class="hidden simple-checkbox2"
                                                             type="checkbox"
                                                         />
@@ -352,25 +456,23 @@ onUnmounted(() => {
                                         </div>
                                     </transition>
                                 </div>
-                                <figure class="inline-block max-w-[110px] " :class="testimonial.platform === 'google' ? 'max-w-[80px]' : 'max-w-[110px]'">
-                                    <TripAdvisorFullSvg class="w-full" v-if="testimonial.platform === 'tripadvisor'" />
-                                    <GoogleFullSvg class="w-full" v-if="testimonial.platform === 'google'" />
-                                    <TrustPilotFullSvg class="w-full" v-if="testimonial.platform === 'trustpilot'" />
+                                <figure class="inline-block max-w-[110px] " :class="review.type === 'google' ? 'max-w-[80px]' : 'max-w-[110px]'">
+                                    <TripAdvisorFullSvg class="w-full" v-if="review.type === 'tripadvisor'" />
+                                    <GoogleFullSvg class="w-full" v-if="review.type === 'google'" />
+                                    <TrustPilotFullSvg class="w-full" v-if="review.type === 'trustpilot'" />
                                 </figure>
                             </div>
                         </div>
 
                         <h3 class="text-lg font-semibold mt-4">
-                            {{ testimonial.title }}
+                            {{ review.title }}
                         </h3>
                         <blockquote
                             class="text-[rgb(var(--base-color-70))] reset mt-2"
                         >
                             <p
-                                v-for="paragraph in testimonial.description"
-                                :key="paragraph"
                             >
-                                {{ paragraph }}
+                                {{ review.description }}
                             </p>
                         </blockquote>
                     </div>
@@ -378,5 +480,13 @@ onUnmounted(() => {
             </div>
         </div>
     </div>
-    <Pagination class="mt-8 !px-0" :meta="{}" :links="{}" />
+    <Pagination
+        v-if="
+            reviews.meta && reviews.meta.total > filters.perPage
+        "
+        :meta="reviews.meta"
+        :class="'pb-0'"
+        :links="reviews.links"
+        @buttonClicked="paginationData"
+    ></Pagination>
 </template>

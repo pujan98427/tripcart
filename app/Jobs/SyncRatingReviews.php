@@ -42,7 +42,8 @@ class SyncRatingReviews implements ShouldQueue
                 );
                 
                 if ($googleReviews) {
-                    foreach ($googleReviews as $google_review) {
+                    $google_reviews = $googleReviews['data']['reviews'];
+                    foreach ($google_reviews as $google_review) {
                         $ratingReview = RatingReview::create([
                             'type' => ReviewType::GOOGLE,
                             'agency_id' => $this->agency->id,
@@ -72,7 +73,8 @@ class SyncRatingReviews implements ShouldQueue
                 );
                 
                 if ($tripadvisorReviews) {
-                    foreach ($tripadvisorReviews as $tripadvisor_review) {
+                    $tripadvisor_reviews = $tripadvisorReviews['data'];
+                    foreach ($tripadvisor_reviews as $tripadvisor_review) {
                         $ratingReview = RatingReview::create([
                             'type' => ReviewType::TRIPADVISOR,
                             'agency_id' => $this->agency->id,
@@ -102,7 +104,8 @@ class SyncRatingReviews implements ShouldQueue
                 );
                 
                 if ($trustpilotReviews) {
-                    foreach ($trustpilotReviews as $trustpilot_review) {
+                    $trustpilot_reviews = $trustpilotReviews['data']['reviews'];
+                    foreach ($trustpilot_reviews as $trustpilot_review) {
                         if (array_key_exists("consumer_image", $trustpilot_review)) {
                             $image = $trustpilot_review["consumer_image"];
                         }else{
