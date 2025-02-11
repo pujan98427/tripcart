@@ -183,16 +183,6 @@ class Search extends Component
             if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
-
-            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
-            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper                = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($destination);
-            }
         }
 
         if (!empty($this->activitySlug)) {
@@ -222,15 +212,6 @@ class Search extends Component
             //seo data populate
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
-            }
-            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
-            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper          = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($activity);
             }
         }
 
@@ -299,6 +280,7 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
+        // get seo setting for search page
         $this->seoMataHeaders = $this->seoMetaHeaders();
 
         $this->params = request()->query();
