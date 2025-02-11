@@ -17,6 +17,9 @@ import { fetchPlatformReviews } from "@/services/review";
 import { formToJSON } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
+import TripadvisorRating from "./components/TripadvisorRating.vue";
+import TrustpilotRating from "./components/TrustpilotRating.vue";
+import GoogleRating from "./components/GoogleRating.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
 const showDropdown = ref<number | null>(null); 
 
@@ -183,7 +186,9 @@ onMounted(() => {
 watch(
     filters,
     () => {
-        filters.value.page = 1;
+        if(filters.value.search_review){
+            filters.value.page = 1;
+        }
         debounceFn();
     },
     {
@@ -260,7 +265,7 @@ function paginationData(pagination_param, page_no) {
                     <SelectField
                         :lists="[
                             {
-                                value: 'select_platform',
+                                value: null,
                                 label: 'Select Platform',
                             },
                             {
@@ -290,7 +295,7 @@ function paginationData(pagination_param, page_no) {
                     <SelectField
                         :lists="[
                             {
-                                value: 'all',
+                                value: null,
                                 label: 'All Ratings',
                             },
                             {
@@ -359,27 +364,9 @@ function paginationData(pagination_param, page_no) {
                                         class="flex items-center mt-0.5 space-x-2 divide-x-[1px] divide-solid divide-base-30"
                                     >
                                         <span class="relative">
-                                            <span
-                                                class="whitespace-nowrap space-x-[2px]"
-                                            >
-                                                <span
-                                                    v-for="i in 5"
-                                                    :key="i"
-                                                    class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
-                                                ></span>
-                                            </span>
-                                            <span
-                                                class="absolute top-0 left-0 space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
-                                                style="
-                                                    width: calc(4 / 5 * 100%);
-                                                "
-                                            >
-                                                <span
-                                                    v-for="i in 5"
-                                                    :key="i"
-                                                    class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
-                                                ></span>
-                                            </span>
+                                            <GoogleRating v-if="review.type === 'google'" :rating="review.rating"/>
+                                            <TripadvisorRating v-if="review.type === 'tripadvisor'" :rating="review.rating"/>
+                                            <TrustpilotRating v-if="review.type === 'trustpilot'" :rating="review.rating"/>
                                         </span>
                                         <div
                                             class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"

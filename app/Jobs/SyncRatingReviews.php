@@ -89,7 +89,7 @@ class SyncRatingReviews implements ShouldQueue
                             foreach ($tripadvisor_review["photos"] as $photo) {
                                 RatingReviewImage::create([
                                     'rating_review_id' => $ratingReview->id,
-                                    'image_path' => $photo["large"]["url"],
+                                    'image_path' => $photo["images"]["large"]["url"],
                                 ]);
                             }
                         }
