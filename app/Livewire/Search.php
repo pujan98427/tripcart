@@ -479,7 +479,7 @@ class Search extends Component
     public function searchByKey($searchKey): void
     {
         $this->resetPage();
-        $this->searchKey = $searchKey;
+        $this->searchKey = trim($searchKey);
     }
     
     public function setSorting($sortData): void
