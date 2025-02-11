@@ -37,6 +37,7 @@ class Agency extends Model
         'language_id',
         'cloudflare_nameserver_1',
         'cloudflare_nameserver_2',
+        'due_payment_reminder',
     ];
 
     public function seo(): HasOne

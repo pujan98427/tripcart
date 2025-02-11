@@ -53,6 +53,7 @@ class AgencyResource extends JsonResource
             "deposit_type"            => $this->deposit_type,
             "deposit_value"           => $this->deposit_value,
             "accept_deposit_payment"  => $this->accept_deposit_payment,
+            "due_payment_reminder"    => $this->due_payment_reminder,
         ];
     }
 }
