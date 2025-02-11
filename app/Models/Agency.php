@@ -38,6 +38,8 @@ class Agency extends Model
         'cloudflare_nameserver_1',
         'cloudflare_nameserver_2',
         'due_payment_reminder',
+        'checkout_message',
+        'deposit_for_late_bookings',
     ];
 
     public function seo(): HasOne
