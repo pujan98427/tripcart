@@ -148,6 +148,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                                 title=""
                                 page="trip_description"
                             />
+                           
                         </section>
                     @endif
 
@@ -177,7 +178,12 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                             />
                         </section>
                     @endif
-
+                    <section
+                            id="packages"
+                            class="packages lg:mb-16 mb-8 scroll-mt-16"
+                        >
+                        <x-package />
+                    </section>
                     @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                         <section
                             id="availability"

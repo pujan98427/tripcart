@@ -28,6 +28,9 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    server: {
+        cors: true,
+    },
     resolve: {
         alias: {
             "@": path.resolve(__dirname, "resources/js/"),
