@@ -38,12 +38,15 @@ import { usePackageStore } from "@/store/usePackageStore.js";
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
+const { generalTrip, tripCheckerStack, pricing, dates, depositType, depositValue } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
+
+// Add currency ref
+const currency = ref("");
 
 /**
  * Pricing
@@ -99,15 +102,6 @@ interface PriceErrorInterface {
 
 const priceError = ref<PriceErrorInterface>({});
 
-const {
-    pricing,
-    dates,
-    depositType,
-    depositValue,
-}: {
-    pricing: Array<PricingInterface>;
-} = storeToRefs(useTrip);
-
 const getCurrencies = async () => {
     try {
         const response = await getCurrency();
@@ -116,8 +110,8 @@ const getCurrencies = async () => {
         if (useAuth.user.currency != null) {
             currencies.map((data) => {
                 if (data.symbol === useAuth.user.currency) {
-                    packageStore.currency =
-                        data.code.toUpperCase() + " " + data.symbol;
+                    currency.value = data.code.toUpperCase() + " " + data.symbol;
+                    packageStore.currency = currency.value;
                 }
             });
         }
@@ -258,6 +252,7 @@ async function getFeatures() {
 onMounted(async () => {
     await store.dispatchGetAgencyProfile();
     fetchPriceCategoryAndCheckIfItIsEditPage();
+    await getCurrencies();
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
@@ -550,7 +545,7 @@ const currentPackageCategory = ref(0);
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
-                                
+
                                     <div
                                         class="basis-[280px] inline-flex items-center gap-1.5"
                                     >
@@ -559,7 +554,7 @@ const currentPackageCategory = ref(0);
                                             class="text-sm font-semibold text-base-100"
                                         >
                                             {{ t("crossed_price") }}
-                                            
+
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
                                             >
@@ -597,9 +592,9 @@ const currentPackageCategory = ref(0);
                                                     v-optimistic
                                                     v-numericOnly
                                                 />
-                                              
+
                                             </div>
-                                  
+
                                         <ValidationError
                                             :errors="
                                                 errorMessage(
@@ -625,7 +620,7 @@ const currentPackageCategory = ref(0);
                                         Number of Pax. </label
                                         >
                                     </div>
-                                    
+
 
                                     <div class="flex-1 flex items-center gap-4">
                                     <div class="">
@@ -642,7 +637,7 @@ const currentPackageCategory = ref(0);
                                                 v-model.number="price.minPax"
                                                 v-optimistic
                                                 v-numericOnly
-                                           
+
                                         />
                                     </div>
                                     <div class="">
@@ -656,7 +651,7 @@ const currentPackageCategory = ref(0);
                                                 placeholder="1"
                                                 class="max-w-[152px] mt-1.5"
                                                 min="1"
-                                                v-model.number="price.minPax"
+                                                v-model.number="price.maxPax"
                                                 v-optimistic
                                                 v-numericOnly
                                         />

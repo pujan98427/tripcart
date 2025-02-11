@@ -1,80 +1,80 @@
-import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
-import { getCurrency, getDepositAmount } from '@/services/trip';
-import { getFeature } from '@/services/features';
+import { defineStore } from "pinia";
+import { ref, computed } from "vue";
+import { getCurrency, getDepositAmount } from "@/services/trip";
+import { getFeature } from "@/services/features";
 
-export const usePackageStore = defineStore('package', () => {
-  // State
-  const currency = ref([]);
-  const groupSizeDiscountEnabled = ref(false);
-  const depositType = ref('');
-  const depositValue = ref('');
-  const globalDepositValue = ref('');
-  const oldDepositData = ref({
-    type: '',
-    value: ''
-  });
-
-  // Actions
-  const fetchCurrency = async (userCurrency) => {
-    try {
-      const response = await getCurrency();
-      let currencies = response.data;
-
-      if (userCurrency) {
-        currencies.map((data) => {
-          if (data.symbol === userCurrency) {
-            currency.value = data.code.toUpperCase() + ' ' + data.symbol;
-          }
-        });
-      }
-    } catch (error) {
-      console.error('Error fetching currency:', error);
-    }
-  };
-
-  const fetchFeatures = async () => {
-    try {
-      const response = await getFeature();
-      groupSizeDiscountEnabled.value = response.data.is_feature_enabled.group_size;
-    } catch (error) {
-      console.error('Error fetching features:', error);
-    }
-  };
-
-  const fetchDepositAmount = async (slug) => {
-    try {
-      const response = await getDepositAmount(slug);
-      const data = response.data.data;
-      depositType.value = data.deposit_type;
-      depositValue.value = data.deposit_value;
-      globalDepositValue.value = data.global_deposit_value;
-      setOldDepositData(data.deposit_type, data.deposit_value);
-    } catch (error) {
-      console.error('Error fetching deposit amount:', error);
-    }
-  };
-
-  const setOldDepositData = (type, value) => {
-    oldDepositData.value = {
-      type,
-      value
-    };
-  };
-
-  return {
+export const usePackageStore = defineStore("package", () => {
     // State
-    currency,
-    groupSizeDiscountEnabled,
-    depositType,
-    depositValue,
-    globalDepositValue,
-    oldDepositData,
+    const currency = ref([]);
+    const groupSizeDiscountEnabled = ref(false);
+    const depositType = ref("");
+    const depositValue = ref("");
+    const globalDepositValue = ref("");
+    const oldDepositData = ref({
+        type: "",
+        value: ""
+    });
 
     // Actions
-    fetchCurrency,
-    fetchFeatures,
-    fetchDepositAmount,
-    setOldDepositData
-  };
-}); 
+    const fetchCurrency = async (userCurrency) => {
+        try {
+            const response = await getCurrency();
+            let currencies = response.data;
+
+            if (userCurrency) {
+                currencies.map((data) => {
+                    if (data.symbol === userCurrency) {
+                        currency.value = data.code.toUpperCase() + " " + data.symbol;
+                    }
+                });
+            }
+        } catch (error) {
+            console.error("Error fetching currency:", error);
+        }
+    };
+
+    const fetchFeatures = async () => {
+        try {
+            const response = await getFeature();
+            groupSizeDiscountEnabled.value = response.data.is_feature_enabled.group_size;
+        } catch (error) {
+            console.error("Error fetching features:", error);
+        }
+    };
+
+    const fetchDepositAmount = async (slug) => {
+        try {
+            const response = await getDepositAmount(slug);
+            const data = response.data.data;
+            depositType.value = data.deposit_type;
+            depositValue.value = data.deposit_value;
+            globalDepositValue.value = data.global_deposit_value;
+            setOldDepositData(data.deposit_type, data.deposit_value);
+        } catch (error) {
+            console.error("Error fetching deposit amount:", error);
+        }
+    };
+
+    const setOldDepositData = (type, value) => {
+        oldDepositData.value = {
+            type,
+            value
+        };
+    };
+
+    return {
+    // State
+        currency,
+        groupSizeDiscountEnabled,
+        depositType,
+        depositValue,
+        globalDepositValue,
+        oldDepositData,
+
+        // Actions
+        fetchCurrency,
+        fetchFeatures,
+        fetchDepositAmount,
+        setOldDepositData
+    };
+});
