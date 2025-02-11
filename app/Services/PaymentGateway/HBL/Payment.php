@@ -11,8 +11,9 @@ use Exception;
 
 class Payment extends ActionRequest
 {
-    public function ExecutePaymentNow($hbl, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
+    public function ExecutePaymentNow($officeId, $merchantSigningPrivateKey, $merchantDecryptionPrivateKey, $pacoSigningPublicKey, $pacoEncryptionPublicKey, $curr, $amt, $success_url, $failed_url, $cancel_url, $backend_url): string
     {
+        set_time_limit(60);
         try {
 
             $now = Carbon::now();
@@ -24,12 +25,13 @@ class Payment extends ActionRequest
                     "requestDateTime" => $now->utc()->format('Y-m-d\TH:i:s.v\Z'),
                     "language" => "en-US",
                 ],
-                "officeId" => $hbl->getConfig('officeId'),
+                "officeId" => $officeId,
                 "orderNo" => $orderNo,
                 "productDescription" => "Booking",
-                "paymentType" => "CC",
-                "paymentCategory" => "ECOM",
-                "mcpFlag" => "N",
+                "paymentType" => 'CC',
+                "paymentCategory" => 'ECOM',
+                "mcpFlag" => 'N',
+                'request3dsFlag'=> 'Y',
                 "transactionAmount" => [
                     "amountText" => str_pad((string)(($amt == null ? 0 : $amt) * 100), 12, "0", STR_PAD_LEFT),
                     "currencyCode" => $curr,
@@ -42,18 +44,12 @@ class Payment extends ActionRequest
                     "cancellationURL" => $cancel_url,
                     "backendURL" => $backend_url
                 ],
-                "customFieldList" => [
-                    [
-                        "fieldName" => "TestField",
-                        "fieldValue" => "This is test"
-                    ]
-                ]
             ];
 
             $payload = [
                 "request" => $request,
                 "iss" => SecurityData::$AccessToken,
-                "aud" => "PacoAudience",
+                "aud" => 'PacoAudience',
                 "CompanyApiKey" => SecurityData::$AccessToken,
                 "iat" => $now->unix(),
                 "nbf" => $now->unix(),
@@ -61,8 +57,8 @@ class Payment extends ActionRequest
             ];
 
             $stringPayload = json_encode($payload);
-            $signingKey = $this->GetPrivateKey($hbl->getConfig('merchantSigningPrivateKey'));
-            $encryptingKey = $this->GetPublicKey($hbl->getConfig('pacoEncryptionPublicKey'));
+            $signingKey = $this->GetPrivateKey($merchantSigningPrivateKey);
+            $encryptingKey = $this->GetPublicKey($pacoEncryptionPublicKey);
 
             $body = $this->EncryptPayload($stringPayload, $signingKey, $encryptingKey);
 
@@ -78,13 +74,12 @@ class Payment extends ActionRequest
             ]);
 
             $responseContent = $response->getBody()->getContents();
-            $decryptingKey = $this->GetPrivateKey($hbl->getConfig('merchantDecryptionPrivateKey'));
-            $signatureVerificationKey = $this->GetPublicKey($hbl->getConfig('pacoSigningPublicKey'));
+            $decryptingKey = $this->GetPrivateKey($merchantDecryptionPrivateKey);
+            $signatureVerificationKey = $this->GetPublicKey($pacoSigningPublicKey);
 
             return $this->DecryptToken($responseContent, $decryptingKey, $signatureVerificationKey);
-        } catch (Exception $e) {
-            \Log::info($e->getMessage());
-            return $e->getMessage();
+        } catch (\Throwable $th) {
+            throw $th;
         }
     }
 }

@@ -52,7 +52,7 @@
             border-radius: 9999px;
             height: var(--slider-handle-height, 16px) !important;
             /* right: calc(var(--slider-handle-width, 16px)/2*-1);
-                                            top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+                                                    top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
             width: var(--slider-handle-width, 16px) !important;
         }
 
@@ -82,11 +82,11 @@
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3">
                         <div class="flex justify-between items-center">
                             <strong class="text-tc_xl font-semibold filter-title text-[rgb(var(--base-color-100))]">
-                                 {{ $translations['Sort & Filter'] }}
+                                {{ $translations['Sort & Filter'] }}
                             </strong>
 
                             <div>
-                                <button onclick="clearFilters()"
+                                <button onclick="clearFilters()" area-label="clear filters"
                                     class="underline-offset-4 clear-btn font-normal text-tc_sm !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                     {{ $translations['Clear all'] }}
                                 </button>
@@ -96,7 +96,9 @@
                         @php
                             $isDurationAvailable = 'false';
                             if (isset($params)) {
-                                $isDurationAvailable = in_array('startDuration', array_keys($params)) ? 'true' : 'false';
+                                $isDurationAvailable = in_array('startDuration', array_keys($params))
+                                    ? 'true'
+                                    : 'false';
                             }
                         @endphp
 
@@ -105,7 +107,8 @@
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration">
-                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
+                                <strong
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Duration'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDuration ? 'rotate-0' : 'rotate-180'">
@@ -113,32 +116,31 @@
                                 </span>
                             </div>
                             <div class="transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDuration" x-cloak
-                                x-transition:enter="ease-out duration-300"
-                               x-transition:enter-start="opacity-0 scale-y-75"
-                               x-transition:enter-end="opacity-100 scale-y-100"
-                               x-transition:leave="ease-in duration-200"
-                               x-transition:leave-start="opacity-100 scale-y-100"
-                               x-transition:leave-end="opacity-0 scale-y-75">
-                               <ul class="mt-4 date-list-wrapper space-y-6">
-                                <div class="mt-4">
-                                    <div class="duration-section">
-                                        <div class="pr-[18px] pl-[7px]">
-                                            <div class="durationSlider" wire:ignore></div>
-                                        </div>
-                                        <div
-                                            class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
-                                            <span
-                                                class="py-1 px-2 least-duration border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
-                                                {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
-                                            </span>
-                                            <span
-                                                class="py-1 border max-duration px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
-                                                {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
-                                            </span>
+                                x-show="activeDuration" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
+                                <ul class="mt-4 date-list-wrapper space-y-6">
+                                    <div class="mt-4">
+                                        <div class="duration-section">
+                                            <div class="pr-[18px] pl-[7px]">
+                                                <div class="durationSlider"  wire:ignore></div>
+                                            </div>
+                                            <div
+                                                class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
+                                                <span
+                                                    class="py-1 px-2 least-duration border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    {{ $filterDurations ? (int) $filterDurations[0] : 0 }}
+                                                </span>
+                                                <span
+                                                    class="py-1 border max-duration px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    {{ $filterDurations ? (int) $filterDurations[1] : $durations->last() }}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
@@ -152,7 +154,8 @@
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
-                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
+                                <strong
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Dates'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDate ? 'rotate-0' : 'rotate-180'">
@@ -160,8 +163,7 @@
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all text-tc_sm filter-content  ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 x-show="activeDate" x-cloak
-                                 x-transition:enter="ease-out duration-300"
+                                x-show="activeDate" x-cloak x-transition:enter="ease-out duration-300"
                                 x-transition:enter-start="opacity-0 scale-y-75"
                                 x-transition:enter-end="opacity-100 scale-y-100"
                                 x-transition:leave="ease-in duration-200"
@@ -172,7 +174,7 @@
                                         <li class="flex gap-3 items-center justify-between">
                                             <label class="inline-flex gap-3 items-center" for="{{ $month['date'] }}">
                                                 <span class="relative flex items-center rounded-full cursor-pointer">
-                                                    <input type="radio" wire:model.live="filterDates" type="radio"
+                                                    <input type="radio" wire:model.live="filterDates"   type="radio"
                                                         name="filterDate" id="{{ $month['date'] }}"
                                                         value="{{ $month['date'] }}"
                                                         class="peer relative h-5 w-5 cursor-pointer appearance-none openInput rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out checked:border-[rgb(var(--primary-color-100))]" />
@@ -202,7 +204,8 @@
                         <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice">
-                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
+                                <strong
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Price'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activePrice ? 'rotate-0' : 'rotate-180'">
@@ -210,40 +213,42 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                                x-show="activePrice" x-cloak
-                                x-transition:enter="ease-out duration-300"
-                               x-transition:enter-start="opacity-0 scale-y-75"
-                               x-transition:enter-end="opacity-100 scale-y-100"
-                               x-transition:leave="ease-in duration-200"
-                               x-transition:leave-start="opacity-100 scale-y-100"
-                               x-transition:leave-end="opacity-0 scale-y-75">
-                               <ul class="mt-4 date-list-wrapper space-y-6"
-                                >
-                                <div class="price-section mt-4">
-                                    <div class="pr-[18px] pl-[7px]">
-                                        <div class="priceSlider" wire:ignore></div>
-                                    </div>
+                                x-show="activePrice" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
+                                <ul class="mt-4 date-list-wrapper space-y-6">
+                                    <div class="price-section mt-4">
+                                        <div class="pr-[18px] pl-[7px]">
+                                            <div class="priceSlider"  wire:ignore></div>
+                                        </div>
 
-                                    <?php $minPrice = $minPrice ?? 0;
-                                    $maxPrice = $maxPrice ?? 0; ?>
+                                        <?php $minPrice = $minPrice ?? 0;
+                                        $maxPrice = $maxPrice ?? 0; ?>
 
-                                    <div class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
-                                        <span
-                                            class="py-1 px-2 least-price border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
-                                            {{ $filterPrices ? (int) $filterPrices[0] : $minPrice }}
-                                        </span>
-                                        <span class="py-1 max-price border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
-                                            {{ $filterPrices ? (int) $filterPrices[1] : (int)$maxPrice }}
-                                        </span>
+                                        <div
+                                            class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
+                                            <span
+                                                class="py-1 px-2 least-price border border-[rgb(var(--base-color-20))] rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                {{ $filterPrices ? (int) $filterPrices[0] : $minPrice }}
+                                            </span>
+                                            <span
+                                                class="py-1 max-price border px-2 rounded shadow-[0px_12px_16px_-4px_#10182814]">
+                                                {{ $filterPrices ? (int) $filterPrices[1] : (int) $maxPrice }}
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
                             $isDestinationAvailable = 'false';
                             if (isset($params)) {
-                                $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
+                                $isDestinationAvailable = in_array('destination', array_keys($params))
+                                    ? 'true'
+                                    : 'false';
                             }
                         @endphp
                         <div class="filter-item" x-data="{
@@ -251,7 +256,8 @@
                         }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination">
-                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
+                                <strong
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Destination'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeDestination ? 'rotate-0' : 'rotate-180'">
@@ -259,20 +265,19 @@
                                 </span>
                             </div>
                             <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                              x-show="activeDestination" x-cloak
-                                x-transition:enter="ease-out duration-300"
-                               x-transition:enter-start="opacity-0 scale-y-75"
-                               x-transition:enter-end="opacity-100 scale-y-100"
-                               x-transition:leave="ease-in duration-200"
-                               x-transition:leave-start="opacity-100 scale-y-100"
-                               x-transition:leave-end="opacity-0 scale-y-75">
+                                x-show="activeDestination" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 destination-list">
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
-                                                        <input wire:model.live="parentFilterDestinations"
+                                                        <input wire:model.live="parentFilterDestinations" 
                                                             value="{{ $destination->id }}"
                                                             class="hidden simple-checkbox" type="checkbox"
                                                             id="{{ $destination->slug }}" />
@@ -294,7 +299,7 @@
                                                         <div class="flex items-center justify-between">
                                                             <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
-                                                                    <input wire:model.live="filterDestinations"
+                                                                    <input wire:model.live="filterDestinations" 
                                                                         value="{{ $childDestination->id }}"
                                                                         class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $childDestination->slug }}" />
@@ -322,8 +327,7 @@
                         @php
                             $isActivityAvailable = 'false';
                             if (isset($params)) {
-                                $isActivityAvailable =
-                                in_array('activity', array_keys($params)) ? 'true' : 'false';
+                                $isActivityAvailable = in_array('activity', array_keys($params)) ? 'true' : 'false';
                             }
                         @endphp
 
@@ -332,7 +336,8 @@
                         }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities">
-                                <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
+                                <strong
+                                    class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">{{ $translations['Activities'] }}</strong>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
                                     :class="activeActivities ? 'rotate-0' : 'rotate-180'">
@@ -340,13 +345,12 @@
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 x-show="activeActivities" x-cloak
-                                x-transition:enter="ease-out duration-300"
-                               x-transition:enter-start="opacity-0 scale-y-75"
-                               x-transition:enter-end="opacity-100 scale-y-100"
-                               x-transition:leave="ease-in duration-200"
-                               x-transition:leave-start="opacity-100 scale-y-100"
-                               x-transition:leave-end="opacity-0 scale-y-75">
+                                x-show="activeActivities" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 activity-list">
                                     @php
                                         $activityLimit = 0;
@@ -364,7 +368,7 @@
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox" type="checkbox"
-                                                        wire:model.live="filterActivities"
+                                                        wire:model.live="filterActivities" 
                                                         value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -386,7 +390,7 @@
                                                 <div class="inline-flex items-center">
                                                     <span class="inline-flex items-center">
                                                         <input class="hidden simple-checkbox" type="checkbox"
-                                                            wire:model.live="filterActivities"
+                                                            wire:model.live="filterActivities" 
                                                             value="{{ $activity->id }}"
                                                             id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
@@ -434,22 +438,21 @@
                                 </span>
                             </div>
                             <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                x-show="activeDifficulty" x-cloak
-                                x-transition:enter="ease-out duration-300"
-                               x-transition:enter-start="opacity-0 scale-y-75"
-                               x-transition:enter-end="opacity-100 scale-y-100"
-                               x-transition:leave="ease-in duration-200"
-                               x-transition:leave-start="opacity-100 scale-y-100"
-                               x-transition:leave-end="opacity-0 scale-y-75">
+                                x-show="activeDifficulty" x-cloak x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0 scale-y-75"
+                                x-transition:enter-end="opacity-100 scale-y-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100 scale-y-100"
+                                x-transition:leave-end="opacity-0 scale-y-75">
                                 <div class="mt-4 space-y-6 difficulty-list">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                                 <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterDifficultyLevels"
+                                                    <input wire:model.live="filterDifficultyLevels" 
                                                         value="{{ $difficultyLevel->id }}"
                                                         class="hidden simple-checkbox" type="checkbox"
-                                                        {{($difficultyLevel->slug == ($params["difficulty"] ?? null)) ? 'checked' : ''}}"
+                                                        {{ $difficultyLevel->slug == ($params['difficulty'] ?? null) ? 'checked' : '' }}"
                                                         id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
                                                         class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
@@ -469,7 +472,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1200px]:px-4">
                         <div class="flex items-center gap-6 justify-between">
@@ -504,7 +507,7 @@
                             {{ $title }}
                         </h1>
                         <div class="mt-4 description">
-{{--                            <x-single-editor-description :content="$description" />--}}
+                            {{--                            <x-single-editor-description :content="$description" /> --}}
                             <x-editor-description :content="$description" />
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
@@ -514,9 +517,12 @@
                                     class="py-[11px] mobile-filter-toggle text-center hover:border-[rgb(var(--primary-color-100))]  group hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex items-center  px-6 text-tc_xs">
                                     <span class="space-y-0.5 text-center">
                                         {{-- <x-svgs.FilterSvg /> --}}
-                                        <span class="block w-5 mx-auto transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 h-0.5 bg-[rgb(var(--base-color-50))] " ></span>
-                                        <span class="block w-3 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
-                                        <span class="block w-1 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
+                                        <span
+                                            class="block w-5 mx-auto transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 h-0.5 bg-[rgb(var(--base-color-50))] "></span>
+                                        <span
+                                            class="block w-3 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
+                                        <span
+                                            class="block w-1 group-hover:w-5 h-0.5 transition-all group-hover:bg-[rgb(var(--white-color))] duration-300 mx-auto bg-[rgb(var(--base-color-50))]"></span>
                                     </span>
                                     <span class="hidden sm:block">{{ $translations['Sort & Filter'] }}</span>
                                 </button>
@@ -543,7 +549,12 @@
                                             @php
                                                 $isDurationAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isDurationAvailable = in_array('startDuration',array_keys($params)) ? 'true' : 'false';
+                                                    $isDurationAvailable = in_array(
+                                                        'startDuration',
+                                                        array_keys($params),
+                                                    )
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
 
@@ -552,7 +563,8 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Duration'] }}
                                                     </strong>
                                                     <span
@@ -562,17 +574,17 @@
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden filter-content transition-all duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                     x-show="activeDuration" x-cloak
+                                                    x-show="activeDuration" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4">
                                                         <div class="duration-section">
                                                             <div class="pr-[18px] pl-[7px]">
-                                                                <div class="durationSlider" wire:ignore></div>
+                                                                <div class="durationSlider"  wire:ignore></div>
                                                             </div>
                                                             <div
                                                                 class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
@@ -593,14 +605,17 @@
                                             @php
                                                 $isPriceAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isPriceAvailable = in_array('minPrice', array_keys($params)) ? 'true' : 'false';
+                                                    $isPriceAvailable = in_array('minPrice', array_keys($params))
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
 
                                             <div class="filter-item" x-data="{ activePrice: {{ $isPriceAvailable }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activePrice = !activePrice">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Price'] }}
                                                     </strong>
                                                     <span
@@ -612,14 +627,14 @@
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     x-show="activePrice" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="price-section mt-4">
                                                         <div class="pr-[18px] pl-[7px]">
-                                                            <div class="priceSlider" wire:ignore></div>
+                                                            <div class="priceSlider"  wire:ignore></div>
                                                         </div>
                                                         <div
                                                             class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info">
@@ -639,7 +654,12 @@
                                             @php
                                                 $isDestinationAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isDestinationAvailable = in_array('destination', array_keys($params)) ? 'true' : 'false';
+                                                    $isDestinationAvailable = in_array(
+                                                        'destination',
+                                                        array_keys($params),
+                                                    )
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
 
@@ -648,7 +668,8 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDestination = !activeDestination">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Destination'] }}
                                                     </strong>
                                                     <span
@@ -658,13 +679,13 @@
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all duration-300 filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                     x-show="activeDestination" x-cloak
+                                                    x-show="activeDestination" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 destination-list">
                                                         @if (count($destinations))
                                                             @foreach ($destinations as $destination)
@@ -672,7 +693,7 @@
                                                                     <div class="inline-flex items-center">
                                                                         <span class="inline-flex items-center">
                                                                             <input class="hidden simple-checkbox"
-                                                                                wire:model.live="parentFilterDestinations"
+                                                                                wire:model.live="parentFilterDestinations" 
                                                                                 value="{{ $destination->id }}"
                                                                                 type="checkbox"
                                                                                 id="{{ $destination->slug }}-mobile" />
@@ -699,7 +720,7 @@
                                                                                     <span
                                                                                         class="inline-flex items-center">
                                                                                         <input
-                                                                                            wire:model.live="filterDestinations"
+                                                                                            wire:model.live="filterDestinations" 
                                                                                             value="{{ $childDestination->id }}"
                                                                                             class="hidden simple-checkbox"
                                                                                             type="checkbox"
@@ -731,7 +752,9 @@
                                             @php
                                                 $isActivityAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isActivityAvailable = in_array('activity', array_keys($params)) ? 'true' : 'false';
+                                                    $isActivityAvailable = in_array('activity', array_keys($params))
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
 
@@ -740,7 +763,8 @@
                                             }">
                                                 <div class="flex items-center justify-between cursor-pointer"
                                                     x-on:click="activeActivities = !activeActivities">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Activities'] }}
                                                     </strong>
                                                     <span
@@ -750,20 +774,20 @@
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                     x-show="activeActivities" x-cloak
+                                                    x-show="activeActivities" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 activities-list">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
                                                                 <div class="inline-flex items-center">
                                                                     <span class="inline-flex items-center">
                                                                         <input class="hidden simple-checkbox"
-                                                                            wire:model.live="filterActivities"
+                                                                            wire:model.live="filterActivities" 
                                                                             value="{{ $activity->id }}"
                                                                             type="checkbox"
                                                                             id="{{ $activity->slug }}-mobile" />
@@ -788,7 +812,9 @@
                                             @php
                                                 $isDepartureDateAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isDepartureDateAvailable = in_array('date', array_keys($params)) ? 'true' : 'false';
+                                                    $isDepartureDateAvailable = in_array('date', array_keys($params))
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
 
@@ -797,7 +823,8 @@
                                             }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDate = !activeDate">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Dates'] }}
                                                     </strong>
                                                     <span
@@ -807,17 +834,18 @@
                                                     </span>
                                                 </div>
                                                 <div class="overflow-hidden transition-all text-tc_sm filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                   x-show="activeDate" x-cloak
+                                                    x-show="activeDate" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <ul class="mt-4 space-y-6 date-list">
                                                         @foreach ($monthLists as $key => $month)
                                                             <li class="flex gap-3 items-center">
-                                                                <input type="radio" wire:model.live="filterDates" name="payment_type"
+                                                                <input type="radio" wire:model.live="filterDates"
+                                                                    name="payment_type"
                                                                     id="{{ $month['date'] }}-mobile"
                                                                     value="{{ $month['date'] }}"
                                                                     class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
@@ -833,15 +861,18 @@
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             @php
-                                                $isDifficultyAvailable='false';
+                                                $isDifficultyAvailable = 'false';
                                                 if (isset($params)) {
-                                                    $isDifficultyAvailable = in_array('difficulty', array_keys($params)) ? 'true' : 'false';
+                                                    $isDifficultyAvailable = in_array('difficulty', array_keys($params))
+                                                        ? 'true'
+                                                        : 'false';
                                                 }
                                             @endphp
                                             <div class="filter-item" x-data="{ activeDifficulty: {{ $isDifficultyAvailable }} }" x-cloak>
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDifficulty = !activeDifficulty">
-                                                    <strong class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
+                                                    <strong
+                                                        class="text-[rgb(var(--base-color-100))] font-semibold filter-item__title">
                                                         {{ $translations['Difficulty Level'] }}
                                                     </strong>
                                                     <span
@@ -853,11 +884,11 @@
                                                 <div class="overflow-hidden transition-all filter-content duration-300 ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     x-show="activeDifficulty" x-cloak
                                                     x-transition:enter="ease-out duration-300"
-                                                   x-transition:enter-start="opacity-0 scale-y-75"
-                                                   x-transition:enter-end="opacity-100 scale-y-100"
-                                                   x-transition:leave="ease-in duration-200"
-                                                   x-transition:leave-start="opacity-100 scale-y-100"
-                                                   x-transition:leave-end="opacity-0 scale-y-75">
+                                                    x-transition:enter-start="opacity-0 scale-y-75"
+                                                    x-transition:enter-end="opacity-100 scale-y-100"
+                                                    x-transition:leave="ease-in duration-200"
+                                                    x-transition:leave-start="opacity-100 scale-y-100"
+                                                    x-transition:leave-end="opacity-0 scale-y-75">
                                                     <div class="mt-4 space-y-6 difficulty-list">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -908,33 +939,33 @@
                             @endif
                         </div>
                     </div>
-                    <div class="p-6 space-y-6 shadow-2 rounded-3xl w-full my-6" wire:loading>
-                        @for ($i=0;$i<4;$i++)
-                        <div class=" flex md:flex-row flex-col gap-6 animate-pulse  ">
-                            <div class="md:max-w-[321px] rounded-2xl w-full bg-gray-300"></div>
-                            <div class="flex-1">
-                                <div class="px-6 py-4">
-                                    <div class="h-6 bg-gray-300 mb-2"></div>
-                                    <div class="h-4 bg-gray-300 mb-4 w-2/3"></div>
-                                    <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
-                                    <div class="h-2 bg-gray-200  w-1/4 mb-2 "></div>
-                                    <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
-                                    <div class="h-2 bg-gray-200  w-1/4 mb-2 "></div>
-                                    <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
-                                    <div class="h-2 bg-gray-200  w-1/4 mb-4 "></div>
-                                    <div class=" flex items-center gap-2 ">
-                                        <div class="h-6 rounded-lg bg-gray-300 w-1/6 "></div>
-                                        <div class="h-6 rounded-lg bg-gray-300 w-1/6"></div>
-                                    </div>                                
-                                </div>   
+                    <div class="p-6 space-y-6 shadow-2 rounded-3xl w-full my-6" wire:loading >
+                        @for ($i = 0; $i < 4; $i++)
+                            <div class=" flex md:flex-row flex-col gap-6 animate-pulse  ">
+                                <div class="md:max-w-[321px] rounded-2xl w-full bg-gray-300"></div>
+                                <div class="flex-1">
+                                    <div class="px-6 py-4">
+                                        <div class="h-6 bg-gray-300 mb-2"></div>
+                                        <div class="h-4 bg-gray-300 mb-4 w-2/3"></div>
+                                        <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
+                                        <div class="h-2 bg-gray-200  w-1/4 mb-2 "></div>
+                                        <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
+                                        <div class="h-2 bg-gray-200  w-1/4 mb-2 "></div>
+                                        <div class="h-2 bg-gray-200  w-2/4 mb-2 "></div>
+                                        <div class="h-2 bg-gray-200  w-1/4 mb-4 "></div>
+                                        <div class=" flex items-center gap-2 ">
+                                            <div class="h-6 rounded-lg bg-gray-300 w-1/6 "></div>
+                                            <div class="h-6 rounded-lg bg-gray-300 w-1/6"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
                         @endfor
                     </div>
-                    <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove>
+                    <div class="max-[1200px]:bg-primary-10 max-[1200px]:px-5 max-[1200px]:py-4" wire:loading.remove  >
                         <p class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found">
                             {{ $trips->total() }}
-                            {{ $trips->total() > 1 ? $translations['tours']: $translations['Tour'] }}
+                            {{ $trips->total() > 1 ? $translations['tours'] : $translations['Tour'] }}
                         </p>
                         @if ($trips->total() > 0)
                             <div
@@ -991,7 +1022,7 @@
                                                                     </div>
                                                                 @endforeach
                                                             </div>
-                                                           
+
 
                                                             @if ($trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
@@ -1036,24 +1067,26 @@
                                                     @endif
 
                                                     @if ($trip->defaultPrice !== null && $trip->defaultPrice->crossed_price)
-                                                    <span
-                                                        class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
+                                                        <span
+                                                            class=" absolute top-[20px] price-badge font-semibold -left-[7px] text-[rgb(var(--white-color))] text-center text-[12px] inline-block rounded-bl-[8px]
                                                         before:-top-[5px] before:left-0 before:absolute before:-z-[1] before:block before:border-[4px] before:rounded-l-[30px] before:border-[#B44828] before:box-content
                                                         ">
-                                                        <span class="bg-[#FF754C] w-[7px] h-2 absolute  top-[-2px] left-0
+                                                            <span
+                                                                class="bg-[#FF754C] w-[7px] h-2 absolute  top-[-2px] left-0
                                                         before:absolute before:top-[-3px] before:left-0  before:z-[2]  before:w-[7px] before:h-[5px] before:rounded-l-[20px] before:bg-[#B44828] before:box-content
                                                         "></span>
-                                                        <span
-                                                            class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
                                                             <span
-                                                                x-text="
+                                                                class="bg-[#FF754C] max-w-[85px] relative z-[1] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block">
+                                                                <span
+                                                                    x-text="
                                                                     calculateSavingPercentage(
                                                                         {{ $trip->defaultPrice->crossed_price }},
                                                                         {{ $trip->defaultPrice->selling_price }},
                                                                     )
-                                                                "></span>% {{ $translations['Off'] }}
+                                                                "></span>%
+                                                                {{ $translations['Off'] }}
+                                                            </span>
                                                         </span>
-                                                    </span>
                                                     @endif
                                                 </div>
 
@@ -1087,15 +1120,16 @@
                                                         @endif
 
                                                         @if ($trip->difficultyLevel)
-                                                            <div class="flex max-[767px]:justify-between difficulty-wrapper">
+                                                            <div
+                                                                class="flex max-[767px]:justify-between difficulty-wrapper">
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px] title text-tc_xs">
                                                                     {{ $translations['Difficulty'] }}:
                                                                 </strong>
 
-                                                                <span class="inline-flex difficulty-level gap-2 text-tc_xs">
-                                                                    <a href='{{url('/' . $seoTripSlug) . '?' . http_build_query(['difficulty' => $trip->difficultyLevel->slug])}}' aria-label="{{ $trip->difficultyLevel->title }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
-                                                                        {{ $trip->difficultyLevel->title }}</a>
+                                                                <span
+                                                                    class="inline-flex difficulty-level gap-2 text-tc_xs">
+                                                                        {{ $trip->difficultyLevel->title }}
                                                                     @if ($trip->difficultyLevel->description)
                                                                         <span
                                                                             class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
@@ -1115,7 +1149,8 @@
                                                         @endif
 
                                                         @if ($trip->age_range)
-                                                            <div class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
+                                                            <div
+                                                                class="flex max-[767px]:justify-between age-range-wrapper text-tc_xs">
                                                                 <strong class="font-semibold title flex-[0_0_110px]">
                                                                     {{ $translations['Age Range'] }}:
                                                                 </strong>
@@ -1131,41 +1166,47 @@
                                                     @if ($trip->defaultPrice && ($trip->duration_value_day || $trip->hours || $trip->minutes))
                                                         <div class="flex justify-between gap-2 tour-price">
                                                             <div class="flex-1">
-                                                                @if($trip->type!="single day" && $trip->duration_value_day)
-                                                                    <p class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
+                                                                @if ($trip->type != 'single day' && $trip->duration_value_day)
+                                                                    <p
+                                                                        class="text-tc_xs price-per text-[rgb(var(--base-color-100))]">
                                                                         {{ $translations['Price/day'] }}
                                                                     </p>
-                                                                    <strong class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
+                                                                    <strong
+                                                                        class="text-tc_sm actual-price text-[rgb(var(--base-color-100))] mb-2">
                                                                         @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                             {{ $currency }}{{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                         @endif
                                                                     </strong>
                                                                 @endif
-                                                                <p class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
-                                                                    @if($trip->type=="single day")
+                                                                <p
+                                                                    class="text-tc_xs duration-label text-[rgb(var(--base-color-100))]">
+                                                                    @if ($trip->type == 'single day')
                                                                         @if ($trip->hours || $trip->minutes)
                                                                             {{ $translations['Duration'] }}
                                                                         @endif
                                                                     @else
                                                                         @if ($trip->duration_value_day)
-                                                                            {{ $trip->duration_value_day > 1 ?  $translations['Days'] : $translations['Day'] }}
+                                                                            {{ $trip->duration_value_day > 1 ? $translations['Days'] : $translations['Day'] }}
                                                                         @endif
                                                                     @endif
                                                                 </p>
-                                                                <p class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">
-                                                                    @if($trip->type=="single day")
-                                                                        {{ $trip->hours ? "$trip->hours hrs":""}}
-                                                                        {{ $trip->minutes ? "$trip->minutes min":""}}
+                                                                <p
+                                                                    class="font-semibold actual-duration text-tc_sm text-[rgb(var(--base-color-100))]">
+                                                                    @if ($trip->type == 'single day')
+                                                                        {{ $trip->hours ? "$trip->hours hrs" : '' }}
+                                                                        {{ $trip->minutes ? "$trip->minutes min" : '' }}
                                                                     @else
                                                                         {{ $trip->duration_value_day }}
                                                                     @endif
                                                                 </p>
                                                             </div>
 
-                                                            <div class="md:max-w-[105px] price-info md:w-full md:text-right">
-                                                                @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
-                                                                         {{ $translations['From'] }}
+                                                            <div
+                                                                class="md:max-w-[105px] price-info md:w-full md:text-right">
+                                                                @if ($trip->defaultPrice->crossed_price)
+                                                                    <p
+                                                                        class="text-tc_xs cross-price text-[rgb(var(--base-color-100))]">
+                                                                        {{ $translations['From'] }}
                                                                         <del class="text-[#DE2D2D]">
                                                                             @if ($trip->defaultPrice !== null)
                                                                                 {{ $currency }}{{ $trip->defaultPrice->crossed_price }}
@@ -1173,14 +1214,16 @@
                                                                         </del>
                                                                     </p>
                                                                 @endif
-                                                                <strong class="text-tc_xl price text-[rgb(var(--base-color-100))]">
+                                                                <strong
+                                                                    class="text-tc_xl price text-[rgb(var(--base-color-100))]">
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{ $currency }}{{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
-                                                                @if($trip->defaultPrice->crossed_price)
-                                                                    <p class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
-                                                                         {{ $translations['You save'] }}
+                                                                @if ($trip->defaultPrice->crossed_price)
+                                                                    <p
+                                                                        class="text-tc_xxs cross-price font-medium text-[rgb(var(--base-color-100))]">
+                                                                        {{ $translations['You save'] }}
                                                                         @if ($trip->defaultPrice !== null)
                                                                             {{ $currency }}{{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
                                                                         @endif
@@ -1191,7 +1234,8 @@
                                                         </div>
                                                     @endif
 
-                                                    <x-button class="mt-4 block view-detail py-2.5 tour-btn text-center"
+                                                    <x-button
+                                                        class="mt-4 block view-detail py-2.5 tour-btn text-center"
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
                                                         {{ $translations['View Details'] }}
                                                     </x-button>
@@ -1213,8 +1257,14 @@
                                                                             <x-svgs.CheckedSmallSvg />
                                                                         </span>
                                                                         @php
-                                                                            $date_split = explode(' ', $nextDeparture['start']['arrange']);
-                                                                            $translated_month = $date_split[0].' '.$translations[$date_split[1]];
+                                                                            $date_split = explode(
+                                                                                ' ',
+                                                                                $nextDeparture['start']['arrange'],
+                                                                            );
+                                                                            $translated_month =
+                                                                                $date_split[0] .
+                                                                                ' ' .
+                                                                                $translations[$date_split[1]];
                                                                         @endphp
                                                                         {{ $translated_month }}
                                                                         <span class="italic">
@@ -1321,7 +1371,7 @@
                 },
             });
             // Update UI immediately when the slider value changes
-            durationSlider.noUiSlider.on('update', function (values) {
+            durationSlider.noUiSlider.on('update', function(values) {
                 leastDurationElement.textContent = Math.round(values[0]);
                 maxDurationElement.textContent = Math.round(values[1]);
             });
@@ -1358,7 +1408,7 @@
                 },
             });
             // Update UI immediately when the slider value changes
-            priceSlider.noUiSlider.on('update', function (values) {
+            priceSlider.noUiSlider.on('update', function(values) {
                 leastPriceElement.textContent = Math.round(values[0]);
                 maxPriceElement.textContent = Math.round(values[1]);
             });
@@ -1381,7 +1431,7 @@
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
                 let roundOffDiscount = parseInt("{{ $roundOffDiscount }}");
-                if(roundOffDiscount === 1){
+                if (roundOffDiscount === 1) {
                     return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
                 }
                 return parseFloat((((firstPrice - SecondPrice) / firstPrice) * 100).toFixed(2));
@@ -1398,5 +1448,16 @@
             });
             Livewire.dispatch('clear-filters');
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            Livewire.on('scroll-to-top', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
     </script>
 @endpush

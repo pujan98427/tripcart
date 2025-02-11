@@ -1,0 +1,550 @@
+<div class="">
+    <div class="flex items-center gap-4">
+        <button
+            class="bg-[#F1F1F1] hover:bg-[rgb(var(--primary-color-100))] hover:text-white h-9 w-9 flex items-center justify-center rounded-xl rotate-180"
+            x-on:click="singleBooking = false">
+            <x-svgs.ArrowRightSvg />
+        </button>
+        <strong
+            class="text-[rgb(var(--base-color-100))] text-tc_sm font-semibold">
+            Back to Booking
+        </strong>
+    </div>
+
+    <template x-if="selectedBooking.due_amount > 0">
+        <div
+            class="text-alert-yellow mt-8 bg-alert-yellow/5 text-tc_sm flex flex-col sm:flex-row py-3.5 sm:items-center sm:justify-between w-full px-4 gap-3 border border-alert-yellow rounded-lg">
+            <div class="flex gap-3">
+                <span class="">
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_7867_1123)">
+                            <path
+                                d="M13.299 3.14795L21.933 18.1019C22.0646 18.33 22.134 18.5886 22.134 18.8519C22.134 19.1152 22.0646 19.3739 21.933 19.6019C21.8014 19.83 21.612 20.0193 21.384 20.151C21.156 20.2826 20.8973 20.3519 20.634 20.3519H3.36599C3.10269 20.3519 2.84403 20.2826 2.616 20.151C2.38798 20.0193 2.19863 19.83 2.06698 19.6019C1.93533 19.3739 1.86603 19.1152 1.86603 18.8519C1.86603 18.5886 1.93534 18.33 2.06699 18.1019L10.701 3.14795C11.278 2.14795 12.721 2.14795 13.299 3.14795ZM12 14.9999C11.7348 14.9999 11.4804 15.1053 11.2929 15.2928C11.1053 15.4804 11 15.7347 11 15.9999C11 16.2652 11.1053 16.5195 11.2929 16.7071C11.4804 16.8946 11.7348 16.9999 12 16.9999C12.2652 16.9999 12.5196 16.8946 12.7071 16.7071C12.8946 16.5195 13 16.2652 13 15.9999C13 15.7347 12.8946 15.4804 12.7071 15.2928C12.5196 15.1053 12.2652 14.9999 12 14.9999ZM12 7.99995C11.7551 7.99998 11.5187 8.08991 11.3356 8.25266C11.1526 8.41542 11.0356 8.6397 11.007 8.88295L11 8.99995V12.9999C11.0003 13.2548 11.0979 13.5 11.2728 13.6853C11.4478 13.8707 11.6869 13.9822 11.9414 13.9971C12.1958 14.0121 12.4464 13.9293 12.6418 13.7657C12.8373 13.6021 12.9629 13.37 12.993 13.1169L13 12.9999V8.99995C13 8.73473 12.8946 8.48038 12.7071 8.29284C12.5196 8.10531 12.2652 7.99995 12 7.99995Z"
+                                fill="#F79009" />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_7867_1123">
+                                <rect width="24" height="24" fill="white" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </span>
+                <span class="text-[rgb(var(--base-color-100))]">
+                    Due
+                    <strong class="font-semibold" x-text="selectedBooking.due">$10,000</strong>
+                    needs to be paid by
+                    <strong class="font-semibold" x-text="selectedBooking.departure_date">15th December, 2024</strong>
+                    .
+                </span>
+            </div>
+            <a
+                href="#checkout"
+                class="bg-alert-yellow hover:bg-alert-yellow/90 text-tc_sm leading-4 py-2.5 px-5 text-white rounded text-alert-yellow transition-all text-center duration-300 ease-in-out font-semibold">
+                Pay now
+            </a>
+        </div>
+    </template>
+    <div class="mt-8 flex flex-col-reverse lg:flex-row gap-10 lg:gap-12">
+        <div class="flex-1">
+            <div class="px-4">
+                {{--
+                    <div class="flex items-center justify-between mt-6">
+                    <div class="max-w-[156px]">
+                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Start Date:</span>
+
+                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block">Kathmandu, Nepal 13 Apr, 2024</strong>
+
+                    </div>
+                    <div class="">
+                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                    <x-svgs.ArrowCircleRightSvg />
+                    </span>
+                    </div>
+                    <div class="max-w-[156px]">
+                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Duration:</span>
+                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block">
+                    17 Dec, 2024 (Tue)
+                    </strong>
+                    </div>
+
+                    <div class="">
+                    <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                    <x-svgs.ArrowCircleRightSvg />
+                    </span>
+                    </div>
+                    <div class="max-w-[156px]">
+                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Time:</span>
+                    <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"> 17 Dec, 2024 (Tue)</strong>
+                    </div>
+                    </div>
+                --}}
+
+                <div class="flex items-center justify-between  max-w-[450px]">
+                    <div class="max-w-[156px]">
+                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                            Starts on:
+                        </span>
+                        <strong
+                            class="mt-2 text-tc_sm text-[rgb(var(--base-color-100))] font-semibold block"
+                            x-text="selectedBooking.departure_date">
+                            17 Dec, 2024 (Tue)
+                        </strong>
+                    </div>
+                    <div class="">
+                        <span class="inline-block text-[rgb(var(--primary-color-100))]">
+                            <x-svgs.ArrowCircleRightSvg />
+                        </span>
+                    </div>
+                    <div class="max-w-[156px]">
+                        <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                            Ends on:
+                        </span>
+                        <strong
+                            class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] mt-2 block"
+                            x-text="selectedBooking.end_date">
+                            17 Dec, 2024 (Tue)
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <template x-for="(traveller, index) in selectedBooking.travellers">
+                <div class="">
+                    <div class="px-4 py-2.5 my-6 rounded-lg bg-[rgb(var(--base-color-10))]">
+                        <h3 class="text-tc_lg">Traveller <span x-text="index + 1"></span> (Lead Traveller)</h3>
+                    </div>
+                    <div class="flex justify-between mt-6 px-4">
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    Full Name:
+                                </span>
+                                <strong
+                                    class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                    x-text="traveller.honorific + ' ' + traveller.full_name">
+                                    Mr. Dominic Reynolds
+                                </strong>
+                            </div>
+
+                            <template x-if="traveller.email">
+                                <div>
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                        Phone:
+                                    </span>
+                                    <strong
+                                        class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
+                                        x-text="traveller.phone">
+                                        1234-567-890
+                                    </strong>
+                                </div>
+                            </template>
+
+
+                            <div>
+                                <span
+                                    class="mt-6 text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    Date of Birth:
+                                </span>
+                                <strong
+                                    class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                    x-text="traveller.date_of_birth">
+                                    17 Dec, 2024 (Tue)
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <template x-if="traveller.email">
+                                <div>
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                        Email Address:
+                                    </span>
+                                    <strong
+                                        class="font-semibold block text-tc_sm text-[rgb(var(--base-color-100))]"
+                                        x-text="traveller.email">
+                                        reydominic@gmail.com
+                                    </strong>
+                                </div>
+                            </template>
+
+                            <div>
+                                <span class="text-tc_sm text-[rgb(var(--base-color-70))]">
+                                    Nationality:
+                                </span>
+                                <strong
+                                    class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))] block"
+                                    x-text="traveller.nationality">
+                                    United States
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template x-if="selectedBooking.customer_note">
+                <div class="p-4 rounded-xl border border-[rgb(var(--base-color-30))] mt-6 space-y-2">
+                    <h3 class="text-tc_base leading-7 text-[rgb(var(--base-color-100))]">
+                        Special Requests/Comments:
+                    </h3>
+                    <p class="text-tc_sm text-[rgb(var(--base-color-80))]" x-text="selectedBooking.customer_note">
+                        Please confirm if vegetarian meals are available and if early hotel check-in can be arranged. It would also be helpful to have details about airport pickup and nearby medical facilities at the destination.
+                    </p>
+                </div>
+            </template>
+
+
+            <template x-if="selectedBooking.due_amount > 0">
+                <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))] mt-6" id="checkout">
+                    <div class="text-[rgb(var(--base-color-100))]">
+                        <h3 class="w-full text-tc_base leading-7 inline-flex items-center justify-between gap-4">
+                            Payment Due:
+                            <span x-text="selectedBooking.due">
+                            $10,000
+                        </span>
+                        </h3>
+                    </div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                    <div
+                        class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-lg">
+                    <span class="">
+                        <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                  d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
+                                  fill="currentcolor" />
+                        </svg>
+                    </span>
+                        <span>
+                        {{ $translations['This is a secure and SSL-encrypted payment. Your credit card details are safe.'] }}
+                    </span>
+                    </div>
+
+                    <div>
+                        <form method="POST" action="{{ $submitUrl }}" id="checkout-form">
+                            @csrf
+                            @method('POST')
+                            <div class="border-t my-8 border-base-30"></div>
+                            @if ($paymentGateways && count($paymentGateways) > 0)
+                                <div class="">
+                                    <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                        {{ $translations['Select Your Payment Method'] }}
+                                        <span class="text-alert-red">
+                                        *
+                                    </span>
+                                    </label>
+
+                                    @foreach ($paymentGateways as $paymentGateway)
+                                        <div class="gap-4 space-y-4 mt-3">
+                                        <span key="index"
+                                              class="border flex items-center justify-between flex-wrap gap-4 border-[rgb(var(--base-color-30))] shadow-10 rounded-lg py-3 px-4">
+                                            <span class="inline-flex gap-4 items-center">
+                                                <label
+                                                    class="relative flex items-center rounded-full cursor-pointer">
+                                                    <input type="hidden" name="booking_id" x-model="selectedBooking.id">
+
+                                                    <input type="radio" name="payment_type"
+                                                           x-on:click="changePaymentMethod"
+                                                           id="{{ $paymentGateway['type'] }}"
+                                                           value="{{ $paymentGateway->type }}"
+                                                           class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                           @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
+                                                    <span
+                                                        class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                </label>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize"
+                                                    for="{{ $paymentGateway['type'] }}">
+                                                    {{ $paymentGateway->label->payment_label ?? $paymentGateway->name }}
+                                                </label>
+                                            </span>
+
+                                            @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                                <img loading="lazy" width="125" height="125"
+                                                     class="max-h-125"
+                                                     src="{{ asset('images/payment/payByCard.png') }}"
+                                                     alt="stripe image" />
+                                            @endif
+
+                                            @if ($paymentGateway->name == 'Nabil Bank')
+                                                <img loading="lazy" width="125" height="125" class="max-h-125"
+                                                     src="{{ asset('images/payment/visa&master&union.png') }}"
+                                                     alt="nabil bank image" />
+                                            @endif
+
+                                            @if ($paymentGateway->name == 'Cybersource')
+                                                <img loading="lazy" width="85" height="28"
+                                                     class="max-h-[28px] object-contain"
+                                                     src="{{ asset('images/payment/visa&master.png') }}"
+                                                     alt="cybersource image" />
+                                            @endif
+
+                                            @if (
+                                                $paymentGateway->name != 'Stripe' &&
+                                                $paymentGateway->name != 'Nabil Bank' &&
+                                                $paymentGateway->name != 'Authorize.Net' &&
+                                                $paymentGateway->name != 'Cybersource')
+                                                <img loading="lazy" width="32" height="32" class="max-h-32"
+                                                     src="{{ asset($paymentGateway['icon']) }}"
+                                                     alt="payment image" />
+                                            @endif
+                                        </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @if ($defaultConsent && ($defaultConsent->terms_condition_page_id || $defaultConsent->privacy_policy_page_id))
+                                    <div class="mt-6">
+                                        <div class="inline-flex items-center">
+                                        <span class="inline-flex items-center">
+                                            <input type="hidden" name="consent" value="0">
+                                            <input class="hidden simple-checkbox" type="checkbox" value="1"
+                                                   name="consent" id="consent" />
+                                            <label for="consent"
+                                                   class="rounded border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
+
+                                        </span>
+                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm">
+                                                {{ $defaultConsent->privacy_consent }}
+                                                <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
+                                                   class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                   target="_blank" aria-label="link">
+                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
+                                                </a>
+                                                @if (optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                    and
+                                                @endif
+
+                                                @if (optional($defaultConsent->privacyPolicyPage)->slug)
+                                                    <a href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                       class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                       target="_blank" aria-label="link">
+                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                    </a>
+                                                @endif
+                                                .
+                                            </label>
+                                        </div>
+                                        <x-validationError props="consent" />
+                                        @error('consent')
+                                        <div class="text-red-500 mb-2">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                @endif
+
+                                <div class="mt-6 booking-button">
+                                    <x-button class="py-3 w-full px-4" id="paymentButton">
+                                        {{ $translations['Pay Now'] ?? "Pay Now"  }}
+                                    </x-button>
+                                </div>
+                            @endif
+                        </form>
+                        <x-button type="button" @click="showAuthorizeNetForm" class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Pay Now'] ?? "Pay Now" }}</x-button>
+                    </div>
+                    <div class="fixed z-[99999] bg-base-100/50   inset-0  items-center justify-center hidden loader"
+                         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform opacity-0 scale-95"
+                         x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+                         x-transition:leave-start="transform opacity-100 scale-100"
+                         x-transition:leave-end="transform opacity-0 scale-95">
+                        <div class="page-loader"></div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="lg:max-w-[536px] w-full">
+            <div class="  bg-[rgb(var(--base-color-10))] rounded-lg px-8 py-6">
+                <h4 class="text-tc_2xl text-[rgb(var(--base-color-100))]" x-text="selectedBooking.trip.name">
+                    Everest Base Camp Trek: See the Majestic Mt. Everest
+                </h4>
+                <x-button class="mt-4 inline-block px-6 py-3 leading-5 font-semibold rounded-lg" target="_blank" :link='true' x-bind:href="selectedBooking.tripUrl">View Trip</x-button>
+
+                <div class=" border-[rgb(var(--base-color-30))] border-b my-5"></div>
+                <h4 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))]">
+                    Payment Summary:
+                </h4>
+
+                <div class="space-y-2 mt-4">
+                    <!-- Traveller(s) Section -->
+                    <div>
+                        <p class="text-[rgb(var(--base-color-100))]">
+                            <label class="text-sm block font-semibold">
+                                Traveller(s):
+                            </label>
+                        </p>
+                        @foreach($travellers as $traveller)
+                        <div
+                            class="flex justify-between items-center gap-4">
+                            <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                {{ $traveller['label'] }}: {{ $traveller['quantity'] }} x {{ $traveller['price'] }}
+                                @if($booking['discount'] > 0)
+                                <span
+                                    class="bg-alert-green py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
+                                    {{ $traveller['discount_label'] }}% off
+                                </span>
+                                @endif
+                            </span>
+                            <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                {{ $traveller['total'] }}
+                            </strong>
+                        </div>
+
+                        @endforeach
+                    </div>
+
+                    <!-- Accommodation(s) Section -->
+                    @if(count($tripRooms))
+                    <div>
+                        <label class="text-sm block text-[rgb(var(--base-color-100))] font-semibold">
+                            Accommodation(s):
+                        </label>
+                        @foreach($tripRooms as $room)
+                        <p
+                            class="flex justify-between  text-[rgb(var(--base-color-100))]">
+                            <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                {{ $room["room_type"] }}: {{ $room["quantity"] }} x {{ $room["price"] }}
+                            </span>
+                            <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
+                                {{ $room["total"] }}
+                            </strong>
+                        </p>
+                        @endforeach
+                    </div>
+                    @endif
+
+
+                    <!-- Add-ons Section -->
+                    @if(count($addOns))
+                    <div class=" space-y-1">
+                        <label class="text-sm block font-semibold text-[rgb(var(--base-color-100))]">
+                            Add-ons
+                        </label>
+                        @foreach($addOns as $addOn)
+                        <div
+                            class="flex justify-between items-center gap-4">
+                            <span class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]">
+                                {{$addOn["title"]}} : {{ $addOn["quantity"] }} x {{ $addOn["price"] }}
+                            </span>
+                            <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                {{ $addOn["total"] }}
+                            </strong>
+                        </div>
+                        @endforeach
+                    </div>
+                    @endif
+
+                    <!-- Booking Fee Section -->
+                    @if($showBookingFee)
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]">
+                            {{ $bookingFeeLabel }}
+                            @if($bookingFeeTooltip)
+                            <div>
+                                <span
+                                    class="cursor-pointer  text-[rgb(var(--base-color-50))] group relative">
+                                    <x-svgs.TooltipSvg />
+                                    <span
+                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5 text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))] font-normal bottom-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                        <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-[rgb(var(--base-color-100))]"></span>
+                                        <span>
+                                            {{ $bookingFeeTooltip }}
+                                        </span>
+                                    </span>
+                                </span>
+                            </div>
+                            @endif
+
+                        </span>
+                        <strong class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                            {{ $currency }}{{ $bookingFeeAmount }}
+                        </strong>
+                    </div>
+                    @endif
+
+                </div>
+
+                <div class="my-3 border-[rgb(var(--base-color-30))] border-b"></div>
+                <div
+                    class="flex items-center text-[rgb(var(--base-color-100))] font-semibold justify-between mt-2">
+                    <p class="text-tc_sm">Total:</p>
+                    <p class="text-tc-lg" x-text="selectedBooking.total">
+                        $ 11,986
+                    </p>
+                </div>
+
+                <div>
+                    <div class="my-3 border-[rgb(var(--base-color-30))] border-b"></div>
+                    <div
+                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-2">
+                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">Deposit Today</p>
+                        <p class=" font-semibold text-tc_sm" x-text="selectedBooking.deposit">
+                            - $2,500
+                        </p>
+                    </div>
+                    <div
+                        class="flex items-center text-[rgb(var(--base-color-100))] justify-between mt-1">
+                        <p class="text-tc_xs text-[rgb(var(--base-color-70))]">Amount Due</p>
+                        <p class=" text-tc_sm font-semibold" x-text="selectedBooking.due">
+                            $9,486
+                        </p>
+                    </div>
+                    <div class="flex mt-3 items-center gap-2 mx-[-16px] justify-between bg-white py-0.5 px-4 rounded-[30px]">
+                        <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                            Payment Status:
+                        </label>
+                        <span class="text-tc_sm font-semibold"
+                            :class="{'text-alert-yellow': selectedBooking.status === 'Partial Paid', 'text-success': selectedBooking.status === 'Completed', 'text-alert-red': !['Partial Paid', 'Completed'].includes(selectedBooking.status)}"
+                            x-text="selectedBooking.status">
+                            Completed
+                        </span>
+                    </div>
+
+                    <div class="my-5 border-[rgb(var(--base-color-30))] border-b"></div>
+                    <div class="">
+                        <h3 class="text-tc_lg leading-7 text-[rgb(var(--base-color-100))] mb-4">Booking Details:</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
+                                    <span class="  ">
+                                        <x-svgs.CalendarDateSvg />
+                                    </span>
+                                    Date of Booking:
+                                </p>
+                                <p class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]" x-text="selectedBooking.date_of_booking">
+                                    16 Dec, 2024
+                                </p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
+                                    <span class="  ">
+                                        <x-svgs.ReceiptCheckSvg />
+                                    </span>
+                                    Total:
+                                </p>
+                                <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]" x-text="selectedBooking.total">
+                                    $1800.00
+                                </p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="inline-flex text-tc_sm items-center gap-3 text-[rgb(var(--base-color-70))]">
+                                    <span class="  ">
+                                        <x-svgs.CreditCardSvg />
+                                    </span>
+                                    Payment Method:
+                                </p>
+                                <p class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
+                                    {{ $paymentMethod }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -55,6 +55,8 @@ export type PlansAndUsages = {
     team_size: number;
     team_used: number;
     team_used_percentage: number;
+    coupon_discount: boolean;
+    custom_payment: boolean;
 };
 
 export type PublicProfile = {

@@ -15,49 +15,49 @@ const tripBannerSelected = ref("trip-gallery-default");
 const bannerCustomizationLists = [
     {
         id: "trip_banner_default",
-        title: "Trip Banner Default",
+        title: "Tour Banner Default",
         value: "trip-gallery-default",
         name: "trip_banner",
         image: "/images/customization/banner_default.svg",
     },
     {
         id: "trip_banner_one",
-        title: "Trip Banner One",
+        title: "Tour Banner Two",
         value: "trip-gallery-one",
         name: "trip_banner",
         image: "/images/customization/banner_1.svg",
     },
     {
         id: "trip_banner_two",
-        title: "Trip Banner Two",
+        title: "Tour Banner Three",
         value: "trip-gallery-two",
         name: "trip_banner",
         image: "/images/customization/banner_2.svg",
     },
     {
         id: "trip_banner_three",
-        title: "Trip Banner Three",
+        title: "Tour Banner Four",
         value: "trip-gallery-three",
         name: "trip_banner",
         image: "/images/customization/banner_3.svg",
     },
     {
         id: "trip_banner_four",
-        title: "Trip Banner Four",
+        title: "Tour Banner Five",
         value: "trip-gallery-four",
         name: "trip_banner",
         image: "/images/customization/banner_4.svg",
     },
     {
         id: "trip_banner_five",
-        title: "Trip Banner Five",
+        title: "Tour Banner Six",
         value: "trip-gallery-five",
         name: "trip_banner",
         image: "/images/customization/banner_5.svg",
     },
     {
         id: "trip_banner_six",
-        title: "Trip Banner Six",
+        title: "Tour Banner Seven",
         value: "trip-gallery-six",
         name: "trip_banner",
         image: "/images/customization/banner_6.svg",
@@ -89,7 +89,7 @@ async function saveBannerSelection() {
         await saveGalleryLayout({
             tripGalleryLayout: tripBannerSelected.value,
         });
-        toast.success("Saved!");
+        toast.success("Saved successfully! Changes may take some time to appear.");
     } catch (error) {
         console.error("Error saving banner selection:", error);
     }
@@ -117,7 +117,7 @@ onBeforeMount(async () => {
                     <div class="max-w-[1200px] px-8 mx-auto">
                         <h1 class="text-3xl text-base-90">Customization</h1>
                         <Subdued>
-                            Select from one of 7 banner layouts for your trip pages. The layout you choose will apply to all trip pages.
+                            Select from one of 7 banner layouts for your tour pages. The layout you choose will apply to all tour pages.
                         </Subdued>
                     </div>
                     <div class="border-t border-base-30 my-6"></div>

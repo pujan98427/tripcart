@@ -17,6 +17,7 @@ class EmailSequenceEmail extends Model
         'agency_id',
         'type',
         'name',
+        'slug',
         'subject',
         'body',
         'is_scheduled',
@@ -31,6 +32,10 @@ class EmailSequenceEmail extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
     }
 
     public function emailLog()

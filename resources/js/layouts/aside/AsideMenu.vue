@@ -24,6 +24,7 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useOnBoardingStore } from "@/store/useOnBoarding";
 import OnboardingToolTip from "@/components/OnboardingToolTip.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
 import LayoutAltSvg from "@/svgs/LayoutAltSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { switchAgency } from "@/services/auth";
@@ -223,6 +224,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
+                activeRoutes: ["booking-report","single-booking-report"],
             },
             {
                 label: "Custom Booking",
@@ -243,10 +245,16 @@ const allMenuItems = [
     },
     {
         type: "LEVEL_1",
+        label: "Customers",
+        icon: UserSvg,
+        to: { name: "customers" },
+       },
+       {
+        type: "LEVEL_1",
         label: "Custom Payment",
         icon: PieChartSvg,
         to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment-create"],
+        activeRoutes: ["custom-payment-create","custom-payment-update"],
     },
     {
         type: "LEVEL_1",

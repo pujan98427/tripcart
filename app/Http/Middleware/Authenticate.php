@@ -12,6 +12,10 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
+        // Redirect to `client.account` route if the guard is 'client'
+        if ($request->routeIs('client.*')) {
+            return route('client.account');
+        }
         return $request->expectsJson() ? null : url('/login');
     }
 }

@@ -23,7 +23,7 @@
                         src="{{ $site_logo }}"
                         alt="Site Logo"
                         width="{{ $site_logo_width }}px;"
-                        height="auto"
+                        height="40px"
                     />
                 </a>
             @endif

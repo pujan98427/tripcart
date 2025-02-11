@@ -649,18 +649,22 @@ function closeModal() {
         <div class="flex items-center justify-end mt-6 space-x-4">
             <Button
                 class="w-full flex items-center justify-center"
-                :loading="cancelLoading"
-                :danger="true"
-                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
+               
+                
+                  @button-clicked="cancellationModalToggle = false"
             >
-                YES
+            No, Keep Subscription
             </Button>
             <Button
                 class="w-full flex justify-center"
-                @button-clicked="cancellationModalToggle = false"
+                :outline="true"
+                 :loading="cancelLoading"
+                @click.prevent="cancelSubscriptionPlan({ cancel: true })"
             >
-                No
+            Cancel Subscription
             </Button>
+            
+            
         </div>
     </Modal>
 </template>

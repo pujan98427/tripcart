@@ -38,7 +38,7 @@
                         @endif
                     @endforeach
                 </p>
-                <strong class=" text-base-90 w-2/4 text-right">{{$currency}}{{ $extraServiceSum }}</strong>
+                <strong class=" text-base-90 w-2/4 text-right">{{$currency}}{{ $keeping->quantity * $keeping->base_price }}</strong>
             </div>
             <div class="flex   bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
@@ -213,7 +213,7 @@
             @endforeach
             @if($booking->customer_note)
                 <div class="mt-6">
-                    <span class="[rgb(var(--base-color-80))] ">Additional Notes</span>
+                    <span class="[rgb(var(--base-color-80))] ">Special Requests/Comments</span>
                     <strong class=" block mt-2">{{ $booking->customer_note }}</strong>
                 </div>
             @endif

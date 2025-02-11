@@ -40,9 +40,9 @@ const displayWhatsAppInfo = ref(false);
 const whatsAppInfo = ref({
     name: "",
     photoId: "",
-    tagline: "",
-    initial_message: "",
-    number: "",
+    tagline: "Need help? Talk to an expert.",
+    initial_message: "Hello, how can I help you?",
+    number: "+1-2345678901",
 });
 
 const validationErrors = ref({
@@ -77,7 +77,6 @@ async function getTripHighlight() {
 async function fetchInquiryForm() {
     try {
         const response = await getFormData();
-        console.log(response.data.data?.whatsAppInfo);
         if (response) {
             customForms.value = response.data.data?.customForms;
             roundOffDiscount.value = response.data.data?.roundOffDiscount;
@@ -85,6 +84,7 @@ async function fetchInquiryForm() {
             const inquiryData = response.data.data?.inquiryForm.form;
             if (response.data.data?.whatsAppInfo){
                 whatsAppInfo.value = response.data.data?.whatsAppInfo;
+                selectedImage.value = response.data.data?.whatsAppInfo.photo;
                 displayWhatsAppInfo.value = whatsAppInfo.value ? true : false;
             }
 
@@ -197,14 +197,17 @@ onBeforeMount(async () => {
                         </div>
 
                         <div class="border-t border-base-30"></div>
-                        <label
-                            class="text-base font-semibold text-base-100 block"
-                        >
-                            Tour Inquiry Lead Form
-                        </label>
-                        <subdued>
-                            Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
-                        </subdued>
+                        <div class="">
+                            <label
+                                class="text-base font-semibold text-base-100 block"
+                            >
+                                Tour Inquiry Lead Form
+                            </label>
+                            <subdued>
+                                Select the lead form you want to display on tour page. Customer can ask your questions about tours using this form.
+                            </subdued>
+
+                        </div>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -252,14 +255,17 @@ onBeforeMount(async () => {
 
                         <!-- sold out form-->
                         <div class="border-t border-base-30"></div>
-                        <label
-                            class="text-base font-semibold text-base-100 block"
-                        >
-                            Sold Out Lead Form
-                        </label>
-                        <subdued>
-                            Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
-                        </subdued>
+                        <div class="">
+                            <label
+                                class="text-base font-semibold text-base-100 block"
+                            >
+                                Sold Out Lead Form
+                            </label>
+                            <subdued>
+                                Select the lead form you want to display instead of "Book Now" button when a tour sold. The lead form will replace "Book Now" button.
+                            </subdued>
+
+                        </div>
                         <div
                             class="flex flex-col items-center tablet-md:flex-row gap-4"
                         >
@@ -424,15 +430,17 @@ onBeforeMount(async () => {
                         </div>
 
                         <template v-if="displayWhatsAppInfo">
+                            <div class="">
+                                <label
+                                    class="text-base font-semibold text-base-100 block"
+                                >
+                                    WhatsApp Quick Help
+                                </label>
+                                <subdued >
+                                    These information display below the pricing section display on the right on the tour page.
+                                </subdued>
 
-                            <label
-                                class="text-base font-semibold text-base-100 block"
-                            >
-                                WhatsApp Quick Help
-                            </label>
-                            <subdued>
-                                These information display below the pricing section display on the right on the tour page.
-                            </subdued>
+                            </div>
                             <div
                                 class="flex flex-col items-center tablet-md:flex-row gap-4"
                             >
@@ -441,14 +449,14 @@ onBeforeMount(async () => {
                                         class="text-sm font-semibold text-base-100 block"
                                         for="email_address"
                                     >
-                                        Agent Name
+                                         Name
                                     </label>
                                 </div>
                                 <div class=" w-full">
                                     <Input
                                         v-model="whatsAppInfo.name"
                                         type="text"
-                                        placeholder="Enter Agent Name"
+                                        placeholder="Sophia Reynolds"
                                     />
                                     <ValidationError :errors="validationErrors['whatsAppInfo.name']" />
                                 </div>
@@ -469,8 +477,13 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.tagline"
                                         type="text"
-                                        placeholder="Enter Tagline"
+                                        placeholder="Need help? Talk to an expert."
                                     />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    A short and catchy sentence that introduces or highlights the contact person’s role or availability, designed to grab attention.
+                                    </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.tagline']" />
                                 </div>
                             </div>
@@ -483,15 +496,20 @@ onBeforeMount(async () => {
                                         class="text-sm font-semibold text-base-100 block"
                                         for="email_address"
                                     >
-                                        Initial Message
+                                        Greeting Message
                                     </label>
                                 </div>
                                 <div class=" w-full">
                                     <Input
                                         v-model="whatsAppInfo.initial_message"
                                         type="text"
-                                        placeholder="Enter Initial Message"
+                                        placeholder="Hello, how can I help you?"
                                     />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    A personalized message displayed to users when they interact with support, welcoming them and setting the tone for assistance.
+                                    </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
                                 </div>
                             </div>
@@ -511,8 +529,13 @@ onBeforeMount(async () => {
                                     <Input
                                         v-model="whatsAppInfo.number"
                                         type="text"
-                                        placeholder="Enter WhatsApp Number"
+                                         placeholder="+1-2345678901"
                                     />
+                                    <span
+                                        class="mt-2 inline-block text-xs text-base-70"
+                                    >
+                                    Please add the phone number with country code like +1-2345679081
+                                    </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.number']" />
                                 </div>
                             </div>
@@ -525,14 +548,14 @@ onBeforeMount(async () => {
                                         class="text-sm font-semibold text-base-100 block"
                                         for="email_address"
                                     >
-                                        Agent Photo
+                                        Photo
                                     </label>
                                 </div>
                                 <div class=" w-full">
                                     <select-file ref="agentImage" class="!z-[9999999]" @file-selected="selectAgentPhoto" />
                                     <div v-if="!selectedImage && displayWhatsAppInfo">
                                         <div
-class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            class="rounded shadow-1 p-4 cursor-pointer text-center border border-base-30 w-full"
                                              @click="$refs.agentImage.openDialog()">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />

@@ -22,7 +22,6 @@ class Paypal extends Payment
     public function processPayment(): string | int
     {
         try {
-
             $currency = BookingService::getCurrencyCode($this->booking, true);
 
             $this->setConfig();
@@ -32,8 +31,7 @@ class Paypal extends Payment
             $accessToken = $this->provider->getAccessToken();
 
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
-
-            $orderAmount = $this->booking->deposit_amount ? $this->booking->deposit_amount : $this->booking->amount;
+            $orderAmount = $this->getPaymentAmount();
             if (Route::current()->parameter('account')) {
                 $response = $this->provider->createOrder([
                     "intent" => "CAPTURE",
@@ -164,10 +162,10 @@ class Paypal extends Payment
 
     private function verifyAmount(array $response): bool
     {
-        $bookingAmount = $this->booking->deposit_amount ?: $this->booking->amount;
+        $bookingAmount = $this->getPaymentAmount();
 
         if (!empty($amountDetail = $response['purchase_units'][0]['payments']['captures'][0])) {
-            if ((float)$amountDetail['amount']['value'] == (float)$bookingAmount) {
+            if (round((float)$amountDetail['amount']['value'], 2) == round((float)$bookingAmount, 2)) {
                 return true;
             }
         }

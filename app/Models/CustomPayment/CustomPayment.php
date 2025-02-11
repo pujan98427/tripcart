@@ -7,6 +7,7 @@ use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CustomPayment extends Model
@@ -26,14 +27,13 @@ class CustomPayment extends Model
     {
         return $this->hasOne(CustomInvoice::class, 'payment_flag', 'payment_flag');
     }
-    public function bookingTraveler(): HasOne
+    public function bookingTravelers(): HasMany
     {
-        return $this->hasOne(CustomBookingTraveler::class, 'payment_code', 'payment_code');
+        return $this->hasMany(CustomBookingTraveler::class, 'payment_code', 'payment_code');
     }
-
-    public function invoiceTraveler(): HasOne
+    public function invoiceTravelers(): HasMany
     {
-        return $this->hasOne(CustomInvoiceTraveler::class, 'payment_code', 'payment_code');
+        return $this->hasMany(CustomInvoiceTraveler::class, 'payment_code', 'payment_code');
     }
     public function scopeFilterByUserAgency($query)
     {

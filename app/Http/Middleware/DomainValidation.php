@@ -19,7 +19,7 @@ class DomainValidation
     {
         $agency = agency();
         if (isDevEnv()) {
-            return $agency?$next($request):Redirect::to(env('APP_URL'));
+            return $agency ? $next($request) : Redirect::to(env('APP_URL'));
         }
         $available_domains = [];
         if ($agency) {
@@ -33,7 +33,7 @@ class DomainValidation
             }
             return $next($request);
         }
-        if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
+        if (str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))) {
             return Redirect::to('/login');
         }
         abort(404);

@@ -40,7 +40,9 @@ class PaymentService
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setPayment($payment->paymentGateway->type->value);
-
+        if ($payment->is_due_payment) {
+            $payment->booking->paying_due_amount = true;
+        }
         $this->payment->setBooking($payment->booking);
 
         return $this->payment->success($request, $payment);

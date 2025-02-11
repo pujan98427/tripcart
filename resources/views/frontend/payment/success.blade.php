@@ -59,14 +59,14 @@
     </style>
 @endpush
 
-@section('title')
+@section("title")
     Payment Success
 @endsection
 
-@section('content')
+@section("content")
     <div class="min-h-full relative pb-16">
         <div class=" ">
-            @livewire('checkout-header')
+            @livewire("checkout-header")
             <!-- flex items-center justify-center -->
             <div
                 class="min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] pt-14 px-4 pb-[calc(56px_+__(var(--checkoutFooterHeight)))]">
@@ -161,7 +161,7 @@
                                                     </span>
                                                     <strong
                                                         class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                                        {{ $currency }}{{ $extraServiceSum }}
+                                                        {{ $currency }}{{ $keeping->quantity * $keeping->base_price }}
                                                     </strong>
                                                 </div>
                                             @endif
@@ -506,7 +506,7 @@
                 <div class="max-w-[603px] mx-auto px-6 mt-6 ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <h3 class="text-tc_2xl leading-[1.5] mb-4">
-                            {{ $translations['Additional Notes'] }}
+                            {{ $translations['Special Requests/Comments'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <p class="mt-6">{{ $customerNote }}</p>

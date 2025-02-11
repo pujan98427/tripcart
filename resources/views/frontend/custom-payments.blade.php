@@ -51,13 +51,32 @@
                                 >
                                     1
                                 </span>
-                                Add Traveller Details
+                                {{ $translations['Add Traveller Details'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
                             ></div>
 
-                            <livewire:custom-traveller-detail />
+                            <livewire:custom-traveller-detail :type="$type" :detail="json_encode($bookingDetail)"/>
+                        </div>
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                        >
+                            <h3
+                                class="text-tc_xl inline-flex items-center gap-4"
+                            >
+                                <span
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                >
+                                    2
+                                </span>
+                                {{ $translations['Special Requests/Comments'] }}
+                            </h3>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            ></div>
+
+                            <livewire:custom-traveller-special-request />
                         </div>
                         <div
                             class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
@@ -76,7 +95,7 @@
                                 <span
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
-                                    2
+                                    3
                                 </span>
                                 {{ $translations["Add Payment Details"] }}
                             </h3>
@@ -288,9 +307,24 @@
                                     @endif
 
                                     <div class="mt-6 booking-button">
-                                        <x-button class="py-3 w-full px-4">
+                                        <x-button class="py-3 w-full px-4" id="paymentButton">
                                             {{ $translations["Book Now"] }}
                                         </x-button>
+                                        <x-button class="py-3 w-full px-4" id="Authorize-net" style="display: none;">{{ $translations['Book Now'] }}</x-button>
+                                        @if ($show_authorize_button)
+                                            <x-button class="py-3 w-full px-4 AcceptUI" id="AcceptUI"
+                                                data-billingaddressoptions="{'show':true, 'required':false}"
+                                                data-apiloginid="{{ $authorize_net_keys['loginId'] }}"
+                                                data-clientkey="{{ $authorize_net_keys['clientKey'] }}"
+                                                data-acceptuiformbtntxt="{{ $translations['Confirm & Pay'] }}"
+                                                data-acceptuiformheadertxt="{{ $translations['Card Information'] }}"
+                                                data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
+                                                data-responsehandler="anetResponseHandler" style="display: none;">
+                                                <input class="hidden" type="text" id="transaction_details"
+                                                    name="transaction_details" />
+                                                {{ $translations['Book Now'] }}
+                                            </x-button>
+                                        @endif
                                     </div>
                                 @endif
                             </div>
@@ -332,7 +366,11 @@
                             class="flex items-center px-8 py-6 border-b border-base-30 mb-6 justify-between z-50 rounded-t-2xl bg-white sticky top-0"
                         >
                             <h3 class="text-tc_2xl text-center">
+                                @if ($type == "custom-booking")
+                                {{ $bookingDetail['trip']['name'] }}
+                                @else
                                 {{ $bookingDetail['title'] }}
+                                @endif
                             </h3>
                             <button
                                 class="text-alert-red hover:opacity-70"
@@ -357,9 +395,124 @@
 
 
 @push('scripts')
+@if (env('APP_DEBUG') == false)
+        <script type="text/javascript" src="https://js.authorize.net/v3/AcceptUI.js" charset="utf-8"
+            id="authorizenet-acceptui-js"></script>
+    @else
+        <script src="https://jstest.authorize.net/v3/AcceptUI.js?ver=79254051" charset="utf-8" id="authorizenet-acceptui-js">
+        </script>
+    @endif
+    <script>
+        const checkoutLoader = document.querySelector('.loader');
+        window.anetResponseHandler = response => {
+            if (response.messages.resultCode === "Error") {
+                var i = 0;
+                while (i < response.messages.message.length) {
+                    alert(
+                        response.messages.message[i].code + ": " +
+                        response.messages.message[i].text
+                    );
+                    i = i + 1;
+                }
+                clearFormData();
+            } else {
+                paymentFormUpdate(response.opaqueData);
+                checkoutLoader.style.display = "flex";
+            }
+        }
+
+        function paymentFormUpdate(opaqueData) {
+            document.querySelector('#paymentButton').style.display = 'block';
+            document.querySelector('#Authorize-net').style.display = 'none';
+            document.querySelector('input[name="transaction_details"]').value = JSON.stringify(opaqueData);
+            document.getElementById('checkout-form').submit();
+        }
+
+        function clearFormData() {
+            document.querySelector('input[name="transaction_details"]').value = '';
+        }
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             reInitializeEditor();
         });
+        // const checkoutLoader = document.querySelector('.loader');
+        function changePaymentMethod(e) {
+            let type = document.querySelector(
+                'input[name="payment_type"]:checked',
+            ).value;
+            if (type=='authorize_net') {
+                if (validationCheck()) {
+                    document.querySelector('#paymentButton').style.display = 'none';
+                    document.querySelector('#Authorize-net').style.display = 'block';
+                }
+            } else {
+                document.querySelector('#Authorize-net').style.display = 'none';
+                document.querySelector('#paymentButton').style.display = 'block';
+            }
+            Livewire.dispatch('change-payment-method', {
+                type: type,
+            });
+        }
+        document.querySelector('#Authorize-net').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (validationCheck()) {
+                document.querySelector('#AcceptUI').click();
+            }
+        });
+
+        function validationCheck() {
+            let isValid = true;
+            const container = document.getElementById('custom-checkout-container');
+
+            // Loop through all forms
+            container.querySelectorAll('form.custom-traveller').forEach((form, index) => {
+                // Select all input and select elements except those with id starting with 'accommodation_'
+                const elements = Array.from(
+                    form.querySelectorAll('input, select')
+                ).filter((element) => {
+                    return !(
+                        element.tagName.toLowerCase() === 'input' &&
+                        element.id.startsWith('accommodation_')
+                    );
+                });
+
+                let firstNameInput = elements.find(el => el.id === `first_name_${index}`);
+                let lastNameInput = elements.find(el => el.id === `last_name_${index}`);
+                let emailInput = elements.find(el => el.id === `email_${index}`);
+
+                let firstNameError = document.getElementById(`error-block-wrapper-first-name-${index}`);
+                let lastNameError = document.getElementById(`error-block-wrapper-last-name-${index}`);
+                let emailError = document.getElementById(`error-block-wrapper-email-${index}`);
+
+                // Validate first name
+                if (!firstNameInput || !firstNameInput.value.trim().length) {
+                    firstNameError.querySelector('#error-title').innerText = 'The first name field is required.';
+                    firstNameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    firstNameError.classList.add('hidden');
+                }
+
+                // Validate last name
+                if (!lastNameInput || !lastNameInput.value.trim().length) {
+                    lastNameError.querySelector('#error-title').innerText = 'The last name field is required.';
+                    lastNameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    lastNameError.classList.add('hidden');
+                }
+
+                // Validate email
+                if (!emailInput || !emailInput.value.trim().length) {
+                    emailError.querySelector('#error-title').innerText = 'The email field is required.';
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+            });
+            return isValid;
+        }
     </script>
 @endpush

@@ -37,6 +37,7 @@ use Jose\Component\Signature\Serializer\JWSSerializerManager;
 use App\Services\PaymentGateway\HBL\ContentEncryptionAlgorithmChecker;
 use Illuminate\Support\Facades\Config;
 use Psr\Http\Message\RequestInterface;
+use App\Services\PaymentGateway\HBL\SecurityData;
 
 abstract class ActionRequest
 {
@@ -72,101 +73,101 @@ abstract class ActionRequest
 
         $this->jwsCompactSerializer = new JWSCompactSerializer();
         $this->jwsBuilder = new JWSBuilder(
-            signatureAlgorithmManager: new AlgorithmManager(
-                algorithms: [
-                    new PS256()
-                ]
-            )
-        );
-        
-        $this->jwsLoader = new JWSLoader(
-            serializerManager: new JWSSerializerManager(
-                serializers: [
-                    new JWSCompactSerializer()
-                ]
-            ),
-            jwsVerifier: new JWSVerifier(
-                signatureAlgorithmManager: new AlgorithmManager(
-                    algorithms: [
-                        new PS256()
-                    ]
-                )
-            ),
-            headerCheckerManager: new HeaderCheckerManager(
-                checkers: [
-                    new AlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWSAlgorithm],
-                        protectedHeader: true
-                    ),
-                ],
-                tokenTypes: [
-                    new JWSTokenSupport(),
-                ]
-            ),
+			new AlgorithmManager(
+				array(
+					new PS256(),
+				)
+			)
         );
 
-        $this->claimCheckerManager = new ClaimCheckerManager(
-            checkers: [
-                new NotBeforeChecker(),
-                new ExpirationTimeChecker(),
-                new AudienceChecker(SecurityData::$AccessToken),
-                new IssuerChecker(["PacoIssuer"]),
-            ]
+        $this->jwsLoader = new JWSLoader(
+			new JWSSerializerManager(
+				array(
+					new JWSCompactSerializer(),
+				)
+			),
+            new JWSVerifier(
+				new AlgorithmManager(
+					array(
+						new PS256(),
+					)
+				)
+			),
+			new HeaderCheckerManager(
+				array(
+					new AlgorithmChecker(
+						array( SecurityData::$JWSAlgorithm ),
+						true
+					),
+				),
+				array(
+					new JWSTokenSupport(),
+				)
+			),
         );
+
+        $this->claimCheckerManager  = new ClaimCheckerManager(
+			array(
+				new NotBeforeChecker(),
+				new ExpirationTimeChecker(),
+				new AudienceChecker( SecurityData::$AccessToken ),
+				new IssuerChecker( array( 'PacoIssuer' ) ),
+			)
+		);
 
         $this->jweCompactSerializer = new JWECompactSerializer();
-        $this->jweBuilder = new JWEBuilder(
-             new AlgorithmManager(
-                algorithms: [
-                    new RSAOAEP()
-                ]
-            ),
-            contentEncryptionAlgorithmManager: new AlgorithmManager(
-                algorithms: [
-                    new A128CBCHS256()
-                ]
-            ),
-            compressionManager: new CompressionMethodManager(
-                methods: []
-            )
-        );
-        $this->jweLoader = new JWELoader(
-            serializerManager: new JWESerializerManager(
-                serializers: [
-                    new JWECompactSerializer(),
-                ]
-            ),
-            jweDecrypter: new JWEDecrypter(
-                new AlgorithmManager(
-                    algorithms: [
-                        new RSAOAEP()
-                    ]
-                ),
-                contentEncryptionAlgorithmManager: new AlgorithmManager(
-                    algorithms: [
-                        new A128CBCHS256()
-                    ]
-                ),
-                compressionMethodManager: new CompressionMethodManager(
-                    methods: [],
-                )
-            ),
-            headerCheckerManager: new HeaderCheckerManager(
-                checkers: [
-                    new AlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWEAlgorithm],
-                        protectedHeader: true
-                    ),
-                    new ContentEncryptionAlgorithmChecker(
-                        supportedAlgorithms: [SecurityData::$JWEEncrptionAlgorithm],
-                        protectedHeader: true
-                    )
-                ],
-                tokenTypes: [
-                    new JWETokenSupport(),
-                ]
-            )
-        );
+        $this->jweBuilder           = new JWEBuilder(
+			new AlgorithmManager(
+				array(
+					new RSAOAEP(),
+				)
+			),
+			new AlgorithmManager(
+				array(
+					new A128CBCHS256(),
+				)
+			),
+			new CompressionMethodManager(
+				array()
+			)
+		);
+        $this->jweLoader            = new JWELoader(
+			new JWESerializerManager(
+				array(
+					new JWECompactSerializer(),
+				)
+			),
+			new JWEDecrypter(
+				new AlgorithmManager(
+					array(
+						new RSAOAEP(),
+					)
+				),
+				new AlgorithmManager(
+					array(
+						new A128CBCHS256(),
+					)
+				),
+				new CompressionMethodManager(
+					array(),
+				)
+			),
+			new HeaderCheckerManager(
+				array(
+					new AlgorithmChecker(
+						array( SecurityData::$JWEAlgorithm ),
+						true
+					),
+					new ContentEncryptionAlgorithmChecker(
+						array( SecurityData::$JWEEncrptionAlgorithm ),
+						true
+					),
+				),
+				array(
+					new JWETokenSupport(),
+				)
+			)
+		);
     }
 
     /**
@@ -209,26 +210,32 @@ abstract class ActionRequest
     {
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jws = $this->jwsBuilder
-            ->create()
-            ->withPayload($payload)
-            ->addSignature($signingKey, [
-                "alg" => SecurityData::$JWSAlgorithm,
-                "typ" => SecurityData::$TokenType,
-            ])
-            ->build();
+			->create()
+			->withPayload( $payload )
+			->addSignature(
+				$signingKey,
+				array(
+					'alg' => SecurityData::$JWSAlgorithm,
+					'typ' => SecurityData::$TokenType,
+				)
+			)
+			->build();
+
 
         //used third-party php jwt framework : https://github.com/web-token/jwt-framework
         $jwe = $this->jweBuilder
-            ->create()
-            ->withPayload($this->jwsCompactSerializer->serialize($jws))
-            ->withSharedProtectedHeader([
-                "alg" => SecurityData::$JWEAlgorithm,
-                "enc" => SecurityData::$JWEEncrptionAlgorithm,
-                "kid" => SecurityData::$EncryptionKeyId,
-                "typ" => SecurityData::$TokenType,
-            ])
-            ->addRecipient($encryptingKey)
-            ->build();
+			->create()
+			->withPayload( $this->jwsCompactSerializer->serialize( $jws ) )
+			->withSharedProtectedHeader(
+				array(
+					'alg' => SecurityData::$JWEAlgorithm,
+					'enc' => SecurityData::$JWEEncrptionAlgorithm,
+					'kid' => SecurityData::$EncryptionKeyId,
+					'typ' => SecurityData::$TokenType,
+				)
+			)
+			->addRecipient( $encryptingKey )
+			->build();
 
         return $this->jweCompactSerializer->serialize($jwe, 0);
     }
@@ -265,7 +272,7 @@ abstract class ActionRequest
             return com_create_guid();
         } else {
             $charId = strtoupper(md5(uniqid(rand(), true)));
-            $hyphen = chr(45);// "-"
+            $hyphen = chr(45); // "-"
             $guid = substr($charId, 0, 8) . $hyphen
                 . substr($charId, 8, 4) . $hyphen
                 . substr($charId, 12, 4) . $hyphen

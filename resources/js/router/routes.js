@@ -209,6 +209,15 @@ let routes = [
         },
     },
     {
+
+        path: "/customers",
+        name: "customers",
+        component: importPageFromDir("Customers", "Index"),
+        meta: {
+            title: "Customers",
+        },
+    },
+    {
         path: "/bookings/custom-booking",
         name: "custom-booking",
         component: importPageFromDir("Booking", "CustomBooking"),

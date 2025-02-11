@@ -14,12 +14,17 @@ use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
+use App\Services\Redis\Agency\RedisService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PriceController extends Controller
 {
+    public function __construct(
+        private readonly RedisService $redisService,
+    ) {}
+
     public function index(string $slug)
     {
         $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
@@ -40,6 +45,10 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('homepage-post-list');
+        $this->redisService->flushAll('homepage-destination-list');
+        $this->redisService->flushAll('homepage-tour-list');
 
         $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
@@ -182,7 +191,10 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
-
+        $this->redisService->flushAll('homepage-activities-list');
+        $this->redisService->flushAll('homepage-post-list');
+        $this->redisService->flushAll('homepage-destination-list');
+        $this->redisService->flushAll('homepage-tour-list');
         // Prepare category mappings in a single query
         $categories = TripPriceCategory::where('agency_id', userAgency('id'))
             ->get(['id', 'slug', 'is_default']);

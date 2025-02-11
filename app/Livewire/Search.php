@@ -293,7 +293,7 @@ class Search extends Component
             $redisService->set("defficulty-levels", $this->difficultyLevels);
             $this->difficultyLevels = $redisService->get("defficulty-levels");
         }
-        
+
 
         if (!blank(request('difficulty'))) {
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
@@ -316,7 +316,7 @@ class Search extends Component
 
     private function applySearch()
     {
-        return Trip::query()
+        $query = Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('agency_id', agency('id'))
             ->where('is_published', true)
@@ -382,6 +382,8 @@ class Search extends Component
             })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
+            $this->handleScrollToTop();
+            return $query;
     }
 
     private function applyDateFilter($query, $year, $month, $endOfMonth, $startOfMonth): void
@@ -438,7 +440,12 @@ class Search extends Component
     {
         
     }
-
+    public function handleScrollToTop()
+    {
+        $this->dispatch('scroll-to-top');
+    }
+    
+    
     public function updated()
     {
         $this->resetPage();
