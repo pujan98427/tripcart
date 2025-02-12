@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use App\Notifications\DuePaymentReminder;
 use Illuminate\Support\Facades\Notification;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 class DuePaymentReminderJob implements ShouldQueue
 {
@@ -107,17 +108,26 @@ class DuePaymentReminderJob implements ShouldQueue
             return;
         }
 
-        DB::table('email_status')->insert([
-            'mailable_id' => $booking['id'],
-            'mailable_type' => 'due_payment_reminder',
-            'sent_at' => now(),
-            'email' => $booking['traveller']['email'],
-        ]);
+        DB::beginTransaction();
 
-        $user = new User();
-        $user->email = $booking['traveller']['email'];
-        $user->name = $booking['traveller']['name'];
+        try {
+            DB::table('email_status')->insert([
+                'mailable_id' => $booking['id'],
+                'mailable_type' => 'due_payment_reminder',
+                'sent_at' => now(),
+                'email' => $booking['traveller']['email'],
+            ]);
 
-        Notification::send($user, new DuePaymentReminder($booking));
+            $user = new User();
+            $user->email = $booking['traveller']['email'];
+            $user->name = $booking['traveller']['name'];
+
+            Notification::send($user, new DuePaymentReminder($booking));
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error sending due payment reminder: ' . $e->getMessage());
+        }
     }
 }
