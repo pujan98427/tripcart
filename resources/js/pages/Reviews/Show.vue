@@ -13,7 +13,7 @@ import TripAdvisorFullSvg from "@/svgs/TripAdvisorFullSvg.vue";
 import TrustPilotFullSvg from "@/svgs/TrustPilotFullSvg.vue";
 import GoogleFullSvg from "@/svgs/GoogleFullSvg.vue";
 import { fetchBasicTours } from "@/services/trip";
-import { fetchPlatformReviews } from "@/services/review";
+import { fetchPlatformReviews, storeTripsByReviewId } from "@/services/review";
 import { formToJSON } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
@@ -23,6 +23,13 @@ import GoogleRating from "./components/GoogleRating.vue";
 // import TripadvisorFullSvg from '@/components/svgs/TripadvisorFullSvg.vue';
 const showDropdown = ref<number | null>(null); 
 
+interface Reviews {
+    data: any[];
+    meta: {
+        total: number;
+        average_rating: number;
+    };
+}
 const loading = ref(true);
 const fetchTours = async () => {
     tripList.value = [];
@@ -40,7 +47,13 @@ const emptyMessage = ref({
     title: "No review available",
 });
 
-const reviews = ref([]);
+const reviews = ref<Reviews>({
+    data: [],
+    meta: {
+        total: 0,
+        average_rating: 0,
+    },
+});
 
 const fetchReviews = async () => {
     try {
@@ -60,12 +73,18 @@ const fetchReviews = async () => {
             }
         }
     } catch (error) {
-        reviews.value = [];
+        reviews.value = {
+            data: [],
+            meta: {
+                total: 0,
+                average_rating: 0,
+            },
+        };
     }
     finally{
         loading.value = false;
         if (
-            reviews.value.data.length < 1 &&
+            reviews.value && reviews.value.data && reviews.value.data.length < 1 &&
             filters.value.search_review.length > 0
         ) {
             emptyMessage.value.title = `${filters.value.search_review} doesn't exist`;
@@ -79,26 +98,36 @@ const filters = ref({
     sort_by: null,
     sort_order: null,
     page: null,
-    perPage: null,
+    perPage: 20,
 });
 
-const selectedTours = ref([]);
 const tripList = ref([]);
 // Close dropdown when clicking outside
-const toggleDropdown = (index: number) => {
+const toggleDropdown = async (index: number) => {
+    //search the review by id
     if (showDropdown.value === index) {
+        const review = reviews.value.data.find((review) => review.id === index);
+        const response = await storeTripsByReviewId({
+            selected_trips: review.selectedTours,
+            rating_review_id: review.id
+        });
         showDropdown.value = null;
     } else {
         showDropdown.value = index;
-        
+
         setTimeout(() => {
             document.addEventListener("click", closeDropdown);
         });
     }
 };
-const closeDropdown = (event: Event) => {
+const closeDropdown = async (event: Event) => {
     const target = event.target as HTMLElement;
     if (!target.closest(".destinationInput ") && !target.closest(".toursDropdown")) {
+        const review = reviews.value.data.find((review) => review.id === showDropdown.value);
+        const response = await storeTripsByReviewId({
+            selected_trips: review.selectedTours,
+            rating_review_id: review.id
+        });
         showDropdown.value = null;
         document.removeEventListener("click", closeDropdown);
     }
@@ -107,74 +136,6 @@ const selectedPlatfrom = ref({
     value_type: "select_platform",
     status: "active",
 });
-const testimonials = ref([
-    {
-        title: "Easy and Stress-Free Vacation Planning",
-        description: [
-            "TripCart made our vacation planning so easy and stress-free. We found the best deals and had an amazing time! Highly recommend using TripCart for all your travel needs.",
-        ],
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Emily Johnson",
-        date: "July 15, 2023",
-        platform: "tripadvisor",
-        selectedTours: []
-    },
-    {
-        title: "Discovering Hidden Gems", 
-        description: [
-            "Thanks to TripCart, we discovered hidden gems we would have never found on our own. The customer service was exceptional and very responsive.",
-        ],
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Michael Brown",
-        date: "August 10, 2023",
-        platform: "google",
-        selectedTours: []
-    },
-    {
-        title: "Spot-On Recommendations",
-        description: [
-            "TripCart's recommendations were spot on. We had the best vacation ever! The booking process was seamless and very user-friendly.",
-        ],
-        image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Sarah Wilson", 
-        date: "September 5, 2023",
-        platform: "trustpilot",
-        selectedTours: []
-    },
-    {
-        title: "Time and Money Saver",
-        description: [
-            "We saved so much money and time using TripCart. Everything was perfectly organized. Will definitely use TripCart again for our next trip.",
-        ],
-        image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "David Lee",
-        date: "October 20, 2023",
-        platform: "tripadvisor",
-        selectedTours: []
-    },
-    {
-        title: "Unforgettable Travel Experience",
-        description: [
-            "TripCart provided us with an unforgettable travel experience. The itinerary was perfect. The app is very intuitive and easy to use.",
-        ],
-        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Laura Martinez",
-        date: "November 12, 2023",
-        platform: "google",
-        selectedTours: []
-    },
-    {
-        title: "Successful Family Trip",
-        description: [
-            "Our family trip was a huge success thanks to TripCart. Everything went smoothly. The travel tips and guides were very helpful.",
-        ],
-        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "James Anderson",
-        date: "December 1, 2023",
-        platform: "trustpilot",
-        selectedTours: []
-    },
-]);
 onUnmounted(() => {
     document.removeEventListener("click", closeDropdown);
 });
@@ -214,7 +175,14 @@ function paginationData(pagination_param, page_no) {
             break;
     }
 }
-
+const sortedTripList = (selectedTours, trips) => {
+    return [...trips].sort((a, b) => {
+        const aSelected = selectedTours.includes(a.slug);
+        const bSelected = selectedTours.includes(b.slug);
+        if (aSelected === bSelected) return 0;
+        return aSelected ? -1 : 1;
+    });
+};
 </script>
 <template>
     <div class="">
@@ -226,7 +194,7 @@ function paginationData(pagination_param, page_no) {
                     <label class="text-sm block text-base-100 font-medium"
                         >Average Score</label
                     >
-                    <strong class="text-2xl block mt-2 font-bold">4.8</strong>
+                    <strong class="text-2xl block mt-2 font-bold">{{ reviews.meta.average_rating }}</strong>
                 </div>
                 <div
                     class="bg-primary-100/[0.08] text-primary-100 w-12 rounded-full flex items-center justify-center h-12"
@@ -239,7 +207,7 @@ function paginationData(pagination_param, page_no) {
                     <label class="text-sm block text-base-100 font-medium"
                         >Total Reviews</label
                     >
-                    <strong class="text-2xl block mt-2 font-bold">732</strong>
+                    <strong class="text-2xl block mt-2 font-bold">{{ reviews.meta.total }}</strong>
                 </div>
                 <div
                     class="bg-alert-error/[0.08] text-alert-error w-12 rounded-full flex items-center justify-center h-12"
@@ -333,12 +301,7 @@ function paginationData(pagination_param, page_no) {
         </div>
 
         <div class="mt-8" v-else>
-            <EmptyCase
-                v-if="reviews.data?.length < 1 && !loading"
-                :title="emptyMessage.title"
-            >
-            </EmptyCase>
-            <div class="space-y-5 gap-6" v-else>
+            <div class="space-y-5 gap-6" v-if="reviews.data && reviews.data.length > 0">
                 <div
                     v-for="(review, index) in reviews.data"
                     :key="review.id"
@@ -364,9 +327,9 @@ function paginationData(pagination_param, page_no) {
                                         class="flex items-center mt-0.5 space-x-2 divide-x-[1px] divide-solid divide-base-30"
                                     >
                                         <span class="relative">
-                                            <GoogleRating v-if="review.type === 'google'" :rating="review.rating"/>
-                                            <TripadvisorRating v-if="review.type === 'tripadvisor'" :rating="review.rating"/>
-                                            <TrustpilotRating v-if="review.type === 'trustpilot'" :rating="review.rating"/>
+                                            <GoogleRating v-if="review.type === 'google'" :rating="parseFloat(review.rating)"/>
+                                            <TripadvisorRating v-if="review.type === 'tripadvisor'" :rating="parseFloat(review.rating)"/>
+                                            <TrustpilotRating v-if="review.type === 'trustpilot'" :rating="parseFloat(review.rating)"/>
                                         </span>
                                         <div
                                             class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
@@ -384,7 +347,7 @@ function paginationData(pagination_param, page_no) {
                                         @click="toggleDropdown(review.id)"
                                     >
                                         <p class="text-base-70 text-sm inline-flex items-center gap-2 font-semibold">
-                                            <span class="" :class="review.trips && review.trips.length > 0 ? 'text-alert-yellow' : 'text-base-50'">
+                                            <span class="" :class="review.selectedTours && review.selectedTours.length > 0 ? 'text-alert-yellow' : 'text-base-50'">
                                                 <StarSvg />
                                             </span>
                                             Add To Tours
@@ -412,7 +375,7 @@ function paginationData(pagination_param, page_no) {
                                            v-if="showDropdown === review.id"
                                             class="overflow-y-auto toursDropdown max-w-[480px]  overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full right-0 max-h-[332px] bg-white mt-1 w-max rounded-lg z-[9999]"
                                         >
-                                            <div v-for="(trip, index) in tripList" :key="index" class="">
+                                            <div v-for="(trip, index) in sortedTripList(review.selectedTours, tripList)" :key="index" class="">
                                                 <label
                                                     class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
                                                     :for="trip.slug"
@@ -465,6 +428,11 @@ function paginationData(pagination_param, page_no) {
                     </div>
                 </div>
             </div>
+            <EmptyCase
+                v-else
+                :title="emptyMessage.title"
+            >
+            </EmptyCase>
         </div>
     </div>
     <Pagination

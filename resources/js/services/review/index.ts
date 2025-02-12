@@ -14,3 +14,8 @@ export async function fetchPlatformReviews(payload)
 {
     return await Api().get("/rating-reviews", {params:payload});
 }
+
+export async function storeTripsByReviewId(payload)
+{
+    return await Api().post("/rating-reviews/assign-trips-to-review", payload);
+}

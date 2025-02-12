@@ -10,13 +10,13 @@ const props = defineProps({
 });
 </script>
 <template>
-    <span class="whitespace-nowrap text-base-30 -space-x-[4px]">
+    <span class="whitespace-nowrap text-base-30">
         <span v-for="i in 5" :key="i" class="inline-block align-middle">
             <StarSvg />
         </span>
     </span>
     <span
-        class="absolute top-0 left-0 -space-x-[4px] overflow-hidden whitespace-nowrap text-[#FEC84B]"
+        class="absolute top-0 left-0 overflow-hidden whitespace-nowrap text-[#FEC84B]"
             :style="{
                 width: `${(props.rating / 5) * 100}%`
             }"

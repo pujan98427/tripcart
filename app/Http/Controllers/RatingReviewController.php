@@ -15,7 +15,13 @@ class RatingReviewController extends Controller
 
     public function index()
     {
-        return RatingReviewResource::collection(RatingReview::filteredRatingReviewList());
+        $averageRating = RatingReview::where('agency_id', userAgency('id'))->avg('rating');
+        $meta = [
+            'average_rating' => $averageRating
+        ];
+        return RatingReviewResource::collection(RatingReview::filteredRatingReviewList())->additional([
+            'meta' => $meta
+        ]);
     }
 
     public function assignToTrip(Request $request)
@@ -79,4 +85,20 @@ class RatingReviewController extends Controller
             ], 500);
         }
     }
-} 
+    //the above function is used to assign the reviews to the trip
+    //the below function is used to assign the trips from the review
+    public function storeTripsByReviewId(Request $request)
+    {
+        $request->validate([
+            'rating_review_id' => 'required'
+        ]);
+        $ratingReview = RatingReview::findOrFail($request->rating_review_id);
+        foreach ($request->selected_trips as $trip_slug) {
+            $trip = Trip::where('slug', $trip_slug)->where('agency_id', userAgency('id'))->first();
+            $trip->ratingReviews()->sync($ratingReview);
+        }
+        return response()->json([
+            'message' => 'Trips assigned successfully'
+        ]);
+    }
+}
