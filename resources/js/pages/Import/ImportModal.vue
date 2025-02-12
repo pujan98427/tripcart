@@ -3,7 +3,7 @@ import Modal from "@/components/Modal.vue";
 import ImportURL from "./ImportURL.vue";
 import ImportDataCount from "./ImportDataCount.vue";
 import ImportProgress from "./ImportProgress/index.vue";
-import { ExclamationTriangleIcon } from "@heroicons/vue/24/outline";
+import FinalModal from "./FinalModal.vue";
 import { ref } from "vue";
 
 const props = defineProps({
@@ -31,12 +31,20 @@ const steps = ref([
         label: "Import Progress",
         component: ImportProgress,
     },
+    {
+        label: "Finalizing",
+        component: FinalModal,
+    },
 ]);
 
 const emit = defineEmits(["close"]);
 
 const nextStep = () => {
     step.value++;
+};
+
+const restartImport = () => {
+    step.value = 1;
 };
 
 const handleClose = () => {
@@ -58,34 +66,22 @@ const handleClose = () => {
             <Modal
                 :max-height="'max-height-auto'"
                 :overflow-true="'overflow-y-hidden'"
+                :max-width="'max-w-[760px]'"
                 :title="
-                    importType === 'wp-travel-engine'
-                        ? 'WP Travel Engine'
-                        : 'WordPress Post & Page'
+                    step !== 4
+                        ? importType === 'wp-travel-engine'
+                            ? 'WP Travel Engine'
+                            : 'WordPress Post & Page'
+                        : ''
                 "
                 @close-modal="handleClose"
             >
-                <div class="border-b border-base-20 pb-6 mb-6">
+                <div v-if="step !== 4" class="border-b border-base-20 pb-6 mb-6">
                     <p class="text-base-70 text-sm font-normal leading-7 mt-1">
                         Seamlessly import your WordPress content into Tripcart.
                     </p>
-                    <div
-                        v-if="step === 3"
-                        class="rounded-xl border border-alert-yellow p-4 bg-[#F790090F] mt-4"
-                    >
-                        <div class="flex gap-4">
-                            <ExclamationTriangleIcon
-                                class="h-6 w-6 text-alert-yellow"
-                            />
-                            <p class="text-base text-base-100 leading-6">
-                                <span class="font-semibold">Warning: </span>
-                                Closing this window may cause the import to
-                                fail. Please wait until the process is complete.
-                            </p>
-                        </div>
-                    </div>
                 </div>
-                <component :is="steps[step - 1].component" @next="nextStep" />
+                <component :is="steps[step - 1].component" @next="nextStep" @restart="restartImport" @close-modal="handleClose" />
             </Modal>
         </transition>
     </div>

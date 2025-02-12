@@ -3,7 +3,8 @@ import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
-const emit = defineEmits(["next"]);
+const emit = defineEmits(["next", "close-modal"]);
+
 </script>
 
 <template>
@@ -22,6 +23,7 @@ const emit = defineEmits(["next"]);
     <div class="flex justify-between">
         <button
             class="flex items-center text-sm font-medium hover:text-primary-100 gap-2 text-base-100 leading-6"
+            @click="emit('close-modal')"
         >
             <span class="bg-base-20 rounded-lg p-1.5">
                 <ArrowLeftSvg class="w-4 h-4" />
