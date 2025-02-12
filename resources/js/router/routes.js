@@ -485,6 +485,15 @@ let routes = [
             title: "Update Coupon",
         },
     },
+    {
+        path: "/import-design",
+        name: "import-design",
+        component: importPageFromDir("Import", "index"),
+        meta: {
+            title: "Import Design",
+            auth: true,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];
