@@ -26,8 +26,12 @@ import {
     getFeatureWithRedirection,
     storeFeature,
     deleteMultiRedirection,
+    bulkImportRedirections,
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
+import Modal from "@/components/Modal.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
 
 const currentIndex = ref(0);
 const toast = createToaster();
@@ -42,6 +46,14 @@ const showDeleteModal = ref(false);
 const isAllSelected = ref(false);
 const addBtnLabel = ref("Add Redirection");
 const emptyMessage = ref("No Redirections");
+
+// Bulk Import Modal related variables
+const showBulkImportModal = ref(false);
+const isBulkImporting = ref(false);
+const allBulkImportRedirections = ref([]);
+const csvFile = ref(null);
+const bulkImportError = ref(null);
+
 
 const debounceFn = useDebounceFn(() => {
     getRedirections();
@@ -234,6 +246,42 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
+/*
+* Bulk Import Modal
+*/
+function closeBulkImportModal() {
+    allBulkImportRedirections.value = [];
+    document.body.classList.remove("overflow-hidden");
+    bulkImportError.value = null;
+    showBulkImportModal.value = false;
+}
+
+async function getBulkImportRedirections() {
+    isBulkImporting.value = true;
+    const importedFiles = csvFile.value.files;
+    try {
+        const formData = { file: importedFiles[0] };
+        const response = await bulkImportRedirections(formData, { headers: { "Content-Type": "multipart/form-data" } });
+        allBulkImportRedirections.value = response.data.data ?? allBulkImportRedirections.value;
+        getRedirections();
+        toast.success("Imported successfully");
+        closeBulkImportModal();
+    } catch (error) {
+        bulkImportError.value = error?.response?.data?.errors?.file ?? ["Invalid CSV file format."];
+        toast.error("Error while importing redirections");
+    }finally{
+        isBulkImporting.value = false;
+    }
+}
+
+function saveAllRedirections() {
+    console.log("saveAllRedirections");
+}
+
+function removeBulkImportRedirection(index) {
+    allBulkImportRedirections.value.splice(index, 1);
+}
+
 </script>
 
 <template>
@@ -256,7 +304,18 @@ function paginationData(pagination_param, page_no) {
                         <div
                             class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
-                        <h2 class="text-3xl text-base-90">Add New Redirection</h2>
+                        <div class="flex justify-between items-center text-base-90 font-medium">
+                            <h2 class="text-3xl">Add New Redirection</h2>
+                            <Button
+                                classes=" gap-2 inline-flex    text-sm"
+                                @click="showBulkImportModal = true"
+                            >
+                                <span class="inline-flex">
+                                    <AddSvg />
+                                </span>
+                                Import in Bulk 
+                            </Button>
+                        </div>
                         <div class="border-t border-base-30 my-6"></div>
 
                         <form @submit.prevent="addRedirection" class="space-y-8">
@@ -521,6 +580,158 @@ function paginationData(pagination_param, page_no) {
 
                     </div>
                 </div>
+                <transition
+                    enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                >
+                    <Modal
+                        v-if="showBulkImportModal"
+                        title="Import Redirections in Bulk"
+                        :max-height="'max-h-auto'"
+                        :overflow-true="'overflow-y-hidden'"
+                        @close-modal="closeBulkImportModal"
+                    >
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="">
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-2">
+                                    <p>
+                                        Refer to this step by step guide to import redirections.
+                                    </p>
+                                </div>
+                                <form class="bg-white sticky top-0 z-10" @submit.prevent="saveAllRedirections">
+                                    <input id="bulk-import-redirection" ref="csvFile" :disabled="isBulkImporting" type="file" name="bulk-import-redirection" accept=".csv" style="display: none" @change="getBulkImportRedirections" />
+                                    
+                                    <label 
+                                        for="bulk-import-redirection" 
+                                        @dragover.prevent="() => {}"
+                                        @dragleave.prevent="() => {}"
+                                    >
+                                        <div  class="rounded-lg py-14 cursor-pointer text-center border border-base-30 w-full">
+                                            <span v-if="isBulkImporting" class="inline-block text-center text-primary-100"><SpinnerSvg1/></span>
+                                            <span v-else class="inline-block text-center text-primary-100"><UploadSvg /></span>
+                                            <p class="text-sm mt-3">
+                                                <span class="font-semibold text-primary-100">Upload the CSV file</span>
+                                            </p>
+                                        </div>
+                                        <ValidationError :errors="bulkImportError" />
+                                    </label>
+
+                                    <div v-if="allBulkImportRedirections.length > 0">
+                                        <div class="overflow-y-auto max-h-60">
+                                            <table class="w-full rounded-lg mt-4">
+                                                <thead class="w-full">
+                                                    <tr class="rounded-t-2xl bg-base-10">
+                                                        <th
+                                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                                        >
+                                                            <span
+                                                                class="inline-flex items-center gap-1"
+                                                                >From
+                                                            </span>
+                                                        </th>
+                                                        <th
+                                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                                        >
+                                                        To
+                                                        </th>
+                                                        <th
+                                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                                        >
+                                                        Type
+                                                        </th>
+                                                        <th
+                                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                                        >
+                                                            Actions
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="w-full">
+                                                    <template
+                                                        v-for="(redirect, index) in allBulkImportRedirections"
+                                                        :key="index"
+                                                    >
+                                                        <tr
+                                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                                        >
+                                                            <td
+                                                                class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px]  relative  text-sm text-base-100 text-left align-middle"
+                                                            >
+                                                                <span
+                                                                    class="inline-block"
+                                                                >
+                                                                    <a
+                                                                        :href="redirect.from"
+                                                                        target="_blank"
+                                                                        class=" hover:text-primary-100 cursor-pointer"
+                                                                    >
+                                                                    {{ redirect.from }}
+                                                                    </a>
+                                                                </span>
+                                                            </td>
+
+                                                            <td class="px-6 py-4 text-sm">
+                                                                <a
+                                                                    :href="redirect.to"
+                                                                    target="_blank"
+                                                                    class=" hover:text-primary-100 cursor-pointer"
+                                                                >
+                                                                {{ redirect.to }}
+                                                                </a>
+                                                            
+                                                            </td>
+                                                            <td class="px-6 py-4 text-base-60 text-sm">
+                                                                
+                                                                {{ redirect.type.name  }}
+                                                                type
+                                                                
+                                                            </td>
+
+                                                            <td
+                                                                class="px-6 py-4 text-center whitespace-nowrap"
+                                                            >
+                                                                <span
+                                                                    class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                                    @click="removeBulkImportRedirection(index)"
+                                                                >
+                                                                    <DeleteSvg />
+                                                                    <span
+                                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                                                                    >
+                                                                        <span
+                                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                        ></span>
+                                                                        Delete
+                                                                    </span>
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+
+                                     <Button
+                                        type="submit"
+                                        classes=" gap-2 inline-flex mt-4  text-sm"
+                                    >
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                                        Import
+                                    </Button>
+                                </form>
+                            </div>
+                        </div>
+                    </Modal>
+                </transition>
             </section>
         </main>
     </Layout>

@@ -24,3 +24,8 @@ export async function deleteMultiRedirection(redirects)
 {
     return await Api().post("/features/redirection/multi-delete", { redirect: redirects });
 }
+
+export async function bulkImportRedirections(params, config)
+{
+    return await Api().post("/features/redirection/bulk-import", params, config);
+}

@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Services\Feature;
+
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+
+class BulkImportRedirectionService
+{
+    // Parse CSV file and return an array of redirections
+    public static function parseCsv(UploadedFile $file): array
+    {
+        $data = [];
+        $handle = fopen($file->getPathname(), "r");
+        if ($handle !== false) {
+            $header = fgetcsv($handle); // Read the first row as header
+            if (is_string($header[0])) { // Check if the first element is a string
+                $header = explode(',', $header[0]); // Split the string into an array
+            }
+            if ($header === ['from', 'to']) { // Ensure valid CSV format
+                while (($row = fgetcsv($handle)) !== false) {
+                    if (is_string($row[0])) { // Handle when $row is a string
+                        $row = explode(',', $row[0]); // Split the string into an array
+                    }
+                    $data[] = [
+                        'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
+                        'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
+                        'type' => [
+                            'name'=> "301 - Permanent Redirect",
+                            'value'=> "301" 
+                        ]
+                    ];
+                }
+            }
+            fclose($handle);
+        }
+
+        return $data;
+    }
+
+    // Validate a single redirection
+    public static function validateSingleRedirection(array $redirection, $agency, $allFromUrls, $allToUrls): bool
+    {
+        $rules = [
+            'from' => [
+                'required',
+                'url',
+                'max:150',
+            ],
+            'to' => [
+                'required',
+                'url',
+                'max:150',
+            ],
+        ];
+
+        // Run validation
+        $validator = Validator::make($redirection, $rules);
+
+        // Return true if validation passes, otherwise false
+        return !$validator->fails();
+    }
+    
+    // Validate all redirections as required
+    public static function validateAllRedirections($redirections) : array
+    {
+        $errorIndex = [];
+        $agency = userAgency();
+        $feature = $agency->feature;
+        $allFromUrls = [];
+        $allToUrls = [];
+        if($feature){
+            $allFromUrls = $feature->redirections()->pluck('from')->toArray();
+            $allToUrls = $feature->redirections()->pluck('to')->toArray();
+        }
+        foreach ($redirections as $index => $redirection) {
+            $fromUrl = parse_url($redirection['from'])['host'] ?? null;
+
+            if(!$fromUrl){
+                $errorIndex[] = $index;
+                continue;
+            }
+            $areRedirectionUrlsValid = self::validateSingleRedirection($redirection, $agency, $allFromUrls, $allToUrls);
+
+            if(!$areRedirectionUrlsValid){
+                $errorIndex[] = $index;
+                continue;
+            }
+
+            // Avoid the infinite loop and duplicate redirections
+            $additionalUrlValidation = !in_array($redirection['from'], $allFromUrls) && ($redirection['from'] !== $redirection['to']) && !in_array($redirection['to'], $allFromUrls) && !in_array($redirection['from'], $allToUrls);
+
+            if(!$additionalUrlValidation){
+                $errorIndex[] = $index;
+                continue;
+            }
+
+            // To ensure the redirection's from url is the same as the agency's domain
+            $userCustomDomain = $agency->has_custom_domain ? $agency->custom_domain : null;
+            if ($userCustomDomain) {
+                $expectedUrl = parse_url($redirection['from'])['scheme'] . '://' . $fromUrl;
+                if ($expectedUrl !== $userCustomDomain) {
+                    $errorIndex[] = $index;
+                }
+            } else {
+                $hostParts = explode('.', $fromUrl);
+                if ($hostParts[0] !== $agency->domain) {
+                    $errorIndex[] = $index;
+                }
+            }
+        }
+        return [
+            'errorIndex' => $errorIndex,
+            'redirections' => $redirections
+        ];
+    }
+}

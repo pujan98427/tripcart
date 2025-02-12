@@ -447,6 +447,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/', [FeatureController::class, 'store']);
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+        Route::post('/redirection/bulk-import', [FeatureController::class, 'bulkImportRedirections']);
     });
 
     /**
