@@ -7,10 +7,12 @@ import WPTravelEngineSvg from "@/svgs/WPTravelEngineSvg.vue";
 import WordPressSvg from "@/svgs/WordPressSvg.vue";
 import Button from "@/components/Button.vue";
 import ImportModal from "./ImportModal.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import { useImportStore } from "@/store/import.store";
 
+const importStore = useImportStore();
 const showImportModal = ref(false);
-const importType = ref(null);
+const importTypeModel = ref("wp-post-page");
 const importOptions = [
     {
         type: "wp-post-page",
@@ -28,8 +30,12 @@ const importOptions = [
 ];
 
 const changeImportType = (index) => {
-    importType.value = importOptions[index];
+    importStore.importType = importOptions[index];
+    importTypeModel.value = importOptions[index].type;
 };
+onMounted(() => {
+    importStore.importType = importOptions[0];
+});
 </script>
 
 <template>
@@ -59,7 +65,7 @@ const changeImportType = (index) => {
                             <RadioHiddenToggle
                                 :name="'import-type'"
                                 :value="option.type"
-                                v-model="importType"
+                                v-model="importTypeModel"
                                 @click.prevent="changeImportType(index)"
                                 class="border-base-20 rounded-xl"
                             >
@@ -92,7 +98,6 @@ const changeImportType = (index) => {
                 </div>
                 <ImportModal
                     :show="showImportModal"
-                    :import-type="importType"
                     @close="showImportModal = false"
                 />
             </section>

@@ -3,9 +3,24 @@ import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import { useImportStore } from "@/store/import.store";
 
-const emit = defineEmits(["next", "close-modal"]);
 const websiteUrl = ref("");
+const importStore = useImportStore();
+const props = defineProps({
+    loading: {
+        type: Boolean,
+        default: false,
+    },
+});
+const emit = defineEmits(["next", "close-modal", "check-url"]);
+const checkUrl = async () => {
+    emit("next");
+    const trimmedUrl = new URL(websiteUrl.value);
+    importStore.websiteUrl = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
+    await importStore.dispatchFetchPosts();
+    await importStore.dispatchFetchPages();
+};
 </script>
 
 <template>
@@ -37,7 +52,7 @@ const websiteUrl = ref("");
             </span>
             Back
         </button>
-        <Button @click="emit('next', websiteUrl)">
+        <Button @click="checkUrl" :loading="props.loading">
             Proceed to Next Step
         </Button>
     </div>
