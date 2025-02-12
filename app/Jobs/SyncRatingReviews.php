@@ -31,35 +31,38 @@ class SyncRatingReviews implements ShouldQueue
     {
         try {
             \DB::beginTransaction();
-            
+
             // Delete existing rating reviews for the agency
             RatingReview::where('agency_id', $this->agency->id)->delete();
-            
+
             if ($this->agency->review->show_google_review) {
                 $googleReviews = $reviewService->fetchGoogleReviews(
                     $this->agency->review->google_place_id,
-                    $this->agency->review->rapid_api_key
+                    $this->agency->review->rapid_api_key,
+                    true
                 );
-                
+
                 if ($googleReviews) {
-                    $google_reviews = $googleReviews['data']['reviews'];
-                    foreach ($google_reviews as $google_review) {
-                        $ratingReview = RatingReview::create([
-                            'type' => ReviewType::GOOGLE,
-                            'agency_id' => $this->agency->id,
-                            'username' => $google_review['user_name'],
-                            'rating' => $google_review['review_rate'],
-                            'title' => null,
-                            'description' => $google_review['review_text'],
-                            'user_avatar' => $google_review['user_avatar'] ?? null,
-                            'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
-                        ]);
-                        if (array_key_exists("review_photos", $google_review)) {
-                            foreach ($google_review["review_photos"] as $photo) {
-                                RatingReviewImage::create([
-                                    'rating_review_id' => $ratingReview->id,
-                                    'image_path' => $photo,
-                                ]);
+                    $google_reviews = $googleReviews;
+                    foreach ($google_reviews as $reviews) {
+                        foreach ($reviews as $google_review) {
+                            $ratingReview = RatingReview::create([
+                                'type' => ReviewType::GOOGLE,
+                                'agency_id' => $this->agency->id,
+                                'username' => $google_review['user_name'],
+                                'rating' => $google_review['review_rate'],
+                                'title' => null,
+                                'description' => $google_review['review_text'],
+                                'user_avatar' => $google_review['user_avatar'] ?? null,
+                                'review_time' => Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("Y-m-d H:i:s"),
+                            ]);
+                            if (array_key_exists("review_photos", $google_review)) {
+                                foreach ($google_review["review_photos"] as $photo) {
+                                    RatingReviewImage::create([
+                                        'rating_review_id' => $ratingReview->id,
+                                        'image_path' => $photo,
+                                    ]);
+                                }
                             }
                         }
                     }
@@ -69,7 +72,8 @@ class SyncRatingReviews implements ShouldQueue
             if ($this->agency->review->show_tripadvisor_review) {
                 $tripadvisorReviews = $reviewService->fetchTripadvisorReviews(
                     $this->agency->review->tripadvisor_business_url,
-                    $this->agency->review->rapid_api_key
+                    $this->agency->review->rapid_api_key,
+                    true
                 );
                 
                 if ($tripadvisorReviews) {
@@ -100,11 +104,11 @@ class SyncRatingReviews implements ShouldQueue
             if ($this->agency->review->show_trustpilot_review) {
                 $trustpilotReviews = $reviewService->fetchTrustPilotReviews(
                     $this->agency->review->trustpilot_business_url,
-                    $this->agency->review->rapid_api_key
+                    $this->agency->review->rapid_api_key,
+                    true
                 );
-                
                 if ($trustpilotReviews) {
-                    $trustpilot_reviews = $trustpilotReviews['data']['reviews'];
+                    $trustpilot_reviews = $trustpilotReviews['data'];
                     foreach ($trustpilot_reviews as $trustpilot_review) {
                         if (array_key_exists("consumer_image", $trustpilot_review)) {
                             $image = $trustpilot_review["consumer_image"];
