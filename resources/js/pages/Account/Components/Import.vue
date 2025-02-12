@@ -7,7 +7,11 @@ import { useAccountStore } from "@/store/account.store";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import { importWordpressPosts } from "@/services/import";
+import {
+    importWordpressPosts,
+    importWordpressPages,
+    importWordpressTrips,
+} from "@/services/import";
 import { url } from "@vuelidate/validators";
 
 const store = useAccountStore();
@@ -24,74 +28,95 @@ const post_url = ref("");
 const enablePostImport = ref(false);
 const buttonLabel = ref("Import");
 const totalPostsData = ref([]);
+const totalPostsCount = ref(0);
+
+const totalPagesData = ref([]);
+const totalPagesCount = ref(0);
+
+const totalTripsData = ref([]);
+const totalTripsCount = ref(0);
+
 const importProgress = ref(0);
 
 async function checkEndpoint(e) {
+    loading.value = true;
+
     importProgress.value = 0;
     successMessage.value.post_url = "";
     enablePostImport.value = false;
     buttonLabel.value = "Fetching...";
-    const target = e.target as HTMLInputElement;
-    const url = target.value;
+
+    const url = post_url.value;
     if (!url) {
+        this.loading = false;
+        this.buttonLabel = "Import";
+
         return;
     }
-    loading.value = true;
-    const urlPattern = /\/wp-json\/wp\/v2\/posts\/?.*$/;
-    if (!urlPattern.test(url)) {
-        validationErrors.value = <ImportUrl>{
-            post_url: ["Invalid URL format"],
-        };
-        loading.value = false;
-        return;
-    } else {
-        validationErrors.value = <ImportUrl>{};
-        try {
-            let allPosts = [];
-            let page = 1;
-            let totalPages = 1;
-            let postCount = 0;
-
-            do {
-                const response = await fetch(
-                    `${url}?per_page=100&page=${page}`,
-                );
-                if (!response.ok) break;
-
-                const posts = await response.json();
-                allPosts = allPosts.concat(posts);
-
-                totalPages = parseInt(
-                    response.headers.get("X-WP-TotalPages"),
-                    10,
-                );
-                postCount = parseInt(response.headers.get("X-WP-Total"));
-
-                page++;
-            } while (page <= totalPages);
-
-            if (postCount !== 0) {
-                enablePostImport.value = true;
-                successMessage.value.post_url = `Successfully fetched ${postCount} posts`;
-            }
-
-            totalPostsData.value = allPosts;
-        } catch (error) {
-            validationErrors.value = <ImportUrl>{
-                post_url: ["Failed to fetch data from the endpoint"],
-            };
-            toast.error("Failed to fetch data from the endpoint");
-        } finally {
-            loading.value = false;
-            buttonLabel.value = "Import";
+    const trimmedUrl = new URL(url);
+    const rootDomain = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
+    const postEndpoint = `${rootDomain}/wp-json/tripcart/v1/posts`;
+    const pageEndpoint = `${rootDomain}/wp-json/tripcart/v1/pages`;
+    const tripEndpoint = `${rootDomain}/wp-json/tripcart/v1/trips`;
+    try {
+        await fetchPosts(postEndpoint);
+        await fetchPages(pageEndpoint);
+        await fetchTrips(tripEndpoint);
+        if (totalPostsCount.value !== 0) {
+            successMessage.value.post_url = `Successfully fetched ${totalPostsCount.value} posts, ${totalPagesCount.value} pages and ${totalTripsCount.value} trips`;
         }
+        enablePostImport.value = true;
+        validationErrors.value = <ImportUrl>{};
+    } catch (error) {
+        validationErrors.value = <ImportUrl>{
+            post_url: ["Failed to fetch data from the endpoint"],
+        };
+        toast.error("Failed to fetch data from the endpoint");
+    } finally {
+        loading.value = false;
+        buttonLabel.value = "Import";
     }
 }
 
-async function importPosts() {
+const fetchPosts = async (url) => {
+    let posts = [];
+    const response = await fetch(`${url}`);
+    posts = await response.json();
+    totalPostsData.value = posts;
+    totalPostsCount.value = posts.length;
+};
+
+const fetchPages = async (url) => {
+    let pages = [];
+    const response = await fetch(`${url}`);
+    pages = await response.json();
+    totalPagesData.value = pages;
+    totalPagesCount.value = pages.length;
+};
+
+const fetchTrips = async (url) => {
+    let trips = [];
+    const response = await fetch(`${url}`);
+    trips = await response.json();
+    totalTripsData.value = trips;
+    totalTripsCount.value = trips.length;
+};
+
+const importData = async () => {
     loading.value = true;
     enablePostImport.value = false;
     buttonLabel.value = "Importing...";
+
+    await importPosts();
+    await importPages();
+    await importTrips();
+
+    loading.value = false;
+    enablePostImport.value = true;
+    buttonLabel.value = "Import";
+};
+
+async function importPosts() {
     const posts = totalPostsData.value;
     const importedCount = ref(0);
     const importErrors = ref([]);
@@ -120,9 +145,68 @@ async function importPosts() {
             }
         }
     }
-    loading.value = false;
-    enablePostImport.value = true;
-    buttonLabel.value = "Import";
+}
+
+async function importPages() {
+    const pages = totalPagesData.value;
+    const importedCount = ref(0);
+    const importErrors = ref([]);
+    const batchSize = 5; // Define batch size
+
+    for (let i = 0; i < pages.length; i += batchSize) {
+        const batch = pages.slice(i, i + batchSize);
+        try {
+            const response = await importWordpressPages({
+                pages: batch,
+            });
+            importedCount.value += batch.length;
+            importProgress.value = Math.round(
+                (importedCount.value / pages.length) * 100,
+            );
+        } catch (error) {
+            importErrors.value.push({
+                batch,
+                error: error.response?.data?.message || "Batch import failed",
+            });
+        } finally {
+            if (importedCount.value === pages.length) {
+                toast.success("All pages imported successfully");
+            } else if (importErrors.value.length > 0) {
+                toast.error("Some pages failed to import");
+            }
+        }
+    }
+}
+
+async function importTrips() {
+    const trips = totalTripsData.value;
+    const importedCount = ref(0);
+    const importErrors = ref([]);
+    const batchSize = 5; // Define batch size
+
+    for (let i = 0; i < trips.length; i += batchSize) {
+        const batch = trips.slice(i, i + batchSize);
+        try {
+            const response = await importWordpressTrips({
+                trips: batch,
+            });
+            importedCount.value += batch.length;
+            importProgress.value = Math.round(
+                (importedCount.value / trips.length) * 100,
+            );
+        } catch (error) {
+            importErrors.value.push({
+                batch,
+                error: error.response?.data?.message || "Batch import failed",
+            });
+        } finally {
+            if (importedCount.value === trips.length) {
+                toast.success("All trips imported successfully");
+            } else if (importErrors.value.length > 0) {
+                toast.error("Some trips failed to import");
+            }
+        }
+    }
 }
 </script>
 
@@ -156,7 +240,7 @@ async function importPosts() {
                             @change.prevent="checkEndpoint"
                         />
                         <Button
-                            @click.prevent="importPosts"
+                            @click.prevent="importData"
                             :disabled="!enablePostImport"
                             :loading="loading"
                             class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 inline-flex gap-2 items-center font-normal text-sm px-6 rounded-l-none"
@@ -179,6 +263,7 @@ async function importPosts() {
                         >Progress: {{ importProgress }}</small
                     >
                 </div>
+                <!-- {{ totalPostsData }} -->
             </div>
         </form>
     </div>

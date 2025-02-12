@@ -515,10 +515,11 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{code}', 'destroy')->name('destroy');
             Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
         });
-
 });
 
 /**
  * Import data
  */
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
+Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
+Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);
