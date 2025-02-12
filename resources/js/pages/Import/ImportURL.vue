@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const emit = defineEmits(["next"]);
+const websiteUrl = ref("");
 </script>
 
 <template>
@@ -15,7 +17,13 @@ const emit = defineEmits(["next"]);
                 </label>
             </div>
             <div class="flex-1">
-                <Input id="website_url" class="w-full" type="text" required />
+                <Input
+                    id="website_url"
+                    class="w-full"
+                    type="text"
+                    v-model="websiteUrl"
+                    required
+                />
             </div>
         </div>
     </div>
@@ -28,9 +36,7 @@ const emit = defineEmits(["next"]);
             </span>
             Back
         </button>
-        <Button
-            @click="emit('next')"
-        >
+        <Button @click="emit('next', websiteUrl)">
             Proceed to Next Step
         </Button>
     </div>

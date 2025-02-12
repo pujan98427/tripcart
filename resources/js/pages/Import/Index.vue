@@ -10,10 +10,10 @@ import ImportModal from "./ImportModal.vue";
 import { ref } from "vue";
 
 const showImportModal = ref(false);
-
+const importType = ref(null);
 const importOptions = [
     {
-        type: "post-page",
+        type: "wp-post-page",
         title: "WordPress Post & Page",
         description: "Seamlessly import your WordPress content into Tripcart.",
         icon: WordPressSvg,
@@ -26,9 +26,10 @@ const importOptions = [
         icon: WPTravelEngineSvg,
     },
 ];
-const POST_IMPORT_ENDPOINT = "/api/import/post";
-const PAGE_IMPORT_ENDPOINT = "/api/import/page";
-const TRIP_IMPORT_ENDPOINT = "/api/import/trip";
+
+const changeImportType = (index) => {
+    importType.value = importOptions[index];
+};
 </script>
 
 <template>
@@ -52,14 +53,18 @@ const TRIP_IMPORT_ENDPOINT = "/api/import/trip";
                     >
                         <div
                             class="flex-1"
-                            v-for="option in importOptions"
+                            v-for="(option, index) in importOptions"
                             :key="option.type"
                         >
                             <RadioHiddenToggle
                                 :name="'import-type'"
                                 :value="option.type"
+                                v-model="importType"
+                                @click.prevent="changeImportType(index)"
                                 class="border-base-20 rounded-xl"
                             >
+                                <!-- v-model="importType" -->
+
                                 <div class="flex gap-3 items-center">
                                     <component
                                         :is="option.icon"
@@ -87,7 +92,7 @@ const TRIP_IMPORT_ENDPOINT = "/api/import/trip";
                 </div>
                 <ImportModal
                     :show="showImportModal"
-                    :import-type="'wp-post-page'"
+                    :import-type="importType"
                     @close="showImportModal = false"
                 />
             </section>
