@@ -85,7 +85,7 @@ class DuePaymentReminder extends Notification
             '{due_date}' => $booking['departure_date'],
             '{due_amount}' => $due_amount,
             '{site_name}' => $agency?$agency->title:'Tripcart',
-            '{account_login}'=>"<a href='{$loginUrl}'>Login</a>"
+            '{account_login}'=>"<a class='font-semibold block text-[rgb(var(--primary-color-100))]' target='_blank' rel='noopener' href='{$loginUrl}'>Login</a>"
         ];
 
         $keyWordsArray = [
