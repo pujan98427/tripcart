@@ -289,4 +289,9 @@ class Agency extends Model
     {
         return $this->belongsTo(Country::class, 'phone_code_id');
     }
+
+    public function ratingReviews(): HasMany
+    {
+        return $this->hasMany(RatingReview::class);
+    }
 }

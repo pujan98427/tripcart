@@ -17,7 +17,7 @@ class RatingReviewController extends Controller
     {
         $averageRating = RatingReview::where('agency_id', userAgency('id'))->avg('rating');
         $meta = [
-            'average_rating' => $averageRating
+            'average_rating' => round($averageRating, 1)
         ];
         return RatingReviewResource::collection(RatingReview::filteredRatingReviewList())->additional([
             'meta' => $meta

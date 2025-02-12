@@ -64,7 +64,7 @@
                             <div class="flex gap-4 items-center">
                                 <img
                                     class="rounded-full w-16 h-16"
-                                    src="{{ $tripadvisor_review["user"]["avatar"]["small"]["url"] }}"
+                                    src="{{ $tripadvisor_review['user_avatar'] }}"
                                     alt="avatar"
                                     widht="64"
                                     height="64"
@@ -76,7 +76,7 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $tripadvisor_review["user"]["name"] ? $tripadvisor_review["user"]["name"] : $tripadvisor_review["user"]["username"] }}
+                                            {{ $tripadvisor_review['user_name']}}
                                         </strong>
                                         <span class="relative">
                                             <span class="whitespace-nowrap -space-x-[2px]">
@@ -89,16 +89,16 @@
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
-                                        {{ \Carbon\Carbon::parse($tripadvisor_review["published_date"])->format("M d, Y") }}
+                                        {{ \Carbon\Carbon::parse($tripadvisor_review['review_time'])->format("M d, Y") }}
                                     </span>
                                 </div>
                             </div>
                             <div class="mt-6">
                                 <h3 class="text-tc_lg">
-                                    {{ $tripadvisor_review["title"] }}
+                                    {{ $tripadvisor_review['title'] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">
-                                    <p>{{ $tripadvisor_review["text"] }}</p>
+                                    <p>{{ $tripadvisor_review['description'] }}</p>
                                 </div>
                             </div>
                         </div>
@@ -219,7 +219,7 @@
                                             <span
                                                 class="whitespace-nowrap text-[#FBBC05] -space-x-[4px]"
                                             >
-                                                @for ($i = 0; $i < $google_review['review_rate']; $i++)
+                                                @for ($i = 0; $i < $google_review['rating']; $i++)
                                                     <span
                                                         class="inline-block align-middle"
                                                     >
@@ -230,13 +230,13 @@
                                         </span>
                                     </div>
                                     <span class="inline-block mt-0.5">
-                                        {{ \Carbon\Carbon::createFromTimestamp($google_review["review_timestamp"] / 1000000)->format("M d, Y") }}
+                                        {{ \Carbon\Carbon::parse($google_review["review_time"])->format("M d, Y") }}
                                     </span>
                                 </div>
                             </div>
                             <div class="mt-6">
                                 <div class="space-y-4 mt-4">
-                                    <p>{{ $google_review["review_text"] }}</p>
+                                    <p>{{ $google_review["description"] }}</p>
                                 </div>
                             </div>
                         </div>
@@ -332,27 +332,14 @@
                     @foreach ($trustpilotData as $trustpilot_review)
                         <div class="">
                             <div class="flex items-center gap-4">
-                                @if (array_key_exists("consumer_image", $trustpilot_review))
-                                    <img
-                                        class="rounded-full w-16 h-16"
-                                        src="{{ $trustpilot_review["consumer_image"] }}"
-                                        alt="avatar"
-                                        widht="64"
-                                        height="64"
-                                    />
-                                @else
-                                    @php
-                                        $imgName = Str::substr($trustpilot_review["consumer_name"], 0, 1);
-                                    @endphp
-
-                                    <img
-                                        class="rounded-full w-16 h-16"
-                                        src="{{ "https://ui-avatars.com/api/?name=$imgName&size=40&rounded=true&background=EAECF0&color=556575" }}"
-                                        alt="avatar"
-                                        widht="64"
-                                        height="64"
-                                    />
-                                @endif
+                                
+                                <img
+                                    class="rounded-full w-16 h-16"
+                                    src="{{ $trustpilot_review["user_avatar"] }}"
+                                    alt="avatar"
+                                    widht="64"
+                                    height="64"
+                                />
                                 <div class="">
                                     <div
                                         class="flex gap-2 sm:gap-4 sm:items-center flex-col sm:flex-row"
@@ -360,13 +347,13 @@
                                         <strong
                                             class="font-semibold text-[rgb(var(--base-color-100))]"
                                         >
-                                            {{ $trustpilot_review["consumer_name"] }}
+                                            {{ $trustpilot_review["user_name"] }}
                                         </strong>
                                         <span class="relative">
                                             <span
                                                 class="whitespace-nowrap text-[#29B062]"
                                             >
-                                                @for ($i = 0; $i < $trustpilot_review['review_rating']; $i++)
+                                                @for ($i = 0; $i < $trustpilot_review['rating']; $i++)
                                                     <span
                                                         class="inline-block align-middle"
                                                     >
@@ -383,11 +370,11 @@
                             </div>
                             <div class="mt-6">
                                 <h3 class="text-tc_lg">
-                                    {{ $trustpilot_review["review_title"] }}
+                                    {{ $trustpilot_review["title"] }}
                                 </h3>
                                 <div class="space-y-4 mt-4">
                                     <p>
-                                        {{ $trustpilot_review["review_text"] }}
+                                        {{ $trustpilot_review["description"] }}
                                     </p>
                                 </div>
                             </div>
