@@ -6,6 +6,8 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -183,16 +185,6 @@ class Search extends Component
             if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
-
-            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
-            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper                = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($destination);
-            }
         }
 
         if (!empty($this->activitySlug)) {
@@ -222,15 +214,6 @@ class Search extends Component
             //seo data populate
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
-            }
-            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
-            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper          = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($activity);
             }
         }
 
@@ -299,6 +282,9 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
+        // get seo setting for search page
+        $this->seoMataHeaders = $this->seoMetaHeaders();
+
         $this->params = request()->query();
     }
 
@@ -428,6 +414,19 @@ class Search extends Component
 
 
         return $result;
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByTrip()->whereNull('seoable_id')->first() ?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByTrip()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 
 

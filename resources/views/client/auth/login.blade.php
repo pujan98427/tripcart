@@ -1,4 +1,7 @@
 @extends("layouts.master", ["class" => "pages"])
+@section('meta')
+    @include('frontend.partials.meta-headers', ['section_title' => $seoMataHeaders && $seoMataHeaders['title'] ? ucwords($seoMataHeaders['title']) : "Account"])
+@endsection
 @section("content")
     <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
