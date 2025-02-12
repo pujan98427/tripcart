@@ -7,6 +7,7 @@ import accountRoutes from "./accountRoutes.js";
 import onBoardRoutes from "@/router/onBoardRoutes.js";
 import tripRoutes from "./tripRoutes.js";
 import checkPermission from "@/middleware/checkPermission.js";
+import importRoutes from "./importRoutes.js";
 
 let routes = [
     {
@@ -54,15 +55,6 @@ let routes = [
             auth: true,
         },
     },
-    // {
-    //     path: "/agency-info",
-    //     name: "agency-details",
-    //     component: importPageFromDir("Auth", "LoginAgency"),
-    //     meta: {
-    //         title: "Agency Information",
-    //         auth: true,
-    //     },
-    // },
     {
         path: "/account/custom-domain",
         name: "custom-domain",
@@ -485,17 +477,8 @@ let routes = [
             title: "Update Coupon",
         },
     },
-    {
-        path: "/import-design",
-        name: "import-design",
-        component: importPageFromDir("Import", "index"),
-        meta: {
-            title: "Import Design",
-            auth: true,
-        },
-    },
 ];
 
-routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];
+routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes, ...importRoutes];
 
 export default routes;
