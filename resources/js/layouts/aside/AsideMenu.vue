@@ -248,8 +248,8 @@ const allMenuItems = [
         label: "Customers",
         icon: UserSvg,
         to: { name: "customers" },
-       },
-       {
+    },
+    {
         type: "LEVEL_1",
         label: "Custom Payment",
         icon: PieChartSvg,
@@ -268,6 +268,12 @@ const allMenuItems = [
         icon: CouponSvg,
         to: { name: "coupons" },
         activeRoutes: ["create-coupon", "edit-coupon"],
+    },
+    {
+        type: "LEVEL_1",
+        label: "Import Design",
+        icon: CouponSvg,
+        to: { name: "import-design" },
     },
     { type: "DIVIDER", label: "" },
     {

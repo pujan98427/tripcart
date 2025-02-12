@@ -7,8 +7,8 @@ const props = defineProps({
         type: String,
         required: false,
     },
-    px_6: {
-        type: Boolean,
+    class: {
+        type: String,
         required: false,
     },
     value: {
@@ -27,21 +27,21 @@ const elementId = Math.random().toString(36).slice(2);
 </script>
 
 <template>
-    <span class="inline-block">
+    <span class="radio-hidden-toggle inline-block w-full">
         <input
             type="radio"
             :name="props.name"
             :id="elementId"
             :value="props.modelValue"
-            class="hidden peer"
+            class="sr-only peer"
             @click="emitValue"
             :checked="props.value === props.modelValue"
         />
         <label
             :for="elementId"
-            class="inline-block py-2  rounded text-base-50 cursor-pointer text-base-200 text-sm font-semibold peer-checked:border-primary-100 peer-checked:text-primary-500 bg-white border border-base-30 peer-checked:text-primary-100 hover:text-primary-500 shadow-1 hover:border-primary-100 hover:text-primary-100 transition-all duration-300 ease-in-out"
-            :class="px_6? 'px-6':'px-3'"
-            >
+            class="inline-block w-full py-2 px-3 rounded text-base-50 cursor-pointer text-base-200 text-sm font-semibold bg-white border border-base-30 peer-checked:text-primary-100 shadow-1 hover:border-primary-100 hover:text-primary-100"
+            :class="props.class"
+        >
             <slot></slot>
         </label>
     </span>

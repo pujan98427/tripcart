@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+
+const emit = defineEmits(["next"]);
+</script>
+
+<template>
+    <div class="border-b border-base-20 pb-6 mb-8">
+        <div class="flex flex-col tablet-md:flex-row gap-4">
+            <div class="basis-[232px] inline-flex items-center gap-1.5">
+                <label class="text-sm font-semibold text-base-100">
+                    Website URL
+                </label>
+            </div>
+            <div class="flex-1">
+                <Input id="website_url" class="w-full" type="text" required />
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-between">
+        <button
+            class="flex items-center text-sm font-medium hover:text-primary-100 gap-2 text-base-100 leading-6"
+        >
+            <span class="bg-base-20 rounded-lg p-1.5">
+                <ArrowLeftSvg class="w-4 h-4" />
+            </span>
+            Back
+        </button>
+        <Button
+            @click="emit('next')"
+        >
+            Proceed to Next Step
+        </Button>
+    </div>
+</template>
