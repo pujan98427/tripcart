@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\EmailRequest;
 use App\Http\Requests\Client\PasswordRequest;
+use App\Http\Resources\SeoMapper;
 use App\Models\Client\ClientUser;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Seo;
 use App\Notifications\Client\ForgetPasswordNotification;
 use App\Traits\AgencyHomePage;
@@ -30,7 +33,21 @@ class ClientController extends Controller
             return redirect()->route('client.dashboard');
         }
         $navigations = agency()->navigationMenuProvider();
-        return view('client.auth.login', compact('navigations'));
+        $seoMataHeaders = $this->seoMetaHeaders();
+        return view('client.auth.login', compact('navigations', 'seoMataHeaders'));
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByClientUser()->whereNull('seoable_id')->first() ?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByClientUser()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 
     /**

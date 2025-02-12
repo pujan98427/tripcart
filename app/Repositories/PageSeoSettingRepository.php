@@ -39,6 +39,7 @@ class PageSeoSettingRepository
         } else {
             $pageSeoSetting = PageSeoSetting::query()
                 ->where([
+                    'seoable_id' => null,
                     'agency_id'    => $agencyId,
                     'seoable_type' => $seoableType,
                 ])
