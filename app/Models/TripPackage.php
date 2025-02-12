@@ -3,22 +3,31 @@
 namespace App\Models;
 
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class TripPackage extends Model
 {
-    use HasFactory, SoftDeletes, Cacheable;
+    use HasFactory;
 
 
     protected $fillable = [
         'name',
-        'tour_id',
+        'trip_id',
         'label',
         'is_default',
         'highlights',
         'description'
     ];
 
-    public function tour(): BelongsTo
+    public function trip(): BelongsTo
     {
-        return $this->belongsTo(Tour::class);
+        return $this->belongsTo(Trip::class, 'trip_id');
+    }
+
+    public function tripPrices()
+    {
+        return $this->hasMany(TripPrice::class, 'trip_package_id');
     }
 }

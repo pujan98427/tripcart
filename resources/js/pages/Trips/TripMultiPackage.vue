@@ -8,19 +8,61 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import draggable from "vuedraggable";
-import { ref, watch, onMounted } from "vue";
+import { ref, watch, onMounted, onUnmounted } from "vue";
 import Editor from "@/components/Editor.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore.js";
 import { storeToRefs } from "pinia";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import {
+    saveMultiPackages,
+} from "@/services/trip";
+import { useEventBus } from "@/eventBus";
+import { createToaster } from "@/toast";
+// Add interfaces for type safety
+interface PackageGeneral {
+    name: string;
+    label: string;
+    is_default: boolean;
+}
 
+interface PriceCategory {
+    key: string;
+    selling_price: number;
+    crossed_price: number;
+    min_pax: number;
+    max_pax: number;
+    is_selling_price_changed: boolean;
+    group_discounts: Array<GroupDiscount>;
+}
+
+interface GroupDiscount {
+    min_person: number;
+    max_person: number;
+    price: number;
+}
+
+interface PackageDetails {
+    gallery: Array<any>;
+    highlights: string;
+    description: string;
+}
+
+interface TourPackage {
+    general: PackageGeneral;
+    priceCategories: Array<PriceCategory>;
+    details: PackageDetails;
+}
+
+const toast = createToaster();
+
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
 const useTrip = useTripStore();
-const { generalTrip } = storeToRefs(useTrip);
-const tourPackages = ref([]);
+const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
+const tourPackages = ref<Array<TourPackage>>([]);
 const currentPackageCategory = ref({
     label: "General",
     key: "general",
@@ -30,10 +72,47 @@ const navigation = ref([
     { label: "Details", key: "details" },
 ]);
 
+// Add function to save packages
+async function savePackages() {
+    try {
+        const response = saveMultiPackages(generalTrip.value.slug, tourPackages.value);
+
+        if (response.status === 200) {
+            toast.success('Packages saved successfully');
+        }
+    } catch (error) {
+        console.error('Error saving packages:', error);
+        toast.error('Failed to save packages');
+    }
+}
+
+// Add function to fetch packages
+async function fetchPackages() {
+    try {
+        const response = await axios.get(`/api/trips/${generalTrip.value.slug}/packages`);
+        if (response.data.data) {
+            tourPackages.value = response.data.data;
+        }
+    } catch (error) {
+        console.error('Error fetching packages:', error);
+        toast.error('Failed to fetch packages');
+    }
+}
+
+function handleDefaultPackageChange() {
+    const defaultCount = tourPackages.value.filter(p => p.general.is_default).length;
+    if (defaultCount > 0) {
+        tourPackages.value.forEach((p) => {
+             p.general.is_default = false;
+        });
+    }
+}
+
 onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     await packageStore.fetchDepositAmount(generalTrip.value.slug);
+    await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
         { label: "General", key: "general" },
@@ -56,8 +135,8 @@ onMounted(async () => {
                     selling_price: 0,
                     crossed_price: 0,
                     min_pax: 1,
-                    max_pax: 0,
-                    is_selling_price_changed: false,
+                    max_pax: null,
+                    is_group_discount_enabled:false,
                     group_discounts: [],
                 }))],
                 details: {
@@ -68,6 +147,20 @@ onMounted(async () => {
             },
         ];
     }
+
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripPriceSetting" && packageStore.packageType === "multiple") {
+            savePackages();
+        }
+    });
+});
+
+onUnmounted(() => {
+    offEvent("tripChangeEventHandler");
+    if (!tripCheckerStack.value.is_back) {
+        savePackages();
+    }
+    useTrip.$resetLoading();
 });
 
 function addNewPackage() {
@@ -83,7 +176,7 @@ function addNewPackage() {
             crossed_price: 0,
             min_pax: 1,
             max_pax: 0,
-            is_selling_price_changed: false,
+            is_group_discount_enabled:false,
             group_discounts: [],
         }))],
         details: {
@@ -95,6 +188,111 @@ function addNewPackage() {
 }
 function removeTourPackage(index) {
     tourPackages.value.splice(index, 1);
+    handleDefaultPackageChange();
+}
+
+function updateDiscounts(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
+    const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person);
+
+    let priceMaxPax = Number(priceCategory.max_pax);
+    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
+
+    if (priceMaxPax !== 0) {
+        if (priceMaxPax <= currentMaxValue) {
+            priceCategory.group_discounts[discountIndex].max_person = priceMaxPax;
+            priceCategory.group_discounts.length = Number(discountIndex) + 1;
+            return;
+        }
+    }
+
+    if (discountIndex === 0) {
+        priceCategory.group_discounts[discountIndex].min_person = 1;
+        if (currentMaxValue < 2) {
+            priceCategory.group_discounts[discountIndex].max_person = 2;
+        } else {
+            if (priceCategory.group_discounts.length === 1) {
+                priceCategory.group_discounts.push({
+                    min_person: currentMaxValue + 1,
+                    max_person: priceCategory.max_pax ?? null,
+                    price: priceCategory.selling_price,
+                });
+            } else {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            }
+        }
+        return;
+    }
+
+    if (currentMaxValue > currentMinValue) {
+        if (priceCategory.group_discounts.length - 1 === discountIndex) {
+            priceCategory.group_discounts.push({
+                min_person: currentMaxValue + 1,
+                max_person: priceCategory.max_pax ?? null,
+                price: priceCategory.selling_price,
+            });
+        } else {
+            priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+        }
+    }
+    validateGroupDiscount(packageIndex, categoryIndex, discountIndex);
+}
+
+function validateGroupDiscount(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    const discountElement = priceCategory.group_discounts[discountIndex];
+    const sellingPrice = parseFloat(priceCategory.selling_price) || 0;
+
+    if (
+        (!discountElement.max_person || discountElement.max_person <= 0) &&
+        (!discountElement.price || discountElement.price <= 0)
+    ) {
+        removeGroupDiscount(packageIndex, categoryIndex, discountIndex);
+        return;
+    }
+
+    if (parseFloat(discountElement.price) > sellingPrice) {
+        discountElement.price = sellingPrice;
+    }
+
+    if (discountElement.max_person && discountElement.max_person <= discountElement.min_person) {
+        discountElement.max_person = discountElement.min_person + 1;
+    }
+}
+
+function populateDiscountField(packageIndex: number, categoryIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    if (priceCategory.group_discounts.length == 0) {
+        priceCategory.group_discounts.push({
+            min_person: priceCategory.min_pax,
+            max_person: priceCategory.max_pax,
+            price: priceCategory.selling_price,
+        });
+    }
+}
+
+function removeGroupDiscount(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+
+    priceCategory.group_discounts.splice(discountIndex, 1);
+
+    if (priceCategory.group_discounts.length === 0) {
+        priceCategory.is_group_discount_enabled = false;
+        return;
+    }
+
+    priceCategory.group_discounts.forEach((discount, index) => {
+        if (index === 0) {
+            discount.min_person = 1;
+        } else {
+            discount.min_person = parseInt(priceCategory.group_discounts[index - 1].max_person) + 1;
+        }
+
+        if (index === priceCategory.group_discounts.length - 1) {
+            discount.max_person = priceCategory.max_pax ?? null;
+        }
+    });
 }
 </script>
 
@@ -236,6 +434,7 @@ function removeTourPackage(index) {
                                             v-model="tourPackage.general.is_default"
                                             class="hidden simple-checkbox"
                                             type="checkbox"
+                                            @click="handleDefaultPackageChange"
                                         />
                                         <label
                                             :for="`make-this-default${index}`"
@@ -248,11 +447,11 @@ function removeTourPackage(index) {
 
                             <!-- categories -->
                             <template
-                                v-if="currentPackageCategory.key != 'general' && currentPackageCategory.key != 'details'"
-                            >
-                                <div
                                     v-for="(priceCategory, categoryIndex) in tourPackage.priceCategories"
                                     :key="categoryIndex"
+                            >
+                                <div
+                                    v-if="currentPackageCategory.key == priceCategory.key"
                                     class="space-y-5 mt-5"
                                 >
                                     <div
@@ -404,18 +603,19 @@ function removeTourPackage(index) {
                                         </div>
                                         <div class="flex-1">
                                             <SwitchToggle
-                                                v-model="packageStore.groupSizeDiscountEnabled"
+                                                v-model="priceCategory.is_group_discount_enabled"
                                                 label="Group Discount"
+                                                @update:model-value="populateDiscountField(index, categoryIndex)"
                                             />
                                         </div>
                                     </div>
 
                                     <div
-                                        v-if="packageStore.groupSizeDiscountEnabled"
+                                        v-if="priceCategory.is_group_discount_enabled"
                                         class="bg-base-20 p-6 mt-6 rounded-lg"
                                     >
                                         <p class="text-sm text-base-70">
-                                            Group discount for selling price - $100
+                                            Group discount for selling price - {{ priceCategory.selling_price }}
                                         </p>
                                         <div class="max-w-[688px] flex gap-5 mt-6">
                                             <div class="max-w-[344px]">
@@ -425,48 +625,48 @@ function removeTourPackage(index) {
                                                     <label
                                                         for="email_address"
                                                         class="text-sm font-semibold text-base-100"
-                                                    >Number of Person</label
                                                     >
+                                                        Number of Person
+                                                    </label>
                                                     <span
                                                         class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                     >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :center-mode="true"
-                                                    :bottom-mode="true"
-                                                >You can set multiple dates
-                                                    to specify when this tour is
-                                                    unavailable for
-                                                    booking.</ToolTip
-                                                >
-                                            </span>
+                                                        <HelpToolSvg />
+                                                        <ToolTip
+                                                            class="!z-[99999]"
+                                                            :center-mode="true"
+                                                            :bottom-mode="true"
+                                                        >
+                                                            Set the number of persons for group discount
+                                                        </ToolTip>
+                                                    </span>
                                                 </div>
                                                 <div class="space-y-4">
                                                     <div
-                                                        v-for="(
-                                                    discount, discountIndex
-                                                ) in 5"
+                                                        v-for="(discount, discountIndex) in priceCategory.group_discounts"
                                                         :key="discountIndex"
                                                         class="flex items-center"
                                                     >
                                                         <Input
-                                                            v-numericOnly
+                                                            v-model="discount.min_person"
                                                             type="number"
                                                             min="0"
                                                             readonly
                                                             tabindex="-1"
+                                                            v-numericOnly
                                                         />
                                                         <span
                                                             class="text-black inline-block mx-3"
                                                         >
-                                                    -
-                                                </span>
+                                                            -
+                                                        </span>
                                                         <Input
-                                                            v-numericOnly
+                                                            v-model="discount.max_person"
                                                             type="number"
                                                             min="0"
                                                             placeholder="Unlimited"
+                                                            @update:model-value="updateDiscounts(index, categoryIndex, discountIndex)"
+                                                            v-numericOnly
                                                         />
                                                     </div>
                                                 </div>
@@ -478,40 +678,50 @@ function removeTourPackage(index) {
                                                     <label
                                                         for="email_address"
                                                         class="text-sm font-semibold text-base-100"
-                                                    >Price/person</label
                                                     >
+                                                        Price/person
+                                                    </label>
                                                     <span
                                                         class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                     >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :center-mode="true"
-                                                    :bottom-mode="true"
-                                                >You can set multiple dates
-                                                    to specify when this tour is
-                                                    unavailable for
-                                                    booking.</ToolTip
-                                                >
-                                            </span>
+                                                        <HelpToolSvg />
+                                                        <ToolTip
+                                                            class="!z-[99999]"
+                                                            :center-mode="true"
+                                                            :bottom-mode="true"
+                                                        >
+                                                            Set the price per person for this group size
+                                                        </ToolTip>
+                                                    </span>
                                                 </div>
                                                 <div class="space-y-4">
-                                                    <div
-                                                        v-for="(
-                                                    discount, discountIndex
-                                                ) in 5"
-                                                        :key="discountIndex"
-                                                        class="flex items-center bg-white gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
-                                                    >
-                                                <span
-                                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                                >USD $</span
-                                                >
-                                                        <Input
-                                                            id="custom_payment_price"
-                                                            class="w-full border-transparent h-[42px]"
-                                                            type="text"
-                                                        />
+                                                    <div class="flex items-center gap-2"   v-for="(discount, discountIndex) in priceCategory.group_discounts"
+                                                    :key="discountIndex">
+                                                        <div
+
+                                                            class="flex-1 flex items-center bg-white gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                                        >
+                                                            <span
+                                                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                            >
+                                                                {{ packageStore.currency }}
+                                                            </span>
+                                                            <Input
+                                                                v-model="discount.price"
+                                                                class="w-full border-transparent h-[42px]"
+                                                                type="number"
+                                                                @update:model-value="validateGroupDiscount(index, categoryIndex, discountIndex)"
+                                                                v-numericOnly
+                                                            />
+
+                                                        </div>
+                                                        <button
+                                                            class="text-base-50 hover:text-alert-red/90"
+                                                            @click="removeGroupDiscount(index, categoryIndex, discountIndex)"
+                                                        >
+                                                            <DeleteSvg />
+                                                        </button>
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -519,10 +729,6 @@ function removeTourPackage(index) {
                                     </div>
 
                                     <div class="border-t border-base-20"></div>
-                                    <!--                                <div class="flex gap-4">-->
-                                    <!--                                    <Button>Save</Button>-->
-                                    <!--                                    <Button :outline="true">Delete</Button>-->
-                                    <!--                                </div>-->
                                 </div>
                             </template>
 

@@ -1,10 +1,11 @@
 import { defineStore } from "pinia";
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { getCurrency, getDepositAmount } from "@/services/trip";
 import { getFeature } from "@/services/features";
 
 export const usePackageStore = defineStore("package", () => {
     // State
+    const packageType = ref("single");
     const currency = ref([]);
     const groupSizeDiscountEnabled = ref(false);
     const depositType = ref("");
@@ -64,6 +65,7 @@ export const usePackageStore = defineStore("package", () => {
 
     return {
     // State
+        packageType,
         currency,
         groupSizeDiscountEnabled,
         depositType,

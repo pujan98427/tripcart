@@ -413,3 +413,7 @@ export async function storeBlockDates(formData) {
 export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
 }
+
+export async function saveMultiPackages($slug, packages) {
+    return await Api().post(`trip/${$slug}/packages`, packages);
+}

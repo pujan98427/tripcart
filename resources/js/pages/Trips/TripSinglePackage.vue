@@ -256,7 +256,7 @@ onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
     onEvent("tripChangeEventHandler", (data) => {
-        if (data.component == "TripPriceSetting") {
+        if (data.component == "TripPriceSetting" && packageStore.packageType === "single") {
             savePricing({ ...data, is_toster: true });
         }
     });

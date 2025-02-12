@@ -15,14 +15,17 @@ use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use App\Models\TripGroupDiscount;
 use App\Services\Redis\Agency\RedisService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use App\Services\Tour\TripPackageService;
 
 class PriceController extends Controller
 {
     public function __construct(
         private readonly RedisService $redisService,
+        private readonly TripPackageService $packageService,
     ) {}
 
     public function index(string $slug)
@@ -179,6 +182,40 @@ class PriceController extends Controller
         }
 
         return ApiResponse::created('Tour price and discount created');
+    }
+
+
+    public function getPackages(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+
+        $packages = $trip->packages()->with(['priceCategories', 'details'])->get();
+
+        return ApiResponse::success($packages);
+    }
+    public function storePackages(string $slug, Request $request)
+    {
+        $trip = Trip::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+
+        $success = $this->packageService->storePackages($trip, $request->all());
+
+        if (!$success) {
+            return ApiResponse::error([], 'Failed to save packages');
+        }
+
+        return ApiResponse::success([], 'Packages saved successfully');
     }
 
     public function store(string $slug, PriceStoreRequest $request): JsonResponse

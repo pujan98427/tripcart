@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import { ref } from "vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
+import {usePackageStore} from "@/store/usePackageStore";
 
-const packageType = ref(0);
+const packageStore = usePackageStore();
 </script>
 
 <template>
     <div>
-       
-
         <div
             class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
         >
@@ -41,11 +39,11 @@ const packageType = ref(0);
                     <span class="block flex-1">
                         <input
                             id="package_type_single"
-                            v-model="packageType"
-                            name="package_type_single"
+                            v-model="packageStore.packageType"
+                            name="package_type"
                             class="hidden peer"
                             type="radio"
-                            :value="0"
+                            value="single"
                         />
                         <label
                             for="package_type_single"
@@ -57,11 +55,11 @@ const packageType = ref(0);
                     <span class="block flex-1">
                         <input
                             id="package_type_multiple"
-                            v-model="packageType"
-                            name="package_type_multiple"
+                            v-model="packageStore.packageType"
+                            name="package_type"
                             class="hidden peer"
                             type="radio"
-                            :value="1"
+                            value="multiple"
                         />
                         <label
                             for="package_type_multiple"
@@ -74,10 +72,10 @@ const packageType = ref(0);
             </div>
         </div>
 
-        <TripSinglePackage v-if="packageType === 0" />
-        <TripMultiPackage v-if="packageType === 1" />
+        <TripSinglePackage v-if="packageStore.packageType === 'single'" />
+        <TripMultiPackage v-if="packageStore.packageType === 'multiple'" />
 
-       
+
     </div>
 </template>
 

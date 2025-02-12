@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tour_packages', function (Blueprint $table) {
+        Schema::create('trip_packages', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('tour_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('trip_id')->constrained()->cascadeOnDelete();
             $table->string('label')->nullable();
             $table->boolean('is_default')->default(false);
             $table->longText('highlights')->nullable();
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tour_packages');
+        Schema::dropIfExists('trip_packages');
     }
 };

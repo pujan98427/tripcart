@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Services\Tour;
+
+use App\Enums\GroupDiscountType;
+use App\Models\Trip;
+use App\Models\TripGroupDiscount;
+use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class TripPackageService
+{
+    public function storePackages(Trip $trip, array $packagesData): bool
+    {
+        try {
+            DB::beginTransaction();
+
+            // Bulk delete existing data
+            $existingPriceIds = $trip->prices()->pluck('id')->toArray();
+            if (!empty($existingPriceIds)) {
+                TripGroupDiscount::where('discountable_type', TripPrice::class)
+                    ->whereIn('discountable_id', $existingPriceIds)
+                    ->delete();
+                $trip->prices()->delete();
+                $trip->packages()->delete();
+            }
+
+            $tripPriceCategories = TripPriceCategory::query()
+                ->select('id', 'slug as key')
+                ->where('agency_id', $trip->agency_id)
+                ->pluck('id', 'key');
+
+
+            // Prepare data for bulk insertion
+            $packages        = [];
+            $priceCategories = [];
+            $groupDiscounts  = [];
+
+            foreach ($packagesData as $packageData) {
+                $package = $trip->packages()->create([
+                    'name'        => $packageData['general']['name'],
+                    'label'       => $packageData['general']['label'],
+                    'is_default'  => $packageData['general']['is_default'],
+                    'highlights'  => $packageData['details']['highlights'],
+                    'description' => $packageData['details']['description'],
+                ]);
+
+                foreach ($packageData['priceCategories'] as $category) {
+                    $tripPrice = new TripPrice([
+                        'trip_id'                => $trip->id,
+                        'trip_price_category_id' => $tripPriceCategories[$category['key']],
+                        'selling_price'          => $category['selling_price'],
+                        'crossed_price'          => $category['crossed_price'],
+                        'min_pax'                => $category['min_pax'],
+                        'max_pax'                => $category['max_pax'],
+                        'has_group_discount'     => $category['is_group_discount_enabled'],
+                        'group_discount_type'    => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,
+                    ]);
+
+                    $package->tripPrices()->save($tripPrice);
+
+                    if (!empty($category['group_discounts']) && $category['is_group_discount_enabled']) {
+                        foreach ($category['group_discounts'] as $discount) {
+                            $groupDiscounts[] = [
+                                'discountable_type' => TripPrice::class,
+                                'discountable_id'   => $tripPrice->id,
+                                'min_person'        => $discount['min_person'],
+                                'max_person'        => $discount['max_person'],
+                                'price'             => $discount['price'],
+                                'created_at'        => now(),
+                                'updated_at'        => now(),
+                            ];
+                        }
+                    }
+                }
+            }
+
+            // Bulk insert group discounts if any
+            if (!empty($groupDiscounts)) {
+                TripGroupDiscount::insert($groupDiscounts);
+            }
+
+            DB::commit();
+            return true;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Package save failed: '.$e->getMessage());
+            return false;
+        }
+    }
+}
