@@ -197,6 +197,9 @@ export const useImportStore = defineStore("useImportStore", {
             this.tourImportCount = 0;
             this.importProgress = 0;
             this.importErrors = [];
+            this.importTime = null;
+            this.importing = false;
+            this.disableImportBtn = true;
         }
     }
 });
