@@ -602,7 +602,15 @@ function removeBulkImportRedirection(index) {
                             <div class="space-y-6">
                                 <div class="flex items-center gap-2">
                                     <p>
-                                        Refer to this step by step guide to import redirections.
+                                        <a
+                                            href="https://docs.tripcart.com/"
+                                            class="text-primary-100"
+                                            target="_blank"
+                                            rel="noopener noreferrer nofollow"
+                                        >
+                                            Refer to this step by step guide</a
+                                        >
+                                        to import redirections.
                                     </p>
                                 </div>
                                 <form class="bg-white sticky top-0 z-10" @submit.prevent="saveAllRedirections">
