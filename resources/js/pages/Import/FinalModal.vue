@@ -8,7 +8,7 @@ import router from "@/router/router";
 
 const emit = defineEmits(["restart", "close-modal"]);
 const importStore = useImportStore();
-const success = ref(true);
+
 onMounted(() => {
     importStore.clearData();
 });
@@ -19,25 +19,28 @@ onMounted(() => {
         <div class="space-y-1 text-center">
             <h3 class="text-base-100 text-xl font-semibold leading-8">
                 {{
-                    success
+                    importStore.importSuccess
                         ? "Success! Your Data is Now Ready"
                         : "Oops! Something Went Wrong"
                 }}
             </h3>
             <p class="text-base-70 text-sm leading-6 max-w-[436px] mx-auto">
                 {{
-                    success
+                    importStore.importSuccess
                         ? "Your content has been imported successfully. You can now review and manage it as needed."
                         : "We encountered an issue while importing your content. Please try again or check for errors."
                 }}
             </p>
         </div>
         <div class="flex justify-center">
-            <ImportSuccessSvg v-if="success" />
+            <ImportSuccessSvg v-if="importStore.importSuccess" />
             <ImportFailSvg v-else />
         </div>
         <div v-if="importStore.importType.type === 'wp-post-page'">
-            <div v-if="success" class="flex justify-center gap-4">
+            <div
+                v-if="importStore.importSuccess"
+                class="flex justify-center gap-4"
+            >
                 <Button @click.prevent="() => router.push({ name: 'post' })">
                     Go to Posts
                 </Button>
@@ -63,7 +66,7 @@ onMounted(() => {
             class="flex justify-center gap-4"
             v-else-if="importStore.importType.type === 'wp-travel-engine'"
         >
-            <div v-if="success">
+            <div v-if="importStore.importSuccess">
                 <Button
                     @click.prevent="() => router.push({ name: 'tour-listing' })"
                 >

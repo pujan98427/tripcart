@@ -24,6 +24,7 @@ export const useImportStore = defineStore("useImportStore", {
         fetchTourLoading: false,
         importing: false,
         disableImportBtn: true,
+        importSuccess: false,
 
         postImportedCount: 0,
         pageImportedCount: 0,
@@ -160,6 +161,7 @@ export const useImportStore = defineStore("useImportStore", {
                     this.importing = false;
                 }
             }
+            this.importSuccess = true;
         },
 
         async dispatchTourImport() {
@@ -183,6 +185,7 @@ export const useImportStore = defineStore("useImportStore", {
 
                 }
             }
+            this.importSuccess = true;
         },
 
         async clearData() {
