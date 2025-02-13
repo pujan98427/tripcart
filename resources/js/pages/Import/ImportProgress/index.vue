@@ -2,13 +2,12 @@
 import Importing from "./Importing.vue";
 import Finalizing from "./Finalizing.vue";
 import ProgressBar from "@/components/ProgressBar.vue";
-const emit = defineEmits(["next"]);
+const emit = defineEmits(["next", "restart", "close-modal"]);
 import { onMounted, ref } from "vue";
 import { useImportStore } from "@/store/import.store";
 import { watch } from "vue";
 
 const importStore = useImportStore();
-
 onMounted(() => {});
 
 watch(

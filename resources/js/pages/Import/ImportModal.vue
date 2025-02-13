@@ -4,7 +4,6 @@ import ImportURL from "./ImportURL.vue";
 import ImportDataCount from "./ImportDataCount.vue";
 import ImportProgress from "./ImportProgress/index.vue";
 import FinalModal from "./FinalModal.vue";
-import { ref } from "vue";
 import { useImportStore } from "@/store/import.store";
 
 const importStore = useImportStore();
@@ -16,7 +15,7 @@ const props = defineProps({
     },
 });
 
-const steps = ref([
+const steps = [
     {
         label: "Import URL",
         component: ImportURL,
@@ -33,7 +32,7 @@ const steps = ref([
         label: "Finalizing",
         component: FinalModal,
     },
-]);
+];
 
 const emit = defineEmits(["close"]);
 const nextStep = () => {
@@ -46,8 +45,7 @@ const restartImport = () => {
 
 const handleClose = () => {
     if (
-        importStore.getImportProgress <= 0 ||
-        importStore.getImportProgress >= 100
+        importStore.step !== 3
     ) {
         importStore.step = 1; // Reset step when modal closes
         emit("close");
@@ -69,11 +67,11 @@ const handleClose = () => {
                 :max-height="'max-height-auto'"
                 :overflow-true="'overflow-y-hidden'"
                 :max-width="'max-w-[760px]'"
-                :title="importStore.importType?.title"
+                :title="importStore.step === 1 || importStore.step === 2 ? importStore.importType?.title : ''"
                 @close-modal="handleClose"
             >
                 <div
-                    v-if="importStore.step !== 4"
+                    v-if="importStore.step === 1 || importStore.step === 2"
                     class="border-b border-base-20 pb-6 mb-6"
                 >
                     <p class="text-base-70 text-sm font-normal leading-7 mt-1">

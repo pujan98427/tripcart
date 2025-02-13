@@ -8,7 +8,7 @@ import { ref } from "vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const importStore = useImportStore();
-const emit = defineEmits(["next"]);
+const emit = defineEmits(["next", "restart", "close-modal"]);
 
 const importData = async () => {
     emit("next");

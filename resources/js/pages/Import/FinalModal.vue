@@ -4,7 +4,7 @@ import ImportFailSvg from "@/svgs/ImportFailSvg.vue";
 import Button from "@/components/Button.vue";
 import { ref } from "vue";
 
-const emit = defineEmits(["restart"]);
+const emit = defineEmits(["restart", "close-modal"]);
 
 const success = ref(true);
 </script>
@@ -33,7 +33,7 @@ const success = ref(true);
         </div>
         <div class="flex justify-center gap-4">
             <div>
-                <Button v-if="success"> View Website </Button>
+                <Button v-if="success"> Go to Posts </Button>
                 <Button v-else @click="emit('restart')">
                     Restart Import
                 </Button>
@@ -44,7 +44,7 @@ const success = ref(true);
                     :primaryOutline="true"
                     classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 >
-                    Customize
+                    Go to Pages
                 </Button>
                 <Button
                     v-else
