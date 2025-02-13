@@ -91,7 +91,7 @@ const submitForm = async () => {
         <AsideMenu />
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
-                 <div class="max-w-[1139px] my-4 mx-auto flex items-center text-base-90 font-medium">
+                 <div class="max-w-[1139px] px-8 my-4 mx-auto flex items-center text-base-90 font-medium">
                         <router-link
                             :to="{ name: 'features' }"
                             class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
