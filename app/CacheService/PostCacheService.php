@@ -32,9 +32,11 @@ class PostCacheService extends BaseCacheService
      */
     public function updateCache($model): void
     {
-        $this->resetCache($model);
-        $this->cacheSinglePost($model);
-        $this->cacheAllPosts($model->agency_id);
+        if($model){
+            $this->resetCache($model);
+            $this->cacheSinglePost($model);
+            $this->cacheAllPosts($model->agency_id);
+        }
     }
 
     /**
