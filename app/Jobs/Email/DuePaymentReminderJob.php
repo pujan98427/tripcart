@@ -30,9 +30,10 @@ class DuePaymentReminderJob implements ShouldQueue
     public function handle(): void
     {
         $bookings = $this->getPendingBookings();
-        foreach ($bookings as $booking) {
+        foreach ($bookings as $index => $booking) {
             if ($booking['isMailSendable']) {
-                $this->sendDuePaymentReminder($booking);
+                $delay = now()->addMinutes($index + 2);
+                $this->sendDuePaymentReminder($booking, $delay);
             }
         }
     }
@@ -53,6 +54,7 @@ class DuePaymentReminderJob implements ShouldQueue
             ->whereHas('agency', function ($query) {
                 $query->where('accept_deposit_payment', true);
             })
+            ->limit(50)
             ->get()
             ->map(function ($booking) {
                 return $this->formatBookingData($booking);
@@ -97,7 +99,7 @@ class DuePaymentReminderJob implements ShouldQueue
      * @param  array  $booking
      * @return void
      */
-    protected function sendDuePaymentReminder(array $booking)
+    protected function sendDuePaymentReminder(array $booking, $delay)
     {
         $emailStatus = DB::table('email_status')->where([
             'mailable_id' => $booking['id'],
@@ -122,7 +124,7 @@ class DuePaymentReminderJob implements ShouldQueue
             $user->email = $booking['traveller']['email'];
             $user->name = $booking['traveller']['name'];
 
-            Notification::send($user, new DuePaymentReminder($booking));
+            Notification::send($user, (new DuePaymentReminder($booking))->delay($delay));
 
             DB::commit();
         } catch (\Exception $e) {

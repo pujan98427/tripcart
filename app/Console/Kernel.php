@@ -20,7 +20,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
-        $schedule->job(new DuePaymentReminderJob)->dailyAt('01:30');
+        $schedule->job(new DuePaymentReminderJob)->everyTenMinutes()->withoutOverlapping();
         $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
         $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
