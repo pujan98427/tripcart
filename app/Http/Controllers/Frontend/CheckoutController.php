@@ -196,6 +196,7 @@ class CheckoutController extends Controller
         BookingService::getCodeBasedOnSymbol($request->currency);
 
         $checkoutMessage = null;
+        $isWithinDuePaymentRange = false;
         if($agency->accept_deposit_payment){
             $remaining_days = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->diffInDays(now());
             $isWithinDuePaymentRange = $remaining_days <= $agency->due_payment_reminder && $remaining_days > 0;
@@ -204,7 +205,7 @@ class CheckoutController extends Controller
                 $checkoutMessage = str_replace('{due_date}', $duePaymentDate, $agency->checkout_message);
             }
         }
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage','isWithinDuePaymentRange'));
     }
 
     public function store(StoreBookingRequest $request)
