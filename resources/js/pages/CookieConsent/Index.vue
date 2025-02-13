@@ -127,7 +127,7 @@ const submitForm = async () => {
                                     Cookie Consent Message
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <textarea
                                     v-model="cookieConsent.consent_message"
                                     placeholder="Enter Cookie Consent Message"
@@ -151,7 +151,7 @@ const submitForm = async () => {
                                     Privacy Policy Page
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <v-select
                                     v-model="selectedPage"
                                     :options="pages"
@@ -177,7 +177,7 @@ const submitForm = async () => {
                                     Button Label
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <Input
                                     v-model="cookieConsent.button_label"
                                     type="text"
