@@ -56,7 +56,7 @@ class CookieConsentController extends Controller
             $cookieConsent = CookieConsent::create([
                 'agency_id' => $agencyId,
                 'consent_message' => $validated['consent_message'],
-                'blog_page_id' => $blogPage->id,
+                'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,
                 'button_label' => $validated['button_label']
             ]);
             
@@ -88,7 +88,7 @@ class CookieConsentController extends Controller
             $blogPage = BlogPage::where('slug', $validated['blog_page_id'])->first();
             $cookieConsent->update([
                 'consent_message' => $validated['consent_message'],
-                'blog_page_id' => $blogPage->id,
+                'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,
                 'button_label' => $validated['button_label']
             ]);
             $cookieConsent->load('page');
