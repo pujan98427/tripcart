@@ -80,7 +80,6 @@ const submitForm = async () => {
         cookieConsentError.value = {};
     } catch (error) {
         cookieConsentError.value = error.response.data.errors;
-        toast.error("Failed to save cookie consent settings");
     } finally {
         loading.value = false;
     }
@@ -163,7 +162,10 @@ const submitForm = async () => {
                                         This is the no options slot.
                                     </template>
                                 </v-select>
-                                
+                                <ValidationError
+                                    v-if="cookieConsentError.blog_page_id"
+                                    :errors="cookieConsentError.blog_page_id"
+                                />
                             </div>
                         </div>
                         <div
