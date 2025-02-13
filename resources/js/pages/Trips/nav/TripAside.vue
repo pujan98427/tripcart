@@ -114,10 +114,18 @@ const asideMenus = [
    },
    {
        name: 'Accomodation',
-       icon: BedSvg,
-       event: 'TripRoomSetting',
-       type: 'menu',
-   },
+        icon: BedSvg,
+        event: 'TripRoomSetting',
+        type: 'menu',
+    },
+    {
+        name: 'Booking Link',
+        icon: BedSvg,
+        event: 'CustomBookingLinkSetting',
+        type: 'menu',
+        divider: true,
+       
+    },
 ];
 
 
