@@ -16,7 +16,17 @@ interface Testimonial {
     selectedTours: any[];
 }
 
-const showReviews = ref(false);
+interface FilterOption {
+    value: string;
+    label: string;
+}
+
+const filterOptions: FilterOption[] = [
+    { value: "all", label: "All" },
+    { value: "tripadvisor", label: "TripAdvisor" },
+    { value: "google", label: "Google" },
+    { value: "trustpilot", label: "Trustpilot" },
+];
 const testimonials = ref<Testimonial[]>([
     {
         title: "Easy and Stress-Free Vacation Planning",
@@ -27,10 +37,10 @@ const testimonials = ref<Testimonial[]>([
         name: "Emily Johnson",
         date: "July 15, 2023",
         platform: "tripadvisor",
-        selectedTours: []
+        selectedTours: [],
     },
     {
-        title: "Discovering Hidden Gems", 
+        title: "Discovering Hidden Gems",
         description: [
             "Thanks to TripCart, we discovered hidden gems we would have never found on our own. The customer service was exceptional and very responsive.",
         ],
@@ -38,7 +48,7 @@ const testimonials = ref<Testimonial[]>([
         name: "Michael Brown",
         date: "August 10, 2023",
         platform: "google",
-        selectedTours: []
+        selectedTours: [],
     },
     {
         title: "Spot-On Recommendations",
@@ -46,10 +56,10 @@ const testimonials = ref<Testimonial[]>([
             "TripCart's recommendations were spot on. We had the best vacation ever! The booking process was seamless and very user-friendly.",
         ],
         image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Sarah Wilson", 
+        name: "Sarah Wilson",
         date: "September 5, 2023",
         platform: "trustpilot",
-        selectedTours: []
+        selectedTours: [],
     },
     {
         title: "Time and Money Saver",
@@ -60,7 +70,7 @@ const testimonials = ref<Testimonial[]>([
         name: "David Lee",
         date: "October 20, 2023",
         platform: "tripadvisor",
-        selectedTours: []
+        selectedTours: [],
     },
     {
         title: "Unforgettable Travel Experience",
@@ -71,7 +81,7 @@ const testimonials = ref<Testimonial[]>([
         name: "Laura Martinez",
         date: "November 12, 2023",
         platform: "google",
-        selectedTours: []
+        selectedTours: [],
     },
     {
         title: "Successful Family Trip",
@@ -82,7 +92,7 @@ const testimonials = ref<Testimonial[]>([
         name: "James Anderson",
         date: "December 1, 2023",
         platform: "trustpilot",
-        selectedTours: []
+        selectedTours: [],
     },
 ]);
 </script>
@@ -90,23 +100,46 @@ const testimonials = ref<Testimonial[]>([
     <div class="space-y-5">
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[280px] inline-flex items-center gap-1.5">
-                <label
-                    class="text-sm font-semibold text-base-100"
-                >
+                <label class="text-sm font-semibold text-base-100">
                     Choose Platform
                 </label>
             </div>
             <div class="flex-1">
-                <SwitchToggle v-model="showReviews" />
+                <div
+                    class="flex items-center rounded border border-base-30 overflow-hidden w-fit"
+                >
+                    <label
+                        v-for="(option, index) in filterOptions"
+                        :key="option.value"
+                        class="cursor-pointer border-r border-base-30 last:border-r-0"
+                    >
+                        <input
+                            type="radio"
+                            :value="option.value"
+                            name="upcoming-tours-filter"
+                            :checked="index === 0"
+                            class="sr-only peer"
+                        />
+                        <span
+                            class="flex items-center text-center py-1.5 px-3 leading-5 text-sm font-medium whitespace-nowrap text-base-70 bg-white peer-checked:bg-primary-100 peer-checked:text-white peer-hover:bg-primary-100 peer-hover:text-white peer-focus:ring-2 peer-focus-visible:ring-primary-100 transition-colors"
+                        >
+                            {{ option.label }}
+                        </span>
+                    </label>
+                </div>
             </div>
         </div>
-        <div 
+        <div
             v-for="testimonial in testimonials"
             :key="testimonial.name"
             class="sm:inline-block sm:w-full"
         >
-            <ReviewSingle :testimonial="testimonial" :selectable="false" :deletable="true" />
+            <ReviewSingle
+                :testimonial="testimonial"
+                :selectable="false"
+                :deletable="true"
+            />
         </div>
-        <Pagination class="!px-0 " :meta="{}" :links="{}" />
+        <Pagination class="!px-0" :meta="{}" :links="{}" />
     </div>
 </template>
