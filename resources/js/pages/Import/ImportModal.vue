@@ -45,8 +45,13 @@ const restartImport = () => {
 };
 
 const handleClose = () => {
-    importStore.step = 1; // Reset step when modal closes
-    emit("close");
+    if (
+        importStore.getImportProgress <= 0 ||
+        importStore.getImportProgress >= 100
+    ) {
+        importStore.step = 1; // Reset step when modal closes
+        emit("close");
+    }
 };
 </script>
 

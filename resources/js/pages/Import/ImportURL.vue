@@ -16,10 +16,10 @@ const props = defineProps({
 const emit = defineEmits(["next", "close-modal", "check-url"]);
 const checkUrl = async () => {
     emit("next");
+    importStore.disableImportBtn = true;
     const trimmedUrl = new URL(websiteUrl.value);
     importStore.websiteUrl = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
     if (importStore.importType.type === "wp-post-page") {
-        alert("Importing WordPress Post & Page");
         await importStore.dispatchFetchPosts();
         await importStore.dispatchFetchPages();
     }
@@ -27,6 +27,7 @@ const checkUrl = async () => {
         alert("Importing WP Travel Engine");
         // await importStore.dispatchFetchTours();
     }
+    importStore.disableImportBtn = false;
 };
 </script>
 

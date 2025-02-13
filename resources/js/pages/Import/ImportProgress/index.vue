@@ -7,39 +7,28 @@ import { onMounted, ref } from "vue";
 import { useImportStore } from "@/store/import.store";
 import { watch } from "vue";
 
-const progress = ref(0);
 const importStore = useImportStore();
-// alert("this is the progress page");
-// setTimeout(() => {
-//     progress.value = 100;
-// }, 5000);
 
-// setTimeout(() => {
-//     emit("next");
-// }, 10000);
-onMounted(() => {
-    // alert(importStore.getImportProgress);
-    // importStore
-});
+onMounted(() => {});
 
 watch(
-    () => importStore.importProgress,
+    () => importStore.getImportProgress,
     (newProgress) => {
         if (newProgress === 100) {
-            alert("100 reached");
-            emit("next");
+            setTimeout(() => {
+                emit("next");
+            }, 2000);
         }
     },
 );
 </script>
 
 <template>
-    {{ importStore.getImportProgress }}
     <Importing v-if="importStore.getImportProgress < 100" />
     <Finalizing v-if="importStore.getImportProgress === 100" />
     <div class="mt-9 space-y-3">
         <div
-            v-if="importStore.getImportProgress < 100"
+            v-if="importStore.getImportProgress <= 100"
             class="flex items-center justify-between text-base leading-6"
         >
             <span class="text-base-100 font-medium">Importing...</span>

@@ -22,8 +22,12 @@ export const useImportStore = defineStore("useImportStore", {
         fetchPostLoading: true,
         fetchPageLoading: false,
         fetchTourLoading: false,
+        importing: false,
+        disableImportBtn: true,
 
-        importedCount: 0,
+        postImportedCount: 0,
+        pageImportedCount: 0,
+
         importProgress: 0,
         importErrors: [],
     }),
@@ -34,8 +38,8 @@ export const useImportStore = defineStore("useImportStore", {
             if (totalItems === 0) return 0;
 
             // Calculate separate progress for posts and pages
-            const postsProgress = this.postCount > 0 ? (this.importedCount / this.postCount) * 100 : 0;
-            const pagesProgress = this.pageCount > 0 ? (this.importedCount / this.pageCount) * 100 : 0;
+            const postsProgress = this.postCount > 0 ? (this.postImportedCount / this.postCount) * 100 : 0;
+            const pagesProgress = this.pageCount > 0 ? (this.pageImportedCount / this.pageCount) * 100 : 0;
 
             // Take the average of both progresses
             const averageProgress = (postsProgress + pagesProgress) / 2;
@@ -97,8 +101,9 @@ export const useImportStore = defineStore("useImportStore", {
         },
 
         async dispatchPostImport() {
+            this.importing = true;
             const posts = this.allPosts;
-            const batchSize = this.batchSize; // Define batch size
+            const batchSize = this.batchSize;
 
             for (let i = 0; i < posts.length; i += batchSize) {
                 const batch = posts.slice(i, i + batchSize);
@@ -106,30 +111,22 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressPosts({
                         posts: batch,
                     });
-                    this.importedCount += batch.length;
-                    this.importProgress = Math.round(
-                        (this.importedCount / posts.length) * 100,
-                    );
+                    this.postImportedCount += batch.length;
+
                 } catch (error) {
                     this.importErrors.push({
                         batch,
                         error: error.response?.data?.message || "Batch import failed",
                     });
                 } finally {
-                    if (this.importedCount === posts.length) {
-                        alert("All posts imported successfully");
-                        // toast.success("All posts imported successfully");
-                    } else if (this.importErrors.length > 0) {
-                        // toast.error("Some posts failed to import");
-                        alert("Some posts failed to import");
-                    }
+
                 }
             }
         },
 
         async dispatchPageImport() {
             const pages = this.allPages;
-            const batchSize = this.batchSize; // Define batch size
+            const batchSize = this.batchSize;
 
             for (let i = 0; i < pages.length; i += batchSize) {
                 const batch = pages.slice(i, i + batchSize);
@@ -137,29 +134,21 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressPages({
                         pages: batch,
                     });
-                    this.importedCount += batch.length;
-                    this.importProgress = Math.round(
-                        (this.importedCount / pages.length) * 100,
-                    );
+                    this.pageImportedCount += batch.length;
                 } catch (error) {
-                    // importErrors.value.push({
-                    //     batch,
-                    //     error: error.response?.data?.message || "Batch import failed",
-                    // });
+                    this.importErrors.push({
+                        batch,
+                        error: error.response?.data?.message || "Batch import failed",
+                    });
                 } finally {
-                    // if (importedCount.value === pages.length) {
-                    //     toast.success("All pages imported successfully");
-                    // } else if (importErrors.value.length > 0) {
-                    //     toast.error("Some pages failed to import");
-                    // }
+                    this.importing = false;
                 }
             }
         },
 
         async dispatchTourImport() {
             const trips = this.allTours;
-            // const importErrors = ref([]);
-            const batchSize = 5; // Define batch size
+            const batchSize = 5;
 
             for (let i = 0; i < trips.length; i += batchSize) {
                 const batch = trips.slice(i, i + batchSize);
@@ -168,20 +157,14 @@ export const useImportStore = defineStore("useImportStore", {
                         trips: batch,
                     });
                     // importedCount.value += batch.length;
-                    // importProgress.value = Math.round(
-                    //     (importedCount.value / trips.length) * 100,
-                    // );
+
                 } catch (error) {
-                    // importErrors.value.push({
-                    //     batch,
-                    //     error: error.response?.data?.message || "Batch import failed",
-                    // });
+                    this.importErrors.push({
+                        batch,
+                        error: error.response?.data?.message || "Batch import failed",
+                    });
                 } finally {
-                    // if (importedCount.value === trips.length) {
-                    //     toast.success("All trips imported successfully");
-                    // } else if (importErrors.value.length > 0) {
-                    //     toast.error("Some trips failed to import");
-                    // }
+
                 }
             }
         }

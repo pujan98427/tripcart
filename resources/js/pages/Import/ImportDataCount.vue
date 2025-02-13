@@ -13,7 +13,6 @@ const emit = defineEmits(["next"]);
 const importData = async () => {
     emit("next");
     if (importStore.importType.type === "wp-post-page") {
-        alert("Importing WordPress Post & Page");
         await importStore.dispatchPostImport();
         await importStore.dispatchPageImport();
     }
@@ -76,7 +75,11 @@ const importData = async () => {
         </div>
     </div>
     <div class="w-full flex justify-center">
-        <Button class="px-14" @click.prevent="importData"
+        <Button
+            :disabled="importStore.disableImportBtn"
+            :loading="importStore.importing"
+            class="px-14"
+            @click.prevent="importData"
             >Confirm & Start</Button
         >
     </div>

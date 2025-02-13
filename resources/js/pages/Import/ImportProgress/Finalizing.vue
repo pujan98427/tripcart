@@ -1,5 +1,13 @@
 <script setup lang="ts">
 import FinalizingSvg from "@/svgs/FinalizingSvg.vue";
+import { onMounted } from "vue";
+const emit = defineEmits(["next"]);
+
+onMounted(() => {
+    // setTimeout(() => {
+    //     emit("next");
+    // }, 500);
+});
 </script>
 
 <template>
