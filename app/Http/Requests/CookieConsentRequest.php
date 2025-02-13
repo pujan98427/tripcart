@@ -31,8 +31,8 @@ class CookieConsentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'blog_page_id.exists' => 'The blog page does not exist.',
-            'blog_page_id.required' => 'The blog page is required.',
+            'blog_page_id.exists' => 'The page does not exist.',
+            'blog_page_id.required' => 'The cookie consent page is required.',
             'consent_message.required' => 'The consent message is required.',
             'button_label.required' => 'The button label is required.',
         ];
