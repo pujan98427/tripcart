@@ -136,6 +136,7 @@ class FeatureController extends Controller
             'custom_css' => 'is_custom_css_enabled',
             'reCaptcha' => 'is_reCaptcha_enabled',
             'group_size' => 'is_group_size_enabled',
+            'cookie_consent' => 'is_cookie_consent_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
