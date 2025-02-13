@@ -17,7 +17,6 @@ const importData = async () => {
         await importStore.dispatchPageImport();
     }
     if (importStore.importType.type === "wp-travel-engine") {
-        alert("Importing WP Travel Engine");
         await importStore.dispatchTourImport();
     }
 };
@@ -25,49 +24,67 @@ const importData = async () => {
 
 <template>
     <div class="space-y-4 pb-6 mb-8 border-b border-base-20">
-        <div class="rounded border border-base-20 p-4">
-            <div class="flex items-center gap-2">
-                <ImageIndentLeftSvg class="h-5 w-5" />
-                <p class="text-base-100 text-base leading-6 flex">
-                    <SpinnerSvg1
-                        class="mt-1 mr-1"
-                        v-if="importStore.fetchPostLoading"
-                    />
-                    <span v-else class="font-semibold mr-1">{{
-                        importStore.postCount
-                    }}</span>
-                    Posts Found
-                </p>
+        <template v-if="importStore.importType.type === 'wp-post-page'">
+            <div class="rounded border border-base-20 p-4">
+                <div class="flex items-center gap-2">
+                    <ImageIndentLeftSvg class="h-5 w-5" />
+                    <p class="text-base-100 text-base leading-6 flex">
+                        <SpinnerSvg1
+                            class="mt-1 mr-1"
+                            v-if="importStore.fetchPostLoading"
+                        />
+                        <span v-else class="font-semibold mr-1">{{
+                            importStore.postCount
+                        }}</span>
+                        Posts Found
+                    </p>
+                </div>
             </div>
-        </div>
-        <div class="rounded border border-base-20 p-4">
-            <div class="flex items-center gap-2">
-                <FileSvg class="h-5 w-5 text-base-50" />
-                <p class="text-base-100 text-base leading-6 flex">
-                    <SpinnerSvg1
-                        class="mt-1 mr-1"
-                        v-if="importStore.fetchPostLoading"
-                    />
-                    <span v-else class="font-semibold mr-1">{{
-                        importStore.pageCount
-                    }}</span>
-                    Pages Found
-                </p>
+            <div class="rounded border border-base-20 p-4">
+                <div class="flex items-center gap-2">
+                    <FileSvg class="h-5 w-5 text-base-50" />
+                    <p class="text-base-100 text-base leading-6 flex">
+                        <SpinnerSvg1
+                            class="mt-1 mr-1"
+                            v-if="importStore.fetchPostLoading"
+                        />
+                        <span v-else class="font-semibold mr-1">{{
+                            importStore.pageCount
+                        }}</span>
+                        Pages Found
+                    </p>
+                </div>
             </div>
-        </div>
+        </template>
+        <template
+            v-else-if="importStore.importType.type === 'wp-travel-engine'"
+        >
+            <div class="rounded border border-base-20 p-4">
+                <div class="flex items-center gap-2">
+                    <FileSvg class="h-5 w-5 text-base-50" />
+                    <p class="text-base-100 text-base leading-6 flex">
+                        <SpinnerSvg1
+                            class="mt-1 mr-1"
+                            v-if="importStore.fetchTourLoading"
+                        />
+                        <span v-else class="font-semibold mr-1">{{
+                            importStore.tourCount
+                        }}</span>
+                        Tours Found
+                    </p>
+                </div>
+            </div>
+        </template>
         <div class="rounded border border-base-20 p-4">
             <div class="flex items-center gap-2">
                 <ClockSvg class="h-5 w-5 text-base-50" />
                 <p class="text-base-100 text-base leading-6 flex">
                     <SpinnerSvg1
                         class="mt-1 mr-1"
-                        v-if="
-                            importStore.fetchPostLoading ||
-                            importStore.fetchPageLoading
-                        "
+                        v-if="!importStore.importTime"
                     />
                     <span v-else class="font-semibold mr-1"
-                        >~{{ importStore.importTime }}</span
+                        >~{{ importStore.importTime.toFixed(1) }}</span
                     >
                     Minutes Estimate Time
                 </p>

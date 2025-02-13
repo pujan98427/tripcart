@@ -27,6 +27,7 @@ export const useImportStore = defineStore("useImportStore", {
 
         postImportedCount: 0,
         pageImportedCount: 0,
+        tourImportCount: 0,
 
         importProgress: 0,
         importErrors: [],
@@ -34,17 +35,26 @@ export const useImportStore = defineStore("useImportStore", {
 
     getters: {
         getImportProgress() {
-            const totalItems = this.postCount + this.pageCount;
-            if (totalItems === 0) return 0;
+            if (this.importType.type === 'wp-post-page') {
+                const totalItems = this.postCount + this.pageCount;
+                if (totalItems === 0) return 0;
 
-            // Calculate separate progress for posts and pages
-            const postsProgress = this.postCount > 0 ? (this.postImportedCount / this.postCount) * 100 : 0;
-            const pagesProgress = this.pageCount > 0 ? (this.pageImportedCount / this.pageCount) * 100 : 0;
+                // Calculate separate progress for posts and pages
+                const postsProgress = this.postCount > 0 ? (this.postImportedCount / this.postCount) * 100 : 0;
+                const pagesProgress = this.pageCount > 0 ? (this.pageImportedCount / this.pageCount) * 100 : 0;
 
-            // Take the average of both progresses
-            const averageProgress = (postsProgress + pagesProgress) / 2;
+                // Take the average of both progresses
+                const averageProgress = (postsProgress + pagesProgress) / 2;
+                return Math.round(Math.min(averageProgress, 100));
+            } else if (this.importType.type === 'wp-travel-engine') {
+                const totalItems = this.tourCount;
+                if (totalItems === 0) return 0;
 
-            return Math.round(Math.min(averageProgress, 100));
+                // Calculate separate progress for posts and pages
+                const toursProgress = this.tourCount > 0 ? (this.tourImportCount / this.tourCount) * 100 : 0;
+
+                return Math.round(Math.min(toursProgress, 100));
+            }
         }
     },
 
@@ -70,8 +80,9 @@ export const useImportStore = defineStore("useImportStore", {
 
             this.calculatePostPageImportTime();
         },
+
         async dispatchFetchTours() {
-            this.fetchPageLoading = true;
+            this.fetchTourLoading = true;
             let tours = [];
             const response = await fetch(`${this.websiteUrl}/wp-json/tripcart/v1/trips`);
             tours = await response.json();
@@ -161,7 +172,7 @@ export const useImportStore = defineStore("useImportStore", {
                     const response = await importWordpressTrips({
                         trips: batch,
                     });
-                    // importedCount.value += batch.length;
+                    this.tourImportCount += batch.length;
 
                 } catch (error) {
                     this.importErrors.push({
@@ -172,8 +183,20 @@ export const useImportStore = defineStore("useImportStore", {
 
                 }
             }
+        },
+
+        async clearData() {
+            this.allPosts = null;
+            this.allPages = null;
+            this.allTours = null;
+            this.postCount = 0;
+            this.pageCount = 0;
+            this.tourCount = 0;
+            this.postImportedCount = 0;
+            this.pageImportedCount = 0;
+            this.tourImportCount = 0;
+            this.importProgress = 0;
+            this.importErrors = [];
         }
-
     }
-
 });
