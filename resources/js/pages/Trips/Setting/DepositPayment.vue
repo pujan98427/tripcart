@@ -19,7 +19,10 @@ import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 const toast = createToaster();
 const depositType = ref("percentage");
 const depositValue = ref("");
+const duePaymentReminder = ref("7");
+const checkoutMessage = ref("Your payment for this booking is due by {due_date}");
 const acceptDepositPayment = ref(false);
+const depositForLateBookings = ref(false);
 const submitting = ref(false);
 const store = useAccountStore();
 const authStore = useAuthStore();
@@ -31,6 +34,9 @@ const storeDepositPayment = async () => {
             acceptDepositPayment: acceptDepositPayment.value,
             depositType: depositType.value,
             depositValue: depositValue.value,
+            duePaymentReminder: duePaymentReminder.value,
+            checkoutMessage: checkoutMessage.value,
+            depositForLateBookings: depositForLateBookings.value,
         };
         const response = await saveDepositPayment(formData);
         if (response.status === 200) {
@@ -39,6 +45,9 @@ const storeDepositPayment = async () => {
                 acceptDepositPayment.value,
                 depositType.value,
                 depositValue.value,
+                duePaymentReminder.value,
+                checkoutMessage.value,
+                depositForLateBookings.value,
             );
         }
         validationErrors.value = {} as validationErrorsType;
@@ -54,6 +63,9 @@ const oldDepositData = ref({
     acceptDepositPayment: false,
     type: "",
     value: "",
+    duePaymentReminder: "",
+    checkoutMessage: "",
+    depositForLateBookings: false,
 });
 onMounted(async () => {
     // await store.dispatchGetAgencyProfile();
@@ -65,20 +77,29 @@ onMounted(async () => {
             store.companyProfile.accept_deposit_payment;
         depositType.value = store.companyProfile.deposit_type;
         depositValue.value = store.companyProfile.deposit_value;
+        duePaymentReminder.value = store.companyProfile.due_payment_reminder || "7";
+        checkoutMessage.value = store.companyProfile.checkout_message || "Your payment for this booking is due by {due_date}";
+        depositForLateBookings.value = store.companyProfile.deposit_for_late_bookings;
         setOldDepositData(
             store.companyProfile.accept_deposit_payment,
             store.companyProfile.deposit_type,
             store.companyProfile.deposit_value,
+            store.companyProfile.due_payment_reminder,
+            store.companyProfile.checkout_message || "Your payment for this booking is due by {due_date}",
+            store.companyProfile.deposit_for_late_bookings,
         );
     }
     currency.value = store.companyProfile.currency;
 });
 
-const setOldDepositData = (acceptDepositPayment, type, value) => {
+const setOldDepositData = (acceptDepositPayment, type, value, duePaymentReminder, checkoutMessage, depositForLateBookings) => {
     oldDepositData.value = {
         acceptDepositPayment: acceptDepositPayment,
         type: type,
         value: value,
+        duePaymentReminder: duePaymentReminder || "7",
+        checkoutMessage: checkoutMessage || "Your payment for this booking is due by {due_date}",
+        depositForLateBookings: depositForLateBookings,
     };
 };
 watch(
@@ -95,11 +116,17 @@ watch(
 const validationErrors = ref<validationErrorsType>({
     depositType: [],
     depositValue: [],
+    duePaymentReminder: [],
+    checkoutMessage: [],
+    depositForLateBookings: [],
 });
 
 interface validationErrorsType {
     depositType?: string[];
     depositValue?: string[];
+    duePaymentReminder?: string[];
+    checkoutMessage?: string[];
+    depositForLateBookings?: string[];
 }
 </script>
 <template>
@@ -241,6 +268,77 @@ interface validationErrorsType {
                                 />
                             </div>
                         </div>
+
+                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                            <div
+                                class="basis-[250px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="currency"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Due Payment Reminder
+                                </label>
+                            </div>
+                            <div class="w-full">
+                                <div class="flex">
+                                    <Input
+                                        v-model.number="duePaymentReminder"
+                                        class="max-w-[256px] remove-spin-button rounded-r-[0]"
+                                        type="number"
+                                    />
+                                    <span
+                                        class="border border-base-30 rounded-r px-3 font-medium py-2"
+                                        >Days</span
+                                    >
+                                </div>
+                                <p class="text-xs mt-2"> This feature sets when automated reminders are sent before a payment is due. </p>
+                                <ValidationError
+                                    :errors="validationErrors.duePaymentReminder"
+                                />
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                            <div
+                                class="basis-[250px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="currency"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Checkout Message
+                                </label>
+                            </div>
+                            <div class="w-full">
+                                <Input
+                                    v-model.text="checkoutMessage"
+                                    class="remove-spin-button rounded-r-[0]"
+                                    type="text"
+                                />
+                                <ValidationError
+                                    :errors="validationErrors.checkoutMessage"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col tablet-md:flex-row gap-4" v-if="acceptDepositPayment">
+                            <div
+                                class="basis-[250px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="currency"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Deposit for Late Bookings
+                                </label>
+                            </div>
+                            <div class="w-full space-x-4">
+                                <switch-toggle v-model="depositForLateBookings" />
+                                <p class="text-xs mt-2">This feature hides the deposit payment option for bookings made within the set reminder days, ensuring full payment is required.</p>
+                            </div>
+                        </div>
+
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
 
                         <Button

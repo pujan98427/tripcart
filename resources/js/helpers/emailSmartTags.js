@@ -16,6 +16,15 @@ const smartTagConfig = {
     "{customer_last_name}",
     "{company_name}",
   ],
+  due_payment_reminder: [
+    "{customer_first_name}",
+    "{customer_full_name}",
+    "{customer_last_name}",
+    "{tour_name}",
+    "{due_date}",
+    "{account_login}",
+    "{site_name}"
+  ],
 };
 
 export const getSmartTags = (type = "default") => {
