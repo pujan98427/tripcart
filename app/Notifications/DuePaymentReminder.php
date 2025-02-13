@@ -10,7 +10,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-
+use DOMDocument;
 class DuePaymentReminder extends Notification
 {
     use Queueable;
@@ -125,9 +125,59 @@ class DuePaymentReminder extends Notification
         );
 
         $emailBody = str_ireplace('<p><br></p>', '', $formattedBody);
-
-        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
+        $emailBody = str_ireplace("<p>", "<p class='mt-4 mb-0 pb-0'>", $emailBody);
+        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $this->adjustEmailBodyHTML($emailBody)];
     }
+
+    private function adjustEmailBodyHTML(string $emailBody): string
+    {
+        // Use DOMDocument to manipulate the HTML content
+        $dom = new DOMDocument();
+        libxml_use_internal_errors(true); // Suppress warnings for invalid HTML
+        $dom->loadHTML('<?xml encoding="UTF-8">' . $emailBody); // Load with UTF-8 encoding
+        libxml_clear_errors();
+
+        // Adjust the margin of <p> tags
+        $this->adjustParagraphMargins($dom);
+
+        // Get the modified body HTML
+        $body = $dom->getElementsByTagName('body')->item(0);
+        $body = $body ? $dom->saveHTML($body) : $emailBody;
+
+        // Wrap the body in a styled container
+        $body = str_ireplace("<body>", '<div class="p-8 bg-white border-base-30 rounded-lg">', $body);
+        return str_ireplace("</body>", '</div>', $body);
+    }
+
+    private function adjustParagraphMargins(DOMDocument $dom): void
+    {
+        $paragraphs = $dom->getElementsByTagName('p');
+        $totalParagraphs = $paragraphs->length;
+
+        if ($totalParagraphs > 0) {
+            $this->applyMarginStyle($paragraphs->item($totalParagraphs - 1), 'margin-top: 0;');
+        }
+
+        if ($totalParagraphs > 1) {
+            $this->applyMarginStyle($paragraphs->item($totalParagraphs - 2), 'margin-bottom: 0;');
+        }
+    }
+
+    /**
+     * Apply a margin style to a <p> element.
+     *
+     * @param DOMElement $element
+     * @param string $style
+     * @return void
+     */
+    private function applyMarginStyle($element, string $style): void
+    {
+        if ($element) {
+            $existingStyle = $element->getAttribute('style');
+            $element->setAttribute('style', trim($existingStyle . ' ' . $style));
+        }
+    }
+
     /**
      * Get the array representation of the notification.
      *
