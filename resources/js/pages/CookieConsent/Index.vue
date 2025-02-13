@@ -80,7 +80,6 @@ const submitForm = async () => {
         cookieConsentError.value = {};
     } catch (error) {
         cookieConsentError.value = error.response.data.errors;
-        toast.error("Failed to save cookie consent settings");
     } finally {
         loading.value = false;
     }
@@ -92,7 +91,7 @@ const submitForm = async () => {
         <AsideMenu />
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
-                 <div class="max-w-[1139px] my-4 mx-auto flex items-center text-base-90 font-medium">
+                 <div class="max-w-[1139px] px-8 my-4 mx-auto flex items-center text-base-90 font-medium">
                         <router-link
                             :to="{ name: 'features' }"
                             class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
@@ -127,11 +126,11 @@ const submitForm = async () => {
                                     Cookie Consent Message
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <textarea
                                     v-model="cookieConsent.consent_message"
                                     placeholder="Enter Cookie Consent Message"
-                                    class="w-full border rounded-md p-2"
+                                    class="w-full text-sm border rounded-md p-4"
                                     rows="4"
                                 ></textarea>
                                 <ValidationError
@@ -151,7 +150,7 @@ const submitForm = async () => {
                                     Privacy Policy Page
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <v-select
                                     v-model="selectedPage"
                                     :options="pages"
@@ -180,7 +179,7 @@ const submitForm = async () => {
                                     Button Label
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <Input
                                     v-model="cookieConsent.button_label"
                                     type="text"
