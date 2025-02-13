@@ -50,7 +50,7 @@
             x-transition:leave-end="opacity-0 transform scale-90"
         >   
             <div class="mt-3 py-3 px-4 border border-alert-yellow bg-alert-yellow/5 rounded-lg w-fit leading-6 text-tc_sm text-[rgb(var(--base-color-80))]">
-                {{ $checkoutMessage }}
+                {!! $checkoutMessage !!}
             </div>
         </div>
     @endif
