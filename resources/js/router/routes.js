@@ -93,6 +93,15 @@ let routes = [
         },
     },
     {
+        path: "/app/cookie-consent",
+        name: "cookie-consent",
+        component: importPageFromDir("CookieConsent", "Index"),
+        meta: {
+            title: "Cookie Consent",
+            auth: true,
+        },
+    },
+    {
         path: "/app/tools/redirection",
         name: "redirection",
         component: importPageFromDir("Features", "ReDirection"),

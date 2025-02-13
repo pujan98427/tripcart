@@ -11,6 +11,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
@@ -298,6 +299,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
         Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
         Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+    });
+    /**
+     * Cookie Consent APIs
+     */
+    Route::prefix('cookie-consent')->group(function () {
+        Route::get('/', [CookieConsentController::class, 'index']);
+        Route::post('/', [CookieConsentController::class, 'store']);
+        Route::put('/{id}', [CookieConsentController::class, 'update']);
+        Route::get('/get-create-meta', [CookieConsentController::class, 'getCreateMeta']);
     });
 
     /**

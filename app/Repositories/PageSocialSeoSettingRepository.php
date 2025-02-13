@@ -49,6 +49,7 @@ class PageSocialSeoSettingRepository
                 ->with(['galleries'])
                 ->where([
                     'agency_id'    => $agencyId,
+                    'seoable_id' => null,
                     'seoable_type' => $seoableType,
                     'type'         => $type
                 ])

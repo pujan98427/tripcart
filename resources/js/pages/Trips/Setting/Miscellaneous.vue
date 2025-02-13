@@ -508,7 +508,7 @@ onBeforeMount(async () => {
                                     <span
                                         class="mt-2 inline-block text-xs text-base-70"
                                     >
-                                    A personalized message displayed to users when they interact with support, welcoming them and setting the tone for assistance.
+                                    Here you can add the default greetings message for Whatsapp.
                                     </span>
                                     <ValidationError :errors="validationErrors['whatsAppInfo.initial_message']" />
                                 </div>
