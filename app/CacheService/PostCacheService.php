@@ -47,12 +47,14 @@ class PostCacheService extends BaseCacheService
      */
     public function cacheSinglePost($model): void
     {
-        $model                 = $this->postService->loadRelations($model);
-        $model->previousPost   = $this->getPreviousPost($model);
-        $model->nextPost       = $this->getNextPost($model);
-        $model->relatedPosts   = $this->getRelatedPosts($model);
-        $model->seoMetaHeaders = $this->postService->seoMetaHeader($model);
-        $this->redisService->set($model->slug, $model);
+        if($model){
+            $model                 = $this->postService->loadRelations($model);
+            $model->previousPost   = $this->getPreviousPost($model);
+            $model->nextPost       = $this->getNextPost($model);
+            $model->relatedPosts   = $this->getRelatedPosts($model);
+            $model->seoMetaHeaders = $this->postService->seoMetaHeader($model);
+            $this->redisService->set($model->slug, $model);
+        }
     }
 
     /**
@@ -147,10 +149,12 @@ class PostCacheService extends BaseCacheService
      */
     public function resetCache($model): void
     {
-        $this->redisService->delete($model->slug);
-        $this->redisService->flushAll('paginated_posts');
-        $this->redisService->flushAll('posts');
-        $this->redisService->flushAll('homepage-post-list');
-        $this->cacheAllPosts($model->agency_id);
+        if($model){
+            $this->redisService->delete($model->slug);
+            $this->redisService->flushAll('paginated_posts');
+            $this->redisService->flushAll('posts');
+            $this->redisService->flushAll('homepage-post-list');
+            $this->cacheAllPosts($model->agency_id);
+        }
     }
 }
