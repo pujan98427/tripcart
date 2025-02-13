@@ -135,7 +135,7 @@ const handleClose = () => {
                             >
                             <SearchField class="mt-2 !w-full" />
                         </fieldset>
-                        <fieldset class="grow max-w-[256px]">
+                        <fieldset class="grow max-w-[216px]">
                             <label
                                 class="text-sm block text-base-100 font-medium"
                                 >Choose Platform</label
@@ -166,7 +166,7 @@ const handleClose = () => {
                                 listClass="font-medium"
                             />
                         </fieldset>
-                        <fieldset class="grow max-w-[256px]">
+                        <fieldset class="grow max-w-[216px]">
                             <label
                                 class="text-sm block text-base-100 font-medium"
                                 >Filter By Score</label
