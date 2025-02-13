@@ -15,6 +15,8 @@ import AlertCircleSvg from "@/svgs/AlertCircleSvg.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const toast = createToaster();
 const depositType = ref("percentage");
@@ -180,7 +182,7 @@ interface validationErrorsType {
                                     Accept Deposit Payment
                                 </label>
                             </div>
-                            <div class="w-full space-x-4">
+                            <div class="w-full flex items-center space-x-4">
                                 <switch-toggle v-model="acceptDepositPayment" />
                             </div>
                         </div>
@@ -199,7 +201,7 @@ interface validationErrorsType {
                                     Select Deposit Type
                                 </label>
                             </div>
-                            <div class="w-full space-x-4">
+                            <div class="w-full flex items-center space-x-4">
                                 <RadioToggle
                                     v-model="depositType"
                                     name="customForm"
@@ -241,7 +243,7 @@ interface validationErrorsType {
                                 </label>
                             </div>
                             <div class="w-full">
-                                <div class="flex">
+                                <div class="flex max-w-[150px]">
                                     <span
                                         class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
                                         v-if="depositType !== 'percentage'"
@@ -249,7 +251,7 @@ interface validationErrorsType {
                                     >
                                     <Input
                                         v-model.number="depositValue"
-                                        class="max-w-[256px] remove-spin-button"
+                                        class="remove-spin-button"
                                         type="number"
                                         :class="
                                             depositType === 'percentage'
@@ -275,16 +277,28 @@ interface validationErrorsType {
                             >
                                 <label
                                     for="currency"
-                                    class="text-sm font-semibold text-base-100"
+                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                 >
                                     Due Payment Reminder
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
+                                            :bottomMode="true"
+                                        >
+                                        This feature sets when automated reminders are sent before a payment is due. 
+                                        </ToolTip>
+                                    </span>
                                 </label>
                             </div>
                             <div class="w-full">
-                                <div class="flex">
+                                <div class="flex max-w-[150px]">
                                     <Input
                                         v-model.number="duePaymentReminder"
-                                        class="max-w-[256px] remove-spin-button rounded-r-[0]"
+                                        class=" remove-spin-button rounded-r-[0]"
                                         type="number"
                                     />
                                     <span
@@ -292,7 +306,6 @@ interface validationErrorsType {
                                         >Days</span
                                     >
                                 </div>
-                                <p class="text-xs mt-2"> This feature sets when automated reminders are sent before a payment is due. </p>
                                 <ValidationError
                                     :errors="validationErrors.duePaymentReminder"
                                 />
@@ -328,14 +341,25 @@ interface validationErrorsType {
                             >
                                 <label
                                     for="currency"
-                                    class="text-sm font-semibold text-base-100"
+                                    class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
                                 >
                                     Deposit for Late Bookings
+                                    <span
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :centerMode="true"
+                                            :bottomMode="true"
+                                        >
+                                            This feature hides the deposit payment option for bookings made within the set reminder days, ensuring full payment is required.
+                                        </ToolTip>
+                                    </span>
                                 </label>
                             </div>
-                            <div class="w-full space-x-4">
+                            <div class="flex items-center w-full space-x-4">
                                 <switch-toggle v-model="depositForLateBookings" />
-                                <p class="text-xs mt-2">This feature hides the deposit payment option for bookings made within the set reminder days, ensuring full payment is required.</p>
                             </div>
                         </div>
 
