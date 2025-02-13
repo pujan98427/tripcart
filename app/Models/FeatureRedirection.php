@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\QueryFilters\SearchRedirection;
+use App\QueryFilters\SortBy;
 use Illuminate\Routing\Pipeline;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,7 @@ class FeatureRedirection extends Model
             ->send($redirection)
             ->through([
                 SearchRedirection::class,
+                SortBy::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

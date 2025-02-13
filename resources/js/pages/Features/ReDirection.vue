@@ -63,6 +63,8 @@ const filters = ref({
     perPage: 10,
     page: 1,
     search_redirection: "",
+    sort_by: "id",
+    sort_type: "desc",
 });
 
 watch(
