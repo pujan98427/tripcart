@@ -41,6 +41,13 @@
 
         {{-- form for deposit amount --}}
         <input type="hidden" value="{{ $depositAmount }}" name="deposit_amount">
+        @if($paymentOption ==='partial' && $checkoutMessage)    
+            <div class="flex items-center flex-wrap gap-3">
+                <div class="flex items-center flex-wrap gap-6">
+                    {{ $checkoutMessage }}
+                </div>
+            </div>
+        @endif
     @endif
 </div>
 <script></script>
