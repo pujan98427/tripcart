@@ -2,15 +2,72 @@
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
-import { ref,watch } from 'vue';
+import { ref, onMounted, watch } from 'vue';
+import { getCustomBookingLink, updateCustomBookingLink } from '@/services/custom-booking-link';
+import type { CustomBookingLink } from '@/services/custom-booking-link/types';
+import { useRoute } from 'vue-router';
 
+const route = useRoute();
+const tripSlug = route.params.slug as string;
+
+const bookingLinkType = ref<'external_link' | 'custom_html'>('external_link');
 const tripCustomBookingLink = ref(false);
-const bookingLinkType = ref('external_link');
 const bookingLink = ref('');
-const openInNewTab = ref(true); // Default to true
+const openInNewTab = ref(true);
 const htmlCode = ref('');
 
+// Fetch existing data
+const fetchBookingLink = async () => {
+    try {
+        const response = await getCustomBookingLink(tripSlug);
+        const data = response.data.data;
+        
+        tripCustomBookingLink.value = data.enabled;
+        bookingLinkType.value = data.type;
+        bookingLink.value = data.link || '';
+        openInNewTab.value = data.open_in_new_tab ?? true;
+        htmlCode.value = data.html_code || '';
+    } catch (error) {
+        console.error('Error fetching booking link:', error);
+    }
+};
 
+// Save changes
+const saveBookingLink = async () => {
+    try {
+        const data: CustomBookingLink = {
+            enabled: tripCustomBookingLink.value,
+            type: bookingLinkType.value,
+            ...(bookingLinkType.value === 'external_link' 
+                ? { 
+                    link: bookingLink.value,
+                    open_in_new_tab: openInNewTab.value 
+                  }
+                : { 
+                    html_code: htmlCode.value 
+                  }
+            )
+        };
+
+        await updateCustomBookingLink(tripSlug, data);
+        // Handle success (show toast, etc.)
+    } catch (error) {
+        console.error('Error saving booking link:', error);
+        // Handle error (show error message, etc.)
+    }
+};
+
+// Watch for changes and save automatically
+watch([tripCustomBookingLink, bookingLinkType, bookingLink, openInNewTab, htmlCode], 
+    async () => {
+        await saveBookingLink();
+    },
+    { deep: true }
+);
+
+onMounted(async () => {
+    await fetchBookingLink();
+});
 </script>
 <template>
     <div>

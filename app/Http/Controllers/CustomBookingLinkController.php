@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Trip;
+use App\Models\CustomBookingLink;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+
+class CustomBookingLinkController extends Controller
+{
+    /**
+     * Get custom booking link for a trip
+     */
+    public function show(Trip $trip): JsonResponse
+    {
+        $bookingLink = $trip->customBookingLink;
+        
+        return response()->json([
+            'status' => 'success',
+            'data' => $bookingLink ?? [
+                'enabled' => false,
+                'type' => 'external_link',
+                'link' => '',
+                'open_in_new_tab' => true,
+                'html_code' => ''
+            ]
+        ]);
+    }
+
+    /**
+     * Update or create custom booking link for a trip
+     */
+    public function store(Request $request, Trip $trip): JsonResponse
+    {
+        $validated = $request->validate([
+            'enabled' => 'required|boolean',
+            'type' => 'required|in:external_link,custom_html',
+            'link' => 'nullable|url|required_if:type,external_link',
+            'open_in_new_tab' => 'boolean|required_if:type,external_link',
+            'html_code' => 'nullable|string|required_if:type,custom_html',
+        ]);
+
+        $bookingLink = $trip->customBookingLink()->updateOrCreate(
+            ['trip_id' => $trip->id],
+            $validated
+        );
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Custom booking link updated successfully',
+            'data' => $bookingLink
+        ]);
+    }
+}

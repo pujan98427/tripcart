@@ -14,6 +14,7 @@ use App\Http\Controllers\CacheController;
 use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
+use App\Http\Controllers\CustomBookingLinkController;
 use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\CustomPayment\CustomBookingController;
 use App\Http\Controllers\CustomPayment\CustomPaymentController;
@@ -106,6 +107,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::post('/mark-setup-widget-complete', [DashboardController::class, 'markSetupWidgetComplete']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
+    Route::get('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'show']);
+    Route::post('/trips/{trip}/custom-booking-link', [CustomBookingLinkController::class, 'store']);
 
     /**
      * User Profile APIs
