@@ -20,6 +20,7 @@ class Feature extends Model
         'is_custom_css_enabled',
         'is_reCaptcha_enabled',
         'is_group_size_enabled',
+        'is_cookie_consent_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',

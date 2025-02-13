@@ -15,6 +15,7 @@ import {
 } from "@/services/cookie-consent";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const toast = createToaster();
 const loading = ref(false);
@@ -77,13 +78,25 @@ const submitForm = async () => {
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
-                    <h2 class="text-3xl text-base-90">Cookie Consents</h2>
+                    <div class="flex items-center text-base-90 font-medium">
+                        <router-link
+                            :to="{ name: 'features' }"
+                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
+                                <ArrowLeftSvg />
+                        </router-link>
+                        Back
+                    </div>
+                    <div
+                        class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
+                    ></div>
+                    <h2 class="text-3xl text-base-90">Cookie Consent</h2>
                     <Subdued>
                         This feature offers a customizable consent banner for
                         transparency and user trust.
                     </Subdued>
+                    <div class="border-t border-base-30 my-6"></div>
                 </div>
-                <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <div
@@ -98,11 +111,12 @@ const submitForm = async () => {
                                 </label>
                             </div>
                             <div class="w-full">
-                                <Input
+                                <textarea
                                     v-model="cookieConsent.consent_message"
-                                    type="text"
                                     placeholder="Enter Cookie Consent Message"
-                                />
+                                    class="w-full border rounded-md p-2"
+                                    rows="4"
+                                ></textarea>
                             </div>
                         </div>
                         <div
