@@ -16,15 +16,29 @@ import {
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
 const loading = ref(false);
+
+interface cookieConsentError {
+    consent_message: string;
+    blog_page_id: string;
+    button_label: string;
+}
+
 const cookieConsent = ref({
     id: null,
     consent_message:
         "We use cookies to ensure that we give you the best experience on our website.",
     blog_page_id: null,
     button_label: "Got It",
+});
+
+const cookieConsentError = ref<cookieConsentError>({
+    consent_message: "",
+    blog_page_id: "",
+    button_label: "",
 });
 
 const pages = ref([]);
@@ -63,8 +77,9 @@ const submitForm = async () => {
             cookieConsent.value.id = response.data.id;
             toast.success("Saved!");
         }
+        cookieConsentError.value = {};
     } catch (error) {
-        console.error("Error details:", error); // Add this line to debug
+        cookieConsentError.value = error.response.data.errors;
         toast.error("Failed to save cookie consent settings");
     } finally {
         loading.value = false;
@@ -119,6 +134,10 @@ const submitForm = async () => {
                                     class="w-full border rounded-md p-2"
                                     rows="4"
                                 ></textarea>
+                                <ValidationError
+                                    v-if="cookieConsentError.consent_message"
+                                    :errors="cookieConsentError.consent_message"
+                                />
                             </div>
                         </div>
                         <div
@@ -144,6 +163,10 @@ const submitForm = async () => {
                                         This is the no options slot.
                                     </template>
                                 </v-select>
+                                <ValidationError
+                                    v-if="cookieConsentError.blog_page_id"
+                                    :errors="cookieConsentError.blog_page_id"
+                                />
                             </div>
                         </div>
                         <div
@@ -162,7 +185,10 @@ const submitForm = async () => {
                                     v-model="cookieConsent.button_label"
                                     type="text"
                                     placeholder="Enter button label"
-                                    value="Got It"
+                                />
+                                <ValidationError
+                                    v-if="cookieConsentError.button_label"
+                                    :errors="cookieConsentError.button_label"
                                 />
                             </div>
                         </div>

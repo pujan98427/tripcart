@@ -16,7 +16,7 @@
                         <a
                             href="{{ "/" . $privacyPageUrl . "/" }} "
                             target="_blank"
-                            class="font-semibold text-[#515064] hover:text-[rgb(var(--primary-color-100))]"
+                            class="font-semibold text-[#515064] underline underline-offset-4 hover:underline-offset-[6px] hover:text-[rgb(var(--primary-color-100))]"
                         >
                             {{ $pageName }}
                         </a>
@@ -24,7 +24,7 @@
                 </p>
                 <button
                     x-bind="accept"
-                    class="py-2.5 px-14 whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
+                    class="py-2.5 px-14 text-tc-sm whitespace-nowrap bg-[#232242] hover:bg-[#232242]/90 text-[rgb(var(--white-color))] rounded"
                 >
                     {{ $buttonLabel }}
                 </button>
