@@ -546,6 +546,6 @@ class TripController extends Controller
             'checkout_message' => $request->checkoutMessage,
             'deposit_for_late_bookings' => $request->depositForLateBookings,
         ]);
-        return ApiResponse::success([], 'Deposit payment settings saved successfully');
+        return ApiResponse::success([], 'Deposit payment settings saved successfully.');
     }
 }
