@@ -32,6 +32,7 @@ export const useImportStore = defineStore("useImportStore", {
 
         importProgress: 0,
         importErrors: [],
+        fetchError: null,
     }),
 
     getters: {

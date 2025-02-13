@@ -13,20 +13,39 @@ const props = defineProps({
         default: false,
     },
 });
-const emit = defineEmits(["next", "close-modal", "check-url", "restart", "close-modal"]);
+const emit = defineEmits([
+    "next",
+    "close-modal",
+    "check-url",
+    "restart",
+    "close-modal",
+]);
 const checkUrl = async () => {
-    emit("next");
-    importStore.disableImportBtn = true;
-    const trimmedUrl = new URL(websiteUrl.value);
-    importStore.websiteUrl = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
-    if (importStore.importType.type === "wp-post-page") {
-        await importStore.dispatchFetchPosts();
-        await importStore.dispatchFetchPages();
+    try {
+        emit("next");
+        importStore.disableImportBtn = true;
+        const trimmedUrl = new URL(websiteUrl.value);
+        importStore.websiteUrl = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
+        if (importStore.importType.type === "wp-post-page") {
+            await importStore.dispatchFetchPosts();
+            await importStore.dispatchFetchPages();
+        }
+        if (importStore.importType.type === "wp-travel-engine") {
+            await importStore.dispatchFetchTours();
+        }
+        importStore.disableImportBtn = false;
+    } catch (e) {
+        alert("Could not fetch data from the provided URL");
+        importStore.disableImportBtn = true;
+        importStore.fetchError = "Could not fetch data from the provided URL";
+        importStore.postCount = 0;
+        importStore.pageCount = 0;
+        importStore.tourCount = 0;
+        importStore.importTime = 0;
+        importStore.fetchPageLoading = false;
+        importStore.fetchPostLoading = false;
+        importStore.fetchTourLoading = false;
     }
-    if (importStore.importType.type === "wp-travel-engine") {
-        await importStore.dispatchFetchTours();
-    }
-    importStore.disableImportBtn = false;
 };
 </script>
 
