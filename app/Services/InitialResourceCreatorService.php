@@ -100,6 +100,7 @@ class InitialResourceCreatorService
             'post_category'          => 'category',
             'post'                   => 'blog',
             'blog_page'              => 'post',
+            "client_account"     => "account",
             'is_breadcrumb_enabled'  => 1,
             'breadcrumb_separator'   => 'chevron_right',
             'homepage_label'         => null,
