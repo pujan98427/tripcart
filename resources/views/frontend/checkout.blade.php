@@ -175,7 +175,7 @@
                                     <input type="hidden" name="reference"
                                         value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-                                    @if ($acceptDepositPayment and $depositPayment)
+                                    @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
                                         <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                     @endif
                                     @php
