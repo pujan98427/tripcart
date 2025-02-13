@@ -8,9 +8,9 @@
             class="bg-white fixed bottom-0 left-0 right-0 z-50 shadow-[0px_-12px_24px_0px_#00000014]"
         >
             <div
-                class="max-w-[937px] mx-auto flex sm:flex-row flex-col sm:items-center sm:justify-between p-4 gap-4 sm:gap-14"
+                class="container-1320 mx-auto flex sm:flex-row flex-col sm:items-center sm:justify-between py-4 gap-4 sm:gap-14"
             >
-                <p class="text-sm">
+                <p class="text-sm text-center sm:flex-1">
                     {{ $consentMessage }}
                     @if ($pageName)
                         <a
