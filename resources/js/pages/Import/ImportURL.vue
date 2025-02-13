@@ -18,8 +18,15 @@ const checkUrl = async () => {
     emit("next");
     const trimmedUrl = new URL(websiteUrl.value);
     importStore.websiteUrl = `${trimmedUrl.protocol}//${trimmedUrl.hostname}`;
-    await importStore.dispatchFetchPosts();
-    await importStore.dispatchFetchPages();
+    if (importStore.importType.type === "wp-post-page") {
+        alert("Importing WordPress Post & Page");
+        await importStore.dispatchFetchPosts();
+        await importStore.dispatchFetchPages();
+    }
+    if (importStore.importType.type === "wp-travel-engine") {
+        alert("Importing WP Travel Engine");
+        // await importStore.dispatchFetchTours();
+    }
 };
 </script>
 

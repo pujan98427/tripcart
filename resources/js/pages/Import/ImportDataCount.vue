@@ -4,15 +4,23 @@ import FileSvg from "@/svgs/FileSvg.vue";
 import ClockSvg from "@/svgs/ClockSvg.vue";
 import Button from "@/components/Button.vue";
 import { useImportStore } from "@/store/import.store";
+import { ref } from "vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const importStore = useImportStore();
 const emit = defineEmits(["next"]);
 
 const importData = async () => {
     emit("next");
-    importStore.dispatchPostImport();
-    importStore.dispatchPageImport();
-    // importStore.dispatchTourImport();
+    if (importStore.importType.type === "wp-post-page") {
+        alert("Importing WordPress Post & Page");
+        await importStore.dispatchPostImport();
+        await importStore.dispatchPageImport();
+    }
+    if (importStore.importType.type === "wp-travel-engine") {
+        alert("Importing WP Travel Engine");
+        await importStore.dispatchTourImport();
+    }
 };
 </script>
 
@@ -21,8 +29,12 @@ const importData = async () => {
         <div class="rounded border border-base-20 p-4">
             <div class="flex items-center gap-2">
                 <ImageIndentLeftSvg class="h-5 w-5" />
-                <p class="text-base-100 text-base leading-6">
-                    <span class="font-semibold">{{
+                <p class="text-base-100 text-base leading-6 flex">
+                    <SpinnerSvg1
+                        class="mt-1 mr-1"
+                        v-if="importStore.fetchPostLoading"
+                    />
+                    <span v-else class="font-semibold mr-1">{{
                         importStore.postCount
                     }}</span>
                     Posts Found
@@ -32,8 +44,12 @@ const importData = async () => {
         <div class="rounded border border-base-20 p-4">
             <div class="flex items-center gap-2">
                 <FileSvg class="h-5 w-5 text-base-50" />
-                <p class="text-base-100 text-base leading-6">
-                    <span class="font-semibold">{{
+                <p class="text-base-100 text-base leading-6 flex">
+                    <SpinnerSvg1
+                        class="mt-1 mr-1"
+                        v-if="importStore.fetchPostLoading"
+                    />
+                    <span v-else class="font-semibold mr-1">{{
                         importStore.pageCount
                     }}</span>
                     Pages Found
@@ -43,8 +59,17 @@ const importData = async () => {
         <div class="rounded border border-base-20 p-4">
             <div class="flex items-center gap-2">
                 <ClockSvg class="h-5 w-5 text-base-50" />
-                <p class="text-base-100 text-base leading-6">
-                    <span class="font-semibold">30</span>
+                <p class="text-base-100 text-base leading-6 flex">
+                    <SpinnerSvg1
+                        class="mt-1 mr-1"
+                        v-if="
+                            importStore.fetchPostLoading ||
+                            importStore.fetchPageLoading
+                        "
+                    />
+                    <span v-else class="font-semibold mr-1"
+                        >~{{ importStore.importTime }}</span
+                    >
                     Minutes Estimate Time
                 </p>
             </div>
