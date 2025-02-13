@@ -4,8 +4,112 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
 import {usePackageStore} from "@/store/usePackageStore";
+import { onMounted, onUnmounted, ref } from "vue";
+import { useEventBus } from "@/eventBus";
+import { useTripStore } from "@/store/useTripStore";
+import { storeToRefs } from "pinia";
+import { createToaster } from "@/toast";
+import { saveMultiPackages } from "@/services/trip";
 
+const toast = createToaster();
 const packageStore = usePackageStore();
+const useTrip = useTripStore();
+const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
+const { emitEvent, onEvent, offEvent } = useEventBus();
+
+// Add ref to multiPackage component
+const multiPackageRef = ref();
+
+// Function to initialize package type
+function initializePackageType() {
+    // Check if trip has multiple packages
+    if (generalTrip.value?.packages?.length > 0) {
+        packageStore.packageType = 'multiple';
+    } else {
+        packageStore.packageType = 'single';
+    }
+}
+
+// Add save function for single package
+async function saveSinglePackage(payload: any = { is_toster: false }) {
+    let showToast = true;
+    let is_published = tripCheckerStack.value.is_published;
+    let is_updated = false;
+    let isCatchError = false;
+
+    if (typeof payload == "object") {
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        is_published = objectKeys.includes("is_published") ? payload.is_published : is_published;
+        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+    }
+
+    try {
+        const response = await useTrip.savePricing();
+        if (!is_updated) {
+            await checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast && !isCatchError) {
+            emitEvent("tripSavedEventHandler");
+        }
+    } catch (error) {
+        isCatchError = true;
+        toast.error("Error while saving price");
+    } finally {
+        useTrip.$resetLoading();
+    }
+}
+
+// Add save function for multi package
+async function saveMultiPackage() {
+    try {
+        if (!multiPackageRef.value?.tourPackages) {
+            throw new Error('Tour packages data not available');
+        }
+        
+        const response = await saveMultiPackages(
+            generalTrip.value.slug, 
+            multiPackageRef.value.tourPackages
+        );
+        
+        if (response.status === 200) {
+            emitEvent("tripSavedEventHandler");
+        }
+    } catch (error) {
+        console.error('Error saving packages:', error);
+        toast.error('Failed to save packages');
+    } finally {
+        useTrip.$resetLoading();
+    }
+}
+
+// Combined save function
+async function savePackageData(payload: any = {}) {
+    if (packageStore.packageType === 'single') {
+        await saveSinglePackage(payload);
+    } else {
+        await saveMultiPackage();
+    }
+}
+
+onMounted(() => {
+    // Initialize package type when component mounts
+    initializePackageType();
+
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripPriceSetting") {
+            savePackageData(data);
+        }
+    });
+});
+
+onUnmounted(() => {
+    offEvent("tripChangeEventHandler");
+    if (!tripCheckerStack.value.is_back) {
+        savePackageData();
+    }
+    useTrip.$resetLoading();
+});
 </script>
 
 <template>
@@ -73,7 +177,10 @@ const packageStore = usePackageStore();
         </div>
 
         <TripSinglePackage v-if="packageStore.packageType === 'single'" />
-        <TripMultiPackage v-if="packageStore.packageType === 'multiple'" />
+        <TripMultiPackage 
+            v-if="packageStore.packageType === 'multiple'"
+            ref="multiPackageRef"
+        />
 
 
     </div>

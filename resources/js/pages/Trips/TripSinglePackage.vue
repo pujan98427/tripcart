@@ -255,67 +255,16 @@ onMounted(async () => {
     await getCurrencies();
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
-    onEvent("tripChangeEventHandler", (data) => {
-        if (data.component == "TripPriceSetting" && packageStore.packageType === "single") {
-            savePricing({ ...data, is_toster: true });
-        }
-    });
-
     await packageStore.fetchDepositAmount(generalTrip.value.slug);
 });
 
 onUnmounted(() => {
-    offEvent("tripChangeEventHandler");
-    if (!tripCheckerStack.value.is_back) {
-        savePricing({ is_toster: false });
-    }
-    useTrip.$resetLoading();
+    // Keep any cleanup code that's not related to saving
 });
 
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
-function savePricing(payload: any): void {
-    let showToast = true;
-    let is_published = tripCheckerStack.value.is_published;
-    let is_updated = false;
-    let isCatchError = false;
-    if (typeof payload == "object") {
-        const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
-        is_published = objectKeys.includes("is_published")
-            ? payload.is_published
-            : is_published;
-        is_updated = objectKeys.includes("is_updated")
-            ? payload.is_updated
-            : is_updated;
-    }
-
-    useTrip
-        .savePricing()
-        .then((response: AxiosResponse) => {
-            if (!is_updated) {
-                checkIfTripExists(generalTrip.value.slug);
-            }
-            priceError.value = [] as PriceErrorInterface;
-            oldDepositData.value = {
-                type: depositType.value,
-                value: depositValue.value,
-            };
-        })
-        .catch((error: AxiosError) => {
-            isCatchError = true;
-            priceError.value = error.response?.data?.errors;
-            toast.error("Error while saving price");
-        })
-        .finally(() => {
-            useTrip.$resetLoading();
-            if (showToast && !isCatchError) {
-                emitEvent("tripSavedEventHandler");
-            }
-        });
-}
 
 /**
  * Group discount

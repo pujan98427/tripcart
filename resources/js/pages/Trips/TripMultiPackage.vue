@@ -16,10 +16,16 @@ import { useTripStore } from "@/store/useTripStore.js";
 import { storeToRefs } from "pinia";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import {
+    fetchMultiPackages,
     saveMultiPackages,
 } from "@/services/trip";
 import { useEventBus } from "@/eventBus";
 import { createToaster } from "@/toast";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
+import DragSvg from "@/svgs/DragSvg.vue";
+import List from "@editorjs/list";
+import {getSelectedTools} from "@/editorjs/editorTools.ts";
 // Add interfaces for type safety
 interface PackageGeneral {
     name: string;
@@ -44,7 +50,7 @@ interface GroupDiscount {
 }
 
 interface PackageDetails {
-    gallery: Array<any>;
+    gallery: Array<Image>;
     highlights: string;
     description: string;
 }
@@ -56,7 +62,7 @@ interface TourPackage {
 }
 
 const toast = createToaster();
-
+const selectedEditorTools = getSelectedTools(["header", "nestedList", "Marker", "table", "quote"]);
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
@@ -72,24 +78,11 @@ const navigation = ref([
     { label: "Details", key: "details" },
 ]);
 
-// Add function to save packages
-async function savePackages() {
-    try {
-        const response = saveMultiPackages(generalTrip.value.slug, tourPackages.value);
-
-        if (response.status === 200) {
-            toast.success('Packages saved successfully');
-        }
-    } catch (error) {
-        console.error('Error saving packages:', error);
-        toast.error('Failed to save packages');
-    }
-}
-
 // Add function to fetch packages
 async function fetchPackages() {
     try {
-        const response = await axios.get(`/api/trips/${generalTrip.value.slug}/packages`);
+        const response = await fetchMultiPackages(generalTrip.value.slug);
+        console.log(response);
         if (response.data.data) {
             tourPackages.value = response.data.data;
         }
@@ -111,7 +104,6 @@ function handleDefaultPackageChange() {
 onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
-    await packageStore.fetchDepositAmount(generalTrip.value.slug);
     await fetchPackages();
     //     mutate navigation(adult and child categories) with priceCategories
     navigation.value = [
@@ -147,20 +139,10 @@ onMounted(async () => {
             },
         ];
     }
-
-    onEvent("tripChangeEventHandler", (data) => {
-        if (data.component == "TripPriceSetting" && packageStore.packageType === "multiple") {
-            savePackages();
-        }
-    });
 });
 
 onUnmounted(() => {
-    offEvent("tripChangeEventHandler");
-    if (!tripCheckerStack.value.is_back) {
-        savePackages();
-    }
-    useTrip.$resetLoading();
+    // Keep any cleanup code that's not related to saving
 });
 
 function addNewPackage() {
@@ -176,7 +158,7 @@ function addNewPackage() {
             crossed_price: 0,
             min_pax: 1,
             max_pax: 0,
-            is_group_discount_enabled:false,
+            is_group_discount_enabled: false,
             group_discounts: [],
         }))],
         details: {
@@ -294,12 +276,45 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
         }
     });
 }
+
+// Update the updateSelectedImages function to handle multiple images
+const updateSelectedImages = (images: Image | Image[], packageIndex: number) => {
+    if (Array.isArray(images)) {
+        // If multiple images were selected, add them all
+        tourPackages.value[packageIndex].details.gallery.push(...images);
+    } else {
+        // If single image was selected, add it
+        tourPackages.value[packageIndex].details.gallery.push(images);
+    }
+};
+
+// Add function to remove image from gallery
+const removeGalleryImage = (packageIndex: number, imageIndex: number) => {
+    tourPackages.value[packageIndex].details.gallery.splice(imageIndex, 1);
+};
+
+const tripMultiplePackageGallery = ref<SelectFile | null>(null);
+const tempSelectedImages = ref([]);
+const currentGalleryPackageIndex = ref(0);
+const toggleImageModalGeneral = (packageIndex): void => {
+    currentGalleryPackageIndex.value = packageIndex;
+    tripMultiplePackageGallery.value.openDialog();
+    // tempSelectedImages.value = [...generalTrip.value.selectedImages];
+};
+
+// Add drag ref
+const drag = ref(false);
+
+// Add defineExpose at the end of the script section
+defineExpose({
+    tourPackages
+});
 </script>
 
 <template>
     <div class="mt-6">
         <div class="space-y-5">
-            <div v-for="(tourPackage, index) in tourPackages" :key="index" class="flex items-start gap-4">
+            <div v-for="(tourPackage, packageIndex) in tourPackages" :key="packageIndex" class="flex items-start gap-4">
                 <div class="border border-base-20 rounded-2xl p-1 flex-1">
                     <Accordion :class="'py-4 rounded-2xl bg-base-20 px-6'">
                         <template #AccodionTitle>
@@ -754,29 +769,21 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                         <div class="mt-4">
                                             <div
                                                 class="rounded-xl p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                @click="toggleImageModalGeneral(packageIndex)"
                                             >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
-                                            >
-                                                <UploadSvg />
-                                            </span>
-                                                <p
-                                                    class="text-sm leading-[2] text-base-50"
-                                                >
-                                                <span
-                                                    class="font-semibold text-primary-100"
-                                                >Click to upload</span
-                                                >
-                                                    or drag and drop PNG or JPG
-                                                    (max. 800x400px)
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm leading-[2] text-base-50">
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                                 </p>
                                             </div>
                                         </div>
-                                        <!-- <div
 
-                                        >
+                                        <!-- Display selected images with draggable -->
+                                        <div v-if="tourPackage.details.gallery && tourPackage.details.gallery.length > 0">
                                             <draggable
-
+                                                v-model="tourPackage.details.gallery"
                                                 item-key="id"
                                                 handle=".handle"
                                                 name="flip-list"
@@ -786,12 +793,7 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                                 @end="drag = false"
                                                 @start="drag = true"
                                             >
-                                                <template
-                                                    #item="{
-                                                        element: selectedImage,
-                                                        index,
-                                                    }"
-                                                >
+                                                <template #item="{ element: image, index }">
                                                     <transition-group
                                                         tag="li"
                                                         class="mx-auto group w-full h-[70px] relative"
@@ -800,23 +802,14 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                                         :key="index"
                                                     >
                                                         <img
-                                                            :alt="
-                                                                selectedImage.alt_text
-                                                            "
-                                                            v-lazy="{
-                                                                src: selectedImage.thumbnail,
-                                                            }"
+                                                            :alt="image.alt_text"
+                                                            v-lazy="{ src: image.thumbnail }"
                                                             class="rounded-lg w-full h-full object-cover"
                                                         />
                                                         <button
                                                             class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                                             type="button"
-                                                            @click="
-                                                                () =>
-                                                                    removeSelectedImage(
-                                                                        index,
-                                                                    )
-                                                            "
+                                                            @click="removeGalleryImage(packageIndex, index)"
                                                         >
                                                             <DeleteSvg />
                                                         </button>
@@ -828,7 +821,7 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                                     </transition-group>
                                                 </template>
                                             </draggable>
-                                        </div> -->
+                                        </div>
                                     </div>
                                     <div class="flex-1">
                                         <div
@@ -857,7 +850,12 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                         <div
                                             class="mt-4 border-t border-base-20 pt-2"
                                         >
-                                            <Editor />
+                                            <Editor
+                                                :note="tourPackage.details.highlights"
+                                                @saveNote="(data) => (tourPackage.details.highlights = data)"
+                                                default-block="unorderedList"
+                                                :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                                            />
                                         </div>
                                     </div>
                                 </div>
@@ -885,7 +883,11 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
                                     </span>
                                     </div>
                                     <div class="mt-4 border-t border-base-20 pt-2">
-                                        <Editor />
+                                        <Editor
+                                            :note="tourPackage.details.description"
+                                            @saveNote="(data) => (tourPackage.details.description = data)"
+                                            :tools="selectedEditorTools"
+                                        />
                                     </div>
                                 </div>
                             </div>
@@ -912,6 +914,28 @@ function removeGroupDiscount(packageIndex: number, categoryIndex: number, discou
             </Button>
         </div>
         <div class="border-t border-base-20 my-6"></div>
-
+        <select-file
+            ref="tripMultiplePackageGallery"
+            title="Gallery Image"
+            :select-multiple="true"
+            @file-selected="(images) => updateSelectedImages(images, currentGalleryPackageIndex)"
+        />
     </div>
 </template>
+
+<style scoped>
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.3s ease;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.shadow-2 {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+</style>

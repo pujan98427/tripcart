@@ -30,4 +30,9 @@ class TripPackage extends Model
     {
         return $this->hasMany(TripPrice::class, 'trip_package_id');
     }
+
+    public function galleries()
+    {
+        return $this->morphMany(Galleryable::class, 'galleryable');
+    }
 }

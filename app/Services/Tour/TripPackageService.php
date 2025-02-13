@@ -3,10 +3,13 @@
 namespace App\Services\Tour;
 
 use App\Enums\GroupDiscountType;
+use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripGroupDiscount;
+use App\Models\TripPackage;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use App\Services\GalleryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -24,6 +27,9 @@ class TripPackageService
                     ->whereIn('discountable_id', $existingPriceIds)
                     ->delete();
                 $trip->prices()->delete();
+                Galleryable::whereIn('galleryable_id', $trip->packages->pluck('id'))
+                    ->where('galleryable_type', TripPackage::class)
+                    ->delete();
                 $trip->packages()->delete();
             }
 
@@ -39,18 +45,20 @@ class TripPackageService
             $groupDiscounts  = [];
 
             foreach ($packagesData as $packageData) {
-                $package = $trip->packages()->create([
+                $package = TripPackage::create([
+                    'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
                     'label'       => $packageData['general']['label'],
                     'is_default'  => $packageData['general']['is_default'],
-                    'highlights'  => $packageData['details']['highlights'],
-                    'description' => $packageData['details']['description'],
+                    'highlights'  => json_encode($packageData['details']['highlights'], JSON_THROW_ON_ERROR),
+                    'description' => json_encode($packageData['details']['description'], JSON_THROW_ON_ERROR),
                 ]);
 
                 foreach ($packageData['priceCategories'] as $category) {
-                    $tripPrice = new TripPrice([
+                    $tripPrice = TripPrice::create([
                         'trip_id'                => $trip->id,
                         'trip_price_category_id' => $tripPriceCategories[$category['key']],
+                        'trip_package_id'        => $package->id,
                         'selling_price'          => $category['selling_price'],
                         'crossed_price'          => $category['crossed_price'],
                         'min_pax'                => $category['min_pax'],
@@ -59,7 +67,6 @@ class TripPackageService
                         'group_discount_type'    => GroupDiscountType::GROUP_RANGE_DISCOUNT->value,
                     ]);
 
-                    $package->tripPrices()->save($tripPrice);
 
                     if (!empty($category['group_discounts']) && $category['is_group_discount_enabled']) {
                         foreach ($category['group_discounts'] as $discount) {
@@ -73,6 +80,18 @@ class TripPackageService
                                 'updated_at'        => now(),
                             ];
                         }
+                    }
+                }
+
+                //store galleries
+                if (!empty($packageData['details']['gallery'])) {
+                    foreach ($packageData['details']['gallery'] as $gallery) {
+                        GalleryService::updateOrCreateGalleryAssociations([
+                            'gallery_id'       => $gallery['id'],
+                            'galleryable_id'   => $package->id,
+                            'galleryable_type' => TripPackage::class,
+                            'thumbnail_path'   => $gallery['thumbnail'],
+                        ]);
                     }
                 }
             }

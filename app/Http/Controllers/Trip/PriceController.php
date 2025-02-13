@@ -6,6 +6,7 @@ use App\Enums\GroupDiscountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Http\Resources\Trip\PriceResource;
+use App\Http\Resources\Trip\TripMultiPackageResource;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -185,7 +186,7 @@ class PriceController extends Controller
     }
 
 
-    public function getPackages(string $slug)
+    public function getPackages(string $slug): JsonResponse
     {
         $trip = Trip::where('slug', $slug)
             ->where('agency_id', userAgency('id'))
@@ -194,10 +195,9 @@ class PriceController extends Controller
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
+        $packages = TripMultiPackageResource::collection($trip->packages()->with(['tripPrices', 'tripPrices.TripPriceCategory'])->get());
 
-        $packages = $trip->packages()->with(['priceCategories', 'details'])->get();
-
-        return ApiResponse::success($packages);
+        return ApiResponse::successObject($packages);
     }
     public function storePackages(string $slug, Request $request)
     {
@@ -216,6 +216,21 @@ class PriceController extends Controller
         }
 
         return ApiResponse::success([], 'Packages saved successfully');
+    }
+
+    public function fetchPackages(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+
+        $packages = $trip->packages()->with(['priceCategories', 'details'])->get();
+
+        return ApiResponse::success($packages);
     }
 
     public function store(string $slug, PriceStoreRequest $request): JsonResponse
