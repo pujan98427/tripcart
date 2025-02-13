@@ -81,10 +81,10 @@ const importData = async () => {
                 <p class="text-base-100 text-base leading-6 flex">
                     <SpinnerSvg1
                         class="mt-1 mr-1"
-                        v-if="!importStore.importTime === null"
+                        v-if="!importStore.importTime"
                     />
                     <span v-else class="font-semibold mr-1"
-                        >~{{ importStore.importTime.toFixed(1) }}</span
+                        >~{{ importStore.importTime?.toFixed(1) }}</span
                     >
                     Minutes Estimate Time
                 </p>
