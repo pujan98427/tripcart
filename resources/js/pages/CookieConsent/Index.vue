@@ -77,8 +77,7 @@ const submitForm = async () => {
         <AsideMenu />
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
-                <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
-                    <div class="flex items-center text-base-90 font-medium">
+                 <div class="max-w-[1139px] my-4 mx-auto flex items-center text-base-90 font-medium">
                         <router-link
                             :to="{ name: 'features' }"
                             class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
@@ -88,8 +87,11 @@ const submitForm = async () => {
                         Back
                     </div>
                     <div
-                        class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
+                        class="border-t border-base-30 mt-4  "
                     ></div>
+                <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
+                   
+                    
                     <h2 class="text-3xl text-base-90">Cookie Consent</h2>
                     <Subdued>
                         This feature offers a customizable consent banner for
@@ -100,7 +102,7 @@ const submitForm = async () => {
                 <div class="max-w-[1139px] mx-auto px-8">
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <div
-                            class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4"
+                            class="flex flex-col  tablet-md:flex-row gap-4"
                         >
                             <div class="tablet-md:basis-[248px]">
                                 <label
