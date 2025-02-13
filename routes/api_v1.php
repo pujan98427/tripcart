@@ -482,6 +482,9 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
         Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
         Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
+        Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
+        Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
     });
 
     /**

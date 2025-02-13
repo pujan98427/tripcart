@@ -3,110 +3,154 @@ import Modal from "@/components/Modal.vue";
 import SearchField from "@/components/SearchField.vue";
 import SelectField from "@/components/SelectField.vue";
 import ReviewList from "@/pages/Trips/TripReview/ReviewList.vue";
-import { ref } from "vue";
+import { onMounted, ref, watch } from "vue";
+import { fetchPlatformReviews } from "@/services/review";
+import ListLoader from "@/components/ListLoader.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+import { useDebounceFn } from "@vueuse/core";
+import Pagination from "@/components/Pagination.vue";
+import TripadvisorRating from "@/pages/Reviews/components/TripadvisorRating.vue";
+import TrustpilotRating from "@/pages/Reviews/components/TrustpilotRating.vue";
+import GoogleRating from "@/pages/Reviews/components/GoogleRating.vue";
+import TripAdvisorFullSvg from "@/svgs/TripAdvisorFullSvg.vue";
+import TrustPilotFullSvg from "@/svgs/TrustPilotFullSvg.vue";
+import GoogleFullSvg from "@/svgs/GoogleFullSvg.vue";
+import Button from "@/components/Button.vue";
+import CheckBox from "@/components/CheckBox.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
-type Platform = "tripadvisor" | "google" | "trustpilot";
-
-interface Testimonial {
-    title: string;
-    description: string[];
-    image: string;
-    name: string;
-    date: string;
-    platform: Platform;
-    selectedTours: any[];
+interface Reviews {
+    data: any[];
+    meta: {
+        total: number;
+        average_rating: number;
+    };
 }
-
+const loading = ref(true);
 const props = defineProps({
     show: {
         type: Boolean,
         required: true,
     },
+    selectedReviews: {
+        type: Array,
+        required: true,
+    },
+});
+const emptyMessage = ref({
+    title: "No review available",
 });
 
-const selectedPlatform = ref({
-    value_type: "select_platform",
-    status: "active",
+const reviews = ref<Reviews>({
+    data: [],
+    meta: {
+        total: 0,
+        average_rating: 0,
+    },
 });
 
-const selectedScore = ref({
-    value_type: "select_score",
-    status: "active",
+const fetchReviews = async () => {
+    try {
+        const response = await fetchPlatformReviews(filters.value);
+        if(response.status){
+            reviews.value = response.data;
+                if (
+                filters.value.page != 1 &&
+                response.data.data.length < 1 &&
+                filters.value.search_review.length > 0
+            ) {
+                loading.value = true;
+                filters.value.page = 1;
+            } else {
+                filters.value.page = response.data.meta.current_page;
+                loading.value = false;
+            }
+        }
+    } catch (error) {
+        reviews.value = {
+            data: [],
+            meta: {
+                total: 0,
+                average_rating: 0,
+            },
+        };
+    }
+    finally{
+        loading.value = false;
+        if (
+            reviews.value && reviews.value.data && reviews.value.data.length < 1 &&
+            filters.value.search_review.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_review} doesn't exist`;
+        }
+    }
+}
+const filters = ref({
+    search_rating: null,
+    search_type: null,
+    search_review: null,
+    sort_by: null,
+    sort_order: null,
+    page: null,
+    perPage: 20,
 });
 
-const testimonials = ref<Testimonial[]>([
-    {
-        title: "Easy and Stress-Free Vacation Planning",
-        description: [
-            "TripCart made our vacation planning so easy and stress-free. We found the best deals and had an amazing time! Highly recommend using TripCart for all your travel needs.",
-        ],
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Emily Johnson",
-        date: "July 15, 2023",
-        platform: "tripadvisor",
-        selectedTours: []
-    },
-    {
-        title: "Discovering Hidden Gems", 
-        description: [
-            "Thanks to TripCart, we discovered hidden gems we would have never found on our own. The customer service was exceptional and very responsive.",
-        ],
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Michael Brown",
-        date: "August 10, 2023",
-        platform: "google",
-        selectedTours: []
-    },
-    {
-        title: "Spot-On Recommendations",
-        description: [
-            "TripCart's recommendations were spot on. We had the best vacation ever! The booking process was seamless and very user-friendly.",
-        ],
-        image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Sarah Wilson", 
-        date: "September 5, 2023",
-        platform: "trustpilot",
-        selectedTours: []
-    },
-    {
-        title: "Time and Money Saver",
-        description: [
-            "We saved so much money and time using TripCart. Everything was perfectly organized. Will definitely use TripCart again for our next trip.",
-        ],
-        image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "David Lee",
-        date: "October 20, 2023",
-        platform: "tripadvisor",
-        selectedTours: []
-    },
-    {
-        title: "Unforgettable Travel Experience",
-        description: [
-            "TripCart provided us with an unforgettable travel experience. The itinerary was perfect. The app is very intuitive and easy to use.",
-        ],
-        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "Laura Martinez",
-        date: "November 12, 2023",
-        platform: "google",
-        selectedTours: []
-    },
-    {
-        title: "Successful Family Trip",
-        description: [
-            "Our family trip was a huge success thanks to TripCart. Everything went smoothly. The travel tips and guides were very helpful.",
-        ],
-        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-        name: "James Anderson",
-        date: "December 1, 2023",
-        platform: "trustpilot",
-        selectedTours: []
-    },
-]);
-
-const emit = defineEmits(["close"]);
+const emit = defineEmits(["close", "saveReview"]);
 const handleClose = () => {
     emit("close");
 };
+
+onMounted(async () => {
+    await fetchReviews();
+});
+
+watch(
+    filters,
+    () => {
+        if(filters.value.search_review){
+            filters.value.page = 1;
+        }
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+
+const debounceFn = useDebounceFn(() => {
+    fetchReviews();
+}, 500);
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case "prev":
+            filters.value.page = filters.value.page - 1;
+            break;
+        case "page":
+            filters.value.page = page_no;
+            break;
+        case "next":
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
+const handleAddReviews = () => {
+    //trigger the saveReview method of parent component
+    emit("saveReview", selectedReviews.value);
+    handleClose();
+}
+const selectedReviews = ref([...props.selectedReviews]);
+const toggleReview = (reviewId) => {
+    console.log(typeof selectedReviews.value);
+    if (selectedReviews.value.includes(reviewId)) {
+        selectedReviews.value = selectedReviews.value.filter(id => id !== reviewId);
+    } else {
+        selectedReviews.value.push(reviewId);
+    }
+    console.log(typeof selectedReviews.value);
+}
 </script>
 <template>
     <div v-if="props.show">
@@ -120,7 +164,6 @@ const handleClose = () => {
         >
             <Modal
                 :max-height="'max-height-auto'"
-                :overflow-true="'overflow-y-hidden'"
                 :max-width="'max-w-[920px]'"
                 :title="'Select Reviews to Display'"
                 @close-modal="handleClose"
@@ -133,7 +176,7 @@ const handleClose = () => {
                                 class="text-sm block text-base-100 font-medium"
                                 >Search Reviews</label
                             >
-                            <SearchField class="mt-2 !w-full" />
+                            <SearchField class="mt-2 !w-full" v-model="filters.search_review"/>
                         </fieldset>
                         <fieldset class="grow max-w-[216px]">
                             <label
@@ -143,7 +186,7 @@ const handleClose = () => {
                             <SelectField
                                 :lists="[
                                     {
-                                        value: 'select_platform',
+                                        value: null,
                                         label: 'Select Platform',
                                     },
                                     {
@@ -159,7 +202,7 @@ const handleClose = () => {
                                         label: 'Trustpilot Reviews',
                                     },
                                 ]"
-                                v-model="selectedPlatform"
+                                v-model="filters.search_type"
                                 valueKey="value"
                                 nameKey="label"
                                 class="mt-2 font-medium"
@@ -174,7 +217,7 @@ const handleClose = () => {
                             <SelectField
                                 :lists="[
                                     {
-                                        value: 'all',
+                                        value: null,
                                         label: 'All Ratings',
                                     },
                                     {
@@ -198,7 +241,7 @@ const handleClose = () => {
                                         label: '1 Star',
                                     },
                                 ]"
-                                v-model="selectedScore"
+                                v-model="filters.search_rating"
                                 valueKey="value"
                                 nameKey="label"
                                 class="mt-2 font-medium"
@@ -207,7 +250,113 @@ const handleClose = () => {
                         </fieldset>
                     </form>
                 </div>
-                <ReviewList :testimonials="testimonials" />
+                <div v-if="loading" class="flex justify-center items-center h-full">
+                    <ListLoader />
+                </div>
+                <template v-else>
+                    <div class="mt-8 max-h-[460px] overflow-y-auto small-scroll" v-if="reviews.data && reviews.data.length > 0">
+                        <div class="space-y-3 gap-6">
+                            <div
+                                v-for="(review, index) in reviews.data"
+                                :key="review.id"
+                                class="sm:inline-block sm:w-full"
+                            >
+                                <div
+                                    class="rounded-2xl border border-[rgb(var(--base-color-30))] p-6"
+                                >
+                                    <div class="flex items-center justify-between">
+                                        <figure class="flex items-center gap-x-4 max-w-[480px]">
+                                            <img
+                                                class="size-16 rounded-full"
+                                                :src="review.user_avatar"
+                                                :alt="review.username"
+                                            />
+                                            <figcaption>
+                                                <div
+                                                    class="font-semibold text-[rgb(var(--base-color-100))]"
+                                                >
+                                                    {{ review.username }}
+                                                </div>
+                                                <div
+                                                    class="flex items-center mt-0.5 space-x-2 divide-x-[1px] divide-solid divide-base-30"
+                                                >
+                                                    <span class="relative">
+                                                        <GoogleRating v-if="review.type === 'google'" :rating="parseFloat(review.rating)"/>
+                                                        <TripadvisorRating v-if="review.type === 'tripadvisor'" :rating="parseFloat(review.rating)"/>
+                                                        <TrustpilotRating v-if="review.type === 'trustpilot'" :rating="parseFloat(review.rating)"/>
+                                                    </span>
+                                                    <div
+                                                        class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
+                                                    >
+                                                        {{ review.review_time }}
+                                                    </div>
+                                                </div>
+                                            </figcaption>
+                                        </figure>
+                                        <div class="flex items-center gap-4 justify-end flex-1">
+                                            <figure
+                                                class="inline-block max-w-[110px]"
+                                                :class="
+                                                    review.type === 'google'
+                                                        ? 'max-w-[80px]'
+                                                        : 'max-w-[110px]'
+                                                "
+                                            >
+                                                <TripAdvisorFullSvg
+                                                    class="w-full"
+                                                    v-if="review.type === 'tripadvisor'"
+                                                />
+                                                <GoogleFullSvg
+                                                    class="w-full"
+                                                    v-if="review.type === 'google'"
+                                                />
+                                                <TrustPilotFullSvg
+                                                    class="w-full"
+                                                    v-if="review.type === 'trustpilot'"
+                                                />
+                                            </figure>
+                                            <CheckBox
+                                                class="w-5 h-5"
+                                                :checked="selectedReviews.includes(review.id)"
+                                                @click.prevent="toggleReview(review.id)"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <h3 class="text-lg font-semibold mt-4">
+                                        {{ review.title }}
+                                    </h3>
+                                    <blockquote
+                                        class="text-[rgb(var(--base-color-70))] reset mt-2"
+                                    >
+                                        <p
+                                        >
+                                            {{ review.description }}
+                                        </p>
+                                    </blockquote>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else>
+                        <EmptyCase :message="emptyMessage" />
+                    </div>
+                    <div class="relative">
+                        <div class="before:absolute before:top-[-64px] before:left-0 before:right-0 before:h-[64px] before:bg-[linear-gradient(180deg,rgba(255,255,255,0)_14.06%,#FFFFFF_100%)]"></div>
+                        <Pagination
+                            v-if="
+                                reviews.meta && reviews.meta.total > filters.perPage
+                            "
+                            :meta="reviews.meta"
+                            :class="'pb-0'"
+                            :links="reviews.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
+                    </div>
+                    <div class="border-t border-base-20 pt-4">
+                        <Button @click="handleAddReviews">Add Reviews</Button>
+                    </div>
+                </template>
             </Modal>
         </transition>
     </div>

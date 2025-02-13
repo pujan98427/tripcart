@@ -3,18 +3,9 @@ import Pagination from "@/components/Pagination.vue";
 import Button from "@/components/Button.vue";
 import ReviewSingle from "./ReviewSingle.vue";
 
-interface Testimonial {
-    title: string;
-    description: string[];
-    image: string;
-    name: string;
-    date: string;
-    platform: "tripadvisor" | "google" | "trustpilot";
-    selectedTours: string[];
-}
 
 const props = defineProps<{
-    testimonials: Testimonial[];
+    reviews: any[];
 }>();
 
 </script>
@@ -22,11 +13,11 @@ const props = defineProps<{
     <div class="mt-8 max-h-[460px] overflow-y-auto small-scroll">
         <div class="space-y-3 gap-6">
             <div
-                v-for="(testimonial, index) in testimonials"
-                :key="testimonial.name"
+                v-for="(review, index) in reviews"
+                :key="review.id"
                 class="sm:inline-block sm:w-full"
             >
-                <ReviewSingle :testimonial="testimonial" :selectable="true" :deletable="false" />
+                <ReviewSingle :review="review" :selectable="true" :deletable="false" />
             </div>
         </div>
     </div>

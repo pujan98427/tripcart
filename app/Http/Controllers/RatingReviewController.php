@@ -93,12 +93,53 @@ class RatingReviewController extends Controller
             'rating_review_id' => 'required'
         ]);
         $ratingReview = RatingReview::findOrFail($request->rating_review_id);
+        $ratingReview->trips()->detach();
         foreach ($request->selected_trips as $trip_slug) {
             $trip = Trip::where('slug', $trip_slug)->where('agency_id', userAgency('id'))->first();
-            $trip->ratingReviews()->sync($ratingReview);
+            $trip->ratingReviews()->syncWithoutDetaching($ratingReview);
         }
         return response()->json([
             'message' => 'Trips assigned successfully'
         ]);
     }
+
+    public function getTripReviews($tripSlug)
+    {
+        $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
+        $reviews = $trip->ratingReviews;
+        $show_review = $trip->show_review;
+        return response()->json([
+            'message' => 'Reviews fetched successfully',
+            'data' => [
+                'reviews' => $reviews,
+                'show_review' => $show_review
+            ]
+        ]);
+    }
+
+    public function storeTripReviews(Request $request, $tripSlug)
+    {
+        $request->validate([
+            'show_review' => 'required',
+        ]);
+        $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
+        $trip->show_review = $request->show_review == 'true' ? true : false;
+        $trip->save();
+        foreach ($request->reviews as $review) {
+            $trip->ratingReviews()->syncWithoutDetaching($review);
+        }
+        return response()->json([
+            'message' => 'Reviews stored successfully'
+        ]);
+    }
+
+    public function deleteTripReview($tripSlug, $id)
+    {
+        $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
+        $trip->ratingReviews()->detach($id);
+        return response()->json([
+            'message' => 'Review deleted successfully'
+        ]);
+    }
+    
 }
