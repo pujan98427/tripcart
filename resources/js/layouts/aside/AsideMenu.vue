@@ -390,15 +390,6 @@ const allMenuItems = [
                     "custom-css",
                 ],
             },
-            
-            {
-                label: "Cookie Consent",
-                icon: false,
-                to: { name: "cookie-consent" },
-                title: "Cookie Consent",
-                description: "Manage cookie consent",
-                onboarding: false,
-            },
             {
                 label: "Reviews",
                 icon: false,
