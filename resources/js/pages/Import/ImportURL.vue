@@ -13,7 +13,7 @@ const props = defineProps({
         default: false,
     },
 });
-const emit = defineEmits(["next", "close-modal", "check-url"]);
+const emit = defineEmits(["next", "close-modal", "check-url", "restart", "close-modal"]);
 const checkUrl = async () => {
     emit("next");
     importStore.disableImportBtn = true;
