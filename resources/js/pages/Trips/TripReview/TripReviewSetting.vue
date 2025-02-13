@@ -4,9 +4,9 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import TripModal from "./TripModal.vue";
 import { ref } from "vue";
-
+import SelectedReviewList from "./SelectedReviewList.vue";
 const showAddReviewModal = ref(false);
-const showReviews = ref(false);
+const showSelectedReviews = ref(false);
 </script>
 <template>
     <div>
@@ -35,18 +35,21 @@ const showReviews = ref(false);
                 </ButtonOutline>
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-4">
-            <div class="basis-[280px] inline-flex items-center gap-1.5">
-                <label
-                    class="text-sm font-semibold text-base-100"
-                    for="custom_payment_title"
-                >
-                    Display Reviews
-                </label>
+
+        <div class="space-y-5">
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[280px] inline-flex items-center gap-1.5">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Display Reviews
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <SwitchToggle v-model="showSelectedReviews" />
+                </div>
             </div>
-            <div class="flex-1">
-                <SwitchToggle v-model="showReviews" />
-            </div>
+            <SelectedReviewList v-if="showSelectedReviews" />
         </div>
         <TripModal
             :show="showAddReviewModal"

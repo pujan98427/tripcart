@@ -26,7 +26,7 @@ const props = defineProps<{
                 :key="testimonial.name"
                 class="sm:inline-block sm:w-full"
             >
-                <ReviewSingle :testimonial="testimonial" />
+                <ReviewSingle :testimonial="testimonial" :selectable="true" :deletable="false" />
             </div>
         </div>
     </div>
