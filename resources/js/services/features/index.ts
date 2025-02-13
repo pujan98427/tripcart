@@ -29,3 +29,8 @@ export async function bulkImportRedirections(params, config)
 {
     return await Api().post("/features/redirection/bulk-import", params, config);
 }
+
+export async function saveBulkImportedRedirections(params)
+{
+    return await Api().post("/features/redirection/save-imported-redirections", params);
+}

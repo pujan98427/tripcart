@@ -27,6 +27,7 @@ import {
     storeFeature,
     deleteMultiRedirection,
     bulkImportRedirections,
+    saveBulkImportedRedirections,
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
 import Modal from "@/components/Modal.vue";
@@ -281,9 +282,7 @@ async function getBulkImportRedirections() {
         });
         allBulkImportRedirections.value =
             response.data.data ?? allBulkImportRedirections.value;
-        getRedirections();
-        toast.success("Imported successfully");
-        closeBulkImportModal();
+        toast.success("Ready to import");
     } catch (error) {
         bulkImportError.value = error?.response?.data?.errors?.file ?? [
             "Invalid CSV file format.",
@@ -294,8 +293,18 @@ async function getBulkImportRedirections() {
     }
 }
 
-function saveAllRedirections() {
-    console.log("saveAllRedirections");
+async function saveAllRedirections() {
+    isBulkImporting.value = true;
+    try{
+        await saveBulkImportedRedirections(allBulkImportRedirections.value);
+        getRedirections();
+        toast.success("Imported successfully");
+        closeBulkImportModal();
+    }catch(error){
+        toast.error("Error while importing redirections");
+    } finally {
+        isBulkImporting.value = false;
+    }
 }
 
 </script>

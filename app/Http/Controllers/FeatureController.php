@@ -154,7 +154,7 @@ class FeatureController extends Controller
         return ApiResponse::success([], "Status updated successfully");
     }
 
-    public function bulkImportRedirections(Request $request): \Illuminate\Http\JsonResponse
+    public function getBulkImportedRedirections(Request $request): \Illuminate\Http\JsonResponse
     {
         // Validate the request file
         $request->validate([
@@ -186,16 +186,20 @@ class FeatureController extends Controller
             }
             $redirections = array_values($redirections); // Reindex the array
         }
+        return response()->json(['data' => $redirections, 'message' => 'Ready to import successfully.'], 200);
+    }
 
-        // Create redirections
+    public function saveBulkImportedRedirections(Request $request)
+    {
+        $redirections = $request->all();
+        $feature = userAgency()->feature;
+        if(!$feature){
+            $feature = Feature::create([
+                'agency_id' => userAgency('id'),
+                'user_id' => auth()->id(),
+            ]);
+        }
         foreach ($redirections as $redirection) {
-            $feature = userAgency()->feature;
-            if(!$feature){
-                $feature = Feature::create([
-                    'agency_id' => userAgency('id'),
-                    'user_id' => auth()->id(),
-                ]);
-            }
             $feature->redirections()->create([
                 'agency_id' => userAgency('id'),
                 'feature_id' => $feature->id,
@@ -207,7 +211,6 @@ class FeatureController extends Controller
                 ]),
             ]);
         }
-        
         return response()->json(['data' => $redirections, 'message' => 'Imported successfully.'], 200);
     }
 }
