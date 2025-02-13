@@ -24,8 +24,7 @@ const checkUrl = async () => {
         await importStore.dispatchFetchPages();
     }
     if (importStore.importType.type === "wp-travel-engine") {
-        alert("Importing WP Travel Engine");
-        // await importStore.dispatchFetchTours();
+        await importStore.dispatchFetchTours();
     }
     importStore.disableImportBtn = false;
 };
