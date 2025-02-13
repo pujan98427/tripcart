@@ -16,6 +16,7 @@ class ClientEmailTemplateSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            DuePaymentEmailTemplateSeeder::class,
             EmailSequenceSlugGeneratorSeeder::class
         ]);
         $globalEmailTemplates = [

@@ -542,7 +542,10 @@ class TripController extends Controller
             'accept_deposit_payment' => $request->acceptDepositPayment,
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
+            'due_payment_reminder' => (int)$request->duePaymentReminder,
+            'checkout_message' => $request->checkoutMessage,
+            'deposit_for_late_bookings' => $request->depositForLateBookings,
         ]);
-        return ApiResponse::success([], 'Deposit payment settings saved successfully');
+        return ApiResponse::success([], 'Deposit payment settings saved successfully.');
     }
 }

@@ -15,15 +15,30 @@ import {
 } from "@/services/cookie-consent";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
 const loading = ref(false);
+
+interface cookieConsentError {
+    consent_message: string;
+    blog_page_id: string;
+    button_label: string;
+}
+
 const cookieConsent = ref({
     id: null,
     consent_message:
         "We use cookies to ensure that we give you the best experience on our website.",
     blog_page_id: null,
     button_label: "Got It",
+});
+
+const cookieConsentError = ref<cookieConsentError>({
+    consent_message: "",
+    blog_page_id: "",
+    button_label: "",
 });
 
 const pages = ref([]);
@@ -62,9 +77,9 @@ const submitForm = async () => {
             cookieConsent.value.id = response.data.id;
             toast.success("Saved!");
         }
+        cookieConsentError.value = {};
     } catch (error) {
-        console.error("Error details:", error); // Add this line to debug
-        toast.error("Failed to save cookie consent settings");
+        cookieConsentError.value = error.response.data.errors;
     } finally {
         loading.value = false;
     }
@@ -76,18 +91,32 @@ const submitForm = async () => {
         <AsideMenu />
         <main class="bg-white min-h-full">
             <section class="pl-[282px] pb-8">
+                 <div class="max-w-[1139px] px-8 my-4 mx-auto flex items-center text-base-90 font-medium">
+                        <router-link
+                            :to="{ name: 'features' }"
+                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
+                                <ArrowLeftSvg />
+                        </router-link>
+                        Back
+                    </div>
+                    <div
+                        class="border-t border-base-30 mt-4  "
+                    ></div>
                 <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
-                    <h2 class="text-3xl text-base-90">Cookie Consents</h2>
+                   
+                    
+                    <h2 class="text-3xl text-base-90">Cookie Consent</h2>
                     <Subdued>
                         This feature offers a customizable consent banner for
                         transparency and user trust.
                     </Subdued>
+                    <div class="border-t border-base-30 my-6"></div>
                 </div>
-                <div class="border-t border-base-30 my-6"></div>
                 <div class="max-w-[1139px] mx-auto px-8">
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <div
-                            class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4"
+                            class="flex flex-col  tablet-md:flex-row gap-4"
                         >
                             <div class="tablet-md:basis-[248px]">
                                 <label
@@ -97,11 +126,16 @@ const submitForm = async () => {
                                     Cookie Consent Message
                                 </label>
                             </div>
-                            <div class="w-full">
-                                <Input
+                            <div class="flex-1">
+                                <textarea
                                     v-model="cookieConsent.consent_message"
-                                    type="text"
                                     placeholder="Enter Cookie Consent Message"
+                                    class="w-full text-sm border rounded-md p-4"
+                                    rows="4"
+                                ></textarea>
+                                <ValidationError
+                                    v-if="cookieConsentError.consent_message"
+                                    :errors="cookieConsentError.consent_message"
                                 />
                             </div>
                         </div>
@@ -116,7 +150,7 @@ const submitForm = async () => {
                                     Privacy Policy Page
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <v-select
                                     v-model="selectedPage"
                                     :options="pages"
@@ -128,6 +162,10 @@ const submitForm = async () => {
                                         This is the no options slot.
                                     </template>
                                 </v-select>
+                                <ValidationError
+                                    v-if="cookieConsentError.blog_page_id"
+                                    :errors="cookieConsentError.blog_page_id"
+                                />
                             </div>
                         </div>
                         <div
@@ -141,12 +179,15 @@ const submitForm = async () => {
                                     Button Label
                                 </label>
                             </div>
-                            <div class="w-full">
+                            <div class="flex-1">
                                 <Input
                                     v-model="cookieConsent.button_label"
                                     type="text"
                                     placeholder="Enter button label"
-                                    value="Got It"
+                                />
+                                <ValidationError
+                                    v-if="cookieConsentError.button_label"
+                                    :errors="cookieConsentError.button_label"
                                 />
                             </div>
                         </div>

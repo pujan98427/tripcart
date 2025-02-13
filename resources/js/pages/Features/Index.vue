@@ -29,6 +29,7 @@ const enabledFeatures = ref({
     custom_css: false,
     reCaptcha: false,
     group_size: false,
+    cookie_consent: false,
 });
 
 onMounted(() => {
@@ -156,6 +157,22 @@ const updateFeatureStatus = (section, value) => {
                                     <SwitchToggle v-model="enabledFeatures.group_size" @update:model-value="updateFeatureStatus('group_size', enabledFeatures.group_size)" />
 <!--                                    <router-link v-if="enabledFeatures.group_size" :to="{ name: 'group-size' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>-->
 <!--                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>-->
+                                </div>
+                            </div>
+                            
+                            <!-- Cookie Consent -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <UserCircleSvg class="text-primary-100"/>
+                                    <h3 class="mt-2">Cookie Consent</h3>
+                                    <p class="mt-2 text-sm text-base-70">This feature offers a customizable consent banner for transparency and user trust.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.cookie_consent" @update:model-value="updateFeatureStatus('cookie_consent', enabledFeatures.cookie_consent)" />
+                                    <router-link v-if="enabledFeatures.cookie_consent" :to="{ name: 'cookie-consent' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
 

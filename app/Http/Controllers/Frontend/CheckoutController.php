@@ -195,7 +195,18 @@ class CheckoutController extends Controller
             ->get();
         BookingService::getCodeBasedOnSymbol($request->currency);
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys'));
+        $checkoutMessage = null;
+        $isDepositBooking = (boolean)$agency->deposit_for_late_bookings;
+        if($agency->accept_deposit_payment){
+            $remaining_days = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->diffInDays(now());
+            $isWithinDuePaymentRange = $remaining_days <= $agency->due_payment_reminder && $remaining_days > 0;
+            if(!$isWithinDuePaymentRange){
+                $duePaymentDate = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder)->format('F d, Y');
+                $checkoutMessage = str_replace('{due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
+                $isDepositBooking = true;
+            }
+        }
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage','isDepositBooking'));
     }
 
     public function store(StoreBookingRequest $request)
