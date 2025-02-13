@@ -131,7 +131,7 @@ const submitForm = async () => {
                                 <textarea
                                     v-model="cookieConsent.consent_message"
                                     placeholder="Enter Cookie Consent Message"
-                                    class="w-full border rounded-md p-2"
+                                    class="w-full text-sm border rounded-md p-4"
                                     rows="4"
                                 ></textarea>
                                 <ValidationError
@@ -163,10 +163,7 @@ const submitForm = async () => {
                                         This is the no options slot.
                                     </template>
                                 </v-select>
-                                <ValidationError
-                                    v-if="cookieConsentError.blog_page_id"
-                                    :errors="cookieConsentError.blog_page_id"
-                                />
+                                
                             </div>
                         </div>
                         <div
