@@ -143,6 +143,7 @@ const resetData = () => {
     };
     addBtnLabel.value = "Add Redirection";
     checkedIndex.value = [];
+    isAllSelected.value = false;
 };
 
 async function addRedirection() {
@@ -282,7 +283,7 @@ async function getBulkImportRedirections() {
         });
         allBulkImportRedirections.value =
             response.data.data ?? allBulkImportRedirections.value;
-        toast.success("Ready to import");
+        toast.success(`Ready to import ${allBulkImportRedirections.value.length} redirections`);
     } catch (error) {
         bulkImportError.value = error?.response?.data?.errors?.file ?? [
             "Invalid CSV file format.",

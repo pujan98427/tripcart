@@ -109,6 +109,8 @@ class BulkImportRedirectionService
                     $errorIndex[] = $index;
                 }
             }
+            $allFromUrls[] = $redirection['from'];
+            $allToUrls[] = $redirection['to'];
         }
         return [
             'errorIndex' => $errorIndex,
