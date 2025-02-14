@@ -192,7 +192,7 @@ class FeatureController extends Controller
     public function saveBulkImportedRedirections(Request $request)
     {
         $redirections = $request->all();
-        $feature = userAgency()->feature;
+        $feature = auth()->user()->feature;
         if(!$feature){
             $feature = Feature::create([
                 'agency_id' => userAgency('id'),
