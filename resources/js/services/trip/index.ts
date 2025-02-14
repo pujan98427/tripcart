@@ -413,3 +413,15 @@ export async function storeBlockDates(formData) {
 export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
 }
+
+export async function getTripReviews(tripSlug) {
+    return await Api().get(`/rating-reviews/${tripSlug}`);
+}
+
+export async function storeTripReviews(tripSlug, formData) {
+    return await Api().post(`/rating-reviews/${tripSlug}/store`, formData);
+}
+
+export async function deleteTripReview(tripSlug, id) {
+    return await Api().delete(`/rating-reviews/${tripSlug}/${id}`);
+}

@@ -152,6 +152,14 @@ export const useTripStore = defineStore("useTripStore", () => {
     }
 
     /**
+     * Reviews
+     */
+    const reviews = ref({
+        show_review: true,
+        reviews: [],
+        selected_reviews: [],
+    });
+    /**
      * Pricing
      */
     const pricing = ref([]);
@@ -268,6 +276,11 @@ export const useTripStore = defineStore("useTripStore", () => {
             selectedImage: null,
             originalImageId: null,
         };
+        reviews.value = {
+            show_review: true,
+            reviews: [],
+            selected_reviews: [],
+        };
         faqs.value = [
             {
                 title: "",
@@ -331,6 +344,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         includesExcludes,
         faqs,
         map,
+        reviews,
         faqTitle,
         saveFaq,
         oldSlug,

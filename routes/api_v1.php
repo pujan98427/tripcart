@@ -41,6 +41,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
@@ -364,6 +365,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
         Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
         Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
+        Route::post('blog-page/get-customer-review', [BlogPageController::class, 'getCustomerReview']);
         Route::get('/blocks', [BlockController::class, 'index']);
         Route::apiResource('/blog-pages', BlogPageController::class);
     });
@@ -484,7 +486,17 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      */
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
+        Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
         Route::post('/', [ReviewController::class, 'store']);
+    });
+    Route::prefix('rating-reviews')->group(function () {
+        Route::get('/', [RatingReviewController::class, 'index']);
+        Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
+        Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
+        Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
+        Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
+        Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
     });
 
     /**

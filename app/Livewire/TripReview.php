@@ -12,11 +12,11 @@ class TripReview extends Component
     public $google_reviews = null;
     public $trustpilot_reviews = null;
     public $perPage = 3;
-    public $tripadvisorData = [];
+    public $tripadvisorData;
     public $currentTripadvisorIndex = 0;
-    public $googleData = [];
+    public $googleData;
     public $currentGoogleIndex = 0;
-    public $trustpilotData = [];
+    public $trustpilotData;
     public $currentTrustpilotIndex = 0;
 
     public function mount($review_label, $tripadvisor_reviews, $google_reviews, $trustpilot_reviews)
@@ -39,30 +39,58 @@ class TripReview extends Component
     public function loadMoreData($review_type){
         switch ($review_type) {
             case 'tripadvisor':
-                $tripadvisorReviewData = array_slice($this->tripadvisor_reviews['reviews'], $this->currentTripadvisorIndex, $this->perPage);
-                // Merge the new data into the already loaded data
-                $this->tripadvisorData = array_merge($this->tripadvisorData, $tripadvisorReviewData);
+                $tripadvisorReviewData = $this->tripadvisor_reviews['reviews']
+                    ->skip($this->currentTripadvisorIndex)
+                    ->take($this->perPage);
+                
+                // If tripadvisorData is empty, create new collection, otherwise merge
+                if (empty($this->tripadvisorData)) {
+                    $this->tripadvisorData = $tripadvisorReviewData;
+                } else {
+                    $this->tripadvisorData = $this->tripadvisorData->concat($tripadvisorReviewData);
+                }
+                
                 // Update the current index
                 $this->currentTripadvisorIndex += $this->perPage;
                 break;
             case 'google':
-                $googleReviewData = array_slice($this->google_reviews['reviews'], $this->currentGoogleIndex, $this->perPage);
-                // Merge the new data into the already loaded data
-                $this->googleData = array_merge($this->googleData, $googleReviewData);
+                $googleReviewData = $this->google_reviews['reviews']
+                    ->skip($this->currentGoogleIndex)
+                    ->take($this->perPage);
+                
+                // If tripadvisorData is empty, create new collection, otherwise merge
+                if (empty($this->googleData)) {
+                    $this->googleData = $googleReviewData;
+                } else {
+                    $this->googleData = $this->googleData->concat($googleReviewData);
+                }
+                
                 // Update the current index
                 $this->currentGoogleIndex += $this->perPage;
                 break;
             case 'trustpilot':
-                $trustpilotReviewData = array_slice($this->trustpilot_reviews['reviews'], $this->currentTrustpilotIndex, $this->perPage);
-                // Merge the new data into the already loaded data
-                $this->trustpilotData = array_merge($this->trustpilotData, $trustpilotReviewData);
+                $trustpilotReviewData = $this->trustpilot_reviews['reviews']
+                    ->skip($this->currentTrustpilotIndex)
+                    ->take($this->perPage);
+                // If tripadvisorData is empty, create new collection, otherwise merge
+                if (empty($this->trustpilotData)) {
+                    $this->trustpilotData = $trustpilotReviewData;
+                } else {
+                    $this->trustpilotData = $this->trustpilotData->concat($trustpilotReviewData);
+                }
                 // Update the current index
                 $this->currentTrustpilotIndex += $this->perPage;
                 break;
             default:
-                $tripadvisorReviewData = array_slice($this->tripadvisor_reviews['reviews'], $this->currentTripadvisorIndex, $this->perPage);
+                $tripadvisorReviewData = $this->tripadvisor_reviews['reviews']  
+                    ->skip($this->currentTripadvisorIndex)
+                    ->take($this->perPage);
                 // Merge the new data into the already loaded data
-                $this->tripadvisorData = array_merge($this->tripadvisorData, $tripadvisorReviewData);
+                if (empty($this->tripadvisorData)) {
+                    $this->tripadvisorData = $tripadvisorReviewData;
+                } else {
+                    $this->tripadvisorData = $this->tripadvisorData->concat($tripadvisorReviewData);
+                }
                 // Update the current index
                 $this->currentTripadvisorIndex += $this->perPage;
                 break;
