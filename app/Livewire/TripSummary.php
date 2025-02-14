@@ -44,6 +44,7 @@ class TripSummary extends Component
     public array $tripRoomsSummary = [];
     public int $tripRoomPriceTotal = 0;
     public int $extraServiceSubtotal = 0;
+    public int $coupon_count = 0;
     public $currency = '';
     public $oldData = [];
     public $bookingFee = [];
@@ -69,7 +70,8 @@ class TripSummary extends Component
         $currency,
         $oldData,
         $bookingFee,
-        $tripRooms
+        $tripRooms,
+        $coupon_count
     ): void {
         $this->trip          = $trip;
         $this->params          = $params;
@@ -79,6 +81,7 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices   = $extraServices;
         $this->type            = $type;
+        $this->coupon_count    = $coupon_count;
         $formattedStartDate    = isset($params['on']) ? $params['on'] : DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
         if ($trip->type == "single day" && isset($params['time'])) {
             $formattedStartDate = "$formattedStartDate " . $params['time'] . ":00";
