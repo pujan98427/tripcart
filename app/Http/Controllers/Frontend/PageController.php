@@ -308,6 +308,7 @@ class PageController extends Controller
                 EmailContentFormattingService::sendMail($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency,
                     $customFormFields);
+                \Log::info(\Illuminate\Support\Facades\Config::get('mail.mailers.smtp'));
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
             }
