@@ -23,14 +23,16 @@ class BulkImportRedirectionService
                     if (is_string($row[0])) { // Handle when $row is a string
                         $row = explode(',', $row[0]); // Split the string into an array
                     }
-                    $data[] = [
-                        'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
-                        'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
+                    if(count($row) === 2){
+                        $data[] = [
+                            'from' => !str_ends_with($row[0], '/') ? $row[0] . '/' : $row[0],
+                            'to' => !str_ends_with($row[1], '/') ? $row[1] . '/' : $row[1],
                         'type' => [
                             'name'=> "301 - Permanent Redirect",
                             'value'=> "301" 
-                        ]
-                    ];
+                            ]
+                        ];
+                    }
                 }
             }
             fclose($handle);
@@ -67,7 +69,7 @@ class BulkImportRedirectionService
     {
         $errorIndex = [];
         $agency = userAgency();
-        $feature = $agency->feature;
+        $feature = auth()->user()->feature;
         $allFromUrls = [];
         $allToUrls = [];
         if($feature){
