@@ -53,6 +53,7 @@ class TripMultiPackageResource extends JsonResource
                     JSON_THROW_ON_ERROR) : null,
                 'description' => $this->description ? json_decode($this->description, false, 512,
                     JSON_THROW_ON_ERROR) : null,
+                'confirm_while_delete' => true,
             ],
         ];
     }
