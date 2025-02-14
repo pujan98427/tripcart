@@ -23,8 +23,10 @@ class DepartureAvailability extends Component
     public $inquiryFormInfo = [];
     public $soldOutFormInfo = [];
     public $groupSizeTitles = [];
+    public $show_custom_booking_link = false;
+    public $custom_booking_link;
 
-    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles)
+    public function mount($pricing, $dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit, $isPreview, $inquiryFormInfo, $soldOutFormInfo, $groupSizeTitles, $customBookingLink = null)
     {
         $this->pricing         = $pricing;
         $this->dates           = $dates;
@@ -57,6 +59,10 @@ class DepartureAvailability extends Component
             }
             $redisService->set('translations', $agencyTranslations);
             $translations = $redisService->get('translations');
+        }
+        if ($customBookingLink) {
+            $this->show_custom_booking_link = true;
+            $this->custom_booking_link = $customBookingLink;
         }
         foreach ($this->dates['selectors'] as &$selector) {
             $date_explode = explode(' ', $selector['label']);

@@ -413,3 +413,12 @@ export async function storeBlockDates(formData) {
 export async function deleteBlockDates(identifier) {
     return await Api().delete(`block-dates/${identifier}`);
 }
+
+// CUSTOM BOOKING LINK
+export async function getCustomBookingLink(tripSlug) {
+    return await Api().get(`/trips/${tripSlug}/custom-booking-link`);
+}
+export async function updateCustomBookingLink(tripSlug, data) {
+    return await Api().post(`/trips/${tripSlug}/custom-booking-link`, data);
+}
+

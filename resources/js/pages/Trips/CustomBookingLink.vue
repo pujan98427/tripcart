@@ -2,13 +2,19 @@
 import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
-import { ref, onMounted, watch } from 'vue';
-import { getCustomBookingLink, updateCustomBookingLink } from '@/services/custom-booking-link';
-import type { CustomBookingLink } from '@/services/custom-booking-link/types';
+import { ref, onMounted, onUnmounted } from 'vue';
+import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
+import { useEventBus } from '@/eventBus';
+import { useTripStore } from "@/store/useTripStore";
+import { storeToRefs } from "pinia";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const route = useRoute();
-const tripSlug = route.params.slug as string;
+const tripStore = useTripStore();
+const { tripCheckerStack } = storeToRefs(tripStore);
 
 const bookingLinkType = ref<'external_link' | 'custom_html'>('external_link');
 const tripCustomBookingLink = ref(false);
@@ -19,9 +25,8 @@ const htmlCode = ref('');
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
-        const response = await getCustomBookingLink(tripSlug);
+        const response = await getCustomBookingLink(route.params.slug as string);
         const data = response.data.data;
-        
         tripCustomBookingLink.value = data.enabled;
         bookingLinkType.value = data.type;
         bookingLink.value = data.link || '';
@@ -29,13 +34,14 @@ const fetchBookingLink = async () => {
         htmlCode.value = data.html_code || '';
     } catch (error) {
         console.error('Error fetching booking link:', error);
+        toast.error("Unable to load booking link settings");
     }
 };
 
 // Save changes
-const saveBookingLink = async () => {
+const save = async (payload: any = {}): Promise<void> => {
     try {
-        const data: CustomBookingLink = {
+        const data = {
             enabled: tripCustomBookingLink.value,
             type: bookingLinkType.value,
             ...(bookingLinkType.value === 'external_link' 
@@ -49,25 +55,47 @@ const saveBookingLink = async () => {
             )
         };
 
-        await updateCustomBookingLink(tripSlug, data);
-        // Handle success (show toast, etc.)
-    } catch (error) {
-        console.error('Error saving booking link:', error);
-        // Handle error (show error message, etc.)
+        await updateCustomBookingLink(route.params.slug as string, data);
+        
+        if (payload.is_toster) {
+            toast.success("Booking link settings saved successfully");
+        }
+        
+        if (payload.is_emitable) {
+            emitEvent('tripSavedEventHandler');
+        }
+    } catch (error: any) {
+        toast.error(error.response?.data?.message || "Unable to save booking link settings");
+    } finally {
+        tripStore.$resetLoading();
     }
 };
 
-// Watch for changes and save automatically
-watch([tripCustomBookingLink, bookingLinkType, bookingLink, openInNewTab, htmlCode], 
-    async () => {
-        await saveBookingLink();
-    },
-    { deep: true }
-);
+onMounted(() => {
+    fetchBookingLink();
 
-onMounted(async () => {
-    await fetchBookingLink();
+onEvent('tripChangeEventHandler', (data) => {
+        if (data.component === 'CustomBookingLink') {
+            save({ ...data, is_toster: false, is_emitable: true });
+        }
+    });
 });
+
+onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
+    if (!tripCheckerStack.value.is_back) {
+        save({ is_toster: false, is_emitable: false });
+    }
+    tripStore.$resetLoading();
+});
+
+// Watch for changes and emit events
+const handleInputChange = () => {
+    emitEvent('tripChangeEventHandler', {
+        component: 'CustomBookingLink',
+        is_updated: true
+    });
+};
 </script>
 <template>
     <div>
@@ -77,7 +105,7 @@ onMounted(async () => {
             link here for this tour.
         </Subdued>
         <div class="border-t border-base-20 my-6"></div>
-        <form  class="mt-6 space-y-6" >
+        <form @change="handleInputChange" class="mt-6 space-y-6" >
             <div  class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
@@ -177,7 +205,7 @@ onMounted(async () => {
                 </div>
                 <div class="flex-1 ">
                     <textarea
-                        
+                        v-model="htmlCode"
                         v-autoResize
                         rows="2"
                         class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded shadow-1 py-2.5 px-4"

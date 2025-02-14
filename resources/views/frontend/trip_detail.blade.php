@@ -85,7 +85,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
                     <h1 class="text-tc_5xl trip-title">{{$tripTitle }}</h1>
-
+                   
                 {{-- Trip Info Section --}}
 
                     <div class="mb-10">
@@ -194,6 +194,8 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                                 :inquiryFormInfo="$inquiryFormInfo"
                                 :soldOutFormInfo="$soldOutFormInfo"
                                 :groupSizeTitles="$groupSizeTitles"
+                                :show_custom_booking_link="$show_custom_booking_link"
+                                :custom_booking_link="$custom_booking_link"
                             />
                         </section>
                     @endif
@@ -258,6 +260,8 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                         :review_count="$review_count"
                         :rating_value="$rating_value"
                         :contact_numbers="$contactNumbers"
+                        :show_custom_booking_link="$show_custom_booking_link"
+                        :custom_booking_link="$custom_booking_link"
                     />
 
                 </div>
@@ -278,61 +282,78 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                 x-cloak
             >
                 <div class="flex py-4 px-5 items-center  {{$pricing["discount_price"] || $pricing["starting_price"] ? 'justify-between':'justify-center'}}">
-                    @if($pricing["discount_price"] || $pricing["starting_price"])
-                        <div class="">
-                            @if($pricing['starting_price'] > $pricing['discount_price'])
-                                <span class="text-tc_xs font-semibold mb-1">
-                        {{ $translations['From'] }}
-                        <del class="text-[rgb(var(--base-color-40))]">
-                            {{ $currency }}{{ $pricing["starting_price"] }}
-                        </del>
-                    </span>
-                            @endif
-                            <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
-                                {{ $currency }}{{ $pricing["discount_price"] }}
-                            </strong>
-                        </div>
-                    @endif
-                    @if ($dates && count($dates['dates']) > 0)
-                        <div class="">
-                            @if($tripType == 'single day')
-                                @if($preview==true)
+                    @if(!$show_custom_booking_link)
+                        @if($pricing["discount_price"] || $pricing["starting_price"])
+                            <div class="">
+                                @if($pricing['starting_price'] > $pricing['discount_price'])
+                                    <span class="text-tc_xs font-semibold mb-1">
+                                    {{ $translations['From'] }}
+                                    <del class="text-[rgb(var(--base-color-40))]">
+                                        {{ $currency }}{{ $pricing["starting_price"] }}
+                                    </del>
+                                </span>
+                                @endif
+                                <strong class="text-tc_lg block text-[rgb(var(--base-color-100))]">
+                                    {{ $currency }}{{ $pricing["discount_price"] }}
+                                </strong>
+                            </div>
+                        @endif
+                        @if ($dates && count($dates['dates']) > 0)
+                            <div class="">
+                                @if($tripType == 'single day')
+                                    @if($preview==true)
 
-                                    <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
-                                        Choose your date
-                                    </x-button>
+                                        <x-button class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                            Choose your date
+                                        </x-button>
+                                    @else
+                                        <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                            Choose your date
+                                        </x-button>
+                                    @endif
                                 @else
-                                    <x-button  x-on:click="toggleDate = !toggleDate" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+                                    <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                                         Choose your date
                                     </x-button>
                                 @endif
-                            @else
-                                <x-button link="true" href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
+
+                                {{--
+                                    @if ($isChooseDateButtonEnabled)
+                                    @if ($tripType == "single day")
+                                    <x-button
+                                    x-on:click="toggleDate = !toggleDate"
+                                    class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                    >
                                     Choose your date
-                                </x-button>
+                                    </x-button>
+                                    @else
+                                    <x-button
+                                    link="true"
+                                    href="#availability"
+                                    class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
+                                    >
+                                    Choose your date
+                                    </x-button>
+                                    @endif
+                                    @endif
+                                --}}
+                            </div>
+                        @endif
+                        @else
+                        @if($show_custom_booking_link)
+                            @if ($custom_booking_link->type == 'external_link')
+                               
+                                <a
+                                href="{{ $custom_booking_link->link }}"
+                                class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full  group rounded text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]"
+                                aria-label="link"
+                                >
+                                {{ $translations['Book Now'] }}
+                            </a>
+                            @elseif ($custom_booking_link->type == 'custom_html')
+                                {!! $custom_booking_link->html_code !!}
                             @endif
-
-                            {{--
-                                @if ($isChooseDateButtonEnabled)
-                                @if ($tripType == "single day")
-                                <x-button
-                                x-on:click="toggleDate = !toggleDate"
-                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                >
-                                Choose your date
-                                </x-button>
-                                @else
-                                <x-button
-                                link="true"
-                                href="#availability"
-                                class="py-3 w-full choose-date-btn px-4 mt-6 inline-block text-center whitespace-nowrap max-[1024px]:mt-5"
-                                >
-                                Choose your date
-                                </x-button>
-                                @endif
-                                @endif
-                            --}}
-                        </div>
+                        @endif
                     @endif
                 </div>
             </div>

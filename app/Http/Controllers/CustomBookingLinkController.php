@@ -33,17 +33,22 @@ class CustomBookingLinkController extends Controller
      */
     public function store(Request $request, Trip $trip): JsonResponse
     {
-        $validated = $request->validate([
+        $request->validate([
             'enabled' => 'required|boolean',
             'type' => 'required|in:external_link,custom_html',
             'link' => 'nullable|url|required_if:type,external_link',
             'open_in_new_tab' => 'boolean|required_if:type,external_link',
             'html_code' => 'nullable|string|required_if:type,custom_html',
         ]);
-
         $bookingLink = $trip->customBookingLink()->updateOrCreate(
             ['trip_id' => $trip->id],
-            $validated
+            [
+                'enabled' => $request->enabled,
+                'type' => $request->type,
+                'link' => $request->link,
+                'open_in_new_tab' => $request->open_in_new_tab??true,
+                'html_code' => $request->html_code,
+            ]
         );
 
         return response()->json([

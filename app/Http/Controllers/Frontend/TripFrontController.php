@@ -8,8 +8,10 @@ use App\CacheService\TripCacheService;
 use App\CacheService\TripHighlightCacheService;
 use App\CacheService\TripInquiryFormCacheService;
 use App\CacheService\TripSoldOutFormCacheService;
+use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Models\ContactNumber;
+use App\Models\PaymentGateway;
 use App\Services\Redis\Client\RedisService;
 use App\Models\Trip;
 use App\Models\TripDate;
@@ -172,6 +174,20 @@ class TripFrontController extends Controller
                         ])
                         ->get();
                     }
+
+                    $show_custom_booking_link = false;
+                    $custom_booking_link = null;
+                    $custom_booking_feature = PaymentGateway::query()
+                    ->with('label')
+                    ->where('type', PaymentGatewayType::CUSTOM_BOOKING_LINK)
+                    ->orderBy('sort_order')
+                    ->first();
+                    if($custom_booking_feature && $custom_booking_feature->label->is_active){
+                        if ($trip['custom_booking_link']->enabled) {
+                            $show_custom_booking_link = true;
+                            $custom_booking_link = $trip['custom_booking_link'];
+                        }
+                    }
                     return view('frontend.trip_detail', [
                         'agency'              => $agency,
                         'pageable'            => $pagable,
@@ -224,6 +240,8 @@ class TripFrontController extends Controller
                         "priceCategories"     => $priceCategories,
                         "tripId"              => $trip['id'],
                         "contactNumbers"      => $contactNumbers,
+                        "show_custom_booking_link" => $show_custom_booking_link,
+                        "custom_booking_link" => $custom_booking_link,
                     ]);
                 }
             }

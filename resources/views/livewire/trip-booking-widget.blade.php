@@ -120,15 +120,32 @@
         </ul>
         @if ($isChooseDateButtonEnabled)
         @if($tripType == 'single day')
-            @if($preview)
-                <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $translations['Choose your date'] }}
-                </x-button>
+            @if(!$show_custom_booking_link)
+                @if($preview)
+                    <x-button class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                        {{ $translations['Choose your date'] }}
+                    </x-button>
+                @else
+                    <x-button x-on:click="toggleDate = !toggleDate"
+                    class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+                        {{ $translations['Choose your date'] }}
+                    </x-button>
+                @endif
             @else
-                <x-button x-on:click="toggleDate = !toggleDate"
-                class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
-                    {{ $translations['Choose your date'] }}
-                </x-button>
+                @if($show_custom_booking_link)
+                    @if ($custom_booking_link->type == 'external_link')
+                        
+                        <a
+                        href="{{ $custom_booking_link->link }}"
+                        class="px-6 py-3 inline-block text-center whitespace-nowrap mt-6 w-full max-[1024px]:mt-5 book-btn group rounded border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
+                        aria-label="link"
+                        >
+                        {{ $translations['Book Now'] }}
+                    </a>
+                    @elseif ($custom_booking_link->type == 'custom_html')
+                        {!! $custom_booking_link->html_code !!}
+                    @endif
+                @endif
             @endif
         @else
         <x-button link="true" href="#availability"
