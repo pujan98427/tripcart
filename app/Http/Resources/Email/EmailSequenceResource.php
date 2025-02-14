@@ -19,6 +19,7 @@ class EmailSequenceResource extends JsonResource
             'user' => $this->user,
             'type' => $this->type,
             'name' => $this->name,
+            'slug' => $this->slug,
             'subject' => $this->subject,
             'body' => $this->body,
             'is_scheduled' => $this->is_scheduled,

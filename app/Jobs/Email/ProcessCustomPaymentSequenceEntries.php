@@ -67,7 +67,7 @@ class ProcessCustomPaymentSequenceEntries
      */
     public function handle(): void
     {
-        $sequences = EmailSequenceEmail::with('user')->whereIn('name', ['Custom Booking Confirmation'])->where('agency_id', $this->payment->agency_id)->where('is_active', 1)->get();
+        $sequences = EmailSequenceEmail::with('user')->whereIn('slug', ['custom-booking-confirmation'])->where('agency_id', $this->payment->agency_id)->where('is_active', 1)->get();
         foreach ($sequences as $key => $sequence) {
             $create_sequence = true;
             if ($sequence->is_active === 0) {

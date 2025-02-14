@@ -11,6 +11,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CookieConsentController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomFormController;
@@ -40,6 +41,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\GlobalRoomSettingController;
+use App\Http\Controllers\RatingReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
@@ -302,6 +304,15 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
         Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
     });
+    /**
+     * Cookie Consent APIs
+     */
+    Route::prefix('cookie-consent')->group(function () {
+        Route::get('/', [CookieConsentController::class, 'index']);
+        Route::post('/', [CookieConsentController::class, 'store']);
+        Route::put('/{id}', [CookieConsentController::class, 'update']);
+        Route::get('/get-create-meta', [CookieConsentController::class, 'getCreateMeta']);
+    });
 
     /**
      * Payment Gateway APIs
@@ -357,6 +368,7 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
         Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
         Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
+        Route::post('blog-page/get-customer-review', [BlogPageController::class, 'getCustomerReview']);
         Route::get('/blocks', [BlockController::class, 'index']);
         Route::apiResource('/blog-pages', BlogPageController::class);
     });
@@ -450,6 +462,8 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
         Route::post('/', [FeatureController::class, 'store']);
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+        Route::post('/redirection/bulk-import', [FeatureController::class, 'getBulkImportedRedirections']);
+        Route::post('/redirection/save-imported-redirections', [FeatureController::class, 'saveBulkImportedRedirections']);
     });
 
     /**
@@ -475,7 +489,17 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
      */
     Route::prefix('reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'index']);
+        Route::get('/customer-reviews', [ReviewController::class, 'customerReviews']);
         Route::post('/', [ReviewController::class, 'store']);
+    });
+    Route::prefix('rating-reviews')->group(function () {
+        Route::get('/', [RatingReviewController::class, 'index']);
+        Route::post('/assign-to-trip', [RatingReviewController::class, 'assignToTrip']);
+        Route::post('/remove-from-trip', [RatingReviewController::class, 'removeFromTrip']);
+        Route::post('/assign-trips-to-review', [RatingReviewController::class, 'storeTripsByReviewId']);
+        Route::get('/{tripSlug}', [RatingReviewController::class, 'getTripReviews']);
+        Route::post('/{tripSlug}/store', [RatingReviewController::class, 'storeTripReviews']);
+        Route::delete('/{tripSlug}/{id}', [RatingReviewController::class, 'deleteTripReview']);
     });
 
     /**
@@ -518,10 +542,11 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
             Route::delete('/{code}', 'destroy')->name('destroy');
             Route::post('/multi-delete', 'multiDestroy')->name('multi.destroy');
         });
-
 });
 
 /**
  * Import data
  */
 Route::post('/import/posts', [\App\Http\Controllers\ImportController::class, 'importPosts']);
+Route::post('/import/pages', [\App\Http\Controllers\ImportController::class, 'importPages']);
+Route::post('/import/trips', [\App\Http\Controllers\ImportController::class, 'importTrips']);

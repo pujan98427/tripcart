@@ -6,12 +6,15 @@ use App\Http\Resources\DefaultSeoMapper;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
 use App\Services\Redis\Client\RedisService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -60,6 +63,7 @@ class Search extends Component
 
     public $userId;
 
+    public $searchKey = '';
     public $sortField = 'created_at';
     public $sortDirection = 'desc';
     public $sorting = 'created_at,desc';
@@ -181,16 +185,6 @@ class Search extends Component
             if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
-
-            $seoMataHeader = $destination->seoSetting ?: new \stdClass();
-            if ($destination->seoSocialSetting && count($destination->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper                = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($destination);
-            }
         }
 
         if (!empty($this->activitySlug)) {
@@ -220,15 +214,6 @@ class Search extends Component
             //seo data populate
             if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
-            }
-            $seoMataHeader = $activity->seoSetting ?: new \stdClass();
-            if ($activity->seoSocialSetting && count($activity->seoSocialSetting) > 0) {
-                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            } else {
-                $mapper          = new DefaultSeoMapper();
-                $this->seoMataHeaders  = $mapper->toArray($activity);
             }
         }
 
@@ -297,6 +282,9 @@ class Search extends Component
             $difficulty_level = $this->difficultyLevels->where('slug', request('difficulty'))->first();
             $this->filterDifficultyLevels = [$difficulty_level->id];
         }
+        // get seo setting for search page
+        $this->seoMataHeaders = $this->seoMetaHeaders();
+
         $this->params = request()->query();
     }
 
@@ -359,6 +347,25 @@ class Search extends Component
                     $q->whereBetween('selling_price', $this->filterPrices);
                 });
             })
+            ->when(!empty($this->searchKey), function ($query) {
+                $searchTerm = "%{$this->searchKey}%";
+                $query->where(function ($query) use ($searchTerm) {
+                    $query->where('name', 'LIKE', $searchTerm)
+                        ->orWhere('slug', 'LIKE', $searchTerm)
+                        ->orWhere('excerpt', 'LIKE', $searchTerm)
+                        ->orWhere(function ($query) use ($searchTerm) {
+                            $query->whereRaw("JSON_SEARCH(description->'$.blocks[*].data.text', 'one', ?) IS NOT NULL", [$searchTerm]);
+                        });
+                    $query->orWhereHas('activities', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        })
+                        ->orWhereHas('destinations', function ($q) use ($searchTerm) {
+                            $q->where('name', 'LIKE', $searchTerm)
+                                ->orWhere('slug', 'LIKE', $searchTerm);
+                        });
+                });
+            })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
             $this->handleScrollToTop();
@@ -409,6 +416,19 @@ class Search extends Component
         return $result;
     }
 
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        $seoMataHeader  = PageSeoSetting::filterByAgency()->filterByTrip()->whereNull('seoable_id')->first() ?: new \stdClass();
+        $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByTrip()->whereNull('seoable_id')->get();
+        if ($socialSettings) {
+            $seoMataHeader->socialSettings = $socialSettings;
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
+    }
+
 
     public function rendered($view, $html)
     {
@@ -417,22 +437,7 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-        foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount(['trips' => function ($builder) {
-                $builder->where('is_published', true);
-            }]);
-        }
-
-        $this->activities->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
-
-        $this->difficultyLevels->loadCount(['trips' => function ($builder) {
-            $builder->where('is_published', true);
-        }]);
+        
     }
     public function handleScrollToTop()
     {
@@ -456,6 +461,7 @@ class Search extends Component
         $this->reset('filterActivities');
         $this->reset('filterDifficultyLevels');
         $this->reset('filterDates');
+        $this->reset('searchKey');
         $this->reset('sortField');
         $this->reset('sortDirection');
         $this->reset('filterDurations');
@@ -469,6 +475,12 @@ class Search extends Component
         $this->applySearch();
     }
 
+    public function searchByKey($searchKey): void
+    {
+        $this->resetPage();
+        $this->searchKey = trim($searchKey);
+    }
+    
     public function setSorting($sortData): void
     {
         $this->resetPage();
