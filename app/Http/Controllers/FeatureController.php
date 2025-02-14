@@ -201,10 +201,8 @@ class FeatureController extends Controller
                 'user_id' => auth()->id(),
             ]);
         }
-        $a = [];
-        // dd($feature->redirections, $redirections);
         foreach ($redirections as $redirection) {
-            $a[] = $feature->redirections()->create([
+            $feature->redirections()->create([
                 'agency_id' => $agency->id,
                 'feature_id' => $feature->id,
                 'from' => $redirection['from'],
