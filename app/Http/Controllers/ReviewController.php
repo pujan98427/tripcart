@@ -48,7 +48,7 @@ class ReviewController extends Controller
                 'slug' => 'trustpilot',
             ]
         ];
-        $selectedReviews = ['tripadvisor','trustpilot'];
+        $trustpilot = ['tripadvisor','trustpilot'];
         return response()->json([
             'reviews' => $reviews,
             // 'selectedReviews' => $selectedReviews,

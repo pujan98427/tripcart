@@ -22,7 +22,7 @@
                         <div
                             class="w-16 h-16 flex items-center justify-center rounded-full text-white bg-[#00AA6C]"
                         >
-                            <span class="text-tc_2xl font-semibold">4.7</span>
+                            <span class="text-tc_2xl font-semibold">{{$reviews['average_rating']}}</span>
                         </div>
                         <div
                             class="flex items-center gap-4 sm:flex-row flex-col"
@@ -30,14 +30,20 @@
                             <strong
                                 class="font-semibold block text-[rgb(var(--base-color-100))]"
                             >
+                            @if($type=='google')
                                 <x-svgs.GoogleFullLogoSvg />
+                            @elseif($type=='tripadvisor')
+                                <x-svgs.TripadvisorFullSvg />
+                            @elseif($type=='trustpilot')
+                                <x-svgs.TrustPilotFullSvg />
+                            @endif
                             </strong>
                             <div class="flex items-center gap-2">
                                 <span class="relative">
                                     <span
                                         class="whitespace-nowrap -space-x-[2px]"
                                     >
-                                        @for ($i = 0; $i < 5; $i++)
+                                        @for ($i = 0; $i < $reviews['average_rating']; $i++)
                                             <span
                                                 class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
                                             ></span>
@@ -47,7 +53,7 @@
                                         class="absolute top-0 left-0 -space-x-[2px] overflow-hidden whitespace-nowrap text-[#00AA6C]"
                                         style="width: calc(4 / 5) * 100%"
                                     >
-                                        @for ($i = 0; $i < 5; $i++)
+                                        @for ($i = 0; $i < $reviews['average_rating']; $i++)
                                             <span
                                                 class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
                                             ></span>
@@ -61,7 +67,7 @@
                                         rel="noopener noreferrer nofollow"
                                         class="border-b leading-[1.2] text-tc_sm border-[rgb(var(--base-color-100))] text-[rgb(var(--base-color-100))]"
                                     >
-                                        111 reviews
+                                        {{$reviews['total_reviews']}} reviews
                                     </a>
                                 </span>
                             </div>
@@ -70,21 +76,7 @@
                 </div>
                 <div class="mt-12">
                     <div class="-mt-6 sm:columns-2 gap-6 lg:columns-3">
-                        @php
-                            $testimonials = [
-                                [
-                                    "description" => [
-                                        "TripCart made our vacation planning so easy and stress-free. We found the best deals and had an amazing
-                                                                                                                                                                    time! Highly recommend using TripCart for all your travel needs.",
-                                    ],
-                                    "image" => "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-                                    "name" => "Emily Johnson",
-                                    "date" => "July 15, 2023",
-                                ]
-                            ];
-                        @endphp
-
-                        @foreach ($testimonials as $testimonial)
+                        @foreach ($reviews['data'] as $review)
                             <div class="pt-6 sm:inline-block sm:w-full">
                                 <figure
                                     class="rounded-2xl border border-[rgb(var(--base-color-30))] p-6"
@@ -97,7 +89,7 @@
                                                 <span
                                                     class="whitespace-nowrap -space-x-[2px]"
                                                 >
-                                                    @for ($i = 0; $i < 5; $i++)
+                                                    @for ($i = 0; $i < (float)$review['rating']; $i++)
                                                         <span
                                                             class="inline-block rounded-full align-middle h-[16px] w-[16px] bg-base-30"
                                                         ></span>
@@ -110,7 +102,7 @@
                                                             100%;
                                                     "
                                                 >
-                                                    @for ($i = 0; $i < 5; $i++)
+                                                    @for ($i = 0; $i < (float)$review['rating']; $i++)
                                                         <span
                                                             class="inline-block rounded-full align-middle h-[16px] bg-[#00AA6C] w-[16px]"
                                                         ></span>
@@ -129,28 +121,26 @@
                                     <blockquote
                                         class="text-[rgb(var(--base-color-70))] reset mt-4"
                                     >
-                                        @foreach ($testimonial["description"] as $paragraph)
-                                            <p>{{ $paragraph }}</p>
-                                        @endforeach
+                                            <p>{{ $review["description"] }}</p>
                                     </blockquote>
                                     <figcaption
                                         class="mt-6 flex items-center gap-x-4"
                                     >
                                         <img
                                             class="size-16 rounded-full"
-                                            src="{{ $testimonial["image"] }}"
-                                            alt="{{ $testimonial["name"] }}"
+                                            src="{{ $review['user_avatar'] }}"
+                                            alt="{{ $review['username'] }}"
                                         />
                                         <div>
                                             <div
                                                 class="font-semibold text-[rgb(var(--base-color-100))]"
                                             >
-                                                {{ $testimonial["name"] }}
+                                                {{ $review["username"] }}
                                             </div>
                                             <div
                                                 class="text-tc_sm text-[rgb(var(--base-color-70))]"
                                             >
-                                                {{ $testimonial["date"] }}
+                                                {{ $review["review_time_formatted"] }}
                                             </div>
                                         </div>
                                     </figcaption>
