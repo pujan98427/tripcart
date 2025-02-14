@@ -54,6 +54,7 @@ class TripCacheService extends BaseCacheService
                 $this->updateReviewCache($tour, $tour->agency);
             }
         } catch (\Exception $e) {
+            dd($e);
             $this->resetCache($tour);
         }
     }
@@ -123,7 +124,12 @@ class TripCacheService extends BaseCacheService
     public function relatedTours($tour): void
     {
         $relatedTours = $this->tourService->relatedTours($tour);
-        $this->redisService->set("$tour->slug-related-tours", $relatedTours);
+        foreach ($relatedTours as $relatedTour) {
+            $tours = $relatedTours
+            ->where('id', '!=', $relatedTour->id)
+            ->take(6);
+            $this->redisService->set("$relatedTour->slug-related-tours", $tours);
+        }
     }
     public function userTripInfo($tour): void
     {

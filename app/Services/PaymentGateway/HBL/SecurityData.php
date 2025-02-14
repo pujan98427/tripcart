@@ -11,21 +11,21 @@ class SecurityData
      *
      * @var string
      */
-    public static string $EncryptionKeyId = "";
+    public static string $EncryptionKeyId = '';
     
     /**
      * Access Token.
      *
      * @var string
      */
-    public static string $AccessToken = "";
+    public static string $AccessToken = '';
 
     /**
      * Token Type - Used in JWS and JWE header.
      *
      * @var string
      */
-    public static string $TokenType = "JWT";
+    public static string $TokenType = 'JWT';
 
     /**
      * JWS (JSON Web Signature) Signature Algorithm - This parameter identifies the cryptographic algorithm used to
@@ -33,7 +33,7 @@ class SecurityData
      *
      * @var string
      */
-    public static string $JWSAlgorithm = "PS256";
+    public static string $JWSAlgorithm = 'PS256';
 
     /**
      * JWE (JSON Web Encryption) Key Encryption Algorithm - This parameter identifies the cryptographic algorithm
@@ -41,7 +41,7 @@ class SecurityData
      *
      * @var string
      */
-    public static string $JWEAlgorithm = "RSA-OAEP";
+    public static string $JWEAlgorithm = 'RSA-OAEP';
 
     /**
      * JWE (JSON Web Encryption) Content Encryption Algorithm - This parameter identifies the content encryption
@@ -49,6 +49,6 @@ class SecurityData
      *
      * @var string
      */
-    public static string $JWEEncrptionAlgorithm = "A128CBC-HS256";
+    public static string $JWEEncrptionAlgorithm = 'A128CBC-HS256';
 
 }

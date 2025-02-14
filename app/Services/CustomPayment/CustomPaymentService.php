@@ -5,6 +5,8 @@ namespace App\Services\CustomPayment;
 use App\Http\Resources\CustomBooking\CustomInvoiceResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResource;
 use App\Http\Resources\CustomBooking\CustomPaymentResources;
+use App\Http\Resources\CustomBooking\TravelerMinResource;
+use App\Http\Resources\CustomBooking\TravelerResource;
 use App\Http\Resources\CustomPayment\CustomPaymentListResource;
 use App\Jobs\Email\ProcessCustomPaymentSequenceEntries;
 use App\Models\CustomPayment\CustomBooking;
@@ -28,20 +30,20 @@ class CustomPaymentService
      */
     public function filters($request)
     {
-        $searchKey = $request->has('search_key')?$request->search_key:'';
+        $searchKey = $request->has('search_key') ? $request->search_key : '';
         $payments = CustomPayment::filterByUserAgency()->with(['booking.leadTraveler', 'invoice.leadTraveler'])
             ->where(function ($query) use ($searchKey) {
                 $query->when($searchKey, function ($query, $searchKey) {
                     $query->whereHas('booking.leadTraveler', function ($q) use ($searchKey) {
                         $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
                     })
-                    ->orWhereHas('invoice.leadTraveler', function ($q) use ($searchKey) {
-                        $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
-                    })
-                    ->orWhereHas('booking.trip', function ($q) use ($searchKey) {
-                        $q->where('name', 'like', '%' . $searchKey . '%');
-                    })
-                    ->orWhere('amount', 'like', '%' . $searchKey . '%');
+                        ->orWhereHas('invoice.leadTraveler', function ($q) use ($searchKey) {
+                            $q->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $searchKey . '%');
+                        })
+                        ->orWhereHas('booking.trip', function ($q) use ($searchKey) {
+                            $q->where('name', 'like', '%' . $searchKey . '%');
+                        })
+                        ->orWhere('amount', 'like', '%' . $searchKey . '%');
                 });
             })
             ->orderByDesc('created_at')->paginate(10);
@@ -62,7 +64,7 @@ class CustomPaymentService
     {
         $payment = CustomPayment::with(['paymentGateway' => function ($q) {
             $q->select('id', 'name');
-        }])->select('payment_gateway_id', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
+        },'bookingTravelers','invoiceTravelers'])->select('payment_gateway_id','payment_code', 'payment_flag', 'title', 'currency', 'amount', 'status', 'created_at as booked_at')
             ->where('payment_code', $paymentCode)
             ->first();
         if ($payment) {
@@ -75,13 +77,15 @@ class CustomPaymentService
             return [
                 'type' => $booking['type'],
                 'payment' => $payment,
+                'travellers' => TravelerResource::collection($payment->bookingTravelers??$payment->invoiceTravelers),
                 'source' => $booking['data'],
             ];
         }
+        return [];
     }
     public function lists($paymentFlag)
     {
-        $payments = CustomPayment::where('payment_flag', $paymentFlag)->paginate(10);
+        $payments = CustomPayment::with(['bookingTravelers','invoiceTravelers'])->where('payment_flag', $paymentFlag)->paginate(10);
         return CustomPaymentListResource::collection($payments);
     }
 
@@ -100,26 +104,30 @@ class CustomPaymentService
         $booking = $this->getResourceByFlag($paymentID);
         switch ($booking['type']) {
             case 'custom-booking':
-                CustomBookingTraveler::create([
-                    'custom_booking_id' => $booking['data']['id'],
-                    'first_name' => $request->first_name,
-                    'last_name' => $request->last_name,
-                    'email' => $request->email,
-                    'notes' => $request->note,
-                    'is_lead_traveler' => false,
-                    'payment_code' => $generateFlag
-                ]);
+                foreach ($request->person as $key => $person) {
+                    CustomBookingTraveler::create([
+                        'custom_booking_id' => $booking['data']['id'],
+                        'first_name' => $person['first_name'],
+                        'last_name' => $person['last_name'],
+                        'email' => $person['email'],
+                        'notes' => $request->note,
+                        'is_lead_traveler' => false,
+                        'payment_code' => $generateFlag
+                    ]);
+                }
                 break;
             case 'invoice':
-                CustomInvoiceTraveler::create([
-                    'custom_invoice_id' => $booking['data']['id'],
-                    'first_name' => $request->first_name,
-                    'last_name' => $request->last_name,
-                    'email' => $request->email,
-                    'notes' => $request->note,
-                    'is_lead_traveler' => false,
-                    'payment_code' => $generateFlag
-                ]);
+                foreach ($request->person as $key => $person) {
+                    CustomInvoiceTraveler::create([
+                        'custom_invoice_id' => $booking['data']['id'],
+                        'first_name' => $person['first_name'],
+                        'last_name' => $person['last_name'],
+                        'email' => $person['email'],
+                        'notes' => $request->note,
+                        'is_lead_traveler' => false,
+                        'payment_code' => $generateFlag
+                    ]);
+                }
                 break;
         }
         return CustomPayment::create([
@@ -176,7 +184,7 @@ class CustomPaymentService
             case 'bok':
                 return [
                     'type' => 'custom-booking',
-                    'data' => CustomBooking::with(['trip', 'leadTraveler', 'generalTravelers'])
+                    'data' => CustomBooking::with(['trip','leadTraveler'])
                         ->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
@@ -184,8 +192,7 @@ class CustomPaymentService
             case 'inv':
                 return [
                     'type' => 'invoice',
-                    'data' => CustomInvoice::with(['leadTraveler', 'generalTravelers'])
-                        ->where('payment_flag', $paymentFlag)
+                    'data' => CustomInvoice::with(['leadTraveler'])->where('payment_flag', $paymentFlag)
                         ->first(),
                 ];
 
@@ -201,7 +208,7 @@ class CustomPaymentService
         $prefix = strtolower(substr(trim($payment->payment_flag), 0, 3));
         switch ($prefix) {
             case 'bok':
-                $customBooking = CustomBooking::with(['trip','leadTraveler'])->where('payment_flag', $payment->payment_flag)
+                $customBooking = CustomBooking::with(['trip', 'leadTraveler'])->where('payment_flag', $payment->payment_flag)
                     ->where(function ($query) use ($payment) {
                         $query->whereNull('payment_code')->orWhere('payment_code', '!=', $payment->payment_code);
                     })
@@ -214,7 +221,7 @@ class CustomPaymentService
                     }
                     $customBooking->payment_code = $payment->payment_code;
                     $customBooking->save();
-                    $this->processPaymentSequenceEntries('booking',$payment, $customBooking->refresh());
+                    $this->processPaymentSequenceEntries('booking', $payment, $customBooking->refresh());
                 }
                 break;
             case 'inv':
@@ -226,20 +233,17 @@ class CustomPaymentService
                 if ($invoice) {
                     $invoice->current_travelers = ++$invoice->current_travelers;
                     $invoice->save();
-                    $this->processPaymentSequenceEntries('invoice',$payment, $invoice->refresh());
+                    $this->processPaymentSequenceEntries('invoice', $payment, $invoice->refresh());
                 }
                 break;
         }
     }
 
-    public function processPaymentSequenceEntries($type, $payment, $source){
-        $traveller = [];
-        if($type=='booking'){
-            $traveller = CustomBookingTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code',$payment->payment_code)->first();
-        }else if($type=='invoice'){
-            $traveller = CustomInvoiceTraveler::select('first_name', 'last_name', 'email', 'notes')->where('payment_code',$payment->payment_code)->first();
-        }
-        ProcessCustomPaymentSequenceEntries::dispatch($type, $payment, $source, $traveller);
+    public function processPaymentSequenceEntries($type, $payment, $source)
+    {
+        $paymentWithTravelers = $payment->load(['bookingTravelers','invoiceTravelers']);
+        $travelersDetails = TravelerMinResource::collection($paymentWithTravelers->bookingTravelers??$paymentWithTravelers->invoiceTravelers);
+        ProcessCustomPaymentSequenceEntries::dispatch($type, $payment, $source, $travelersDetails);
     }
 
     /**

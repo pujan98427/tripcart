@@ -186,6 +186,9 @@ const deleteEmail = async () => {
 };
 
 const smartTagLists = computed(() => {
+    if(notification.value?.slug==='due-payment-reminder'){
+        return getSmartTags('due_payment_reminder');
+    }    
     const trigger = notification.value?.trigger;
     return getSmartTags(trigger === "account" ? "account" : "default");
 });

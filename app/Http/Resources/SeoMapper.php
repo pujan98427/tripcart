@@ -17,7 +17,7 @@ class SeoMapper
             "type"              => $seoMataHeader->seoable_type->name ?? '',
             "title"             => $seoMataHeader->title ?? '',
             "description"       => $seoMataHeader->description ?? '',
-            "canonical_url"     => $seoMataHeader->canonical_url ?? '',
+            "canonical_url"     => $seoMataHeader->canonical_url ?? null,
             "index"             => $seoMataHeader->index ?? false,
             "no_index"          => $seoMataHeader->no_index ?? false,
             "no_follow"         => $seoMataHeader->no_follow ?? false,

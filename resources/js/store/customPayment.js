@@ -16,8 +16,8 @@ export const customPayment = defineStore("customPayment", () => {
     });
     const infoMessage = ref("Create custom payment links for bookings by selecting tours, dates, and pricing for individuals or groups. Copy the link and share it with customers to receive payments.");
     const toolTips = ref({
-        GroupPayment:"Number of travelers divided by price equals the individual price for each traveler. For e.g.: if the price is $800 and the number of travelers is 4, each traveler will pay $200.",
-        IndividualPayment:"Each traveler is charged separately for their own booking rather than paying as a group. For e.g.: if the price is $200 per traveler and there are 4 travelers, the total payment will be $800 for the group."
+        GroupPayment:"Set the total price for the entire group, paid in full by a single traveler. For e.g.: if the total price is $900 for 3 travelers, a single traveler will pay $900.",
+        IndividualPayment:"Set the total price for a single person, paid individually by each traveler. For e.g.: if the number of travelers is 3 and you set the price to $300, each traveler will pay $300."
     });
     const paymentTabs = ref([
         { title: "Custom Booking", slug: "custom-booking", is_default: true },

@@ -213,28 +213,8 @@ class CustomBookingRepository
             CustomInvoiceTraveler::create($leadTraveler);
         }
     }
-
-    public function updateLeadTraveler($type, $bookingCode, $leadTraveler)
-    {
-        try {
-            $dob = $leadTraveler["dob"];
-            if($dob['year'] && $dob['month'] && $dob['day']){
-                $leadTraveler["dob"] = Carbon::createFromDate($dob['year'], $dob['month'], $dob['day'])->format('Y-m-d');
-            }else{
-                $leadTraveler["dob"] = null;
-            }
-            if($type=='custom-booking'){
-                CustomBookingTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
-            }else if($type=='invoice'){
-                CustomInvoiceTraveler::where('id', $leadTraveler['id'])->update($leadTraveler);
-            }
-            return true;
-        } catch (\Exception $e) {
-            Log::error('Error updating general travelers: ' . $e->getMessage());
-        }
-    }
     
-    public function updateGeneralTravelers($type, $bookingCode, $generalTravellers)
+    public function updateTravelers($type, $bookingCode, $generalTravellers)
     {
         try {
             $generalTravellers = collect($generalTravellers);

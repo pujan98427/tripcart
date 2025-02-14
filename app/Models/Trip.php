@@ -51,6 +51,8 @@ class Trip extends Model
         'is_published',
         'accept_deposit_payment',
         'show_review',
+        'deposit_type',
+        'deposit_value',
     ];
 
     protected $hidden = [
