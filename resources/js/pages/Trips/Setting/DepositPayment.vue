@@ -243,7 +243,7 @@ interface validationErrorsType {
                                 </label>
                             </div>
                             <div class="w-full">
-                                <div class="flex max-w-[150px]">
+                                <div class="flex max-w-[155px]">
                                     <span
                                         class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
                                         v-if="depositType !== 'percentage'"
@@ -295,16 +295,15 @@ interface validationErrorsType {
                                 </label>
                             </div>
                             <div class="w-full">
-                                <div class="flex max-w-[150px]">
+                                <div class="flex max-w-[155px]">
+                                <div class="bg-base-20 rounded w-full">
                                     <Input
                                         v-model.number="duePaymentReminder"
-                                        class=" remove-spin-button rounded-r-[0]"
+                                        class=" remove-spin-button max-w-[80px] !rounded border-r-0 !rounded-r-[0]"
                                         type="number"
                                     />
-                                    <span
-                                        class="border border-base-30 rounded-r px-3 font-medium py-2"
-                                        >Days</span
-                                    >
+                                    <label class="text-sm py-2.5 px-3.5" for="">Day(s)</label>
+                                </div>
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.duePaymentReminder"
