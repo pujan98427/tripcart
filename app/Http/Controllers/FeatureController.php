@@ -67,11 +67,11 @@ class FeatureController extends Controller
                     'errors' => ['redirection.from' => ["Invalid redirection from url"]]
                 ], 422);
             }
-            auth()->user()->feature->redirections()->updateOrCreate([
+            $agency->feature->redirections()->updateOrCreate([
                 'id' => $featureRedirectionId,
                                 ],[
                 'agency_id' => $agency->id,
-                'feature_id' => auth()->user()->feature->id,
+                'feature_id' => $agency->feature->id,
                 'from' => $fromRedirectionUrl,
                 'to' => $toRedirectionUrl,
                 'type' => json_encode([
@@ -192,16 +192,20 @@ class FeatureController extends Controller
     public function saveBulkImportedRedirections(Request $request)
     {
         $redirections = $request->all();
-        $feature = auth()->user()->feature;
+        $agency = userAgency();
+        $feature = $agency->feature;
         if(!$feature){
-            $feature = Feature::create([
-                'agency_id' => userAgency('id'),
+            $feature = Feature::updateOrCreate([
+                'agency_id' => $agency->id,
+                    ], [
                 'user_id' => auth()->id(),
             ]);
         }
+        $a = [];
+        // dd($feature->redirections, $redirections);
         foreach ($redirections as $redirection) {
-            $feature->redirections()->create([
-                'agency_id' => userAgency('id'),
+            $a[] = $feature->redirections()->create([
+                'agency_id' => $agency->id,
                 'feature_id' => $feature->id,
                 'from' => $redirection['from'],
                 'to' => $redirection['to'],
