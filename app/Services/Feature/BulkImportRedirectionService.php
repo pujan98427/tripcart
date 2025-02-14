@@ -69,7 +69,7 @@ class BulkImportRedirectionService
     {
         $errorIndex = [];
         $agency = userAgency();
-        $feature = auth()->user()->feature;
+        $feature = $agency->feature;
         $allFromUrls = [];
         $allToUrls = [];
         if($feature){
