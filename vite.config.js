@@ -2,8 +2,7 @@ import vue from "@vitejs/plugin-vue";
 import laravel from "laravel-vite-plugin";
 import path from "path";
 import { defineConfig } from "vite";
-
-export default defineConfig((configEnv) => {    
+export default defineConfig((configEnv) => {
     const isServe = configEnv.command === "serve";
     return {
         plugins: [
@@ -18,7 +17,7 @@ export default defineConfig((configEnv) => {
             laravel({
                 input: [
                     "resources/scss/app.scss",
-                    "resources/scss/backend.scss", 
+                    "resources/scss/backend.scss",
                     "resources/scss/frontend.scss",
                     "resources/scss/font-awesome.scss",
                     "resources/js/app.js",

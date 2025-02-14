@@ -246,6 +246,9 @@ Route::middleware(['auth:sanctum', 'seen-time'])->group(function () {
 
         Route::apiResource('prices', PriceController::class);
         Route::apiResource('dates', TripDateController::class);
+        Route::post('packages', [PriceController::class, 'storePackages']);
+        Route::get('packages', [PriceController::class, 'getPackages']);
+        Route::get('get-package-type', [PriceController::class, 'getPackageType']);
     });
 
     /**

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import IconList from "@/components/IconList.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
@@ -256,7 +255,7 @@ const globalInfos = ref([
                     </div>
                 </div>
             </div>
-            <ButtonOutline
+            <Button :outline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm mt-6"
                 button-type="button"
                 @click="toggleTripInfoModal"
@@ -265,7 +264,7 @@ const globalInfos = ref([
                     <AddSvg />
                 </span>
                 Add Tour Info
-            </ButtonOutline>
+            </Button>
             <div class="border-b border-base-20 mt-6"></div>
             <!-- <Button classes=" mt-8" @click="save">
                 Save & Continue

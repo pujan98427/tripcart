@@ -16,7 +16,7 @@ class FeatureRedirectionController extends Controller
 
     public function multiDelete(Request $request)
     {
-        $feature = auth()->user()->feature;
+        $feature = userAgency()->feature;
         foreach ($request->redirect as $redirect) {
             $redirection = $feature->redirections()->where('from', $redirect)->first();
             $redirection->delete();
