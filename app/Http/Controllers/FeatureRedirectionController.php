@@ -19,7 +19,7 @@ class FeatureRedirectionController extends Controller
         $feature = userAgency()->feature;
         foreach ($request->redirect as $redirect) {
             $redirection = $feature->redirections()->where('from', $redirect)->first();
-                $redirection->delete();
+            $redirection->delete();
         }
 
         return ApiResponse::success([], "Deleted Successfully");
