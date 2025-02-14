@@ -157,6 +157,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const reviews = ref({
         show_review: true,
         reviews: [],
+        selected_reviews: [],
     });
     /**
      * Pricing
@@ -278,6 +279,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         reviews.value = {
             show_review: true,
             reviews: [],
+            selected_reviews: [],
         };
         faqs.value = [
             {

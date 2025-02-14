@@ -32,7 +32,7 @@ const props = defineProps({
         type: Boolean,
         required: true,
     },
-    selectedReviews: {
+    selectedReview: {
         type: Array,
         required: true,
     },
@@ -77,6 +77,7 @@ const fetchReviews = async () => {
     }
     finally{
         loading.value = false;
+        reviewSelected.value = props.selectedReview;
         if (
             reviews.value && reviews.value.data && reviews.value.data.length < 1 &&
             filters.value.search_review.length > 0
@@ -99,7 +100,7 @@ const emit = defineEmits(["close", "saveReview"]);
 const handleClose = () => {
     emit("close");
 };
-
+const reviewSelected = ref([]);
 onMounted(async () => {
     await fetchReviews();
 });
@@ -137,19 +138,16 @@ function paginationData(pagination_param, page_no) {
     }
 }
 const handleAddReviews = () => {
-    //trigger the saveReview method of parent component
-    emit("saveReview", selectedReviews.value);
+    emit("saveReview", reviewSelected.value);
     handleClose();
 }
-const selectedReviews = ref([...props.selectedReviews]);
+
 const toggleReview = (reviewId) => {
-    console.log(typeof selectedReviews.value);
-    if (selectedReviews.value.includes(reviewId)) {
-        selectedReviews.value = selectedReviews.value.filter(id => id !== reviewId);
+    if (reviewSelected.value.includes(reviewId)) {
+        reviewSelected.value = reviewSelected.value.filter(id => id !== reviewId);
     } else {
-        selectedReviews.value.push(reviewId);
+        reviewSelected.value.push(reviewId);
     }
-    console.log(typeof selectedReviews.value);
 }
 </script>
 <template>
@@ -317,7 +315,7 @@ const toggleReview = (reviewId) => {
                                             </figure>
                                             <CheckBox
                                                 class="w-5 h-5"
-                                                :checked="selectedReviews.includes(review.id)"
+                                                :checked="reviewSelected.includes(review.id)"
                                                 @click.prevent="toggleReview(review.id)"
                                             />
                                         </div>
