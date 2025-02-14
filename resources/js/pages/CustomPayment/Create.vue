@@ -829,15 +829,14 @@ function copyToClipboard() {
                                         .paymentList.data"
                                     :key="index"
                                 >
-                                    <tr
+                                    <tr v-for="(traveler, travelerIndex) in item.traveler_details" :key="travelerIndex"
                                         class="rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-primary-100 text-left align-middle"
                                         >
-                                            {{ index + 1 }}
+                                            {{ index + travelerIndex + 1 }}
                                         </td>
-
                                         <td
                                             class="px-6 py-4 whitespace-nowrap text-sm"
                                         >
@@ -850,13 +849,13 @@ function copyToClipboard() {
                                                     },
                                                 }"
                                             >
-                                                {{ item.traveler.name }}
+                                                {{ traveler.name }}
                                             </router-link>
                                         </td>
                                         <td
                                             class="px-6 py-4 whitespace-nowrap text-sm"
                                         >
-                                            {{ item.traveler.email }}
+                                            {{ traveler.email }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-sm text-center whitespace-nowrap"

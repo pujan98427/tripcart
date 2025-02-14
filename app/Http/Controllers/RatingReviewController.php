@@ -106,12 +106,14 @@ class RatingReviewController extends Controller
     public function getTripReviews($tripSlug)
     {
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
-        $reviews = $trip->ratingReviews;
+        $reviews = RatingReviewResource::collection($trip->ratingReviews);
         $show_review = $trip->show_review;
+        $selected_reviews = $trip->ratingReviews()->pluck('rating_reviews.id')->toArray();
         return response()->json([
             'message' => 'Reviews fetched successfully',
             'data' => [
                 'reviews' => $reviews,
+                'selected_reviews' => $selected_reviews,
                 'show_review' => $show_review
             ]
         ]);
@@ -125,7 +127,8 @@ class RatingReviewController extends Controller
         $trip = Trip::where('slug', $tripSlug)->where('agency_id', userAgency('id'))->first();
         $trip->show_review = $request->show_review == 'true' ? true : false;
         $trip->save();
-        foreach ($request->reviews as $review) {
+        $selected_reviews = explode(',', $request->selected_reviews);
+        foreach ($selected_reviews as $review) {
             $trip->ratingReviews()->syncWithoutDetaching($review);
         }
         return response()->json([

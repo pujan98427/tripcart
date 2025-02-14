@@ -100,6 +100,15 @@
                                 <div class="space-y-4 mt-4">
                                     <p>{{ $tripadvisor_review['description'] }}</p>
                                 </div>
+                                @if ($tripadvisor_review["images"])
+                                    <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
+                                        @foreach ($tripadvisor_review["images"] as $image)
+                                            <figure>
+                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+                                            </figure>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>
@@ -239,6 +248,15 @@
                                     <p>{{ $google_review["description"] }}</p>
                                 </div>
                             </div>
+                            @if ($google_review["images"])
+                                    <div class="image-wrapper mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
+                                        @foreach ($google_review["images"] as $image)
+                                            <figure>
+                                                <img src="{{ $image["image_path"] }}" alt="image" class="w-full h-full rounded object-cover">
+                                            </figure>
+                                        @endforeach
+                                    </div>
+                                @endif
                         </div>
                         <div class="border-t border-base-30"></div>
                     @endforeach
@@ -377,6 +395,16 @@
                                         {{ $trustpilot_review["description"] }}
                                     </p>
                                 </div>
+                                @if ($trustpilot_review["images"])
+                                    <div class="mt-3 grid grid-cols-4 md:grid-cols-6 gap-2">
+                                        @foreach ($trustpilot_review["images"] as $image)
+                                        <figure>
+                                            <img src="{{ $image["image_path"] }}" alt="image" class="w-full rounded h-full object-cover">
+
+                                        </figure>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="border-t border-base-30"></div>

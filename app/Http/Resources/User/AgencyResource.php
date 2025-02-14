@@ -53,6 +53,9 @@ class AgencyResource extends JsonResource
             "deposit_type"            => $this->deposit_type,
             "deposit_value"           => $this->deposit_value,
             "accept_deposit_payment"  => $this->accept_deposit_payment,
+            "due_payment_reminder"    => $this->due_payment_reminder,
+            "checkout_message"        => $this->checkout_message,
+            "deposit_for_late_bookings" => $this->deposit_for_late_bookings,
         ];
     }
 }

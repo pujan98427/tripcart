@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Jobs\Email\DuePaymentReminderJob;
 use App\Jobs\Email\ProcessSequenceEntriesExecutionJob;
 use App\Jobs\ExpireClientRememberToken;
 use App\Jobs\Email\UpdatePaymentStatusJob;
@@ -19,6 +20,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
+        $schedule->job(new DuePaymentReminderJob)->everyTenMinutes()->withoutOverlapping();
         $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyMinute()->withoutOverlapping();
         $schedule->job(new GenerateSitemap)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();
         $schedule->job(new UpdatePaymentStatusJob)->timezone('Asia/Kathmandu')->everyMinute()->withoutOverlapping();

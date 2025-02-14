@@ -51,13 +51,32 @@
                                 >
                                     1
                                 </span>
-                                Add Traveller Details
+                                {{ $translations['Add Traveller Details'] }}
                             </h3>
                             <div
                                 class="border-b border-[rgb(var(--base-color-30))] my-4"
                             ></div>
 
-                            <livewire:custom-traveller-detail />
+                            <livewire:custom-traveller-detail :type="$type" :detail="json_encode($bookingDetail)"/>
+                        </div>
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                        >
+                            <h3
+                                class="text-tc_xl inline-flex items-center gap-4"
+                            >
+                                <span
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                >
+                                    2
+                                </span>
+                                {{ $translations['Special Requests/Comments'] }}
+                            </h3>
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            ></div>
+
+                            <livewire:custom-traveller-special-request />
                         </div>
                         <div
                             class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
@@ -76,7 +95,7 @@
                                 <span
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
-                                    2
+                                    3
                                 </span>
                                 {{ $translations["Add Payment Details"] }}
                             </h3>
@@ -443,51 +462,57 @@
         });
 
         function validationCheck() {
+            let isValid = true;
             const container = document.getElementById('custom-checkout-container');
 
-            // Get the input values
-            const firstNameInput = container.querySelector('#first_name');
-            const lastNameInput = container.querySelector('#last_name');
-            const emailInput = container.querySelector('#email');
+            // Loop through all forms
+            container.querySelectorAll('form.custom-traveller').forEach((form, index) => {
+                // Select all input and select elements except those with id starting with 'accommodation_'
+                const elements = Array.from(
+                    form.querySelectorAll('input, select')
+                ).filter((element) => {
+                    return !(
+                        element.tagName.toLowerCase() === 'input' &&
+                        element.id.startsWith('accommodation_')
+                    );
+                });
 
-            // Get the error elements
-            const firstNameError = container.querySelector('#error-block-wrapper-first-name');
-            const lastNameError = container.querySelector('#error-block-wrapper-last-name');
-            const emailError = container.querySelector('#error-block-wrapper-email');
+                let firstNameInput = elements.find(el => el.id === `first_name_${index}`);
+                let lastNameInput = elements.find(el => el.id === `last_name_${index}`);
+                let emailInput = elements.find(el => el.id === `email_${index}`);
 
-            let isValid = true;
+                let firstNameError = document.getElementById(`error-block-wrapper-first-name-${index}`);
+                let lastNameError = document.getElementById(`error-block-wrapper-last-name-${index}`);
+                let emailError = document.getElementById(`error-block-wrapper-email-${index}`);
 
-            // Validate first name
-            if (!firstNameInput?.value?.trim().length) {
-                firstNameError.querySelector('#error-title').innerText = 'The first name field is required.';
-                firstNameError.classList.remove('hidden'); // Show error
-                isValid = false;
-            } else {
-                firstNameError.classList.add('hidden'); // Hide error if valid
-            }
+                // Validate first name
+                if (!firstNameInput || !firstNameInput.value.trim().length) {
+                    firstNameError.querySelector('#error-title').innerText = 'The first name field is required.';
+                    firstNameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    firstNameError.classList.add('hidden');
+                }
 
-            // Validate last name
-            if (!lastNameInput?.value?.trim().length) {
-                lastNameError.querySelector('#error-title').innerText = 'The last name field is required.';
-                lastNameError.classList.remove('hidden'); // Show error
-                isValid = false;
-            } else {
-                lastNameError.classList.add('hidden'); // Hide error if valid
-            }
+                // Validate last name
+                if (!lastNameInput || !lastNameInput.value.trim().length) {
+                    lastNameError.querySelector('#error-title').innerText = 'The last name field is required.';
+                    lastNameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    lastNameError.classList.add('hidden');
+                }
 
-            // Validate email
-            if (!emailInput?.value?.trim().length) {
-                emailError.querySelector('#error-title').innerText = 'The email field is required.';
-                emailError.classList.remove('hidden'); // Show error
-                isValid = false;
-            } else {
-                emailError.classList.add('hidden'); // Hide error if valid
-            }
-            console.log('isValid',isValid);
-            
+                // Validate email
+                if (!emailInput || !emailInput.value.trim().length) {
+                    emailError.querySelector('#error-title').innerText = 'The email field is required.';
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+            });
             return isValid;
         }
-
-
     </script>
 @endpush

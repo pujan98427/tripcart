@@ -19,6 +19,7 @@ const toast = createToaster();
 const loading = ref(true);
 const { generalTrip, tripCheckerStack, reviews } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
+const selectedReviews = ref([]);
 onMounted(async () => {
     await fetchReviews();
     onEvent('tripChangeEventHandler', (data) => {
@@ -40,6 +41,7 @@ async function fetchReviews(){
     try {
         const response = await getTripReviews(tripSlug);
         reviews.value = response.data.data;
+        selectedReviews.value = response.data.data.selected_reviews;
         loading.value = false;
     } catch (error) {
         toast.error("Error fetching reviews");
@@ -52,7 +54,7 @@ async function storeReviews(payload:any){
         let is_updated = false;
         const form = new FormData();
         form.append("show_review", reviews.value.show_review ? "true" : "false");
-        form.append("reviews", reviews.value.reviews);
+        form.append("selected_reviews", reviews.value.selected_reviews);
         const response = await storeTripReviews(tripSlug, form);
         const showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
@@ -67,8 +69,8 @@ async function storeReviews(payload:any){
     }
 }
 
-function catchStoreReview(selectedReviews:any){
-    reviews.value.reviews = selectedReviews;
+function catchStoreReview(reviewSelected:any){
+    reviews.value.selected_reviews = reviewSelected;
     storeReviews({is_toster:false});
 }
 
@@ -133,7 +135,7 @@ async function catchDeleteReview(id:string){
         </div>
         <TripModal
             :show="showAddReviewModal"
-            :selected-reviews="reviews.reviews"
+            :selected-review="selectedReviews"
             @close="showAddReviewModal = false"
             @saveReview="catchStoreReview"
         />

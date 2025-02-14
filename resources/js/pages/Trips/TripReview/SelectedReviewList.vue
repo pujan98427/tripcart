@@ -40,7 +40,11 @@ const filterOptions = ref([
 const filteredReviews = ref(props.reviews);
 
 const handleFilterChange = (value: string) => {
-    filteredReviews.value = props.reviews.filter((review) => review.type === value);
+    if (value === "all") {
+        filteredReviews.value = props.reviews;
+    } else {
+        filteredReviews.value = props.reviews.filter((review) => review.type === value);
+    }
 };
 
 const handleDeleteReview = (id: string) => {
@@ -114,7 +118,7 @@ const emit = defineEmits(["deleteReview"]);
                                 <div
                                     class="text-tc_sm inline-flex text-[rgb(var(--base-color-70))] pl-2"
                                 >
-                                    {{ review.review_time }}
+                                    {{ review.review_time_formatted }}
                                 </div>
                             </div>
                         </figcaption>
