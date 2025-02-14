@@ -280,6 +280,7 @@ class PageController extends Controller
 
     public function pageForm(CustomFormRequest $request)
     {
+        try {
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request["custom_form_id"])->first();
         $agency            = $customFormSetting->customForm->agency;
         $customFormFields  = CustomFormField::query()
@@ -303,18 +304,46 @@ class PageController extends Controller
             'other_details'  => json_encode((object) $otherDetails),
         ]);
 
-        try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
-                EmailContentFormattingService::sendMail($customFormSetting,
-                    $request->except(['pageable_id', 'pageable_type']), $agency,
-                    $customFormFields);
-                \Log::info(\Illuminate\Support\Facades\Config::get('mail.mailers.smtp'));
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
-                    $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
+                // Set mail configuration for the specific agency
+                $smtpConfig = $agency->smtp;
+                if ($smtpConfig) {
+                    config([
+                        'mail.mailers.smtp.host' => $smtpConfig->host,
+                        'mail.mailers.smtp.port' => $smtpConfig->port,
+                        'mail.mailers.smtp.encryption' => 'tls',
+                        'mail.mailers.smtp.username' => $smtpConfig->username,
+                        'mail.mailers.smtp.password' => $smtpConfig->password,
+                        'mail.from.address' => $customFormSetting->reply_to,
+                        'mail.from.name' => $customFormSetting->from_name,
+                    ]);
+                }
+
+                // Send emails
+                EmailContentFormattingService::sendMail(
+                    $customFormSetting,
+                    $request->except(['pageable_id', 'pageable_type']), 
+                    $agency,
+                    $customFormFields
+                );
+
+                Mail::to($customFormSetting->admin_notification_to_address)
+                    ->queue(new CustomFormAdmin(
+                        $customFormSetting,
+                        $request->except(['pageable_id', 'pageable_type']), 
+                        $agency, 
+                        $customFormFields
+                    ));
             }
+
+            return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
+
         } catch (\Exception $exception) {
-            Log::channel('mail')->error($exception);
+            Log::channel('mail')->error('Form submission error: ' . $exception->getMessage());
+            Log::channel('mail')->error('Stack trace: ' . $exception->getTraceAsString());
+            
+            // Return with a generic error message to the user
+            return back()->with('error', 'There was an error processing your submission. Please try again later.');
         }
-        return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
     }
 }
