@@ -1,130 +1,32 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
-import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import SelectField from "@/components/SelectField.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import sellingTypes from "@/config/sellingTypes.js";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
-import Subdued from "@/components/Subdued.vue";
-import { useTripStore } from "@/store/useTripStore.js";
-import { createToaster } from "@/toast";
-import { storeToRefs } from "pinia";
-import { AxiosError, AxiosResponse } from "axios";
-import useLocalization from "@/composables/useLocalization";
-import messages from "@/lang/tripPrice.json";
-import ValidationError from "@/components/ValidationError.vue";
-import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
-import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore";
-import {
-    checkTripExists,
-    getCurrency,
-    getTripPriceCategory,
-} from "@/services/trip";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import TripSinglePackage from "./TripSinglePackage.vue";
+import TripMultiPackage from "./TripMultiPackage.vue";
+import {usePackageStore} from "@/store/usePackageStore";
+import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useEventBus } from "@/eventBus";
-import RadioToggle from "@/components/RadioToggle.vue";
+import { useTripStore } from "@/store/useTripStore";
+import { storeToRefs } from "pinia";
+import { createToaster } from "@/toast";
+import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount } from "@/services/trip";
+import { useRouter } from "vue-router";
+import TripDepositAmout from "./TripDepositAmout.vue";
 import { useAccountStore } from "@/store/account.store";
-import { getDepositAmount } from "@/services/trip";
-import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import { getFeature } from "@/services/features";
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore";
 
-const toast = createToaster();
-const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
-const { t } = useLocalization("en", messages);
-const location = useRoute();
 const router = useRouter();
-const useAuth = useAuthStore();
-const currency = ref([]);
+const toast = createToaster();
+const packageStore = usePackageStore();
+const useTrip = useTripStore();
+const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
-const groupSizeDiscountEnabled = ref(false);
-/**
- * Pricing
- */
+const store = useAccountStore();
+const useAuth = useAuthStore();
 
-interface DiscountInterface {
-    min?: number;
-    max?: number;
-    amount: number;
-}
+const depositType = ref("");
+const depositValue = ref("");
 
-interface GroupSizeDiscountInterface {
-    group_name?: string;
-    group_size?: number;
-    amount: number;
-}
-
-interface PricingInterface {
-    name: string;
-    for: string;
-    sellingPrice?: number;
-    sellingType: "per_person" | "per_group";
-    crossedPrice?: number;
-    minPax: number;
-    maxPax?: number;
-    groupDiscountType?: "group_range_discount" | "group_size_discount";
-    groupDiscountEnabled: boolean;
-    discounts: Array<DiscountInterface>;
-    groupSizeDiscounts: Array<GroupSizeDiscountInterface>;
-}
-
-interface PriceErrorInterface {
-    label?: string[];
-    sellingPrice?: string[];
-    sellingType?: string[];
-    crossedPrice?: string[];
-    minPax?: string[];
-    maxPax?: string[];
-    groupDiscountType?: string[];
-    groupDiscountEnabled?: string[];
-    discounts?: Array<{
-        min?: Array<string>;
-        max?: Array<string>;
-        amount?: Array<string>;
-    }>;
-    groupSizeDiscounts?: Array<{
-        group_name?: Array<string>;
-        group_size?: Array<string>;
-        amount?: Array<string>;
-    }>;
-    deposit_value?: Array<string>;
-}
-
-const priceError = ref<PriceErrorInterface>({});
-
-const {
-    pricing,
-    dates,
-    depositType,
-    depositValue,
-}: {
-    pricing: Array<PricingInterface>;
-} = storeToRefs(useTrip);
-
-const globalDepositValue = ref("");
-
-const getCurrencies = async () => {
-    try {
-        const response = await getCurrency();
-        let currencies = response.data;
-
-        if (useAuth.user.currency != null) {
-            currencies.map((data) => {
-                if (data.symbol === useAuth.user.currency) {
-                    currency.value =
-                        data.code.toUpperCase() + " " + data.symbol;
-                }
-            });
-        }
-    } catch (error) {
-        console.log(error);
-    }
-};
 const checkIfTripExists = async (slug = "") => {
     try {
         const response = await checkTripExists(slug);
@@ -140,73 +42,81 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
-function populatePriceAndDiscount(): void {
-    useTrip.priceCategories.forEach((category) => {
-        pricing.value.push({
-            name: category.name,
-            for: category.slug,
-            sellingPrice: null,
-            sellingType: "per_person",
-            crossedPrice: null,
-            minPax: 1,
-            maxPax: null,
-            groupDiscountType: "group_range_discount",
-            groupDiscountEnabled: false,
-            discounts: [],
-            groupSizeDiscounts: [],
-        });
-    });
+
+// Add ref to multiPackage component
+const multiPackageRef = ref();
+
+// Function to initialize package type
+async function initializePackageType() {
+    const response = await fetchPackageType(generalTrip.value.slug);
+    // Check if trip has multiple packages
+    if (response.data.data.type === 'multiple') {
+        packageStore.packageType = 'multiple';
+    } else {
+        packageStore.packageType = 'single';
+    }
 }
 
-async function fetchPriceCategory(): void {
+// Add save function for single package
+async function saveSinglePackage(payload: any = { is_toster: false }) {
+    let showToast = true;
+    let is_published = tripCheckerStack.value.is_published;
+    let is_updated = false;
+    let isCatchError = false;
+
+    if (typeof payload == "object") {
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        is_published = objectKeys.includes("is_published") ? payload.is_published : is_published;
+        is_updated = objectKeys.includes("is_updated") ? payload.is_updated : is_updated;
+    }
+
     try {
-        const response = await getTripPriceCategory(useTrip.getOldSlug);
-        pricing.value = response.data.data;
-
-        // removing the index of pricing categories which are not active
-        pricing.value = pricing.value.filter(
-            (obj) => Object.keys(obj).length > 0,
-        );
-
-        // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
-
-        let pricingSlugs = [];
-        pricing.value.forEach((price) => {
-            pricingSlugs.push(price.for);
-        });
-        useTrip.priceCategories.map((category) => {
-            if (!pricingSlugs.includes(category.slug)) {
-                pricing.value.push({
-                    name: category.name,
-                    for: category.slug,
-                    sellingPrice: null,
-                    sellingType: "per_person",
-                    crossedPrice: null,
-                    minPax: 1,
-                    maxPax: null,
-                    groupDiscountType: "group_range_discount",
-                    groupDiscountEnabled: false,
-                    discounts: [],
-                    groupSizeDiscounts: [],
-                });
-            }
-        });
-        if (pricing.value.length < 1) {
-            populatePriceAndDiscount();
+        const response = await useTrip.savePricing();
+        if (!is_updated) {
+            await checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast && !isCatchError) {
+            emitEvent("tripSavedEventHandler");
         }
     } catch (error) {
-        toast.error("Unable to load the prices");
+        isCatchError = true;
+        toast.error("Error while saving price");
+    } finally {
+        useTrip.$resetLoading();
     }
 }
 
-function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
-    useTrip.fetchCategories();
-    if (location.name === "trips-edit") {
-        fetchPriceCategory();
-        return;
+// Add save function for multi package
+async function saveMultiPackage() {
+    try {
+        console.log(multiPackageRef.value);
+        if (!multiPackageRef.value?.tourPackages) {
+            throw new Error('Tour packages data not available');
+        }
+
+        const response = await saveMultiPackages(
+            generalTrip.value.slug,
+            multiPackageRef.value.tourPackages
+        );
+
+        if (response.status === 200) {
+            emitEvent("tripSavedEventHandler");
+        }
+    } catch (error) {
+        console.error('Error saving packages:', error);
+        toast.error('Failed to save packages');
+    } finally {
+        useTrip.$resetLoading();
     }
-    if (!pricing.value.length) {
-        populatePriceAndDiscount();
+}
+
+// Combined save function
+async function savePackageData(payload: any = {}) {
+    if (packageStore.packageType === 'single') {
+        await saveSinglePackage(payload);
+    } else {
+        await saveMultiPackage();
     }
 }
 
@@ -215,8 +125,8 @@ const fetchDepositAmount = async () => {
         const response = await getDepositAmount(generalTrip.value.slug);
         depositType.value = response.data.data.deposit_type;
         depositValue.value = response.data.data.deposit_value;
-        globalDepositValue.value = response.data.data.global_deposit_value;
-        setOldDepositData(depositType.value, depositValue.value);
+        packageStore.globalDepositValue = response.data.data.global_deposit_value;
+        packageStore.setOldDepositData(depositType.value, depositValue.value);
     } catch (error) {
         console.log(error);
     }
@@ -232,6 +142,7 @@ const setOldDepositData = (type, value) => {
         value: value,
     };
 };
+
 watch(
     () => depositType.value,
     (newValue) => {
@@ -243,786 +154,106 @@ watch(
     },
 );
 
-const store = useAccountStore();
+onMounted(() => {
+    // Initialize package type when component mounts
+    initializePackageType();
 
-async function getFeatures() {
-    try {
-        const response = await getFeature();
-        groupSizeDiscountEnabled.value = response.data.is_feature_enabled.group_size;
-    } catch (error) {
-        console.log(error);
-    }
-}
-
-// const currency = ref("");
-onMounted(async () => {
-    await store.dispatchGetAgencyProfile();
-    fetchPriceCategoryAndCheckIfItIsEditPage();
-    await getCurrencies();
-    await getFeatures();
     onEvent("tripChangeEventHandler", (data) => {
         if (data.component == "TripPriceSetting") {
-            savePricing({ ...data, is_toster: true });
+            savePackageData(data);
         }
     });
-
-    await fetchDepositAmount();
 });
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        savePricing({ is_toster: false });
+        savePackageData();
     }
-    useTrip.$resetLoading()
+    useTrip.$resetLoading();
 });
-
-const emits = defineEmits<{
-    (event: "saved", menu: string);
-}>();
-
-function savePricing(payload: any): void {
-    let showToast = true;
-    let is_published = tripCheckerStack.value.is_published;
-    let is_updated = false;
-    let isCatchError = false;
-    if (typeof payload == "object") {
-        const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
-        is_published = objectKeys.includes("is_published")
-            ? payload.is_published
-            : is_published;
-        is_updated = objectKeys.includes("is_updated")
-            ? payload.is_updated
-            : is_updated;
-    }
-
-    useTrip
-        .savePricing()
-        .then((response: AxiosResponse) => {
-            if (!is_updated) {
-                checkIfTripExists(generalTrip.value.slug);
-            }            
-            priceError.value = [] as PriceErrorInterface;
-            oldDepositData.value = {
-                type: depositType.value,
-                value: depositValue.value,
-            };
-        })
-        .catch((error: AxiosError) => {
-            isCatchError=true;
-            priceError.value = error.response?.data?.errors;
-            toast.error("Error while saving price");
-        }).finally(() => {
-            useTrip.$resetLoading()
-            if (showToast && !isCatchError) {
-                emitEvent("tripSavedEventHandler");
-            }
-        });        
-}
-
-/**
- * Group discount
- */
-
-function updateDiscounts(
-    pricingIndex: number | string,
-    discountIndex: string | number,
-): void {
-    const currentMinValue = Number(
-        pricing.value[pricingIndex].discounts[discountIndex].min,
-    );
-    const currentMaxValue = Number(
-        pricing.value[pricingIndex].discounts[discountIndex].max,
-    );
-
-    let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
-    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
-
-    if (priceMaxPax !== 0) {
-        if (priceMaxPax <= currentMaxValue) {
-            pricing.value[pricingIndex].discounts[discountIndex].max =
-                priceMaxPax;
-
-            pricing.value[pricingIndex].discounts.length =
-                Number(discountIndex) + 1;
-            return;
-        }
-    }
-
-    if (discountIndex === 0) {
-        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        if (currentMaxValue < 2) {
-            pricing.value[pricingIndex].discounts[discountIndex].max = 2;
-        } else {
-            if (pricing.value[pricingIndex].discounts.length === 1) {
-                pricing.value[pricingIndex].discounts.push({
-                    min: currentMaxValue + 1,
-                    max: pricing.value[pricingIndex].maxPax ?? null,
-                    amount: pricing.value[pricingIndex].sellingPrice,
-                });
-            } else {
-                pricing.value[pricingIndex].discounts[discountIndex + 1].min =
-                    currentMaxValue + 1;
-            }
-        }
-        return;
-    }
-
-    if (currentMaxValue > currentMinValue) {
-        if (
-            pricing.value[pricingIndex].discounts.length - 1 ===
-            discountIndex
-        ) {
-            pricing.value[pricingIndex].discounts.push({
-                min: currentMaxValue + 1,
-                max: pricing.value[pricingIndex].maxPax ?? null,
-                amount: pricing.value[pricingIndex].sellingPrice,
-            });
-        } else {
-            pricing.value[pricingIndex].discounts[discountIndex + 1].min =
-                currentMaxValue + 1;
-        }
-    }
-    validateGroupDiscount(pricingIndex, discountIndex);
-}
-function validateGroupDiscount(
-    pricingIndex: number | string,
-    discountIndex: string | number,
-): void {
-    const priceElement = { ...pricing.value[pricingIndex] };
-    const discountElement = priceElement.discounts[discountIndex];
-    const sellingPrice = parseFloat(priceElement.sellingPrice);
-    if (
-        (discountElement.max == "" || discountElement.max == null) &&
-        (discountElement.amount == "" || discountElement.amount == null)
-    ) {
-        pricing.value[pricingIndex].discounts.splice(discountIndex, 1);
-        return;
-    }
-    if (parseFloat(discountElement.amount) > sellingPrice) {
-        pricing.value[pricingIndex].discounts[discountIndex].amount =
-            sellingPrice;
-    }
-}
-
-// add a row to group discounts array if it is empty and group discount is enabled
-function populateDiscountField(pricingIndex: number): void {
-    if (pricing.value[pricingIndex].discounts.length == 0) {
-        pricing.value[pricingIndex].discounts.push({
-            min: pricing.value[pricingIndex].minPax,
-            max: pricing.value[pricingIndex].maxPax,
-            amount: pricing.value[pricingIndex].sellingPrice,
-        });
-    }
-
-    if (pricing.value[pricingIndex].groupSizeDiscounts.length == 0 && groupSizeDiscountEnabled.value) {
-        pricing.value[pricingIndex].groupSizeDiscounts.push({
-            group_name: "",
-            group_size: 1,
-            amount: pricing.value[pricingIndex].sellingPrice,
-        });
-    }
-}
-
-/*
- * Error Message
- */
-
-function errorMessage(
-    index: number | string,
-    field: string,
-): Array<string | null> {
-    if (priceError.value[`pricing.${index}.${field}`]) {
-        return priceError.value[`pricing.${index}.${field}`];
-    }
-    return [];
-}
 </script>
 
 <template>
     <div>
-        <div class="space-y-6" v-if="pricing.length">
-            <!-- field -->
-            <template v-if="useTrip.priceCategories.length">
-                <div
-                    class="flex items-start gap-4 flex-1"
-                    v-for="(price, index) in pricing"
-                    :key="price.for"
+        <div
+            class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+        >
+            <div class="basis-[280px] inline-flex items-center gap-1.5">
+                <label
+                    class="text-sm font-medium text-base-100"
+                    for="package_type"
+                    >Select Package Type</label
                 >
-                    <div class="flex-1">
-                        <div
-                            class="border-b border-base-30 my-4"
-                            v-if="index !== 0"
-                        ></div>
-                        <h2>{{ price.name }}</h2>
-                        <div class="mt-6 space-y-6">
-                            <div>
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-100"
-                                        >
-                                            {{ t("selling_price") }}
-                                            <span v-if="currency.length > 0"
-                                                >({{ currency }})</span
-                                            >
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    :centerMode="true"
-                                                    class="!z-[99999]"
-                                                    :bottomMode="true"
-                                                    >Selling Price is the
-                                                    discounted amount charged at
-                                                    booking. It is shown
-                                                    alongside the Crossed Price
-                                                    to highlight the
-                                                    savings.
-                                                </ToolTip>
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="flex items-center gap-1.5">
-                                            <div class="w-full">
-                                                <Input
-                                                    type="text"
-                                                    placeholder="250"
-                                                    class="w-full"
-                                                    min="1"
-                                                    v-model="price.sellingPrice"
-                                                    v-optimistic
-                                                    v-numericOnly
-                                                />
-                                            </div>
-                                            <div>
-                                                <SelectField
-                                                    :lists="sellingTypes"
-                                                    valueKey="slug"
-                                                    nameKey="title"
-                                                    class="w-full"
-                                                    v-model="price.sellingType"
-                                                />
-                                            </div>
-                                        </div>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'sellingPrice',
-                                                )
-                                            "
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        {{ t("crossed_price") }}
-                                        <span v-if="currency.length > 0"
-                                            >({{ currency }})</span
-                                        >
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer mx-2"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                class=" "
-                                                :centerMode="true"
-                                                :bottomMode="true"
-                                                >Crossed Price is the original
-                                                price of tours. This price is
-                                                visually crossed out to
-                                                highlight the discounted price.
-                                                Make sure that this is higher
-                                                than the Selling Price.</ToolTip
-                                            >
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class="flex-1">
-                                    <Input
-                                        type="text"
-                                        placeholder="320"
-                                        class="w-full"
-                                        min="1"
-                                        v-model="price.crossedPrice"
-                                        v-optimistic
-                                        v-numericOnly
-                                    />
-                                    <ValidationError
-                                        :errors="
-                                            errorMessage(index, 'crossedPrice')
-                                        "
-                                    />
-                                </div>
-                            </div>
-                            <!-- field -->
-
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        {{ t("min_pax") }}</label
-                                    >
-                                </div>
-                                <div
-                                    class="flex items-center gap-4 tablet-md:gap-20 flex-1"
-                                >
-                                    <div
-                                        class="w-full basis-[220px] xl:max-w-[294px]"
-                                    >
-                                        <Input
-                                            type="number"
-                                            placeholder="1"
-                                            class="w-full"
-                                            min="1"
-                                            v-model.number="price.minPax"
-                                            v-optimistic
-                                            v-numericOnly
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'minPax')
-                                            "
-                                        />
-                                    </div>
-                                    <div
-                                        class="inline-flex items-center gap-1.5 flex-1"
-                                    >
-                                        <div
-                                            class="flex items-center basis-[164px] w-full"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                            >
-                                                {{ t("max_pax") }}</label
-                                            >
-                                        </div>
-                                        <div class="flex-1">
-                                            <Input
-                                                type="number"
-                                                placeholder="Unlimited"
-                                                class="w-full"
-                                                min="1"
-                                                v-model="price.maxPax"
-                                                v-numericOnly
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- field -->
-
-                            <!--toggle group discount-->
-                            <div>
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            class="text-sm font-semibold text-base-100"
-                                        >
-                                            Group Discount</label
-                                        >
-                                        <span
-                                            class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                        >
-                                            <!-- <HelpToolSvg /> -->
-                                            <ToolTip>{{
-                                                    t("group_discount_info")
-                                                }}</ToolTip>
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="flex items-center gap-1.5 flex-1"
-                                    >
-                                        <SwitchToggle
-                                            v-model="price.groupDiscountEnabled"
-                                            @update:model-value="
-                                                populateDiscountField(index)
-                                            "
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <!--end toggle group discount-->
-
-                            <!-- field  -->
-                            <!--show group discount type if group discount is enabled and index is 0(index -0 means primary price category)-->
-                            <div v-if="price.groupDiscountEnabled && index == 0 && groupSizeDiscountEnabled" class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        class="text-sm font-semibold text-base-100"
-                                        for="email_address"
-                                    >Group Options</label
-                                    >
-                                </div>
-                                <div class="flex-1 max-w-[500px]">
-                                    <fieldset class="mt-4 p-1 rounded flex items-center bg-base-20 space-x-1">
-                                <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_${price.for}_group_range_discount`"
-                                        :name="`group_discount_type_${price.for}`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_range_discount"
-                                        v-model="price.groupDiscountType"
-                                        @update:model-value="
-                                                populateDiscountField(index)
-                                            "
-                                    />
-                                    <label
-                                        :for="`group_discount_type_${price.for}_group_range_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Discount
-                                    </label>
-                                </span>
-                                        <span class="block flex-1">
-                                    <input
-                                        :id="`group_discount_type_${price.for}_group_size_discount`"
-                                        :name="`group_discount_type_${price.for}`"
-                                        class="hidden peer"
-                                        type="radio"
-                                        value="group_size_discount"
-                                        v-model="price.groupDiscountType"
-                                        @update:model-value="
-                                                populateDiscountField(index)
-                                            "
-                                    />
-                                    <label
-                                        :for="`group_discount_type_${price.for}_group_size_discount`"
-                                        class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                    >
-                                        Group Size
-                                    </label>
-                                </span>
-                                    </fieldset>
-
-                                </div>
-                            </div>
-                            <!-- field  -->
-
-                            <!--group range discount-->
-                            <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'">
-                                <div class="border-b border-base-30 my-4"></div>
-                                <p class="mt-4 text-sm text-base-70">
-                                    Group discount for selling price -
-                                    {{ price.sellingPrice ?? 0 }}
-                                </p>
-                                <div class="max-w-[527px] flex gap-5 mt-6">
-                                    <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("no_of_person") }}</label
-                                            >
-                                        </div>
-                                        <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
-                                                    discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.min"
-                                                    type="number"
-                                                    min="0"
-                                                    readonly
-                                                    tabindex="-1"
-                                                    v-numericOnly
-                                                />
-                                                <span
-                                                    class="text-black inline-block mx-3"
-                                                >
-                                                    -
-                                                </span>
-                                                <Input
-                                                    v-model="discount.max"
-                                                    type="number"
-                                                    min="0"
-                                                    placeholder="Unlimited"
-                                                    @update:model-value="
-                                                        updateDiscounts(
-                                                            index,
-                                                            discountIndex,
-                                                        )
-                                                    "
-                                                    v-numericOnly
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5 mb-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
-                                                >{{ t("price_person") }}</label
-                                            >
-                                        </div>
-                                        <div class="space-y-4">
-                                            <div
-                                                class="flex items-center"
-                                                v-for="(
-                                                    discount, discountIndex
-                                                ) in price.discounts"
-                                                :key="discountIndex"
-                                            >
-                                                <Input
-                                                    v-model="discount.amount"
-                                                    type="number"
-                                                    min="0"
-                                                    @update:model-value="
-                                                        validateGroupDiscount(
-                                                            index,
-                                                            discountIndex,
-                                                        )
-                                                    "
-                                                    v-numericOnly
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <the-derived-group-discount
-                                v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_range_discount'"
-                                :price-index="index"
-                            />
-                            <!--end group range discount-->
-
-
-                            <!--group size discount-->
-                            <div v-if="price.groupDiscountEnabled && price.groupDiscountType === 'group_size_discount'">
-                                <div class="border-b border-base-30 my-4"></div>
-                                <div class="max-w-[670px] text-left bg-white  border border-base-20 rounded-lg  mt-6">
-                                    <table class="w-full rounded-lg">
-                                        <thead>
-                                        <tr class="rounded-t-2xl bg-base-10">
-                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Name</th>
-                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Group Size</th>
-                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Price/Person</th>
-                                            <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">Action</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr v-for="(discount, discountIndex) in price.groupSizeDiscounts" :key="discountIndex" class="rounded-2xl border-b border-base-20 last:border-b-0">
-                                            <td class="px-6 py-4 w-[287px]">
-                                                <Input
-                                                    v-model="discount.group_name"
-                                                    type="text"
-                                                    tabindex="-1"
-                                                    placeholder="Enter Group Name"
-                                                />
-                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_name`]" />
-                                            </td>
-                                            <td class="px-6 py-4 ">
-                                                <Input
-                                                    v-model="discount.group_size"
-                                                    type="number"
-                                                    min="0"
-                                                    placeholder="0"
-                                                    v-numericOnly
-                                                />
-                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.group_size`]" />
-                                            </td>
-                                            <td class="px-6 py-4 ">
-                                                <Input
-                                                    v-model="discount.amount"
-                                                    type="number"
-                                                    min="0"
-                                                    :placeholder="price.sellingPrice"
-                                                    v-numericOnly
-                                                />
-                                                <ValidationError :errors="priceError[`pricing.${index}.groupSizeDiscounts.${discountIndex}.amount`]" />
-                                            </td>
-                                            <td class="px-6 py-4 text-center">
-                                                <span
-                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                    @click="
-                                                        price.groupSizeDiscounts.splice(
-                                                            discountIndex,
-                                                            1
-                                                        )"
-                                                >
-                                                    <DeleteSvg />
-                                                    <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
-                                                    >
-                                                        <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                        ></span>
-                                                        Delete
-                                                    </span>
-                                                </span>
-                                            </td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                                <ButtonOutline
-                                    class="mt-6"
-                                    @click="price.groupSizeDiscounts.push({
-                                            group_name: ``,
-                                            group_size: null,
-                                            amount: null,
-                                        })"
-                                >
-                                        <span class="inline-flex">
-                                            <AddSvg />
-                                        </span>
-                                    Add More Options
-                                </ButtonOutline>
-
-                            </div>
-                            <!--end group range discount-->
-                        </div>
-                    </div>
-                </div>
-            </template>
+                <span
+                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                >
+                    <HelpToolSvg />
+                    <ToolTip
+                        class="!z-[99999]"
+                        :centerMode="true"
+                        :bottomMode="true"
+                        >You can set multiple dates to specify when this tour is
+                        unavailable for booking.</ToolTip
+                    >
+                </span>
+            </div>
+            <div class="basis-[399px]">
+                <fieldset
+                    class="p-1 rounded flex items-center bg-base-20 space-x-1"
+                >
+                    <span class="block flex-1">
+                        <input
+                            id="package_type_single"
+                            v-model="packageStore.packageType"
+                            name="package_type"
+                            class="hidden peer"
+                            type="radio"
+                            value="single"
+                        />
+                        <label
+                            for="package_type_single"
+                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm peer-checked:bg-white font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                        >
+                            Single
+                        </label>
+                    </span>
+                    <span class="block flex-1">
+                        <input
+                            id="package_type_multiple"
+                            v-model="packageStore.packageType"
+                            name="package_type"
+                            class="hidden peer"
+                            type="radio"
+                            value="multiple"
+                        />
+                        <label
+                            for="package_type_multiple"
+                            class="gap-2 py-2 inline-block rounded cursor-pointer text-sm font-medium peer-checked:font-semibold peer-checked:text-primary-100 peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                        >
+                            Multiple
+                        </label>
+                    </span>
+                </fieldset>
+            </div>
         </div>
 
-        <!-- // Deposit Payment -->
+        <TripSinglePackage v-if="packageStore.packageType === 'single'" />
+        <TripMultiPackage
+            v-if="packageStore.packageType === 'multiple'"
+            ref="multiPackageRef"
+        />
 
         <div class="border-b border-base-30 mt- my-6"></div>
-        <div
-            class="relative"
-            v-if="store.companyProfile.accept_deposit_payment"
-        >
-            <h2>Deposit Amount</h2>
-            <Subdued
-                >Changes made here will override global deposit payment
-                settings.</Subdued
-            >
-            <PaymentUpgradeAlert
-                :padding="true"
-                :margin="'mt-[66px]'"
-                 :buttonLabel="'Upgrade Now'"
-                v-if="!useAuth.user.plansAndUsages.deposit_payment"
-                >Deposit Payment feature is not available in your current plan.
-                Upgrade your plan to use this feature.</PaymentUpgradeAlert
-            >
-            <div class="space-y-6 mt-6">
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            for="currency"
-                            class="text-sm font-semibold text-base-100"
-                        >
-                            Select Deposit Type
-                        </label>
-                    </div>
-                    <div class="w-full space-x-4">
-                        <RadioToggle
-                            v-model="depositType"
-                            name="customForm"
-                            label="Percentage"
-                            value="percentage"
-                            @change.prevent="globalDepositValue = ''"
-                        ></RadioToggle>
-                        <RadioToggle
-                            v-model="depositType"
-                            name="customForm"
-                            label="Fixed Amount"
-                            value="fixed_amount"
-                            @change.prevent="globalDepositValue = ''"
-                        ></RadioToggle>
-                    </div>
-                </div>
-
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            for="currency"
-                            class="text-sm font-semibold text-base-100"
-                        >
-                            Deposit
-                            <span
-                                v-text="
-                                    depositType === 'percentage'
-                                        ? 'Percentage'
-                                        : 'Fixed Amount'
-                                "
-                            ></span>
-                        </label>
-                    </div>
-                    <div class="w-full">
-                        <div class="flex">
-                            <span
-                                class="border border-base-30 rounded-l-lg px-3 font-medium py-2"
-                                v-if="depositType !== 'percentage'"
-                            >
-                                <span v-if="currency.length > 0">{{
-                                    currency
-                                }}</span>
-                            </span>
-                            <Input
-                                v-model="depositValue"
-                                class="max-w-[256px] remove-spin-button"
-                                type="number"
-                                :placeholder="globalDepositValue"
-                                :class="
-                                    depositType === 'percentage'
-                                        ? 'rounded-r-[0]'
-                                        : 'rounded-l-[0]'
-                                "
-                            />
-                            <span
-                                class="border border-base-30 rounded-r px-3 font-medium py-2"
-                                v-if="depositType === 'percentage'"
-                                >%</span
-                            >
-                        </div>
-                        <ValidationError :errors="priceError.deposit_value" />
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-base-30 mt-6 mb-8"></div>
-        </div>
+        <TripDepositAmout
+            v-model:depositType="depositType"
+            v-model:depositValue="depositValue"
+            v-model:globalDepositValue="packageStore.globalDepositValue"
+            :currency="packageStore.currency"
+            :priceError="priceError"
+            :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
+            :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
+        />
     </div>
 </template>
-<style scoped>
-.remove-spin-button::-webkit-outer-spin-button,
-.remove-spin-button::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
 
-.remove-spin-button[type="number"] {
-    -moz-appearance: textfield;
-}
-</style>

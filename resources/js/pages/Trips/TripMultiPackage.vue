@@ -1,0 +1,937 @@
+<script setup lang="ts">
+import Accordion from "@/components/Accordion.vue";
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import draggable from "vuedraggable";
+import { ref, watch, onMounted, onUnmounted } from "vue";
+import Editor from "@/components/Editor.vue";
+import { usePackageStore } from "@/store/usePackageStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useTripStore } from "@/store/useTripStore.js";
+import { storeToRefs } from "pinia";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import {
+    fetchMultiPackages,
+    saveMultiPackages,
+} from "@/services/trip";
+import { useEventBus } from "@/eventBus";
+import { createToaster } from "@/toast";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
+import DragSvg from "@/svgs/DragSvg.vue";
+import List from "@editorjs/list";
+import {getSelectedTools} from "@/editorjs/editorTools.ts";
+// Add interfaces for type safety
+interface PackageGeneral {
+    name: string;
+    label: string;
+    is_default: boolean;
+}
+
+interface PriceCategory {
+    key: string;
+    selling_price: number;
+    crossed_price: number;
+    min_pax: number;
+    max_pax: number;
+    is_selling_price_changed: boolean;
+    group_discounts: Array<GroupDiscount>;
+}
+
+interface GroupDiscount {
+    min_person: number;
+    max_person: number;
+    price: number;
+}
+
+interface PackageDetails {
+    gallery: Array<Image>;
+    highlights: string;
+    description: string;
+}
+
+interface TourPackage {
+    general: PackageGeneral;
+    priceCategories: Array<PriceCategory>;
+    details: PackageDetails;
+}
+
+const toast = createToaster();
+const selectedEditorTools = getSelectedTools(["header", "nestedList", "Marker", "table", "quote"]);
+const { emitEvent, onEvent, offEvent } = useEventBus();
+const packageStore = usePackageStore();
+const useAuth = useAuthStore();
+const useTrip = useTripStore();
+const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
+const tourPackages = ref<Array<TourPackage>>([]);
+const currentPackageCategory = ref({
+    label: "General",
+    key: "general",
+});
+const navigation = ref([
+    { label: "General", key: "general" },
+    { label: "Details", key: "details" },
+]);
+
+// Add function to fetch packages
+async function fetchPackages() {
+    try {
+        const response = await fetchMultiPackages(generalTrip.value.slug);
+        if (response.data.data) {
+            tourPackages.value = response.data.data;
+        }
+    } catch (error) {
+        console.error('Error fetching packages:', error);
+        toast.error('Failed to fetch packages');
+    }
+}
+
+function handleDefaultPackageChange() {
+    const defaultCount = tourPackages.value.filter(p => p.general.is_default).length;
+    if (defaultCount > 0) {
+        tourPackages.value.forEach((p) => {
+             p.general.is_default = false;
+        });
+    }
+}
+
+onMounted(async () => {
+    await packageStore.fetchCurrency(useAuth.user.currency);
+    await packageStore.fetchFeatures();
+    await fetchPackages();
+    //     mutate navigation(adult and child categories) with priceCategories
+    navigation.value = [
+        { label: "General", key: "general" },
+        ...useTrip.priceCategories.map((category) => ({
+            label: category.name,
+            key: category.slug,
+        })),
+        { label: "Details", key: "details" },
+    ];
+    if (tourPackages.value.length == 0) {
+        tourPackages.value = [
+            {
+                general: {
+                    name: "Budget Explorer",
+                    label: "Recommended",
+                    is_default: true,
+                },
+                priceCategories: [...useTrip.priceCategories.map((category) => ({
+                    key: category.slug,
+                    selling_price: 0,
+                    crossed_price: 0,
+                    min_pax: 1,
+                    max_pax: null,
+                    is_group_discount_enabled:false,
+                    group_discounts: [],
+                }))],
+                details: {
+                    gallery: [],
+                    highlights: "",
+                    description: "",
+                },
+            },
+        ];
+    }
+});
+
+onUnmounted(() => {
+    // Keep any cleanup code that's not related to saving
+});
+
+function addNewPackage() {
+    tourPackages.value.push({
+        general: {
+            name: `Package ${tourPackages.value.length + 1}`,
+            label: "",
+            is_default: false,
+        },
+        priceCategories: [...useTrip.priceCategories.map((category) => ({
+            key: category.slug,
+            selling_price: 0,
+            crossed_price: 0,
+            min_pax: 1,
+            max_pax: 0,
+            is_group_discount_enabled: false,
+            group_discounts: [],
+        }))],
+        details: {
+            gallery: [],
+            highlights: "",
+            description: "",
+        },
+    });
+}
+function removeTourPackage(index) {
+    tourPackages.value.splice(index, 1);
+    handleDefaultPackageChange();
+}
+
+function updateDiscounts(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    const currentMinValue = Number(priceCategory.group_discounts[discountIndex].min_person);
+    const currentMaxValue = Number(priceCategory.group_discounts[discountIndex].max_person);
+
+    let priceMaxPax = Number(priceCategory.max_pax);
+    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
+
+    if (priceMaxPax !== 0) {
+        if (priceMaxPax <= currentMaxValue) {
+            priceCategory.group_discounts[discountIndex].max_person = priceMaxPax;
+            priceCategory.group_discounts.length = Number(discountIndex) + 1;
+            return;
+        }
+    }
+
+    if (discountIndex === 0) {
+        priceCategory.group_discounts[discountIndex].min_person = 1;
+        if (currentMaxValue < 2) {
+            priceCategory.group_discounts[discountIndex].max_person = 2;
+        } else {
+            if (priceCategory.group_discounts.length === 1) {
+                priceCategory.group_discounts.push({
+                    min_person: currentMaxValue + 1,
+                    max_person: priceCategory.max_pax ?? null,
+                    price: priceCategory.selling_price,
+                });
+            } else {
+                priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+            }
+        }
+        return;
+    }
+
+    if (currentMaxValue > currentMinValue) {
+        if (priceCategory.group_discounts.length - 1 === discountIndex) {
+            priceCategory.group_discounts.push({
+                min_person: currentMaxValue + 1,
+                max_person: priceCategory.max_pax ?? null,
+                price: priceCategory.selling_price,
+            });
+        } else {
+            priceCategory.group_discounts[discountIndex + 1].min_person = currentMaxValue + 1;
+        }
+    }
+    validateGroupDiscount(packageIndex, categoryIndex, discountIndex);
+}
+
+function validateGroupDiscount(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    const discountElement = priceCategory.group_discounts[discountIndex];
+    const sellingPrice = parseFloat(priceCategory.selling_price) || 0;
+
+    if (
+        (!discountElement.max_person || discountElement.max_person <= 0) &&
+        (!discountElement.price || discountElement.price <= 0)
+    ) {
+        removeGroupDiscount(packageIndex, categoryIndex, discountIndex);
+        return;
+    }
+
+    if (parseFloat(discountElement.price) > sellingPrice) {
+        discountElement.price = sellingPrice;
+    }
+
+    if (discountElement.max_person && discountElement.max_person <= discountElement.min_person) {
+        discountElement.max_person = discountElement.min_person + 1;
+    }
+}
+
+function populateDiscountField(packageIndex: number, categoryIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+    if (priceCategory.group_discounts.length == 0) {
+        priceCategory.group_discounts.push({
+            min_person: priceCategory.min_pax,
+            max_person: priceCategory.max_pax,
+            price: priceCategory.selling_price,
+        });
+    }
+}
+
+function removeGroupDiscount(packageIndex: number, categoryIndex: number, discountIndex: number): void {
+    const priceCategory = tourPackages.value[packageIndex].priceCategories[categoryIndex];
+
+    priceCategory.group_discounts.splice(discountIndex, 1);
+
+    if (priceCategory.group_discounts.length === 0) {
+        priceCategory.is_group_discount_enabled = false;
+        return;
+    }
+
+    priceCategory.group_discounts.forEach((discount, index) => {
+        if (index === 0) {
+            discount.min_person = 1;
+        } else {
+            discount.min_person = parseInt(priceCategory.group_discounts[index - 1].max_person) + 1;
+        }
+
+        if (index === priceCategory.group_discounts.length - 1) {
+            discount.max_person = priceCategory.max_pax ?? null;
+        }
+    });
+}
+
+// Update the updateSelectedImages function to handle multiple images
+const updateSelectedImages = (images: Image | Image[], packageIndex: number) => {
+    if (Array.isArray(images)) {
+        // If multiple images were selected, add them all
+        tourPackages.value[packageIndex].details.gallery.push(...images);
+    } else {
+        // If single image was selected, add it
+        tourPackages.value[packageIndex].details.gallery.push(images);
+    }
+};
+
+// Add function to remove image from gallery
+const removeGalleryImage = (packageIndex: number, imageIndex: number) => {
+    tourPackages.value[packageIndex].details.gallery.splice(imageIndex, 1);
+};
+
+const tripMultiplePackageGallery = ref<SelectFile | null>(null);
+const tempSelectedImages = ref([]);
+const currentGalleryPackageIndex = ref(0);
+const toggleImageModalGeneral = (packageIndex): void => {
+    currentGalleryPackageIndex.value = packageIndex;
+    tripMultiplePackageGallery.value.openDialog();
+    // tempSelectedImages.value = [...generalTrip.value.selectedImages];
+};
+
+// Add drag ref
+const drag = ref(false);
+
+// Add defineExpose at the end of the script section
+defineExpose({
+    tourPackages
+});
+</script>
+
+<template>
+    <div class="mt-6">
+        <div class="space-y-5">
+            <div v-for="(tourPackage, packageIndex) in tourPackages" :key="packageIndex" class="flex items-start gap-4">
+                <div class="border border-base-20 rounded-2xl p-1 flex-1">
+                    <Accordion :class="'py-4 rounded-2xl bg-base-20 px-6'">
+                        <template #AccodionTitle>
+                            <h4 class="text-xl">{{ tourPackage.general.name}}</h4>
+                        </template>
+                        <div class="px-6 pt-4 pb-6">
+                            <div class="border-b border-base-20">
+                                <nav
+                                    aria-label="Tabs"
+                                    class="-mb-px flex space-x-5"
+                                >
+                                    <button
+                                        v-for="(item, index) in navigation"
+                                        :key="`tab-${index}`"
+                                        :class="[
+                                        currentPackageCategory.key == item.key
+                                            ? 'border-primary-100 text-primary-100'
+                                            : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-80',
+                                        'inline-flex items-center border-b  px-1 pb-3 text-sm font-semibold',
+                                    ]"
+                                        @click.prevent="
+                                        currentPackageCategory = item
+                                    "
+                                    >
+                                        {{ item.label }}
+                                    </button>
+                                </nav>
+                            </div>
+
+                            <!-- general -->
+                            <div
+                                v-if="currentPackageCategory.key == 'general'"
+                                class="space-y-5 mt-5"
+                            >
+                                <div
+                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
+                                        >Package Name
+                                        </label>
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >The title shown on the tour listing to differentiate packages.</ToolTip
+                                        >
+                                    </span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            v-model="tourPackage.general.name"
+                                            type="text"
+                                            placeholder="Budget Explorer"
+                                            class="w-full"
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
+                                        >Label
+                                        </label>
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >A short tag above the package name to highlight recommendations or special features. For example, Most Popular, Recommended, etc.</ToolTip
+                                        >
+                                    </span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            v-model="tourPackage.general.label"
+                                            type="text"
+                                            placeholder="Recommended"
+                                            class="w-full"
+                                        />
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                >
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
+                                        >Make this Default
+                                        </label>
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >Set this package as the default option when users browse.</ToolTip
+                                        >
+                                    </span>
+                                    </div>
+                                    <div class="flex-1">
+                                    <span class="inline-flex items-center">
+                                        <input
+                                            :id="`make-this-default${packageIndex}`"
+                                            v-model="tourPackage.general.is_default"
+                                            class="hidden simple-checkbox"
+                                            type="checkbox"
+                                            @click="handleDefaultPackageChange"
+                                        />
+                                        <label
+                                            :for="`make-this-default${packageIndex}`"
+                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                        ></label>
+                                    </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- categories -->
+                            <template
+                                    v-for="(priceCategory, categoryIndex) in tourPackage.priceCategories"
+                                    :key="categoryIndex"
+                            >
+                                <div
+                                    v-if="currentPackageCategory.key == priceCategory.key"
+                                    class="space-y-5 mt-5"
+                                >
+                                    <div
+                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-medium text-base-100"
+                                                for="package_type"
+                                            >Selling Price
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >The actual booking cost, shown next to the Crossed Price to highlight discounts.</ToolTip
+                                        >
+                                    </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div
+                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            >
+                                        <span
+                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                        >USD $</span
+                                        >
+                                                <Input
+                                                    v-model="priceCategory.selling_price"
+                                                    class="w-full border-transparent"
+                                                    type="text"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-medium text-base-100"
+                                                for="package_type"
+                                            >Crossed Price
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >The original, higher price that appears crossed out to indicate a discount.</ToolTip
+                                        >
+                                    </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div
+                                                class="flex items-center gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                            >
+                                        <span
+                                            class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                        >USD $</span
+                                        >
+                                                <Input
+                                                    v-model="priceCategory.crossed_price"
+                                                    class="w-full border-transparent"
+                                                    type="text"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-medium text-base-100"
+                                                for="package_type"
+                                            >Number of Pax.
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >Number of persons required for the package.</ToolTip
+                                        >
+                                    </span>
+                                        </div>
+                                        <div class="flex-1 flex items-center gap-4">
+                                            <div class="">
+                                                <label
+                                                    class="text-sm block font-medium text-base-100"
+                                                    for="package_type"
+                                                >Min Pax.
+                                                </label>
+                                                <Input
+                                                    v-model="priceCategory.min_pax"
+                                                    type="number"
+                                                    placeholder="2"
+                                                    class="max-w-[152px] mt-1.5"
+                                                />
+                                            </div>
+                                            <div class="">
+                                                <label
+                                                    class="text-sm block font-medium text-base-100"
+                                                    for="package_type"
+                                                >Min Pax.
+                                                </label>
+                                                <Input
+                                                    v-model="priceCategory.max_pax"
+                                                    type="number"
+                                                    placeholder="Unlimited"
+                                                    class="max-w-[152px] mt-1.5"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Group Discount -->
+                                    <div
+                                        class="flex md:items-center flex-col tablet-md:flex-row gap:4 md:gap-8"
+                                    >
+                                        <div class="basis-[280px]">
+                                            <label
+                                                class="text-sm font-medium text-base-100"
+                                                for="package_type"
+                                            >Group Discount
+                                            </label>
+                                        </div>
+                                        <div class="flex-1">
+                                            <SwitchToggle
+                                                v-model="priceCategory.is_group_discount_enabled"
+                                                label="Group Discount"
+                                                @update:model-value="populateDiscountField(packageIndex, categoryIndex)"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        v-if="priceCategory.is_group_discount_enabled"
+                                        class="bg-base-20 p-6 mt-6 rounded-lg"
+                                    >
+                                        <p class="text-sm text-base-70">
+                                            Group discount for selling price - {{ priceCategory.selling_price }}
+                                        </p>
+                                        <div class="max-w-[688px] flex gap-5 mt-6">
+                                            <div class="max-w-[344px]">
+                                                <div
+                                                    class="inline-flex items-center gap-1.5 mb-1.5"
+                                                >
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-100"
+                                                    >
+                                                        Number of Person
+                                                    </label>
+                                                    <span
+                                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                    >
+                                                        <HelpToolSvg />
+                                                        <ToolTip
+                                                            class="!z-[99999]"
+                                                            :center-mode="true"
+                                                            :bottom-mode="true"
+                                                        >
+                                                            Set the number of persons for group discount
+                                                        </ToolTip>
+                                                    </span>
+                                                </div>
+                                                <div class="space-y-4">
+                                                    <div
+                                                        v-for="(discount, discountIndex) in priceCategory.group_discounts"
+                                                        :key="discountIndex"
+                                                        class="flex items-center"
+                                                    >
+                                                        <Input
+                                                            v-model="discount.min_person"
+                                                            type="number"
+                                                            min="0"
+                                                            readonly
+                                                            tabindex="-1"
+                                                            v-numericOnly
+                                                        />
+                                                        <span
+                                                            class="text-black inline-block mx-3"
+                                                        >
+                                                            -
+                                                        </span>
+                                                        <Input
+                                                            v-model="discount.max_person"
+                                                            type="number"
+                                                            min="0"
+                                                            placeholder="Unlimited"
+                                                            @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
+                                                            v-numericOnly
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="">
+                                                <div
+                                                    class="inline-flex items-center gap-1.5 mb-1.5"
+                                                >
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-100"
+                                                    >
+                                                        Price/person
+                                                    </label>
+                                                    <span
+                                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                    >
+                                                        <HelpToolSvg />
+                                                        <ToolTip
+                                                            class="!z-[99999]"
+                                                            :center-mode="true"
+                                                            :bottom-mode="true"
+                                                        >
+                                                            Set the price per person for this group size
+                                                        </ToolTip>
+                                                    </span>
+                                                </div>
+                                                <div class="space-y-4">
+                                                    <div class="flex items-center gap-2"   v-for="(discount, discountIndex) in priceCategory.group_discounts"
+                                                    :key="discountIndex">
+                                                        <div
+
+                                                            class="flex-1 flex items-center bg-white gap-1.5 max-w-[320px] pl-1 rounded border border-base-30"
+                                                        >
+                                                            <span
+                                                                class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                                            >
+                                                                {{ packageStore.currency }}
+                                                            </span>
+                                                            <Input
+                                                                v-model="discount.price"
+                                                                class="w-full border-transparent h-[42px]"
+                                                                type="number"
+                                                                @update:model-value="validateGroupDiscount(packageIndex, categoryIndex, discountIndex)"
+                                                                v-numericOnly
+                                                            />
+
+                                                        </div>
+                                                        <button
+                                                            class="text-base-50 hover:text-alert-red/90"
+                                                            @click="removeGroupDiscount(packageIndex, categoryIndex, discountIndex)"
+                                                        >
+                                                            <DeleteSvg />
+                                                        </button>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="border-t border-base-20"></div>
+                                </div>
+                            </template>
+
+                            <!-- details -->
+                            <div
+                                v-if="currentPackageCategory.key == 'details'"
+                                class="space-y-5 mt-5"
+                            >
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap:4 md:gap-10"
+                                >
+                                    <div class="max-w-[320px] w-full">
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="email_address"
+                                            >
+                                                Add Gallery</label
+                                            >
+                                        </div>
+                                        <div class="mt-4">
+                                            <div
+                                                class="rounded-xl p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                @click="toggleImageModalGeneral(packageIndex)"
+                                            >
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm leading-[2] text-base-50">
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Display selected images with draggable -->
+                                        <div v-if="tourPackage.details.gallery && tourPackage.details.gallery.length > 0">
+                                            <draggable
+                                                v-model="tourPackage.details.gallery"
+                                                item-key="id"
+                                                handle=".handle"
+                                                name="flip-list"
+                                                class="grid grid-cols-2 tablet-md:grid-cols-3 mt-4 gap-4"
+                                                :animation="200"
+                                                tag="ul"
+                                                @end="drag = false"
+                                                @start="drag = true"
+                                            >
+                                                <template #item="{ element: image, index }">
+                                                    <transition-group
+                                                        tag="li"
+                                                        class="mx-auto group w-full h-[70px] relative"
+                                                        name="slide-up"
+                                                        :animation="200"
+                                                        :key="index"
+                                                    >
+                                                        <img
+                                                            :alt="image.alt_text"
+                                                            v-lazy="{ src: image.thumbnail }"
+                                                            class="rounded-lg w-full h-full object-cover"
+                                                        />
+                                                        <button
+                                                            class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                            type="button"
+                                                            @click="removeGalleryImage(packageIndex, index)"
+                                                        >
+                                                            <DeleteSvg />
+                                                        </button>
+                                                        <span
+                                                            class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 shadow-2 -translate-x-2/4 -translate-y-2/4 bg-white rounded cursor-move"
+                                                        >
+                                                            <DragSvg />
+                                                        </span>
+                                                    </transition-group>
+                                                </template>
+                                            </draggable>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div
+                                            class="basis-[280px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-medium text-base-100"
+                                                for="package_type"
+                                            >Package Highlights
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                            <HelpToolSvg />
+                                            <ToolTip
+                                                class="!z-[99999]"
+                                                :center-mode="true"
+                                                :bottom-mode="true"
+                                            >Key features or selling points that make this package stand out.</ToolTip
+                                            >
+                                        </span>
+                                        </div>
+                                        <div
+                                            class="mt-4 border-t border-base-20 pt-2 multipackage-editor highlight"
+                                        >
+                                            <Editor
+                                                :note="tourPackage.details.highlights"
+                                                @saveNote="(data) => (tourPackage.details.highlights = data)"
+                                                default-block="unorderedList"
+                                                :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="basis-[280px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            class="text-sm font-medium text-base-100"
+                                            for="package_type"
+                                        >Description
+                                        </label>
+                                        <span
+                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="!z-[99999]"
+                                            :center-mode="true"
+                                            :bottom-mode="true"
+                                        >A detailed overview, including itinerary, inclusions, and essential travel information.</ToolTip
+                                        >
+                                    </span>
+                                    </div>
+                                    <div class="mt-4 border-t border-base-20 pt-2 multipackage-editor">
+                                        <Editor
+                                            :note="tourPackage.details.description"
+                                            @saveNote="(data) => (tourPackage.details.description = data)"
+                                            :tools="selectedEditorTools"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </Accordion>
+                </div>
+                <button
+                    class="text-base-50 hover:text-alert-red/90 mt-6"
+                    @click="removeTourPackage(packageIndex)"
+                >
+                    <DeleteSvg />
+                </button>
+            </div>
+            <Button
+                classes="py-[11px] gap-2 inline-flex  px-6  text-sm mt-6"
+                button-type="button"
+                :outline="true"
+                @click="addNewPackage"
+            >
+                <span class="inline-flex">
+                    <AddSvg />
+                </span>
+                Add New Package
+            </Button>
+        </div>
+        <div class="border-t border-base-20 my-6"></div>
+        <select-file
+            ref="tripMultiplePackageGallery"
+            title="Gallery Image"
+            :select-multiple="true"
+            @file-selected="(images) => updateSelectedImages(images, currentGalleryPackageIndex)"
+        />
+    </div>
+</template>
+
+<style scoped>
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.3s ease;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.shadow-2 {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+</style>
+<style>
+.multipackage-editor .codex-editor__redactor {
+    padding-bottom: 30px !important;
+
+}
+
+.multipackage-editor .editorx_body {
+    min-height: 200px;
+}
+.highlight .ce-toolbar__actions.ce-toolbar__actions--opened {
+    right: 96%;
+}
+</style>
