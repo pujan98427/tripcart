@@ -4,13 +4,16 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
 import {usePackageStore} from "@/store/usePackageStore";
-import { onMounted, onBeforeUnmount, ref } from "vue";
+import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { checkTripExists, fetchPackageType, saveMultiPackages } from "@/services/trip";
+import { checkTripExists, fetchPackageType, saveMultiPackages, getDepositAmount } from "@/services/trip";
 import { useRouter } from "vue-router";
+import TripDepositAmout from "./TripDepositAmout.vue";
+import { useAccountStore } from "@/store/account.store";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const router = useRouter();
 const toast = createToaster();
@@ -18,6 +21,11 @@ const packageStore = usePackageStore();
 const useTrip = useTripStore();
 const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
+const store = useAccountStore();
+const useAuth = useAuthStore();
+
+const depositType = ref("");
+const depositValue = ref("");
 
 const checkIfTripExists = async (slug = "") => {
     try {
@@ -112,6 +120,40 @@ async function savePackageData(payload: any = {}) {
     }
 }
 
+const fetchDepositAmount = async () => {
+    try {
+        const response = await getDepositAmount(generalTrip.value.slug);
+        depositType.value = response.data.data.deposit_type;
+        depositValue.value = response.data.data.deposit_value;
+        packageStore.globalDepositValue = response.data.data.global_deposit_value;
+        packageStore.setOldDepositData(depositType.value, depositValue.value);
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+const oldDepositData = {
+    type: "",
+    value: "",
+};
+const setOldDepositData = (type, value) => {
+    oldDepositData.value = {
+        type: type,
+        value: value,
+    };
+};
+
+watch(
+    () => depositType.value,
+    (newValue) => {
+        if (newValue === oldDepositData.value.type) {
+            depositValue.value = oldDepositData.value.value;
+        } else {
+            depositValue.value = "";
+        }
+    },
+);
+
 onMounted(() => {
     // Initialize package type when component mounts
     initializePackageType();
@@ -202,7 +244,16 @@ onBeforeUnmount(() => {
             ref="multiPackageRef"
         />
 
-
+        <div class="border-b border-base-30 mt- my-6"></div>
+        <TripDepositAmout
+            v-model:depositType="depositType"
+            v-model:depositValue="depositValue"
+            v-model:globalDepositValue="packageStore.globalDepositValue"
+            :currency="packageStore.currency"
+            :priceError="priceError"
+            :isDepositPaymentEnabled="store.companyProfile.accept_deposit_payment"
+            :hasDepositPaymentFeature="useAuth.user.plansAndUsages.deposit_payment"
+        />
     </div>
 </template>
 

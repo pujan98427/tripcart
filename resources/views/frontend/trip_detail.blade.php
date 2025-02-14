@@ -114,7 +114,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                             />
                         </div>
                     </div>
-                
+
 
                 @php
                 $hasTripDescription =
@@ -148,7 +148,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                                 title=""
                                 page="trip_description"
                             />
-                           
+
                         </section>
                     @endif
 
@@ -178,12 +178,12 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                             />
                         </section>
                     @endif
-                    <section
-                            id="packages"
-                            class="packages lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                        <x-package />
-                    </section>
+{{--                    <section--}}
+{{--                            id="packages"--}}
+{{--                            class="packages lg:mb-16 mb-8 scroll-mt-16"--}}
+{{--                        >--}}
+{{--                        <x-package />--}}
+{{--                    </section>--}}
                     @if ($dates && count($dates["dates"]) > 0 && $tripType != "single day")
                         <section
                             id="availability"
@@ -519,11 +519,11 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                     <div class="flex items-center justify-between">
                         <div class="">
                             <label class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">
-                                <span x-text="category.label"></span> 
+                                <span x-text="category.label"></span>
                                 <template x-if="category.age_group">
                                     <span>
                                         (<span x-text="category.age_group"></span>)
-                                        
+
                                     </span>
                                 </template>
                                 <template x-if="category.description">
@@ -538,7 +538,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                                     </span>
                                 </span>
                                 </template>
-                            
+
                             </label>
                             <template x-if="pCategories[category.label.replaceAll(' ', '')]">
                                 <span class="text-tc_xs block">
@@ -783,7 +783,7 @@ $tripTitle = $trip['title']. ($trip['type'] == "single day" ?''  : ' - '. $trip[
                     const normalizedLabel = label.replaceAll(' ', '');
                     if (this.counterEvent[normalizedLabel] !== undefined) {
                         this.counterEvent[normalizedLabel] = value;
-                        this.animating = true; 
+                        this.animating = true;
                         setTimeout(() => {
                             this.animating = false;
                         }, 300);

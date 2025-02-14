@@ -367,9 +367,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >The title shown on the tour listing to differentiate packages.</ToolTip
                                         >
                                     </span>
                                     </div>
@@ -401,9 +399,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >A short tag above the package name to highlight recommendations or special features. For example, Most Popular, Recommended, etc.</ToolTip
                                         >
                                     </span>
                                     </div>
@@ -435,9 +431,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >Set this package as the default option when users browse.</ToolTip
                                         >
                                     </span>
                                     </div>
@@ -487,9 +481,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >The actual booking cost, shown next to the Crossed Price to highlight discounts.</ToolTip
                                         >
                                     </span>
                                         </div>
@@ -528,9 +520,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >The original, higher price that appears crossed out to indicate a discount.</ToolTip
                                         >
                                     </span>
                                         </div>
@@ -569,9 +559,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >Number of persons required for the package.</ToolTip
                                         >
                                     </span>
                                         </div>
@@ -839,10 +827,7 @@ defineExpose({
                                                 class="!z-[99999]"
                                                 :center-mode="true"
                                                 :bottom-mode="true"
-                                            >You can set multiple dates to
-                                                specify when this tour is
-                                                unavailable for
-                                                booking.</ToolTip
+                                            >Key features or selling points that make this package stand out.</ToolTip
                                             >
                                         </span>
                                         </div>
@@ -875,9 +860,7 @@ defineExpose({
                                             class="!z-[99999]"
                                             :center-mode="true"
                                             :bottom-mode="true"
-                                        >You can set multiple dates to
-                                            specify when this tour is
-                                            unavailable for booking.</ToolTip
+                                        >A detailed overview, including itinerary, inclusions, and essential travel information.</ToolTip
                                         >
                                     </span>
                                     </div>

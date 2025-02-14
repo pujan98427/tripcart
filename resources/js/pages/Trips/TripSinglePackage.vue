@@ -26,19 +26,14 @@ import {
 import { useEventBus } from "@/eventBus";
 import RadioToggle from "@/components/RadioToggle.vue";
 import { useAccountStore } from "@/store/account.store";
-import { getDepositAmount } from "@/services/trip";
-import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import { getFeature } from "@/services/features";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import TripDepositAmout from "./TripDepositAmout.vue";
 import { usePackageStore } from "@/store/usePackageStore.js";
 
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack, pricing, dates, depositType, depositValue } = storeToRefs(useTrip);
+const { generalTrip, tripCheckerStack, pricing, dates } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -204,39 +199,6 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-const fetchDepositAmount = async () => {
-    try {
-        const response = await getDepositAmount(generalTrip.value.slug);
-        depositType.value = response.data.data.deposit_type;
-        depositValue.value = response.data.data.deposit_value;
-        packageStore.globalDepositValue = response.data.data.global_deposit_value;
-        packageStore.setOldDepositData(depositType.value, depositValue.value);
-    } catch (error) {
-        console.log(error);
-    }
-};
-
-const oldDepositData = {
-    type: "",
-    value: "",
-};
-const setOldDepositData = (type, value) => {
-    oldDepositData.value = {
-        type: type,
-        value: value,
-    };
-};
-watch(
-    () => depositType.value,
-    (newValue) => {
-        if (newValue === oldDepositData.value.type) {
-            depositValue.value = oldDepositData.value.value;
-        } else {
-            depositValue.value = "";
-        }
-    },
-);
-
 const store = useAccountStore();
 
 async function getFeatures() {
@@ -255,7 +217,6 @@ onMounted(async () => {
     await getCurrencies();
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
-    await packageStore.fetchDepositAmount(generalTrip.value.slug);
 });
 
 onUnmounted(() => {
@@ -992,23 +953,6 @@ const currentPackageCategory = ref(0);
                 </template>
             </template>
         </div>
-
-        <!-- // Deposit Payment -->
-
-        <div class="border-b border-base-30 mt- my-6"></div>
-        <TripDepositAmout
-            v-model:depositType="depositType"
-            v-model:depositValue="depositValue"
-            v-model:globalDepositValue="packageStore.globalDepositValue"
-            :currency="packageStore.currency"
-            :priceError="priceError"
-            :isDepositPaymentEnabled="
-                store.companyProfile.accept_deposit_payment
-            "
-            :hasDepositPaymentFeature="
-                useAuth.user.plansAndUsages.deposit_payment
-            "
-        />
     </div>
 </template>
 <style scoped>
