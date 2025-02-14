@@ -4,26 +4,45 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TripSinglePackage from "./TripSinglePackage.vue";
 import TripMultiPackage from "./TripMultiPackage.vue";
 import {usePackageStore} from "@/store/usePackageStore";
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, onBeforeUnmount, ref } from "vue";
 import { useEventBus } from "@/eventBus";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
-import { saveMultiPackages } from "@/services/trip";
+import { checkTripExists, fetchPackageType, saveMultiPackages } from "@/services/trip";
+import { useRouter } from "vue-router";
 
+const router = useRouter();
 const toast = createToaster();
 const packageStore = usePackageStore();
 const useTrip = useTripStore();
 const { tripCheckerStack, generalTrip } = storeToRefs(useTrip);
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
+const checkIfTripExists = async (slug = "") => {
+    try {
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 // Add ref to multiPackage component
 const multiPackageRef = ref();
 
 // Function to initialize package type
-function initializePackageType() {
+async function initializePackageType() {
+    const response = await fetchPackageType(generalTrip.value.slug);
     // Check if trip has multiple packages
-    if (generalTrip.value?.packages?.length > 0) {
+    if (response.data.data.type === 'multiple') {
         packageStore.packageType = 'multiple';
     } else {
         packageStore.packageType = 'single';
@@ -63,15 +82,16 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
 // Add save function for multi package
 async function saveMultiPackage() {
     try {
+        console.log(multiPackageRef.value);
         if (!multiPackageRef.value?.tourPackages) {
             throw new Error('Tour packages data not available');
         }
-        
+
         const response = await saveMultiPackages(
-            generalTrip.value.slug, 
+            generalTrip.value.slug,
             multiPackageRef.value.tourPackages
         );
-        
+
         if (response.status === 200) {
             emitEvent("tripSavedEventHandler");
         }
@@ -103,7 +123,7 @@ onMounted(() => {
     });
 });
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
         savePackageData();
@@ -177,7 +197,7 @@ onUnmounted(() => {
         </div>
 
         <TripSinglePackage v-if="packageStore.packageType === 'single'" />
-        <TripMultiPackage 
+        <TripMultiPackage
             v-if="packageStore.packageType === 'multiple'"
             ref="multiPackageRef"
         />

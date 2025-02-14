@@ -82,7 +82,6 @@ const navigation = ref([
 async function fetchPackages() {
     try {
         const response = await fetchMultiPackages(generalTrip.value.slug);
-        console.log(response);
         if (response.data.data) {
             tourPackages.value = response.data.data;
         }
@@ -445,14 +444,14 @@ defineExpose({
                                     <div class="flex-1">
                                     <span class="inline-flex items-center">
                                         <input
-                                            :id="`make-this-default${index}`"
+                                            :id="`make-this-default${packageIndex}`"
                                             v-model="tourPackage.general.is_default"
                                             class="hidden simple-checkbox"
                                             type="checkbox"
                                             @click="handleDefaultPackageChange"
                                         />
                                         <label
-                                            :for="`make-this-default${index}`"
+                                            :for="`make-this-default${packageIndex}`"
                                             class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                         ></label>
                                     </span>
@@ -620,7 +619,7 @@ defineExpose({
                                             <SwitchToggle
                                                 v-model="priceCategory.is_group_discount_enabled"
                                                 label="Group Discount"
-                                                @update:model-value="populateDiscountField(index, categoryIndex)"
+                                                @update:model-value="populateDiscountField(packageIndex, categoryIndex)"
                                             />
                                         </div>
                                     </div>
@@ -680,7 +679,7 @@ defineExpose({
                                                             type="number"
                                                             min="0"
                                                             placeholder="Unlimited"
-                                                            @update:model-value="updateDiscounts(index, categoryIndex, discountIndex)"
+                                                            @update:model-value="updateDiscounts(packageIndex, categoryIndex, discountIndex)"
                                                             v-numericOnly
                                                         />
                                                     </div>
@@ -725,14 +724,14 @@ defineExpose({
                                                                 v-model="discount.price"
                                                                 class="w-full border-transparent h-[42px]"
                                                                 type="number"
-                                                                @update:model-value="validateGroupDiscount(index, categoryIndex, discountIndex)"
+                                                                @update:model-value="validateGroupDiscount(packageIndex, categoryIndex, discountIndex)"
                                                                 v-numericOnly
                                                             />
 
                                                         </div>
                                                         <button
                                                             class="text-base-50 hover:text-alert-red/90"
-                                                            @click="removeGroupDiscount(index, categoryIndex, discountIndex)"
+                                                            @click="removeGroupDiscount(packageIndex, categoryIndex, discountIndex)"
                                                         >
                                                             <DeleteSvg />
                                                         </button>
@@ -755,7 +754,7 @@ defineExpose({
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap:4 md:gap-10"
                                 >
-                                    <div class="max-w-[320px]">
+                                    <div class="max-w-[320px] w-full">
                                         <div
                                             class="basis-[165px] inline-flex items-center gap-1.5"
                                         >
@@ -848,7 +847,7 @@ defineExpose({
                                         </span>
                                         </div>
                                         <div
-                                            class="mt-4 border-t border-base-20 pt-2"
+                                            class="mt-4 border-t border-base-20 pt-2 multipackage-editor highlight"
                                         >
                                             <Editor
                                                 :note="tourPackage.details.highlights"
@@ -882,7 +881,7 @@ defineExpose({
                                         >
                                     </span>
                                     </div>
-                                    <div class="mt-4 border-t border-base-20 pt-2">
+                                    <div class="mt-4 border-t border-base-20 pt-2 multipackage-editor">
                                         <Editor
                                             :note="tourPackage.details.description"
                                             @saveNote="(data) => (tourPackage.details.description = data)"
@@ -896,7 +895,7 @@ defineExpose({
                 </div>
                 <button
                     class="text-base-50 hover:text-alert-red/90 mt-6"
-                    @click="removeTourPackage(index)"
+                    @click="removeTourPackage(packageIndex)"
                 >
                     <DeleteSvg />
                 </button>
@@ -937,5 +936,19 @@ defineExpose({
 
 .shadow-2 {
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+</style>
+<style>
+.multipackage-editor .codex-editor__redactor {
+    padding-bottom: 30px !important;
+
+}
+
+.multipackage-editor .editorx_body {
+    min-height: 200px;
+}
+.highlight .ce-toolbar__actions.ce-toolbar__actions--opened {
+    right: 96%;
 }
 </style>

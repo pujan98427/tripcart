@@ -421,3 +421,6 @@ export async function saveMultiPackages($slug, packages) {
 export async function fetchMultiPackages($slug) {
     return await Api().get(`trip/${$slug}/packages`);
 }
+export async function fetchPackageType($slug) {
+    return await Api().get(`trip/${$slug}/get-package-type`);
+}

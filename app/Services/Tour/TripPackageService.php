@@ -19,19 +19,7 @@ class TripPackageService
     {
         try {
             DB::beginTransaction();
-
-            // Bulk delete existing data
-            $existingPriceIds = $trip->prices()->pluck('id')->toArray();
-            if (!empty($existingPriceIds)) {
-                TripGroupDiscount::where('discountable_type', TripPrice::class)
-                    ->whereIn('discountable_id', $existingPriceIds)
-                    ->delete();
-                $trip->prices()->delete();
-                Galleryable::whereIn('galleryable_id', $trip->packages->pluck('id'))
-                    ->where('galleryable_type', TripPackage::class)
-                    ->delete();
-                $trip->packages()->delete();
-            }
+            $this->bulkDeleteExistingData($trip);
 
             $tripPriceCategories = TripPriceCategory::query()
                 ->select('id', 'slug as key')
@@ -40,8 +28,6 @@ class TripPackageService
 
 
             // Prepare data for bulk insertion
-            $packages        = [];
-            $priceCategories = [];
             $groupDiscounts  = [];
 
             foreach ($packagesData as $packageData) {
@@ -107,6 +93,26 @@ class TripPackageService
             DB::rollBack();
             Log::error('Package save failed: '.$e->getMessage());
             return false;
+        }
+    }
+
+    /**
+     * @param  Trip  $trip
+     * @return void
+     */
+    public function bulkDeleteExistingData(Trip $trip): void
+    {
+        // Bulk delete existing data
+        $existingPriceIds = $trip->prices()->pluck('id')->toArray();
+        if (!empty($existingPriceIds)) {
+            TripGroupDiscount::where('discountable_type', TripPrice::class)
+                ->whereIn('discountable_id', $existingPriceIds)
+                ->delete();
+            $trip->prices()->delete();
+            Galleryable::whereIn('galleryable_id', $trip->packages->pluck('id'))
+                ->where('galleryable_type', TripPackage::class)
+                ->delete();
+            $trip->packages()->delete();
         }
     }
 }

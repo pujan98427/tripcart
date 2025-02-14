@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -10,7 +11,9 @@ class TripMultiPackageResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
+     * @param  Request  $request
      * @return array<string, mixed>
+     * @throws \JsonException
      */
     public function toArray(Request $request): array
     {
@@ -28,8 +31,8 @@ class TripMultiPackageResource extends JsonResource
                     'min_pax'                   => (int) $price->min_pax,
                     'max_pax'                   => $price->max_pax ? (int) $price->max_pax : null,
                     'is_selling_price_changed'  => (bool) $price->is_selling_price_changed,
-                    'is_group_discount_enabled' => (bool) $price->is_group_discount_enabled,
-                    'group_discounts'           => $price->group_discounts?->map(function ($discount) {
+                    'is_group_discount_enabled' => (bool) $price->has_group_discount,
+                    'group_discounts'           => $price->groupDiscounts?->map(function ($discount) {
                         return [
                             'min_person' => (int) $discount->min_person,
                             'max_person' => $discount->max_person ? (int) $discount->max_person : null,
@@ -39,11 +42,11 @@ class TripMultiPackageResource extends JsonResource
                 ];
             })->toArray(),
             'details'         => [
-                'gallery'     => $this->galleries->map(function ($image) {
+                'gallery'     => $this->galleries->map(function ($gallery) {
                     return [
-                        'id'        => $image->id,
-                        'thumbnail' => $image->thumbnail_url,
-                        'alt_text'  => $image->alt_text,
+                        'id'        => $gallery->image->id,
+                        'thumbnail' => GalleryService::getFullStorageImagePath($gallery->image->full_path),
+                        'alt_text'  => $gallery->image->alt_text,
                     ];
                 })->toArray(),
                 'highlights'  => $this->highlights ? json_decode($this->highlights, false, 512,

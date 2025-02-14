@@ -653,7 +653,7 @@ const currentPackageCategory = ref(0);
                                     v-if="
                                         price.groupDiscountEnabled &&
                                         index == 0 &&
-                                        groupSizeDiscountEnabled
+                                        packageStore.groupSizeDiscountEnabled
                                     "
                                     class="flex flex-col tablet-md:flex-row gap-4"
                                 >
