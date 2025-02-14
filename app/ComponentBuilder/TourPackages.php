@@ -62,11 +62,13 @@ class TourPackages extends ComponentBuilder
             $trips = $this->redisService->get("homepage-tour-list-$componentIndex");
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
+        $show_difficulty_level = $agency->custom_trip_infos->where('slug', 'difficulty')->first()?->status;
+        $show_destination_info = $agency->custom_trip_infos->where('slug', 'destination')->first()?->status;
         //user page block id retrieve to make each builder component index unique
         $discountRoundOff = $agency->getValue('round_off_discount');
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex', 'discountRoundOff')
+            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex', 'discountRoundOff', 'show_difficulty_level', 'show_destination_info')
         );
     }
 }
