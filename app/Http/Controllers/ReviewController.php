@@ -32,6 +32,29 @@ class ReviewController extends Controller
         }
     }
 
+    public function customerReviews(): JsonResponse
+    {
+        $reviews = [
+            [
+                'title' => 'TripAdvisor',
+                'slug' => 'tripadvisor',
+            ],
+            [
+                'title' => 'Google',
+                'slug' => 'google',
+            ],
+            [
+                'title' => 'Trustpilot',
+                'slug' => 'trustpilot',
+            ]
+        ];
+        $selectedReviews = ['tripadvisor','trustpilot'];
+        return response()->json([
+            'reviews' => $reviews,
+            // 'selectedReviews' => $selectedReviews,
+        ]);
+    }
+
     public function store(Request $request)
     {
         $this->validate($request, [
@@ -89,6 +112,7 @@ class ReviewController extends Controller
             'show_trustpilot_review' => $request->show_trustpilot_review??false,
             'trustpilot_business_url' => $request->trustpilot_business_url,
         ]);
+        ReviewRetrivalService::syncRatingReviews(userAgency());
         return response()->json([
             'message' => "Saved successfully"
         ], 200);

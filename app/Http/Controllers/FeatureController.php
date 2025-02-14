@@ -7,6 +7,7 @@ use App\Http\Resources\FeatureResource;
 use App\Models\Feature;
 use Illuminate\Support\Facades\Crypt;
 use App\Response\ApiResponse;
+use App\Services\Feature\BulkImportRedirectionService;
 use Illuminate\Http\Request;
 
 class FeatureController extends Controller
@@ -136,6 +137,7 @@ class FeatureController extends Controller
             'custom_css' => 'is_custom_css_enabled',
             'reCaptcha' => 'is_reCaptcha_enabled',
             'group_size' => 'is_group_size_enabled',
+            'cookie_consent' => 'is_cookie_consent_enabled',
         ];
 
         $dbField = $sections[$request->section] ?? null;
@@ -151,5 +153,65 @@ class FeatureController extends Controller
             return ApiResponse::error([], "Section not found");
         }
         return ApiResponse::success([], "Status updated successfully");
+    }
+
+    public function getBulkImportedRedirections(Request $request): \Illuminate\Http\JsonResponse
+    {
+        // Validate the request file
+        $request->validate([
+            'file' => 'required|mimes:csv,txt,text/csv|max:3072', // Limit file size to 3MB
+        ]);
+
+        $file = $request->file('file');
+        // Get the csv file data in required format
+        $csvData = BulkImportRedirectionService::parseCsv($file);
+        
+        if(empty($csvData)){
+            return response()->json(['error' => 'Invalid CSV file format.'], 422);
+        }
+        
+        // Validate the redirections in the csv file
+        $validatedRedirections = BulkImportRedirectionService::validateAllRedirections($csvData);
+        
+        // Valid redirections
+        $redirections = $validatedRedirections['redirections'];
+
+        // If there are any invalid redirections
+        $errorIndex = $validatedRedirections['errorIndex'];
+
+        // Remove the invalid redirections
+        if($errorIndex){
+            // removing the invalid redirections
+            foreach ($errorIndex as $index) {
+                unset($redirections[$index]);
+            }
+            $redirections = array_values($redirections); // Reindex the array
+        }
+        return response()->json(['data' => $redirections, 'message' => 'Ready to import successfully.'], 200);
+    }
+
+    public function saveBulkImportedRedirections(Request $request)
+    {
+        $redirections = $request->all();
+        $feature = auth()->user()->feature;
+        if(!$feature){
+            $feature = Feature::create([
+                'agency_id' => userAgency('id'),
+                'user_id' => auth()->id(),
+            ]);
+        }
+        foreach ($redirections as $redirection) {
+            $feature->redirections()->create([
+                'agency_id' => userAgency('id'),
+                'feature_id' => $feature->id,
+                'from' => $redirection['from'],
+                'to' => $redirection['to'],
+                'type' => json_encode([
+                    'name' => $redirection['type']['name'],
+                    'value' => $redirection['type']['value'],
+                ]),
+            ]);
+        }
+        return response()->json(['data' => $redirections, 'message' => 'Imported successfully.'], 200);
     }
 }

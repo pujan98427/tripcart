@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PageSeoSettingType;
+use App\Models\Client\ClientUser;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
@@ -52,5 +53,17 @@ class PageSeoSetting extends Model
     public function scopeFilterByHome($query)
     {
         return $query->where('seoable_type', Home::class);
+    }
+    public function scopeFilterByPost($query)
+    {
+        return $query->where('seoable_type', Post::class);
+    }
+    public function scopeFilterByClientUser($query)
+    {
+        return $query->where('seoable_type', ClientUser::class);
+    }
+    public function scopeFilterByTrip($query)
+    {
+        return $query->where('seoable_type', Trip::class);
     }
 }

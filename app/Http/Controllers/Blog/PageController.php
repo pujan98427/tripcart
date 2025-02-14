@@ -186,4 +186,16 @@ class PageController extends Controller
             'customFormId'   => $customFormFields->first()->custom_form_id,
         ], 'Fetched successfully');
     }
+
+    public function getCustomerReview(Request $request)
+    {
+        $view = '';
+        if($request->has('slugs') && $request->slugs){
+            $selectedReviews = $request->slugs;
+            $view = view("frontend.reviews.customer-review", compact('selectedReviews'))->render();
+        }
+        return ApiResponse::success([
+            'customerReviewHtml' => $view,
+        ], 'Fetched successfully');
+    }
 }

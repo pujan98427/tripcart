@@ -22,11 +22,12 @@ class DepositAmount extends Component
     public $trip;
     public $paymentOption;
     public $paymentMethod;
-
-    public function mount(Trip $trip, $currency, $defaultConsent)
+    public $checkoutMessage=null;
+    public function mount(Trip $trip, $currency, $defaultConsent, $checkoutMessage=null)
     {
         $this->trip = $trip;
         $this->currency = $currency;
+        $this->checkoutMessage = $checkoutMessage;
         $this->setDepositValue();
         $defaultGateway = null;
         if ($defaultConsent && $defaultConsent->payment_gateway_id) {

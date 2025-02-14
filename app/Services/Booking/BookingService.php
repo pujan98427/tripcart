@@ -78,6 +78,7 @@ class BookingService extends SetterService
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
         static::travellers($booking);
+        static::duePaymentReminder($booking);
 
         return $booking;
     }
@@ -178,6 +179,24 @@ class BookingService extends SetterService
                 'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
                 'nationality' => $traveller['nationality']
             ]);
+        }
+    }
+    private static function duePaymentReminder(Booking $booking): void
+    {
+        if(!$booking->is_payment_settled && $booking->deposit_amount > 0){
+            if($booking->agency->accept_deposit_payment){
+                $remaining_days = $booking->starts_at->diffInDays(now());
+                $due_payment_reminder = $booking->agency->due_payment_reminder;
+                $isMailSendable = $remaining_days <= $due_payment_reminder && $remaining_days > 0;
+                if($isMailSendable){
+                    DB::table('email_status')->insert([
+                        'mailable_id' => $booking->id,
+                        'mailable_type' => 'due_payment_reminder',
+                        'sent_at' => now(),
+                        'email' => $booking->travellers->first()->email,
+                    ]);
+                }
+            }
         }
     }
 

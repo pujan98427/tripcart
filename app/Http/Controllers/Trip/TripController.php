@@ -66,9 +66,10 @@ class TripController extends Controller
         ], 200);
     }
 
-    public function basicList(){
+    public function basicList()
+    {
         try {
-            $trips = Trip::filterByUserAgency()->select('name', 'slug')->where('is_published',1)->where('is_active',1)->where('initial_factory',0)->orderBy('name')->get();
+            $trips = Trip::filterByUserAgency()->select('name', 'slug')->where('is_published', 1)->where('is_active', 1)->where('initial_factory', 0)->orderBy('name')->get();
             return ApiResponse::success($trips);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
@@ -105,15 +106,15 @@ class TripController extends Controller
             $validatedData['is_published'] = booleanValToNum($request->is_published);
             if ($request->has('destinations')) {
                 $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
-                if(count($destinations)){
+                if (count($destinations)) {
                     $destinationIds = [];
-    
+
                     foreach ($destinations as $destination) {
                         $destiny = TripDestination::where('name', $destination)->where(
                             'agency_id',
                             userAgency('id')
                         )->first();
-    
+
                         if (isset($destiny->id)) {
                             $destinationIds[] = $destiny->id;
                         } else {
@@ -125,7 +126,7 @@ class TripController extends Controller
                         }
                         $trip->destinations()->sync($destinationIds);
                     }
-                }else{
+                } else {
                     $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
                     foreach ($savedTripDestinationIds as $tripDestinationTripId) {
                         TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where(
@@ -290,7 +291,7 @@ class TripController extends Controller
         $this->redisService->flushAll('homepage-destination-list');
         $this->redisService->flushAll('homepage-tour-list');
 
-        return ApiResponse::noContent();
+        return ApiResponse::success([], 'Trips deleted successfully');
     }
 
     public function saveTripExtraService($trip_slug)
@@ -542,7 +543,10 @@ class TripController extends Controller
             'accept_deposit_payment' => $request->acceptDepositPayment,
             'deposit_type' => $request->depositType,
             'deposit_value' => $request->depositValue,
+            'due_payment_reminder' => (int)$request->duePaymentReminder,
+            'checkout_message' => $request->checkoutMessage,
+            'deposit_for_late_bookings' => $request->depositForLateBookings,
         ]);
-        return ApiResponse::success([], 'Deposit payment settings saved successfully');
+        return ApiResponse::success([], 'Deposit payment settings saved successfully.');
     }
 }
