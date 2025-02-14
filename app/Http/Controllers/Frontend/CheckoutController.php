@@ -194,7 +194,9 @@ class CheckoutController extends Controller
             ->where('trip_room_settings.status', 1)
             ->get();
         BookingService::getCodeBasedOnSymbol($request->currency);
-
+        $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function($query){
+            $query->whereNull('end_date')->orWhere('end_date', '>', Carbon::now());
+        })->count();
         $checkoutMessage = null;
         $isDepositBooking = (boolean)$agency->deposit_for_late_bookings;
         if($agency->accept_deposit_payment){
@@ -205,7 +207,7 @@ class CheckoutController extends Controller
                 $isDepositBooking = true;
             }
         }
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage','isDepositBooking'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys','checkoutMessage','isDepositBooking','coupon_count'));
     }
 
     public function store(StoreBookingRequest $request)
