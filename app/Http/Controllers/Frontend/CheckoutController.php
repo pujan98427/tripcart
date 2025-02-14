@@ -198,9 +198,8 @@ class CheckoutController extends Controller
         $checkoutMessage = null;
         $isDepositBooking = (boolean)$agency->deposit_for_late_bookings;
         if($agency->accept_deposit_payment){
-            $remaining_days = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->diffInDays(now());
-            $isWithinDuePaymentRange = $remaining_days <= $agency->due_payment_reminder && $remaining_days > 0;
-            if(!$isWithinDuePaymentRange){
+            $duePaymentDay = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays(7);
+            if(!$duePaymentDay->isPast()){
                 $duePaymentDate = Carbon::createFromFormat('d M, Y (D)', $tripDates['start'])->subDays($agency->due_payment_reminder)->format('F d, Y');
                 $checkoutMessage = str_replace('{due_date}', "<b>{$duePaymentDate}</b>", $agency->checkout_message);
                 $isDepositBooking = true;

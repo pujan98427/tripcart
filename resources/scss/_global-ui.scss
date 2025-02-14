@@ -39,6 +39,25 @@ textarea:not(.openInput) {
     }
 }
 
+.radio-hidden-toggle {
+
+    label {
+        @apply outline-none transition-all;
+        box-shadow:
+                0px 0px 0px 4px transparent,
+                0px 1px 2px 0px rgba(42, 133, 255, 0) !important;
+    }
+
+    input:checked + label,
+    input:focus + label,
+    input:focus-visible + label {
+        @apply border-primary-100 outline-none;
+        box-shadow:
+            0px 0px 0px 4px #dceafc,
+            0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
+    }
+}
+
 button {
     @apply font-semibold;
 }
