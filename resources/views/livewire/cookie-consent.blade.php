@@ -1,4 +1,4 @@
-<div >
+<div>
     @if (! is_null($consentMessage) && $consentMessage !== "")
         <div
             x-data="cookieConsent"
@@ -8,9 +8,9 @@
             class="bg-white fixed bottom-0 left-0 right-0 z-50 shadow-[0px_-12px_24px_0px_#00000014]"
         >
             <div
-                class="container-1320 mx-auto flex sm:flex-row flex-col sm:items-center sm:justify-between py-4 gap-4 sm:gap-14"
+                class="container-1320 mx-auto flex sm:flex-row flex-col sm:items-center sm:justify-center py-4 gap-4 sm:gap-14"
             >
-                <p class="text-sm text-center sm:flex-1">
+                <p class="text-sm">
                     {{ $consentMessage }}
                     @if ($pageName)
                         <a
@@ -37,23 +37,29 @@
                         state: Alpine.$persist('unknown').as('cookieConsent'),
                         lastActionTime:
                             Alpine.$persist(null).as('cookieConsentTime'),
-    
+
                         init() {
                             this.checkConsentStatus();
                             this.dispatchEvent();
                         },
-    
+
                         checkConsentStatus() {
-                            if (this.lastActionTime && this.state !== 'unknown') {
+                            if (
+                                this.lastActionTime &&
+                                this.state !== 'unknown'
+                            ) {
                                 try {
                                     const actionDate = new Date(
                                         this.lastActionTime,
                                     );
                                     const currentDate = new Date();
-    
+
                                     // For production: use days
-                                    const daysDifference = Math.floor((currentDate - actionDate) / (1000 * 60 * 60 * 24));
-    
+                                    const daysDifference = Math.floor(
+                                        (currentDate - actionDate) /
+                                            (1000 * 60 * 60 * 24),
+                                    );
+
                                     if (daysDifference >= 59) {
                                         this.resetState();
                                     }
@@ -66,18 +72,18 @@
                                 }
                             }
                         },
-    
+
                         resetState() {
                             this.state = 'unknown';
                             this.lastActionTime = null;
                         },
-    
+
                         handleAction(newState) {
                             this.state = newState;
                             this.lastActionTime = new Date().toISOString();
                             this.dispatchEvent();
                         },
-    
+
                         // Controls visibility of the banner
                         dialogue: {
                             ['x-show']() {
@@ -102,35 +108,35 @@
                                 return 'transform translate-y-full opacity-0';
                             },
                         },
-    
+
                         accept: {
                             ['@click']() {
                                 this.handleAction('accepted');
                             },
                         },
-    
+
                         decline: {
                             ['@click']() {
                                 this.handleAction('declined');
                             },
                         },
-    
+
                         dispatchEvent() {
                             const detail = {
                                 state: this.state,
                                 lastActionTime: this.lastActionTime,
                             };
-    
+
                             window.dispatchEvent(
                                 new CustomEvent('cookieConsent', { detail }),
                             );
                         },
                     }));
                 });
-    
+
                 window.addEventListener('cookieConsent', (event) => {
                     const { state, lastActionTime } = event.detail;
-                    
+
                     switch (state) {
                         case 'accepted':
                             // Handle accepted state
@@ -146,5 +152,4 @@
             </script>
         @endpush
     @endif
-
 </div>

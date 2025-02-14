@@ -224,7 +224,7 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
-                activeRoutes: ["booking-report","single-booking-report"],
+                activeRoutes: ["booking-report", "single-booking-report"],
             },
             {
                 label: "Custom Booking",
@@ -248,13 +248,13 @@ const allMenuItems = [
         label: "Customers",
         icon: UserSvg,
         to: { name: "customers" },
-       },
-       {
+    },
+    {
         type: "LEVEL_1",
         label: "Custom Payment",
         icon: PieChartSvg,
         to: { name: "custom-payment" },
-        activeRoutes: ["custom-payment-create","custom-payment-update"],
+        activeRoutes: ["custom-payment-create", "custom-payment-update"],
     },
     {
         type: "LEVEL_1",
@@ -368,6 +368,7 @@ const allMenuItems = [
             "custom-scripts",
             "redirection",
             "custom-css",
+            "import",
         ],
         submenu: [
             {
@@ -404,6 +405,14 @@ const allMenuItems = [
                 to: { name: "form" },
                 title: "Tools",
                 description: "Manage tools and features",
+                onboarding: false,
+            },
+            {
+                label: "Import",
+                icon: false,
+                to: { name: "import" },
+                title: "Import",
+                description: "",
                 onboarding: false,
             },
         ],
@@ -815,14 +824,15 @@ onBeforeMount(() => {
         @apply relative;
 
         &:before {
-            content: '';
+            content: "";
             position: absolute;
             height: 14px;
             width: 14px;
             top: calc(50% - 2px);
             transform: translateY(-50%);
             left: -21px;
-            background: url("data:image/svg+xml,%3Csvg width='16' height='8' viewBox='0 0 16 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.68011 1.01891C2.22909 3.6471 5.79766 8.43378 15.6801 6.55489' stroke='%23DBE9F4' stroke-width='2'/%3E%3C/svg%3E%0A") no-repeat 50% 50%/100% auto;
+            background: url("data:image/svg+xml,%3Csvg width='16' height='8' viewBox='0 0 16 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.68011 1.01891C2.22909 3.6471 5.79766 8.43378 15.6801 6.55489' stroke='%23DBE9F4' stroke-width='2'/%3E%3C/svg%3E%0A")
+                no-repeat 50% 50%/100% auto;
         }
     }
 }
