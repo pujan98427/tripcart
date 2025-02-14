@@ -152,32 +152,6 @@
                         <x-button class="px-6 py-2.5">Load More...</x-button>
                     </div>
                 </div>
-
-                <style>
-                    .testimonial-container {
-                        position: relative;
-                        overflow: hidden;
-                        height: 694px; /* Adjust height as needed */
-                    }
-
-                    .testimonial-list {
-                        animation: scroll 30s linear infinite;
-                    }
-
-                    @keyframes scroll {
-                        0% {
-                            transform: translateY(0%);
-                        }
-                        100% {
-                            transform: translateY(-50%);
-                        }
-                    }
-
-                    .testimonial-item {
-                        flex: none;
-                        min-height: 100%;
-                    }
-                </style>
             </div>
         </div>
     </div>
