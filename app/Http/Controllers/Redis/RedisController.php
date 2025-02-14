@@ -53,11 +53,12 @@ class RedisController extends Controller
 
         $nextPage = $reviews->currentPage() + 1;
         $hasMorePages = $reviews->hasMorePages();
-
+        $averageRating = ceil(RatingReview::average('rating') * 10) / 10;
         return response()->json([
             'reviews' => RatingReviewResource::collection($reviews),
             'next_page' => $hasMorePages ? $nextPage : null,
-            'has_more_pages' => $hasMorePages
+            'has_more_pages' => $hasMorePages,
+            'average_rating' => $averageRating
         ]);
     }
 }
