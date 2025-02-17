@@ -13,7 +13,7 @@ export const useImportStore = defineStore("useImportStore", {
         allTours: null,
         tourCount: 0,
 
-        batchSize: 5,
+        batchSize: 3,
         importType: null,
         step: 1,
         importTime: null,
@@ -167,7 +167,7 @@ export const useImportStore = defineStore("useImportStore", {
 
         async dispatchTourImport() {
             const trips = this.allTours;
-            const batchSize = 5;
+            const batchSize = this.batchSize;
 
             for (let i = 0; i < trips.length; i += batchSize) {
                 const batch = trips.slice(i, i + batchSize);
