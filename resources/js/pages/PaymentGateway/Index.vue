@@ -325,25 +325,25 @@ function selectThisImage(image, socialType = null) {
                                 class="border-t border-base-30"
                             ></div>
                             <!-- v-if="!authStore.user.plansAndUsages.booking_fee" -->
-                         
-                            <div class="absolute inset-0 top-2.5 bg-white/60 z-[9997]"   v-if="
+
+                            <div
+                                class="absolute inset-0 top-2.5 bg-white/60 z-[9997]"
+                                v-if="
                                     paymentGateway.type == 'custom_booking_link'
-                                ">
-                                <div
-                                    class="max-w-[636px] ml-auto"
-                                >
+                                "
+                            >
+                                <div class="max-w-[636px] ml-auto">
                                     <div
-                                        class="  p-4 border bg-[#FFF8F0] border-alert-yellow rounded-lg [box-shadow:_0px_12px_24px_0px_#00000014]"
+                                        class="p-4 border bg-[#FFF8F0] border-alert-yellow rounded-lg [box-shadow:_0px_12px_24px_0px_#00000014]"
                                     >
-                                        Upgrade your plan to access the Custom Booking Link feature.
+                                        Upgrade your plan to access the Custom
+                                        Booking Link feature.
                                         <router-link
-                                                            :to="{ name: 'plans' }"
-                                                            class="basis-[133px] ml-2 align-middle underline underline-offset-4 hover:underline-offset-[6px] hover:opacity-90 text-alert-yellow text-sm rounded  font-semibold"
-                                                        >
-                                                        Select a Plan
-                                                        </router-link>
-                                    
-                                        
+                                            :to="{ name: 'plans' }"
+                                            class="basis-[133px] ml-2 align-middle underline underline-offset-4 hover:underline-offset-[6px] hover:opacity-90 text-alert-yellow  rounded font-semibold"
+                                        >
+                                            Select a Plan
+                                        </router-link>
                                     </div>
                                 </div>
                             </div>
