@@ -74,6 +74,7 @@ return [
     'allowed_booking_fee_size_to_trial_access' => env('ALLOWED_BOOKING_FEE_SIZE_TO_TRIAL_ACCESS', 1),
     'allowed_discount_coupon_trial_access' => env('ALLOWED_DISCOUNT_COUPON_TRAIL_ACCESS', 1),
     'allowed_custom_payment_trial_access' => env('ALLOWED_CUSTOM_PAYMENT_TRAIL_ACCESS', 1),
+    'allowed_custom_booking_link_trial_access' => env('ALLOWED_CUSTOM_BOOKING_LINK_TRAIL_ACCESS', 1),
     /**
      * Tripcart user expired days
      */

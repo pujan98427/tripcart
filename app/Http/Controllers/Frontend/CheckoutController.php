@@ -197,6 +197,7 @@ class CheckoutController extends Controller
         $coupon_count = Coupon::where('agency_id', $agency->id)->where('status', 1)->where(function($query){
             $query->whereNull('end_date')->orWhere('end_date', '>', Carbon::now());
         })->count();
+
         $checkoutMessage = null;
         $isDepositBooking = (boolean)$agency->deposit_for_late_bookings;
         if($agency->accept_deposit_payment){
