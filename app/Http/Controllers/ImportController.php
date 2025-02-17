@@ -7,6 +7,7 @@ use App\Models\Gallery;
 use App\Models\Galleryable;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
@@ -55,6 +56,31 @@ class ImportController extends Controller
                     $postData->author_id = auth()->id();
                     $postData->description = json_encode($parsedBlocks);
                     $postData->save();
+
+                    /**
+                     * SEO Meta
+                     */
+                    $postData->seoSetting()->create([
+                        'title' => $post['meta_title'] ?? $title,
+                        'description' => $post['meta_description'] ?? '',
+                    ]);
+
+                    /**
+                     * Attach category
+                     */
+                    $categories = [];
+                    $categoryTitles = data_get($post, 'category_titles', []);
+                    foreach ($categoryTitles as $title) {
+                        $category = PostCategory::firstOrCreate(
+                            ['title' => $title],
+                            ['slug' => Str::slug($title)],
+                            ['user_id' => auth()->id(), 'agency_id' => userAgency('id')]
+                        );
+                        $categories[] = $category->id;
+                    }
+                    if ($categories) {
+                        $postData->postCategories()->sync($categories);
+                    }
 
                     /**
                      * Attach cover image to the post
