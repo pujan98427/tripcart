@@ -121,6 +121,7 @@ class TripResource extends JsonResource
             'difficulty_level'   => $this->difficultyLevel,
             'is_published'       => $this->is_published,
             'group_size_titles'  => $trip_group_size_titles,
+            'custom_booking_link' => $this->customBookingLink,
         ];
     }
 

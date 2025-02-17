@@ -107,6 +107,7 @@ class AgencySubscriptionResource extends JsonResource
                 'booking-fee',
                 'discount-coupon',
                 'custom-payment',
+                'custom-booking-link'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', data_get($feature, 'slug')) . "_size";

@@ -19,6 +19,8 @@ class TripBookingWidget extends Component
     public $review_count;
     public $rating_value;
     public $whatsapp_info;
+    public $show_custom_booking_link = false;
+    public $custom_booking_link;
 
     public $isChooseDateButtonEnabled = false;
 
@@ -37,6 +39,7 @@ class TripBookingWidget extends Component
         $rating_value,
         $preview = false,
         $contact_numbers,
+        $customBookingLink = null,
     ): void {
         $this->isChooseDateButtonEnabled      = $isChooseDateButtonEnabled;
         $this->tripType                       = $tripType;
@@ -57,6 +60,10 @@ class TripBookingWidget extends Component
         $this->whatsapp_info = $contact_numbers->where('type', 'whatsapp')->first();
         if ($this->whatsapp_info) {
             $this->whatsapp_info->whatsapp_link = 'https://api.whatsapp.com/send?phone=' . $this->whatsapp_info->number . ($this->whatsapp_info->initial_message ? '&text=' . $this->whatsapp_info->initial_message : '');
+        }
+        if ($customBookingLink) {
+            $this->show_custom_booking_link = true;
+            $this->custom_booking_link = $customBookingLink;
         }
     }
 

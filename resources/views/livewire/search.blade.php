@@ -504,7 +504,7 @@
                            
                         </div>
                         <h1 class="text-tc_4xl mt-4 page-title">
-                            {{ $title }}
+                            {{ issetVal(isset($seoMataHeaders["title"]) && $seoMataHeaders["title"] ? $seoMataHeaders["title"]: $title) }}
                         </h1>
                         <div class="mt-4 description">
                             {{--                            <x-single-editor-description :content="$description" /> --}}
