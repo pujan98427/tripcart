@@ -70,16 +70,18 @@ class ImportController extends Controller
                      */
                     $categories = [];
                     $categoryTitles = data_get($post, 'category_titles', []);
-                    foreach ($categoryTitles as $title) {
-                        $category = PostCategory::firstOrCreate(
-                            ['title' => $title],
-                            ['slug' => Str::slug($title)],
-                            ['user_id' => auth()->id(), 'agency_id' => userAgency('id')]
-                        );
-                        $categories[] = $category->id;
-                    }
-                    if ($categories) {
-                        $postData->postCategories()->sync($categories);
+                    if (!blank($categoryTitles)) {
+                        foreach ($categoryTitles as $title) {
+                            $slug = Str::slug($title);
+                            $category = PostCategory::firstOrCreate(
+                                ['slug' => $slug, 'agency_id' => userAgency('id')],
+                                ['title' => $title, 'user_id' => auth()->id()]
+                            );
+                            $categories[] = $category->id;
+                        }
+                        if ($categories) {
+                            $postData->postCategories()->sync($categories);
+                        }
                     }
 
                     /**
