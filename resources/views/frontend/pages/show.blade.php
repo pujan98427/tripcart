@@ -167,21 +167,31 @@
 @push("scripts")
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script>
-    let page = 1;
+    let page = 2;
+    let hasMorePages = true;
     function loadMoreReviews() {
-        const url = `{{ route('reviews.loadmore') }}?page=${page + 1}`;
+        if (!hasMorePages) {
+            return;
+        }
+        const url = `{{ route('reviews.loadmore') }}`;
         let loadMoreBtn = document.getElementById("load-more-btn");
         let reviewsContainer = document.getElementById("reviews-container");
 
-        axios.get(url)
+        axios.get(url, {
+                params: {
+                    type: 'google',
+                    page: page
+                }
+            })
             .then(response => {
                 if (response.data.html) {
                     reviewsContainer.insertAdjacentHTML('beforeend', response.data.html);
                 }
-                if (!response.data.has_more_pages) {
+                hasMorePages = response.data.has_more_pages;
+                if (!hasMorePages) {
                     loadMoreBtn.style.display = "none";
                 }
-                if (response.data.has_more_pages && response.data.next_page) {
+                if (hasMorePages && response.data.next_page) {
                     page = response.data.next_page;
                 }
             })

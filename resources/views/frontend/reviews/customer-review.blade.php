@@ -149,7 +149,7 @@
                         @endforeach
                     </div>
                     <div class="mt-12 text-center">
-                        <x-button onclick="loadMoreReviews()" class="px-6 py-2.5">Load More...</x-button>
+                        <x-button id="load-more-btn" onclick="loadMoreReviews()" class="px-6 py-2.5">Load More...</x-button>
                     </div>
                 </div>
             </div>
