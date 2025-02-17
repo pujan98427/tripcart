@@ -51,6 +51,17 @@ const getCouponList = async () => {
     loading.value = true;
     const response = await getCoupons(filter.value);
     couponList.value = response.data;
+    if (
+            filter.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filter.value.search.length > 0
+        ) {
+            loading.value = true;
+            filter.value.page = 1;
+        } else {
+            filter.value.page = response.data.meta.current_page;
+            loading.value = false;
+        }
     loading.value = false;
 };
 const addNewCoupon = () => {
