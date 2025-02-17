@@ -492,6 +492,7 @@ function PageTitle(text) {
                                     v-if="loaded"
                                     :note="formData.description"
                                     :customForm="true"
+                                    :customerReview="true"
                                     @save-note="saveNote"
                                 />
                             </div>

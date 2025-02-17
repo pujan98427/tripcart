@@ -23,6 +23,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
 import CustomBookingLink from "./CustomBookingLink.vue";
+import TripReviewSetting from "./TripReview/TripReviewSetting.vue";
 const { onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -49,10 +50,10 @@ const customizeField = computed(() => {
             return TripPriceSetting;
         case "DateSetting":
             return TripDateSetting;
-
-
         case "TripMapSetting":
             return TripMapSetting;
+        case "TripReviewSetting":
+            return TripReviewSetting;
         case "TripFaqSetting":
             return TripFaqSetting;
         case "TripOthersSetting":
@@ -210,8 +211,8 @@ watchEffect(() => {
                     />
                 </div>
             </aside>
-            <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+            <section class="pl-[282px] ">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto ">
                     <div v-if="customizeField">
                         <transition name="slide-anim">
                             <component

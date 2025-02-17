@@ -24,6 +24,7 @@ import { createToaster } from "@/toast";
 import { useRoute, useRouter } from "vue-router";
 import { onBeforeMount } from "vue";
 
+
 const coupon = ref<Coupon>(<Coupon>{
     value_type: "percentage",
     status: "active",

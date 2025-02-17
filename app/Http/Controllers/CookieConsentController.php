@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CookieConsentRequest;
 use App\Models\BlogPage;
 use App\Models\CookieConsent;
 use Illuminate\Http\Request;
@@ -32,17 +33,13 @@ class CookieConsentController extends Controller
             return response()->json($cookieConsent);
     }
 
- /**
+    /**
      * Store cookie consent settings
      */
-    public function store(Request $request)
+    public function store(CookieConsentRequest $request)
     {
         try {
-            $validated = $request->validate([
-                'consent_message' => 'required|string|max:255',
-                'blog_' => 'nullable|integer|exists:pages,id',
-                'button_label' => 'required|string|max:50',
-            ]);
+            $validated = $request->validated();
         
             $agencyId = userAgency('id');
             $existingConsent = CookieConsent::where('agency_id', $agencyId)->first(); 
@@ -56,7 +53,7 @@ class CookieConsentController extends Controller
             $cookieConsent = CookieConsent::create([
                 'agency_id' => $agencyId,
                 'consent_message' => $validated['consent_message'],
-                'blog_page_id' => $blogPage->id,
+                'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,
                 'button_label' => $validated['button_label']
             ]);
             
@@ -71,24 +68,18 @@ class CookieConsentController extends Controller
    /**
      * Update cookie consent settings
      */
-    public function update(Request $request, $id)
+    public function update(CookieConsentRequest $request, $id)
     {
         try {
-            $validated = $request->validate([
-                'consent_message' => 'required|string|max:255',
-                'blog_page_id' => 'nullable|string|exists:blog_pages,slug', 
-                'button_label' => 'required|string|max:50',
-            ]);
+            $validated = $request->validated();
     
-            $agencyId = userAgency('id');
-            
-            $cookieConsent = CookieConsent::where('agency_id', $agencyId)
+            $cookieConsent = CookieConsent::where('agency_id', userAgency('id'))
                 ->where('id', $id)
                 ->firstOrFail();
             $blogPage = BlogPage::where('slug', $validated['blog_page_id'])->first();
             $cookieConsent->update([
                 'consent_message' => $validated['consent_message'],
-                'blog_page_id' => $blogPage->id,
+                'blog_page_id' => $blogPage && $blogPage->id ? $blogPage->id : null,
                 'button_label' => $validated['button_label']
             ]);
             $cookieConsent->load('page');

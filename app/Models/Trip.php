@@ -50,6 +50,7 @@ class Trip extends Model
         'initial_factory',
         'is_published',
         'accept_deposit_payment',
+        'show_review',
         'deposit_type',
         'deposit_value',
         'trip_id',
@@ -253,8 +254,19 @@ class Trip extends Model
         return $this->hasMany(TripRoomSetting::class, 'trip_id');
     }
 
+    public function packages(): HasMany
+    {
+        return $this->hasMany(TripPackage::class, 'trip_id');
+    }
+
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));
+    }
+
+    public function ratingReviews(): BelongsToMany
+    {
+        return $this->belongsToMany(RatingReview::class, 'rating_review_trips')
+            ->withTimestamps();
     }
 }

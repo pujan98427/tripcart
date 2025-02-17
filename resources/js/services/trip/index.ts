@@ -422,3 +422,24 @@ export async function updateCustomBookingLink(tripSlug, data) {
     return await Api().post(`/trips/${tripSlug}/custom-booking-link`, data);
 }
 
+export async function saveMultiPackages($slug, packages) {
+    return await Api().post(`trip/${$slug}/packages`, packages);
+}
+
+export async function fetchMultiPackages($slug) {
+    return await Api().get(`trip/${$slug}/packages`);
+}
+export async function fetchPackageType($slug) {
+    return await Api().get(`trip/${$slug}/get-package-type`);
+}
+export async function getTripReviews(tripSlug) {
+    return await Api().get(`/rating-reviews/${tripSlug}`);
+}
+
+export async function storeTripReviews(tripSlug, formData) {
+    return await Api().post(`/rating-reviews/${tripSlug}/store`, formData);
+}
+
+export async function deleteTripReview(tripSlug, id) {
+    return await Api().delete(`/rating-reviews/${tripSlug}/${id}`);
+}

@@ -269,6 +269,9 @@ class BookingController extends Controller
             case 'this-month':
                 $date = [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]; // this month
                 break;
+            case 'next-month':
+                $date = [Carbon::now()->startOfMonth()->addMonth(), Carbon::now()->endOfMonth()->addMonth()]; // next month
+                break;
             default:
                 $date = [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]; // this week
         }

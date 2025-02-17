@@ -43,6 +43,8 @@ const customizeField = computed(() => {
             return defineAsyncComponent(() => import("./TripInfoSetting.vue"));
         case "TripMapSetting":
             return defineAsyncComponent(() => import("./TripMapSetting.vue"));
+        case "TripReviewSetting":
+            return defineAsyncComponent(() => import("./TripReview/TripReviewSetting.vue"));
         case "TripFaqSetting":
             return defineAsyncComponent(() => import("./TripFaqSetting.vue"));
         case "TripOthersSetting":
