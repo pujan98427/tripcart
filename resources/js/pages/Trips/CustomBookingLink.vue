@@ -9,6 +9,7 @@ import { useEventBus } from '@/eventBus';
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
+import TableLoader from "@/components/TableLoader.vue";
 
 const toast = createToaster();
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -21,7 +22,7 @@ const tripCustomBookingLink = ref(false);
 const bookingLink = ref('');
 const openInNewTab = ref(true);
 const htmlCode = ref('');
-
+const loading = ref(true);
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
@@ -35,6 +36,9 @@ const fetchBookingLink = async () => {
     } catch (error) {
         console.error('Error fetching booking link:', error);
         toast.error("Unable to load booking link settings");
+    }
+    finally {
+        loading.value = false;
     }
 };
 
@@ -105,7 +109,10 @@ onUnmounted(() => {
             link here for this tour.
         </Subdued>
         <div class="border-t border-base-20 my-6"></div>
-        <form @change="handleInputChange" class="mt-6 space-y-6" >
+        <div class="" v-if="loading">
+            <TableLoader />
+        </div>
+        <form v-else @change="handleInputChange" class="mt-6 space-y-6" >
             <div  class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label

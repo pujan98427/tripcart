@@ -19,6 +19,7 @@ class CustomBookingLink extends Component
         $this->translations = $translations;
         $this->show_custom_booking_link = $show_custom_booking_link;
     }
+    
     public function render()
     {
         return view('livewire.custom-booking-link');

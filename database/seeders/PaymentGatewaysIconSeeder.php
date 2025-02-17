@@ -43,7 +43,7 @@ class PaymentGatewaysIconSeeder extends Seeder
             
             [
                 'type' => 'custom_booking_link',
-                'icon' => 'images/payment/book_now_and_pay_later.png',
+                'icon' => 'images/payment/custom_booking_link.png',
                 'sort_order'=> 6
             ],
             [

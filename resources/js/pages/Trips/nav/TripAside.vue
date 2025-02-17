@@ -13,6 +13,7 @@ import GridSvg from '@/svgs/GridSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
+import CustomBookingLinkSvg from '@/svgs/CustomBookingLinkSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
@@ -120,7 +121,7 @@ const asideMenus = [
     },
     {
         name: 'Booking Link',
-        icon: BedSvg,
+        icon: CustomBookingLinkSvg,
         event: 'CustomBookingLinkSetting',
         type: 'menu',
         divider: true,
