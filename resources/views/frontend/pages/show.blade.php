@@ -179,7 +179,7 @@
 
         axios.get(url, {
                 params: {
-                    type: 'google',
+                    type: loadMoreBtn.getAttribute("data-selected-review"),
                     page: page
                 }
             })

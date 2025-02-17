@@ -148,9 +148,11 @@
                             </div>
                         @endforeach
                     </div>
-                    <div class="mt-12 text-center">
-                        <x-button id="load-more-btn" onclick="loadMoreReviews()" class="px-6 py-2.5">Load More...</x-button>
-                    </div>
+                    @if($reviews['has_more_pages'])
+                        <div class="mt-12 text-center">
+                            <x-button id="load-more-btn" data-selected-review="{{ $reviews['selectedReview'] }}" onclick="loadMoreReviews()" class="px-6 py-2.5">Load More...</x-button>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
