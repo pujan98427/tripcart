@@ -125,10 +125,10 @@
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                             :date="$date" :extra-services="$extraServices" type="mobile" :currency="$currency" :oldData="old()"
-                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                            :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
                     </div>
 
-                    {{-- Special Request / Comments from customer --}}
+                    {{-- Special Requests/Comments from customer --}}
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
@@ -136,7 +136,7 @@
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ $order++ }}
                             </span>
-                            {{ $translations['Special Request / Comments'] }}
+                            {{ $translations['Special Requests/Comments'] }}
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
@@ -175,8 +175,8 @@
                                     <input type="hidden" name="reference"
                                         value="{{ request()->has('reference') ? request()->reference : '' }}" />
 
-                                    @if ($acceptDepositPayment and $depositPayment)
-                                        <livewire:deposit-amount :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
+                                    @if ($isDepositBooking && $acceptDepositPayment and $depositPayment)
+                                        <livewire:deposit-amount :checkoutMessage="$checkoutMessage" :trip="$trip" :currency="$currency" :default-consent="$defaultConsent" />
                                     @endif
                                     @php
                                         $payment_gateway_id = $defaultConsent
@@ -227,7 +227,7 @@
                                                             </label>
                                                         </span>
 
-                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net')
+                                                        @if ($paymentGateway->name == 'Stripe' || $paymentGateway->name == 'Authorize.Net' || $paymentGateway->name == 'Himalayan Bank')
                                                             <img loading="lazy" width="125" height="125"
                                                                 class="max-h-125"
                                                                 src="{{ asset('images/payment/payByCard.png') }}"
@@ -248,10 +248,20 @@
                                                                 alt="cybersource image" />
                                                         @endif
 
+
+                                                        @if ($paymentGateway->name == 'Xendit')
+                                                            <img loading="lazy" width="185" height="28"
+                                                                class="max-h-[28px] object-contain"
+                                                                src="{{ asset('images/payment/payWithXendit.png') }}"
+                                                                alt="xendit image" />
+                                                        @endif
+
                                                         @if (
                                                             $paymentGateway->name != 'Stripe' &&
                                                                 $paymentGateway->name != 'Nabil Bank' &&
                                                                 $paymentGateway->name != 'Authorize.Net' &&
+                                                                $paymentGateway->name != 'Himalayan Bank' &&
+                                                                $paymentGateway->name != 'Xendit' &&
                                                                 $paymentGateway->name != 'Cybersource')
                                                             <img loading="lazy" width="32" height="32"
                                                                 class="max-h-32" src="{{ asset($paymentGateway['icon']) }}"
@@ -329,7 +339,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :params="$params" :trip-dates="$tripDates" :categories="$priceCategories"
                         :date="$date" :extra-services="$extraServices" type="desktop" :currency="$currency" :oldData="old()"
-                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" />
+                        :bookingFee="$bookingFee" :trip-rooms="$tripRooms" :coupon_count="$coupon_count"/>
                 </div>
             </div>
         </div>
@@ -521,6 +531,7 @@
                 // Get the container element
 
                 if (!validationCheck()) {
+                    checkoutLoader.style.display = 'flex';
                     document.getElementById('checkout-form').submit();
                 }
                 // Submit the form if there are no errors
