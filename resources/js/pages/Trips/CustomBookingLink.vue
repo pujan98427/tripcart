@@ -10,6 +10,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
 import TableLoader from "@/components/TableLoader.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const toast = createToaster();
 const { emitEvent, onEvent, offEvent } = useEventBus();
@@ -102,18 +103,26 @@ onUnmounted(() => {
 // };
 </script>
 <template>
-    <div>
+    <div class="relative">
         <h2 class="text-3xl text-base-90">Custom Booking Link</h2>
         <Subdued>
             If you want to use external link for your bookings, you can add the
             link here for this tour.
         </Subdued>
         <div class="border-t border-base-20 my-6"></div>
+        <PaymentUpgradeAlert
+                   :margin="'mt-40'"
+                   :padding="true"
+                   :buttonLabel="'Upgrade Now'"
+               >
+                   Custom booking link feature is not available in your current plan. Upgrade your plan to use this feature.
+               </PaymentUpgradeAlert>
         <div class="" v-if="loading">
             <TableLoader />
         </div>
+  
         <form v-else @change="handleInputChange" class="mt-6 space-y-6" >
-            <div  class="flex flex-col tablet-md:flex-row gap-4">
+            <div  class="flex flex-col tablet-md:flex-row gap-4 relative">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="booking_link_type"
@@ -125,6 +134,7 @@ onUnmounted(() => {
                 <div class="flex-1 ">
                     <SwitchToggle v-model="tripCustomBookingLink" />
                 </div>
+                
             </div>
             <div class="space-y-6" v-if="tripCustomBookingLink">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -175,6 +185,7 @@ onUnmounted(() => {
                     </fieldset>
                 </div>
                 </div>
+             
                 <div v-if="bookingLinkType === 'external_link'" class="flex flex-col tablet-md:flex-row gap-4" >
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
