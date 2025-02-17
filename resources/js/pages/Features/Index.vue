@@ -20,6 +20,7 @@ import { createToaster } from "@/toast";
 import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
 import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import CookieSvg from "@/svgs/CookieSvg.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -163,7 +164,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- Cookie Consent -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <UserCircleSvg class="text-primary-100"/>
+                                    <CookieSvg class="text-primary-100"/>
                                     <h3 class="mt-2">Cookie Consent</h3>
                                     <p class="mt-2 text-sm text-base-70">This feature offers a customizable consent banner for transparency and user trust.</p>
                                 </div>
