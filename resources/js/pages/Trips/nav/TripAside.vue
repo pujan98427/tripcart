@@ -14,6 +14,8 @@ import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
 import CustomBookingLinkSvg from '@/svgs/CustomBookingLinkSvg.vue';
+import { useAuthStore } from "@/store/useAuthStore";
+const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 interface PropsInterface {
@@ -137,6 +139,9 @@ const activeTab = computed(() => {
 const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
         return asideMenus.filter(item => item.name !== 'Accomodation');
+    }
+    if(!authStore.user.plansAndUsages.booking_link){
+        return asideMenus.filter(item => item.name !== 'Booking Link');
     }
     return asideMenus;
 });

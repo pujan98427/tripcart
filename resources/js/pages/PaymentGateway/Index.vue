@@ -17,6 +17,7 @@ import BookingFee from "./BookingFee.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import { useAuthStore } from "@/store/useAuthStore";
 import {
     getPaymentGateways,
     savePaymentRequest,
@@ -69,6 +70,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 const GatewayErrors = ref({});
 
 const paymentLabel = ref("");
+const authStore = useAuthStore();
 
 onMounted(() => {
     fetchPaymentGateways();
@@ -328,9 +330,7 @@ function selectThisImage(image, socialType = null) {
 
                             <div
                                 class="absolute inset-0 top-2.5 bg-white/60 z-[9997]"
-                                v-if="
-                                    paymentGateway.type == 'custom_booking_link'
-                                "
+                                v-if="!authStore.user.plansAndUsages.deposit_payment && paymentGateway.type == 'custom_booking_link'"
                             >
                                 <div class="max-w-[636px] ml-auto">
                                     <div

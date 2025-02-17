@@ -11,7 +11,7 @@ import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
 import TableLoader from "@/components/TableLoader.vue";
 import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
-
+import { useAuthStore } from "@/store/useAuthStore";
 const toast = createToaster();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const route = useRoute();
@@ -24,6 +24,7 @@ const bookingLink = ref('');
 const openInNewTab = ref(true);
 const htmlCode = ref('');
 const loading = ref(true);
+const authStore = useAuthStore();
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
@@ -110,7 +111,7 @@ onUnmounted(() => {
             link here for this tour.
         </Subdued>
         <div class="border-t border-base-20 my-6"></div>
-        <PaymentUpgradeAlert
+        <PaymentUpgradeAlert v-if="!authStore.user.plansAndUsages.booking_link"
                    :margin="'mt-40'"
                    :padding="true"
                    :buttonLabel="'Upgrade Now'"
