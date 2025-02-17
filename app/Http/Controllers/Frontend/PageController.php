@@ -339,7 +339,7 @@ class PageController extends Controller
                             ]);
                         }
                     }
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting,
+                Mail::to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin($customFormSetting,
                     $request->except(['pageable_id', 'pageable_type']), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
