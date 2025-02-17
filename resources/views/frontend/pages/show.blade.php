@@ -173,7 +173,7 @@
         if (!hasMorePages) {
             return;
         }
-        const url = `{{ route('reviews.loadmore') }}`;
+        const url = `{{ secureURL(route('reviews.loadmore')) }}`;
         let loadMoreBtn = document.getElementById("load-more-btn");
         let reviewsContainer = document.getElementById("reviews-container");
 
